@@ -1,0 +1,125 @@
+#include "CelestToolbarWidget.h"
+#include "CelestSkillCanvas.h"
+#include "CelestPlayerState.h"
+#include "Components/ProgressBar.h"
+#include "Components/SizeBox.h"
+#include "Components/Button.h"
+#include "Components/Border.h"
+#include "Components/TextBlock.h"
+#include "Engine/World.h"
+#include "WidgetBlueprint.h"
+#include "Blueprint/WidgetBlueprintGeneratedClass.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestToolbarTest, "Celest.FrontendApi.Toolbar", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FCelestToolbarTest::RunTest(const FString&)
+{
+    auto* BP = Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestToolbarWidget::StaticClass(),
+        GetTransientPackage(), MakeUniqueObjectName(GetTransientPackage(), UWidgetBlueprint::StaticClass(), TEXT("ToolbarFixture")),
+        BPTYPE_Normal, UWidgetBlueprint::StaticClass(), UWidgetBlueprintGeneratedClass::StaticClass()));
+    BP->bCanCallInitializedWithoutPlayerContext = true; FKismetEditorUtilities::CompileBlueprint(BP);
+    auto* UI = NewObject<UCelestToolbarWidget>(GetTransientPackage(), BP->GeneratedClass); UI->Initialize(); const auto Slate = UI->TakeWidget();
+    auto* First = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_0")));
+    auto* Second = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_1")));
+    auto* Last = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_9")));
+    auto* Extra = Cast<USizeBox>(UI->GetWidgetFromName(TEXT("CompanionExtraSlot")));
+    if (!First || !Second || !Last || !Extra) return false;
+    auto* Lock = Cast<UButton>(UI->GetWidgetFromName(TEXT("ToolbarEditingLock")));
+    if (!TestNotNull(TEXT("Toolbar has a clickable editing lock"), Lock)) return false;
+    TestTrue(TEXT("Accidental editing is locked initially"), UI->IsEditingLocked());
+    Lock->OnClicked.Broadcast();
+    TestFalse(TEXT("Clicking the lock allows editing"), UI->IsEditingLocked());
+    Lock->OnClicked.Broadcast();
+    TestTrue(TEXT("Clicking again locks editing"), UI->IsEditingLocked());
+    auto* Mode = Cast<UButton>(UI->GetWidgetFromName(TEXT("ToolbarDockMode")));
+    auto* Left = Cast<UBorder>(UI->GetWidgetFromName(TEXT("ToolbarCompanionDock")));
+    auto* Right = Cast<UBorder>(UI->GetWidgetFromName(TEXT("ToolbarClassDock")));
+    if (!Mode || !Left || !Right) return false;
+    TestEqual(TEXT("Default is the two base rows"), UI->GetDockMode(), 0);
+    TestFalse(TEXT("Lock disables the mode control"), Mode->GetIsEnabled());
+    UI->CycleDockMode(); TestEqual(TEXT("Direct call cannot bypass lock"), UI->GetDockMode(), 0);
+    UI->SetEditingLocked(false);
+    Mode->OnClicked.Broadcast();
+    TestEqual(TEXT("First click shows left"), UI->GetDockMode(), 1);
+    TestTrue(TEXT("Left dock visible in mode one"), Left->IsVisible());
+    TestEqual(TEXT("Left dock permits slot hit testing"), Left->GetVisibility(), ESlateVisibility::SelfHitTestInvisible);
+    TestFalse(TEXT("Right dock hidden in mode one"), Right->IsVisible());
+    Mode->OnClicked.Broadcast();
+    TestTrue(TEXT("Mode two shows both"), Left->IsVisible() && Right->IsVisible());
+    Mode->OnClicked.Broadcast();
+    TestFalse(TEXT("Mode three hides left"), Left->IsVisible());
+    TestTrue(TEXT("Mode three keeps right"), Right->IsVisible());
+    TestEqual(TEXT("Right dock permits slot hit testing"), Right->GetVisibility(), ESlateVisibility::SelfHitTestInvisible);
+    UI->SetEditingLocked(true); Mode->OnClicked.Broadcast();
+    TestEqual(TEXT("Lock preserves the chosen mode"), UI->GetDockMode(), 3);
+    UI->SetEditingLocked(false); Mode->OnClicked.Broadcast();
+    TestEqual(TEXT("Fourth click returns to base mode"), UI->GetDockMode(), 0);
+    TestFalse(TEXT("Number row rejects items"), UI->CanAssignToBar(ECelestToolbarBar::Skills, ECelestToolbarEntryKind::Item));
+    TestTrue(TEXT("Number row accepts skills"), UI->CanAssignToBar(ECelestToolbarBar::Skills, ECelestToolbarEntryKind::Skill));
+    TestTrue(TEXT("Function row accepts items"), UI->CanAssignToBar(ECelestToolbarBar::ItemsAndSkills, ECelestToolbarEntryKind::Item));
+    TestTrue(TEXT("Function row accepts skills"), UI->CanAssignToBar(ECelestToolbarBar::ItemsAndSkills, ECelestToolbarEntryKind::Skill));
+    TestFalse(TEXT("Special dock rejects ordinary skills"), UI->CanAssignToBar(ECelestToolbarBar::LeftSpecialSkills, ECelestToolbarEntryKind::Skill));
+    TestTrue(TEXT("Special dock accepts special skills"), UI->CanAssignToBar(ECelestToolbarBar::RightSpecialSkills, ECelestToolbarEntryKind::SpecialSkill));
+    UI->SetEditingLocked(true);
+    TestFalse(TEXT("Locked bar rejects reassignment"), UI->CanAssignToBar(ECelestToolbarBar::ItemsAndSkills, ECelestToolbarEntryKind::Skill));
+    auto* ExpToggle = Cast<UButton>(UI->GetWidgetFromName(TEXT("ToolbarEXPToggle")));
+    auto* ExpReadout = Cast<UBorder>(UI->GetWidgetFromName(TEXT("ToolbarXPReadout")));
+    if (!ExpToggle || !ExpReadout) return false;
+    TestFalse(TEXT("XP is hover-only initially"), UI->IsExperiencePinned());
+    TestTrue(TEXT("EXP control stays enabled while locked"), ExpToggle->GetIsEnabled());
+    ExpToggle->OnClicked.Broadcast();
+    TestTrue(TEXT("EXP pins readout while editing is locked"), UI->IsExperiencePinned() && ExpReadout->IsVisible());
+    const auto ExpTooltip = ExpToggle->TakeWidget()->GetToolTip();
+    Slate->OnMouseLeave(FPointerEvent());
+    TestTrue(TEXT("Hover updates retain the existing tooltip instead of restarting it"), ExpToggle->TakeWidget()->GetToolTip() == ExpTooltip);
+    TestTrue(TEXT("Pinned readout survives leaving the toolbar"), ExpReadout->IsVisible());
+    UI->SetEditingLocked(false); UI->CycleDockMode(); UI->SetEditingLocked(true);
+    TestTrue(TEXT("Lock and layout changes preserve EXP setting"), UI->IsExperiencePinned());
+    TestEqual(TEXT("Unloaded progress is empty"), First->GetPercent(), 0.f);
+    TestFalse(TEXT("Unloaded class has no guessed fifth pet slot"), Extra->IsVisible());
+    auto* World = UWorld::CreateWorld(EWorldType::Game, false);
+    auto* State = World->SpawnActor<ACelestPlayerState>();
+    State->bCharacterLoaded = true; State->Stats.Revision = 1; State->Stats.NeededExperience = 100; State->Progress.Experience = 15;
+    State->Progress.ToolbarSettings.Mode = 3; State->Progress.ToolbarSettings.bIsLocked = true;
+    UI->BindState(State);
+    TestEqual(TEXT("Admission restores right-only toolbar mode"), UI->GetDockMode(), 3);
+    TestTrue(TEXT("Restored right dock visible and left hidden"), Right->IsVisible() && !Left->IsVisible());
+    TestTrue(TEXT("State replication does not reset the editing lock"), UI->IsEditingLocked());
+    TestEqual(TEXT("15 percent completes the first ten-percent segment"), First->GetPercent(), 1.f);
+    TestEqual(TEXT("15 percent fills half the second segment"), Second->GetPercent(), .5f);
+    UI->SetEditingLocked(false);
+    TestEqual(TEXT("Unlocking never modifies progress"), Second->GetPercent(), .5f);
+    State->StatsChanged.Broadcast();
+    TestFalse(TEXT("Refreshing character data preserves unlocked state"), UI->IsEditingLocked());
+    UI->CycleDockMode();
+    State->StatsChanged.Broadcast(); UI->BindState(State);
+    TestEqual(TEXT("Stale replicated settings cannot undo local mode changes"), UI->GetDockMode(), 0);
+    TestEqual(TEXT("Later segments stay empty"), Last->GetPercent(), 0.f);
+    State->Progress.Experience = 5; State->StatsChanged.Broadcast();
+    TestTrue(TEXT("Pinned readout receives live replicated progress"), Cast<UTextBlock>(ExpReadout->GetChildAt(0))->GetText().ToString().Contains(TEXT("5.00")));
+    UI->SetEditingLocked(true); ExpToggle->OnClicked.Broadcast();
+    TestFalse(TEXT("EXP can unpin while locked"), UI->IsExperiencePinned());
+    TestFalse(TEXT("Unpinning outside the XP strip hides the readout"), ExpReadout->IsVisible());
+    TestEqual(TEXT("Replication event updates XP without polling"), First->GetPercent(), .5f);
+    TestEqual(TEXT("Earlier progress clears following segments"), Second->GetPercent(), 0.f);
+    State->Progress.Experience = 500; State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Progress cannot overflow the last segment"), Last->GetPercent(), 1.f);
+    State->Stats.NeededExperience = 0; State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Maximum level does not divide by zero"), Last->GetPercent(), 1.f);
+    FCelestSkillSummary Skill; Skill.Number = 226; Skill.MinimumCharacterLevel = 42; State->Skills.Add(Skill); State->StatsChanged.Broadcast();
+    TestTrue(TEXT("Confirmed companion skill exposes reserved fifth slot"), Extra->IsVisible());
+    UI->BindState(nullptr); TestEqual(TEXT("Unbinding clears stale XP"), Last->GetPercent(), 0.f);
+    auto* ZoomBP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestSkillCanvas::StaticClass(),GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("SkillZoomFixture")),BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
+    ZoomBP->bCanCallInitializedWithoutPlayerContext=true; FKismetEditorUtilities::CompileBlueprint(ZoomBP);
+    auto* ZoomUI=NewObject<UCelestSkillCanvas>(GetTransientPackage(),ZoomBP->GeneratedClass); ZoomUI->Initialize(); ZoomUI->TakeWidget();
+    TestEqual(TEXT("Skill tree starts at 100 percent"),ZoomUI->GetZoom(),1.f);
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("First wheel step shows 90 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.9f));
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Second wheel step shows 80 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.8f));
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Cannot zoom out below 80 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.8f));
+    ZoomUI->ZoomAt(-1,{300,200},{800,600}); TestTrue(TEXT("Zoom can return one step"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.9f));
+    ZoomUI->ZoomAt(-5,{300,200},{800,600}); TestEqual(TEXT("Cannot zoom in beyond original size"),ZoomUI->GetZoom(),1.f);
+    ZoomUI->ReleaseSlateResources(true);
+    UI->ReleaseSlateResources(true); World->DestroyWorld(false); return true;
+}
+#endif

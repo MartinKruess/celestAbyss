@@ -1,0 +1,61 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "CelestFrontendTypes.h"
+#include "CelestCharacterStats.h"
+#include "CelestSkills.h"
+#include "CelestInventoryTypes.h"
+#include "CelestPlayTypes.generated.h"
+
+USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestToolbarSettings
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") int32 Mode = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") bool bIsLocked = true;
+};
+
+USTRUCT()
+struct CELESTFRONTENDAPI_API FCelestToolbarSkill
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Bar=0;
+    UPROPERTY() int32 Index=0;
+    UPROPERTY() int32 Number=0;
+};
+
+USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestPlayState
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Character") FVector Position = FVector::ZeroVector;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Level = 1;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int64 Experience = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Skillpoints = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Moral = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") FCelestToolbarSettings ToolbarSettings;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Inventory") FCelestInventoryState Inventory;
+    UPROPERTY() TArray<FCelestLearnedSkill> LearnedSkills;
+    UPROPERTY() TArray<FCelestToolbarSkill> ToolbarSkills;
+    bool bHasVitals = false;
+    double CurrentHealth = 0;
+    double CurrentMana = 0;
+};
+
+struct FCelestAdmission
+{
+    FCelestCharacterSummary Character;
+    FCelestPlayState State;
+    FCelestStatProfile StatProfile;
+    TArray<FCelestSkillSummary> Skills;
+    bool bHasSavedPosition = false;
+    FString PlaySessionId; // Server-only, not reflected or replicated.
+};
+
+namespace CelestPlayProtocol
+{
+    CELESTFRONTENDAPI_API bool ParseAdmission(const FString& Json, FCelestAdmission& Out);
+    CELESTFRONTENDAPI_API bool SaveBody(const FString& Lease, int32 Sequence, const FString& SaveId, bool bRelease, const FCelestPlayState& State, FString& Out);
+    CELESTFRONTENDAPI_API bool ParseSave(const FString& Json, int32 Sequence, bool bRelease);
+}
+
+namespace CelestToolbarSkills { CELESTFRONTENDAPI_API bool CanUseSlot(const FCelestSkillSummary&,int32 Bar,int32 Index); CELESTFRONTENDAPI_API bool Assign(FCelestPlayState&,const TArray<FCelestSkillSummary>&,int32 Number,int32 Bar,int32 Index); CELESTFRONTENDAPI_API bool Remove(FCelestPlayState&,int32 Bar,int32 Index,int32 Number,const FString& InstanceId); }

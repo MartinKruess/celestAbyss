@@ -1,0 +1,47 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "CelestSkills.generated.h"
+USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestLearnedSkill
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Number = 0;
+    UPROPERTY() int32 Level = 0;
+};
+USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestSkillSummary
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 Number = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Name;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Type;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Description;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MaximumLevel = 1;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MinimumCharacterLevel = -1;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 FirstPointCost = -1;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 LearnedLevel = 0;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") bool bLearnedLevelKnown = false;
+    UPROPERTY() TArray<int32> RankCosts;
+    UPROPERTY() bool bFurtherLevelsDefined = false;
+    UPROPERTY() bool bRaceCore = false;
+    UPROPERTY() TArray<FCelestLearnedSkill> Requirements;
+    UPROPERTY() FString TreeBranch;
+    UPROPERTY() int32 DefinedLearningRanks=1;
+    UPROPERTY() int32 FurtherPrerequisiteLevel=0;
+    int32 RequiredRank(const FCelestLearnedSkill& R) const { return LearnedLevel>0?FMath::Max(R.Level,FurtherPrerequisiteLevel):R.Level; }
+    bool PrerequisitesMet(const TArray<FCelestSkillSummary>& Catalog) const
+    {
+        for (const auto& R:Requirements)
+        {
+            const auto* S=Catalog.FindByPredicate([&R](const auto& V){return V.Number==R.Number;});
+            if (!S || !S->bLearnedLevelKnown || S->LearnedLevel<RequiredRank(R)) return false;
+        }
+        return true;
+    }
+    UPROPERTY() int32 DiscoveryLevel=1;
+    int32 NextCost() const { return RankCosts.IsValidIndex(LearnedLevel) ? RankCosts[LearnedLevel] : -1; }
+    bool CanLearn(int32 CharacterLevel, int32 Points) const
+    { return bLearnedLevelKnown && LearnedLevel < MaximumLevel && MinimumCharacterLevel >= 1
+        && CharacterLevel >= MinimumCharacterLevel && (LearnedLevel < DefinedLearningRanks || bFurtherLevelsDefined)
+        && NextCost() >= 0 && Points >= NextCost(); }
+};
