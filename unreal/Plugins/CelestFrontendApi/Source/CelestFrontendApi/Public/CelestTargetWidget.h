@@ -8,12 +8,12 @@ class CELESTFRONTENDAPI_API UCelestTargetWidget : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    void BindTarget(class ACelestTrainingTarget* Target);
+    void BindTarget(class ACelestCreature* Target);
 protected:
     virtual void NativeOnInitialized() override;
     virtual void NativeDestruct() override;
 private:
-    TWeakObjectPtr<class ACelestTrainingTarget> ObservedTarget;
+    TWeakObjectPtr<class ACelestCreature> ObservedTarget;
     FDelegateHandle ChangedHandle;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> NameLabel;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> HealthLabel;

@@ -33,9 +33,18 @@ public:
     void AssignToolbarSkill(ACelestPlayerController* Controller,int32 Number,int32 Bar,int32 Index);
     void AssignToolbarItem(ACelestPlayerController* Controller, const FString& Id, int32 Bar, int32 Index);
     void CompactInventory(ACelestPlayerController* Controller);
+    void RewardCreature(ACelestPlayerController*,class ACelestCreature*);
+    void UseItem(ACelestPlayerController*,const FString& Id,int32 Revision);
+    void OpenStorage(ACelestPlayerController*,class ACelestStorageAccess*);
+    void TransferItem(ACelestPlayerController*,const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
+    void TransferGold(ACelestPlayerController*,bool bDeposit,int64 Amount,int32 Revision);
+    void MoveInventoryItem(ACelestPlayerController*,const FString& Id,int32 Slot,int32 Revision,bool bStorage=false);
+    void SplitStack(ACelestPlayerController*,const FString& Id,bool bStorage,int32 Amount,int32 Slot,int32 Revision);
+    void CompactStorage(ACelestPlayerController*);
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestLifecycleTest;
+    friend class FCelestInventorySliceTest;
 #endif
     void SaveInventoryChange(ACelestPlayerController* Controller);
     void SpawnInventoryTestItems(APawn* Pawn);
@@ -49,6 +58,8 @@ private:
     bool bShuttingDown=false,bRollbackShutdown=false;
     FDelegateHandle ExitHandle;
     TMap<APlayerController*, FCelestGameConnection> Connections;
+    TMap<ACelestPlayerController*,TWeakObjectPtr<class ACelestStorageAccess>> OpenStorages;
+    bool CanUseStorage(ACelestPlayerController*) const;
     TMap<APlayerController*, FCelestLeavingPlayer> LeavingPlayers;
     TSet<APlayerController*> PendingAdmissions;
     FTimerHandle AutosaveTimer;

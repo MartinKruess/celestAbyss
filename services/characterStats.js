@@ -5,6 +5,7 @@ import { characterError } from './characterPolicy.js';
 
 const growth = JSON.parse(fs.readFileSync(new URL('../data/balancing/class-base-growth.json', import.meta.url), 'utf8'));
 const experience = JSON.parse(fs.readFileSync(new URL('../data/balancing/player-experience-levels.json', import.meta.url), 'utf8'));
+const skillPointAwards = JSON.parse(fs.readFileSync(new URL('../data/balancing/skill-point-level-awards.json', import.meta.url), 'utf8')).awardsByLevel;
 // Read compatibility for the retired Knife typo; new characters use Knight.
 const aliases = { Druide: 'druid', Shamane: 'shaman', Knife: 'knight', knife: 'knight' };
 export const canonicalStatClass = key => aliases[key] || String(key).toLowerCase();
@@ -73,7 +74,8 @@ export function buildCharacterStatProfile(template, level, experienceRows = expe
     baseValues: stats.filter(s => !s.attribute), baseAttributes: stats.filter(s => s.attribute), conversions,
     growth: Object.entries(attributeGrowth).map(([key, perLevel]) => ({ key, perLevel })),
     maximumLevel: experience.rules.maximumLevel, neededExperience: row?.neededXp ?? 0,
-    experienceLevels: experienceRows.map(r=>({level:r.level,neededXp:r.neededXp??0})), notices };
+    experienceLevels: experienceRows.map(r=>({level:r.level,neededXp:r.neededXp??0})),
+    skillPointAwards: Array.from({length:experience.rules.maximumLevel},(_,index)=>({level:index+1,points:skillPointAwards[index]??0})), notices };
 }
 
 export async function loadCharacterStatProfile(character) {

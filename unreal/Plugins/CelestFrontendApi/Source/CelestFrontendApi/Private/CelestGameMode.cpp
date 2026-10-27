@@ -4,6 +4,8 @@
 #include "CelestWorldPickup.h"
 #include "CelestDamageTestZone.h"
 #include "CelestTrainingTarget.h"
+#include "CelestCreature.h"
+#include "CelestStorageAccess.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/FileHelper.h"
@@ -34,15 +36,39 @@ void ACelestGameMode::BeginPlay()
     GetWorldTimerManager().SetTimer(SessionTimer,this,&ACelestGameMode::CheckSessions,2.f,true);
     if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))
     {
-        for(int32 I=0;I<2;++I)
+        // Keep one immortal moving target and one defeatable creature. The
+        // three-creature inventory/stack test has been completed.
+        for(int32 I=1;I<2;++I)
         {
             FVector TargetLocation(300,650+300*I,50); FHitResult Ground;
+            if(I==1)TargetLocation.X-=200.; // Two 1-metre fields left for the moving-target fixture.
             if(GetWorld()->LineTraceSingleByChannel(Ground,TargetLocation+FVector(0,0,1000),TargetLocation-FVector(0,0,1000),ECC_Visibility) && Ground.ImpactNormal.Z>.9f)
             {
                 TargetLocation.Z=Ground.ImpactPoint.Z+50;
-                if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(TargetLocation,FRotator::ZeroRotator)) Target->SetTargetNumber(I+1);
+                if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(TargetLocation,FRotator::ZeroRotator))
+                {
+                    Target->SetTargetNumber(I+1);
+                    if(I==1)Target->ConfigureProjectileMovementTest();
+                }
             }
         }
+        for(int32 I=0;I<1;++I)
+        {
+            FVector Position(-500,450+250*I,50);FHitResult Ground;
+            if(GetWorld()->LineTraceSingleByChannel(Ground,Position+FVector(0,0,1000),Position-FVector(0,0,1000),ECC_Visibility)&&Ground.ImpactNormal.Z>.9f)
+            {
+                Position.Z=Ground.ImpactPoint.Z+50;
+                if(auto* Creature=GetWorld()->SpawnActor<ACelestCreature>(Position,FRotator::ZeroRotator))
+                {
+                    Creature->SetTargetNumber(3+I);Creature->InitializeCreature(1,80,100,25);
+                    Creature->ItemRewardDefinition=TEXT("test-small-mana-potion");
+                    constexpr int32 DropAmounts[]={600,250,260};Creature->ItemRewardAmount=DropAmounts[I];
+                }
+            }
+        }
+        FVector StoragePosition(-750,250,50);FHitResult StorageGround;
+        if(GetWorld()->LineTraceSingleByChannel(StorageGround,StoragePosition+FVector(0,0,1000),StoragePosition-FVector(0,0,1000),ECC_Visibility)&&StorageGround.ImpactNormal.Z>.9f)
+        {StoragePosition.Z=StorageGround.ImpactPoint.Z+50;GetWorld()->SpawnActor<ACelestStorageAccess>(StoragePosition,FRotator::ZeroRotator);}
         FVector Location(650,650,5); FHitResult Hit;
         if(GetWorld()->LineTraceSingleByChannel(Hit,Location+FVector(0,0,1000),Location-FVector(0,0,1000),ECC_Visibility) && Hit.ImpactNormal.Z>.9f)
         { Location.Z=Hit.ImpactPoint.Z+5; GetWorld()->SpawnActor<ACelestDamageTestZone>(Location,FRotator(0,180,0)); }
@@ -128,6 +154,15 @@ void ACelestGameMode::Pickup(ACelestPlayerController* Controller, ACelestWorldPi
         || FVector::DistSquared(Controller->GetPawn()->GetActorLocation(),Item->GetActorLocation()) > FMath::Square(220.f)) return;
     FHitResult Hit; FCollisionQueryParams Params; Params.AddIgnoredActor(Controller->GetPawn());
     if (GetWorld()->LineTraceSingleByChannel(Hit,Controller->GetPawn()->GetActorLocation(),Item->GetActorLocation(),ECC_Visibility,Params)) return;
+    if(!Item->DefinitionId.IsEmpty())
+    {
+        if(Item->OwnerCharacterId!=PS->Character.CharacterId)return;
+        auto Copy=PS->Progress.Inventory;
+        if(!Copy.AddItem(Item->DefinitionId,Item->Amount)){Controller->ClientInventoryNotice(TEXT("Nicht genug Platz für die gesamte Itemmenge oder Item unbekannt."));return;}
+        if(!Item->Claim())return;
+        ++Copy.Revision;PS->Progress.Inventory=MoveTemp(Copy);
+        Item->Destroy();PS->StatsChanged.Broadcast();PS->ForceNetUpdate();SaveInventoryChange(Controller);return;
+    }
     if (Item->bExperienceReward)
     {
         // Claim only after the authoritative award has been validated; the game thread serializes pickups.
@@ -156,11 +191,12 @@ void ACelestGameMode::CompactInventory(ACelestPlayerController* Controller)
     auto* Record=Connections.Find(Controller); auto* PS=Controller?Controller->GetPlayerState<ACelestPlayerState>():nullptr;
     if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded) return;
     if (!PS->Progress.Inventory.Compact()) return;
+    ++PS->Progress.Inventory.Revision;
     PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
 }
 void ACelestGameMode::SaveInventoryChange(ACelestPlayerController* Controller)
 {
-    auto* Record=Connections.Find(Controller); auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>();
+    auto* Record=Connections.Find(Controller); auto* Instance=GetGameInstance();auto* Api=Instance?Instance->GetSubsystem<UCelestDedicatedApiSubsystem>():nullptr;
     if (!Record || !Api) return;
     Record->LastState=Snapshot(Controller,*Record); TWeakObjectPtr<ACelestPlayerController> PC(Controller);
     Api->Save(Record->Handle,Record->LastState,false,[PC](const FCelestFrontendError& Error)
@@ -185,6 +221,7 @@ void ACelestGameMode::EndParticipation(ACelestPlayerController* Controller,bool 
 {
     FCelestGameConnection Record;
     if (!Controller || !Connections.RemoveAndCopyValue(Controller,Record)) return;
+    OpenStorages.Remove(Controller);
     const auto State=Snapshot(Controller,Record);
     Controller->MarkGameSessionEnded();
     if (auto* PS=Controller->GetPlayerState<ACelestPlayerState>()) PS->Deactivate();

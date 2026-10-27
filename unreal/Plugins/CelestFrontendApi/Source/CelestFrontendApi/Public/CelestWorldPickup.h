@@ -13,6 +13,11 @@ public:
     UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bExperienceReward=false;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     void SetExperienceReward(bool Value);
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) FString DefinitionId;
+    // A world bundle may exceed one inventory stack; AddItem distributes it atomically.
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) int32 Amount=1;
+    UPROPERTY(Replicated) FString OwnerCharacterId;
+    void SetItem(const FString& Key,const FString& CharacterId,int32 Count=1);
 private:
     UFUNCTION() void RefreshAppearance();
     UPROPERTY() TObjectPtr<class UTextRenderComponent> RewardLabel;

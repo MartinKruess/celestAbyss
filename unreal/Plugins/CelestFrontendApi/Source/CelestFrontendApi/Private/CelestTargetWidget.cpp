@@ -1,5 +1,5 @@
 #include "CelestTargetWidget.h"
-#include "CelestTrainingTarget.h"
+#include "CelestCreature.h"
 #include "CelestUiStyle.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -37,7 +37,7 @@ void UCelestTargetWidget::NativeOnInitialized()
     auto* TextSlot=Overlay->AddChildToOverlay(HealthLabel); TextSlot->SetHorizontalAlignment(HAlign_Center); TextSlot->SetVerticalAlignment(VAlign_Center);
     Refresh();
 }
-void UCelestTargetWidget::BindTarget(ACelestTrainingTarget* Target)
+void UCelestTargetWidget::BindTarget(ACelestCreature* Target)
 {
     if(ObservedTarget.IsValid()) ObservedTarget->Changed.Remove(ChangedHandle);
     ObservedTarget=Target;
@@ -49,10 +49,10 @@ void UCelestTargetWidget::Refresh()
     auto* Target=ObservedTarget.Get();
     SetVisibility(Target?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     if(!Target || !HealthBar) return;
-    NameLabel->SetText(FText::FromString(FString::Printf(TEXT("Trainingsziel %d"),Target->TargetNumber)));
-    HealthBar->SetPercent(Target->Health/ACelestTrainingTarget::MaximumHealth);
+    NameLabel->SetText(FText::FromString(FString::Printf(TEXT("Ziel %d · Level %d"),Target->TargetNumber,Target->Level)));
+    HealthBar->SetPercent(Target->Health/Target->MaxHealth);
     FNumberFormattingOptions Format; Format.SetMaximumFractionalDigits(0); Format.SetRoundingMode(ERoundingMode::ToNegativeInfinity);
-    HealthLabel->SetText(FText::FromString(FText::AsNumber(Target->Health,&Format).ToString()+TEXT(" / ")+FText::AsNumber(ACelestTrainingTarget::MaximumHealth,&Format).ToString()));
+    HealthLabel->SetText(FText::FromString(FText::AsNumber(Target->Health,&Format).ToString()+TEXT(" / ")+FText::AsNumber(Target->MaxHealth,&Format).ToString()));
 }
 void UCelestTargetWidget::NativeDestruct()
 {

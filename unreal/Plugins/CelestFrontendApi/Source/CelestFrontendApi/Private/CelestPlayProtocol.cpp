@@ -1,4 +1,5 @@
 #include "CelestPlayTypes.h"
+#include "CelestInventoryProtocol.h"
 #include "CelestFrontendProtocol.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
@@ -33,24 +34,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
     Parsed.Character = Summary.Characters[0];
     Parsed.State.Level = static_cast<int32>(Level); Parsed.State.Experience = static_cast<int64>(Xp);
     Parsed.State.Skillpoints = static_cast<int32>(Points); Parsed.State.Moral = static_cast<int32>(Moral);
-    if ((*Character)->HasField(TEXT("inventoryState")))
-    {
-        const TSharedPtr<FJsonObject>* Bag; const TArray<TSharedPtr<FJsonValue>> *Entries, *Bindings; double Capacity;
-        if (!(*Character)->TryGetObjectField(TEXT("inventoryState"), Bag)
-            || !Integer(*Bag, TEXT("capacity"), FCelestInventoryState::Capacity, FCelestInventoryState::Capacity, Capacity)
-            || !(*Bag)->TryGetArrayField(TEXT("entries"), Entries) || Entries->Num() > FCelestInventoryState::Capacity
-            || !(*Bag)->TryGetArrayField(TEXT("toolbar"), Bindings) || Bindings->Num() != 10) return false;
-        for (const auto& Value : *Entries)
-        {
-            const TSharedPtr<FJsonObject>* Object; FCelestInventoryEntry Entry; double Slot;
-            if (!Value->TryGetObject(Object) || !(*Object)->TryGetStringField(TEXT("instanceId"), Entry.InstanceId)
-                || !(*Object)->TryGetStringField(TEXT("definitionId"), Entry.DefinitionId)
-                || !Integer(*Object, TEXT("slot"), 0, FCelestInventoryState::Capacity - 1, Slot)) return false;
-            Entry.Slot = static_cast<int32>(Slot); Parsed.State.Inventory.Entries.Add(Entry);
-        }
-        for (int32 Index = 0; Index < 10; ++Index) if (!(*Bindings)[Index]->TryGetString(Parsed.State.Inventory.Toolbar[Index])) return false;
-        if (!Parsed.State.Inventory.IsValid()) return false;
-    }
+    if(!CelestInventoryProtocol::Parse(Root,*Character,Parsed.State.Inventory))return false;
     if ((*Character)->HasField(TEXT("hudProfile")))
     {
         const TSharedPtr<FJsonObject> *Hud, *Fast, *Toolbar;
@@ -95,6 +79,20 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
             || !(*S)->TryGetBoolField(TEXT("learnedLevelKnown"), Skill.bLearnedLevelKnown)) return false;
         Skill.Number = static_cast<int32>(Nr); Skill.MaximumLevel = static_cast<int32>(Max);
         Skill.MinimumCharacterLevel = static_cast<int32>(Min); Skill.FirstPointCost = static_cast<int32>(Cost); Skill.LearnedLevel = static_cast<int32>(Learned);
+        if ((*S)->HasField(TEXT("projectileRanks")))
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Ranks;
+            if(!(*S)->TryGetArrayField(TEXT("projectileRanks"),Ranks) || (Ranks->Num()!=0 && (Ranks->Num()!=Skill.MaximumLevel || (Skill.Number!=36 && Skill.Number!=232)))) return false;
+            for(const auto& V:*Ranks)
+            {
+                const TSharedPtr<FJsonObject>* R; FCelestProjectileRank Rank;
+                if(!V->TryGetObject(R) || !(*R)->TryGetNumberField(TEXT("baseDamage"),Rank.BaseDamage)
+                    || !(*R)->TryGetNumberField(TEXT("mana"),Rank.Mana) || !(*R)->TryGetNumberField(TEXT("castSeconds"),Rank.CastSeconds)
+                    || !(*R)->TryGetNumberField(TEXT("cooldownSeconds"),Rank.CooldownSeconds)) return false;
+                for(double N:{Rank.BaseDamage,Rank.Mana,Rank.CastSeconds,Rank.CooldownSeconds})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
+                Skill.ProjectileRanks.Add(Rank);
+            }
+        }
         if ((*S)->HasField(TEXT("passiveStats")))
         {
             const TArray<TSharedPtr<FJsonValue>>* Columns;
@@ -207,16 +205,7 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
         || State.Position.GetAbsMax() > 1e8 || State.Level < 1 || State.Experience < 0 || State.Experience > 9007199254740991LL || State.Skillpoints < 0) return false;
     auto Root = MakeShared<FJsonObject>(); auto Body = MakeShared<FJsonObject>();
     if (!State.Inventory.IsValid()) return false;
-    auto Bag = MakeShared<FJsonObject>(); TArray<TSharedPtr<FJsonValue>> Entries, Bindings;
-    for (const auto& Entry : State.Inventory.Entries)
-    {
-        auto Object = MakeShared<FJsonObject>(); Object->SetStringField(TEXT("instanceId"), Entry.InstanceId);
-        Object->SetStringField(TEXT("definitionId"), Entry.DefinitionId); Object->SetNumberField(TEXT("slot"), Entry.Slot);
-        Entries.Add(MakeShared<FJsonValueObject>(Object));
-    }
-    for (const auto& Id : State.Inventory.Toolbar) Bindings.Add(MakeShared<FJsonValueString>(Id));
-    Bag->SetNumberField(TEXT("capacity"), FCelestInventoryState::Capacity); Bag->SetArrayField(TEXT("entries"), Entries); Bag->SetArrayField(TEXT("toolbar"), Bindings);
-    Body->SetObjectField(TEXT("inventoryState"), Bag);
+    Body->SetObjectField(TEXT("inventoryState"),CelestInventoryProtocol::Serialize(State.Inventory));
     TArray<TSharedPtr<FJsonValue>> Ranks; TSet<int32> Numbers;
     if (State.LearnedSkills.Num()>512) return false;
     for (const auto& Rank:State.LearnedSkills)

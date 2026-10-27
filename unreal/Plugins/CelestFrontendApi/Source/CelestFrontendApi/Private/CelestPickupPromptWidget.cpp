@@ -21,6 +21,13 @@ void UCelestPickupPromptWidget::NativeTick(const FGeometry& Geometry, float Delt
     Super::NativeTick(Geometry,Delta);
     auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer()); auto* PS = PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
     const auto* Nearby = PC ? PC->FindNearbyPickup() : nullptr;
-    Label->SetText(FText::FromString(Nearby ? (Nearby->bExperienceReward?TEXT("F · Y-Box · 350.000 Erfahrungspunkte"):TEXT("F · X-Box · 500 Skillpunkte")) : TEXT("")));
+    FString Prompt;
+    if(Nearby)
+    {
+        if(!Nearby->DefinitionId.IsEmpty())Prompt=FString::Printf(TEXT("F · %s × %d aufheben"),Nearby->DefinitionId.Contains(TEXT("heal"))?TEXT("Heiltrank"):TEXT("Manatrank"),Nearby->Amount);
+        else Prompt=Nearby->bExperienceReward?TEXT("F · Y-Box · 350.000 Erfahrungspunkte"):TEXT("F · X-Box · 500 Skillpunkte");
+    }
+    else if(PC&&PC->FindNearbyStorage())Prompt=TEXT("F · Persönliches Lager öffnen");
+    Label->SetText(FText::FromString(Prompt));
     Label->SetColorAndOpacity(CelestUi::Ink());
 }

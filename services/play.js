@@ -15,6 +15,7 @@ import { normalizeToolbarSkills } from './toolbarSkills.js';
 import { emptyInventoryState, normalizeInventoryState } from './inventoryState.js';
 import { trackService } from './pendingWork.js';
 import { publicBanReason } from '../security/accountBan.js';
+import { runtimeItemCatalog } from './runtimeItems.js';
 
 const id = value => typeof value === 'string' && /^[a-f\d]{24}$/i.test(value);
 const secret = value => typeof value === 'string' && /^[A-Za-z\d_-]{43}$/.test(value);
@@ -86,7 +87,7 @@ export function createPlayService({ tickets = PlayTicketModel, characters = Char
         document.hudProfile = document.hudProfile ? normalizeHudProfile(document.hudProfile) : defaultHudProfile();
         document.inventoryState = document.inventoryState ? normalizeInventoryState(document.inventoryState, { upgradeLegacy: true }) : emptyInventoryState();
         document.toolbarSkills = normalizeToolbarSkills(document.toolbarSkills ?? [], document.learnedSkills ?? [], document.inventoryState);
-        return { playSessionId, sequence: 0, leaseExpiresAt: expiresAt.toISOString(), character: document, statProfile, skillCatalog };
+        return { playSessionId, sequence: 0, leaseExpiresAt: expiresAt.toISOString(), character: document, statProfile, skillCatalog, itemCatalog: runtimeItemCatalog };
       });
     },
     save: async ({ serverID, characterID, body }) => {

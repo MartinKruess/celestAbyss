@@ -1,0 +1,6 @@
+{
+  "certificateThumbprint": "REPLACE_WITH_40_CHARACTER_CERTIFICATE_THUMBPRINT",
+  "certificateStore": "CurrentUser",
+  "timestampUrl": "http://timestamp.digicert.com",
+  "signToolPath": ""
+}

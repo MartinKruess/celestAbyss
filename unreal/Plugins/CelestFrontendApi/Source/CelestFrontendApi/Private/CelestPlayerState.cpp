@@ -15,6 +15,7 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Mana, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Stamina, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Skills, COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCooldowns, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, bSkillsLoaded, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCatalogCount, COND_OwnerOnly);
 }
@@ -23,7 +24,7 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
     if (!HasAuthority()) return;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
-    Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0;
+    Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0; SkillCooldowns.Reset();
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
     Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
     bCharacterLoaded = true;
@@ -42,7 +43,7 @@ void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
 void ACelestPlayerState::Deactivate()
 {
     if (!HasAuthority()) return;
-    bCharacterLoaded=false;
+    bCharacterLoaded=false; SkillCooldowns.Reset();
     GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
     ForceNetUpdate();
 }
@@ -152,7 +153,12 @@ bool ACelestPlayerState::GrantExperience(int64 Amount)
     if (!CelestStats::AddExperience(Profile,Amount,Level,Xp)) return false;
     FCelestStatsSnapshot Check;
     if (!CelestStats::Calculate(Profile,Level,Sources,Check)) return false;
+    int64 Points=Progress.Skillpoints;
+    for(int32 Reached=Progress.Level+1;Reached<=Level;++Reached)
+    { if(const auto* Award=Profile.SkillPointsOnReach.Find(Reached))Points+=*Award; }
+    if(Points>MAX_int32) return false;
     Progress.Level=Level; Progress.Experience=Xp; Character.Level=Level;
+    Progress.Skillpoints=static_cast<int32>(Points);
     RevealSkills();
     return Recalculate();
 }

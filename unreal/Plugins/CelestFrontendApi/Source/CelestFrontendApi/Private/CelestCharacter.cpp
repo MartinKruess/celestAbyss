@@ -1,13 +1,16 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
+#include "CelestCreature.h"
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
 #include "CelestMagicFlight.h"
+#include "CelestCometStyle.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/AnimMontage.h"
 #include "CelestBreathing.h"
 #include "Materials/MaterialInterface.h"
 #include "TimerManager.h"
@@ -22,8 +25,13 @@ ACelestCharacter::ACelestCharacter()
     ChargeOrb=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MagicChargeOrb")); ChargeOrb->SetupAttachment(GetMesh(),TEXT("hand_r"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OrbMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     if(OrbMesh.Succeeded()) ChargeOrb->SetStaticMesh(OrbMesh.Object);
-    ChargeOrb->SetRelativeLocation(CelestMagic::PalmOffset(0)); ChargeOrb->SetRelativeScale3D(FVector(.16));
-    ChargeOrb->SetCollisionEnabled(ECollisionEnabled::NoCollision); ChargeOrb->SetVisibility(false);
+    ChargeOrb->SetRelativeLocation(CelestMagic::PalmOffset(0)); ChargeOrb->SetRelativeScale3D(FVector(CelestMagic::OrbScale));
+    ChargeOrb->SetCollisionEnabled(ECollisionEnabled::NoCollision);ChargeOrb->SetCastShadow(false);ChargeOrb->SetAffectDistanceFieldLighting(false);
+    ChargeHalo=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MagicChargeHalo"));ChargeHalo->SetupAttachment(ChargeOrb);
+    if(OrbMesh.Succeeded())ChargeHalo->SetStaticMesh(OrbMesh.Object);
+    ChargeHalo->SetRelativeScale3D(FVector(CelestMagic::CometHaloDiameterCm/CelestMagic::OrbDiameterCm));
+    ChargeHalo->SetCollisionEnabled(ECollisionEnabled::NoCollision);ChargeHalo->SetCastShadow(false);ChargeHalo->SetAffectDistanceFieldLighting(false);
+    ChargeOrb->SetVisibility(false,true);
 }
 void ACelestCharacter::BeginPlay()
 {
@@ -35,19 +43,23 @@ void ACelestCharacter::BeginPlay()
     }
     else if(!GetMesh()->GetPostProcessAnimBPClassToBeUsed()->IsChildOf(UCelestBreathingAnimInstance::StaticClass()))
         UE_LOG(LogTemp,Warning,TEXT("[CelestBreathing] Existing post-process graph retained; integrate breathing into that graph for this mesh."));
-    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_EnergyOrb.M_EnergyOrb"),nullptr,LOAD_NoWarn)) ChargeOrb->SetMaterial(0,Material);
+    if(GetNetMode()!=NM_DedicatedServer)
+    {
+    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_AutoAttackCometCore.M_AutoAttackCometCore"),nullptr,LOAD_NoWarn))ChargeOrb->SetMaterial(0,Material);
+    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_AutoAttackCometGlow.M_AutoAttackCometGlow"),nullptr,LOAD_NoWarn))ChargeHalo->SetMaterial(0,Material);
+    }
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); Super::EndPlay(Reason); }
-void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false); }
-void ACelestCharacter::CastUnarmedMagic(ACelestTrainingTarget* Target)
+{ GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
+void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false,true); }
+void ACelestCharacter::CastUnarmedMagic(ACelestCreature* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
 void ACelestCharacter::PreviewWindGesture()
 { if(IsLocallyControlled()) ServerPreviewWindGesture(); }
 void ACelestCharacter::ServerPreviewWindGesture_Implementation()
 {
     const auto* State=GetPlayerState<ACelestPlayerState>();
-    if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || GetWorld()->GetTimeSeconds()<NextMagicAttackTime) return;
+    if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || CastingSkill!=0 || GetWorld()->GetTimeSeconds()<AutoAttack.SkillUntil) return;
     auto* PC=Cast<ACelestPlayerController>(GetController());
     if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling())
     { if(PC) PC->ClientInventoryNotice(TEXT("Fuer die Windvorschau bitte kurz stehen bleiben.")); return; }
@@ -55,7 +67,7 @@ void ACelestCharacter::ServerPreviewWindGesture_Implementation()
     if(!Animation)
     { if(PC) PC->ClientInventoryNotice(TEXT("Der neue Windentwurf ist nicht installiert.")); return; }
     bWantsToRun=false;
-    NextMagicAttackTime=GetWorld()->GetTimeSeconds()+Animation->GetPlayLength();
+    BeginSkillAction(Animation->GetPlayLength());
     MulticastPreviewWindGesture();
 }
 void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
@@ -65,54 +77,103 @@ void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
         if(auto* Instance=GetMesh()->GetAnimInstance())
             Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.02f,.10f);
 }
-bool ACelestCharacter::ValidateMagicTarget(ACelestTrainingTarget* Target) const
+bool ACelestCharacter::ValidateMagicTarget(ACelestCreature* Target) const
 {
-    if(!IsValid(Target) || Target->GetWorld()!=GetWorld() || FVector::DistSquared(GetActorLocation(),Target->GetActorLocation())>500.*500.) return false;
+    if(!IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld() || FVector::DistSquared(GetActorLocation(),Target->GetActorLocation())>FMath::Square(CelestMagic::AttackRange)) return false;
     FHitResult Hit; FCollisionQueryParams Query; Query.AddIgnoredActor(this);
     return !GetWorld()->LineTraceSingleByChannel(Hit,GetActorLocation(),Target->GetActorLocation(),ECC_Visibility,Query) || Hit.GetActor()==Target;
 }
-void ACelestCharacter::ServerCastUnarmedMagic_Implementation(ACelestTrainingTarget* Target)
+void ACelestCharacter::ServerCastUnarmedMagic_Implementation(ACelestCreature* Target)
+{ TryUnarmedMagic(Target,false); }
+void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature* Target)
 {
-    auto* State=GetPlayerState<ACelestPlayerState>(); auto* PC=Cast<ACelestPlayerController>(GetController());
-    if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || !State->Character.ClassKey.Equals(TEXT("herbalist"),ESearchCase::IgnoreCase)) return;
-    if(GetWorld()->GetTimeSeconds()<NextMagicAttackTime) return;
-    if(!ValidateMagicTarget(Target)) { if(PC) PC->ClientInventoryNotice(TEXT("Magiewurf: Ziel braucht freie Sicht und hoechstens 5 Meter Abstand.")); return; }
-    if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()) { if(PC) PC->ClientInventoryNotice(TEXT("Fuer den ersten Wurftest bitte kurz stehen bleiben.")); return; }
-    auto* Animation=LoadObject<UAnimSequence>(nullptr,CelestMagic::AnimationPath(NextMagicVariant));
-    if(!Animation) { if(PC) PC->ClientInventoryNotice(TEXT("Wurfanimation konnte nicht geladen werden.")); return; }
-    CastTarget=Target; bWantsToRun=false;
-    NextMagicAttackTime=GetWorld()->GetTimeSeconds()+FMath::Max(Animation->GetPlayLength()+.1,1./FMath::Max(.1,State->Stats.Get(TEXT("attackSpeed"))));
-    ActiveMagicVariant=NextMagicVariant;
-    MulticastMagicWindup(Target->GetActorLocation(),ActiveMagicVariant);
-    GetWorldTimerManager().SetTimer(ReleaseTimer,this,&ACelestCharacter::ReleaseMagicProjectile,CelestMagic::ReleaseDelay(ActiveMagicVariant),false);
-    UE_LOG(LogTemp,Display,TEXT("[CelestMagic] windup character=%s variant=%d range=%.2fcm releaseDelay=%.3fs hand=%s"),*State->Character.CharacterName,ActiveMagicVariant,FVector::Distance(GetActorLocation(),Target->GetActorLocation()),CelestMagic::ReleaseDelay(ActiveMagicVariant),*CelestMagic::CastingHand(ActiveMagicVariant).ToString());
+    if(AutoAttack.bEnabled) { StopAutoAttack(); return; }
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || !IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld())return;
+    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))
+    { if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Dieser Magie-Autoangriff gilt fuer Herbalist, Ritualist, Luminet und Heiler."));return; }
+    AutoAttack.bEnabled=true;AutoAttackTarget=Target;
+    if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Auto-Attack an (Rechtsklick: aus)."));
 }
-void ACelestCharacter::MulticastMagicWindup_Implementation(FVector Aim,uint8 Variant)
+void ACelestCharacter::ServerUpdateAutoAttackTarget_Implementation(ACelestCreature* Target)
 {
-    FRotator Facing=(Aim-GetActorLocation()).Rotation(); Facing.Pitch=0; Facing.Roll=0; SetActorRotation(Facing);
+    if(!AutoAttack.bEnabled)return;
+    if(!IsValid(Target)||Target->bDead||Target->GetWorld()!=GetWorld()){StopAutoAttack();return;}
+    CancelMagicWindup();AutoAttackTarget=Target;
+}
+void ACelestCharacter::StopAutoAttack()
+{
+    if(!HasAuthority())return;
+    AutoAttack.bEnabled=false;AutoAttackTarget.Reset();CancelMagicWindup();CancelSkillCast();
+}
+void ACelestCharacter::CancelMagicWindup()
+{
+    if(!CastTarget.IsValid() && !GetWorldTimerManager().TimerExists(ReleaseTimer))return;
+    GetWorldTimerManager().ClearTimer(ReleaseTimer);CastTarget.Reset();MulticastCancelMagicWindup();
+}
+void ACelestCharacter::MulticastCancelMagicWindup_Implementation()
+{
+    GetWorldTimerManager().ClearTimer(ChargeTimer);HideCharge();
+    if(AttackMontage)if(auto* Instance=GetMesh()->GetAnimInstance())Instance->Montage_Stop(.06f,AttackMontage);
+    AttackMontage=nullptr;
+}
+void ACelestCharacter::BeginSkillAction(double Duration)
+{
+    if(!HasAuthority()||!FMath::IsFinite(Duration)||Duration<0)return;
+    CancelMagicWindup();AutoAttack.SkillStarted(GetWorld()->GetTimeSeconds(),Duration);
+}
+bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
+    if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
+    const double Now=GetWorld()->GetTimeSeconds();
+    if(!AutoAttack.CanStart(Now)||GetWorldTimerManager().TimerExists(ReleaseTimer))return false;
+    if(!ValidateMagicTarget(Target))
+    { if(!bSilent&&PC)PC->ClientInventoryNotice(TEXT("Auto-Attack: Ziel braucht freie Sicht und hoechstens 10 Meter Abstand."));return false; }
+    if(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())return false;
+    auto* Animation=LoadObject<UAnimSequence>(nullptr,CelestMagic::AnimationPath(NextMagicVariant));
+    if(!Animation)return false;
+    // Preserve the source clips. Runtime attack speed and release share one rate.
+    const float PlayRate=FMath::Max(1.f,Animation->GetPlayLength()/float((1./CelestMagic::AutoAttacksPerSecond)*.9));
+    ActiveMagicReleaseDelay=CelestMagic::ReleaseDelay(NextMagicVariant)/PlayRate;
+    CastTarget=Target;bWantsToRun=false;AutoAttack.Started(Now);ActiveMagicVariant=NextMagicVariant;
+    MulticastMagicWindup(Target->GetActorLocation(),ActiveMagicVariant,PlayRate);
+    GetWorldTimerManager().SetTimer(ReleaseTimer,this,&ACelestCharacter::ReleaseMagicProjectile,ActiveMagicReleaseDelay,false);
+    UE_LOG(LogTemp,Display,TEXT("[CelestAutoAttack] windup variant=%d time=%.4f interval=%.4f rate=%.4f release=%.4f"),ActiveMagicVariant,Now,1./CelestMagic::AutoAttacksPerSecond,PlayRate,ActiveMagicReleaseDelay);
+    return true;
+}
+void ACelestCharacter::MulticastMagicWindup_Implementation(FVector Aim,uint8 Variant,float PlayRate)
+{
+    FRotator Facing=(Aim-GetActorLocation()).Rotation();Facing.Pitch=0;Facing.Roll=0;SetActorRotation(Facing);
     if(auto* Animation=LoadObject<UAnimSequence>(nullptr,CelestMagic::AnimationPath(Variant)))
-        if(auto* Instance=GetMesh()->GetAnimInstance()) Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.06f,.12f);
+        if(auto* Instance=GetMesh()->GetAnimInstance())AttackMontage=Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.04f,.08f,PlayRate);
     ChargeOrb->AttachToComponent(GetMesh(),FAttachmentTransformRules::SnapToTargetNotIncludingScale,CelestMagic::CastingHand(Variant));
     ChargeOrb->SetRelativeLocation(CelestMagic::PalmOffset(Variant));
-    ChargeOrb->SetVisibility(true); GetWorldTimerManager().SetTimer(ChargeTimer,this,&ACelestCharacter::HideCharge,CelestMagic::ReleaseDelay(Variant),false);
+    if(GetNetMode()!=NM_DedicatedServer)if(auto* State=GetPlayerState<ACelestPlayerState>())
+    { const uint8 Style=CelestMagic::CometStyleForClass(State->Character.ClassKey);CelestMagic::ApplyCometStyle(ChargeOrb,Style,TEXT("Core"));CelestMagic::ApplyCometStyle(ChargeHalo,Style,TEXT("Glow")); }
+    ChargeOrb->SetVisibility(true,true);GetWorldTimerManager().SetTimer(ChargeTimer,this,&ACelestCharacter::HideCharge,CelestMagic::ReleaseDelay(Variant)/PlayRate,false);
 }
 void ACelestCharacter::ReleaseMagicProjectile()
 {
+    auto* Target=CastTarget.Get();CastTarget.Reset();
     auto* State=GetPlayerState<ACelestPlayerState>();
-    if(!HasAuthority() || !State || State->Health.Current<=0 || !ValidateMagicTarget(CastTarget.Get()) || GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()) return;
+    if(!HasAuthority() || !State || State->Health.Current<=0 || !ValidateMagicTarget(Target) || GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()) return;
     const double Damage=State->Stats.Get(TEXT("magicalAttack"));
     if(!FMath::IsFinite(Damage) || Damage<=0) return;
     FActorSpawnParameters Params; Params.Owner=this; Params.Instigator=this; Params.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     const FVector Origin=ChargeOrb->GetComponentLocation();
-    FVector Aim=CastTarget->GetActorLocation(),SurfaceNormal=FVector::ZeroVector;
+    FVector Aim=Target->GetActorLocation(),SurfaceNormal=FVector::ZeroVector;
     FHitResult Surface; FCollisionQueryParams Query; Query.AddIgnoredActor(this);
     // Choose one surface point from the character centre, independent of the
     // variant's hand position. End half a centimetre inside sphere contact.
-    if(GetWorld()->LineTraceSingleByChannel(Surface,GetActorLocation(),Aim,ECC_Visibility,Query) && Surface.GetActor()==CastTarget.Get())
+    if(GetWorld()->LineTraceSingleByChannel(Surface,GetActorLocation(),Aim,ECC_Visibility,Query) && Surface.GetActor()==Target)
     { SurfaceNormal=Surface.ImpactNormal; Aim=Surface.ImpactPoint+SurfaceNormal*7.5; }
     if(auto* Projectile=GetWorld()->SpawnActor<ACelestMagicProjectile>(Origin,(Aim-Origin).Rotation(),Params))
     {
-        Projectile->Launch(Aim,Damage,ActiveMagicVariant,SurfaceNormal);
+        Projectile->LaunchHoming(Aim,Target,Damage,CelestMagic::AttackRange,ActiveMagicVariant,SurfaceNormal,CelestMagic::CometStyleForClass(State->Character.ClassKey));
+        // Capture the projectile's original endpoint first, then let the opt-in
+        // target react to the actual release. Homing then follows its new position.
+        if(auto* Training=Cast<ACelestTrainingTarget>(Target))Training->OnProjectileLaunchedFrom(GetActorLocation());
         NextMagicVariant=(ActiveMagicVariant+1)%3;
     }
 }
@@ -133,6 +194,19 @@ void ACelestCharacter::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
+    if(HasAuthority())
+    {
+        if(State->Health.Current<=0)StopAutoAttack();
+        else
+        {
+            if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()){CancelMagicWindup();CancelSkillCast();}
+            if(AutoAttack.bEnabled)
+            {
+                if(!AutoAttackTarget.IsValid() || AutoAttackTarget->bDead)StopAutoAttack();
+                else TryUnarmedMagic(AutoAttackTarget.Get(),true);
+            }
+        }
+    }
     auto* Movement=GetCharacterMovement();
     if(HasAuthority() && State->Stamina.Current<=0 && bWantsToRun) { bWantsToRun=false; ForceNetUpdate(); }
     const bool Running=bWantsToRun && State->Stamina.Current>0 && State->Health.Current>0;

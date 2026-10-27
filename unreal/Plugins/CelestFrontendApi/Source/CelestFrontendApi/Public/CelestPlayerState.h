@@ -22,6 +22,12 @@ public:
     void AdvanceStamina(double Seconds,bool Running,bool Airborne);
     FCelestStatsChanged StatsChanged;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") TArray<FCelestSkillSummary> Skills;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) TArray<FCelestSkillCooldown> SkillCooldowns;
+    double SkillCooldownRemaining(int32 Number,double ServerNow) const
+    {
+        const auto* C=SkillCooldowns.FindByPredicate([=](const auto& V){return V.Number==Number;});
+        return C?FMath::Clamp(C->Until-ServerNow,0.,C->Duration):0.;
+    }
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") bool bSkillsLoaded = false;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") int32 SkillCatalogCount = -1;
     UFUNCTION(BlueprintPure, Category="Celest|Diagnostics") FString CharacterDataReport() const;

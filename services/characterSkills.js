@@ -8,6 +8,7 @@ import { starterTreeMetadata, discoveredSkill } from './skillTree.js';
 import { characterError, classRaces } from './characterPolicy.js';
 import { buildSkillTooltip } from './skillTooltip.js';
 import { buildPassiveStatColumns } from './passiveStats.js';
+import { buildProjectileRanks } from './projectileSkills.js';
 const text = (value, max) => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, max);
 const integer = (n, min = 0) => Number.isSafeInteger(n) && n >= min;
 // Same legacy class/advancement names used by the existing skill-level resolver.
@@ -34,6 +35,7 @@ export function buildCharacterSkills(definitions, classKey, learned = [], race =
     return { number: s.nr, name: text(s.skillName_de || s.skillName_eng, 256), type: text(s.type, 32),
       ...buildSkillTooltip(s,classKey,skillNames), maximumLevel: max,
       passiveStats: buildPassiveStatColumns(s,classKey),
+      projectileRanks: buildProjectileRanks(s,classKey),
       minimumCharacterLevel: minimum ?? -1, firstPointCost: cost ?? -1,
       learnedLevel: ranks.get(s.nr) ?? 0, learnedLevelKnown: true,
       rankCosts: Array.from({ length: max }, (_, i) => skillPointCostAtLevel(s, i + 1, classKey) ?? -1),

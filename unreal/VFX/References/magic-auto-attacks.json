@@ -1,0 +1,98 @@
+{
+  "referenceImage": "magic-auto-attacks.png",
+  "source": "User-provided visual reference, 2026-10-27",
+  "scope": "Ranged magical auto-attacks, shared swirling energy core and short comet tail",
+  "classStyles": {
+    "ritualist": {
+      "imagePosition": "middle",
+      "appearance": "Dark body with silvery-white swirling filaments"
+    },
+    "luminet": {
+      "imagePosition": "right",
+      "appearance": "Light blue-violet body with bright whitish filaments"
+    },
+    "herbalist": {
+      "imagePosition": "left",
+      "appearance": "Green body with yellow-green luminous core and filaments"
+    },
+    "healer": {
+      "imagePosition": null,
+      "appearance": "Additional blue-white variant requested by the user"
+    }
+  },
+  "currentPrototype": {
+    "coreDiameterCm": 6,
+    "haloDiameterCm": 6.5,
+    "totalNominalLengthCm": 8,
+    "speedMetersPerSecond": 11,
+    "attacksPerSecond": 1.1
+  },
+  "reviewStatus": "User accepts current colors, functioning first attacks, corrected green Druid Energy Strike and skill cooldown display as a working version on 2026-10-27.",
+  "userFeedback": {
+    "herbalist": "Recognizably light green",
+    "healer": "Light blue, acceptable as a working version",
+    "ritualist": "Appears too light; a dominant bright core is a possible explanation, not verified",
+    "luminet": "Also light blue; little distinction from the healer at this small size",
+    "tail": "Rather short on all variants, but retained for now"
+  },
+  "futureReuseProposal": {
+    "status": "Implemented as the first executable hotbar projectile skills #36 and #232; visual acceptance pending",
+    "changes": "Reuse shared effect with larger size and slower flight, independently from the retained auto-attack settings",
+    "dark": "Dunkler Impuls #232 for Ritualist/Bloodmage",
+    "lightOrBlueWhite": "Energieschlag #36 for Luminet/Healer and their advancements",
+    "green": "Suggested for Druide/Alchemist Energieschlag #36; Herbalist does not have that skill",
+    "sizeAndSpeed": {
+      "userSuggestedFlightSpeedMetersPerSecond": 8,
+      "userSuggestedCoreDiameterCm": [
+        10,
+        12
+      ],
+      "provisionalFirstComparisonCoreDiameterCm": 12,
+      "status": "Implemented prototype: twelve-centimetre core and eight metres per second; visual acceptance pending",
+      "preserveCurrentAutoAttacks": true
+    }
+  },
+  "animationFeedback": "Existing three alternating gestures are too busy for a simple auto-attack. A calmer summon, throw, brief recovery cycle is a separate future animation task; existing clips were preserved.",
+  "paletteRevision": {
+    "status": "User-accepted working version; structures remain difficult to resolve on small fast projectiles.",
+    "reason": "User reports white dominance on Ritualist, Luminet and Healer; runtime assignments confirmed correct",
+    "ritualist": {
+      "body": [
+        0.004,
+        0.006,
+        0.012
+      ],
+      "highlight": [
+        0.055,
+        0.065,
+        0.085
+      ]
+    },
+    "luminet": {
+      "body": [
+        0.12,
+        0.07,
+        0.55
+      ],
+      "highlight": [
+        0.2,
+        0.11,
+        0.5
+      ]
+    },
+    "healer": {
+      "body": [
+        0.015,
+        0.22,
+        0.65
+      ],
+      "highlight": [
+        0.08,
+        0.26,
+        0.48
+      ]
+    },
+    "herbalist": "unchanged",
+    "scope": "Shared palettes used by both auto-attacks and active projectile skills"
+  }
+}

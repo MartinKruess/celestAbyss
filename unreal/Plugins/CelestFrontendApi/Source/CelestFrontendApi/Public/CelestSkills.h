@@ -25,6 +25,23 @@ struct CELESTFRONTENDAPI_API FCelestPassiveStatColumn
     UPROPERTY() FName SourceAttribute;
     UPROPERTY() TArray<double> Values;
 };
+USTRUCT()
+struct FCelestProjectileRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double BaseDamage=0;
+    UPROPERTY() double Mana=0;
+    UPROPERTY() double CastSeconds=0;
+    UPROPERTY() double CooldownSeconds=0;
+};
+USTRUCT()
+struct FCelestSkillCooldown
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Number=0;
+    UPROPERTY() double Until=0;
+    UPROPERTY() double Duration=0;
+};
 USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestSkillSummary
 {
@@ -36,6 +53,7 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY() FString TooltipCategory;
     UPROPERTY() TArray<FCelestSkillValueColumn> TooltipRows;
     UPROPERTY() TArray<FCelestPassiveStatColumn> PassiveStats;
+    UPROPERTY() TArray<FCelestProjectileRank> ProjectileRanks;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MaximumLevel = 1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MinimumCharacterLevel = -1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 FirstPointCost = -1;

@@ -11,7 +11,7 @@ struct CELESTFRONTENDAPI_API FCelestToolbarSettings
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") int32 Mode = 0;
-    UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") bool bIsLocked = true;
+    UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") bool bIsLocked = false;
 };
 
 USTRUCT()

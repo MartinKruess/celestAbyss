@@ -47,6 +47,7 @@ struct FCelestStatConversion { FName Attribute; FName Target; double Factor = 0;
 struct FCelestStatProfile
 {
     TMap<int32,int64> ExperienceToNext;
+    TMap<int32,int32> SkillPointsOnReach;
     TArray<FCelestStatValue> Base;
     TArray<FCelestStatConversion> Conversions;
     TMap<FName, double> Growth;

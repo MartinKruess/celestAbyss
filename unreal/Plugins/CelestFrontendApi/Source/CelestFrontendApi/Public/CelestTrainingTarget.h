@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "GameFramework/Actor.h"
+#include "CelestCreature.h"
 #include "CelestTrainingTarget.generated.h"
 
 DECLARE_MULTICAST_DELEGATE(FCelestTrainingTargetChanged);
@@ -15,7 +15,7 @@ struct FCelestTrainingHits
 };
 
 UCLASS()
-class CELESTFRONTENDAPI_API ACelestTrainingTarget : public AActor
+class CELESTFRONTENDAPI_API ACelestTrainingTarget : public ACelestCreature
 {
     GENERATED_BODY()
 public:
@@ -26,13 +26,18 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     void SetTargetNumber(int32 Number);
     void SetSelected(bool Value);
-    UPROPERTY(ReplicatedUsing=RefreshAppearance) int32 TargetNumber=1;
+    // Opt-in development fixture. Called after spawn only for training target 2.
+    void ConfigureProjectileMovementTest(bool bSideStep=false);
+    void OnProjectileLaunchedFrom(const FVector& ShooterLocation);
     UPROPERTY(ReplicatedUsing=RefreshAppearance) FCelestTrainingHits Hits;
-    UPROPERTY(ReplicatedUsing=RefreshAppearance) double Health=1000;
     static constexpr double MaximumHealth=1000;
-    FCelestTrainingTargetChanged Changed;
 private:
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileMovementTest=false;
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileSideStep=false;
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) uint8 MovementTestStage=0; // off, ready, away, wait, return
+    FVector TestHome=FVector::ZeroVector,TestStart=FVector::ZeroVector,TestEnd=FVector::ZeroVector;
+    double MovementTestElapsed=0;
+    void AdvanceMovementTest(float Seconds);
     UPROPERTY() TObjectPtr<class UTextRenderComponent> Label;
-    bool bSelected=false;
     UFUNCTION() void RefreshAppearance();
 };

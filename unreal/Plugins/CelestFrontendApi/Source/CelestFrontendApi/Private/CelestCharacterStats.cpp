@@ -43,6 +43,18 @@ bool CelestStats::Parse(const TSharedPtr<FJsonObject>& Json, FCelestStatProfile&
             P.ExperienceToNext.Add(static_cast<int32>(L),static_cast<int64>(Xp));
         }
     }
+    if(Json->HasField(TEXT("skillPointAwards")))
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Awards;
+        if(!Json->TryGetArrayField(TEXT("skillPointAwards"),Awards)||Awards->Num()!=P.MaximumLevel)return false;
+        for(const auto& V:*Awards)
+        {
+            const TSharedPtr<FJsonObject>* O;double L,Points;
+            if(!V->TryGetObject(O)||!Number(*O,TEXT("level"),L)||L<1||L>P.MaximumLevel||FMath::FloorToDouble(L)!=L
+                ||!Number(*O,TEXT("points"),Points)||Points<0||Points>MAX_int32||FMath::FloorToDouble(Points)!=Points||P.SkillPointsOnReach.Contains(static_cast<int32>(L)))return false;
+            P.SkillPointsOnReach.Add(static_cast<int32>(L),static_cast<int32>(Points));
+        }
+    }
     TSet<FName> Keys, Attributes;
     TArray<TSharedPtr<FJsonValue>> Stats = *Values; Stats.Append(*BaseAttributes);
     int32 Index = 0;

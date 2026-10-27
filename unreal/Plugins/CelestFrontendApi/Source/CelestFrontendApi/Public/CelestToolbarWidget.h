@@ -67,6 +67,6 @@ private:
     bool bExperienceHovered = false;
     int32 DockMode = 0;
     // Assignment/drop handlers must check IsEditingLocked(); activation must not.
-    bool bEditingLocked = true;
+    bool bEditingLocked = false;
     bool bSettingsLoaded = false;
 };

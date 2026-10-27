@@ -30,11 +30,12 @@ bool FCelestToolbarTest::RunTest(const FString&)
     if (!First || !Second || !Last || !Extra) return false;
     auto* Lock = Cast<UButton>(UI->GetWidgetFromName(TEXT("ToolbarEditingLock")));
     if (!TestNotNull(TEXT("Toolbar has a clickable editing lock"), Lock)) return false;
-    TestTrue(TEXT("Accidental editing is locked initially"), UI->IsEditingLocked());
+    TestFalse(TEXT("Toolbar editing is unlocked initially"), UI->IsEditingLocked());
     Lock->OnClicked.Broadcast();
-    TestFalse(TEXT("Clicking the lock allows editing"), UI->IsEditingLocked());
+    TestTrue(TEXT("Clicking the lock disables editing"), UI->IsEditingLocked());
     Lock->OnClicked.Broadcast();
-    TestTrue(TEXT("Clicking again locks editing"), UI->IsEditingLocked());
+    TestFalse(TEXT("Clicking again allows editing"), UI->IsEditingLocked());
+    UI->SetEditingLocked(true);
     auto* Mode = Cast<UButton>(UI->GetWidgetFromName(TEXT("ToolbarDockMode")));
     auto* Left = Cast<UBorder>(UI->GetWidgetFromName(TEXT("ToolbarCompanionDock")));
     auto* Right = Cast<UBorder>(UI->GetWidgetFromName(TEXT("ToolbarClassDock")));

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "items": [
+    { "key": "item-x", "name": "Item X", "stackLimit": 1, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0 },
+    { "key": "small-heal-potion", "sourceItemId": "6acc1c7d4826525c70d04b29", "name": "Kleiner Heiltrank", "stackLimit": 500, "minimumLevel": 20, "health": 100, "mana": 0, "cooldownSeconds": 60 },
+    { "key": "small-mana-potion", "sourceItemId": "6acc1c7d4826525c70d04b2f", "name": "Kleiner Manatrank", "stackLimit": 500, "minimumLevel": 20, "health": 0, "mana": 100, "cooldownSeconds": 60 },
+    { "key": "test-small-heal-potion", "sourceItemId": "6acc1c7d4826525c70d04b29", "name": "Kleiner Heiltrank (Test)", "stackLimit": 500, "minimumLevel": 1, "health": 100, "mana": 0, "cooldownSeconds": 60 },
+    { "key": "test-small-mana-potion", "sourceItemId": "6acc1c7d4826525c70d04b2f", "name": "Kleiner Manatrank (Test)", "stackLimit": 500, "minimumLevel": 1, "health": 0, "mana": 100, "cooldownSeconds": 60 }
+  ]
+}

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Login','Selection','Play')][string]$Mode = 'Play',
+    [ValidateSet('Login','Selection','Play')][string]$Mode = 'Selection',
     [string]$ProjectPath = 'E:\CelestAbyss_UE\CelestAbyss\CelestAbyss.uproject',
     [string]$EngineRoot = 'E:\Unreal_Engine_5.8\UE_5.8',
     [string]$AccountFile = '',

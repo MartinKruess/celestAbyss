@@ -3,7 +3,42 @@
 
 namespace CelestMagic
 {
-    constexpr double FlightSpeed=300.;
+    constexpr double FlightSpeed=1100.;
+    constexpr double AttackRange=1000.;
+    constexpr double AutoAttacksPerSecond=1.1;
+    constexpr double SkillRecoverySeconds=.5;
+    constexpr double OrbDiameterCm=6.;
+    constexpr double OrbScale=OrbDiameterCm/100.; // Engine sphere has 100cm diameter; material adds its visual rim.
+    constexpr double CometHaloDiameterCm=6.5;
+    constexpr double CometTailLengthCm=3.;
+    constexpr double CometTailOffsetCm=3.5; // Head front +3, tail tip -5: total 8cm.
+    constexpr double PursuitRangeMultiplier=1.5;
+    inline bool IsMagicAutoAttackClass(const FString& ClassKey)
+    { return ClassKey.Equals(TEXT("herbalist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("ritualist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("luminet"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("healer"),ESearchCase::IgnoreCase); }
+    // Shared projectile family; explicit class palettes from the user's reference.
+    inline uint8 CometStyleForClass(const FString& ClassKey)
+    {
+        if(ClassKey.Equals(TEXT("ritualist"),ESearchCase::IgnoreCase))return 1;
+        if(ClassKey.Equals(TEXT("luminet"),ESearchCase::IgnoreCase))return 2;
+        if(ClassKey.Equals(TEXT("healer"),ESearchCase::IgnoreCase))return 3;
+        return 0;
+    }
+    inline uint8 SkillCometStyle(int32 Number,const FString& ClassKey)
+    {
+        if(Number==232)return 1;
+        if(ClassKey.Equals(TEXT("druid"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Druide"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Alchemist"),ESearchCase::IgnoreCase))return 0;
+        if(ClassKey.Equals(TEXT("Healer"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Priest"),ESearchCase::IgnoreCase))return 3;
+        return 2;
+    }
+    struct FAutoAttackTiming
+    {
+        bool bEnabled=false;
+        double NextStart=0,SkillUntil=0;
+        bool CanStart(double Now) const { return Now>=NextStart && Now>=SkillUntil; }
+        void Started(double Now) { NextStart=Now+1./AutoAttacksPerSecond; }
+        void SkillStarted(double Now,double Duration)
+        { SkillUntil=Now+FMath::Max(0.,Duration)+SkillRecoverySeconds; }
+    };
     inline const TCHAR* AnimationPath(uint8 Variant)
     {
         switch(Variant%3)
@@ -13,7 +48,7 @@ namespace CelestMagic
         default: return TEXT("/Game/Combat/Animations/Wizard/A_Herby_Attack01Anim.A_Herby_Attack01Anim");
         }
     }
-    // Authored clips run at their original speed. Release follows each hand thrust.
+    // Release time in source clips; runtime playback scales it with attack cadence.
     inline float ReleaseDelay(uint8 Variant)
     { return Variant%3==1?20.f/30.f:Variant%3==2?38.f/30.f:17.f/30.f; }
     inline FName CastingHand(uint8 Variant)

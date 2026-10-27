@@ -26,15 +26,16 @@ void UCelestInventoryWidget::NativeOnInitialized()
     SetVisibility(ESlateVisibility::SelfHitTestInvisible);
     auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
     auto* Panel = WidgetTree->ConstructWidget<UBorder>(); Panel->SetBrush(CelestUi::Panel()); Panel->SetPadding(FMargin(16));
-    auto* Anchor = Canvas->AddChildToCanvas(Panel); Anchor->SetAnchors(FAnchors(1,.5f));
+    auto* Anchor = Canvas->AddChildToCanvas(Panel); AnchorSlot=Anchor; Anchor->SetAnchors(FAnchors(1,.5f));
     Anchor->SetAlignment({1,.5f}); Anchor->SetPosition({-32,-24}); Anchor->SetAutoSize(true);
-    auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
+    auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); BodyColumn=Column; Panel->AddChild(Column);
     auto* Header = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,12));
-    auto* Title = WidgetTree->ConstructWidget<UTextBlock>(); Title->SetText(FText::FromString(TEXT("Inventar")));
+    auto* Title = WidgetTree->ConstructWidget<UTextBlock>(); TitleLabel=Title; Title->SetText(FText::FromString(TEXT("Inventar")));
     Title->SetFont(CelestUi::EventFont(18)); Title->SetColorAndOpacity(CelestUi::Ink());
     auto* TitleSlot = Header->AddChildToHorizontalBox(Title); TitleSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); TitleSlot->SetVerticalAlignment(VAlign_Center);
     auto* CloseSize = WidgetTree->ConstructWidget<USizeBox>(); CloseSize->SetWidthOverride(28); CloseSize->SetHeightOverride(28); Header->AddChildToHorizontalBox(CloseSize)->SetVerticalAlignment(VAlign_Center);
     auto* CloseButton = WidgetTree->ConstructWidget<UCelestCloseButton>(UCelestCloseButton::StaticClass(), TEXT("InventoryClose")); CloseSize->AddChild(CloseButton);
+    WindowCloseButton=CloseButton;
     CloseButton->SetToolTipText(FText::FromString(TEXT("Inventar schließen (I)")));
     CloseButton->OnClicked.AddUniqueDynamic(this, &UCelestInventoryWidget::Close);
     auto* ControlRow=WidgetTree->ConstructWidget<UHorizontalBox>();
@@ -80,7 +81,7 @@ void UCelestInventoryWidget::NativeOnInitialized()
     EquipmentButton->OnClicked.AddUniqueDynamic(this,&UCelestInventoryWidget::ToggleEquipment);
     MaterialButton=Action(TEXT("InventoryMaterialFilter"),TEXT("/Game/UI/Icons/T_LucideLayers.T_LucideLayers"),TEXT("Materialien: Nur Crafting-Materialien anzeigen. Erneut klicken: alle Gegenstände."));
     MaterialButton->OnClicked.AddUniqueDynamic(this,&UCelestInventoryWidget::ToggleMaterials);
-    CompactButton=Action(TEXT("InventoryCompact"),TEXT("/Game/UI/Icons/T_LucideArrowUpToLine.T_LucideArrowUpToLine"),TEXT("Aufräumen: Gesamtes Inventar lückenlos nach vorne schieben. Reihenfolge und Schnellleisten bleiben erhalten."));
+    CompactButton=Action(TEXT("InventoryCompact"),TEXT("/Game/UI/Icons/T_LucideArrowUpToLine.T_LucideArrowUpToLine"),TEXT("Aufräumen: Gleiche Items bis zur Stackgrenze zusammenführen und freie Plätze schließen. Schnellleisten folgen dem verbleibenden Stapel."));
     CompactButton->OnClicked.AddUniqueDynamic(this,&UCelestInventoryWidget::CompactInventory);
     auto* Grid = WidgetTree->ConstructWidget<UUniformGridPanel>(UUniformGridPanel::StaticClass(), TEXT("InventoryGrid"));
     Grid->SetSlotPadding(FMargin(3));
@@ -103,6 +104,7 @@ void UCelestInventoryWidget::NativeOnInitialized()
     auto* CountSlot = Footer->AddChildToHorizontalBox(CapacityLabel); CountSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     CountSlot->SetVerticalAlignment(VAlign_Center);
     auto* Currency = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InventoryCurrency"));
+    CurrencyLabel=Currency;
     Currency->SetText(FText::FromString(TEXT("Währung: 0"))); Currency->SetFont(CelestUi::Font());
     Currency->SetColorAndOpacity(CelestUi::Color(TEXT("D8B77D"))); Currency->SetJustification(ETextJustify::Right);
     Footer->AddChildToHorizontalBox(Currency)->SetVerticalAlignment(VAlign_Center);
@@ -124,13 +126,14 @@ void UCelestInventoryWidget::RefreshFooter()
 {
     if (!CapacityLabel) return;
     const bool Ready=State.IsValid() && State->bCharacterLoaded;
+    if(CurrencyLabel)CurrencyLabel->SetText(FText::FromString(FString::Printf(TEXT("Gold: %lld"),Ready?(bStorageMode?State->Progress.Inventory.StorageGold:State->Progress.Inventory.Gold):0LL)));
     CapacityLabel->SetText(FText::FromString(Ready
-        ? FString::Printf(TEXT("%d / %d Plätze"),State->Progress.Inventory.Entries.Num(),FCelestInventoryState::Capacity)
+        ? FString::Printf(TEXT("%d / %d Plätze"),(bStorageMode?State->Progress.Inventory.StorageEntries:State->Progress.Inventory.Entries).Num(),FCelestInventoryState::Capacity)
         : TEXT("— / 64 Plätze")));
     TArray<int32> Visible;
-    if (Ready) Visible=State->Progress.Inventory.VisibleSlots(ActiveCategory,bFiltered);
+    if (Ready) { auto View=State->Progress.Inventory;if(bStorageMode)View.Entries=View.StorageEntries;Visible=View.VisibleSlots(ActiveCategory,bFiltered); }
     for(int32 Index=0;Index<ItemSlots.Num();++Index)
-        ItemSlots[Index]->Configure(-1,Visible.IsValidIndex(Index)?Visible[Index]:-1);
+        ItemSlots[Index]->Configure(bStorageMode?-2:-1,Visible.IsValidIndex(Index)?Visible[Index]:-1);
     auto FilterStyle=[](bool Active)
     {
         auto Style=CelestUi::Button(false);
@@ -143,7 +146,7 @@ void UCelestInventoryWidget::RefreshFooter()
     EquipmentOutline->SetVisibility(bFiltered && ActiveCategory==ECelestItemCategory::Equipment?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
     MaterialOutline->SetVisibility(bFiltered && ActiveCategory==ECelestItemCategory::Material?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
     FCelestInventoryState Packed=Ready?State->Progress.Inventory:FCelestInventoryState();
-    CompactButton->SetIsEnabled(Ready && Packed.Compact());
+    CompactButton->SetIsEnabled(Ready && (bStorageMode?Packed.CompactStorage():Packed.Compact()));
     AllButton->SetIsEnabled(Ready); EquipmentButton->SetIsEnabled(Ready); MaterialButton->SetIsEnabled(Ready);
 }
 void UCelestInventoryWidget::ShowAll()
@@ -162,9 +165,19 @@ void UCelestInventoryWidget::ToggleMaterials()
 }
 void UCelestInventoryWidget::CompactInventory()
 {
-    if (auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ServerCompactInventory();
+    if (auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())) { if(bStorageMode)PC->ServerCompactStorage();else PC->ServerCompactInventory(); }
 }
 void UCelestInventoryWidget::Close()
 {
-    if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ToggleInventory();
+    if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) {if(bStorageMode)PC->CloseStorage();else PC->ToggleInventory();}
+}
+
+void UCelestInventoryWidget::SetStorageMode()
+{
+    bStorageMode=true;
+    if(TitleLabel)TitleLabel->SetText(FText::FromString(TEXT("Lager")));
+    if(WindowCloseButton)WindowCloseButton->SetToolTipText(FText::FromString(TEXT("Lager schließen")));
+    if(CompactButton)CompactButton->SetToolTipText(FText::FromString(TEXT("Lager aufräumen: Gleiche Items bis zur Stackgrenze zusammenführen und freie Plätze schließen.")));
+    if(AnchorSlot){AnchorSlot->SetAnchors(FAnchors(0,.5f));AnchorSlot->SetAlignment({0,.5f});AnchorSlot->SetPosition({32,-24});}
+    RefreshFooter();
 }

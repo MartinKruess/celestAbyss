@@ -22,10 +22,12 @@ bool ACelestWorldPickup::Claim()
 }
 
 void ACelestWorldPickup::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
-{ Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestWorldPickup,bExperienceReward); }
+{ Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestWorldPickup,bExperienceReward);DOREPLIFETIME(ACelestWorldPickup,DefinitionId);DOREPLIFETIME(ACelestWorldPickup,Amount);DOREPLIFETIME(ACelestWorldPickup,OwnerCharacterId); }
+void ACelestWorldPickup::SetItem(const FString& Key,const FString& CharacterId,int32 Count)
+{if(HasAuthority()&&!Key.IsEmpty()&&Count>=1&&Count<=1000000){DefinitionId=Key;OwnerCharacterId=CharacterId;Amount=Count;RefreshAppearance();ForceNetUpdate();}}
 void ACelestWorldPickup::SetExperienceReward(bool Value)
 { if (HasAuthority()) { bExperienceReward=Value; RefreshAppearance(); ForceNetUpdate(); } }
 void ACelestWorldPickup::RefreshAppearance()
 {
-    if (RewardLabel) { RewardLabel->SetText(FText::FromString(bExperienceReward?TEXT("Y"):TEXT("X"))); RewardLabel->SetTextRenderColor(bExperienceReward?FColor(80,230,196):FColor(245,195,90)); }
+    if (RewardLabel) { RewardLabel->SetText(FText::FromString(!DefinitionId.IsEmpty()?FString::Printf(TEXT("%s × %d"),DefinitionId.Contains(TEXT("heal"))?TEXT("Heiltrank"):TEXT("Manatrank"),Amount):(bExperienceReward?TEXT("Y"):TEXT("X")))); RewardLabel->SetTextRenderColor(!DefinitionId.IsEmpty()?(DefinitionId.Contains(TEXT("heal"))?FColor(230,80,100):FColor(80,150,255)):(bExperienceReward?FColor(80,230,196):FColor(245,195,90))); }
 }

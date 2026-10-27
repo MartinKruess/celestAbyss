@@ -30,6 +30,12 @@ def tick(delta):
         if mode == 'Login':
             stop('Normal login screen ready.')
             return
+        if flow.get_step() == unreal.CelestFrontendStep.PLAYING:
+            stop('An active character is already in the world; use the game menu to return safely.', True)
+            return
+        if flow.get_step() == unreal.CelestFrontendStep.CHARACTERS:
+            phase = 'roster'
+            return
         try:
             account = json.loads(Path(account_file).read_text(encoding='utf-8-sig'))
             action = unreal.get_default_object(unreal.CelestFrontendApiAsyncAction).call_method(
@@ -60,4 +66,5 @@ def tick(delta):
         stop('Dedicated Server admitted the test character; gameplay ready.')
 
 unreal._celest_dev_entry_tick = unreal.register_slate_post_tick_callback(tick)
-unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_begin_play()
+if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world() is None:
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_begin_play()

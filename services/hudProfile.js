@@ -1,6 +1,6 @@
 import { characterError } from './characterPolicy.js';
 
-export const defaultHudProfile = () => ({ fastSettings: { toolbar: { mode: 0, isLocked: true } }, settings: {} });
+export const defaultHudProfile = () => ({ fastSettings: { toolbar: { mode: 0, isLocked: false } }, settings: {} });
 
 // Only implemented settings are accepted. Chat/map and layout settings can be added
 // independently without turning the profile into an arbitrary document write.

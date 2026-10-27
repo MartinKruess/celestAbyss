@@ -9,22 +9,58 @@
 
 ACelestTrainingTarget::ACelestTrainingTarget()
 {
-    bReplicates=true; SetReplicateMovement(true); SetCanBeDamaged(true);
-    PrimaryActorTick.bCanEverTick=true;
-    auto* Mesh=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("TrainingCube")); SetRootComponent(Mesh);
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
-    if(Cube.Succeeded()) Mesh->SetStaticMesh(Cube.Object);
-    Mesh->SetCollisionProfileName(TEXT("BlockAll"));
-    Label=CreateDefaultSubobject<UTextRenderComponent>(TEXT("TrainingReadout")); Label->SetupAttachment(Mesh);
-    Label->SetRelativeLocation({0,0,150}); Label->SetWorldSize(18);
-    Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
-    RefreshAppearance();
+    Health=MaximumHealth;MaxHealth=MaximumHealth;
+    if(auto* Root=GetRootComponent())Root->SetMobility(EComponentMobility::Movable);
+    Label=CreatureLabel;RefreshAppearance();
 }
 void ACelestTrainingTarget::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-    DOREPLIFETIME(ACelestTrainingTarget,TargetNumber); DOREPLIFETIME(ACelestTrainingTarget,Hits);
-    DOREPLIFETIME(ACelestTrainingTarget,Health);
+    DOREPLIFETIME(ACelestTrainingTarget,Hits);
+    DOREPLIFETIME(ACelestTrainingTarget,bProjectileMovementTest);
+    DOREPLIFETIME(ACelestTrainingTarget,bProjectileSideStep);
+    DOREPLIFETIME(ACelestTrainingTarget,MovementTestStage);
+}
+void ACelestTrainingTarget::ConfigureProjectileMovementTest(bool bSideStep)
+{
+    if(!HasAuthority())return;
+    bProjectileMovementTest=true;bProjectileSideStep=bSideStep;MovementTestStage=1;
+    TestHome=GetActorLocation();MovementTestElapsed=0;
+    if(auto* Root=GetRootComponent())Root->SetMobility(EComponentMobility::Movable);
+    SetReplicateMovement(true);SetNetUpdateFrequency(60);SetActorTickEnabled(true);
+    RefreshAppearance();ForceNetUpdate();
+}
+void ACelestTrainingTarget::OnProjectileLaunchedFrom(const FVector& ShooterLocation)
+{
+    if(!HasAuthority()||!bProjectileMovementTest||MovementTestStage!=1||ShooterLocation.ContainsNaN())return;
+    FVector Direction=(GetActorLocation()-ShooterLocation).GetSafeNormal2D();
+    if(Direction.IsNearlyZero())return;
+    if(bProjectileSideStep)Direction=FVector::CrossProduct(FVector::UpVector,Direction).GetSafeNormal();
+    TestStart=GetActorLocation();TestEnd=TestStart+Direction*200.;MovementTestElapsed=0;MovementTestStage=2;
+    RefreshAppearance();ForceNetUpdate();
+    UE_LOG(LogTemp,Display,TEXT("[CelestMovingTarget] target=%d mode=%s start=%s end=%s distance=200cm duration=0.5s"),TargetNumber,bProjectileSideStep?TEXT("side"):TEXT("retreat"),*TestStart.ToString(),*TestEnd.ToString());
+}
+void ACelestTrainingTarget::AdvanceMovementTest(float Seconds)
+{
+    if(!HasAuthority()||!bProjectileMovementTest||MovementTestStage<2||!FMath::IsFinite(Seconds)||Seconds<=0)return;
+    MovementTestElapsed+=Seconds;
+    if(MovementTestStage==3)
+    {
+        if(MovementTestElapsed<2.)return;
+        TestStart=GetActorLocation();TestEnd=TestHome;MovementTestElapsed=0;MovementTestStage=4;
+        RefreshAppearance();ForceNetUpdate();return;
+    }
+    const double Alpha=FMath::Clamp(MovementTestElapsed/.5,0.,1.);
+    // This is a scripted hit-test fixture, not creature locomotion. A movement
+    // sweep can stop immediately on the floor at its starting contact. Move the
+    // fixture directly; its blocking collision still receives projectile sweeps.
+    SetActorLocation(FMath::Lerp(TestStart,TestEnd,Alpha),false);
+    if(Alpha>=1.)
+    {
+        MovementTestStage=MovementTestStage==2?3:1;MovementTestElapsed=0;
+        UE_LOG(LogTemp,Display,TEXT("[CelestMovingTarget] target=%d phase=%s position=%s"),TargetNumber,MovementTestStage==1?TEXT("ready"):TEXT("retreated"),*GetActorLocation().ToString());
+        RefreshAppearance();ForceNetUpdate();
+    }
 }
 void ACelestTrainingTarget::SetTargetNumber(int32 Number)
 { if(HasAuthority()) { TargetNumber=Number; RefreshAppearance(); ForceNetUpdate(); } }
@@ -42,13 +78,15 @@ float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const&, ACont
 void ACelestTrainingTarget::RefreshAppearance()
 {
     if(!Label) return;
-    Label->SetText(FText::FromString(FString::Printf(TEXT("%sTRAININGSZIEL %d - UNZERSTOERBAR\nTreffer: %d | Letzter Schaden: %.0f\nGesamtschaden: %.0f\nT: Einzel | G: Flaeche (3,5 m)"),bSelected?TEXT("> "):TEXT(""),TargetNumber,Hits.Count,Hits.LastDamage,Hits.TotalDamage)));
+    const FString TestInfo=bProjectileMovementTest?FString::Printf(TEXT("\nProjektiltest: 2 m %s | %s"),bProjectileSideStep?TEXT("seitlich"):TEXT("rueckwaerts"),MovementTestStage==1?TEXT("bereit"):MovementTestStage==2?TEXT("weicht aus"):MovementTestStage==3?TEXT("wartet"):TEXT("setzt zurueck")):FString();
+    Label->SetText(FText::FromString(FString::Printf(TEXT("%sTRAININGSZIEL %d - UNZERSTOERBAR\nTreffer: %d | Letzter Schaden: %.0f\nGesamtschaden: %.0f\nT: Einzel | G: Flaeche (3,5 m)%s"),bSelected?TEXT("> "):TEXT(""),TargetNumber,Hits.Count,Hits.LastDamage,Hits.TotalDamage,*TestInfo)));
     Label->SetTextRenderColor(bSelected?FColor(255,210,100):FColor(100,220,255));
     Changed.Broadcast();
 }
 void ACelestTrainingTarget::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    AdvanceMovementTest(Seconds);
     if(GetNetMode()==NM_DedicatedServer) return;
     if(bSelected)
     {
@@ -62,4 +100,4 @@ void ACelestTrainingTarget::Tick(float Seconds)
     }
 }
 void ACelestTrainingTarget::BeginPlay()
-{ Super::BeginPlay(); if(GetNetMode()==NM_DedicatedServer) SetActorTickEnabled(false); }
+{ Super::BeginPlay(); if(GetNetMode()==NM_DedicatedServer) SetActorTickEnabled(bProjectileMovementTest); }

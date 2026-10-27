@@ -1,4 +1,12 @@
 import mongoose, { Schema } from 'mongoose';
+import { runtimeItemCatalog } from '../services/runtimeItems.js';
+
+const runtimeEntrySchema = new Schema({
+    instanceId: { type: String, required: true },
+    definitionId: { type: String, enum: runtimeItemCatalog.map(item => item.key), required: true },
+    slot: { type: Number, min: 0, max: 63, required: true },
+    amount: { type: Number, min: 1, max: 1000000, default: undefined },
+}, { _id: false });
 
 const string = {
     type: String,
@@ -11,7 +19,7 @@ const number = {
 
 const toolbarSettingsSchema = new Schema({
     mode: { type: Number, min: 0, max: 3, default: 0 },
-    isLocked: { type: Boolean, default: true },
+    isLocked: { type: Boolean, default: false },
 }, { _id: false });
 const hudProfileSchema = new Schema({
     fastSettings: { type: new Schema({
@@ -87,11 +95,11 @@ const characterSchema = mongoose.Schema({
     // New server-authoritative runtime bag. Legacy inventory references remain intact.
     inventoryState: { type: new Schema({
         capacity: { type: Number, default: 64, min: 64, max: 64 },
-        entries: { type: [new Schema({
-            instanceId: { type: String, required: true },
-            definitionId: { type: String, enum: ['item-x'], required: true },
-            slot: { type: Number, min: 0, max: 63, required: true },
-        }, { _id: false })], default: () => [] },
+        entries: { type: [runtimeEntrySchema], default: () => [] },
+        storageEntries: { type: [runtimeEntrySchema], default: undefined },
+        gold: { type: Number, min: 0, default: undefined },
+        storageGold: { type: Number, min: 0, default: undefined },
+        cooldowns: { type: [new Schema({definitionId:{type:String,required:true},untilUtc:{type:Number,min:0,required:true}}, {_id:false})], default: undefined },
         toolbar: { type: [String], default: () => Array(10).fill('') },
     }, { _id: false }), default: () => ({}) },
     currentHealth: { type: Number, min: 0 },

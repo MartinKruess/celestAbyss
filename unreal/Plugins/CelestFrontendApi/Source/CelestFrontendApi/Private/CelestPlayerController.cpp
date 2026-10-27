@@ -1,11 +1,12 @@
 #include "CelestPlayerController.h"
 #include "CelestCharacter.h"
-#include "CelestTrainingTarget.h"
+#include "CelestCreature.h"
 #include "CelestTargetWidget.h"
 #include "Engine/DamageEvents.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/GameStateBase.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestGameMode.h"
 #include "CelestFrontendWidget.h"
@@ -14,6 +15,9 @@
 #include "CelestSkillsWidget.h"
 #include "CelestToolbarWidget.h"
 #include "CelestInventoryWidget.h"
+#include "CelestStorageWidget.h"
+#include "CelestQuantityWidget.h"
+#include "CelestStorageAccess.h"
 #include "CelestWorldPickup.h"
 #include "CelestPickupPromptWidget.h"
 #include "EngineUtils.h"
@@ -51,16 +55,23 @@ void ACelestPlayerController::SetupInputComponent()
     InputComponent->BindAction(TEXT("CelestMenu"), IE_Pressed, this, &ACelestPlayerController::ToggleMenu);
     InputComponent->BindAction(TEXT("Characterstats"), IE_Pressed, this, &ACelestPlayerController::ToggleCharacterStats);
     InputComponent->BindAction(TEXT("Skilltree"), IE_Pressed, this, &ACelestPlayerController::ToggleSkills);
-    InputComponent->BindAction(TEXT("CelestDataReport"), IE_Pressed, this, &ACelestPlayerController::PrintCharacterData);
+    // F6 now belongs to the item row; diagnostics use Ctrl+F6.
+    InputComponent->BindKey(FInputChord(EKeys::F6,false,true,false,false),IE_Pressed,this,&ACelestPlayerController::PrintCharacterData);
     InputComponent->BindKey(EKeys::LeftAlt, IE_Pressed, this, &ACelestPlayerController::ToggleMouseControl);
     InputComponent->BindKey(EKeys::RightAlt, IE_Pressed, this, &ACelestPlayerController::ToggleMouseControl);
     InputComponent->BindKey(EKeys::LeftMouseButton,IE_Pressed,this,&ACelestPlayerController::SelectTrainingTarget);
     InputComponent->BindKey(EKeys::Tab,IE_Pressed,this,&ACelestPlayerController::CycleTrainingTarget);
+    InputComponent->BindKey(EKeys::RightMouseButton,IE_Pressed,this,&ACelestPlayerController::ToggleAutoAttack);
     InputComponent->BindKey(EKeys::T,IE_Pressed,this,&ACelestPlayerController::TrainingSingleAttack);
     InputComponent->BindKey(EKeys::G,IE_Pressed,this,&ACelestPlayerController::TrainingAreaAttack);
-    InputComponent->BindKey(EKeys::One,IE_Pressed,this,&ACelestPlayerController::PreviewWindGesture);
+    const FKey SkillKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine,EKeys::Zero};
+    for(int32 I=0;I<10;++I){FInputKeyBinding Binding(FInputChord(SkillKeys[I]),IE_Pressed);Binding.KeyDelegate.GetDelegateForManualSet().BindUObject(this,&ACelestPlayerController::ActivateSkillSlot,I);InputComponent->KeyBindings.Add(Binding);}
+    InputComponent->BindKey(FInputChord(EKeys::One,false,true,false,false),IE_Pressed,this,&ACelestPlayerController::PreviewWindGesture);
     InputComponent->BindKey(EKeys::I, IE_Pressed, this, &ACelestPlayerController::ToggleInventory);
     InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ACelestPlayerController::InteractPickup);
+    const FKey ItemKeys[]={EKeys::F1,EKeys::F2,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10};
+    for(int32 I=0;I<10;++I){FInputKeyBinding Binding(FInputChord(ItemKeys[I]),IE_Pressed);Binding.KeyDelegate.GetDelegateForManualSet().BindUObject(this,&ACelestPlayerController::ActivateItemSlot,I);InputComponent->KeyBindings.Add(Binding);}
+
     InputComponent->BindKey(EKeys::LeftShift,IE_Pressed,this,&ACelestPlayerController::StartRunning);
     InputComponent->BindKey(EKeys::LeftShift,IE_Released,this,&ACelestPlayerController::StopRunning);
     InputComponent->BindKey(EKeys::MouseScrollUp,IE_Pressed,this,&ACelestPlayerController::ZoomCameraIn);
@@ -75,6 +86,17 @@ void ACelestPlayerController::PreviewWindGesture()
 }
 void ACelestPlayerController::StopRunning()
 { if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->SetRunning(false); }
+void ACelestPlayerController::ActivateSkillSlot(int32 Index)
+{ if(IsTrainingInputAllowed())RequestActivateSkill(1,Index); }
+void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if(!State || !State->bCharacterLoaded || (GameMenu&&GameMenu->IsInViewport()) || QuantityWindow)return;
+    const auto* Binding=State->Progress.ToolbarSkills.FindByPredicate([=](const auto& B){return B.Bar==Bar&&B.Index==Index;});
+    const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
+    if(Binding&&State->SkillCooldownRemaining(Binding->Number,Now)>0)return;
+    if(auto* CharacterPawn=Cast<ACelestCharacter>(GetPawn()))CharacterPawn->ServerCastToolbarSkill(Bar,Index,ResolveTrainingTarget());
+}
 void ACelestPlayerController::ZoomCameraIn() { ZoomCamera(-1); }
 void ACelestPlayerController::ZoomCameraOut() { ZoomCamera(1); }
 void ACelestPlayerController::ZoomCamera(float Direction)
@@ -97,7 +119,7 @@ void ACelestPlayerController::Destroyed()
 void ACelestPlayerController::ServerSubmitAdmission_Implementation(const FString& Ticket)
 { if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->Admit(this, Ticket); }
 void ACelestPlayerController::ServerSaveAndLeave_Implementation(bool bLogout, bool bQuit)
-{ if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->SaveAndLeave(this, bLogout, bQuit); }
+{ if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->StopAutoAttack(); if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->SaveAndLeave(this, bLogout, bQuit); }
 void ACelestPlayerController::ServerSetToolbarSettings_Implementation(int32 Mode, bool bIsLocked)
 {
     if (Mode < 0 || Mode > 3) return;
@@ -135,6 +157,7 @@ void ACelestPlayerController::InteractPickup()
     auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
     if (auto* Item=FindNearbyPickup()) ServerPickupItem(Item);
+    else if(auto* Storage=FindNearbyStorage())ServerOpenStorage(Storage);
 }
 bool ACelestPlayerController::RequestToolbarItem(const FString& Id, int32 Bar, int32 Index)
 {
@@ -210,7 +233,7 @@ void ACelestPlayerController::ToggleMenu()
     if (!GameMenu) GameMenu = CreateWidget<UCelestGameMenu>(this);
     if (CharacterWindow) CharacterWindow->RemoveFromParent();
     if (SkillsWindow) SkillsWindow->RemoveFromParent();
-    if (InventoryWindow) InventoryWindow->RemoveFromParent();
+    CloseInventoryWindows();
     if (GameMenu->IsInViewport() && Flow->GetStep() != ECelestFrontendStep::Saving)
     { GameMenu->RemoveFromParent(); }
     else { GameMenu->AddToViewport(); }
@@ -269,7 +292,7 @@ void ACelestPlayerController::ToggleSkills()
     if (SkillsWindow->IsInViewport())
     { SkillsWindow->RemoveFromParent(); }
     else
-    { if (InventoryWindow) InventoryWindow->RemoveFromParent(); SkillsWindow->AddToViewport(5); SkillsWindow->BindState(GetPlayerState<ACelestPlayerState>()); }
+    { CloseInventoryWindows(); SkillsWindow->AddToViewport(5); SkillsWindow->BindState(GetPlayerState<ACelestPlayerState>()); }
     ApplyGameInputMode();
 }
 void ACelestPlayerController::ToggleInventory()
@@ -278,7 +301,7 @@ void ACelestPlayerController::ToggleInventory()
     if (!bEnteredGame || !Flow || Flow->GetStep() != ECelestFrontendStep::Playing) return;
     if (!InventoryWindow) InventoryWindow = CreateWidget<UCelestInventoryWidget>(this);
     if (GameMenu) GameMenu->RemoveFromParent();
-    if (InventoryWindow->IsInViewport()) InventoryWindow->RemoveFromParent();
+    if (InventoryWindow->IsInViewport()) CloseInventoryWindows();
     else InventoryWindow->AddToViewport(5);
     ApplyGameInputMode();
 }
@@ -291,7 +314,9 @@ void ACelestPlayerController::ToggleMouseControl()
 void ACelestPlayerController::ApplyGameInputMode()
 {
     UUserWidget* Window = nullptr;
-    if (GameMenu && GameMenu->IsInViewport()) Window = GameMenu;
+    if (QuantityWindow && QuantityWindow->IsInViewport()) Window = QuantityWindow;
+    else if (GameMenu && GameMenu->IsInViewport()) Window = GameMenu;
+    else if (StorageWindow && StorageWindow->IsInViewport()) Window = StorageWindow;
     else if (CharacterWindow && CharacterWindow->IsInViewport()) Window = CharacterWindow;
     else if (SkillsWindow && SkillsWindow->IsInViewport()) Window = SkillsWindow;
     else if (InventoryWindow && InventoryWindow->IsInViewport()) Window = InventoryWindow;
@@ -361,7 +386,7 @@ bool ACelestPlayerController::IsTrainingInputAllowed() const
 {
     return bEnteredGame && GetPawn() && !(GameMenu && GameMenu->IsInViewport())
         && !(CharacterWindow && CharacterWindow->IsInViewport()) && !(SkillsWindow && SkillsWindow->IsInViewport())
-        && !(InventoryWindow && InventoryWindow->IsInViewport());
+        && !(InventoryWindow && InventoryWindow->IsInViewport()) && !(StorageWindow && StorageWindow->IsInViewport()) && !(QuantityWindow && QuantityWindow->IsInViewport());
 }
 void ACelestPlayerController::SelectTrainingTarget()
 {
@@ -374,35 +399,37 @@ void ACelestPlayerController::SelectTrainingTarget()
         FCollisionQueryParams Query; Query.AddIgnoredActor(GetPawn());
         GetWorld()->LineTraceSingleByChannel(Hit,Start,Start+Direction.Vector()*2000,ECC_Visibility,Query);
     }
-    auto* Selected=Cast<ACelestTrainingTarget>(Hit.GetActor());
+    auto* Selected=Cast<ACelestCreature>(Hit.GetActor());
+    if(Selected && Selected->bDead) Selected=nullptr;
     if(Selected && FVector::DistSquared(GetPawn()->GetActorLocation(),Selected->GetActorLocation())>FMath::Square(2000.)) return;
     SetTrainingTarget(Selected);
 }
-void ACelestPlayerController::SetTrainingTarget(ACelestTrainingTarget* Selected)
+void ACelestPlayerController::SetTrainingTarget(ACelestCreature* Selected)
 {
     if(TrainingTarget.IsValid()) TrainingTarget->SetSelected(false);
+    if(TrainingTarget.Get()!=Selected)if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->ServerUpdateAutoAttackTarget(Selected);
     TrainingTarget=Selected;
     if(Selected) Selected->SetSelected(true);
     if(TargetHUD) TargetHUD->BindTarget(Selected);
     UE_LOG(LogTemp,Display,TEXT("[CelestTarget] selected=%d"),Selected?Selected->TargetNumber:0);
 }
-ACelestTrainingTarget* ACelestPlayerController::GetSelectedTrainingTarget() const
+ACelestCreature* ACelestPlayerController::GetSelectedTrainingTarget() const
 { return TrainingTarget.Get(); }
 void ACelestPlayerController::CycleTrainingTarget()
 {
     if(!IsTrainingInputAllowed()) return;
-    TArray<ACelestTrainingTarget*> Candidates;
+    TArray<ACelestCreature*> Candidates;
     FVector View; FRotator Facing; GetPlayerViewPoint(View,Facing);
-    for(TActorIterator<ACelestTrainingTarget> It(GetWorld());It;++It)
+    for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)
     {
-        if(FVector::DistSquared(GetPawn()->GetActorLocation(),It->GetActorLocation())>FMath::Square(2000.) || FVector::DotProduct((It->GetActorLocation()-View).GetSafeNormal(),Facing.Vector())<=0) continue;
+        if(It->bDead || FVector::DistSquared(GetPawn()->GetActorLocation(),It->GetActorLocation())>FMath::Square(2000.) || FVector::DotProduct((It->GetActorLocation()-View).GetSafeNormal(),Facing.Vector())<=0) continue;
         FVector2D Screen; if(!ProjectWorldLocationToScreen(It->GetActorLocation(),Screen)) continue;
         int32 Width,Height; GetViewportSize(Width,Height); if(Screen.X<0 || Screen.Y<0 || Screen.X>Width || Screen.Y>Height) continue;
         FHitResult Hit; FCollisionQueryParams Query; Query.AddIgnoredActor(GetPawn());
         if(GetWorld()->LineTraceSingleByChannel(Hit,View,It->GetActorLocation(),ECC_Visibility,Query) && Hit.GetActor()!=*It) continue;
         Candidates.Add(*It);
     }
-    Candidates.Sort([](const ACelestTrainingTarget& A,const ACelestTrainingTarget& B){ return A.TargetNumber<B.TargetNumber; });
+    Candidates.Sort([](const ACelestCreature& A,const ACelestCreature& B){ return A.TargetNumber<B.TargetNumber; });
     if(Candidates.IsEmpty()) { SetTrainingTarget(nullptr); return; }
     const int32 Current=Candidates.IndexOfByKey(TrainingTarget.Get());
     if(Current!=INDEX_NONE) { SetTrainingTarget(Candidates[(Current+1)%Candidates.Num()]); return; }
@@ -410,11 +437,16 @@ void ACelestPlayerController::CycleTrainingTarget()
     for(auto* Candidate:Candidates) if(FVector::DistSquared(GetPawn()->GetActorLocation(),Candidate->GetActorLocation())<FVector::DistSquared(GetPawn()->GetActorLocation(),Nearest->GetActorLocation())) Nearest=Candidate;
     SetTrainingTarget(Nearest);
 }
-ACelestTrainingTarget* ACelestPlayerController::ResolveTrainingTarget()
+ACelestCreature* ACelestPlayerController::ResolveTrainingTarget()
 {
     if(TrainingTarget.IsValid()) return TrainingTarget.Get();
     ClientInventoryNotice(TEXT("Bitte zuerst ein Ziel anklicken oder mit Tab auswaehlen (Alt: Maus)."));
     return nullptr;
+}
+void ACelestPlayerController::ToggleAutoAttack()
+{
+    if(!IsTrainingInputAllowed())return;
+    if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->ServerToggleAutoAttack(TrainingTarget.Get());
 }
 void ACelestPlayerController::TrainingSingleAttack()
 {
@@ -422,24 +454,24 @@ void ACelestPlayerController::TrainingSingleAttack()
     if(auto* Target=ResolveTrainingTarget())
     {
         const auto* State=GetPlayerState<ACelestPlayerState>();
-        if(State && State->Character.ClassKey.Equals(TEXT("herbalist"),ESearchCase::IgnoreCase))
+        if(State && CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))
         { if(auto* Caster=Cast<ACelestCharacter>(GetPawn())) Caster->CastUnarmedMagic(Target); }
         else ServerTrainingAttack(Target,false);
     }
 }
 void ACelestPlayerController::TrainingAreaAttack()
 { if(IsTrainingInputAllowed()) if(auto* Target=ResolveTrainingTarget()) ServerTrainingAttack(Target,true); }
-void ACelestPlayerController::ServerTrainingAttack_Implementation(ACelestTrainingTarget* Target,bool bArea)
+void ACelestPlayerController::ServerTrainingAttack_Implementation(ACelestCreature* Target,bool bArea)
 {
     // Development fixtures only; never accept client-provided damage, range or position.
-    if(!FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")) || !IsValid(Target) || !GetPawn())
+    if(!FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")) || !IsValid(Target) || Target->bDead || !GetPawn())
     { UE_LOG(LogTemp,Warning,TEXT("[CelestTrainingAttack] rejected: missing test mode, target or pawn")); return; }
     auto* State=GetPlayerState<ACelestPlayerState>();
     if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || GetWorld()->GetTimeSeconds()<NextTrainingAttackTime)
     { UE_LOG(LogTemp,Warning,TEXT("[CelestTrainingAttack] rejected: character unavailable or cooldown")); return; }
     if(FVector::DistSquared(GetPawn()->GetActorLocation(),Target->GetActorLocation())>FMath::Square(1200.))
     { UE_LOG(LogTemp,Warning,TEXT("[CelestTrainingAttack] rejected: out of range")); return; }
-    auto ClearLine=[this](const FVector& Start,ACelestTrainingTarget* End,AActor* Ignore)
+    auto ClearLine=[this](const FVector& Start,ACelestCreature* End,AActor* Ignore)
     {
         FHitResult Hit; FCollisionQueryParams Query; Query.AddIgnoredActor(GetPawn()); if(Ignore) Query.AddIgnoredActor(Ignore);
         const bool Clear=!GetWorld()->LineTraceSingleByChannel(Hit,Start,End->GetActorLocation(),ECC_Visibility,Query) || Hit.GetActor()==End;
@@ -447,13 +479,16 @@ void ACelestPlayerController::ServerTrainingAttack_Implementation(ACelestTrainin
         return Clear;
     };
     if(!ClearLine(GetPawn()->GetActorLocation(),Target,nullptr)) return;
-    NextTrainingAttackTime=GetWorld()->GetTimeSeconds()+.35;
+    const double Damage=State->Stats.Get(TEXT("physicalAttack"));
+    if(!FMath::IsFinite(Damage)||Damage<=0){ClientInventoryNotice(TEXT("Kein physischer Angriff verfügbar."));return;}
+    NextTrainingAttackTime=GetWorld()->GetTimeSeconds()+1./FMath::Max(.1,State->Stats.Get(TEXT("attackSpeed")));
     int32 Count=0;
-    for(TActorIterator<ACelestTrainingTarget> It(GetWorld());It;++It)
+    for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)
     {
         if(*It!=Target && (!bArea || FVector::DistSquared(Target->GetActorLocation(),It->GetActorLocation())>FMath::Square(350.)
             || !ClearLine(Target->GetActorLocation(),*It,Target))) continue;
-        (*It)->TakeDamage(100.f,FDamageEvent(),this,GetPawn()); ++Count;
+        if(It->bDead)continue;
+        (*It)->TakeDamage(static_cast<float>(Damage),FDamageEvent(),this,GetPawn()); ++Count;
     }
-    UE_LOG(LogTemp,Display,TEXT("[CelestTrainingAttack] mode=%s targets=%d damagePerTarget=100"),bArea?TEXT("area"):TEXT("single"),Count);
+    UE_LOG(LogTemp,Display,TEXT("[CelestTrainingAttack] mode=%s targets=%d physicalAttack=%.4f"),bArea?TEXT("area"):TEXT("single"),Count,Damage);
 }

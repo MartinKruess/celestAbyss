@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeInventoryState, emptyInventoryState} from '../services/inventoryState.js';
+import {normalizePlayState} from '../services/play.js';
+import {runtimeItems} from '../services/runtimeItems.js';
+import fs from 'node:fs';
+
+const item=(slot, amount=1, instanceId='a'.repeat(32))=>({instanceId, definitionId:'small-heal-potion',slot,amount});
+test('regular potion definitions preserve verified source restrictions',()=>{
+  const heal=runtimeItems.get('small-heal-potion'), mana=runtimeItems.get('small-mana-potion');
+  assert.equal(heal.stackLimit,500); assert.equal(heal.health,100); assert.equal(heal.minimumLevel,20); assert.equal(heal.cooldownSeconds,60);
+  assert.equal(mana.stackLimit,500); assert.equal(mana.mana,100);
+});
+test('test variants only lower the confirmed level requirement, preserving real potion effects and stacking',()=>{
+  for (const name of ['small-heal-potion','small-mana-potion']) {
+    const normal=runtimeItems.get(name), dev=runtimeItems.get(`test-${name}`);
+    for (const field of ['sourceItemId','health','mana','cooldownSeconds','stackLimit']) assert.equal(dev[field],normal[field]);
+    assert.equal(dev.minimumLevel,1);assert.equal(normal.minimumLevel,20);
+  }
+});
+test('confirmed level SP table totals exactly 2000 and includes the level-40 reward',()=>{
+  const awards=JSON.parse(fs.readFileSync(new URL('../data/balancing/skill-point-level-awards.json',import.meta.url),'utf8')).awardsByLevel;
+  assert.equal(awards.length,40);assert.equal(awards.reduce((sum,n)=>sum+n,0),2000);assert.equal(awards[0],0);assert.equal(awards[39],300);
+  assert.equal(awards.slice(1,3).reduce((a,b)=>a+b,0),8);
+});
+test('character storage, stack quantities and gold survive play-state normalization together',()=>{
+  const bag={...emptyInventoryState(),entries:[item(0,3)],storageEntries:[item(63,2,'b'.repeat(32))],gold:250,storageGold:50};
+  bag.toolbar[0]=bag.entries[0].instanceId;
+  const state={position:[0,0,0],level:1,experience:0,skillpoints:0,moral:0,inventoryState:bag};
+  assert.deepEqual(normalizePlayState(state).inventoryState,bag);
+});
+test('a single instance cannot appear in inventory and personal storage or be bound from storage',()=>{
+  const bag={...emptyInventoryState(),entries:[item(0)],storageEntries:[item(1)]};
+  assert.throws(()=>normalizeInventoryState(bag),/INVALID_INVENTORY_STATE/);
+  bag.entries=[];bag.toolbar[0]=bag.storageEntries[0].instanceId;
+  assert.throws(()=>normalizeInventoryState(bag),/INVALID_INVENTORY_STATE/);
+});
+test('negative/fractional money, unknown items and excessive stacks fail before a save',()=>{
+  for (const amount of [0,-1,1.5,501,Number.NaN]) assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),entries:[item(0,amount)]}),/INVALID_INVENTORY_STATE/);
+  for (const gold of [-1,.5,Number.MAX_SAFE_INTEGER+1]) assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),gold}),/INVALID_INVENTORY_STATE/);
+  assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),storageEntries:[{...item(0),definitionId:'client-invented-potion'}]}),/INVALID_INVENTORY_STATE/);
+});

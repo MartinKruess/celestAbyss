@@ -1,0 +1,270 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestInventoryTypes.h"
+#include "CelestInventoryProtocol.h"
+#include "CelestCreature.h"
+#include "CelestWorldPickup.h"
+#include "CelestStorageAccess.h"
+#include "CelestItemSlotWidget.h"
+#include "CelestQuantityWidget.h"
+#include "Components/EditableTextBox.h"
+#include "Components/TextBlock.h"
+#include "InputCoreTypes.h"
+#include "CelestGameMode.h"
+#include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
+#include "CelestStatsTestData.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
+#include "Engine/World.h"
+#include "Engine/DamageEvents.h"
+#include "GameFramework/DefaultPawn.h"
+#include "Misc/CommandLine.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestInventorySliceTest,"Celest.InventorySlice.Core",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestInventorySliceTest::RunTest(const FString&)
+{
+    FCelestItemDefinition Heal;Heal.Key=TEXT("test-small-heal-potion");Heal.Name=TEXT("Kleiner Heiltrank (Test)");Heal.StackLimit=500;Heal.Health=100;Heal.CooldownSeconds=60;
+    FCelestInventoryState Bag;Bag.Definitions.Add(Heal);
+    FCelestInventoryState SplitBag;SplitBag.Definitions.Add(Heal);
+    TestTrue(TEXT("Prepare a real 100-unit stack"),SplitBag.AddItem(Heal.Key,100));
+    if(SplitBag.Entries.Num()!=1)return false;
+    const FString SplitSource=SplitBag.Entries[0].InstanceId;
+    TestTrue(TEXT("Bind source stack"),SplitBag.AssignItem(SplitSource,0,0,false));
+    TestTrue(TEXT("Choose 50 units for an empty inventory slot"),SplitBag.Split(SplitSource,false,50,1));
+    TestEqual(TEXT("Splitting preserves original half"),SplitBag.Entries[0].Amount,50);
+    TestEqual(TEXT("Splitting creates chosen half"),SplitBag.Entries[1].Amount,50);
+    const FString SplitChild=SplitBag.Entries[1].InstanceId;
+    TestTrue(TEXT("New half has independent identity"),SplitChild!=SplitSource);
+    TestFalse(TEXT("Cannot split into occupied slot"),SplitBag.Split(SplitSource,false,1,1));
+    TestFalse(TEXT("Cannot split away entire source"),SplitBag.Split(SplitSource,false,50,2));
+    TestTrue(TEXT("Bind second half"),SplitBag.AssignItem(SplitChild,0,1,false));
+    TestTrue(TEXT("Dragging like stacks together merges them"),SplitBag.Move(SplitChild,0));
+    TestEqual(TEXT("Merged stack remains 100 units"),SplitBag.Entries[0].Amount,100);
+    TestTrue(TEXT("Merge removes duplicate toolbar reference"),SplitBag.Toolbar[1].IsEmpty());
+    TestTrue(TEXT("Choose only five of 100 units for storage"),SplitBag.Transfer(SplitSource,true,5));
+    TestEqual(TEXT("95 units stay in inventory"),SplitBag.Entries[0].Amount,95);
+    TestEqual(TEXT("Five units enter storage"),SplitBag.StorageEntries[0].Amount,5);
+    TestTrue(TEXT("Storage stack can also split"),SplitBag.Split(SplitBag.StorageEntries[0].InstanceId,true,2,7));
+    TestTrue(TEXT("Storage cleanup combines the two split parts"),SplitBag.CompactStorage());
+    TestEqual(TEXT("One stored stack after cleanup"),SplitBag.StorageEntries.Num(),1);
+    TestEqual(TEXT("Combined stored quantity preserved"),SplitBag.StorageEntries[0].Amount,5);
+    TestTrue(TEXT("All identities and toolbar references remain valid"),SplitBag.IsValid());
+    TestTrue(TEXT("Three identical potions stack"),Bag.AddItem(Heal.Key,3));
+    TestEqual(TEXT("One stack only"),Bag.Entries.Num(),1);
+    if(Bag.Entries.Num()!=1)return false;
+    TestEqual(TEXT("Three potion units"),Bag.Entries[0].Amount,3);
+    const FString Id=Bag.Entries[0].InstanceId;
+    TestTrue(TEXT("Stack can be bound"),Bag.AssignItem(Id,0,0,false));
+    TestTrue(TEXT("Two units can enter character storage"),Bag.Transfer(Id,true,2));
+    TestEqual(TEXT("Bag retains one unit"),Bag.Entries[0].Amount,1);
+    TestEqual(TEXT("Storage has two units"),Bag.StorageEntries[0].Amount,2);
+    TestTrue(TEXT("Consume last bag unit"),Bag.ConsumeOne(Id));
+    TestTrue(TEXT("Empty stack clears its toolbar reference"),Bag.Toolbar[0].IsEmpty());
+    TestFalse(TEXT("Duplicate consume cannot consume again"),Bag.ConsumeOne(Id));
+    TestTrue(TEXT("Storage withdrawal succeeds"),Bag.Transfer(Bag.StorageEntries[0].InstanceId,false,2));
+    TestTrue(TEXT("No storage copy remains"),Bag.StorageEntries.IsEmpty());
+    Bag.Gold=300;
+    TestTrue(TEXT("Deposit selected 50 gold"),Bag.TransferGold(true,50));
+    TestEqual(TEXT("250 gold remains"),Bag.Gold,250LL);TestEqual(TEXT("50 gold stored"),Bag.StorageGold,50LL);
+    TestFalse(TEXT("Cannot deposit more than owned"),Bag.TransferGold(true,251));
+    TestFalse(TEXT("Negative transfer rejected"),Bag.TransferGold(false,-1));
+    auto Root=MakeShared<FJsonObject>();auto Character=MakeShared<FJsonObject>();
+    Character->SetObjectField(TEXT("inventoryState"),CelestInventoryProtocol::Serialize(Bag));
+    auto D=MakeShared<FJsonObject>();D->SetStringField(TEXT("key"),Heal.Key);D->SetStringField(TEXT("name"),Heal.Name);D->SetNumberField(TEXT("stackLimit"),500);D->SetNumberField(TEXT("minimumLevel"),1);D->SetNumberField(TEXT("health"),100);D->SetNumberField(TEXT("mana"),0);D->SetNumberField(TEXT("cooldownSeconds"),60);
+    Root->SetArrayField(TEXT("itemCatalog"),{MakeShared<FJsonValueObject>(D)});
+    FCelestInventoryState Reloaded;
+    TestTrue(TEXT("Bag, storage and gold roundtrip together"),CelestInventoryProtocol::Parse(Root,Character,Reloaded));
+    TestEqual(TEXT("Reloaded potion amount retained"),Reloaded.Entries[0].Amount,2);TestEqual(TEXT("Reloaded money retained"),Reloaded.StorageGold,50LL);
+    auto Full=Bag;Full.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Full.Entries.Add(E);}
+    TestFalse(TEXT("Insufficient room rejects entire pickup, including possible partial merge"),Full.AddItem(Heal.Key,2));
+    TestEqual(TEXT("Failed pickup did not silently add one"),Full.Entries[0].Amount,499);
+    auto* World=UWorld::CreateWorld(EWorldType::Game,false);
+    auto* Creature=World->SpawnActor<ACelestCreature>();
+    TestTrue(TEXT("Creature initialized from reusable base"),Creature->InitializeCreature(1,80,100,25));
+    int32 DeathSignals=0;Creature->Changed.AddLambda([&](){if(Creature->bDead)++DeathSignals;});
+    TestEqual(TEXT("Overkill only applies remaining health"),Creature->TakeDamage(100,FDamageEvent(),nullptr,nullptr),80.f);
+    TestTrue(TEXT("Creature is dead"),Creature->bDead);
+    TestEqual(TEXT("Dead creature accepts no further damage"),Creature->TakeDamage(100,FDamageEvent(),nullptr,nullptr),0.f);
+    TestEqual(TEXT("Only one death transition"),DeathSignals,1);
+    auto* PS=World->SpawnActor<ACelestPlayerState>();
+    TSharedPtr<FJsonObject> Json;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(CelestStatsFixture()),Json);
+    FCelestAdmission Admission;TestTrue(TEXT("Stat fixture valid"),CelestStats::Parse(Json,Admission.StatProfile));
+    Admission.StatProfile.MaximumLevel=200;
+    Admission.StatProfile.ExperienceToNext={{1,6},{2,12},{3,18},{4,34},{5,60}};
+    Admission.StatProfile.SkillPointsOnReach={{1,0},{2,3},{3,5},{4,6},{5,7}};
+    PS->Load(Admission);
+    TestTrue(TEXT("First cube XP granted"),PS->GrantExperience(25));TestEqual(TEXT("First cube reaches level 3"),PS->Progress.Level,3);TestEqual(TEXT("Both passed level SP rewards granted"),PS->Progress.Skillpoints,8);
+    TestTrue(TEXT("Second cube XP granted"),PS->GrantExperience(25));TestTrue(TEXT("Third cube XP granted"),PS->GrantExperience(25));
+    TestEqual(TEXT("Three cubes reach level 5"),PS->Progress.Level,5);TestEqual(TEXT("XP remainder retained"),PS->Progress.Experience,5LL);TestEqual(TEXT("SP total through level 5"),PS->Progress.Skillpoints,21);
+    auto* Mode=World->SpawnActor<ACelestGameMode>();auto* PC=World->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(PS);
+    FCelestGameConnection Record;Record.Handle=FGuid::NewGuid();Mode->Connections.Add(PC,Record);
+    PS->Progress.Inventory=Bag;PS->Health.Current=1;
+    const FString UseId=PS->Progress.Inventory.Entries[0].InstanceId;
+    const int32 Revision=PS->Progress.Inventory.Revision;
+    const double ExpectedHealth=FMath::Min(PS->Health.Maximum,101.);
+    Mode->UseItem(PC,UseId,Revision);
+    TestEqual(TEXT("Authoritative potion use heals"),PS->Health.Current,ExpectedHealth);
+    TestEqual(TEXT("Potion use consumes exactly one"),PS->Progress.Inventory.Entries[0].Amount,1);
+    Mode->UseItem(PC,UseId,Revision);
+    TestEqual(TEXT("Duplicate revision cannot consume twice"),PS->Progress.Inventory.Entries[0].Amount,1);
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Cooldown rejects even a fresh revision"),PS->Progress.Inventory.Entries[0].Amount,1);
+    PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Full health does not waste potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    Mode->TransferGold(PC,true,50,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Gold transfer denied without storage interaction"),PS->Progress.Inventory.StorageGold,50LL);
+    Mode->TransferItem(PC,UseId,true,1,PS->Progress.Inventory.Revision);
+    TestTrue(TEXT("Item transfer denied without storage interaction"),PS->Progress.Inventory.StorageEntries.IsEmpty());
+    PS->Progress.Inventory=SplitBag;
+    const int32 BeforeSplit=PS->Progress.Inventory.Revision;
+    Mode->SplitStack(PC,SplitSource,false,10,3,BeforeSplit);
+    const int32 CountAfterSplit=PS->Progress.Inventory.Entries.Num();
+    Mode->SplitStack(PC,SplitSource,false,10,4,BeforeSplit);
+    TestEqual(TEXT("Repeated stale split cannot create another stack"),PS->Progress.Inventory.Entries.Num(),CountAfterSplit);
+    auto* Pawn=World->SpawnActor<ADefaultPawn>(FVector(-1000,0,300),FRotator::ZeroRotator);PC->Possess(Pawn);
+    auto* DamageTarget=World->SpawnActor<ACelestCreature>(FVector(-800,0,300),FRotator::ZeroRotator);
+    FCelestStatValue Attack;Attack.Key=TEXT("physicalAttack");Attack.Value=10.2;PS->Stats.Values={Attack};
+    const FString OldCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    PC->ServerTrainingAttack_Implementation(DamageTarget,false);FCommandLine::Set(*OldCommand);
+    TestTrue(TEXT("T uses character attack 10.2 rather than a fixed 100"),FMath::IsNearlyEqual(DamageTarget->Health,69.8,1e-5));
+    TestFalse(TEXT("80-HP target survives a low-level basic test attack"),DamageTarget->bDead);
+    FCelestItemDefinition Mana=Heal;Mana.Key=TEXT("test-small-mana-potion");Mana.Name=TEXT("Manatrank (Test)");Mana.Health=0;Mana.Mana=100;
+    PS->Progress.Inventory=FCelestInventoryState();PS->Progress.Inventory.Definitions.Add(Mana);
+    PS->Character.CharacterId=TEXT("synthetic-owner");
+    auto PickupBundle=[&](int32 Count)
+    {
+        auto* Drop=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+        Drop->SetItem(Mana.Key,PS->Character.CharacterId,Count);
+        TestEqual(TEXT("World bundle retains its full amount"),Drop->Amount,Count);
+        Mode->Pickup(PC,Drop);
+        TestFalse(TEXT("Successful bundle is no longer available"),Drop->IsAvailable());
+        const auto After=PS->Progress.Inventory;
+        Mode->Pickup(PC,Drop);
+        TestEqual(TEXT("Repeated pickup does not add another bundle"),PS->Progress.Inventory.Revision,After.Revision);
+    };
+    PickupBundle(600);
+    auto& Bulk=PS->Progress.Inventory;
+    TestEqual(TEXT("600 creates two stacks"),Bulk.Entries.Num(),2);
+    if(Bulk.Entries.Num()!=2){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("600: first stack at limit"),Bulk.Entries[0].Amount,500);
+    TestEqual(TEXT("600: remainder is 100"),Bulk.Entries[1].Amount,100);
+    PickupBundle(250);
+    TestEqual(TEXT("250 fills existing second stack"),Bulk.Entries.Num(),2);
+    TestEqual(TEXT("850: second stack is 350"),Bulk.Entries[1].Amount,350);
+    PickupBundle(260);
+    TestEqual(TEXT("1110 creates three stacks"),Bulk.Entries.Num(),3);
+    if(Bulk.Entries.Num()!=3){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("1110: first stack is 500"),Bulk.Entries[0].Amount,500);
+    TestEqual(TEXT("1110: second stack is 500"),Bulk.Entries[1].Amount,500);
+    TestEqual(TEXT("1110: third stack is 110"),Bulk.Entries[2].Amount,110);
+    TestTrue(TEXT("Bulk result respects all stack and identity rules"),Bulk.IsValid());
+    auto* Foreign=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+    Foreign->SetItem(Mana.Key,TEXT("another-character"),600);
+    const int32 ForeignRevision=Bulk.Revision;Mode->Pickup(PC,Foreign);
+    TestEqual(TEXT("Foreign bundle cannot change the inventory"),Bulk.Revision,ForeignRevision);
+    TestTrue(TEXT("Foreign bundle remains for its owner"),Foreign->IsAvailable());
+    Bulk.Entries.SetNum(1);Bulk.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.Entries.Add(E);}
+    auto* TooLarge=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+    TooLarge->SetItem(Mana.Key,PS->Character.CharacterId,600);
+    const int32 FullRevision=Bulk.Revision;Mode->Pickup(PC,TooLarge);
+    TestEqual(TEXT("No partial quantity credited when bundle cannot fit"),Bulk.Entries[0].Amount,499);
+    TestEqual(TEXT("Failed bundle leaves inventory revision unchanged"),Bulk.Revision,FullRevision);
+    TestTrue(TEXT("Bundle that cannot fit remains available in the world"),TooLarge->IsAvailable());
+    // Model requests that observed the same revision. The authority processes
+    // them in order; only the first may commit, including across item/gold operations.
+    Bulk=FCelestInventoryState();Bulk.Definitions.Add(Mana);Bulk.Gold=100;
+    TestTrue(TEXT("Prepare ten units for authoritative storage requests"),Bulk.AddItem(Mana.Key,10));
+    const FString TransferId=Bulk.Entries[0].InstanceId;
+    auto* Storage=World->SpawnActor<ACelestStorageAccess>(Pawn->GetActorLocation()+FVector(0,-150,0),FRotator::ZeroRotator);
+    Mode->OpenStorage(PC,Storage);
+    if(!TestTrue(TEXT("Synthetic character has valid nearby storage access"),Mode->CanUseStorage(PC))){World->DestroyWorld(false);return false;}
+    const int32 SharedRevision=Bulk.Revision;
+    Mode->TransferItem(PC,TransferId,true,4,SharedRevision);
+    TestEqual(TEXT("First deposit leaves six in inventory"),Bulk.Entries[0].Amount,6);
+    if(!TestEqual(TEXT("First deposit creates one storage stack"),Bulk.StorageEntries.Num(),1)){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("Four units committed to storage"),Bulk.StorageEntries[0].Amount,4);
+    Mode->TransferItem(PC,TransferId,true,4,SharedRevision);
+    Mode->TransferGold(PC,true,50,SharedRevision);
+    TestEqual(TEXT("Competing stale item deposit cannot consume another four"),Bulk.Entries[0].Amount,6);
+    TestEqual(TEXT("Competing stale deposit cannot duplicate stored items"),Bulk.StorageEntries[0].Amount,4);
+    TestEqual(TEXT("Stale gold request from same snapshot cannot change money"),Bulk.Gold,100LL);
+    const int32 GoldRevision=Bulk.Revision;
+    Mode->TransferGold(PC,true,50,GoldRevision);Mode->TransferGold(PC,true,50,GoldRevision);
+    TestEqual(TEXT("Duplicate gold deposit debits once"),Bulk.Gold,50LL);
+    TestEqual(TEXT("Duplicate gold deposit credits once"),Bulk.StorageGold,50LL);
+    const int32 WithdrawalRevision=Bulk.Revision;const FString StoredId=Bulk.StorageEntries[0].InstanceId;
+    Mode->TransferItem(PC,StoredId,false,2,WithdrawalRevision);Mode->TransferItem(PC,StoredId,false,2,WithdrawalRevision);
+    TestEqual(TEXT("Duplicate withdrawal credits once"),Bulk.Entries[0].Amount,8);
+    TestEqual(TEXT("Duplicate withdrawal leaves two stored"),Bulk.StorageEntries[0].Amount,2);
+    Bulk.StorageEntries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.StorageEntries.Add(E);}
+    const int32 FullStorageRevision=Bulk.Revision;
+    Mode->TransferItem(PC,TransferId,true,2,FullStorageRevision);
+    TestEqual(TEXT("Full storage does not partially debit inventory"),Bulk.Entries[0].Amount,8);
+    TestEqual(TEXT("Full storage does not partially merge one unit"),Bulk.StorageEntries[0].Amount,499);
+    TestEqual(TEXT("Rejected full-storage deposit leaves revision unchanged"),Bulk.Revision,FullStorageRevision);
+    Bulk.StorageEntries.SetNum(1);Bulk.StorageEntries[0].Amount=10;Bulk.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.Entries.Add(E);}
+    Mode->TransferItem(PC,StoredId,false,2,Bulk.Revision);
+    TestEqual(TEXT("Full inventory cannot partially credit a withdrawal"),Bulk.Entries[0].Amount,499);
+    TestEqual(TEXT("Full inventory cannot partially consume stored units"),Bulk.StorageEntries[0].Amount,10);
+    TestTrue(TEXT("Rejected competing/full transfers leave valid unique item state"),Bulk.IsValid());
+    FCelestInventoryState Messy;Messy.Definitions.Add(Mana);Messy.Gold=180;
+    for(int32 I=0;I<64;++I)
+    {
+        FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.DefinitionId=Mana.Key;E.Slot=I;E.Amount=I==0?500:I==56?300:1;Messy.Entries.Add(E);
+    }
+    const FString FirstFullId=Messy.Entries[0].InstanceId,FirstPartialId=Messy.Entries[1].InstanceId,BoundTailId=Messy.Entries[56].InstanceId;
+    TestTrue(TEXT("Bind a fragmented stack that cleanup will merge away"),Messy.AssignItem(BoundTailId,0,0,false));
+    TestTrue(TEXT("Cleanup merges even when all 64 slot positions are already compact"),Messy.Compact());
+    if(!TestEqual(TEXT("Screenshot-like 64 fragmented stacks become two"),Messy.Entries.Num(),2)){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("Cleanup preserves full 500 stack"),Messy.Entries[0].Amount,500);
+    TestEqual(TEXT("Cleanup preserves remaining 362 units"),Messy.Entries[1].Amount,362);
+    TestEqual(TEXT("Full stack identity stays stable"),Messy.Entries[0].InstanceId,FirstFullId);
+    TestEqual(TEXT("First surviving partial identity stays stable"),Messy.Entries[1].InstanceId,FirstPartialId);
+    TestEqual(TEXT("Hotbar follows the merged destination"),Messy.Toolbar[0],FirstPartialId);
+    TestEqual(TEXT("Cleanup leaves money unchanged"),Messy.Gold,180LL);
+    TestTrue(TEXT("Cleanup leaves valid quantities and hotbar references"),Messy.IsValid());
+    TestFalse(TEXT("Already cleaned inventory needs no further action"),Messy.Compact());
+    FCelestInventoryState Mixed;Mixed.Definitions={Mana,Heal};
+    Mixed.AddItem(Mana.Key,400);Mixed.AddItem(Heal.Key,400);Mixed.AddItem(TEXT("item-x"),2);
+    const FString MixedManaId=Mixed.Entries[0].InstanceId,MixedHealId=Mixed.Entries[1].InstanceId;
+    Mixed.Split(MixedManaId,false,50,4);Mixed.Split(MixedHealId,false,50,5);
+    Mixed.AssignItem(MixedManaId,0,0,false);Mixed.AssignItem(Mixed.Entries[4].InstanceId,0,1,false);
+    TestTrue(TEXT("Mixed fragmented items can be cleaned"),Mixed.Compact());
+    TestEqual(TEXT("Different potion types and two nonstackable items remain four stacks"),Mixed.Entries.Num(),4);
+    TestEqual(TEXT("Mana quantity stays separate"),Mixed.Entries[0].Amount,400);
+    TestEqual(TEXT("Heal quantity stays separate"),Mixed.Entries[1].Amount,400);
+    TestEqual(TEXT("Existing destination binding remains"),Mixed.Toolbar[0],MixedManaId);
+    TestTrue(TEXT("Merged duplicate binding is cleared"),Mixed.Toolbar[1].IsEmpty());
+    TestTrue(TEXT("Mixed cleanup preserves valid identities and stack limits"),Mixed.IsValid());
+    Messy.StorageEntries=Messy.Entries;for(auto& E:Messy.StorageEntries)E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();
+    Messy.StorageEntries[0].Amount=400;Messy.StorageEntries[1].Amount=100;
+    TestTrue(TEXT("Storage cleanup also merges compatible stacks"),Messy.CompactStorage());
+    TestEqual(TEXT("Storage cleanup produces one 500 stack"),Messy.StorageEntries.Num(),1);
+    TestEqual(TEXT("Storage cleanup leaves bag quantity unchanged"),Messy.Entries[1].Amount,362);
+    TestEqual(TEXT("Storage cleanup leaves inventory binding unchanged"),Messy.Toolbar[0],FirstPartialId);
+    TestFalse(TEXT("Already cleaned storage is idempotent"),Messy.CompactStorage());
+    TestTrue(TEXT("Double-click bag with storage open deposits whole stack"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,true)==ECelestItemClickAction::DepositAll);
+    TestTrue(TEXT("Double-click storage withdraws whole stack"),UCelestItemSlotWidget::ResolveItemClick(-2,true,false,true)==ECelestItemClickAction::WithdrawAll);
+    TestTrue(TEXT("Shift-click bag asks for deposit quantity"),UCelestItemSlotWidget::ResolveItemClick(-1,true,true,false)==ECelestItemClickAction::DepositAmount);
+    TestTrue(TEXT("Shift-click storage asks for withdrawal quantity"),UCelestItemSlotWidget::ResolveItemClick(-2,true,true,false)==ECelestItemClickAction::WithdrawAmount);
+    TestTrue(TEXT("Double-click without storage still uses the item"),UCelestItemSlotWidget::ResolveItemClick(-1,false,false,true)==ECelestItemClickAction::Use);
+    TestTrue(TEXT("Single plain click does not deposit or use an inventory item"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,false)==ECelestItemClickAction::None);
+    TestTrue(TEXT("Shift-click without open storage does not transfer"),UCelestItemSlotWidget::ResolveItemClick(-1,false,true,false)==ECelestItemClickAction::None);
+    auto* Quantity=NewObject<UCelestQuantityWidget>();Quantity->Initialize();Quantity->NativeOnInitialized();
+    Quantity->Configure(TEXT("synthetic-item"),ECelestQuantityAction::Deposit,10,0,-1,TEXT("Manatrank"));
+    auto* OkLabel=Cast<UTextBlock>(Quantity->GetWidgetFromName(TEXT("QuantityConfirmLabel")));
+    if(TestNotNull(TEXT("Quantity confirmation label exists"),OkLabel))TestEqual(TEXT("Quantity button says OK"),OkLabel->GetText().ToString(),FString(TEXT("OK")));
+    Quantity->Amount->SetText(FText::FromString(TEXT("11")));
+    TestTrue(TEXT("Repeated Enter is consumed without another confirmation"),Quantity->NativeOnPreviewKeyDown(FGeometry(),FKeyEvent(EKeys::Enter,FModifierKeysState(),0,true,0,0)).IsEventHandled());
+    TestTrue(TEXT("Repeated Enter does not submit invalid value"),Quantity->ErrorLabel->GetText().IsEmpty());
+    TestTrue(TEXT("Enter uses the same quantity validation as OK"),Quantity->NativeOnPreviewKeyDown(FGeometry(),FKeyEvent(EKeys::Enter,FModifierKeysState(),0,false,0,0)).IsEventHandled());
+    TestFalse(TEXT("Invalid Enter quantity leaves a correction message"),Quantity->ErrorLabel->GetText().IsEmpty());
+    World->DestroyWorld(false);return true;
+}
+#endif

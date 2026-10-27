@@ -48,8 +48,8 @@ const server = http.createServer(async (req, res) => {
       assert.equal(body.playSessionId, playLease);
       assert.deepEqual(Object.keys(body).sort(), ['playSessionId', 'release', 'saveId', 'sequence', 'state']);
       assert.deepEqual(body.state, { position: [100, 200, 300], level: 1, experience: 25, skillpoints: 3, moral: -2, currentHealth: 18.5, currentMana: 3.25,
-        hudProfile: { fastSettings: { toolbar: { mode: 0, isLocked: true } }, settings: {} },
-        inventoryState: { capacity: 64, entries: [], toolbar: Array(10).fill('') }, learnedSkills: [], toolbarSkills: [] });
+        hudProfile: { fastSettings: { toolbar: { mode: 0, isLocked: false } }, settings: {} },
+        inventoryState: { capacity: 64, entries: [], storageEntries: [], gold: 0, storageGold: 0, cooldowns: [], toolbar: Array(10).fill('') }, learnedSkills: [], toolbarSkills: [] });
       if (body.sequence === saveSequence) assert.deepEqual(body, lastSave, 'Recovery must resend exactly the unacknowledged save');
       else { assert.equal(body.sequence, saveSequence + 1); saveSequence++; lastSave = body; }
       released = body.release;

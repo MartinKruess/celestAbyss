@@ -16,8 +16,15 @@ protected:
     virtual void NativeOnInitialized() override;
     virtual void NativeConstruct() override;
     virtual void NativeDestruct() override;
-private:
+protected:
+    void SetStorageMode();
+    bool bStorageMode=false;
+    UPROPERTY(Transient) TObjectPtr<UTextBlock> TitleLabel;
+    UPROPERTY(Transient) TObjectPtr<class UCanvasPanelSlot> AnchorSlot;
+    UPROPERTY(Transient) TObjectPtr<class UVerticalBox> BodyColumn;
+    UPROPERTY(Transient) TObjectPtr<class UCelestCloseButton> WindowCloseButton;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> CapacityLabel;
+    UPROPERTY(Transient) TObjectPtr<UTextBlock> CurrencyLabel;
     TWeakObjectPtr<ACelestPlayerState> State;
     FDelegateHandle Changed;
     UPROPERTY(Transient) TArray<TObjectPtr<class UCelestItemSlotWidget>> ItemSlots;
@@ -29,7 +36,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UButton> CompactButton;
     bool bFiltered=false;
     ECelestItemCategory ActiveCategory=ECelestItemCategory::Other;
-    void RefreshFooter();
+    virtual void RefreshFooter();
     UFUNCTION() void ShowAll();
     UFUNCTION() void ToggleEquipment();
     UFUNCTION() void ToggleMaterials();
