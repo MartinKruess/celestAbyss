@@ -12,6 +12,6 @@ static const TArray<FCelestCreationClass> CreationClasses = {
     { TEXT("Adventurer"), TEXT("Human"), TEXT("Abenteurer"), TEXT("Unterstützung"), TEXT("Wähle diese Klasse für deine neue Spielfigur."), TEXT("Waffen: Stock"), true },
     { TEXT("Gladiator"), TEXT("Human"), TEXT("Gladiator"), TEXT("Schaden · Furor · Off-Tank"), TEXT("Schwerpunkt: physischer Angriff."), TEXT("Waffen: Einhandaxt"), true },
     { TEXT("Herbalist"), TEXT("Human"), TEXT("Kräuterkundler"), TEXT("Schaden · Elementarmagie"), TEXT("Schwerpunkt: magischer Angriff."), TEXT("Waffen: Stab / Zauberstab"), true },
-    { TEXT("Knife"), TEXT("Human"), TEXT("Knife"), TEXT(""), TEXT("Für diese Klasse ist die Charaktererstellung noch nicht vorbereitet."), TEXT("Waffenprofil folgt."), false },
+    { TEXT("Knight"), TEXT("Human"), TEXT("Ritter"), TEXT("Tank"), TEXT("Schwerpunkt: Krieger."), TEXT("Waffen: Kolben/Schild"), true },
     { TEXT("Hunter"), TEXT("Human"), TEXT("Jäger"), TEXT("Schaden"), TEXT("Schwerpunkt: Dunkelheit."), TEXT("Waffenprofil folgt."), true },
 };

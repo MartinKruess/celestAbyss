@@ -4,6 +4,7 @@ import { attachChat } from './chat/server.js';
 import { initializeChatStore } from './chat/store.js';
 import { createApp } from './app.js';
 import { SessionModel } from './models/sessionSchema.js';
+import { PlayTicketModel } from './models/playTicketSchema.js';
 import { initializeModeration, moderationService } from './moderation/service.js';
 
 const listen = (server, port, host) => new Promise((resolve, reject) => {
@@ -44,6 +45,7 @@ export async function startBackend(config, { database = mongoose, logger = conso
   try {
     await database.connect(config.uri, { dbName: config.dbName, serverSelectionTimeoutMS: 10000, autoIndex: false });
     if (database === mongoose) await SessionModel.createIndexes();
+    if (database === mongoose) await PlayTicketModel.createIndexes();
     if (database === mongoose) await initializeChatStore();
     if (database === mongoose) {
       await initializeModeration();

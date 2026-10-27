@@ -12,7 +12,7 @@ bool FCelestCreationTest::RunTest(const FString&)
     if (!TestNotNull(TEXT("Separate creation template loads"), Class)) return false;
     auto* UI = NewObject<UCelestCharacterCreationWidget>(GetTransientPackage(), Class);
     UI->Initialize(); const auto Slate = UI->TakeWidget();
-    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knife"), TEXT("Druide")}, true);
+    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knight"), TEXT("Druide")}, true);
     auto* Name = Cast<UEditableTextBox>(UI->GetWidgetFromName(TEXT("CreationNameInput")));
     auto* Submit = Cast<UButton>(UI->GetWidgetFromName(TEXT("CreationSubmitButton")));
     auto* Back = Cast<UButton>(UI->GetWidgetFromName(TEXT("CreationBackButton")));
@@ -39,19 +39,21 @@ bool FCelestCreationTest::RunTest(const FString&)
     TestTrue(TEXT("Adventurer can be selected for creation"), Submit->GetIsEnabled());
     UI->ClearDraft(); Name->SetText(FText::FromString(TEXT("  Testfigur  "))); Human->OnClicked.Broadcast();
     auto* Hunter = FindClass(TEXT("Hunter"));
-    auto* Knife = FindClass(TEXT("Knife"));
-    if (!Hunter || !Knife) { AddError(TEXT("Race class cards missing")); return false; }
-    TestFalse(TEXT("Unconfirmed Knife definition cannot be chosen"), Knife->GetIsEnabled());
+    auto* Knight = FindClass(TEXT("Knight"));
+    if (!Hunter || !Knight) { AddError(TEXT("Race class cards missing")); return false; }
+    TestTrue(TEXT("Knight key offers the confirmed Ritter class"), Knight->GetIsEnabled());
     TestFalse(TEXT("Choosing a race does not choose a class"), Submit->GetIsEnabled());
+    Knight->OnClicked.Broadcast();
+    TestTrue(TEXT("Ritter can be selected for creation"), Submit->GetIsEnabled());
     Hunter->OnClicked.Broadcast(); TestTrue(TEXT("Known allowed class enables valid draft"), Submit->GetIsEnabled());
     Aurora->OnClicked.Broadcast(); TestFalse(TEXT("Race change clears previous class"), Submit->GetIsEnabled());
     Hunter->OnClicked.Broadcast(); TestFalse(TEXT("Stale cross-race class cannot be submitted"), Submit->GetIsEnabled());
     auto* Druid = FindClass(TEXT("Druide"));
     if (!TestNotNull(TEXT("Aurora gets its existing API class"), Druid)) return false;
     Druid->OnClicked.Broadcast();
-    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knife"), TEXT("Druide")}, true, false);
+    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knight"), TEXT("Druide")}, true, false);
     TestFalse(TEXT("Account capacity disables submit"), Submit->GetIsEnabled()); TestTrue(TEXT("Back remains usable at capacity"), Back->GetIsEnabled());
-    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knife"), TEXT("Druide")}, true);
+    UI->Configure({TEXT("Adventurer"), TEXT("Hunter"), TEXT("Gladiator"), TEXT("Knight"), TEXT("Druide")}, true);
     Back->OnClicked.Broadcast(); TestEqual(TEXT("Back only navigates"), Backs, 1); TestEqual(TEXT("No request before explicit submit"), Submits, 0);
     Submit->OnClicked.Broadcast(); Submit->OnClicked.Broadcast();
     TestEqual(TEXT("Double submit dispatches once"), Submits, 1);

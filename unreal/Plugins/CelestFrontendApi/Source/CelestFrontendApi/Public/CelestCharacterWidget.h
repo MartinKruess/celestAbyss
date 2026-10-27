@@ -25,6 +25,9 @@ private:
     TWeakObjectPtr<ACelestPlayerState> State;
     FDelegateHandle ChangeHandle;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UTextBlock> Title;
+    UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UTextBlock> HUDLevel;
+    UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<class UImage> ClassEmblem;
+    FString DisplayedClassKey;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UTextBlock> HPText;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UTextBlock> MPText;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UTextBlock> XPText;
@@ -33,6 +36,9 @@ private:
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UProgressBar> MPBar;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UProgressBar> XPBar;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UButton> CloseButton;
+    UPROPERTY(Transient) TMap<FString, TObjectPtr<UTextBlock>> StatLabels;
+    void BuildStatusPanel();
+    void RefreshStatusPanel();
     void Refresh();
     UFUNCTION() void Close();
 };

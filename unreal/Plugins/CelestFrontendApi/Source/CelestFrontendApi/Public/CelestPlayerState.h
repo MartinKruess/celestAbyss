@@ -17,6 +17,9 @@ public:
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Stats") FCelestStatsSnapshot Stats;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Stats") FCelestVitalState Health;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Stats") FCelestVitalState Mana;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Stats") FCelestVitalState Stamina;
+    bool SpendJumpStamina();
+    void AdvanceStamina(double Seconds,bool Running,bool Airborne);
     FCelestStatsChanged StatsChanged;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") TArray<FCelestSkillSummary> Skills;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") bool bSkillsLoaded = false;
@@ -25,8 +28,13 @@ public:
     void Load(const FCelestAdmission& Admission);
     FCelestPlayState Snapshot() const;
     bool GrantExperience(int64 Amount);
+    bool RefreshLearnedStats();
+    void RegenerateVitals();
+    UFUNCTION(BlueprintPure, Category="Celest|Stats") bool IsHealthRegenerationPaused() const { return bHealthRegenerationPaused; }
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SetStatSource(FName SourceID, ECelestBonusSource Kind, const TArray<FCelestStatBonus>& Bonuses);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RemoveStatSource(FName SourceID);
+    UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Combat") double ReceiveCombatDamage(double RawDamage, int32 AttackerLevel, ECelestDamageType DamageType);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void ChangeHealth(double Amount);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SpendMana(double Amount);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RestoreMana(double Amount);
@@ -35,6 +43,11 @@ private:
     TMap<FName, TArray<FCelestStatBonus>> Sources;
     TMap<FName, ECelestBonusSource> SourceKinds;
     TArray<FCelestSkillSummary> PendingSkills; // Server-only; hidden definitions never replicate.
+    FTimerHandle RegenerationTimer;
+    FTimerHandle HealthRecoveryTimer;
+    bool bHealthRegenerationPaused=false;
+    void ResumeHealthRegeneration();
+    double StaminaRecoveryDelay=0, StaminaNotifySeconds=0;
     void RevealSkills();
     bool Recalculate();
     UFUNCTION() void OnStatsChanged();

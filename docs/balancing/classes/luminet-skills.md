@@ -261,7 +261,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -359,7 +359,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -439,7 +439,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -573,7 +573,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -640,7 +640,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -727,7 +727,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -804,7 +804,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -971,7 +971,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -1081,7 +1081,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |

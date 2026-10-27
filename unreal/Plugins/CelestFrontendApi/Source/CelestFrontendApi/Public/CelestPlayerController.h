@@ -11,6 +11,7 @@ class CELESTFRONTENDAPI_API ACelestPlayerController : public APlayerController
 public:
     virtual void BeginPlay() override;
     virtual void SetupInputComponent() override;
+    virtual void PlayerTick(float Seconds) override;
     virtual void Destroyed() override;
     virtual void OnRep_PlayerState() override;
     UFUNCTION(Server, Reliable) void ServerSubmitAdmission(const FString& Ticket);
@@ -25,6 +26,12 @@ public:
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleInventory();
     UFUNCTION(Server, Reliable) void ServerSetToolbarSettings(int32 Mode, bool bIsLocked);
     UFUNCTION(Server, Reliable) void ServerPickupItem(class ACelestWorldPickup* Item);
+    UFUNCTION(Server, Reliable) void ServerCompactInventory();
+    UFUNCTION(Server, Reliable) void ServerTrainingAttack(class ACelestTrainingTarget* Target, bool bArea);
+    UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void TrainingSingleAttack();
+    UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void TrainingAreaAttack();
+    UFUNCTION(BlueprintCallable, Category="Celest|Targeting") void CycleTrainingTarget();
+    UFUNCTION(BlueprintPure, Category="Celest|Targeting") class ACelestTrainingTarget* GetSelectedTrainingTarget() const;
     UFUNCTION(Server, Reliable) void ServerAssignToolbarItem(const FString& Id, int32 Bar, int32 Index);
     UFUNCTION(Server, Reliable) void ServerAssignToolbarSkill(int32 Number,int32 Bar,int32 Index);
     UFUNCTION(Server, Reliable) void ServerRemoveToolbarBinding(int32 Bar,int32 Index,int32 Number,const FString& InstanceId);
@@ -49,6 +56,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UCelestSkillsWidget> SkillsWindow;
     UPROPERTY(Transient) TObjectPtr<class UCelestInventoryWidget> InventoryWindow;
     UPROPERTY(Transient) TObjectPtr<class UCelestPickupPromptWidget> PickupPrompt;
+    UPROPERTY(Transient) TObjectPtr<class UCelestTargetWidget> TargetHUD;
     TWeakObjectPtr<class ACelestPlayerState> ObservedState;
     FDelegateHandle DataHandle;
     bool bReportLogged = false;
@@ -59,4 +67,17 @@ private:
     void ApplyGameInputMode();
     void BindCharacterWidgets();
     void InteractPickup();
+    void SelectTrainingTarget();
+    void SetTrainingTarget(class ACelestTrainingTarget* Target);
+    class ACelestTrainingTarget* ResolveTrainingTarget();
+    bool IsTrainingInputAllowed() const;
+    TWeakObjectPtr<class ACelestTrainingTarget> TrainingTarget;
+    double NextTrainingAttackTime=-1;
+    void StartRunning();
+    void StopRunning();
+    void ZoomCameraIn();
+    void ZoomCameraOut();
+    void ZoomCamera(float Direction);
+    TWeakObjectPtr<class USpringArmComponent> CameraArm;
+    double CameraMinimum=0, CameraDistance=0;
 };

@@ -191,7 +191,7 @@ Die folgenden Tabellen enthalten alle gespeicherten Felder außer der technische
 | category | Human |
 | charClass[0] | Witcher |
 | charClass[1] | Herbalist |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Archer |
 | charClass[5] | Hunter |
@@ -759,7 +759,7 @@ Noch zu klären:
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Expansion of the Body |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -1494,7 +1494,7 @@ Noch zu klären:
 | skillName_eng | Body Reinforcement |
 | category | active |
 | cd | 60 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -2203,7 +2203,7 @@ Noch zu klären:
 | skillName_eng | Will to Survive |
 | category | passive |
 | cd | 30 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |

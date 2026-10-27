@@ -5,18 +5,25 @@ import { skillClassVariant } from './skillClassVariant.js';
 import { learnableSkillLevel } from './skillLearningLimits.js';
 import { firstSkillPointCost, skillPointCostAtLevel } from './skillPointCosts.js';
 import { starterTreeMetadata, discoveredSkill } from './skillTree.js';
-import { characterError } from './characterPolicy.js';
+import { characterError, classRaces } from './characterPolicy.js';
+import { buildSkillTooltip } from './skillTooltip.js';
+import { buildPassiveStatColumns } from './passiveStats.js';
 const text = (value, max) => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, max);
 const integer = (n, min = 0) => Number.isSafeInteger(n) && n >= min;
 // Same legacy class/advancement names used by the existing skill-level resolver.
 const namesByClass = { druid: ['Druide','Alchemist'], shaman: ['Shamane','High Elves'], healer: ['Healer','Priest'],
-  gladiator: ['Gladiator','Berserker'], butcher: ['Butcher','Destroyer'], knight: ['Knife','Templar','Ritter','Tempelritter'],
+  gladiator: ['Gladiator','Berserker'], butcher: ['Butcher','Destroyer'], knight: ['Knight','Templar','Ritter','Tempelritter'],
   adventurer: ['Adventure','Adventurer','Abenteuer','Scout'], hunter: ['Hunter','Archer'], summoner: ['Summoner','Soulseeker'],
   villian: ['Villian','Shadowwarrior'], herbalist: ['Herbalist','Witcher'], luminet: ['Luminet','Lightmage'], ritualist: ['Ritualist','Bloodmage','Ritualiost'] };
-export function buildCharacterSkills(definitions, classKey, learned = []) {
+const raceByClass=Object.fromEntries(Object.entries(classRaces).map(([key,race])=>[canonicalStatClass(key),race]));
+export function buildCharacterSkills(definitions, classKey, learned = [], race = raceByClass[classKey]) {
+  // Historical class aliases can match multiple race cores; use the character's
+  // actual race rather than granting the first core returned by the database.
+  definitions=definitions.filter(s=>s.unlockPhase!=='race'||!race||!s.allowedRaces?.length||s.allowedRaces.includes(race));
   const ranks = new Map(normalizeLearnedSkills(learned).map(s => [s.number, s.level]));
   const numbers = new Set();
   const variants=definitions.map(d=>skillClassVariant(d,classKey));
+  const skillNames=new Map(variants.map(s=>[s.nr,s.skillName_de||s.skillName_eng]));
   return definitions.map(definition => {
     const s = skillClassVariant(definition, classKey), max = learnableSkillLevel(s, classKey);
     const cost = firstSkillPointCost(s, classKey), minimum = s.learningRequirements?.minimumCharacterLevel;
@@ -25,7 +32,8 @@ export function buildCharacterSkills(definitions, classKey, learned = []) {
     numbers.add(s.nr);
     // Shared template currentSkillLv is not a per-character learned rank.
     return { number: s.nr, name: text(s.skillName_de || s.skillName_eng, 256), type: text(s.type, 32),
-      description: text(s.description_de || s.description_eng, 2048), maximumLevel: max,
+      ...buildSkillTooltip(s,classKey,skillNames), maximumLevel: max,
+      passiveStats: buildPassiveStatColumns(s,classKey),
       minimumCharacterLevel: minimum ?? -1, firstPointCost: cost ?? -1,
       learnedLevel: ranks.get(s.nr) ?? 0, learnedLevelKnown: true,
       rankCosts: Array.from({ length: max }, (_, i) => skillPointCostAtLevel(s, i + 1, classKey) ?? -1),
@@ -39,7 +47,7 @@ export async function loadCharacterSkills(character, { includeUndiscovered = fal
   if (!template) throw characterError('CLASS_STATS_NOT_CONFIGURED', 503);
   const names = [...new Set([character.class, template.displayName, template.advancementName, ...(namesByClass[key] ?? [])].filter(Boolean))];
   const definitions = await SkillDataModel.find({ charClass: { $in: names } }).lean();
-  const catalog=buildCharacterSkills(definitions, key, character.learnedSkills ?? []);
+  const catalog=buildCharacterSkills(definitions, key, character.learnedSkills ?? [],character.race??raceByClass[key]);
   return includeFuture ? dedicatedSkillCatalog(catalog,character) : includeUndiscovered?catalog:catalog.filter(s=>discoveredSkill(s,character));
 }
 

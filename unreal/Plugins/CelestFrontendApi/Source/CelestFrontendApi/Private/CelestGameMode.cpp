@@ -2,6 +2,8 @@
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
 #include "CelestWorldPickup.h"
+#include "CelestDamageTestZone.h"
+#include "CelestTrainingTarget.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "CelestDedicatedApiSubsystem.h"
@@ -21,6 +23,21 @@ void ACelestGameMode::BeginPlay()
 {
     Super::BeginPlay();
     if (GetNetMode() != NM_DedicatedServer) return;
+    if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))
+    {
+        for(int32 I=0;I<2;++I)
+        {
+            FVector TargetLocation(300,650+300*I,50); FHitResult Ground;
+            if(GetWorld()->LineTraceSingleByChannel(Ground,TargetLocation+FVector(0,0,1000),TargetLocation-FVector(0,0,1000),ECC_Visibility) && Ground.ImpactNormal.Z>.9f)
+            {
+                TargetLocation.Z=Ground.ImpactPoint.Z+50;
+                if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(TargetLocation,FRotator::ZeroRotator)) Target->SetTargetNumber(I+1);
+            }
+        }
+        FVector Location(650,650,5); FHitResult Hit;
+        if(GetWorld()->LineTraceSingleByChannel(Hit,Location+FVector(0,0,1000),Location-FVector(0,0,1000),ECC_Visibility) && Hit.ImpactNormal.Z>.9f)
+        { Location.Z=Hit.ImpactPoint.Z+5; GetWorld()->SpawnActor<ACelestDamageTestZone>(Location,FRotator(0,180,0)); }
+    }
     if (auto* PawnClass = GetDefault<UCelestFrontendApiSettings>()->CharacterPawnClass.TryLoadClass<APawn>()) DefaultPawnClass = PawnClass;
     GetWorldTimerManager().SetTimer(AutosaveTimer, this, &ACelestGameMode::Autosave, 30, true);
 }
@@ -79,27 +96,16 @@ void ACelestGameMode::SpawnInventoryTestItems(APawn* Pawn)
 {
     if (bTestItemsSpawned || !Pawn || !FParse::Param(FCommandLine::Get(), TEXT("CelestInventoryTestPickups"))) return;
     bTestItemsSpawned = true;
-    for (int32 Index=0; Index<77; ++Index)
+    for (int32 Index=0; Index<10; ++Index)
     {
-        const bool bXpBox=Index>=7;
-        const int32 GroupIndex=bXpBox?Index-7:Index;
-        // Seven X boxes and fourteen Y boxes, with a two-metre clear aisle between the groups.
-        const int32 Columns=bXpBox?4:3;
-        const float Side=bXpBox?116+(GroupIndex%Columns)*85:-116-(GroupIndex%Columns)*85;
-        const float Forward=170+(GroupIndex/Columns)*90;
-        FVector Location = Pawn->GetActorLocation() + Pawn->GetActorForwardVector() * Forward
-            + Pawn->GetActorRightVector() * Side;
-        if (Index>=21)
-        {
-            // Verified clear corner of Lvl_ThirdPerson, independent of the first player's saved position.
-            const int32 ReserveIndex=Index-21;
-            Location=FVector(-1300+(ReserveIndex%8)*85,600+(ReserveIndex/8)*90,300);
-        }
+        const bool bXpBox=Index>=5;
+        // Central green disc: centre (0,-10), top Z=210, radius 350.
+        FVector Location(bXpBox?80:-80,-170+(Index%5)*80,226);
         FHitResult Hit; FCollisionQueryParams Params; Params.AddIgnoredActor(Pawn);
         if (!GetWorld()->LineTraceSingleByChannel(Hit,Location+FVector(0,0,200),Location-FVector(0,0,500),ECC_Visibility,Params)
-            || Hit.ImpactNormal.Z<.9f || (Index>=21 && FMath::Abs(Hit.ImpactPoint.Z)>5.f)) continue;
+            || Hit.ImpactNormal.Z<.9f) continue;
         Location.Z=Hit.ImpactPoint.Z+16;
-        if (auto* Pickup=GetWorld()->SpawnActor<ACelestWorldPickup>(Location,Pawn->GetActorRotation()+FRotator(0,180,0))) Pickup->SetExperienceReward(Index>=7);
+        if (auto* Pickup=GetWorld()->SpawnActor<ACelestWorldPickup>(Location,FRotator::ZeroRotator)) Pickup->SetExperienceReward(bXpBox);
     }
 }
 void ACelestGameMode::Pickup(ACelestPlayerController* Controller, ACelestWorldPickup* Item)
@@ -130,6 +136,13 @@ void ACelestGameMode::AssignToolbarItem(ACelestPlayerController* Controller, con
     if (!PS->Progress.Inventory.AssignItem(Id,Bar,Index,PS->Progress.ToolbarSettings.bIsLocked))
     { Controller->ClientInventoryNotice(TEXT("Nicht möglich: Leiste gesperrt oder dieser Platz akzeptiert keine Items.")); return; }
     PS->Progress.ToolbarSkills.RemoveAll([=](const auto& B){return B.Bar==Bar && B.Index==Index;});
+    PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
+}
+void ACelestGameMode::CompactInventory(ACelestPlayerController* Controller)
+{
+    auto* Record=Connections.Find(Controller); auto* PS=Controller?Controller->GetPlayerState<ACelestPlayerState>():nullptr;
+    if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded) return;
+    if (!PS->Progress.Inventory.Compact()) return;
     PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
 }
 void ACelestGameMode::SaveInventoryChange(ACelestPlayerController* Controller)
@@ -200,6 +213,7 @@ void ACelestGameMode::LearnSkill(ACelestPlayerController* Controller,int32 Numbe
     auto* Rank=PS->Progress.LearnedSkills.FindByPredicate([Number](const auto& R){return R.Number==Number;});
     if (!Rank) { FCelestLearnedSkill New; New.Number=Number; PS->Progress.LearnedSkills.Add(New); Rank=&PS->Progress.LearnedSkills.Last(); }
     Rank->Level=Skill->LearnedLevel;
+    PS->RefreshLearnedStats();
     PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); Record->LastState=Snapshot(Controller,*Record);
     const int32 LearnedRank=Skill->LearnedLevel;
     TWeakObjectPtr<ACelestPlayerController> PC(Controller);

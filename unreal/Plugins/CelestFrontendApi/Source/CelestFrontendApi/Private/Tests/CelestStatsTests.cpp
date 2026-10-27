@@ -1,5 +1,12 @@
 #include "CelestCharacterStats.h"
 #include "CelestPlayerState.h"
+#include "CelestStamina.h"
+#include "CelestCombatDamage.h"
+#include "CelestTrainingTarget.h"
+#include "CelestMagicProjectile.h"
+#include "Components/PrimitiveComponent.h"
+#include "Engine/DamageEvents.h"
+#include "TimerManager.h"
 #include "Engine/World.h"
 #include "CelestStatsTestData.h"
 #include "Dom/JsonObject.h"
@@ -14,6 +21,33 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestStatsContractTest, "Celest.FrontendApi.CharacterStats", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FCelestStatsContractTest::RunTest(const FString&)
 {
+    double ArmorDamage=0,ArmorReduction=0;
+    TestTrue(TEXT("Zero-defense physical hit accepted"),CelestCombat::CalculatePlayerDamage(100,0,66,ECelestDamageType::Physical,ArmorDamage,ArmorReduction));
+    TestEqual(TEXT("Zero defense takes full damage"),ArmorDamage,100.);
+    CelestCombat::CalculatePlayerDamage(100,92.9,66,ECelestDamageType::Physical,ArmorDamage,ArmorReduction);
+    TestEqual(TEXT("Richard below armor threshold takes full damage"),ArmorDamage,100.);
+    CelestCombat::CalculatePlayerDamage(100,215.688,66,ECelestDamageType::Physical,ArmorDamage,ArmorReduction);
+    TestTrue(TEXT("Approved physical anchor halves damage"),FMath::IsNearlyEqual(ArmorDamage,50.,1e-9));
+    CelestCombat::CalculatePlayerDamage(100,214.368,66,ECelestDamageType::Magical,ArmorDamage,ArmorReduction);
+    TestTrue(TEXT("Approved magical anchor halves damage"),FMath::IsNearlyEqual(ArmorDamage,50.,1e-9));
+    CelestCombat::CalculatePlayerDamage(100,215.688,132,ECelestDamageType::Physical,ArmorDamage,ArmorReduction);
+    TestTrue(TEXT("Higher attacker level reduces armor effectiveness"),FMath::IsNearlyEqual(ArmorDamage,100.,1e-9));
+    TestFalse(TEXT("Invalid attacker level rejected"),CelestCombat::CalculatePlayerDamage(100,10,0,ECelestDamageType::Physical,ArmorDamage,ArmorReduction));
+    TestFalse(TEXT("Negative damage cannot become healing"),CelestCombat::CalculatePlayerDamage(-100,10,66,ECelestDamageType::Physical,ArmorDamage,ArmorReduction));
+    TestFalse(TEXT("Invalid defense rejected"),CelestCombat::CalculatePlayerDamage(100,-1,66,ECelestDamageType::Physical,ArmorDamage,ArmorReduction));
+    FCelestStaminaPool Pool;
+    Pool.Advance(100,true,false); TestTrue(TEXT("100 seconds running exhausts 100 stamina"),FMath::IsNearlyZero(Pool.Current));
+    Pool.Advance(2,false,false); TestTrue(TEXT("Recovery waits two seconds after running"),FMath::IsNearlyZero(Pool.Current));
+    Pool.Advance(1,false,false); TestTrue(TEXT("Walking recovers three percent per second"),FMath::IsNearlyEqual(Pool.Current,.03));
+    TestFalse(TEXT("Jump rejected below five stamina"),Pool.Jump());
+    Pool.Current=.5; TestTrue(TEXT("Jump can spend five stamina"),Pool.Jump());
+    TestTrue(TEXT("Jump costs exactly five stamina"),FMath::IsNearlyEqual(Pool.Current,.45));
+    Pool.Advance(1,false,true); TestTrue(TEXT("No recovery during jump"),FMath::IsNearlyEqual(Pool.Current,.45));
+    Pool.Advance(2.5,false,false); TestTrue(TEXT("Recovery accounts only for time after landing pause"),FMath::IsNearlyEqual(Pool.Current,.465));
+    Pool.Maximum=2; Pool.Current=1; Pool.RecoveryDelay=0; Pool.Advance(1,false,false);
+    TestTrue(TEXT("Recovery scales with maximum stamina"),FMath::IsNearlyEqual(Pool.Current,1.06));
+    Pool.Advance(100,false,false); TestEqual(TEXT("Recovery is capped at maximum"),Pool.Current,2.);
+    Pool.Advance(-1,true,false); TestEqual(TEXT("Negative time cannot change stamina"),Pool.Current,2.);
     TSharedPtr<FJsonObject> Json;
     FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(CelestStatsFixture()), Json);
     FCelestStatProfile Profile; TestTrue(TEXT("Valid profile parses"), CelestStats::Parse(Json, Profile));
@@ -67,6 +101,97 @@ bool FCelestStatsContractTest::RunTest(const FString&)
     TestTrue(TEXT("Further XP does not duplicate revealed skills"),DiscoveryState->GrantExperience(1));
     TestEqual(TEXT("Catalog count follows live reveals"),DiscoveryState->SkillCatalogCount,3);
     DiscoveryWorld->DestroyWorld(false);
+    auto* RegenWorld=UWorld::CreateWorld(EWorldType::Game,false);
+    auto* RegenState=RegenWorld->SpawnActor<ACelestPlayerState>();
+    FCelestAdmission RegenAdmission; RegenAdmission.State.Level=1; RegenAdmission.State.bHasVitals=true;
+    RegenAdmission.State.CurrentHealth=50; RegenAdmission.State.CurrentMana=10;
+    RegenAdmission.StatProfile=Profile; RegenAdmission.StatProfile.RegenerationIntervalSeconds=3;
+    auto AddBase=[&RegenAdmission](const TCHAR* Key,double Value,bool Attribute=false) {
+        FCelestStatValue V;V.Key=Key;V.Value=Value;V.bKnown=true;V.bAttribute=Attribute;RegenAdmission.StatProfile.Base.Add(V);
+    };
+    AddBase(TEXT("healthRegen"),12);AddBase(TEXT("manaRegen"),25);AddBase(TEXT("block"),0);AddBase(TEXT("physicalDefense"),0);
+    AddBase(TEXT("strength"),0,true);AddBase(TEXT("physicalAttack"),0);
+    FCelestStatConversion StrengthRule;StrengthRule.Attribute=TEXT("strength");StrengthRule.Target=TEXT("physicalAttack");StrengthRule.Factor=1.8;RegenAdmission.StatProfile.Conversions.Add(StrengthRule);
+    FCelestSkillSummary Permanent;Permanent.Number=500;Permanent.Type=TEXT("passive");Permanent.LearnedLevel=1;Permanent.bLearnedLevelKnown=true;Permanent.MaximumLevel=2;
+    FCelestPassiveStatColumn Bonus;Bonus.Key=TEXT("vitality");Bonus.Values={10,20};Permanent.PassiveStats.Add(Bonus);
+    Bonus.Key=TEXT("block");Bonus.Values={2,4};Permanent.PassiveStats.Add(Bonus);
+    Bonus.Key=TEXT("strength");Bonus.SourceAttribute=TEXT("vitality");Bonus.Values={.1,.2};Permanent.PassiveStats.Add(Bonus);
+    Bonus.Key=TEXT("manaRegen");Bonus.SourceAttribute=NAME_None;Bonus.bFraction=true;Bonus.Values={.1,.2};Permanent.PassiveStats.Add(Bonus);
+    RegenAdmission.Skills.Add(Permanent);
+    RegenState->Load(RegenAdmission);
+    TestEqual(TEXT("Learned passive contributes attributes once on admission"),RegenState->Health.Maximum,500.);
+    TestEqual(TEXT("Learned passive contributes block without a weapon"),RegenState->Stats.Get(TEXT("block")),2.);
+    TestEqual(TEXT("Attribute-derived passive strength converts into attack once"),RegenState->Stats.Get(TEXT("physicalAttack")),1.8);
+    TestEqual(TEXT("Passive maximum increase does not heal"),RegenState->Health.Current,50.);
+    RegenState->RegenerateVitals();
+    TestEqual(TEXT("One HP regeneration tick restores its exact amount"),RegenState->Health.Current,62.);
+    TestEqual(TEXT("Percentage regeneration bonus applies after the flat amount"),RegenState->Mana.Current,37.5);
+    RegenState->Skills[0].LearnedLevel=2;RegenState->RefreshLearnedStats();RegenState->RefreshLearnedStats();
+    TestEqual(TEXT("Rank refresh replaces passive bonus rather than accumulating"),RegenState->Health.Maximum,800.);
+    TestEqual(TEXT("Rank upgrade updates block immediately"),RegenState->Stats.Get(TEXT("block")),4.);
+    TestEqual(TEXT("Rank refresh preserves actual health"),RegenState->Health.Current,62.);
+    RegenState->Health.Current=799;RegenState->Mana.Current=99;RegenState->RegenerateVitals();
+    TestEqual(TEXT("HP regeneration clamps at maximum"),RegenState->Health.Current,800.);
+    TestEqual(TEXT("Mana regeneration clamps at maximum"),RegenState->Mana.Current,100.);
+    RegenState->ChangeHealth(-10); RegenState->SpendMana(10);
+    TestTrue(TEXT("Damage pauses health regeneration"),RegenState->IsHealthRegenerationPaused());
+    RegenState->RegenerateVitals();
+    TestEqual(TEXT("Health cannot regenerate during damage cooldown"),RegenState->Health.Current,790.);
+    TestEqual(TEXT("Mana regenerates independently during damage cooldown"),RegenState->Mana.Current,100.);
+    RegenWorld->GetTimerManager().Tick(0.f); // Activate pending timers in this isolated world.
+    { TGuardValue<uint64> SimulatedFrame(GFrameCounter,GFrameCounter+1); RegenWorld->GetTimerManager().Tick(3.1f); }
+    TestFalse(TEXT("Health recovery unlocks three seconds after last damage"),RegenState->IsHealthRegenerationPaused());
+    RegenState->RegenerateVitals();
+    TestEqual(TEXT("Health regeneration resumes after damage cooldown"),RegenState->Health.Current,800.);
+    for(auto& Value:RegenState->Stats.Values) if(Value.Key==TEXT("physicalDefense")) Value.Value=215.688;
+    RegenState->Health.Current=800;
+    TestTrue(TEXT("Server damage entry point uses live physical armor"),FMath::IsNearlyEqual(RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),50.,1e-9));
+    TestTrue(TEXT("Armored damage pauses HP regeneration"),RegenState->IsHealthRegenerationPaused());
+    TestEqual(TEXT("Damage entry point rejects invalid input"),RegenState->ReceiveCombatDamage(-100,66,ECelestDamageType::Physical),0.);
+    RegenState->Health.Current=20;
+    TestEqual(TEXT("Lethal damage clamps to remaining health"),RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),20.);
+    TestEqual(TEXT("Dead characters reject further combat damage"),RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),0.);
+    RegenState->Health.Current=0;RegenState->Mana.Current=0;RegenState->RegenerateVitals();
+    TestEqual(TEXT("Regeneration cannot resurrect a dead character"),RegenState->Health.Current,0.);
+    TestEqual(TEXT("Dead character does not regenerate mana"),RegenState->Mana.Current,0.);
+    auto* Training=RegenWorld->SpawnActor<ACelestTrainingTarget>();
+    TestEqual(TEXT("Training target receives engine damage"),Training->TakeDamage(100,FDamageEvent(),nullptr,nullptr),100.f);
+    Training->TakeDamage(100,FDamageEvent(),nullptr,nullptr);
+    TestEqual(TEXT("Training target counts repeated hits"),Training->Hits.Count,2);
+    TestEqual(TEXT("Training damage accumulates without a health cap"),Training->Hits.TotalDamage,200.);
+    TestEqual(TEXT("Training health reflects actual received damage"),Training->Health,800.);
+    TestFalse(TEXT("Training target survives repeated damage"),Training->IsActorBeingDestroyed());
+    TestEqual(TEXT("Training target rejects negative damage"),Training->TakeDamage(-1,FDamageEvent(),nullptr,nullptr),0.f);
+    TestEqual(TEXT("Invalid damage does not increment hit count"),Training->Hits.Count,2);
+    auto* Projectile=RegenWorld->SpawnActor<ACelestMagicProjectile>(FVector(200,0,100),FRotator::ZeroRotator);
+    Projectile->Launch(Training->GetActorLocation(),111.38);
+    FHitResult MagicHit(Training,Cast<UPrimitiveComponent>(Training->GetRootComponent()),Training->GetActorLocation(),FVector::UpVector);
+    Projectile->Impact(MagicHit);
+    TestEqual(TEXT("Projectile collision delivers one actual hit"),Training->Hits.Count,3);
+    TestTrue(TEXT("Projectile uses the captured magic attack instead of fixed test damage"),FMath::IsNearlyEqual(Training->Hits.LastDamage,111.38,1e-4));
+    Projectile->Impact(MagicHit);
+    TestEqual(TEXT("Duplicate collision notification cannot deal damage twice"),Training->Hits.Count,3);
+    CelestMagic::FFlightPath Paths[3];
+    const FVector FlightStart(0,0,100),FlightEnd(500,0,100);
+    for(uint8 Variant=0;Variant<3;++Variant)
+    {
+        Paths[Variant].Build(FlightStart,FlightEnd,FVector(-1,0,0),Variant);
+        TestTrue(TEXT("Every curve starts at the casting hand"),Paths[Variant].AtDistance(0).Equals(FlightStart,.001));
+        TestTrue(TEXT("All three curves end at exactly the same target point"),Paths[Variant].AtDistance(Paths[Variant].Length).Equals(FlightEnd,.001));
+        TestTrue(TEXT("Every curve shares the final straight target approach"),Paths[Variant].AtDistance(Paths[Variant].Length-30).Equals(FVector(470,0,100),.001));
+        TestTrue(TEXT("Curved travel uses arc length rather than straight-line lifetime"),Paths[Variant].Length>500);
+        const double Step=CelestMagic::FlightSpeed*.01;
+        for(double Distance=Step;Distance<Paths[Variant].Length;Distance+=Step)
+            TestTrue(TEXT("Arc-length sampling maintains projectile speed through bends"),FMath::Abs(FVector::Distance(Paths[Variant].AtDistance(Distance-Step),Paths[Variant].AtDistance(Distance))-Step)<.05);
+    }
+    TestTrue(TEXT("First shot bows to the caster right"),Paths[0].AtDistance(175).Y>30);
+    TestTrue(TEXT("Second shot bows to the caster left"),Paths[1].AtDistance(175).Y<-30);
+    TestTrue(TEXT("Third shot bows upward"),Paths[2].AtDistance(175).Z>130);
+    TestTrue(TEXT("Side curves have symmetric lengths"),FMath::IsNearlyEqual(Paths[0].Length,Paths[1].Length,.001));
+    Training->TakeDamage(5000,FDamageEvent(),nullptr,nullptr);
+    TestEqual(TEXT("Target health clamps at zero after overkill"),Training->Health,0.);
+    TestFalse(TEXT("Empty training health does not destroy the fixture"),Training->IsActorBeingDestroyed());
+    RegenWorld->DestroyWorld(false);
     Json->SetNumberField(TEXT("version"), 1);
     FCelestStatProfile Rejected;
     TestFalse(TEXT("Old combined contract rejected"), CelestStats::Parse(Json, Rejected));

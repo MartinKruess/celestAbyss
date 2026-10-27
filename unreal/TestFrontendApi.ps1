@@ -28,9 +28,9 @@ try {
     if ($nativeExit -ne 0) { throw "Native tests failed (exit $nativeExit)." }
     # Unreal's TestExit may return zero even when an automation assertion fails.
     $automationLog = Get-Content -LiteralPath (Join-Path $testOutput 'frontend-api-tests.log')
-    if (($automationLog | Select-String 'Test Completed. Result=\{Fail\}').Count -gt 0 -or ($automationLog | Select-String 'Test Completed. Result=\{Success\}').Count -ne 11) { throw 'Native automation results contain a failure or missing test.' }
+    if (($automationLog | Select-String 'Test Completed. Result=\{Fail\}').Count -gt 0 -or ($automationLog | Select-String 'Test Completed. Result=\{Success\}').Count -ne 12) { throw 'Native automation results contain a failure or missing test.' }
     if ($report.calls -ne 18 -or $report.failures.Count -ne 0 -or $report.rosterCount -ne 0 -or -not $report.released -or $report.saveSequence -ne 3) { throw 'Synthetic HTTP contract did not pass all expected requests.' }
-    Write-Output 'Eleven native tests passed, including creation navigation and password visibility; 18 isolated HTTP requests including stats admission, save recovery, final save and logout. No game or live database used.'
+    Write-Output 'Twelve native tests passed, including skill tooltip rank previews and requirement colors; 18 isolated HTTP requests including stats admission, save recovery, final save and logout. No game or live database used.'
 }
 finally {
     $env:CELEST_DEDICATED_API_KEY = $previousDedicatedKey

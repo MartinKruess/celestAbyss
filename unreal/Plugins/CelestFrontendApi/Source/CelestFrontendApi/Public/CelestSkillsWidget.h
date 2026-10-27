@@ -31,9 +31,8 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanelSlot> DetailSlot;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> Points;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> Empty;
-    UPROPERTY(Transient) TObjectPtr<class UTextBlock> DetailTitle;
-    UPROPERTY(Transient) TObjectPtr<class UTextBlock> DetailMeta;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> DetailDescription;
+    UPROPERTY(Transient) TObjectPtr<class UCelestSkillTooltipWidget> DetailTooltip;
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> TreeCanvas;
     UPROPERTY(Transient) TObjectPtr<class UCelestSkillCanvas> PanCanvas;
     UPROPERTY(Transient) TObjectPtr<class UCelestSkillCanvas> LowerLeftCanvas;
@@ -43,7 +42,6 @@ private:
     UPROPERTY(Transient) TArray<TObjectPtr<class UCelestSkillTreeLinks>> AllLinks;
     UPROPERTY(Transient) TObjectPtr<class UButton> LearnButton;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> LearnLabel;
-    UPROPERTY(Transient) TObjectPtr<class UTextBlock> Requirements;
     UPROPERTY(Transient) TObjectPtr<class UCelestSkillTreeLinks> Links;
     UPROPERTY(Transient) TArray<TObjectPtr<class UCelestSkillNodeWidget>> Nodes;
     UTextBlock* MakeText(const FString& Value, int32 Size = 14, bool Muted = false);

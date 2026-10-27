@@ -5,16 +5,17 @@ import { characterError } from './characterPolicy.js';
 
 const growth = JSON.parse(fs.readFileSync(new URL('../data/balancing/class-base-growth.json', import.meta.url), 'utf8'));
 const experience = JSON.parse(fs.readFileSync(new URL('../data/balancing/player-experience-levels.json', import.meta.url), 'utf8'));
-const aliases = { Druide: 'druid', Shamane: 'shaman' };
+// Read compatibility for the retired Knife typo; new characters use Knight.
+const aliases = { Druide: 'druid', Shamane: 'shaman', Knife: 'knight', knife: 'knight' };
 export const canonicalStatClass = key => aliases[key] || String(key).toLowerCase();
 const primary = ['vitality', 'strength', 'intelligence', 'wisdom', 'dexterity', 'agility', 'luck'];
-const labels = { vitality: 'Vita', strength: 'Staerke', intelligence: 'Intelligenz', wisdom: 'Willenskraft',
-  dexterity: 'Geschick', agility: 'Agilitaet', luck: 'Glueck', maxHealth: 'Max HP', maxMana: 'Max Mana',
+const labels = { vitality: 'Vitalität', strength: 'Stärke', intelligence: 'Intelligenz', wisdom: 'Willenskraft',
+  dexterity: 'Geschicklichkeit', agility: 'Agilität', luck: 'Glück', maxHealth: 'Max HP', maxMana: 'Max Mana',
   physicalAttack: 'Physischer Angriff', magicalAttack: 'Magischer Angriff', physicalDefense: 'Physische Verteidigung',
   magicalDefense: 'Magische Verteidigung', attackSpeed: 'Angriffstempo', movementSpeed: 'Bewegungstempo',
   accuracy: 'Trefferwertung', dodge: 'Ausweichwertung', critChanceRating: 'Kritische Trefferwertung',
   criticalDamageBonus: 'Kritischer Schaden', block: 'Blockwertung', penetration: 'Durchdringung',
-  healthRegen: 'HP-Regeneration pro Tick', manaRegen: 'Mana-Regeneration pro Tick', maxStamina: 'Max Ausdauer' };
+  healthRegen: 'HP-Regeneration', manaRegen: 'Mana-Regeneration', maxStamina: 'Max Ausdauer' };
 const fail = () => { throw characterError('CLASS_STATS_NOT_CONFIGURED', 503); };
 const finite = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 1e12;
 
@@ -37,7 +38,7 @@ export function buildCharacterStatProfile(template, level, experienceRows = expe
   const stats = Object.entries(base).filter(([stat]) => labels[stat] && !primary.includes(stat)).map(([stat, value]) => ({ key: stat, label: labels[stat], value, known: true, attribute: false }));
   for (const stat of ['accuracy','dodge','critChanceRating','criticalDamageBonus','block','penetration','healthRegen','manaRegen']) {
     if (!stats.some(s => s.key === stat)) {
-      const configured = stat === 'healthRegen' ? template.regeneration?.baseHealthPerTick : stat === 'manaRegen' ? template.regeneration?.baseManaPerTick : stat === 'criticalDamageBonus' ? model.criticalHitRules?.baseDamageBonus : undefined;
+      const configured = stat === 'healthRegen' ? template.regeneration?.baseHealthPerTick : stat === 'manaRegen' ? template.regeneration?.baseManaPerTick : stat === 'criticalDamageBonus' ? model.criticalHitRules?.baseDamageBonus : 0;
       if (configured !== undefined && !finite(configured)) return fail();
       stats.push({ key: stat, label: labels[stat], value: configured ?? 0, known: configured !== undefined, attribute: false });
     }
@@ -68,6 +69,7 @@ export function buildCharacterStatProfile(template, level, experienceRows = expe
   const row = Array.isArray(experienceRows) ? experienceRows.find(r => r.level === level) : null;
   if (!row || (level < experience.rules.maximumLevel && (!Number.isSafeInteger(row.neededXp) || row.neededXp <= 0))) return fail();
   return { version: 2, classKey: key, baseLevel: foundation.baseLevel,
+    regenerationIntervalSeconds: template.regeneration?.tickIntervalSeconds ?? 0,
     baseValues: stats.filter(s => !s.attribute), baseAttributes: stats.filter(s => s.attribute), conversions,
     growth: Object.entries(attributeGrowth).map(([key, perLevel]) => ({ key, perLevel })),
     maximumLevel: experience.rules.maximumLevel, neededExperience: row?.neededXp ?? 0,

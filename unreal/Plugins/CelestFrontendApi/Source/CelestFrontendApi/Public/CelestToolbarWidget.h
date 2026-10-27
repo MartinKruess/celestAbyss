@@ -49,6 +49,8 @@ private:
     FDelegateHandle ChangeHandle;
     UPROPERTY(Transient) TArray<TObjectPtr<UProgressBar>> ExperienceSegments;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> ExperienceLabel;
+    UPROPERTY(Transient) TObjectPtr<UProgressBar> StaminaBar;
+    UPROPERTY(Transient) TObjectPtr<USizeBox> StaminaArea;
     UPROPERTY(Transient) TObjectPtr<UBorder> ExperienceHoverArea;
     UPROPERTY(Transient) TObjectPtr<UBorder> ExperienceReadout;
     UPROPERTY(Transient) TObjectPtr<USizeBox> ExtraCompanionSlot;

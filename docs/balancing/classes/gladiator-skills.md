@@ -162,7 +162,7 @@ Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 
 | category | Human |
 | charClass[0] | Witcher |
 | charClass[1] | Herbalist |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Archer |
 | charClass[5] | Hunter |
@@ -266,7 +266,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -364,7 +364,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -444,7 +444,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -578,7 +578,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -651,7 +651,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -730,7 +730,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -809,7 +809,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -883,7 +883,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -993,7 +993,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -1209,7 +1209,7 @@ Permanenter passiver Bonus mit zehn Stufen. Stärke, Vitalität und Willenskraft
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Expansion of the Body |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -1338,7 +1338,7 @@ Trifft den Gegner nach 0,2 Sekunden Aufladen mit einem mächtigen Hieb. Der phys
 | cd | 27 |
 | charClass[0] | Gladiator |
 | charClass[1] | Berserker |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Butcher |
 | charClass[5] | Destroyer |
@@ -1411,7 +1411,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
 | cd | 20 |
 | charClass[0] | Gladiator |
 | charClass[1] | Berserker |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1448,7 +1448,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
 | learningLimits.defaultMaxLevel | 2 |
 | learningLimits.classOverrides.Gladiator | 1 |
 | learningLimits.classOverrides.Berserker | 1 |
-| learningLimits.classOverrides.Knife | 2 |
+| learningLimits.classOverrides.Knight | 2 |
 | learningLimits.classOverrides.Templar | 2 |
 | learningLimits.classOverrides.Ritter | 2 |
 | learningLimits.classOverrides.Tempelritter | 2 |
@@ -1661,7 +1661,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +1 Vitalität, +0,5 Willenskraft;
 | category | passive |
 | charClass[0] | Butcher |
 | charClass[1] | Destroyer |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Gladiator |
 | charClass[5] | Berserker |
@@ -1826,7 +1826,7 @@ Gruppenbuff für dich, Gruppenmitglieder und Begleiter. Je Stufe +1 Stärke und 
 | skillName_eng | Body Reinforcement |
 | category | active |
 | cd | 60 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -2695,7 +2695,7 @@ Eigene Angriffe können Überlebenswille auslösen, wenn der Skill bereit ist: u
 | skillName_eng | Will to Survive |
 | category | passive |
 | cd | 30 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |

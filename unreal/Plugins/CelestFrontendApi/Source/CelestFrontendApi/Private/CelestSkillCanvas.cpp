@@ -1,19 +1,29 @@
+#include "CelestSkillCanvas.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestPlayerController.h"
 #include "CelestSkillNodeWidget.h"
-#include "CelestSkillCanvas.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "CelestUiStyle.h"
 #include "InputCoreTypes.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 void UCelestSkillCanvas::NativeOnInitialized()
 {
     Super::NativeOnInitialized();
     auto* Background=WidgetTree->ConstructWidget<UBorder>(); Background->SetPadding(FMargin(0));
     Background->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B141D")),0,FLinearColor::Transparent,0));
+    if (auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/UI/Materials/M_UI_SkillMist.M_UI_SkillMist"),nullptr,LOAD_NoWarn))
+    {
+        MistMaterial=UMaterialInstanceDynamic::Create(Material,this);
+        FSlateBrush MistBrush; MistBrush.SetResourceObject(MistMaterial);
+        MistBrush.DrawAs=ESlateBrushDrawType::Image; MistBrush.TintColor=FLinearColor::White;
+        Background->SetBrush(MistBrush);
+        Background->SetBrushColor(FLinearColor::White);
+    }
     Background->SetClipping(EWidgetClipping::ClipToBounds); WidgetTree->RootWidget=Background;
     auto* Viewport=WidgetTree->ConstructWidget<UCanvasPanel>(); Background->AddChild(Viewport);
     Content=WidgetTree->ConstructWidget<UCanvasPanel>(); ContentSlot=Viewport->AddChildToCanvas(Content); ContentSlot->SetSize(Dimensions);
@@ -32,6 +42,15 @@ void UCelestSkillCanvas::ClampOffset(FVector2D View)
 void UCelestSkillCanvas::NativeTick(const FGeometry& Geometry,float Delta)
 {
     Super::NativeTick(Geometry,Delta); const auto View=Geometry.GetLocalSize();
+    if (MistMaterial && View.X>0 && View.Y>0)
+    {
+        const FVector4 Viewport(View.X,View.Y,FragmentOrigin.X,FragmentOrigin.Y);
+        if (!Viewport.Equals(CachedMistViewport))
+        {
+            MistMaterial->SetVectorParameterValue(TEXT("Viewport"),FLinearColor(Viewport.X,Viewport.Y,Viewport.Z,Viewport.W));
+            CachedMistViewport=Viewport;
+        }
+    }
     const FVector2D FullView=SharedView.X>0?SharedView:View;
     if (!PanState->bPositioned && FullView.X>0) { PanState->Offset={(FullView.X-Dimensions.X*GetZoom())*.5,16}; PanState->bPositioned=true; }
     Content->SetRenderScale(FVector2D(GetZoom(),GetZoom()));
@@ -42,7 +61,7 @@ void UCelestSkillCanvas::ZoomAt(int32 Steps,FVector2D MousePoint,FVector2D View)
     auto& Offset=PanState->Offset;
     MousePoint+=FragmentOrigin;
     const FVector2D Point=(MousePoint-Offset)/GetZoom();
-    PanState->ZoomStep=FMath::Clamp(PanState->ZoomStep+Steps,0,2);
+    PanState->ZoomStep=FMath::Clamp(PanState->ZoomStep+Steps,0,4);
     Content->SetRenderScale(FVector2D(GetZoom(),GetZoom()));
     Offset=MousePoint-Point*GetZoom(); ClampOffset(View);
 }

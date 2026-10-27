@@ -17,7 +17,7 @@ for(const [key,catalog] of Object.entries(fixtures))test(`${key}: starter prereq
  for(const nr of [139,201,135])assert.deepEqual(starterTreeMetadata(definitions.find(s=>s.nr===nr),definitions).requirements,[{number:root.nr,level:2}]);
  const attack=definitions.find(s=>s.type==='skill'&&s.learningRequirements.minimumCharacterLevel===6);
  if(attack)assert.deepEqual(starterTreeMetadata(attack,definitions).requirements,[{number:201,level:2}]);
- else assert.equal(key,'shaman','Only the reviewed shaman catalog starts its attack at level eight');
+ else assert(['shaman','knight'].includes(key),'Reviewed exceptions start at level eight or ten');
  for(const [nr,parent] of [[133,134],[136,135],[137,136],[144,139],[14,139],[25,139],[142,139]]) {
   const skill=definitions.find(s=>s.nr===nr);if(skill)assert.deepEqual(starterTreeMetadata(skill,definitions).requirements,[{number:parent,level:Math.min(3,definitions.find(s=>s.nr===parent).maxSkillLv)}]);
  }
@@ -113,12 +113,42 @@ test('reviewed druid elemental, spirit and training paths use the existing class
  for(const skill of catalog)if(!skill.raceCore)assert(skill.requirements.length>0);
  const visit=(nr,path=[])=>{assert(!path.includes(nr));for(const r of catalog.find(s=>s.number===nr).requirements)visit(r.number,[...path,nr]);};
  catalog.forEach(s=>visit(s.number));
- assert.deepEqual(fixtures.herbalist.find(s=>s.number===29).requirements,[],'Druid ice-lance relation must not silently change herbalist');
+ assert.deepEqual(fixtures.herbalist.find(s=>s.number===29).requirements,[{number:31,level:3}],'Herbalist ice lance follows electric field, separately from the druid path');
 });
-test('herbalist catalyst follows pure catalyst while sixteen unlock levels remain unresolved',()=>{
- const catalog=fixtures.herbalist;assert.equal(catalog.length,32);assert.equal(catalog.find(s=>s.number===205).minimumCharacterLevel,fixtures.druid.find(s=>s.number===204).minimumCharacterLevel);assert.equal(catalog.find(s=>s.number===205).minimumCharacterLevel,47);assert.equal(catalog.filter(s=>s.minimumCharacterLevel<1).length,16);
+test('knight reviewed sword, shield and defense paths retain the gladiator provoke parent',()=>{
+ const catalog=fixtures.knight;
+ const parents={77:201,158:139,93:201,102:201,94:93,140:45,19:158,55:19,75:140,160:102,23:77,42:55,171:144,107:171,95:93,114:75,82:107,28:95,40:158,141:28};
+ for(const[nr,parent]of Object.entries(parents)){const source=catalog.find(s=>s.number===parent);assert.deepEqual(catalog.find(s=>s.number===Number(nr)).requirements,[{number:parent,level:Math.min(3,source.maximumLevel)}]);}
+ assert.deepEqual(catalog.find(s=>s.number===59).requirements,[{number:28,level:3},{number:141,level:3}]);
+ assert.deepEqual(fixtures.gladiator.find(s=>s.number===158).requirements,[{number:139,level:3}]);
+ assert.deepEqual(fixtures.gladiator.find(s=>s.number===77).requirements,[{number:61,level:1}]);
+ assert.equal(catalog.length,32);assert.deepEqual(catalog.filter(s=>s.raceCore).map(s=>s.number),[5]);
+ const visit=(nr,path=[])=>{assert(!path.includes(nr),'No prerequisite cycle');const s=catalog.find(s=>s.number===nr);assert(s);for(const r of s.requirements)visit(r.number,[...path,nr]);};
+ for(const s of catalog){if(!s.raceCore)assert(s.requirements.length>0);visit(s.number);}
+});
+
+test('herbalist reviewed branches connect all skills and storm requires targeted lightning 10 and nature force 1',()=>{
+ const catalog=fixtures.herbalist;
+ const parents={31:16,29:31,167:139,164:167,46:29,165:44,221:29,71:165,69:31,4:201,166:4,56:69,81:71,123:81,84:56,205:123,57:84,32:205,169:32};
+ for(const[nr,parent]of Object.entries(parents)){const source=catalog.find(s=>s.number===parent);assert.deepEqual(catalog.find(s=>s.number===Number(nr)).requirements,[{number:parent,level:Math.min(3,source.maximumLevel)}]);}
+ assert.deepEqual(catalog.find(s=>s.number===112).requirements,[{number:57,level:10},{number:81,level:1}]);
+ const definitions=catalog.map(s=>({nr:s.number,maxSkillLv:s.maximumLevel}));
+ const storm=definitions.find(s=>s.nr===112);
+ assert.deepEqual(starterTreeMetadata(storm,definitions,'herbalist').requirements,[{number:57,level:10},{number:81,level:1}]);
+ assert.deepEqual(starterTreeMetadata(storm,definitions,'druid').requirements,[],'Herbalist storm requirements stay class scoped');
+ const visit=(nr,path=[])=>{assert(!path.includes(nr));const s=catalog.find(s=>s.number===nr);assert(s);for(const r of s.requirements)visit(r.number,[...path,nr]);};
+ for(const s of catalog){if(!s.raceCore)assert(s.requirements.length>0);visit(s.number);}
+ assert.equal(catalog.length,32);
+});
+
+test('all herbalist first unlocks are assigned and retain the catalyst rule',()=>{
+ const catalog=fixtures.herbalist;assert.equal(catalog.length,32);assert.equal(catalog.find(s=>s.number===205).minimumCharacterLevel,fixtures.druid.find(s=>s.number===204).minimumCharacterLevel);assert.equal(catalog.find(s=>s.number===205).minimumCharacterLevel,47);assert.equal(catalog.filter(s=>s.minimumCharacterLevel<1).length,0);
+ for(const[nr,level]of Object.entries({112:65,31:10,71:25,166:33,81:42,56:37,69:27,57:55,46:20,123:42,4:30,167:15,169:60,32:60,84:42,164:17}))assert.equal(catalog.find(s=>s.number===Number(nr)).minimumCharacterLevel,level);
  const visible=catalog.filter(s=>discoveredSkill(s,{level:65,completedSkillQuests:['foundation','specialization']}));
- assert.deepEqual(visible.filter(s=>s.minimumCharacterLevel>10).map(s=>s.number).sort((a,b)=>a-b),[29,165,205,221]);
+ assert.deepEqual(visible.filter(s=>s.minimumCharacterLevel>10).map(s=>s.number).sort((a,b)=>a-b),[4,29,32,46,56,57,69,71,81,84,112,123,164,165,166,167,169,205,221]);
+ assert.equal(visible.length,32);
+ for(const nr of [32,57,169,112])assert.equal(catalog.find(s=>s.number===nr).rankCosts.reduce((a,b)=>a+b,0),400);
+ for(const nr of [84,164])assert.equal(catalog.find(s=>s.number===nr).rankCosts.reduce((a,b)=>a+b,0),300);
 });
 
 test('summoner reviewed attack, movement and soul paths connect every skill without cycles',()=>{
@@ -135,15 +165,35 @@ test('summoner reviewed attack, movement and soul paths connect every skill with
  for(const skill of catalog){if(!skill.raceCore)assert(skill.requirements.length>0);visit(skill.number);}
 });
 
-test('ritualist reviewed paths preserve both fire and arcane prerequisites without cycles',()=>{
+test('ritualist retains both fire prerequisites and a single spirit prerequisite for arcane charge',()=>{
  const catalog=fixtures.ritualist;
  const parents={72:139,100:201,120:44,232:49,178:44,110:178,214:178,83:48,236:120,99:83,103:48,235:232,241:120,104:241,105:104,209:103,180:209};
  for(const[nr,parent]of Object.entries(parents)){const source=catalog.find(s=>s.number===parent);assert.deepEqual(catalog.find(s=>s.number===Number(nr)).requirements,[{number:parent,level:Math.min(3,source.maximumLevel)}]);}
  assert.deepEqual(catalog.find(s=>s.number===48).requirements,[{number:120,level:3},{number:110,level:3}]);
- assert.deepEqual(catalog.find(s=>s.number===181).requirements,[{number:139,level:3},{number:44,level:3}]);
+ assert.deepEqual(catalog.find(s=>s.number===181).requirements,[{number:44,level:3}]);
  const visit=(nr,path=[])=>{assert(!path.includes(nr),'No prerequisite cycle');const s=catalog.find(s=>s.number===nr);assert(s);for(const r of s.requirements)visit(r.number,[...path,nr]);};
  assert.equal(catalog.length,32);
  for(const skill of catalog){if(!skill.raceCore)assert(skill.requirements.length>0);visit(skill.number);}
+});
+
+test('rogue reviewed branches follow the final blade order and both deadly dance prerequisites',()=>{
+ const catalog=fixtures.villian;
+ const parents={70:27,17:139,22:201,188:43,91:188,92:188,191:139,90:188,146:43,67:43,20:22,80:191,111:17,115:111,126:111,65:126,238:80,189:146,243:70};
+ const definitions=catalog.map(s=>({nr:s.number,maxSkillLv:s.maximumLevel,type:s.type,unlockPhase:s.raceCore?'race':'class',learningRequirements:{minimumCharacterLevel:s.minimumCharacterLevel}}));
+ for(const[nr,parent]of Object.entries(parents)){
+  const skill=definitions.find(s=>s.nr===Number(nr)), source=definitions.find(s=>s.nr===parent);
+  const expected=[{number:parent,level:Math.min(3,source.maxSkillLv)}];
+  assert.deepEqual(starterTreeMetadata(skill,definitions,'villian').requirements,expected);
+  assert.deepEqual(catalog.find(s=>s.number===Number(nr)).requirements,expected);
+ }
+ assert.deepEqual(starterTreeMetadata(definitions.find(s=>s.nr===113),definitions,'villian').requirements,[{number:189,level:3},{number:243,level:3}]);
+ assert.equal(catalog.some(s=>s.number===142),false,'Current catalog does not assign dodge training to rogue');
+ assert.equal(catalog.length,32);
+ const visit=(nr,path=[])=>{assert(!path.includes(nr),'No prerequisite cycle');const s=catalog.find(s=>s.number===nr);assert(s);for(const r of s.requirements)visit(r.number,[...path,nr]);};
+ for(const s of catalog){if(!s.raceCore)assert(s.requirements.length>0);visit(s.number);}
+ // Shared skills must retain the already reviewed connections of other classes.
+ assert.deepEqual(fixtures.summoner.find(s=>s.number===191).requirements,[{number:142,level:3}]);
+ assert.deepEqual(fixtures.adventurer.find(s=>s.number===126).requirements,[{number:106,level:3}]);
 });
 
 test('Butcher completed review connects every skill and scopes its attack predecessors',()=>{

@@ -30,6 +30,12 @@ FCelestSkillLayout CelestSkillTree::Arrange(const TArray<FCelestSkillSummary>& S
     const bool bRitualist=Skills.ContainsByPredicate([](const auto& S){return S.Number==232;});
     const bool bButcher=Skills.ContainsByPredicate([](const auto& S){return S.Number==87;});
     const bool bShaman=Skills.ContainsByPredicate([](const auto& S){return S.Number==258;});
+    const bool bRogue=Skills.ContainsByPredicate([](const auto& S){return S.Number==27;})
+        && Skills.ContainsByPredicate([](const auto& S){return S.Number==188;});
+    const bool bKnight=Skills.ContainsByPredicate([](const auto& S){return S.Number==93;})
+        && Skills.ContainsByPredicate([](const auto& S){return S.Number==102;});
+    const bool bHerbalist=Skills.ContainsByPredicate([](const auto& S){return S.Number==16;})
+        && Skills.ContainsByPredicate([](const auto& S){return S.Number==31;});
     TArray<int32> Levels; TMap<int32,TArray<const FCelestSkillSummary*>> Rows;
     for (const auto& Skill:Skills)
     {
@@ -230,6 +236,54 @@ FCelestSkillLayout CelestSkillTree::Arrange(const TArray<FCelestSkillSummary>& S
                 default: break;
                 }
             }
+            if (bRogue)
+            {
+                switch (S.Number)
+                {
+                case 22: case 20: X=-80; break;
+                case 70: X=400; break;
+                case 115: X=700; break;
+                case 243: X=280; break;
+                case 27: case 17: case 111: case 126: X=400; break;
+                case 188: case 92: case 65: case 113: X=700; break;
+                case 91: X=940; break;
+                case 90: X=1180; break;
+                case 146: case 189: X=1420; break;
+                case 191: case 80: case 238: X=1550; break;
+                case 67: X=1920; break;
+                default: break;
+                }
+            }
+            if (bKnight)
+            {
+                switch (S.Number)
+                {
+                case 93: case 94: case 59: X=160; break;
+                case 95: case 28: case 141: X=-80; break;
+                case 77: case 23: X=400; break;
+                case 102: case 160: X=640; break;
+                case 140: case 75: case 114: X=940; break;
+                case 158: case 19: case 55: case 42: X=1200; break;
+                case 40: X=1440; break;
+                case 171: case 107: case 82: X=-320; break;
+                default: break;
+                }
+            }
+            if (bHerbalist)
+            {
+                switch (S.Number)
+                {
+                case 4: case 166: X=-80; break;
+                case 46: X=160; break;
+                case 16: case 31: case 29: case 221: X=400; break;
+                case 69: case 56: case 84: case 57: case 112: X=640; break;
+                case 165: case 71: case 81: X=940; break;
+                case 123: case 205: case 32: X=1180; break;
+                case 169: X=1420; break;
+                case 167: case 164: X=1550; break;
+                default: break;
+                }
+            }
             float Y=16.f+Row*120.f+(S.bRaceCore?0.f:172.f);
             if (bAdventurer && S.Number==21)
             {
@@ -338,14 +392,50 @@ TArray<FCelestSkillTreeEdge> CelestSkillTree::Connect(const FCelestSkillLayout& 
                 Edge.Start=Parent->Position+FVector2D(128,52); Edge.End=Node->Position+FVector2D(56,52);
                 Edge.Route={Edge.Start,{Rail,Edge.Start.Y},{Rail,Edge.End.Y},Edge.End};
             }
-            else if (Skill.Number==181 && (Requirement.Number==139 || Requirement.Number==44))
+            else if (Skill.Number==112 && Requirement.Number==81)
             {
-                // Bring the two arcane prerequisites into opposite sides, leaving the top edge clear.
-                const bool FromStamina=Requirement.Number==139;
-                const float Rail=(FromStamina?1320:1780)+BranchMargin;
-                Edge.End=Node->Position+FVector2D(FromStamina?56:128,52);
-                if (!FromStamina) Edge.Start=Parent->Position+FVector2D(128,52);
-                Edge.Route={Edge.Start,{Rail,Edge.Start.Y},{Rail,Edge.End.Y},Edge.End};
+                // Nature force feeds storm from the right on its own straight vertical rail.
+                Edge.End=Node->Position+FVector2D(128,52);
+                Edge.Route={Edge.Start,{Edge.Start.X,Edge.End.Y},Edge.End};
+            }
+            else if (Skill.Number==102 && Requirement.Number==201)
+            {
+                // Sword training bypasses body expansion and the first attack.
+                Edge.Start=Parent->Position+FVector2D(128,52);
+                const float Rail=520+BranchMargin, JoinY=Node->Position.Y-24;
+                Edge.Route={Edge.Start,{Rail,Edge.Start.Y},{Rail,JoinY},{Edge.End.X,JoinY},Edge.End};
+            }
+            else if (Skill.Number==171 && Requirement.Number==144)
+            {
+                // Turn into the outer defense lane just below training, then descend straight into the icon.
+                const float DefenseForkY=Parent->Position.Y+118;
+                Edge.Route={Edge.Start,{Edge.Start.X,DefenseForkY},{Edge.End.X,DefenseForkY},Edge.End};
+            }
+            else if (Skill.Number==181 && Requirement.Number==44)
+            {
+                // A single direct elbow from spirit expansion to the top of arcane charge.
+                Edge.Start=Parent->Position+FVector2D(128,52);
+                Edge.Route={Edge.Start,{Edge.End.X,Edge.Start.Y},Edge.End};
+            }
+            else if (Skill.Number==17 && Requirement.Number==139 && Find(27))
+            {
+                // Blood blade leaves stamina to the left, avoiding armor and the opening attack.
+                Edge.Start=Parent->Position+FVector2D(56,52);
+                const float Rail=1000+BranchMargin;
+                const float TurnY=Node->Position.Y-2; // Stay below Kunai's full node bounds in the preceding row.
+                Edge.Route={Edge.Start,{Rail,Edge.Start.Y},{Rail,TurnY},{Edge.End.X,TurnY},Edge.End};
+            }
+            else if (Skill.Number==191 && Requirement.Number==139 && Find(27))
+            {
+                Edge.Start=Parent->Position+FVector2D(128,52);
+                Edge.Route={Edge.Start,{Edge.End.X,Edge.Start.Y},Edge.End};
+            }
+            else if (Skill.Number==243 && Requirement.Number==70)
+            {
+                // Technical perfection sits directly beneath the bypass rail.
+                Edge.Start=Parent->Position+FVector2D(56,52);
+                const float Rail=280+BranchMargin;
+                Edge.Route={Edge.Start,{Rail,Edge.Start.Y},Edge.End};
             }
             else if (Skill.Number==6 && Skills.ContainsByPredicate([](const auto& S){return S.Number==258;}) && Requirement.Number==139)
             {

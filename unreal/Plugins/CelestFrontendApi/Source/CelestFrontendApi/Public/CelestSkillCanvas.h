@@ -33,6 +33,8 @@ protected:
 private:
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> Content;
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanelSlot> ContentSlot;
+    UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> MistMaterial;
+    FVector4 CachedMistViewport=FVector4(-1,-1,-1,-1);
     FVector2D Dimensions={1400,1600};
     FVector2D FragmentOrigin=FVector2D::ZeroVector,SharedView=FVector2D::ZeroVector;
     TSharedPtr<FCelestSkillPanState> PanState=MakeShared<FCelestSkillPanState>();

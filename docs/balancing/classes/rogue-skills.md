@@ -280,7 +280,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -378,7 +378,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -458,7 +458,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -592,7 +592,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -665,7 +665,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -744,7 +744,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -823,7 +823,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -897,7 +897,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -1007,7 +1007,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -3342,3 +3342,34 @@ Aktuell vollständig gespeichert: **8227 SP** für alle 32 Skills einschließlic
 ### Prüfung der Sichtbarkeit im zweiten Klassenreview
 
 Bei der neu angelegten Testfigur Schurki waren beide Testquest-Marker noch leer. Alle 32 Skills und die 19 späteren Lernlevel waren bereits korrekt hinterlegt; nach Freigabe der Testmarker foundation und specialization liefert der Katalog auf Level 65 alle 32 sichtbar. Eine laufende Sitzung muss dafür die Welt erneut betreten. Keine Lernlevel oder Skilldefinitionen geändert; individuelle Baumverbindungen des Schurken sind anschließend noch gemeinsam zu prüfen.
+
+### Bestätigte Baumverbindungen vom 26.10.2026
+
+Die abschließend genannten Vorgänger sind serverseitig in `services/skillTree.js` erfasst. Erforderlich ist jeweils Rang 3, begrenzt auf das tatsächliche Klassenmaximum. Starter-Ausnahmen, Lernlevel, Kosten und Wirkungen bleiben erhalten.
+
+- Kunai Todesstoß ← Dunkler Schlag.
+- Blutklinge ← Ausdauertraining.
+- Dolchtraining ← Waffentraining.
+- Dunkler Schleier ← Erweiterung der Sinne.
+- Schattenfalle, Schattenschlag und Schattendolch ← Dunkler Schleier.
+- Flinke Füße ← Ausdauertraining; Beweglichkeit ← Flinke Füße; Attentäter ← Beweglichkeit.
+- List des Schurken und Körperbeherrschung ← Erweiterung der Sinne.
+- Brecher des Lichts ← Dolchtraining.
+- Sturmklinge ← Blutklinge; Überschallklinge und Wirbelnde Klinge ← Sturmklinge; Klingentornado ← Wirbelnde Klinge.
+- Herz des Verräters ← List des Schurken.
+- Technische Perfektion ← Kunai Todesstoß.
+- Tödlicher Tanz benötigt Herz des Verräters UND Technische Perfektion.
+
+Alle 32 Skills sind angebunden, ohne fehlende Vorgänger oder Zyklen. Ausweichtraining (#142) gehört im bestehenden Katalog ausschließlich Jäger/Archer und Summoner/Soulseeker; es ist beim Schurken auch auf späteren Levels nicht enthalten. Eine zusätzliche Klassenzuordnung wurde nicht beschlossen. Das neue Layout trennt Dolch-, Klingen-, Schleier-, Listen- und Bewegungszweige. Übernahme und visuelle Abnahme nach Abschluss der laufenden Klassenprüfung.
+
+### Technische Perfektion: letzter Anschlussknick entfernt
+
+Nach dem Nutzerbild Technische Perfektion #243 von X160 auf die bestehende senkrechte Zwischenbahn X280 versetzt. Die Kunai-Zuleitung läuft damit nach dem oberen Abzweig gerade bis zur oberen Iconkante; der untere Umweg mit zwei zusätzlichen Richtungswechseln entfällt. Kunai Todesstoß bleibt der Vorgänger, Tödlicher Tanz bleibt unverändert angebunden. Eine native Geometrie-Assertion verlangt für diese Verbindung genau einen oberen Knick und einen geraden senkrechten Abschluss. Abschließender regulärer Lauf aller zwölf Unreal-Tests erfolgreich, einschließlich dieser Assertion. Am 26.10.2026 gemeinsam mit Ritter und Herbalist ins Live-Projekt übernommen und neu gestartet; keine Schutzrichtlinien geändert. Persönliche visuelle Abnahme durch den Nutzer bleibt offen.
+
+### Nachkorrektur: Kunai rechts und Überschallklinge rechts von Sturmklinge
+
+Kunai Todesstoß #70 von X160 auf X400 verschoben und damit genau unter Dunkler Schlag #27 mit direkter senkrechter Anbindung von oben. Technische Perfektion #243 bleibt auf ihrer Zwischenbahn X280; ihre Zuleitung verlässt Kunai jetzt links statt rechts, ohne unteren Anschlussknick. Überschallklinge #115 von X160 auf X700 rechts neben Sturmklinge #111 X400 versetzt, gleiche Zeile und bestehende Voraussetzung. Keine Änderung an Werten oder Voraussetzungen. Native Assertions kontrollieren den direkten Kunai-Anschluss und die rechte Überschallklinge; vollständige Linienprüfung kontrolliert alle weiterführenden Äste.
+
+Blutklingen-Zuleitung zusätzlich knapp unter Kunai gelegt, nachdem der erste native Lauf eine Kollision mit dessen unterem Knotenbereich erkannt hatte. Korrigierter Stand kompiliert erfolgreich; abschließender nativer Teststart und reguläre Wiederholung durch Windows-Ladefehler 4551 blockiert. Noch keine Live-Übernahme und kein Neustart.
+
+Aktueller Status ersetzt die vorherige Ladeblockade: Kunai-/Überschallklingen-Positionen und korrigierte Blutklingen-Zuleitung nach erfolgreicher vollständiger nativer Geometrieprüfung gemeinsam installiert und neu gestartet. Zwölf native Tests und 18 isolierte HTTP-Aufrufe bestanden; Backup tmp/before-defense-straight-entry-20261026-145110. Keine Änderung an Windows-Schutzrichtlinien.

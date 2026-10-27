@@ -39,3 +39,24 @@ bool FCelestInventoryState::AssignItem(const FString& Id, int32 Bar, int32 Index
     Toolbar[Index] = Id;
     return true;
 }
+
+// Stable packing preserves item identities, relative slot order and all toolbar references.
+bool FCelestInventoryState::Compact()
+{
+    if (!IsValid()) return false;
+    TArray<FCelestInventoryEntry> Packed=Entries;
+    Packed.Sort([](const auto& A,const auto& B){return A.Slot<B.Slot;});
+    bool Changed=false;
+    for (int32 Index=0;Index<Packed.Num();++Index)
+    { Changed|=Packed[Index].Slot!=Index; Packed[Index].Slot=Index; }
+    if (Changed) Entries=MoveTemp(Packed);
+    return Changed;
+}
+TArray<int32> FCelestInventoryState::VisibleSlots(ECelestItemCategory Category,bool bFiltered) const
+{
+    TArray<int32> Result;
+    if (!bFiltered) { for(int32 Index=0;Index<Capacity;++Index) Result.Add(Index); return Result; }
+    for(const auto& Entry:Entries) if(Entry.Category==Category) Result.Add(Entry.Slot);
+    Result.Sort();
+    return Result;
+}

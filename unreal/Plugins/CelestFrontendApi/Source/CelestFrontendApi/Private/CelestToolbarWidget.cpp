@@ -152,6 +152,10 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* ReadoutSlot = Canvas->AddChildToCanvas(ExperienceReadout); ReadoutSlot->SetAnchors(FAnchors(.5f, 1));
     ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -30)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
     RefreshExperienceVisibility();
+    StaminaArea=WidgetTree->ConstructWidget<USizeBox>(); StaminaArea->SetHeightOverride(5);
+    Main->AddChildToVerticalBox(StaminaArea)->SetPadding(FMargin(0,4,0,0));
+    StaminaBar=WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(),TEXT("ToolbarStamina"));
+    StaminaBar->SetWidgetStyle(XPStyle); StaminaBar->SetFillColorAndOpacity(CelestUi::Stamina()); StaminaArea->AddChild(StaminaBar);
     Refresh();
 }
 void UCelestToolbarWidget::BindState(ACelestPlayerState* NewState)
@@ -251,6 +255,12 @@ void UCelestToolbarWidget::Refresh()
         RefreshDockMode(); bSettingsLoaded = true;
     }
     const bool Ready = State.IsValid() && State->bCharacterLoaded && State->Stats.Revision > 0;
+    if(StaminaBar)
+    {
+        const bool Available=Ready && State->Stamina.bReady && State->Stamina.Maximum>0;
+        StaminaBar->SetPercent(Available?State->Stamina.Current/State->Stamina.Maximum:0);
+        StaminaArea->SetVisibility(Available && State->Stamina.Current<State->Stamina.Maximum-1e-6?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
+    }
     const double Progress = Ready ? (State->Stats.NeededExperience > 0 ? FMath::Clamp(static_cast<double>(State->Progress.Experience) / State->Stats.NeededExperience, 0., 1.) : 1.) : 0.;
     for (int32 Index = 0; Index < ExperienceSegments.Num(); ++Index) ExperienceSegments[Index]->SetPercent(SegmentFill(Progress, Index));
     ExperienceLabel->SetText(FText::FromString(!Ready ? TEXT("—") : FString::Printf(TEXT("%.2f\u00a0%%"), Progress * 100)));

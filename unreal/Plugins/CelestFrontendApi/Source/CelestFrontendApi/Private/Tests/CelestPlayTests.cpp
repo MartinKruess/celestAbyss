@@ -1,5 +1,6 @@
 #include "CelestPlayTypes.h"
 #include "CelestSkillTreeLayout.h"
+#include "CelestSkillTreeLinks.h"
 #include "CelestFrontendProtocol.h"
 #include "CelestStatsTestData.h"
 #if WITH_DEV_AUTOMATION_TESTS
@@ -7,12 +8,38 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestPlayContractTest, "Celest.FrontendApi.PlayContract", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FCelestPlayContractTest::RunTest(const FString&)
 {
+    FCelestSkillCelebration Celebration;
+    Celebration.Confirm(57,10.0); Celebration.Confirm(57,10.2);
+    TestTrue(TEXT("Rapid confirmations wait for the last click"),Celebration.Advance(10.4));
+    TestEqual(TEXT("No celebration starts during the debounce"),Celebration.ActiveTarget,0);
+    Celebration.Advance(10.6);
+    TestEqual(TEXT("Confirmed target starts after the debounce"),Celebration.ActiveTarget,57);
+    Celebration.Confirm(81,10.7); Celebration.Confirm(112,10.8); Celebration.Advance(11.2);
+    TestEqual(TEXT("New learning never interrupts the active target"),Celebration.ActiveTarget,57);
+    TestEqual(TEXT("New learning never resets the running clock"),Celebration.Started,10.6);
+    Celebration.Advance(13.4);
+    TestEqual(TEXT("Only the latest queued confirmation follows"),Celebration.ActiveTarget,112);
+    TestFalse(TEXT("Celebrations stop after the full final effect"),Celebration.Advance(16.2));
     const FString Lease = FString::ChrN(43, 'x');
     const FString Json = FString::Printf(TEXT(R"({"playSessionId":"%s","sequence":0,"character":{"_id":"0123456789abcdef01234567","charName":"FixtureHero","class":"Hunter","race":"Human","server":"Asgard","level":1,"experience":25,"skillpoints":3,"moral":-2,"position":"12,34,56"}})"), *Lease);
     const FString WithStats = Json.LeftChop(1) + TEXT(",\"skillCatalog\":[],\"statProfile\":") + CelestStatsFixture() + TEXT("}");
+    const FString WithPassive=WithStats.Replace(TEXT("\"skillCatalog\":[]"),TEXT(R"("skillCatalog":[{"number":201,"maximumLevel":2,"minimumCharacterLevel":1,"firstPointCost":1,"learnedLevel":1,"name":"Fixture passive","type":"passive","description":"Permanent","learnedLevelKnown":true,"passiveStats":[{"key":"vitality","sourceAttribute":"","fraction":false,"values":[0.5,1]}]}])"));
+    FCelestAdmission PassiveAdmission;
+    TestTrue(TEXT("Numeric passive ranks parse independently of tooltip strings"),CelestPlayProtocol::ParseAdmission(WithPassive,PassiveAdmission));
+    if(PassiveAdmission.Skills.Num())TestEqual(TEXT("Fractional passive rank retained"),PassiveAdmission.Skills[0].PassiveStats[0].Values[0],0.5);
+    TestFalse(TEXT("String-valued passive amounts rejected"),CelestPlayProtocol::ParseAdmission(WithPassive.Replace(TEXT("[0.5,1]"),TEXT("[\"0.5\",1]")),PassiveAdmission));
+    TestFalse(TEXT("Incomplete passive rank columns rejected"),CelestPlayProtocol::ParseAdmission(WithPassive.Replace(TEXT("[0.5,1]"),TEXT("[0.5]")),PassiveAdmission));
+    TestFalse(TEXT("Unknown source attributes rejected"),CelestPlayProtocol::ParseAdmission(WithPassive.Replace(TEXT("\"sourceAttribute\":\"\""),TEXT("\"sourceAttribute\":\"unknown\"")),PassiveAdmission));
     FCelestAdmission Admission;
     TestFalse(TEXT("Missing stat profile rejected"), CelestPlayProtocol::ParseAdmission(Json, Admission));
     TestTrue(TEXT("Dedicated character load parses existing DB fields"), CelestPlayProtocol::ParseAdmission(WithStats, Admission));
+    const FString TooltipSkill=TEXT(R"([{"number":1,"name":"Erleuchtung","type":"passive","description":"Stärkt deine Attribute.","maximumLevel":3,"minimumCharacterLevel":1,"firstPointCost":1,"learnedLevel":0,"learnedLevelKnown":true,"tooltipCategory":"Passiv","tooltipRows":[{"key":"stat.int","label":"Intelligenz","values":["+0,5","+1","+1,5"]}]}])");
+    const FString WithTooltip=WithStats.Replace(TEXT("\"skillCatalog\":[]"),*(TEXT("\"skillCatalog\":")+TooltipSkill));
+    TestTrue(TEXT("Rank value columns parse on admission"),CelestPlayProtocol::ParseAdmission(WithTooltip,Admission));
+    TestEqual(TEXT("All three tooltip rank values arrive"),Admission.Skills[0].TooltipRows[0].Values.Num(),3);
+    TestFalse(TEXT("Incomplete tooltip columns rejected"),CelestPlayProtocol::ParseAdmission(WithTooltip.Replace(TEXT("\"+0,5\",\"+1\",\"+1,5\""),TEXT("\"+0,5\",\"+1\"")),Admission));
+    TestFalse(TEXT("Non-text tooltip values rejected"),CelestPlayProtocol::ParseAdmission(WithTooltip.Replace(TEXT("\"+1,5\""),TEXT("1.5")),Admission));
+    TestTrue(TEXT("Original contract state restored"),CelestPlayProtocol::ParseAdmission(WithStats,Admission));
     TestEqual(TEXT("Saved position restored"), Admission.State.Position, FVector(12,34,56));
     TestEqual(TEXT("Experience loaded"), Admission.State.Experience, static_cast<int64>(25));
     TestTrue(TEXT("Nonzero legacy position recognized"), Admission.bHasSavedPosition);
@@ -47,6 +74,31 @@ bool FCelestPlayContractTest::RunTest(const FString&)
     for(int32 Index=1;Index<FCelestInventoryState::Capacity;++Index) TestTrue(TEXT("Nonstackable items fill individual slots"),Bag.AddItemX(FString::Printf(TEXT("%032x"),Index)));
     TestFalse(TEXT("Sixty-fifth item is rejected"),Bag.AddItemX(FString::ChrN(32,'b')));
     TestEqual(TEXT("Full inventory stays at sixty-four"),Bag.Entries.Num(),FCelestInventoryState::Capacity);
+    FCelestInventoryState Sparse;
+    const FString FirstId=FString::ChrN(32,'c'),SecondId=FString::ChrN(32,'d');
+    Sparse.AddItemX(FirstId); Sparse.AddItemX(SecondId);
+    Sparse.Entries[0].Slot=31; Sparse.Entries[1].Slot=7;
+    Sparse.AssignItem(FirstId,0,2,false);
+    // Synthetic catalog metadata verifies filtering without accepting new runtime item definitions.
+    Sparse.Entries[0].Category=ECelestItemCategory::Equipment;
+    Sparse.Entries[1].Category=ECelestItemCategory::Material;
+    TestEqual(TEXT("Equipment view retains real source slot"),Sparse.VisibleSlots(ECelestItemCategory::Equipment,true)[0],31);
+    TestEqual(TEXT("Material view retains real source slot"),Sparse.VisibleSlots(ECelestItemCategory::Material,true)[0],7);
+    TestEqual(TEXT("All view retains full inventory grid"),Sparse.VisibleSlots(ECelestItemCategory::Other,false).Num(),64);
+    TestEqual(TEXT("Filtering never moves the underlying inventory"),Sparse.Entries[0].Slot,31);
+    TestTrue(TEXT("Sparse inventory compacts"),Sparse.Compact());
+    TestEqual(TEXT("Packing follows original slot order rather than array order"),Sparse.Entries[0].InstanceId,SecondId);
+    TestEqual(TEXT("First packed item occupies zero"),Sparse.Entries[0].Slot,0);
+    TestEqual(TEXT("Second packed item occupies one"),Sparse.Entries[1].Slot,1);
+    TestEqual(TEXT("Packing preserves toolbar identity"),Sparse.Toolbar[2],FirstId);
+    TestTrue(TEXT("Packed inventory remains valid"),Sparse.IsValid());
+    TestFalse(TEXT("Already packed inventory needs no repeated save"),Sparse.Compact());
+    Sparse.Entries[1].Slot=0;
+    TestFalse(TEXT("Packing rejects corrupt inventory instead of repairing duplicates"),Sparse.Compact());
+    TestEqual(TEXT("Rejected packing does not mutate invalid source"),Sparse.Entries[1].Slot,0);
+    FCelestInventoryState EmptyBag;
+    TestFalse(TEXT("Empty bag is already packed"),EmptyBag.Compact());
+    TestEqual(TEXT("Test item is not falsely classed as equipment"),Bag.VisibleSlots(ECelestItemCategory::Equipment,true).Num(),0);
     Admission.State.Inventory=Bag;
     TestTrue(TEXT("Full inventory and toolbar serialize for database save"),CelestPlayProtocol::SaveBody(Lease,2,TEXT("fixture-save-0002"),true,Admission.State,Body));
     TestTrue(TEXT("Inventory snapshot includes stable instance IDs"),Body.Contains(ItemId) && Body.Contains(TEXT("inventoryState")));
@@ -150,6 +202,195 @@ bool FCelestPlayContractTest::RunTest(const FString&)
                 else { double T0=(Min[Axis]-A[Axis])/D,T1=(Max[Axis]-A[Axis])/D; if(T0>T1)Swap(T0,T1); Low=FMath::Max(Low,T0); High=FMath::Min(High,T1); if(Low>High)return false; }
             } return true;
         };
+        {
+            // Herbalist reviewed catalog.
+            TArray<FCelestSkillSummary> Catalog;
+            { FCelestSkillSummary S; S.Number=4; S.MinimumCharacterLevel=30; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=5; S.MinimumCharacterLevel=1; S.bRaceCore=true; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=16; S.MinimumCharacterLevel=6; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=201; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=29; S.MinimumCharacterLevel=12; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("water"); { FCelestLearnedSkill R; R.Number=31; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=31; S.MinimumCharacterLevel=10; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=16; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=32; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=205; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=44; S.MinimumCharacterLevel=9; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=144; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=46; S.MinimumCharacterLevel=20; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=29; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=56; S.MinimumCharacterLevel=37; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=69; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=57; S.MinimumCharacterLevel=55; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=84; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=69; S.MinimumCharacterLevel=27; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=31; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=71; S.MinimumCharacterLevel=25; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=165; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=81; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=71; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=84; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=56; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=112; S.MinimumCharacterLevel=65; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=57; R.Level=10; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=81; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=123; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=81; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=133; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=134; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=134; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=135; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=136; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=137; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=136; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=138; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=139; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=144; S.MinimumCharacterLevel=4; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=164; S.MinimumCharacterLevel=17; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=167; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=165; S.MinimumCharacterLevel=22; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=44; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=166; S.MinimumCharacterLevel=33; S.bRaceCore=false; S.Type=TEXT("buff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=4; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=167; S.MinimumCharacterLevel=15; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=169; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=32; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=201; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=205; S.MinimumCharacterLevel=47; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=123; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=221; S.MinimumCharacterLevel=22; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("wind"); { FCelestLearnedSkill R; R.Number=29; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            const auto Layout=CelestSkillTree::Arrange(Catalog); const auto Edges=CelestSkillTree::Connect(Layout,Catalog);
+            const auto* Nature=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==81;});
+            const auto* Storm=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==112;});
+            const auto* NatureLink=Edges.FindByPredicate([Nature](const auto& E){return E.Target==112 && FMath::IsNearlyEqual(E.Start.X,Nature->Position.X+92);});
+            TestNotNull(TEXT("Storm has a nature-force connection"),NatureLink);
+            if (NatureLink) {
+                TestEqual(TEXT("Nature-force connection uses one elbow"),NatureLink->Route.Num(),3);
+                TestEqual(TEXT("Storm connection enters from its right"),NatureLink->End,Storm->Position+FVector2D(128,52));
+                TestEqual(TEXT("Nature-force connection descends straight"),NatureLink->Route[1].X,NatureLink->Start.X);
+            }
+            for(int32 A=0;A<Layout.Nodes.Num();++A)for(int32 B=A+1;B<Layout.Nodes.Num();++B)
+            {const auto& P=Layout.Nodes[A];const auto& Q=Layout.Nodes[B];TestTrue(TEXT("Reviewed class nodes do not overlap"),FMath::Abs(P.Position.X-Q.Position.X)>=184||FMath::Abs(P.Position.Y-Q.Position.Y)>=120);}
+            for(const auto& Edge:Edges)
+            {
+                const auto* Target=Catalog.FindByPredicate([&Edge](const auto& V){return V.Number==Edge.Target;});
+                const TArray<FVector2D> Route=Edge.Route.IsEmpty()?TArray<FVector2D>{Edge.Start,Edge.End}:Edge.Route;
+                for(int32 I=1;I<Route.Num();++I)
+                {
+                    TestTrue(TEXT("Reviewed class lines are orthogonal"),FMath::IsNearlyEqual(Route[I].X,Route[I-1].X)||FMath::IsNearlyEqual(Route[I].Y,Route[I-1].Y));
+                    for(const auto& Other:Layout.Nodes)
+                    { if(Other.Number==Edge.Target||Target->Requirements.ContainsByPredicate([&Other](const auto& R){return R.Number==Other.Number;}))continue;
+                      TestFalse(*FString::Printf(TEXT("Reviewed line to %d avoids unrelated node %d"),Edge.Target,Other.Number),Intersects(Route[I-1],Route[I],Other.Position+FVector2D(1,1),Other.Position+FVector2D(183,116)));
+                    }
+                }
+            }
+        }
+        {
+            // Knight reviewed catalog.
+            TArray<FCelestSkillSummary> Catalog;
+            { FCelestSkillSummary S; S.Number=5; S.MinimumCharacterLevel=1; S.bRaceCore=true; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=19; S.MinimumCharacterLevel=21; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=158; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=23; S.MinimumCharacterLevel=27; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=77; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=28; S.MinimumCharacterLevel=55; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=95; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=40; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=158; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=42; S.MinimumCharacterLevel=30; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=55; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=45; S.MinimumCharacterLevel=9; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=144; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=55; S.MinimumCharacterLevel=23; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=19; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=59; S.MinimumCharacterLevel=65; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=28; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=141; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=75; S.MinimumCharacterLevel=22; S.bRaceCore=false; S.Type=TEXT("buff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=140; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=77; S.MinimumCharacterLevel=10; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=82; S.MinimumCharacterLevel=47; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=107; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=93; S.MinimumCharacterLevel=15; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=94; S.MinimumCharacterLevel=17; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=93; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=95; S.MinimumCharacterLevel=37; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=93; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=102; S.MinimumCharacterLevel=15; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=107; S.MinimumCharacterLevel=35; S.bRaceCore=false; S.Type=TEXT("buff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=171; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=114; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=75; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=133; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=134; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=134; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=135; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=136; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=137; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=136; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=138; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=139; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=140; S.MinimumCharacterLevel=20; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=45; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=141; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=28; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=144; S.MinimumCharacterLevel=4; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=158; S.MinimumCharacterLevel=12; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=160; S.MinimumCharacterLevel=25; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=102; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=171; S.MinimumCharacterLevel=33; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=144; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=201; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=5; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            const auto Layout=CelestSkillTree::Arrange(Catalog); const auto Edges=CelestSkillTree::Connect(Layout,Catalog);
+            const auto* Armor=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==144;});
+            const auto* Active=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==171;});
+            const auto* ShieldStorm=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==95;});
+            for (int32 Number:{171,107,82}) {
+                const auto* Defense=Layout.Nodes.FindByPredicate([Number](const auto& N){return N.Number==Number;});
+                TestTrue(TEXT("Knight defense branch stays left of armor training"),Defense->Position.X<Armor->Position.X);
+                TestTrue(TEXT("Knight defense branch uses the far left free column"),Defense->Position.X<ShieldStorm->Position.X);
+                TestEqual(TEXT("Knight defense branch shares one compact column"),Defense->Position.X,Active->Position.X);
+            }
+            const auto* DefenseLink=Edges.FindByPredicate([](const auto& E){return E.Target==171;});
+            TestNotNull(TEXT("Armor still connects to active defense"),DefenseLink);
+            if (DefenseLink) {
+                TestEqual(TEXT("Armor branches into the defense lane near training"),DefenseLink->Route.Num(),4);
+                TestEqual(TEXT("Armor enters active defense straight from above"),DefenseLink->End,Active->Position+FVector2D(92,16));
+                TestEqual(TEXT("Defense connection has no final sideways jog"),DefenseLink->Route[2].X,DefenseLink->End.X);
+                TestTrue(TEXT("Defense connection turns before the next training row"),DefenseLink->Route[2].Y<Armor->Position.Y+120);
+            }
+            for(int32 A=0;A<Layout.Nodes.Num();++A)for(int32 B=A+1;B<Layout.Nodes.Num();++B)
+            {const auto& P=Layout.Nodes[A];const auto& Q=Layout.Nodes[B];TestTrue(TEXT("Reviewed class nodes do not overlap"),FMath::Abs(P.Position.X-Q.Position.X)>=184||FMath::Abs(P.Position.Y-Q.Position.Y)>=120);}
+            for(const auto& Edge:Edges)
+            {
+                const auto* Target=Catalog.FindByPredicate([&Edge](const auto& V){return V.Number==Edge.Target;});
+                const TArray<FVector2D> Route=Edge.Route.IsEmpty()?TArray<FVector2D>{Edge.Start,Edge.End}:Edge.Route;
+                for(int32 I=1;I<Route.Num();++I)
+                {
+                    TestTrue(TEXT("Reviewed class lines are orthogonal"),FMath::IsNearlyEqual(Route[I].X,Route[I-1].X)||FMath::IsNearlyEqual(Route[I].Y,Route[I-1].Y));
+                    for(const auto& Other:Layout.Nodes)
+                    { if(Other.Number==Edge.Target||Target->Requirements.ContainsByPredicate([&Other](const auto& R){return R.Number==Other.Number;}))continue;
+                      TestFalse(*FString::Printf(TEXT("Reviewed line to %d avoids unrelated node %d"),Edge.Target,Other.Number),Intersects(Route[I-1],Route[I],Other.Position+FVector2D(1,1),Other.Position+FVector2D(183,116)));
+                    }
+                }
+            }
+        }
+        {
+            // Rogue reviewed catalog.
+            TArray<FCelestSkillSummary> Catalog;
+            { FCelestSkillSummary S; S.Number=2; S.MinimumCharacterLevel=1; S.bRaceCore=true; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=17; S.MinimumCharacterLevel=12; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=20; S.MinimumCharacterLevel=37; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=22; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=22; S.MinimumCharacterLevel=15; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=27; S.MinimumCharacterLevel=6; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=201; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=43; S.MinimumCharacterLevel=9; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=144; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=201; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=65; S.MinimumCharacterLevel=47; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=126; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=67; S.MinimumCharacterLevel=33; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=43; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=70; S.MinimumCharacterLevel=10; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=27; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=80; S.MinimumCharacterLevel=37; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=191; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=90; S.MinimumCharacterLevel=27; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=188; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=91; S.MinimumCharacterLevel=22; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=188; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=92; S.MinimumCharacterLevel=23; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=188; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=111; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=17; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=113; S.MinimumCharacterLevel=65; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=189; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=243; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=115; S.MinimumCharacterLevel=42; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=111; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=126; S.MinimumCharacterLevel=47; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=111; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=133; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=134; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=134; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=135; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=2; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=136; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=137; S.MinimumCharacterLevel=5; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=136; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=138; S.MinimumCharacterLevel=3; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("taming"); { FCelestLearnedSkill R; R.Number=135; R.Level=1; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=139; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=2; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=144; S.MinimumCharacterLevel=4; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=146; S.MinimumCharacterLevel=30; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=43; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=188; S.MinimumCharacterLevel=21; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=43; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=189; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=146; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=191; S.MinimumCharacterLevel=25; S.bRaceCore=false; S.Type=TEXT("buff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=201; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=2; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=238; S.MinimumCharacterLevel=55; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("general"); { FCelestLearnedSkill R; R.Number=80; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=243; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=70; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            const auto Layout=CelestSkillTree::Arrange(Catalog); const auto Edges=CelestSkillTree::Connect(Layout,Catalog);
+            const auto* Perfection=Edges.FindByPredicate([](const auto& E){return E.Target==243;});
+            TestTrue(TEXT("Technical perfection meets its bypass rail without a final sideways jog"),Perfection && Perfection->Route.Num()==3 && Perfection->Route[1].X==Perfection->End.X);
+            const auto* Kunai=Edges.FindByPredicate([](const auto& E){return E.Target==70;});
+            TestTrue(TEXT("Kunai stays directly below dark strike with a straight top connection"),Kunai && Kunai->Route.IsEmpty() && Kunai->Start.X==Kunai->End.X);
+            const auto* StormBlade=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==111;});
+            const auto* SonicBlade=Layout.Nodes.FindByPredicate([](const auto& N){return N.Number==115;});
+            TestTrue(TEXT("Sonic blade branches to the right of storm blade on the same row"),SonicBlade->Position.X>StormBlade->Position.X && SonicBlade->Position.Y==StormBlade->Position.Y);
+            for(int32 A=0;A<Layout.Nodes.Num();++A)for(int32 B=A+1;B<Layout.Nodes.Num();++B)
+            {const auto& P=Layout.Nodes[A];const auto& Q=Layout.Nodes[B];TestTrue(TEXT("Reviewed class nodes do not overlap"),FMath::Abs(P.Position.X-Q.Position.X)>=184||FMath::Abs(P.Position.Y-Q.Position.Y)>=120);}
+            for(const auto& Edge:Edges)
+            {
+                const auto* Target=Catalog.FindByPredicate([&Edge](const auto& V){return V.Number==Edge.Target;});
+                const TArray<FVector2D> Route=Edge.Route.IsEmpty()?TArray<FVector2D>{Edge.Start,Edge.End}:Edge.Route;
+                for(int32 I=1;I<Route.Num();++I)
+                {
+                    TestTrue(TEXT("Reviewed class lines are orthogonal"),FMath::IsNearlyEqual(Route[I].X,Route[I-1].X)||FMath::IsNearlyEqual(Route[I].Y,Route[I-1].Y));
+                    for(const auto& Other:Layout.Nodes)
+                    { if(Other.Number==Edge.Target||Target->Requirements.ContainsByPredicate([&Other](const auto& R){return R.Number==Other.Number;}))continue;
+                      TestFalse(*FString::Printf(TEXT("Reviewed line to %d avoids unrelated node %d"),Edge.Target,Other.Number),Intersects(Route[I-1],Route[I],Other.Position+FVector2D(1,1),Other.Position+FVector2D(183,116)));
+                    }
+                }
+            }
+        }
         {
             TArray<FCelestSkillSummary> Catalog;
             { FCelestSkillSummary S; S.Number=5; S.MinimumCharacterLevel=1; S.bRaceCore=true; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); Catalog.Add(S); }
@@ -482,7 +723,7 @@ bool FCelestPlayContractTest::RunTest(const FString&)
             { FCelestSkillSummary S; S.Number=144; S.MinimumCharacterLevel=4; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
             { FCelestSkillSummary S; S.Number=178; S.MinimumCharacterLevel=20; S.bRaceCore=false; S.Type=TEXT("selfBuff"); S.TreeBranch=TEXT("fire"); { FCelestLearnedSkill R; R.Number=44; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
             { FCelestSkillSummary S; S.Number=180; S.MinimumCharacterLevel=65; S.bRaceCore=false; S.Type=TEXT("skill"); S.TreeBranch=TEXT("souls"); { FCelestLearnedSkill R; R.Number=209; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
-            { FCelestSkillSummary S; S.Number=181; S.MinimumCharacterLevel=30; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=139; R.Level=3; S.Requirements.Add(R); } { FCelestLearnedSkill R; R.Number=44; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
+            { FCelestSkillSummary S; S.Number=181; S.MinimumCharacterLevel=30; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=44; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
             { FCelestSkillSummary S; S.Number=201; S.MinimumCharacterLevel=2; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("training"); { FCelestLearnedSkill R; R.Number=2; R.Level=2; S.Requirements.Add(R); } Catalog.Add(S); }
             { FCelestSkillSummary S; S.Number=209; S.MinimumCharacterLevel=60; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("souls"); { FCelestLearnedSkill R; R.Number=103; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
             { FCelestSkillSummary S; S.Number=214; S.MinimumCharacterLevel=22; S.bRaceCore=false; S.Type=TEXT("passive"); S.TreeBranch=TEXT("fire"); { FCelestLearnedSkill R; R.Number=178; R.Level=3; S.Requirements.Add(R); } Catalog.Add(S); }
@@ -501,6 +742,14 @@ bool FCelestPlayContractTest::RunTest(const FString&)
                     const auto* E=Edges.FindByPredicate([Number](const auto& V){return V.Target==Number;});
                     TestTrue(TEXT("Druid adjusted branch meets its node vertically without a last-minute sideways jog"),E && E->Route.Num()>1 && E->Route.Last().X==E->Route[E->Route.Num()-2].X);
                 }
+            }
+            const auto ArcaneEdges=Edges.FilterByPredicate([](const auto& E){return E.Target==181;});
+            TestEqual(TEXT("Arcane charge has one predecessor"),ArcaneEdges.Num(),1);
+            if (ArcaneEdges.Num()==1)
+            {
+                const auto& E=ArcaneEdges[0];
+                TestEqual(TEXT("Spirit to arcane charge uses one direct elbow"),E.Route.Num(),3);
+                TestTrue(TEXT("Arcane charge is reached directly from above"),E.Route.Num()==3 && E.Route[1].X==E.Route[2].X);
             }
             for(int32 A=0;A<Layout.Nodes.Num();++A)for(int32 B=A+1;B<Layout.Nodes.Num();++B)
             {const auto& P=Layout.Nodes[A];const auto& Q=Layout.Nodes[B];TestTrue(TEXT("Reviewed class nodes do not overlap"),FMath::Abs(P.Position.X-Q.Position.X)>=184||FMath::Abs(P.Position.Y-Q.Position.Y)>=120);}

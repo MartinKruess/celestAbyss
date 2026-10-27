@@ -266,7 +266,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -364,7 +364,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -444,7 +444,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -578,7 +578,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -651,7 +651,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -730,7 +730,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -809,7 +809,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -883,7 +883,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -993,7 +993,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -1067,7 +1067,7 @@ Permanenter passiver Bonus mit zehn Stufen. Stärke, Vitalität und Willenskraft
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Expansion of the Body |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -1196,7 +1196,7 @@ Trifft den Gegner nach 0,2 Sekunden Aufladen mit einem mächtigen Hieb. Der phys
 | cd | 27 |
 | charClass[0] | Gladiator |
 | charClass[1] | Berserker |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Butcher |
 | charClass[5] | Destroyer |
@@ -1269,7 +1269,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
 | cd | 20 |
 | charClass[0] | Gladiator |
 | charClass[1] | Berserker |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1306,7 +1306,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
 | learningLimits.defaultMaxLevel | 2 |
 | learningLimits.classOverrides.Gladiator | 1 |
 | learningLimits.classOverrides.Berserker | 1 |
-| learningLimits.classOverrides.Knife | 2 |
+| learningLimits.classOverrides.Knight | 2 |
 | learningLimits.classOverrides.Templar | 2 |
 | learningLimits.classOverrides.Ritter | 2 |
 | learningLimits.classOverrides.Tempelritter | 2 |
@@ -1354,7 +1354,7 @@ Verbessert dauerhaft deine Fertigkeiten im Kampf mit dem Schild. Stärke und Vit
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Shield Attack Training |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1411,7 +1411,7 @@ Permanentes Schwerttraining des Ritters mit fünf Stufen. Stärke je Stufe 2/3/4
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Sword Training |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1492,7 +1492,7 @@ Stößt mit dem Schild gegen den Gegner und verursacht einmalig physischen Grund
 | skillName_eng | Shield Strike |
 | category | active |
 | cd | 29 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1585,7 +1585,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +1 Vitalität, +0,5 Willenskraft;
 | category | passive |
 | charClass[0] | Butcher |
 | charClass[1] | Destroyer |
-| charClass[2] | Knife |
+| charClass[2] | Knight |
 | charClass[3] | Templar |
 | charClass[4] | Gladiator |
 | charClass[5] | Berserker |
@@ -1650,7 +1650,7 @@ Trifft den Gegner mit einem Schildangriff und senkt seine physische Verteidigung
 | skillName_eng | Breaker of the Shield |
 | category | active |
 | cd | 36 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1770,7 +1770,7 @@ Gruppenbuff für dich, Gruppenmitglieder und Begleiter. Je Stufe +1 Stärke und 
 | skillName_eng | Body Reinforcement |
 | category | active |
 | cd | 60 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -1860,7 +1860,7 @@ Ein mächtiger Schildstoß verursacht einmalig physischen Schaden. Physischer Sk
 | skillName_eng | Mindbreaker |
 | category | active |
 | cd | 27 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -1984,7 +1984,7 @@ Selbstbuff. Gewährt je Skillstufe +1 Stärke und +1 Vitalität, bis zu jeweils 
 | skillName_eng | Warrior's Pride |
 | category | active |
 | cd | 60 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Ritter |
 | charClass[3] | Tempelritter |
@@ -2100,7 +2100,7 @@ Erschafft eine Aura um dein Schwert oder deinen Streitkolben und stürmt zum Geg
 | skillName_eng | Thundering Lance |
 | category | active |
 | cd | 37 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2178,7 +2178,7 @@ Ein eigener Angriff unter 30 Prozent Leben aktiviert Erwachen, sofern der Skill 
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Awakening |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2251,7 +2251,7 @@ Schneller Eigenbuff, der physische und magische Verteidigung auf Stufe 1 jeweils
 | block | 10 |
 | category | active |
 | cd | 60 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2332,7 +2332,7 @@ Verstärkt verbündete Spieler in der Nähe um 80 physische und 60 magische Vert
 | category | active |
 | cd | 60 |
 | charClass[0] | Templar |
-| charClass[1] | Knife |
+| charClass[1] | Knight |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
 | description_de | Verstärkt verbündete Spieler in der Nähe um 80 physische und 60 magische Verteidigung. Eine lernbare Stufe. Dauer 30 Minuten, Cooldown 60 Sekunden, Castzeit 0,3 Sekunden. Mana-Kosten: 92. |
@@ -2423,7 +2423,7 @@ Stürmt mit dem Schild auf den Gegner zu und verursacht einmalig physischen Scha
 | skillName_eng | Shield Storm |
 | category | active |
 | cd | 37 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2531,7 +2531,7 @@ Eigene Angriffe können Überlebenswille auslösen, wenn der Skill bereit ist: u
 | skillName_eng | Will to Survive |
 | category | passive |
 | cd | 30 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | charClass[2] | Gladiator |
 | charClass[3] | Berserker |
@@ -2624,7 +2624,7 @@ Eigenbuff, der physische und magische Verteidigung für 15 Sekunden auf Stufe 1 
 | skillName_eng | Protection Aura |
 | category | active |
 | cd | 90 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2713,7 +2713,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +0,5 Vitalität; auf Stufe 10 ins
 | skillName_eng | Iron Shield |
 | block | 1 |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2785,7 +2785,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +0,3 Stärke; auf Stufe 10 insges
 | skillName_eng | Iron Will |
 | block | 2 |
 | category | passive |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -2860,7 +2860,7 @@ Erschafft ein heiliges Feld, das deine Aggro auf Gegner erhöht. Beim Setzen tri
 | skillName_eng | Redeeming Field |
 | category | active |
 | cd | 83 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -3040,7 +3040,7 @@ Aktiver Schutzskill mit einer einzigen lernbaren Stufe. Du rammst deinen Schild 
 | skillName_eng | Divine Protection |
 | category | active |
 | cd | 77 |
-| charClass[0] | Knife |
+| charClass[0] | Knight |
 | charClass[1] | Templar |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
@@ -3153,3 +3153,46 @@ Aktuell vollständig gespeichert: **8227 SP** für alle 32 Skills einschließlic
 | 171 | Aktive Deckung | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
 | 201 | Waffentraining | 1 / 2 / 4 / 5 / 7 / 8 / 10 / 11 / 13 / 14 / 16 / 17 / 19 / 20 / 22 / 23 / 25 / 26 / 28 / 29 | 300 |
 <!-- full-skill-point-costs:end -->
+
+### Bestätigte Ritter-Verbindungen vom 26.10.2026
+
+Serverseitige Vorgänger unter services/skillTree.js, Rang 3 begrenzt auf das Klassenmaximum. Lernlevel, Kosten und Wirkungen bleiben erhalten.
+
+- Mächtiger Hieb ← Waffentraining.
+- Provozieren ← Ausdauertraining, wie beim Gladiator.
+- Schildangriffstraining und Schwerttraining ← Waffentraining.
+- Schildstoß und Schildsturm ← Schildangriffstraining.
+- Standhaft ← Erweiterung des Körpers; Verstärkung des Körpers ← Standhaft; Überlebenswille ← Verstärkung des Körpers.
+- Brecher der Deckung ← Provozieren; Brecher des Geistes ← Brecher der Deckung; Erwachen ← Brecher des Geistes.
+- Stolz des Kriegers ← Schwerttraining.
+- Donnernde Lanze ← Mächtiger Hieb.
+- Aktive Deckung ← Rüstungstraining; Stählerne Rüstung ← Aktive Deckung; Schutz Aura ← Stählerne Rüstung.
+- Eiserner Schild ← Schildsturm; Eiserner Wille ← Eiserner Schild.
+- Erlösendes Feld ← Provozieren.
+- Göttlicher Schutz benötigt Eiserner Schild UND Eiserner Wille.
+
+Erwachen: Ein eigener Angriff bei weniger als 30 % Leben löst den Schutz automatisch aus, sofern er bereit ist. Für 30 Sekunden 1 % weniger physischer und magischer Schaden je gelernter Stufe, maximal 10 %. Abklingzeit 120 Sekunden. Spieler-Kurzbeschreibung und Auslöser-Zeile verdeutlicht; keine Änderung der Wirkung.
+
+Bei Richards Menschen-Charakter ließen alte Ritter-/Tempelritter-Aliase zusätzlich Erleuchtung in den Katalog gelangen. Rassengrundskills werden jetzt anhand der tatsächlichen Charakterrasse begrenzt; Standardrasse bei reinem Klassenabruf aus der bestehenden Erstellungspolitik. Für Richard gilt Adaption statt zweier überlappender Rassengrundskills. Sein gelernter Mächtiger Hieb bleibt erhalten; keine persönlichen Ränge oder SP geändert. Der aktuelle Baum enthält 32 Skills, alle angebunden und ohne Voraussetzungskreise. Die älteren Definitionslisten oben enthalten auch den durch Legacy-Aliase zusätzlich gefundenen Aurora-Grundskill.
+
+Schadenswerte der Tooltip-Anzeige werden auf ganze Zahlen abgerundet, z. B. 146,3333 → 146. Die zugrunde liegenden Regeln behalten ihre Nachkommastellen; Attribute, Prozente und Zeitwerte behalten die benötigte Genauigkeit. Übernahme erst beim nächsten gemeinsamen Neustart.
+
+Übernahme am 26.10.2026 abgeschlossen: 63 Backendtests und zwölf native Tests samt Ritter-Geometrie erfolgreich. Gemeinsam mit Herbalist/Schurki installiert und Backend/Dedicated/Editor neu gestartet. Vorherige Blockade der nativen Prüfung durch erfolgreichen regulären Lauf abgelöst; keine Schutzrichtlinien verändert. Schadensanzeige, Erwachen-Kurztext und Rassengrundskill-Filter sind enthalten.
+
+### Ritter: Verteidigungszweig kompakt nach links
+
+Aktive Deckung #171, Stählerne Rüstung #107 und Schutz Aura #82 gemeinsam von der äußeren Spalte X2360 in die freie Spalte X700 links vom Rüstungstraining X800 verschoben. Rüstungstraining führt mit einer senkrechten Zuleitung und einem einzigen linken Abzweig direkt zur rechten Iconkante von Aktiver Deckung. Die restliche Kette verläuft gerade nach unten. Anforderungen, Lernlevel und Skillwerte bleiben unverändert. Native Geometrieprüfung kontrolliert zusätzlich die gemeinsame linke Spalte und den direkten Anschluss, bestehende Prüfung kontrolliert alle Linien gegen unbeteiligte Knoten.
+
+Übernahme abgeschlossen: vollständiger C++-Build, zwölf native Tests und 18 isolierte HTTP-Aufrufe erfolgreich. Die Geometrieprüfung bestätigt die linke gemeinsame Spalte, direkte Zuleitung sowie keine Linien durch unbeteiligte Skillknoten. Richard regulär gespeichert und abgemeldet, null aktive Sitzungen bestätigt; Plugin mit Hashvergleich installiert und Backend/Dedicated/Editor neu gestartet. Sicherung tmp/before-knight-defense-left-20261026-143349. Nur Layout geändert; keine Datenbankmigration und keine persönlichen Lernränge oder SP verändert.
+
+### Nachkorrektur: Ritter-Verteidigung deutlich weiter links
+
+Die folgende Nutzerkorrektur ersetzt die zuvor installierte Spalte X700: Aktive Deckung #171, Stählerne Rüstung #107 und Schutz Aura #82 gemeinsam auf X-320, damit vollständig links neben der Schildsturm-Spalte X-80. Vertikale Reihenfolge, Zuleitung von Rüstungstraining und alle Lernbedingungen bleiben erhalten. Native Prüfung verlangt zusätzlich ausdrücklich eine Position links von Schildsturm.
+
+Aktueller Übernahmestatus: noch nicht installiert. Build erfolgreich; abschließende native Prüfung durch Windows-DLL-Ladefehler 4551 blockiert, reguläre Wiederholung ebenso. Laufende Sitzung unverändert.
+
+### Anschlussknick an Aktiver Deckung entfernt
+
+Der seitliche Anschluss direkt am oberen Icon ist ersetzt: Der Abzweig in die äußere linke Spalte erfolgt jetzt bereits unmittelbar unter der Trainingszeile, im freien Zwischenraum vor der nächsten Zeile. Von dort läuft die Linie ohne weiteren Richtungswechsel senkrecht in die Oberkante von Aktiver Deckung und die Dreierkette weiter nach unten. Spalte X-320 sowie alle Voraussetzungen unverändert. Native Regression verlangt Anschluss oben mittig und dieselbe X-Koordinate für das gesamte letzte senkrechte Stück.
+
+Aktueller Status ersetzt die vorherige Ladeblockade: gemeinsamer Stand einschließlich geradem oberen Anschluss nach zwölf erfolgreichen nativen Tests und 18 isolierten HTTP-Aufrufen installiert und neu gestartet. Backup tmp/before-defense-straight-entry-20261026-145110. Keine Änderung an Windows-Schutzrichtlinien.

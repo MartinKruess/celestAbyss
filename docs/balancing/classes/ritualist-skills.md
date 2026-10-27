@@ -279,7 +279,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -377,7 +377,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -457,7 +457,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -591,7 +591,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -664,7 +664,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -743,7 +743,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -822,7 +822,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -896,7 +896,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -1006,7 +1006,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | charClass[2] | Destroyer |
 | charClass[3] | Gladiator |
 | charClass[4] | Berserker |
-| charClass[5] | Knife |
+| charClass[5] | Knight |
 | charClass[6] | Templar |
 | charClass[7] | Herbalist |
 | charClass[8] | Witcher |
@@ -3527,7 +3527,7 @@ Die Vorgänger stehen zentral serverseitig in `services/skillTree.js`. Es gilt R
 - Sturm des Feuers und Ausbrennen ← Geist des Feuers.
 - Feuer der Verdammten benötigt Reaper UND Sturm des Feuers.
 - Opfergabe ← Feuer der Verdammten; Schrei der Unterwelt ← Opfergabe.
-- Arkane Aufladung benötigt Ausdauertraining UND Erweiterung des Geistes. Die räumliche Übersichtlichkeit wird beim nächsten Durchgang geprüft.
+- Arkane Aufladung benötigt nach der Korrektur vom 26.10.2026 ausschließlich Erweiterung des Geistes.
 - Teufelspakt und Zahl der Opfer ← Reaper.
 - Seelenfessel ← Feuer der Verdammten; Verloren in der Dunkelheit ← Seelenfessel; Seelenplage ← Verloren in der Dunkelheit.
 - Meteoritenschauer ← Dunkler Impuls.
@@ -3537,4 +3537,4 @@ Alle 32 Skills sind damit an den Rassenskill angebunden. Lernlevel, Wirkungen un
 
 ### Visuelle Nachkorrektur nach dem zweiten Review
 
-Lebenssauger (#72) auf X1550 unter seine senkrechte Zuleitung versetzt. Die Verbindung von Ausdauertraining läuft seitlich auf diese Bahn und endet gerade von oben im Icon. Arkane Aufladung (#181) erhält ihre beiden weiterhin erforderlichen Vorgänger über gegenüberliegende Seiten: Ausdauertraining von links über die Zwischenbahn X1320, Erweiterung des Geistes von rechts über X1780. Dadurch entfallen die beiden oberen Anschlussknicke. Keine Voraussetzungen, Lernlevel, Kosten oder Skillwirkungen verändert. Kein Neustart während des laufenden Reviews.
+Lebenssauger (#72) bleibt auf X1550 unter seiner senkrechten Zuleitung; Ausdauertraining läuft seitlich auf diese Bahn und endet gerade von oben im Icon. Beim erneuten Review am 26.10.2026 wurde die Ausdauer-Voraussetzung von Arkane Aufladung (#181) ausdrücklich entfernt. Erweiterung des Geistes führt nun mit einem einzigen rechtwinkligen Knick direkt zur oberen Iconkante der Arkanen Aufladung; die äußeren Umwege über X1320/X1780 entfallen. Die Reaper-/Feuer-der-Verdammten-Verbindungen bleiben wie visuell bestätigt. Lernlevel, Kosten und Skillwirkungen unverändert. Kein Neustart während des laufenden Reviews.

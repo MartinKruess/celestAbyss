@@ -13,7 +13,9 @@ public:
     virtual FVector2D ComputeDesiredSize(float) const override { return Owner.IsValid()?Owner->Dimensions:FVector2D(840,1000); }
     void Preview()
     {
-        Started=FPlatformTime::Seconds();
+        if (!Owner.IsValid()) return;
+        // Coalesce rapid confirmations; finish any celebration that is already playing.
+        Celebration.Confirm(Owner->AnimationTarget,FPlatformTime::Seconds());
         if (!bAnimating)
         {
             bAnimating=true;
@@ -23,8 +25,9 @@ public:
     }
     EActiveTimerReturnType Animate(double,float)
     {
+        const bool Pending=Celebration.Advance(FPlatformTime::Seconds());
         Invalidate(EInvalidateWidgetReason::Paint);
-        if (FPlatformTime::Seconds()-Started>4.) { bAnimating=false; return EActiveTimerReturnType::Stop; }
+        if (!Pending) { bAnimating=false; return EActiveTimerReturnType::Stop; }
         return EActiveTimerReturnType::Continue;
     }
     virtual int32 OnPaint(const FPaintArgs&,const FGeometry& Geometry,const FSlateRect&,FSlateWindowElementList& Out,int32 Layer,const FWidgetStyle& Style,bool) const override
@@ -32,7 +35,8 @@ public:
         if (!Owner.IsValid()) return Layer;
         auto Draw=[&](const TArray<FVector2D>& Points,FLinearColor Color,float Width)
         { FSlateDrawElement::MakeLines(Out,Layer,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Color*Style.GetColorAndOpacityTint(),true,Width); };
-        const double Age=FPlatformTime::Seconds()-Started;
+        const double Age=FPlatformTime::Seconds()-Celebration.Started;
+        const int32 ActiveTarget=Celebration.ActiveTarget;
         TSet<FString> DrawnSegments; TArray<FVector2D> Junctions;
         for (const auto& Edge:Owner->Edges)
         {
@@ -49,7 +53,7 @@ public:
                 return Path.Last();
             };
             const bool Selected=Edge.Target==Owner->Selected;
-            const auto Tint=Selected?CelestUi::Accent():CelestUi::Color(TEXT("B89A62"));
+            const auto Tint=Selected?CelestUi::Color(TEXT("FFD36A")):CelestUi::Color(TEXT("B89A62"));
             for (int32 I=1;I<Path.Num();++I)
             {
                 const FString Segment=FString::Printf(TEXT("%.1f,%.1f/%.1f,%.1f/%d"),Path[I-1].X,Path[I-1].Y,Path[I].X,Path[I].Y,Selected);
@@ -60,7 +64,7 @@ public:
                 Draw({Path[I-1],Path[I]},Tint.CopyWithNewOpacity(Selected?.9f:.55f),1.f);
             }
             const double Travel=Age;
-            if (bAnimating && Edge.Target==Owner->AnimationTarget && Travel>=0 && Travel<1.25)
+            if (ActiveTarget && Edge.Target==ActiveTarget && Travel>=0 && Travel<1.25)
             {
                 const float Head=Travel/1.25;
                 for (int32 Trail=9;Trail>=0;--Trail)
@@ -79,8 +83,8 @@ public:
             for (int32 I=0;I<=12;++I) { const float A=I*2.f*PI/12.f; Circle.Add(Junction+FVector2D(FMath::Cos(A),FMath::Sin(A))*3.f); }
             Draw(Circle,CelestUi::Color(TEXT("E6C184")),3.f);
         }
-        const auto* Position=Owner->NodePositions.Find(Owner->AnimationTarget);
-        if (bAnimating && Position && Age>=1.25 && Age<2.75)
+        const auto* Position=Owner->NodePositions.Find(ActiveTarget);
+        if (ActiveTarget && Position && Age>=1.25 && Age<2.75)
         {
             // Clockwise sweep around the icon, followed by its name plate.
             const FVector2D P=*Position;
@@ -101,7 +105,7 @@ public:
     }
 private:
     TWeakObjectPtr<UCelestSkillTreeLinks> Owner;
-    double Started=-1000;
+    FCelestSkillCelebration Celebration;
     bool bAnimating=false;
 };
 }

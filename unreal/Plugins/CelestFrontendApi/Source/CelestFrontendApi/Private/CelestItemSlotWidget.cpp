@@ -1,6 +1,7 @@
 #include "CelestItemSlotWidget.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
+#include "CelestSkillTooltipWidget.h"
 #include "CelestSlotLayout.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Components/Overlay.h"
@@ -52,8 +53,18 @@ void UCelestItemSlotWidget::Refresh()
     }
     SkillIcon->SetVisibility(SkillNumber>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     const auto* BoundSkill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& S){return S.Number==SkillNumber;}):nullptr;
-    const FText Tooltip=BoundSkill?FText::FromString(BoundSkill->Name):InstanceId.IsEmpty() ? FText::GetEmpty() : FText::FromString(TEXT("Item X\nTestgegenstand · nicht stapelbar\nKeine Benutzungsfunktion"));
-    if (!GetToolTipText().EqualTo(Tooltip)) SetToolTipText(Tooltip);
+    if (BoundSkill)
+    {
+        if (!SkillTooltip) SkillTooltip=CreateWidget<UCelestSkillTooltipWidget>(GetOwningPlayer());
+        SkillTooltip->Configure(*BoundSkill,State->Progress.Level,State->Progress.Skillpoints,State->Skills);
+        SetToolTip(SkillTooltip);
+    }
+    else
+    {
+        SetToolTip(nullptr);
+        const FText Tooltip=InstanceId.IsEmpty()?FText::GetEmpty():FText::FromString(TEXT("Item X\nTestgegenstand · nicht stapelbar\nKeine Benutzungsfunktion"));
+        if (!GetToolTipText().EqualTo(Tooltip)) SetToolTipText(Tooltip);
+    }
 }
 FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPointerEvent& Event)
 {

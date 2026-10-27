@@ -39,6 +39,15 @@ test('Adventurer creation uses Human and its existing Abenteuer skill documents'
   assert.deepEqual(calls[1].character.skills, ['skill1']);
 });
 
+test('Ritter creation uses the Knight API key and existing skill references', async () => {
+  const { service, calls } = fixture();
+  await service.create({ accountID: 'account', charName: 'Rittertest', class: 'Knight' });
+  assert.equal(calls[1].character.class, 'Knight');
+  assert.equal(calls[1].character.race, 'Human');
+  assert.deepEqual(calls.skillQuery, { charClass: 'Knight' });
+  assert.deepEqual(calls[1].character.skills, ['skill1']);
+});
+
 test('limit and inventory errors abort transaction and close session', async () => {
   for (const options of [{ reserve: false }, { inventoryFailure: true }]) {
     const { service, calls } = fixture(options);

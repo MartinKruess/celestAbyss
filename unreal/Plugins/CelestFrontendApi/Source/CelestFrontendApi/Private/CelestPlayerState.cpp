@@ -1,5 +1,9 @@
 #include "CelestPlayerState.h"
+#include "CelestStamina.h"
+#include "CelestCombatDamage.h"
 #include "Net/UnrealNetwork.h"
+#include "TimerManager.h"
+#include "Engine/World.h"
 void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
@@ -9,6 +13,7 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Stats, COND_OwnerOnly);
     DOREPLIFETIME(ACelestPlayerState, Health);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Mana, COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState, Stamina, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Skills, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, bSkillsLoaded, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCatalogCount, COND_OwnerOnly);
@@ -18,12 +23,37 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
     if (!HasAuthority()) return;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
-    Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {};
+    Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0;
+    GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
     if (!Recalculate()) return;
     Health = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentHealth : Health.Maximum, Health.Maximum);
     Mana = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentMana : Mana.Maximum, Mana.Maximum);
     Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
-    bCharacterLoaded = true; SetPlayerName(Character.CharacterName); OnStatsChanged(); ForceNetUpdate();
+    bCharacterLoaded = true; RefreshLearnedStats(); SetPlayerName(Character.CharacterName); OnStatsChanged(); ForceNetUpdate();
+    GetWorldTimerManager().ClearTimer(RegenerationTimer);
+    if (Profile.RegenerationIntervalSeconds>0)
+        GetWorldTimerManager().SetTimer(RegenerationTimer,this,&ACelestPlayerState::RegenerateVitals,Profile.RegenerationIntervalSeconds,true);
+}
+void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
+{ GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
+void ACelestPlayerState::ResumeHealthRegeneration() { bHealthRegenerationPaused=false; }
+bool ACelestPlayerState::RefreshLearnedStats()
+{
+    if (!HasAuthority() || !bCharacterLoaded) return false;
+    TArray<FCelestStatBonus> Bonuses;
+    for (const auto& Skill:Skills) if (Skill.Type==TEXT("passive") && Skill.bLearnedLevelKnown && Skill.LearnedLevel>0)
+        for (const auto& Column:Skill.PassiveStats) if (Column.Values.IsValidIndex(Skill.LearnedLevel-1))
+        { FCelestStatBonus B; B.Key=Column.Key; B.Amount=Column.Values[Skill.LearnedLevel-1]; B.bFraction=Column.bFraction; B.SourceAttribute=Column.SourceAttribute; Bonuses.Add(B); }
+    Sources.Add(TEXT("learned.passives"),MoveTemp(Bonuses)); SourceKinds.Add(TEXT("learned.passives"),ECelestBonusSource::Passive);
+    return Recalculate();
+}
+void ACelestPlayerState::RegenerateVitals()
+{
+    if (!HasAuthority() || !bCharacterLoaded || !Health.bReady || !Mana.bReady || Health.Current<=0) return;
+    const double HP=bHealthRegenerationPaused?Health.Current:FMath::Min(Health.Maximum,Health.Current+FMath::Max(0.,Stats.Get(TEXT("healthRegen"))));
+    const double MP=FMath::Min(Mana.Maximum,Mana.Current+FMath::Max(0.,Stats.Get(TEXT("manaRegen"))));
+    if (HP==Health.Current && MP==Mana.Current) return;
+    Health.Current=HP; Mana.Current=MP; OnStatsChanged(); ForceNetUpdate();
 }
 bool ACelestPlayerState::Recalculate()
 {
@@ -32,7 +62,25 @@ bool ACelestPlayerState::Recalculate()
     New.Revision = Stats.Revision + 1; Stats = MoveTemp(New);
     Health = CelestStats::ClampVital(Health.bReady ? Health.Current : Stats.Get(TEXT("maxHealth")), Stats.Get(TEXT("maxHealth")));
     Mana = CelestStats::ClampVital(Mana.bReady ? Mana.Current : Stats.Get(TEXT("maxMana")), Stats.Get(TEXT("maxMana")));
+    const double MaximumStamina=FMath::Max(.01,Stats.Get(TEXT("maxStamina")));
+    Stamina=CelestStats::ClampVital(Stamina.bReady?Stamina.Current:MaximumStamina,MaximumStamina);
     OnStatsChanged(); ForceNetUpdate(); return true;
+}
+bool ACelestPlayerState::SpendJumpStamina()
+{
+    if(!HasAuthority() || !bCharacterLoaded || Health.Current<=0 || !Stamina.bReady) return false;
+    FCelestStaminaPool Pool{Stamina.Current,Stamina.Maximum,StaminaRecoveryDelay};
+    if(!Pool.Jump()) return false;
+    Stamina.Current=Pool.Current; StaminaRecoveryDelay=Pool.RecoveryDelay; OnStatsChanged(); ForceNetUpdate(); return true;
+}
+void ACelestPlayerState::AdvanceStamina(double Seconds,bool Running,bool Airborne)
+{
+    if(!HasAuthority() || !bCharacterLoaded || Health.Current<=0 || !Stamina.bReady) return;
+    FCelestStaminaPool Pool{Stamina.Current,Stamina.Maximum,StaminaRecoveryDelay};
+    Pool.Advance(Seconds,Running,Airborne); StaminaRecoveryDelay=Pool.RecoveryDelay;
+    if(FMath::IsNearlyEqual(Stamina.Current,Pool.Current,1e-9)) return;
+    Stamina.Current=Pool.Current; StaminaNotifySeconds+=Seconds;
+    if(StaminaNotifySeconds>=.1) { StaminaNotifySeconds=0; OnStatsChanged(); ForceNetUpdate(); }
 }
 FCelestPlayState ACelestPlayerState::Snapshot() const
 {
@@ -48,9 +96,24 @@ bool ACelestPlayerState::SetStatSource(FName ID, ECelestBonusSource Kind, const 
 }
 void ACelestPlayerState::RemoveStatSource(FName ID)
 { if (HasAuthority() && Sources.Remove(ID)) { SourceKinds.Remove(ID); Recalculate(); } }
+double ACelestPlayerState::ReceiveCombatDamage(double RawDamage,int32 AttackerLevel,ECelestDamageType DamageType)
+{
+    if(!HasAuthority() || !bCharacterLoaded || !Health.bReady || Health.Current<=0) return 0;
+    double Damage=0,Reduction=0;
+    const double Defense=Stats.Get(DamageType==ECelestDamageType::Physical?TEXT("physicalDefense"):TEXT("magicalDefense"));
+    if(!CelestCombat::CalculatePlayerDamage(RawDamage,Defense,AttackerLevel,DamageType,Damage,Reduction) || Damage<=0) return 0;
+    const double Before=Health.Current;
+    ChangeHealth(-Damage);
+    return Before-Health.Current;
+}
 void ACelestPlayerState::ChangeHealth(double Amount)
 {
     if (!HasAuthority() || !bCharacterLoaded || !FMath::IsFinite(Amount) || FMath::Abs(Amount) > 1e12) return;
+    if(Amount<0 && Health.Current>0)
+    {
+        bHealthRegenerationPaused=true;
+        GetWorldTimerManager().SetTimer(HealthRecoveryTimer,this,&ACelestPlayerState::ResumeHealthRegeneration,3.f,false);
+    }
     Health = CelestStats::ClampVital(Health.Current + Amount, Health.Maximum); OnStatsChanged(); ForceNetUpdate();
 }
 bool ACelestPlayerState::SpendMana(double Amount)

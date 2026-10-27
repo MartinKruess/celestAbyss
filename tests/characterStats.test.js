@@ -21,9 +21,43 @@ test('current class profiles retain operative baselines and only confirmed conve
   assert.equal(buildCharacterStatProfile(get('hunter'), 60).conversions.find(c => c.attribute === 'wisdom' && c.target === 'magicalDefense').factor, 1.32);
   assert.equal(buildCharacterStatProfile(get('knight'), 1).conversions.find(c => c.attribute === 'vitality' && c.target === 'physicalDefense').factor, 1.26);
 });
-test('missing class and invalid level fail without guessing Knife class identity', () => {
+
+test('confirmed zero rating bases, attack attributes and three-second regeneration reach all profiles',()=>{
+ for(const t of templates){
+  const p=buildCharacterStatProfile(t,65);
+  assert.equal(p.regenerationIntervalSeconds,3);
+  for(const key of ['accuracy','dodge','critChanceRating','block','penetration']){
+   const v=p.baseValues.find(s=>s.key===key);assert.equal(v.known,true);assert.equal(v.value,0);
+  }
+  assert(!p.notices.some(n=>n.includes('Offensive')));
+ }
+ const p=buildCharacterStatProfile(get('knight'),65);
+ assert.equal(p.conversions.find(c=>c.attribute==='strength'&&c.target==='physicalAttack').factor,1.8);
+ assert.equal(p.conversions.find(c=>c.attribute==='intelligence'&&c.target==='magicalAttack').factor,1.8);
+ const value=key=>p.baseValues.find(s=>s.key===key).value+p.conversions.filter(c=>c.target===key).reduce((sum,c)=>sum+64*c.factor,0);
+ assert.equal(value('maxHealth'),2343);assert.equal(value('maxMana'),2053);
+ assert.equal(value('physicalAttack'),120.2);assert.equal(value('penetration'),96);
+ assert.equal(value('magicalAttack'),119.2);
+});
+
+test('all classes gain intelligence attack while ranged physical attack excludes strength and melee excludes dexterity',()=>{
+ for(const t of templates){
+  const p=buildCharacterStatProfile(t,65),ranged=['hunter','summoner'].includes(t.key);
+  const offense=p.conversions.filter(c=>['physicalAttack','magicalAttack'].includes(c.target));
+  assert.deepEqual(offense.filter(c=>c.target==='physicalAttack').map(c=>c.attribute),[ranged?'dexterity':'strength'],t.key);
+  assert.deepEqual(offense.filter(c=>c.target==='magicalAttack').map(c=>c.attribute),['intelligence'],t.key);
+  assert.equal(p.conversions.find(c=>c.attribute==='strength'&&c.target==='penetration').factor,1.5,'Other Strength effects remain active');
+  assert.equal(p.conversions.find(c=>c.attribute==='dexterity'&&c.target==='accuracy').factor,1.6,'Other Dexterity effects remain active');
+ }
+ assert.equal(buildCharacterStatProfile(get('healer'),65).conversions.find(c=>c.attribute==='strength'&&c.target==='physicalAttack').factor,1.8);
+ assert(Math.abs(buildCharacterStatProfile(get('herbalist'),65).conversions.find(c=>c.attribute==='intelligence'&&c.target==='magicalAttack').factor-1.89)<1e-12);
+});
+test('legacy Knife characters resolve to the confirmed Knight profile; invalid profiles still fail', () => {
   assert.equal(canonicalStatClass('Druide'), 'druid'); assert.equal(canonicalStatClass('Shamane'), 'shaman');
-  assert.equal(canonicalStatClass('Knife'), 'knife');
+  for (const name of ['Knife', 'knife', 'Knight', 'knight']) {
+    assert.equal(canonicalStatClass(name), 'knight');
+    assert.equal(buildCharacterStatProfile(get(canonicalStatClass(name)), 1).classKey, 'knight');
+  }
   for (const value of [undefined, {}, { ...get('hunter'), statFoundation: undefined },
     { ...get('hunter'), statFoundation: { ...get('hunter').statFoundation, directStats: {} } }]) assert.throws(() => buildCharacterStatProfile(value, 1));
   for (const level of [0, 1.5, 201]) assert.throws(() => buildCharacterStatProfile(get('hunter'), level));

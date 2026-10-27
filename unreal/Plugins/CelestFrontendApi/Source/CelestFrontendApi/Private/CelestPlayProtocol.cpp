@@ -95,6 +95,48 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
             || !(*S)->TryGetBoolField(TEXT("learnedLevelKnown"), Skill.bLearnedLevelKnown)) return false;
         Skill.Number = static_cast<int32>(Nr); Skill.MaximumLevel = static_cast<int32>(Max);
         Skill.MinimumCharacterLevel = static_cast<int32>(Min); Skill.FirstPointCost = static_cast<int32>(Cost); Skill.LearnedLevel = static_cast<int32>(Learned);
+        if ((*S)->HasField(TEXT("passiveStats")))
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Columns;
+            if (!(*S)->TryGetArrayField(TEXT("passiveStats"),Columns) || Columns->Num()>64) return false;
+            TSet<FString> Seen;
+            for (const auto& V:*Columns)
+            {
+                const TSharedPtr<FJsonObject>* C; const TArray<TSharedPtr<FJsonValue>>* Values;
+                FCelestPassiveStatColumn Column; FString Key,Source; bool Fraction;
+                if (!V->TryGetObject(C) || !(*C)->TryGetStringField(TEXT("key"),Key) || Key.IsEmpty() || Key.Len()>64
+                    || !(*C)->TryGetStringField(TEXT("sourceAttribute"),Source) || Source.Len()>64
+                    || !(*C)->TryGetBoolField(TEXT("fraction"),Fraction)
+                    || !(*C)->TryGetArrayField(TEXT("values"),Values) || Values->Num()!=Skill.MaximumLevel || Values->Num()>1000) return false;
+                for (TCHAR Ch:Key+Source) if (!FChar::IsAlnum(Ch)) return false;
+                const FString ID=Key+TEXT(":")+Source+(Fraction?TEXT(":fraction"):TEXT(":flat"));
+                if (Seen.Contains(ID) || (Skill.Type!=TEXT("passive"))) return false;
+                Seen.Add(ID); Column.Key=FName(*Key); Column.SourceAttribute=Source.IsEmpty()?NAME_None:FName(*Source); Column.bFraction=Fraction;
+                if (!Parsed.StatProfile.Base.ContainsByPredicate([&Column](const auto& V){return V.Key==Column.Key;})
+                    || (!Column.SourceAttribute.IsNone() && !Parsed.StatProfile.Base.ContainsByPredicate([&Column](const auto& V){return V.Key==Column.SourceAttribute && V.bAttribute;}))) return false;
+                for (const auto& RankAmount:*Values)
+                { double Amount; if (RankAmount->Type!=EJson::Number || !RankAmount->TryGetNumber(Amount) || !FMath::IsFinite(Amount) || FMath::Abs(Amount)>1e9) return false; Column.Values.Add(Amount); }
+                Skill.PassiveStats.Add(MoveTemp(Column));
+            }
+        }
+        if ((*S)->HasField(TEXT("tooltipRows")))
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Rows;
+            if (!(*S)->TryGetStringField(TEXT("tooltipCategory"),Skill.TooltipCategory) || Skill.TooltipCategory.Len()>128
+                || !(*S)->TryGetArrayField(TEXT("tooltipRows"),Rows) || Rows->Num()>96) return false;
+            TSet<FString> Keys;
+            for (const auto& V:*Rows)
+            {
+                const TSharedPtr<FJsonObject>* Row; const TArray<TSharedPtr<FJsonValue>>* Values;
+                FCelestSkillValueColumn Column;
+                if (!V->TryGetObject(Row) || !(*Row)->TryGetStringField(TEXT("key"),Column.Key) || Column.Key.IsEmpty() || Column.Key.Len()>96 || Keys.Contains(Column.Key)
+                    || !(*Row)->TryGetStringField(TEXT("label"),Column.Label) || Column.Label.IsEmpty() || Column.Label.Len()>256
+                    || !(*Row)->TryGetArrayField(TEXT("values"),Values) || Values->Num()!=Skill.MaximumLevel || Values->Num()>1000) return false;
+                for (const auto& RankValue:*Values)
+                { FString Display; if (RankValue->Type!=EJson::String || !RankValue->TryGetString(Display) || Display.Len()>512) return false; Column.Values.Add(Display); }
+                Keys.Add(Column.Key); Skill.TooltipRows.Add(MoveTemp(Column));
+            }
+        }
         if ((*S)->HasField(TEXT("discoveryLevel"))) { double D; if (!Integer(*S,TEXT("discoveryLevel"),-1,MAX_int32,D)) return false; Skill.DiscoveryLevel=static_cast<int32>(D); }
         if ((*S)->HasField(TEXT("rankCosts")))
         {

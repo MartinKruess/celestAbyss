@@ -36,7 +36,11 @@ struct CELESTFRONTENDAPI_API FCelestStatBonus
     GENERATED_BODY()
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Celest|Stats") FName Key;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Celest|Stats") double Amount = 0;
+    UPROPERTY() bool bFraction=false;
+    UPROPERTY() FName SourceAttribute;
 };
+UENUM(BlueprintType)
+enum class ECelestDamageType : uint8 { Physical, Magical };
 UENUM(BlueprintType)
 enum class ECelestBonusSource : uint8 { Weapon, Armor, Jewelry, Soul, Belt, Passive, Skill, Buff, Other };
 struct FCelestStatConversion { FName Attribute; FName Target; double Factor = 0; };
@@ -50,6 +54,7 @@ struct FCelestStatProfile
     int32 BaseLevel = 1;
     int32 MaximumLevel = 1;
     int64 NeededExperience = 0;
+    double RegenerationIntervalSeconds=0;
 };
 namespace CelestStats
 {

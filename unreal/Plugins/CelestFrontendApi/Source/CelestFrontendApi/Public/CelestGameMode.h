@@ -29,6 +29,7 @@ public:
     void RemoveToolbarBinding(ACelestPlayerController*,int32 Bar,int32 Index,int32 Number,const FString& InstanceId);
     void AssignToolbarSkill(ACelestPlayerController* Controller,int32 Number,int32 Bar,int32 Index);
     void AssignToolbarItem(ACelestPlayerController* Controller, const FString& Id, int32 Bar, int32 Index);
+    void CompactInventory(ACelestPlayerController* Controller);
 private:
     void SaveInventoryChange(ACelestPlayerController* Controller);
     void SpawnInventoryTestItems(APawn* Pawn);

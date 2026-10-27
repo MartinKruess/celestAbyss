@@ -9,6 +9,23 @@ struct CELESTFRONTENDAPI_API FCelestLearnedSkill
     UPROPERTY() int32 Level = 0;
 };
 USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestSkillValueColumn
+{
+    GENERATED_BODY()
+    UPROPERTY() FString Key;
+    UPROPERTY() FString Label;
+    UPROPERTY() TArray<FString> Values;
+};
+USTRUCT(BlueprintType)
+struct CELESTFRONTENDAPI_API FCelestPassiveStatColumn
+{
+    GENERATED_BODY()
+    UPROPERTY() FName Key;
+    UPROPERTY() bool bFraction=false;
+    UPROPERTY() FName SourceAttribute;
+    UPROPERTY() TArray<double> Values;
+};
+USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestSkillSummary
 {
     GENERATED_BODY()
@@ -16,6 +33,9 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Name;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Type;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") FString Description;
+    UPROPERTY() FString TooltipCategory;
+    UPROPERTY() TArray<FCelestSkillValueColumn> TooltipRows;
+    UPROPERTY() TArray<FCelestPassiveStatColumn> PassiveStats;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MaximumLevel = 1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MinimumCharacterLevel = -1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 FirstPointCost = -1;

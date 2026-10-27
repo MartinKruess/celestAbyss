@@ -11,6 +11,21 @@ struct FCelestSkillTreeEdge
     TArray<FVector2D> Junctions;
 };
 
+// One active celebration and one coalesced confirmation, independent of frame rate.
+struct FCelestSkillCelebration
+{
+    int32 ActiveTarget=0, QueuedTarget=0;
+    double Started=-1000, ReadyAt=0;
+    void Confirm(int32 Target,double Now) { QueuedTarget=Target; ReadyAt=Now+.35; }
+    bool Advance(double Now)
+    {
+        if (ActiveTarget && Now-Started>=2.75) ActiveTarget=0;
+        if (!ActiveTarget && QueuedTarget && Now>=ReadyAt)
+        { ActiveTarget=QueuedTarget; QueuedTarget=0; Started=Now; }
+        return ActiveTarget || QueuedTarget;
+    }
+};
+
 // Decorative draft connections, never interpreted as learning requirements.
 UCLASS()
 class CELESTFRONTENDAPI_API UCelestSkillTreeLinks : public UWidget

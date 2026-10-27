@@ -7,6 +7,7 @@
 #include "CelestSkillTreeLinks.h"
 #include "CelestSkillCanvas.h"
 #include "CelestSkillTreeLayout.h"
+#include "CelestSkillTooltipWidget.h"
 #include "CelestUiStyle.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -54,7 +55,7 @@ void UCelestSkillsWidget::NativeOnInitialized()
     LeftWing=Background(TEXT("SkillsLeftWing")); RightWing=Background(TEXT("SkillsRightWing"));
     auto* Header=WidgetTree->ConstructWidget<UHorizontalBox>();
     HeaderSlot=Canvas->AddChildToCanvas(Header);
-    auto* Heading=MakeText(TEXT("Fähigkeiten"),18); Heading->SetAutoWrapText(false);
+    auto* Heading=MakeText(TEXT("Fähigkeiten"),18); Heading->SetFont(CelestUi::EventFont(18)); Heading->SetAutoWrapText(false);
     auto* HeadingSlot=Header->AddChildToHorizontalBox(Heading); HeadingSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); HeadingSlot->SetVerticalAlignment(VAlign_Center);
     Points=MakeText(TEXT("Skillpunkte: —"),14); Points->SetAutoWrapText(false); Points->SetColorAndOpacity(CelestUi::Accent());
     auto* PointsSlot=Header->AddChildToHorizontalBox(Points); PointsSlot->SetPadding(FMargin(16,0,20,0)); PointsSlot->SetVerticalAlignment(VAlign_Center);
@@ -69,19 +70,16 @@ void UCelestSkillsWidget::NativeOnInitialized()
     LowerLeftSlot=Canvas->AddChildToCanvas(LowerLeftCanvas); LowerRightSlot=Canvas->AddChildToCanvas(LowerRightCanvas);
     Empty=MakeText(TEXT("Skills werden geladen …"),14,true); auto* EmptySlot=Canvas->AddChildToCanvas(Empty); EmptySlot->SetPosition({24,64}); EmptySlot->SetAutoSize(true);
     auto* DetailPanel=WidgetTree->ConstructWidget<UBorder>();
-    DetailPanel->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),0,CelestUi::Color(TEXT("344D60")))); DetailPanel->SetPadding(FMargin(16));
+    DetailPanel->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),0,CelestUi::Color(TEXT("344D60")))); DetailPanel->SetPadding(FMargin(0));
     DetailSlot=Canvas->AddChildToCanvas(DetailPanel);
     auto* DetailColumn = WidgetTree->ConstructWidget<UVerticalBox>(); DetailPanel->AddChild(DetailColumn);
-    DetailTitle = MakeText(TEXT("Skill auswählen"),22); DetailColumn->AddChildToVerticalBox(DetailTitle)->SetPadding(FMargin(0,0,0,14));
-    DetailMeta = MakeText(TEXT(""),14,true); DetailColumn->AddChildToVerticalBox(DetailMeta)->SetPadding(FMargin(0,0,0,20));
-    Requirements=MakeText(TEXT(""),14,true);
-    DetailColumn->AddChildToVerticalBox(Requirements)->SetPadding(FMargin(0,0,0,20));
-    auto* DetailScroll = WidgetTree->ConstructWidget<UScrollBox>(); DetailColumn->AddChildToVerticalBox(DetailScroll)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
-    DetailDescription = MakeText(TEXT("Wähle links eine Fähigkeit, um ihre Beschreibung anzusehen.")); DetailScroll->AddChild(DetailDescription);
+    DetailDescription = MakeText(TEXT("Wähle links eine Fähigkeit, um ihre Beschreibung anzusehen.")); DetailColumn->AddChildToVerticalBox(DetailDescription)->SetPadding(FMargin(16));
+    DetailTooltip=CreateWidget<UCelestSkillTooltipWidget>(GetOwningPlayer());
+    DetailColumn->AddChildToVerticalBox(DetailTooltip)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     LearnButton=WidgetTree->ConstructWidget<UButton>(); LearnButton->SetStyle(CelestUi::Button(true));
     LearnLabel=MakeText(TEXT("Lernen"),14); LearnLabel->SetAutoWrapText(false); LearnButton->AddChild(LearnLabel);
     LearnButton->OnClicked.AddDynamic(this,&UCelestSkillsWidget::Learn);
-    DetailColumn->AddChildToVerticalBox(LearnButton)->SetPadding(FMargin(0,16,0,0));
+    DetailColumn->AddChildToVerticalBox(LearnButton)->SetPadding(FMargin(16));
 
 }
 void UCelestSkillsWidget::BindState(ACelestPlayerState* NewState)
@@ -107,10 +105,12 @@ void UCelestSkillsWidget::Refresh()
         Hash=HashCombine(Hash,GetTypeHash(Skill.Number)); Hash=HashCombine(Hash,GetTypeHash(Skill.Name));
         Hash=HashCombine(Hash,GetTypeHash(Skill.Description)); Hash=HashCombine(Hash,GetTypeHash(Skill.Type));
         Hash=HashCombine(Hash,GetTypeHash(Skill.MinimumCharacterLevel)); Hash=HashCombine(Hash,GetTypeHash(Skill.MaximumLevel));
-        Hash=HashCombine(Hash,GetTypeHash(Skill.FirstPointCost)); Hash=HashCombine(Hash,GetTypeHash(Skill.LearnedLevel));
-        Hash=HashCombine(Hash,GetTypeHash(Skill.bLearnedLevelKnown));
+        Hash=HashCombine(Hash,GetTypeHash(Skill.FirstPointCost));
     }
     if (!bHasCatalog || Hash!=CatalogHash) { CatalogHash=Hash; bHasCatalog=true; RebuildCards(); }
+    // Rank updates keep the existing links and their running celebration alive.
+    if (State.IsValid()) for (const auto& Node:Nodes)
+        if (const auto* Skill=State->Skills.FindByPredicate([&Node](const auto& S){return S.Number==Node->Number;})) Node->Configure(*Skill,State->Progress.Level);
     RefreshSelection();
     if (PendingAnimation>0 && State.IsValid())
     {
@@ -157,30 +157,21 @@ void UCelestSkillsWidget::LearnConfirmed(int32 Number,int32 Rank)
 { PendingAnimation=Number; PendingRank=Rank; Refresh(); }
 void UCelestSkillsWidget::RefreshSelection()
 {
-    for (const auto& Node:Nodes) Node->SetSelected(Node->Number==SelectedNumber);
+    for (const auto& Node:Nodes)
+    {
+        Node->SetSelected(Node->Number==SelectedNumber);
+        if (State.IsValid()) Node->UpdateTooltip(State->Progress.Level,State->Progress.Skillpoints,State->Skills);
+    }
     for (const auto& L:AllLinks) { L->Selected=SelectedNumber; L->InvalidateLayoutAndVolatility(); }
     const auto* Skill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& Value){ return Value.Number==SelectedNumber; }):nullptr;
-    if (!Skill) { DetailTitle->SetText(FText::FromString(TEXT("Skill auswählen"))); DetailMeta->SetText(FText::GetEmpty()); DetailDescription->SetText(FText::GetEmpty()); Requirements->SetText(FText::GetEmpty()); LearnButton->SetIsEnabled(false); return; }
-    DetailTitle->SetText(FText::FromString(Skill->Name));
-    const FString Level=Skill->MinimumCharacterLevel<0?TEXT("offen"):FString::FromInt(Skill->MinimumCharacterLevel);
-    DetailMeta->SetText(FText::FromString(FString::Printf(TEXT("%s · Stufe %d / %d"),*Kind(*Skill),Skill->LearnedLevel,Skill->MaximumLevel)));
-    const bool LaterPending=Skill->LearnedLevel>=Skill->DefinedLearningRanks && !Skill->bFurtherLevelsDefined && Skill->LearnedLevel<Skill->MaximumLevel;
-    FString Conditions=TEXT("Voraussetzungen\n");
-    Conditions+=Skill->MinimumCharacterLevel<0?TEXT("Charakterlevel noch offen"):FString::Printf(TEXT("Charakterlevel %s  %s"),*Level,State->Progress.Level>=Skill->MinimumCharacterLevel?TEXT("– erfüllt"):TEXT("– nicht erreicht"));
-    for (const auto& R:Skill->Requirements)
-    {
-        const auto* Required=State->Skills.FindByPredicate([&R](const auto& S){return S.Number==R.Number;});
-        const bool Met=Required && Required->LearnedLevel>=Skill->RequiredRank(R);
-        Conditions+=FString::Printf(TEXT("\n%s Stufe %d – %s"),Required?*Required->Name:TEXT("Unentdeckte Fähigkeit"),Skill->RequiredRank(R),Met?TEXT("erfüllt"):TEXT("nicht erreicht"));
-    }
-    if (LaterPending) Conditions+=TEXT("\nLernlevel für weitere Stufen noch offen");
+    DetailDescription->SetVisibility(Skill?ESlateVisibility::Collapsed:ESlateVisibility::SelfHitTestInvisible);
+    DetailTooltip->SetVisibility(Skill?ESlateVisibility::Visible:ESlateVisibility::Collapsed);
+    if (!Skill) { LearnButton->SetIsEnabled(false); return; }
+    DetailTooltip->Configure(*Skill,State->Progress.Level,State->Progress.Skillpoints,State->Skills,false);
     const int32 NextCost=Skill->NextCost();
-    if (Skill->LearnedLevel<Skill->MaximumLevel) Conditions+=NextCost>=0?FString::Printf(TEXT("\n%d Skillpunkte  (%d vorhanden)"),NextCost,State->Progress.Skillpoints):TEXT("\nKosten noch offen");
-    Requirements->SetText(FText::FromString(Conditions));
     const bool Maxed=Skill->LearnedLevel>=Skill->MaximumLevel;
     LearnLabel->SetText(FText::FromString(Maxed?TEXT("Vollständig gelernt"):FString::Printf(TEXT("Stufe %d lernen · %s SP"),Skill->LearnedLevel+1,NextCost<0?TEXT("?"):*FString::FromInt(NextCost))));
     LearnButton->SetIsEnabled((Skill->CanLearn(State->Progress.Level,State->Progress.Skillpoints) && Skill->PrerequisitesMet(State->Skills)));
-    DetailDescription->SetText(FText::FromString(Skill->Description.IsEmpty()?TEXT("Noch keine Beschreibung vorhanden."):Skill->Description));
 }
 void UCelestSkillsWidget::Close()
 { if (auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ToggleSkills(); }

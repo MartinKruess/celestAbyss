@@ -1,4 +1,7 @@
 #include "CelestToolbarWidget.h"
+#include "CelestCharacterWidget.h"
+#include "CelestCharacterHudLayout.h"
+#include "Widgets/Text/STextBlock.h"
 #include "CelestSkillCanvas.h"
 #include "CelestPlayerState.h"
 #include "Components/ProgressBar.h"
@@ -116,10 +119,33 @@ bool FCelestToolbarTest::RunTest(const FString&)
     TestEqual(TEXT("Skill tree starts at 100 percent"),ZoomUI->GetZoom(),1.f);
     ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("First wheel step shows 90 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.9f));
     ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Second wheel step shows 80 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.8f));
-    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Cannot zoom out below 80 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.8f));
-    ZoomUI->ZoomAt(-1,{300,200},{800,600}); TestTrue(TEXT("Zoom can return one step"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.9f));
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Third wheel step shows 70 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.7f));
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Fourth wheel step shows 60 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.6f));
+    ZoomUI->ZoomAt(1,{300,200},{800,600}); TestTrue(TEXT("Cannot zoom out below 60 percent"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.6f));
+    ZoomUI->ZoomAt(-1,{300,200},{800,600}); TestTrue(TEXT("Zoom can return one step"),FMath::IsNearlyEqual(ZoomUI->GetZoom(),.7f));
     ZoomUI->ZoomAt(-5,{300,200},{800,600}); TestEqual(TEXT("Cannot zoom in beyond original size"),ZoomUI->GetZoom(),1.f);
     ZoomUI->ReleaseSlateResources(true);
+    auto* HudBP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestCharacterHUD::StaticClass(),GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("SavedHudFixture")),BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
+    BuildCelestCharacterHud(HudBP->WidgetTree);
+    HudBP->bCanCallInitializedWithoutPlayerContext=true; FKismetEditorUtilities::CompileBlueprint(HudBP);
+    auto* Hud=NewObject<UCelestCharacterHUD>(GetTransientPackage(),HudBP->GeneratedClass); Hud->Initialize();
+    const auto HudSlate=Hud->TakeWidget(); Hud->BindState(State);
+    auto* HpText=Cast<UTextBlock>(Hud->GetWidgetFromName(TEXT("HPText")));
+    auto* HpBar=Cast<UProgressBar>(Hud->GetWidgetFromName(TEXT("HPBar")));
+    TestNotNull(TEXT("Saved HUD has a live HP label"),HpText);
+    TestNotNull(TEXT("Saved HUD has a live HP bar"),HpBar);
+    if(HpText && HpBar)
+    {
+        const auto PaintedText=StaticCastSharedPtr<STextBlock>(HpText->GetCachedWidget());
+        State->Health={2376,2376,true}; State->Mana={2083,2083,true}; State->StatsChanged.Broadcast();
+        State->Health.Current=1766; State->StatsChanged.Broadcast();
+        TestTrue(TEXT("Damage updates the visible HUD bar"),FMath::IsNearlyEqual(HpBar->GetPercent(),1766.f/2376.f));
+        TestEqual(TEXT("Damage updates the Slate text"),PaintedText->GetText().ToString(),HpText->GetText().ToString());
+        State->Health.Current=2376; State->StatsChanged.Broadcast();
+        TestEqual(TEXT("Recovery updates the visible HUD bar"),HpBar->GetPercent(),1.f);
+        TestEqual(TEXT("Recovery updates the same Slate label"),PaintedText->GetText().ToString(),HpText->GetText().ToString());
+    }
+    Hud->BindState(nullptr); Hud->ReleaseSlateResources(true);
     UI->ReleaseSlateResources(true); World->DestroyWorld(false); return true;
 }
 #endif

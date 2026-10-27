@@ -13,6 +13,7 @@
 #include "Engine/Texture2D.h"
 #include "InputCoreTypes.h"
 #include "CelestItemSlotWidget.h"
+#include "CelestSkillTooltipWidget.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 
 void UCelestSkillNodeWidget::NativeOnInitialized()
@@ -49,22 +50,29 @@ void UCelestSkillNodeWidget::Configure(const FCelestSkillSummary& Skill,int32 Ch
     const bool LevelLocked=Skill.MinimumCharacterLevel>CharacterLevel;
     Icon->SetRenderOpacity(LevelLocked?.48f:1.f);
     RankLabel->SetText(FText::FromString(Skill.bLearnedLevelKnown?FString::Printf(TEXT("%d / %d"),Skill.LearnedLevel,Skill.MaximumLevel):FString::Printf(TEXT("0 / %d"),Skill.MaximumLevel)));
-    NodeButton->SetToolTipText(FText::FromString(Skill.Name+TEXT("\n")+(Skill.bLearnedLevelKnown?TEXT("Lernstand verfügbar"):TEXT("Lernstand noch nicht angebunden"))));
+}
+void UCelestSkillNodeWidget::UpdateTooltip(int32 CharacterLevel,int32 Points,const TArray<FCelestSkillSummary>& Catalog)
+{
+    const auto* Skill=Catalog.FindByPredicate([this](const auto& S){return S.Number==Number;});
+    if (!Skill) return;
+    if (!Tooltip) { Tooltip=CreateWidget<UCelestSkillTooltipWidget>(GetOwningPlayer()); NodeButton->SetToolTip(Tooltip); }
+    Tooltip->Configure(*Skill,CharacterLevel,Points,Catalog);
 }
 void UCelestSkillNodeWidget::SetSelected(bool Selected)
 {
     bSelected=Selected;
     auto Style=CelestUi::Button(false);
     const auto Gold=CelestUi::Color(TEXT("CAA66B"));
-    Style.SetNormal(CelestUi::Rounded(CelestUi::Color(TEXT("080E16")),3,Selected?CelestUi::Accent():Gold,Selected?2.f:1.f));
-    Style.SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("182B34")),3,CelestUi::Ink(),2));
+    const auto SelectedGold=CelestUi::Color(TEXT("FFD36A"));
+    Style.SetNormal(CelestUi::Rounded(CelestUi::Color(TEXT("080E16")),3,Selected?SelectedGold:Gold,Selected?2.f:1.f));
+    Style.SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("2B2418")),3,SelectedGold,2));
     Style.SetPressed(Style.Hovered); Style.SetNormalPadding(FMargin(4)); Style.SetPressedPadding(FMargin(4));
     NodeButton->SetStyle(Style);
-    if (Glow) { Glow->SetVectorParameterValue(TEXT("Tint"),Selected?CelestUi::Accent():Gold); Glow->SetScalarParameterValue(TEXT("Strength"),Selected?1.f:.32f); }
+    if (Glow) { Glow->SetVectorParameterValue(TEXT("Tint"),Selected?SelectedGold:Gold); Glow->SetScalarParameterValue(TEXT("Strength"),Selected?1.25f:.32f); }
 }
 void UCelestSkillNodeWidget::Clicked() { Chosen.Broadcast(Number); }
 void UCelestSkillNodeWidget::Hovered() { if (Glow) Glow->SetScalarParameterValue(TEXT("Strength"),1.f); }
-void UCelestSkillNodeWidget::Unhovered() { if (Glow) Glow->SetScalarParameterValue(TEXT("Strength"),bSelected?1.f:.32f); }
+void UCelestSkillNodeWidget::Unhovered() { if (Glow) Glow->SetScalarParameterValue(TEXT("Strength"),bSelected?1.25f:.32f); }
 
 
 void UCelestSkillNodeWidget::NativeConstruct()

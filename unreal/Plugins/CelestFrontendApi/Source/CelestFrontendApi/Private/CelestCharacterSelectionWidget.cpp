@@ -2,6 +2,8 @@
 #include "CelestCharacterCreationWidget.h"
 #include "CelestChoiceButton.h"
 #include "CelestUiStyle.h"
+#include "CelestClassEmblems.h"
+#include "Components/Image.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/Button.h"
@@ -76,6 +78,11 @@ void UCelestCharacterSelectionWidget::Configure(const TArray<FCelestCharacterSum
         Add(FString::Printf(TEXT("Level %d"), C.Level), 13, CelestUi::Color(TEXT("D8B77D")), false);
         Add(UCelestCharacterCreationWidget::ClassDisplayName(C.ClassKey), 16, CelestUi::Accent(), true);
         Add(C.Race, 12, CelestUi::Muted(), false);
+        if(auto* Texture=CelestClassEmblem(C.ClassKey))
+        {
+            auto* Emblem=WidgetTree->ConstructWidget<UImage>(); Emblem->SetBrushFromTexture(Texture); Emblem->SetDesiredSizeOverride({56,56}); Emblem->SetVisibility(ESlateVisibility::HitTestInvisible);
+            auto* EmblemSlot=Column->AddChildToVerticalBox(Emblem); EmblemSlot->SetHorizontalAlignment(HAlign_Center); EmblemSlot->SetPadding(FMargin(0,8,0,4));
+        }
         Cards->AddChildToHorizontalBox(Card)->SetPadding(FMargin(0, 0, 20, 8));
     }
     const bool bSelection = ValidIds.Contains(SelectedId);

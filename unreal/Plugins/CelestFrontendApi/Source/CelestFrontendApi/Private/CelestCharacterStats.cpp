@@ -29,6 +29,8 @@ bool CelestStats::Parse(const TSharedPtr<FJsonObject>& Json, FCelestStatProfile&
         || !Json->TryGetArrayField(TEXT("growth"), Growth) || Growth->Num() > 32
         || !Json->TryGetArrayField(TEXT("notices"), Notices) || Notices->Num() > 16) return false;
     P.BaseLevel = 1; P.MaximumLevel = static_cast<int32>(Maximum); P.NeededExperience = static_cast<int64>(Needed);
+    if (Json->HasField(TEXT("regenerationIntervalSeconds"))
+        && (!Number(Json,TEXT("regenerationIntervalSeconds"),P.RegenerationIntervalSeconds) || P.RegenerationIntervalSeconds<0 || P.RegenerationIntervalSeconds>3600)) return false;
     if (Json->HasField(TEXT("experienceLevels")))
     {
         const TArray<TSharedPtr<FJsonValue>>* Levels;
@@ -85,12 +87,29 @@ bool CelestStats::Calculate(const FCelestStatProfile& Profile, int32 Level, cons
     {
         auto* Target = Result.Values.FindByPredicate([&](const auto& S) { return S.Key == Bonus.Key; });
         if (!Target || !FMath::IsFinite(Bonus.Amount) || FMath::Abs(Bonus.Amount) > 1e9) return false;
+        if (!Bonus.SourceAttribute.IsNone() || Bonus.bFraction) continue;
         if (Target->bAttribute) Gains.FindOrAdd(Bonus.Key) += Bonus.Amount; else Target->Value += Bonus.Amount;
     }
     // Direct values exclude attributes. Convert the full base + growth + source attributes once.
     for (auto& Value : Result.Values) if (Value.bAttribute) Value.Value += Gains.FindRef(Value.Key);
+    const auto FlatAttributes=Result;
+    for (const auto& Source:Sources) for (const auto& Bonus:Source.Value)
+        if (Bonus.bFraction && Bonus.SourceAttribute.IsNone())
+            for (auto& Target:Result.Values) if (Target.Key==Bonus.Key && Target.bAttribute) Target.Value+=FlatAttributes.Get(Bonus.Key)*Bonus.Amount;
+    const auto Attributes=Result;
+    for (const auto& Source:Sources) for (const auto& Bonus:Source.Value)
+        if (!Bonus.SourceAttribute.IsNone())
+        {
+            const auto* Attribute=Attributes.Values.FindByPredicate([&Bonus](const auto& V){return V.Key==Bonus.SourceAttribute && V.bAttribute;});
+            if (!Attribute) return false;
+            for (auto& Target:Result.Values) if (Target.Key==Bonus.Key) Target.Value+=Attribute->Value*Bonus.Amount;
+        }
     for (const auto& Rule : Profile.Conversions)
         for (auto& Target : Result.Values) if (Target.Key == Rule.Target) Target.Value += Result.Get(Rule.Attribute) * Rule.Factor;
+    const auto Converted=Result;
+    for (const auto& Source:Sources) for (const auto& Bonus:Source.Value)
+        if (Bonus.bFraction && Bonus.SourceAttribute.IsNone())
+            for (auto& Target:Result.Values) if (Target.Key==Bonus.Key && !Target.bAttribute) Target.Value+=Converted.Get(Bonus.Key)*Bonus.Amount;
     for (auto& Value : Result.Values)
     {
         if (!FMath::IsFinite(Value.Value) || FMath::Abs(Value.Value) > 1e12) return false;

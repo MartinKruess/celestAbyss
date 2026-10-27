@@ -1,7 +1,12 @@
 #include "CelestCharacterWidget.h"
 #include "CelestPlayerState.h"
+#include "CelestCloseButton.h"
+#include "Components/HorizontalBox.h"
+#include "Components/HorizontalBoxSlot.h"
 #include "CelestPlayerController.h"
 #include "CelestCharacterHudLayout.h"
+#include "CelestClassEmblems.h"
+#include "Components/Image.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -22,13 +27,22 @@ void UCelestCharacterWidget::NativeOnInitialized()
 {
     SetIsFocusable(true);
     Super::NativeOnInitialized();
-    if (!Detailed() && !WidgetTree->RootWidget)
+    if (!Detailed())
     {
+        // The saved Blueprint already owns named controls. Reconstructing controls
+        // with those names in the same tree can leave the displayed Slate widgets
+        // detached from the controls receiving stat events. Use a fresh tree and
+        // discard cached Slate resources before creating the runtime HUD.
+        ReleaseSlateResources(true);
+        WidgetTree = NewObject<UWidgetTree>(this, TEXT("CelestRuntimeHUDTree"));
         BuildCelestCharacterHud(WidgetTree);
         Title = Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("Title")));
+        HUDLevel=Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("HUDLevel")));
+        ClassEmblem=Cast<UImage>(WidgetTree->FindWidget(TEXT("ClassEmblem")));
         HPText = Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("HPText"))); MPText = Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("MPText")));
         HPBar = Cast<UProgressBar>(WidgetTree->FindWidget(TEXT("HPBar"))); MPBar = Cast<UProgressBar>(WidgetTree->FindWidget(TEXT("MPBar")));
     }
+    if (Detailed() && !ShowSkills()) { BuildStatusPanel(); return; }
     // A Blueprint subclass may supply its own tree and read GetCharacterState in the change event.
     if (WidgetTree->RootWidget)
     {
@@ -69,6 +83,101 @@ void UCelestCharacterWidget::NativeOnInitialized()
     }
     else { XPText->SetVisibility(ESlateVisibility::Collapsed); XPBar->SetVisibility(ESlateVisibility::Collapsed); SetVisibility(ESlateVisibility::HitTestInvisible); }
 }
+
+void UCelestCharacterWidget::BuildStatusPanel()
+{
+    // Replace the legacy saved Blueprint layout as well as the native fallback.
+    HPText = nullptr; MPText = nullptr; XPText = nullptr; Values = nullptr;
+    HPBar = nullptr; MPBar = nullptr; XPBar = nullptr;
+    StatLabels.Reset();
+    auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
+    auto* Size = WidgetTree->ConstructWidget<USizeBox>(); Size->SetWidthOverride(760);
+    auto* Anchor = Canvas->AddChildToCanvas(Size); Anchor->SetAnchors(FAnchors(.5f));
+    Anchor->SetAlignment(FVector2D(.5f)); Anchor->SetAutoSize(true);
+    auto* Panel = WidgetTree->ConstructWidget<UBorder>(); Panel->SetBrush(CelestUi::Panel());
+    Panel->SetPadding(FMargin(26,22)); Size->AddChild(Panel);
+    auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
+    auto MakeText = [this](const FString& Text, const FSlateFontInfo& Font, FLinearColor Color)
+    {
+        auto* Label = WidgetTree->ConstructWidget<UTextBlock>(); Label->SetText(FText::FromString(Text));
+        Label->SetFont(Font); Label->SetColorAndOpacity(Color); return Label;
+    };
+    auto* Header = WidgetTree->ConstructWidget<UHorizontalBox>();
+    Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,12));
+    Title = MakeText(TEXT("Charakterwerte"),CelestUi::EventFont(18),CelestUi::Ink());
+    auto* TitleSlot = Header->AddChildToHorizontalBox(Title); TitleSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); TitleSlot->SetVerticalAlignment(VAlign_Center);
+    auto* CloseSize = WidgetTree->ConstructWidget<USizeBox>(); CloseSize->SetWidthOverride(28); CloseSize->SetHeightOverride(28);
+    Header->AddChildToHorizontalBox(CloseSize)->SetVerticalAlignment(VAlign_Center);
+    CloseButton = WidgetTree->ConstructWidget<UCelestCloseButton>(); CloseSize->AddChild(CloseButton);
+    CloseButton->SetToolTipText(FText::FromString(TEXT("Charakterwerte schließen (C)")));
+    CloseButton->OnClicked.AddUniqueDynamic(this,&UCelestCharacterWidget::Close);
+    auto Line = [this](UHorizontalBox* Row)
+    {
+        auto* Height = WidgetTree->ConstructWidget<USizeBox>(); Height->SetHeightOverride(1);
+        auto* Slot = Row->AddChildToHorizontalBox(Height); Slot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); Slot->SetVerticalAlignment(VAlign_Center);
+        auto* Rule = WidgetTree->ConstructWidget<UBorder>(); Rule->SetPadding(FMargin(0));
+        Rule->SetBrushColor(CelestUi::Color(TEXT("344D60"))); Height->AddChild(Rule);
+    };
+    auto Section = [&](const TCHAR* Name)
+    {
+        auto* Row = WidgetTree->ConstructWidget<UHorizontalBox>();
+        Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,12,0,10));
+        Line(Row);
+        auto* Label = MakeText(Name,CelestUi::Font(16),CelestUi::Color(TEXT("D8B77D")));
+        Row->AddChildToHorizontalBox(Label)->SetPadding(FMargin(16,0)); Line(Row);
+    };
+    auto Pair = [&](const TCHAR* LeftKey,const TCHAR* LeftName,const TCHAR* RightKey,const TCHAR* RightName)
+    {
+        auto* Row = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,6));
+        auto Cell = [&](const TCHAR* Key,const TCHAR* Name,bool Right)
+        {
+            auto* CellBox = WidgetTree->ConstructWidget<UHorizontalBox>(); auto* CellSlot = Row->AddChildToHorizontalBox(CellBox);
+            CellSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); CellSlot->SetPadding(Right?FMargin(20,0,0,0):FMargin(0,0,20,0));
+            if (!Key) return;
+            auto* Label = MakeText(Name,CelestUi::Font(14),CelestUi::Muted());
+            auto* LabelSlot = CellBox->AddChildToHorizontalBox(Label); LabelSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); LabelSlot->SetVerticalAlignment(VAlign_Center);
+            auto* Value = MakeText(TEXT("—"),CelestUi::Font(14),CelestUi::Ink());
+            Value->SetJustification(ETextJustify::Right); CellBox->AddChildToHorizontalBox(Value)->SetVerticalAlignment(VAlign_Center);
+            StatLabels.Add(Key,Value);
+        };
+        Cell(LeftKey,LeftName,false); Cell(RightKey,RightName,true);
+    };
+    Section(TEXT("Ressourcen"));
+    Pair(TEXT("maxHealth"),TEXT("Max Leben"),TEXT("maxMana"),TEXT("Max Mana"));
+    Pair(TEXT("healthRegen"),TEXT("Lebensregeneration"),TEXT("manaRegen"),TEXT("Manaregeneration"));
+    Section(TEXT("Attribute"));
+    Pair(TEXT("strength"),TEXT("Stärke"),TEXT("vitality"),TEXT("Vitalität"));
+    Pair(TEXT("intelligence"),TEXT("Intelligenz"),TEXT("wisdom"),TEXT("Willenskraft"));
+    Pair(TEXT("dexterity"),TEXT("Geschick"),TEXT("agility"),TEXT("Agilität"));
+    Pair(TEXT("luck"),TEXT("Glück"),nullptr,nullptr);
+    Section(TEXT("Kampfwerte"));
+    Pair(TEXT("physicalAttack"),TEXT("Physischer Angriff"),TEXT("magicalAttack"),TEXT("Magischer Angriff"));
+    Pair(TEXT("physicalDefense"),TEXT("Physische Verteidigung"),TEXT("magicalDefense"),TEXT("Magische Verteidigung"));
+    Pair(TEXT("attackSpeed"),TEXT("Angriffstempo"),TEXT("movementSpeed"),TEXT("Bewegungstempo"));
+    Pair(TEXT("accuracy"),TEXT("Trefferchance"),TEXT("dodge"),TEXT("Ausweichen"));
+    Pair(TEXT("critChanceRating"),TEXT("Kritische Trefferchance"),TEXT("criticalDamageBonus"),TEXT("Kritischer Schaden"));
+    Pair(TEXT("penetration"),TEXT("Durchdringung"),TEXT("block"),TEXT("Block"));
+    Pair(TEXT("maxStamina"),TEXT("Max Ausdauer"),nullptr,nullptr);
+}
+void UCelestCharacterWidget::RefreshStatusPanel()
+{
+    if (StatLabels.IsEmpty()) return;
+    const bool Ready = State.IsValid() && State->bCharacterLoaded && State->Stats.Revision > 0;
+    for (auto& Entry : StatLabels)
+    {
+        const FCelestStatValue* Value = Ready ? State->Stats.Values.FindByPredicate([&](const FCelestStatValue& V){ return V.Key == Entry.Key; }) : nullptr;
+        FString Text = TEXT("—");
+        if (Value && Value->bKnown)
+        {
+            const bool Percent = Entry.Key == TEXT("attackSpeed") || Entry.Key == TEXT("movementSpeed") || Entry.Key == TEXT("criticalDamageBonus");
+            // Stamina is stored as a normalized pool; present one full pool as 100 units.
+            const double Scale = Percent || Entry.Key == TEXT("maxStamina") ? 100.0 : 1.0;
+            Text = N(Value->Value * Scale) + (Percent ? TEXT(" %") : TEXT(""));
+        }
+        Entry.Value->SetText(FText::FromString(Text));
+    }
+}
+
 void UCelestCharacterWidget::BindState(ACelestPlayerState* NewState)
 {
     if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle);
@@ -82,11 +191,21 @@ void UCelestCharacterWidget::NativeDestruct()
 { if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle); ChangeHandle.Reset(); Super::NativeDestruct(); }
 void UCelestCharacterWidget::Refresh()
 {
+    RefreshStatusPanel();
     if (Title && HPText && MPText && HPBar && MPBar)
     {
         const bool Ready = State.IsValid() && State->bCharacterLoaded && State->Stats.Revision > 0 && State->Health.bReady && State->Mana.bReady;
         Title->SetText(FText::FromString(Ready ? (Detailed() ? FString::Printf(TEXT("%s | %s | Level %d | SP %d"), *State->Character.CharacterName, *State->Character.ClassKey, State->Progress.Level, State->Progress.Skillpoints) :
-            FString::Printf(TEXT("%s  ·  Level %d"), *State->Character.CharacterName, State->Progress.Level)) : TEXT("Charakterwerte werden geladen …")));
+            State->Character.CharacterName) : TEXT("Charakterwerte werden geladen …")));
+        if(HUDLevel) HUDLevel->SetText(Ready?FText::AsNumber(State->Progress.Level):FText::GetEmpty());
+        const FString ClassKey=Ready?State->Character.ClassKey:FString();
+        if(ClassEmblem && DisplayedClassKey!=ClassKey)
+        {
+            DisplayedClassKey=ClassKey;
+            auto* Texture=CelestClassEmblem(ClassKey);
+            ClassEmblem->SetBrushFromTexture(Texture);
+            ClassEmblem->SetVisibility(Texture?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
+        }
         HPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("HP  ") : TEXT("")) + N(State->Health.Current) + TEXT(" / ") + N(State->Health.Maximum) : TEXT("— / —")));
         MPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("Mana  ") : TEXT("")) + N(State->Mana.Current) + TEXT(" / ") + N(State->Mana.Maximum) : TEXT("— / —")));
         if (XPText) XPText->SetText(FText::FromString(Ready ? TEXT("XP  ") + N(State->Progress.Experience) + TEXT(" / ") + (State->Stats.NeededExperience ? N(State->Stats.NeededExperience) : TEXT("Max")) : TEXT("XP --")));
@@ -112,7 +231,17 @@ void UCelestCharacterWidget::Refresh()
                 }
                 else
                 {
-                    for (const auto& V : State->Stats.Values) Content += V.Label + TEXT(": ") + (V.bKnown ? N(V.Value) : TEXT("Basis offen; Zusatz ") + N(V.Value)) + TEXT("\n");
+                    auto Append=[&Content](const FCelestStatValue& V)
+                    {
+                        const bool Critical=V.Key==TEXT("criticalDamageBonus");
+                        Content+=V.Label+TEXT(": ")+(V.bKnown?TEXT(""):TEXT("Bekannter Zusatz "))+N(Critical?V.Value*100:V.Value)+(Critical?TEXT(" % Zusatzschaden"):TEXT(""))+TEXT("\n");
+                    };
+                    Content=TEXT("ATTRIBUTE\n");
+                    for (const auto& V:State->Stats.Values) if(V.bAttribute) Append(V);
+                    Content+=TEXT("\nKAMPF- UND CHARAKTERWERTE\n");
+                    for (const auto& V:State->Stats.Values) if(!V.bAttribute && V.Key!=TEXT("healthRegen") && V.Key!=TEXT("manaRegen")) Append(V);
+                    Content+=TEXT("\nREGENERATION · ALLE 3 SEKUNDEN\n");
+                    for (const auto& V:State->Stats.Values) if(V.Key==TEXT("healthRegen") || V.Key==TEXT("manaRegen")) Append(V);
                     for (const auto& Notice : State->Stats.Notices) Content += TEXT("\n") + Notice;
                 }
             }

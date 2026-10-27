@@ -257,19 +257,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -280,48 +317,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -340,7 +344,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -361,8 +365,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -384,8 +389,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Gladiator",
@@ -404,7 +409,12 @@
         "magicalDefense": 3,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -680,19 +690,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -703,48 +750,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -763,7 +777,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -784,8 +798,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -807,8 +822,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Kräuterkundler",
@@ -827,7 +842,12 @@
         "magicalDefense": 6,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -1102,19 +1122,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -1125,48 +1182,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -1185,7 +1209,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -1206,8 +1230,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -1229,8 +1254,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Abenteurer",
@@ -1249,7 +1274,12 @@
         "magicalDefense": 9,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -1525,19 +1555,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -1548,48 +1615,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -1608,7 +1642,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -1629,8 +1663,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -1652,8 +1687,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Schlächter",
@@ -1672,7 +1707,12 @@
         "magicalDefense": 6,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -1945,19 +1985,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -1968,48 +2045,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -2028,7 +2072,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -2049,8 +2093,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -2072,8 +2117,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Schurke",
@@ -2092,7 +2137,12 @@
         "magicalDefense": 8,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -2365,19 +2415,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -2388,48 +2475,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -2448,7 +2502,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -2469,8 +2523,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -2492,8 +2547,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Schattenjäger",
@@ -2512,7 +2567,12 @@
         "magicalDefense": 10,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -2785,19 +2845,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -2808,48 +2905,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -2868,7 +2932,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -2889,8 +2953,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -2912,8 +2977,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Ritualist",
@@ -2932,7 +2997,12 @@
         "magicalDefense": 8,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -3208,19 +3278,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -3231,48 +3338,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -3291,7 +3365,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -3312,8 +3386,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -3335,8 +3410,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Druide",
@@ -3355,7 +3430,12 @@
         "magicalDefense": 5,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -3631,19 +3711,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -3654,48 +3771,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -3714,7 +3798,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -3735,8 +3819,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -3758,8 +3843,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Heiler-Adept",
@@ -3778,7 +3863,12 @@
         "magicalDefense": 13,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -4054,19 +4144,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -4077,48 +4204,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -4137,7 +4231,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -4158,8 +4252,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -4181,8 +4276,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Schamane",
@@ -4201,7 +4296,12 @@
         "magicalDefense": 4,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -4474,19 +4574,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -4497,48 +4634,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -4557,7 +4661,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -4578,8 +4682,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -4601,8 +4706,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Luminet",
@@ -4621,7 +4726,12 @@
         "magicalDefense": 8,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -4896,19 +5006,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -4919,48 +5066,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -4979,7 +5093,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -5000,8 +5114,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -5023,8 +5138,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Ritter",
@@ -5043,7 +5158,12 @@
         "magicalDefense": 10,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,
@@ -5318,19 +5438,56 @@
           "nonMatchingAttributeFactor": 0,
           "activation": "Internal class calculation, not a learnable skill; no SP cost or additional skill count.",
           "confirmedMatchingAttributes": {
-            "hunter": [
-              "dexterity"
+            "gladiator": [
+              "strength",
+              "intelligence"
             ],
-            "summoner": [
-              "dexterity"
+            "herbalist": [
+              "strength",
+              "intelligence"
+            ],
+            "adventurer": [
+              "strength",
+              "intelligence"
+            ],
+            "butcher": [
+              "strength",
+              "intelligence"
             ],
             "villian": [
-              "strength"
+              "strength",
+              "intelligence"
+            ],
+            "summoner": [
+              "dexterity",
+              "intelligence"
             ],
             "ritualist": [
+              "strength",
+              "intelligence"
+            ],
+            "druid": [
+              "strength",
+              "intelligence"
+            ],
+            "healer": [
+              "strength",
+              "intelligence"
+            ],
+            "shaman": [
+              "strength",
               "intelligence"
             ],
             "luminet": [
+              "strength",
+              "intelligence"
+            ],
+            "knight": [
+              "strength",
+              "intelligence"
+            ],
+            "hunter": [
+              "dexterity",
               "intelligence"
             ]
           },
@@ -5341,48 +5498,15 @@
               "summoner"
             ]
           },
-          "pendingClassComparisonAttributes": {
-            "adventurer": [
-              "strength",
-              "intelligence"
-            ],
-            "butcher": [
-              "strength"
-            ],
-            "druid": [
-              "strength",
-              "intelligence"
-            ],
-            "gladiator": [
-              "strength"
-            ],
-            "healer": [
-              "intelligence"
-            ],
-            "herbalist": [
-              "intelligence"
-            ],
-            "knight": [
-              "strength"
-            ],
-            "luminet": [
-              "intelligence"
-            ],
-            "ritualist": [
-              "intelligence"
-            ],
-            "shaman": [
-              "strength",
-              "intelligence"
-            ],
-            "villian": [
-              "strength"
-            ]
-          },
-          "unassignedClasses": "pendingClassReview",
+          "pendingClassComparisonAttributes": {},
+          "unassignedClasses": "allExistingClassesConfirmed",
           "targetRule": "Use the attack target defined by the attribute conversion; this rule changes its factor, not its damage type.",
-          "scope": "Only attack conversion; other effects such as Dexterity accuracy or skill-granted Mana remain unchanged.",
-          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking."
+          "scope": "Every class gains magical attack from Intelligence. Physical attack uses Dexterity for Hunter/Summoner and Strength for every other existing class, including casters. Other attribute effects remain unchanged.",
+          "precedence": "An explicit skill or class conversion overrides the matching/non-matching default and replaces that attack conversion without stacking.",
+          "strengthAttackExcludedClasses": [
+            "hunter",
+            "summoner"
+          ]
         },
         "attributeDisplayNames": {
           "vitality": "Vita",
@@ -5401,7 +5525,7 @@
           "description": "An explicit class or skill conversion replaces the default conversion of the affected attribute; it does not add the replaced default attack bonus. Unrelated attributes remain unchanged.",
           "classIndividualizationStatus": "pending"
         },
-        "regenerationUnits": "HP or Mana per server regeneration tick; interval not yet defined",
+        "regenerationUnits": "HP or Mana per server regeneration tick, every 3 seconds",
         "plannedSpecialAttributeUnlock": {
           "status": "lockedUntilFutureSkill",
           "activeInCurrentCalculation": false,
@@ -5422,8 +5546,9 @@
         },
         "regenerationTiming": {
           "manaTickIntervalSeconds": 3,
-          "healthTickIntervalStatus": "unchangedPending",
-          "simulationHealthTickIntervalSeconds": 2
+          "healthTickIntervalStatus": "confirmed",
+          "simulationHealthTickIntervalSeconds": 3,
+          "healthTickIntervalSeconds": 3
         }
       }
     },
@@ -5445,8 +5570,8 @@
     "regeneration": {
       "baseManaPerTick": 25,
       "baseHealthPerTick": 12,
-      "tickIntervalSeconds": null,
-      "status": "intervalPending",
+      "tickIntervalSeconds": 3,
+      "status": "defined",
       "manaTickIntervalSeconds": 3
     },
     "displayName_de": "Jäger",
@@ -5465,7 +5590,12 @@
         "magicalDefense": 8,
         "attackSpeed": 1,
         "movementSpeed": 1,
-        "maxStamina": 1
+        "maxStamina": 1,
+        "accuracy": 0,
+        "dodge": 0,
+        "critChanceRating": 0,
+        "block": 0,
+        "penetration": 0
       },
       "attributes": {
         "vitality": 0,

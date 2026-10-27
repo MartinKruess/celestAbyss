@@ -38,6 +38,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UImage> SkillIcon;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> Label;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> KeyLabel;
+    UPROPERTY(Transient) TObjectPtr<class UCelestSkillTooltipWidget> SkillTooltip;
     TWeakObjectPtr<class ACelestPlayerState> State;
     FDelegateHandle Changed;
 };
