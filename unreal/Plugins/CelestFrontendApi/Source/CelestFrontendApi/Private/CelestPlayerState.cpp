@@ -25,17 +25,27 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
     Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0;
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
-    if (!Recalculate()) return;
+    Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
+    bCharacterLoaded = true;
+    // Build the complete available stat sources before clamping persisted vitals.
+    // Refreshing passives during play still preserves current values and never heals.
+    if (!RefreshLearnedStats()) { Deactivate(); return; }
     Health = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentHealth : Health.Maximum, Health.Maximum);
     Mana = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentMana : Mana.Maximum, Mana.Maximum);
-    Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
-    bCharacterLoaded = true; RefreshLearnedStats(); SetPlayerName(Character.CharacterName); OnStatsChanged(); ForceNetUpdate();
+    SetPlayerName(Character.CharacterName); OnStatsChanged(); ForceNetUpdate();
     GetWorldTimerManager().ClearTimer(RegenerationTimer);
     if (Profile.RegenerationIntervalSeconds>0)
         GetWorldTimerManager().SetTimer(RegenerationTimer,this,&ACelestPlayerState::RegenerateVitals,Profile.RegenerationIntervalSeconds,true);
 }
 void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
 { GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
+void ACelestPlayerState::Deactivate()
+{
+    if (!HasAuthority()) return;
+    bCharacterLoaded=false;
+    GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
+    ForceNetUpdate();
+}
 void ACelestPlayerState::ResumeHealthRegeneration() { bHealthRegenerationPaused=false; }
 bool ACelestPlayerState::RefreshLearnedStats()
 {

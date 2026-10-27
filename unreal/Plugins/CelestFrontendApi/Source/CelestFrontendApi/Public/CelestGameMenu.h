@@ -17,6 +17,7 @@ private:
     UFUNCTION() void Resume();
     UFUNCTION() void Characters();
     UFUNCTION() void Logout();
+    UFUNCTION() void Quit();
     UPROPERTY(Transient) TObjectPtr<UTextBlock> Status;
     FDelegateHandle FlowHandle;
 };

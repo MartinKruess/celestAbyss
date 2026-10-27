@@ -27,8 +27,9 @@ void UCelestGameMenu::NativeOnInitialized()
         Column->AddChildToVerticalBox(Button)->SetPadding(FMargin(0, 8)); return Button;
     };
     Add(TEXT("Weiter spielen"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Resume);
-    Add(TEXT("Speichern und zur Charakterauswahl"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Characters);
-    Add(TEXT("Speichern und abmelden"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Logout);
+    Add(TEXT("Charakterauswahl"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Characters);
+    Add(TEXT("Abmelden"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Logout);
+    Add(TEXT("Beenden"))->OnClicked.AddDynamic(this, &UCelestGameMenu::Quit);
     Status = WidgetTree->ConstructWidget<UTextBlock>(); Status->SetAutoWrapText(true); Column->AddChildToVerticalBox(Status);
 }
 void UCelestGameMenu::NativeConstruct()
@@ -49,3 +50,4 @@ void UCelestGameMenu::RefreshStatus()
 void UCelestGameMenu::Resume() { if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ToggleMenu(); }
 void UCelestGameMenu::Characters() { if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->SaveAndLeave(false); }
 void UCelestGameMenu::Logout() { if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->SaveAndLeave(true); }
+void UCelestGameMenu::Quit() { if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->QuitGame(); }

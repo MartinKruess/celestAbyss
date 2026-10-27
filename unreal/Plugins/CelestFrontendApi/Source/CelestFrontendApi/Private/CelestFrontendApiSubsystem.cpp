@@ -15,15 +15,22 @@ bool UCelestFrontendApiSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 void UCelestFrontendApiSubsystem::Deinitialize()
 {
+    InvalidateSession();
+    Super::Deinitialize();
+}
+
+void UCelestFrontendApiSubsystem::InvalidateSession()
+{
     if (ActiveRequest.IsValid())
     {
         ActiveRequest->OnProcessRequestComplete().Unbind();
         ActiveRequest->CancelRequest();
         ActiveRequest->SetContentAsString(TEXT(""));
+        ActiveRequest->SetHeader(TEXT("Authorization"),TEXT(""));
         ActiveRequest.Reset();
     }
     ClearSession();
-    Super::Deinitialize();
+    SessionChanged.Broadcast(false);
 }
 
 bool UCelestFrontendApiSubsystem::IsAuthenticated() const

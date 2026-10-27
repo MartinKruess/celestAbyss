@@ -3,6 +3,7 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "Engine/EngineBaseTypes.h"
 #include "CelestFrontendTypes.h"
+#include "Containers/Ticker.h"
 #include "CelestFrontendFlowSubsystem.generated.h"
 
 class UCelestFrontendApiSubsystem;
@@ -37,11 +38,29 @@ public:
     FString ConsumeTicket();
     void EnteredGame();
     void Returning(bool bLogout, const FString& Message = TEXT(""));
+    void ServerEnded(bool bLogout, bool bQuit, const FString& Message);
     void Saving();
+    void DeparturePending(bool bLogout,bool bQuit);
+    void SetStorageCountdown(int32 Seconds,bool bRecoveryUsed);
+    void RefreshLoadingScreen();
     void Report(const FString& Message);
     FCelestFlowChanged Changed;
     FCelestCharacterCreated CharacterCreated;
 private:
+    void BeforeMapLoad(const FString& Map);
+    void AfterMapLoad(UWorld* World);
+    void RemoveLoadingScreen();
+    void AfterMinimumDisplay(TFunction<void()> Completion);
+    bool IsLoading() const { return bLoadingFrontend || bLoadingAdmission || Step==ECelestFrontendStep::Connecting || Step==ECelestFrontendStep::Saving; }
+    TSharedRef<class SWidget> MakeLoadingScreen(bool bBlocking);
+    TSharedPtr<class SWidget> LoadingScreen;
+    TWeakObjectPtr<class UGameViewportClient> LoadingViewport;
+    TFunction<void()> PendingCompletion;
+    double LoadingStartedAt=0;
+    bool bLoadingFrontend=false,bLoadingAdmission=false,bPendingLogout=false,bPendingQuit=false,bScreenBlocking=false;
+    FString StorageWarning;
+    FTSTicker::FDelegateHandle CompletionTicker;
+    FDelegateHandle PreLoadHandle,PostLoadHandle,LoadingHandle;
     void Run(ECelestFrontendOperation Op, const FCelestFrontendInput& Input);
     void Send(ECelestFrontendOperation Op, FCelestFrontendInput Input);
     void HandleSession(bool bAuthenticated);

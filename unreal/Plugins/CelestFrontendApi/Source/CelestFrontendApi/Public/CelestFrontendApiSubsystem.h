@@ -27,6 +27,7 @@ public:
 
     using FCompletion = TFunction<void(const FCelestFrontendResult&, const FCelestFrontendError&)>;
     void Execute(ECelestFrontendOperation Operation, const FCelestFrontendInput& Input, FCompletion Completion);
+    void InvalidateSession();
     FCelestSessionChanged SessionChanged;
 
 private:

@@ -13,6 +13,9 @@ public:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     void CastUnarmedMagic(class ACelestTrainingTarget* Target);
+    UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PreviewWindGesture();
+    UFUNCTION(Server,Reliable) void ServerPreviewWindGesture();
+    UFUNCTION(NetMulticast,Reliable) void MulticastPreviewWindGesture();
     UFUNCTION(Server,Reliable) void ServerCastUnarmedMagic(class ACelestTrainingTarget* Target);
     UFUNCTION(NetMulticast,Reliable) void MulticastMagicWindup(FVector Aim,uint8 Variant);
     virtual bool CanJumpInternal_Implementation() const override;

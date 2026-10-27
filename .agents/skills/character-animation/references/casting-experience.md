@@ -1,0 +1,56 @@
+# Bisherige Erfahrung: humanoide Zauberanimationen
+
+Stand: 27. Oktober 2026. Diese Beispiele betreffen die vorhandenen Mannequin-Prototypen, keine fertige allgemeine Animationsbibliothek. Der Nutzer beurteilt beide Bewegungen als gute Arbeitsstände. Timing, Effekte und weitere Details werden später zusammen feinjustiert.
+
+## Projekt und Werkzeuge
+
+- Repository: `D:/Projects/celestAbyss`.
+- Aktuelles lokales Spielprojekt: `E:/CelestAbyss_UE/CelestAbyss/CelestAbyss.uproject`.
+- Aktuelle Engine: `E:/Unreal_Engine_5.8/UE_5.8`. Vor Verwendung prüfen, ob diese lokalen Installationen noch vorhanden sind.
+- Gemeinsame Pose-/Bein-IK-Mathematik: `unreal/GestureRig.py`; Authoring-Skripte und Validatoren unten.
+- Ausführliche Integrationsdetails: `docs/frontend-level.md`. Die obere aktuelle Korrektur hat Vorrang gegenüber dort dokumentierten älteren Zwischenständen.
+- UAsset-Kopien im Repository: `unreal/FrontendApiHost/Content/Combat/Animations/Prototypes/`. Das im Editor geladene Asset gezielt aktualisieren und speichern; nicht eine extern neu geschriebene Datei als bereits im Editor aktualisiert ausgeben.
+- Vor geometrischen Überarbeitungen die aktuelle Version wiederherstellbar sichern. Lokale Zwischenberichte/Sicherungen liegen unter `tmp/`; sie sind ignoriert und keine dauerhafte Wissensquelle für andere Checkouts.
+- Für Unreal-UI die verfügbare Computer-Use-Fähigkeit samt ihren Anweisungen verwenden. Editor nicht für reine Assetänderungen unnötig neu starten oder native Plugin-Builds auslösen. Vor Authoring PIE beenden; vorhandene Werkzeuge prüfen diesen Zustand.
+
+## Zweihändiger Wind-Handflächenstoß
+
+- Asset: `/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft`.
+- Authoring: `unreal/BuildWindGesture.py`; gespeicherten Clip prüfen mit `unreal/ValidateWindGesture.py`.
+- Idle → Transition 0,15 s → Hände nach vorne/unten 0,10 s → Halten 0,20 s → Stoß 0,10 s. Die Phasen ergeben 0,55 s bis Release, trotz einer früher gesprochenen Gesamtzeit von 0,45 s. Rückkehr endet bei 0,80 s.
+- Leicht vorgeneigter, gespannter Oberkörper; beim Stoß Schultern mitnehmen und Arme fast vollständig strecken. Vorbereiteter breiter Stand, Schritt unterstützt den Stoß.
+- Konkrete Fuß-/Atemframes stehen im Authoring-Skript. Nicht aus dem Gedächtnis neu erfinden: rechter Kontakt Frame 10–12, linker Stoßschritt 27,5–34; Einatmen 13–23, Halten 23–26, Ausatmen 26–33.
+- Die zunächst statische Sammelpose erhielt eine minimale Brustbewegung. Nutzer hat die subtile Stärke nach langsamer Sichtprüfung akzeptiert. Nicht automatisch verdoppeln oder einen großen Atemzyklus in jeden kurzen Skill pressen.
+- Verwendbarkeit für Wind und mögliche Barrieren diskutiert; daraus noch keine fertigen zusätzlichen Skills oder VFX ableiten.
+
+## Kugelaufbau und rechter Handflächenstoß
+
+- Asset: `/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft`.
+- Authoring: `unreal/BuildOrbPalmDrive.py`; Validator: `unreal/ValidateOrbPalmDrive.py`.
+- 60 fps, 73 Keys, 1,20 s. Grundpose ab Frame 10, Aufbau bis 18, abgestimmte zweite Position bei 25; Stoß bis 39 (0,65 s), Halten bis 51 (0,85 s), Rückkehr bis 72. Alte `PHASES`-Einträge für den Grundentwurf allein beschreiben nicht die nachträgliche Authoring-Überarbeitung ab Frame 25; den vollständigen aktuellen Code lesen.
+- Kugel wird zwischen beiden Händen vor der Brust geformt, nicht vor dem Bauch. Platz für die Kugel lassen, Ellenbogen außen/oben, Finger leicht gekrümmt. Rechte Schulter und Ellenbogen gehen in der Vorbereitung zurück, Brustkorb leicht mitdrehen; Becken passend gegenführen.
+- In Position 2 liegt die Kugel bei der rechten hinteren Hand. Diese führt den Stoß, die linke Hand weicht zurück. Der rechte Fuß setzt gleichzeitig vor und endet vor dem linken. Links bleibt der Stützkontakt fest. Frühere linkshändige Ausstoßversuche wurden verworfen.
+- Die zuvor akzeptierten Frames 0–25 bleiben bei Ausstoßkorrekturen erhalten. Hüfte folgt dem vorbereitenden Schritt zwischen 10 und 17 um etwa 1,5° und löst die Gegendrehung bis 25 auf.
+- Aktueller Stoß: rechter Schritt 58 cm, 5 cm Hub, Gewicht etwa 12 cm nach vorne. Becken dreht 18°, Brustkorb zusätzlich 36°, linke Clavicula 24° zurück. Das sind Parameter dieses Clips, keine Standards für neue Animationen.
+- Linke Schulter geht relativ zum Becken rund 21 cm zurück. Der Oberarm führt die Hand außen um den Rumpf; Ellenbogen öffnet ab 27 bis 39 um seine aus der Ausgangspose abgeleitete Scharnierachse bis zu 10° Restbeugung. Beim Verkürzen dieser Bewegung die Bahn und Körpermitnahme neu prüfen.
+
+### Fehler, die nicht wiederholt werden sollen
+
+1. Die hintere linke Hand wurde zunächst einem Zielpunkt angenähert, während Schulter und Ellenbogen zu wenig mitgingen. Eine gerade Handbahn kam der Schulter zu nahe; der IK-Pol schlug um. Anschließendes Glätten von Quaternionen beseitigte einzelne Sprünge, ließ aber anatomisch falsche Zwischenposen bestehen.
+2. Lokale Ober-/Unterarmrotationen einfach zwischen zwei Posen zu interpolieren garantierte keine richtige Ellenbogenbeugung. Der finale Ersatz führt den Oberarm räumlich und verändert die Unterarmbeugung nur um die festgelegte Scharnierachse. Unterarmroll und Ellenbogenbeugung auseinanderhalten.
+3. Der Kopf wurde an einer Weltposition gehalten und zusätzlich mit der Vorwärtsverschiebung mitgenommen. Die lokale Kopftranslation überbrückte dadurch den Abstand zur gedrehten Wirbelsäule; von vorne wirkte der Hals verzerrt. Stattdessen natürliche Knochenabstände erhalten, Gegenrotation auf Hals und Kopf verteilen und die Blickrichtung unabhängig vom Handziel halten.
+4. Die erste Prüfung bestätigte Stetigkeit, Kontakt und Timing, aber keine anatomische Plausibilität. Künftig nicht mit „Armkorrektur bestanden“ eine vollständige anatomische Prüfung suggerieren. Der aktuelle Validator prüft zusätzlich Beugeebene/-richtung, monotone Streckung, Kopfversatz und Schultermitnahme; er ersetzt die Sichtprüfung nicht.
+5. Die Seitenansicht verdeckte Fehler, die von vorne deutlich waren. Draufsicht und Frontansicht auch in Zwischenframes prüfen, besonders 28–35. Der Nutzer prüft häufig langsam und frameweise.
+
+## Gemeinsame Atemebene
+
+- Native Implementierung: `unreal/Plugins/CelestFrontendApi/Source/CelestFrontendApi/Public/CelestBreathing.h` und zugehörige private Implementierung; Einrichtung durch `unreal/ConfigureSkillBreathing.py`.
+- Post-Process-Graph `/Game/Combat/Animations/ABP_CelestBreathing`, Parent `CelestBreathingAnimInstance`; Profilmetadaten `CelestBreathingProfile`.
+- Ruhige Grundatmung: unabhängiger Vier-Sekunden-Takt, etwa ein Viertel der Stärke des Wind-Atemversuchs. Castspeed setzt diesen Takt nicht zurück. Zusätzliche Belastungsatmung folgt den relativen Phasen des Montage-Clips.
+- Profile: `Quiet`, `Charging`, `Forceful`, `Authored`, `Suppressed`. `Authored` und `Suppressed` verhindern die passende zusätzliche Atembewegung. Wind verwendet `Authored`, weil seine Atmung bereits gebacken ist. Orb verwendet `Forceful`; seine reine Sequenzvorschau zeigt die gemeinsame Montage-Atemebene nicht.
+- Nicht für jeden Skill erneut starre Atemframes verlangen. Profil/relative Phasen passend zur Belastung wählen; individuelle Anpassung nur, wenn die konkrete Bewegung sie braucht. Kleine Heilsprüche können mit ruhiger Atmung auskommen.
+- Root, Beine und Fußkontakte durch die Atemebene erhalten. Hand-IK-Marker in Eltern-vor-Kind-Reihenfolge synchronisieren, insbesondere `ik_hand_gun` vor den Hand-Kindmarkern. Doppelatmung vermeiden.
+
+## Noch nicht erprobte Bewegungsarten
+
+Vorwärtsrolle, Salto, Sprung/Absprung und Landung später anhand eigener Referenzen und gemeinsamer Korrektur erarbeiten. Dabei zusätzliche Zusammenhänge wie Impuls, Schwerpunkt, Bodenkontakt und Landung untersuchen, statt stehende Casting-Parameter zu übertragen. Neue gesicherte Erkenntnisse anschließend hier ergänzen oder bei wachsendem Umfang in eine eigene, aus `SKILL.md` verlinkte Referenz auslagern.

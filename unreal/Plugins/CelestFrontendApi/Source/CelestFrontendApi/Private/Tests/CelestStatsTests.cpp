@@ -118,6 +118,15 @@ bool FCelestStatsContractTest::RunTest(const FString&)
     Bonus.Key=TEXT("strength");Bonus.SourceAttribute=TEXT("vitality");Bonus.Values={.1,.2};Permanent.PassiveStats.Add(Bonus);
     Bonus.Key=TEXT("manaRegen");Bonus.SourceAttribute=NAME_None;Bonus.bFraction=true;Bonus.Values={.1,.2};Permanent.PassiveStats.Add(Bonus);
     RegenAdmission.Skills.Add(Permanent);
+    for (const double Saved : {350.,500.,900.,0.})
+    {
+        auto Reload=RegenAdmission; Reload.State.CurrentHealth=Saved;
+        FCelestPassiveStatColumn ManaBonus; ManaBonus.Key=TEXT("maxMana"); ManaBonus.Values={400,400};
+        Reload.Skills[0].PassiveStats.Add(ManaBonus); Reload.State.CurrentMana=350;
+        RegenState->Load(Reload);
+        TestEqual(TEXT("Saved HP clamps only against the complete passive maximum"),RegenState->Health.Current,FMath::Min(Saved,500.));
+        TestEqual(TEXT("Saved mana above base max survives passive calculation"),RegenState->Mana.Current,350.);
+    }
     RegenState->Load(RegenAdmission);
     TestEqual(TEXT("Learned passive contributes attributes once on admission"),RegenState->Health.Maximum,500.);
     TestEqual(TEXT("Learned passive contributes block without a weapon"),RegenState->Stats.Get(TEXT("block")),2.);

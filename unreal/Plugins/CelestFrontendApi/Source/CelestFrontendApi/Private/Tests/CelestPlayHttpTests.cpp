@@ -27,10 +27,10 @@ public:
     virtual bool Update() override
     {
         if (bWaiting) { if (FPlatformTime::Seconds() - Started < 25) return false; Test->AddError(TEXT("Play HTTP sequence timeout")); return true; }
-        if (Step >= 8) return true;
+        if (Step >= 9) return true;
         bWaiting = true; Started = FPlatformTime::Seconds();
         const TWeakPtr<FCelestPlaySequence> Weak = StaticCastSharedRef<FCelestPlaySequence>(AsShared());
-        if (Step < 3 || Step == 7)
+        if (Step < 3)
         {
             FCelestFrontendInput Input; Input.Username = TEXT("play-fixture-user"); Input.Password = TEXT("fixture-password"); Input.CharacterId = TEXT("0123456789abcdef01234567");
             auto Op = Step == 0 ? ECelestFrontendOperation::Login : Step == 1 ? ECelestFrontendOperation::ListCharacters : Step == 2 ? ECelestFrontendOperation::RequestPlayTicket : ECelestFrontendOperation::Logout;
@@ -62,7 +62,36 @@ public:
                 }
             });
         }
-        else Dedicated->Save(Handle, Snapshot, Step == 6, [Weak](const FCelestFrontendError& Error)
+        else if (Step==6 || Step==7)
+        {
+            Dedicated->CheckSessions([Weak](const TArray<FCelestSessionDecision>& Decisions)
+            {
+                if (auto Self=Weak.Pin())
+                {
+                    Self->Test->TestEqual(TEXT("Server session check returns one decision"),Decisions.Num(),1);
+                    if (Decisions.Num()==1)
+                    {
+                        Self->Test->TestEqual(TEXT("Decision belongs to the server lease"),Decisions[0].Handle,Self->Handle);
+                        Self->Test->TestEqual(TEXT("Ban changes live authorization"),Decisions[0].bAllowed,Self->Step==6);
+                        if (Self->Step==7) Self->Test->TestEqual(TEXT("Ban reason reaches game server"),Decisions[0].Reason,FString(TEXT("Fixture ban reason")));
+                    }
+                    Self->Next();
+                }
+            });
+        }
+        else if (Step==8)
+        {
+            bool Confirmed=false;
+            Dedicated->EndSession(Handle,Snapshot,true,[&Confirmed](){Confirmed=true;});
+            Test->TestFalse(TEXT("Client completion cannot precede the acknowledged final save"),Confirmed);
+            Dedicated->Drain();
+            Test->TestTrue(TEXT("Client completion follows successful revocation and final-save retry"),Confirmed);
+            Test->TestFalse(TEXT("Shutdown waits until revocation and failed final save recover"),Dedicated->HasPendingWork());
+            Front->InvalidateSession();
+            Test->TestFalse(TEXT("Server logout clears both frontend credentials"),Front->CanResumeSession());
+            Next();
+        }
+        else Dedicated->Save(Handle, Snapshot, false, [Weak](const FCelestFrontendError& Error)
         {
             if (auto Self = Weak.Pin())
             {

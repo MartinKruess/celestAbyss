@@ -11,6 +11,7 @@ let roster = [], loginCount = 0, calls = 0, failures = [];
 let token = 'fixture-access', refreshToken = 'fixture-refresh';
 const playTicket = 't'.repeat(43), playLease = 'l'.repeat(43);
 let playing = false, released = false, saveSequence = 0, lastSave, lostAcknowledgement = false;
+let checks=0,leaveAttempts=0,finalAttempts=0,revoked=false;
 const session = () => ({ token, tokenType: 'Bearer', expiresIn: 900, refreshToken,
   refreshExpiresAt: '2035-01-01T00:00:00Z' });
 const server = http.createServer(async (req, res) => {
@@ -27,10 +28,21 @@ const server = http.createServer(async (req, res) => {
     const body = text ? JSON.parse(text) : {};
     if (req.url.startsWith('/dedicated/')) {
       assert.equal(req.headers.authorization, 'Bearer fixture-dedicated-service-key-123456789');
+      assert.equal(req.headers['x-celest-instance'],'00000000-0000-4000-8000-000000000001');
       if (req.url === '/dedicated/admit') {
         assert.equal(req.method, 'POST'); assert.deepEqual(body, { ticket: playTicket });
         return reply(200, { playSessionId: playLease, sequence: 0, statProfile, skillCatalog: [{ number: 1, name: 'Fixture Skill', type: 'skill', description: 'Read only', maximumLevel: 3, minimumCharacterLevel: 1, firstPointCost: 10, learnedLevel: 0, learnedLevelKnown: false }], leaseExpiresAt: '2035-01-01T00:00:00Z',
           character: { ...character, experience: 25, skillpoints: 3, moral: -2, position: '12,34,56' } });
+      }
+      if (req.url === '/dedicated/sessions/check') {
+        assert.equal(req.method,'POST');assert.deepEqual(body,{leases:[{characterID:character._id,playSessionId:playLease}]});
+        const banned=++checks>1;
+        return reply(200,{sessions:[{characterID:character._id,allowed:!banned,code:banned?'ACCOUNT_BANNED':'',reason:banned?'Fixture ban reason':''}]});
+      }
+      if (req.url === `/dedicated/characters/${character._id}/leave`) {
+        assert.equal(req.method,'POST');assert.deepEqual(body,{playSessionId:playLease,logout:true});
+        if (++leaveAttempts===1) return reply(503,{error:'SERVICE_UNAVAILABLE'});
+        revoked=true;roster=[];return reply(200,{ended:true,loggedOut:true});
       }
       assert.equal(req.url, `/dedicated/characters/${character._id}/state`); assert.equal(req.method, 'PATCH');
       assert.equal(body.playSessionId, playLease);
@@ -41,6 +53,10 @@ const server = http.createServer(async (req, res) => {
       if (body.sequence === saveSequence) assert.deepEqual(body, lastSave, 'Recovery must resend exactly the unacknowledged save');
       else { assert.equal(body.sequence, saveSequence + 1); saveSequence++; lastSave = body; }
       released = body.release;
+      if (body.release) {
+        assert.equal(revoked,true,'Server revokes login before releasing character ownership');
+        if (++finalAttempts===1) return reply(503,{error:'SERVICE_UNAVAILABLE'});
+      }
       if (!lostAcknowledgement) { lostAcknowledgement = true; res.destroy(); return; }
       return reply(200, { saved: true, sequence: saveSequence, released });
     }

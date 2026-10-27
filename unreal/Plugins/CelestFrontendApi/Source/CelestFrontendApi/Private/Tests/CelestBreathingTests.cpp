@@ -1,0 +1,95 @@
+#include "CelestBreathingPose.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "Animation/AnimInstanceProxy.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBreathingEnvelopeTest,"Celest.Animation.Breathing.Profiles",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestBreathingEnvelopeTest::RunTest(const FString&)
+{
+    using namespace CelestBreathing;
+    FSettings P; P.Style=ECelestBreathStyle::Forceful;
+    P.InhaleStart=13.f/48; P.InhaleEnd=23.f/48; P.ExhaleStart=26.f/48; P.ExhaleEnd=33.f/48;
+    TestEqual(TEXT("No effort before inhaling"),EffortAmount(P,12.f/48),0.f);
+    TestEqual(TEXT("Full inhalation"),EffortAmount(P,23.f/48),1.f);
+    TestEqual(TEXT("Hold through release preparation"),EffortAmount(P,26.f/48),1.f);
+    TestTrue(TEXT("Exhale falls during push"),EffortAmount(P,30.f/48)>0 && EffortAmount(P,30.f/48)<1);
+    TestEqual(TEXT("Release completes exhale"),EffortAmount(P,33.f/48),0.f);
+    for(float Rate:{.5f,1.f,3.f})
+    {
+        const float Duration=.8f/Rate, Time=(23.f/60)/Rate;
+        TestTrue(TEXT("Effort phase follows casting speed"),FMath::IsNearlyEqual(EffortAmount(P,Time/Duration),1.f,1.e-5f));
+    }
+    TestTrue(TEXT("Independent four second quiet loop"),FMath::IsNearlyEqual(QuietAmount(1),QuietAmount(5)));
+    TestTrue(TEXT("Quiet amplitude remains subtle"),QuietAmount(2)<=.25f);
+    for(auto Style:{ECelestBreathStyle::Quiet,ECelestBreathStyle::Authored,ECelestBreathStyle::Suppressed})
+    { P.Style=Style; TestEqual(TEXT("No generated effort for quiet or authored clips"),EffortAmount(P,.5),0.f); }
+    P.Style=ECelestBreathStyle::Forceful; P.ExhaleEnd=P.ExhaleStart;
+    TestEqual(TEXT("Malformed phases do not generate motion"),EffortAmount(P,.5),0.f);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBreathingRigTest,"Celest.Animation.Breathing.Rig",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestBreathingRigTest::RunTest(const FString&)
+{
+    // Run in the gameplay project, which owns the mannequin. Exercises the
+    // real post-process input pose, not just the envelope's implementation.
+    auto* Mesh=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
+    auto* Idle=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"));
+    auto* Layer=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Combat/Animations/ABP_CelestBreathing.ABP_CelestBreathing_C"));
+    if(!TestNotNull(TEXT("Gameplay mannequin"),Mesh) || !TestNotNull(TEXT("Idle"),Idle) || !TestNotNull(TEXT("Shared graph"),Layer)) return false;
+    const auto IVS=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(false).CreateNavigation(false).CreateAISystem(false).ShouldSimulatePhysics(false);
+    UWorld* World=UWorld::CreateWorld(EWorldType::Game,false,FName(TEXT("CelestBreathingTestWorld")),nullptr,true,ERHIFeatureLevel::Num,&IVS);
+    auto* Actor=World->SpawnActor<AActor>();
+    auto* Component=NewObject<USkeletalMeshComponent>(Actor);
+    Actor->SetRootComponent(Component); Component->SetSkeletalMeshAsset(Mesh);
+    Component->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+    Component->SetOverridePostProcessAnimBP(Layer,false);
+    Component->RegisterComponent(); Component->PlayAnimation(Idle,true);
+    Component->TickAnimation(2.f,false); Component->RefreshBoneTransforms();
+    TestNotNull(TEXT("Runtime post-process instance"),Component->GetPostProcessInstance());
+    TMap<FName,FTransform> WithBreath;
+    for(const TCHAR* Bone:{TEXT("root"),TEXT("pelvis"),TEXT("foot_l"),TEXT("foot_r"),TEXT("spine_03"),TEXT("hand_r"),TEXT("hand_l"),TEXT("ik_hand_r")})
+        WithBreath.Add(FName(Bone),Component->GetSocketTransform(FName(Bone),RTS_Component));
+    Component->SetDisablePostProcessBlueprint(true); Component->RefreshBoneTransforms();
+    for(const TCHAR* Bone:{TEXT("root"),TEXT("pelvis"),TEXT("foot_l"),TEXT("foot_r")})
+        TestTrue(TEXT("Root, pelvis and contacts unchanged"),WithBreath[FName(Bone)].Equals(Component->GetSocketTransform(FName(Bone),RTS_Component),.001));
+    const double Rise=WithBreath[TEXT("spine_03")].GetLocation().Z-Component->GetSocketTransform(TEXT("spine_03"),RTS_Component).GetLocation().Z;
+    TestTrue(FString::Printf(TEXT("Live input pose has subtle chest rise: %.5f cm"),Rise),Rise>.01 && Rise<.2);
+    const auto BeforeGrip=Component->GetSocketTransform(TEXT("hand_l"),RTS_Component).GetRelativeTransform(Component->GetSocketTransform(TEXT("hand_r"),RTS_Component));
+    TestTrue(TEXT("Two-handed grip remains rigid"),BeforeGrip.Equals(WithBreath[TEXT("hand_l")].GetRelativeTransform(WithBreath[TEXT("hand_r")]),.001));
+    TestTrue(TEXT("Hand IK follows hand"),WithBreath[TEXT("hand_r")].Equals(WithBreath[TEXT("ik_hand_r")],.001));
+    // Real montage playback: the wind clip already contains its approved breath.
+    // Its metadata must suppress the generated layer, including after interruption.
+    auto* MainClass=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C"));
+    auto* Wind=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft.A_WindPalmPush_Draft"));
+    if(TestNotNull(TEXT("Gameplay animation graph"),MainClass) && TestNotNull(TEXT("Approved wind clip"),Wind))
+    {
+        auto* Profile=Wind->FindMetaDataByClass<UCelestBreathingProfile>();
+        if(TestNotNull(TEXT("Wind has a family breath profile"),Profile))
+            TestTrue(TEXT("Wind retains its authored breath"),Profile->Style==ECelestBreathStyle::Authored);
+        Component->SetDisablePostProcessBlueprint(false);
+        Component->SetAnimInstanceClass(MainClass);
+        auto* Main=Component->GetAnimInstance();
+        auto* Montage=Main->PlaySlotAnimationAsDynamicMontage(Wind,TEXT("DefaultSlot"),.02f,.1f);
+        TestNotNull(TEXT("Wind montage starts"),Montage);
+        for(int32 I=0;I<20;++I) { Component->TickAnimation(.02f,false); Component->RefreshBoneTransforms(); }
+        const auto Authored=Component->GetSocketTransform(TEXT("spine_03"),RTS_Component);
+        Component->SetDisablePostProcessBlueprint(true); Component->RefreshBoneTransforms();
+        TestTrue(TEXT("Authored breath never receives a second layer"),Authored.Equals(Component->GetSocketTransform(TEXT("spine_03"),RTS_Component),.001));
+        Main->Montage_Stop(0.f,Montage);
+        Component->SetDisablePostProcessBlueprint(false);
+        for(int32 I=0;I<25;++I) { Component->TickAnimation(.02f,false); Component->RefreshBoneTransforms(); }
+        const auto Resumed=Component->GetSocketTransform(TEXT("spine_03"),RTS_Component);
+        Component->SetDisablePostProcessBlueprint(true); Component->RefreshBoneTransforms();
+        TestTrue(TEXT("Quiet breath resumes after cancellation"),!Resumed.Equals(Component->GetSocketTransform(TEXT("spine_03"),RTS_Component),.001));
+    }
+    World->DestroyWorld(false);
+    return true;
+}
+#endif

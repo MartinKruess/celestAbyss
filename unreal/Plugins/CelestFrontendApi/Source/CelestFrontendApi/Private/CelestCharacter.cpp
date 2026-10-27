@@ -8,6 +8,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
+#include "CelestBreathing.h"
 #include "Materials/MaterialInterface.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
@@ -27,6 +28,13 @@ ACelestCharacter::ACelestCharacter()
 void ACelestCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    if(!GetMesh()->GetPostProcessAnimBPClassToBeUsed())
+    {
+        if(auto* Layer=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Combat/Animations/ABP_CelestBreathing.ABP_CelestBreathing_C")))
+            GetMesh()->SetOverridePostProcessAnimBP(Layer);
+    }
+    else if(!GetMesh()->GetPostProcessAnimBPClassToBeUsed()->IsChildOf(UCelestBreathingAnimInstance::StaticClass()))
+        UE_LOG(LogTemp,Warning,TEXT("[CelestBreathing] Existing post-process graph retained; integrate breathing into that graph for this mesh."));
     if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_EnergyOrb.M_EnergyOrb"),nullptr,LOAD_NoWarn)) ChargeOrb->SetMaterial(0,Material);
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
@@ -34,6 +42,29 @@ void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
 void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false); }
 void ACelestCharacter::CastUnarmedMagic(ACelestTrainingTarget* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
+void ACelestCharacter::PreviewWindGesture()
+{ if(IsLocallyControlled()) ServerPreviewWindGesture(); }
+void ACelestCharacter::ServerPreviewWindGesture_Implementation()
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || GetWorld()->GetTimeSeconds()<NextMagicAttackTime) return;
+    auto* PC=Cast<ACelestPlayerController>(GetController());
+    if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling())
+    { if(PC) PC->ClientInventoryNotice(TEXT("Fuer die Windvorschau bitte kurz stehen bleiben.")); return; }
+    auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft.A_WindPalmPush_Draft"));
+    if(!Animation)
+    { if(PC) PC->ClientInventoryNotice(TEXT("Der neue Windentwurf ist nicht installiert.")); return; }
+    bWantsToRun=false;
+    NextMagicAttackTime=GetWorld()->GetTimeSeconds()+Animation->GetPlayLength();
+    MulticastPreviewWindGesture();
+}
+void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
+{
+    // Dedicated preview path: no charge orb, release timer, projectile or damage.
+    if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft.A_WindPalmPush_Draft")))
+        if(auto* Instance=GetMesh()->GetAnimInstance())
+            Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.02f,.10f);
+}
 bool ACelestCharacter::ValidateMagicTarget(ACelestTrainingTarget* Target) const
 {
     if(!IsValid(Target) || Target->GetWorld()!=GetWorld() || FVector::DistSquared(GetActorLocation(),Target->GetActorLocation())>500.*500.) return false;

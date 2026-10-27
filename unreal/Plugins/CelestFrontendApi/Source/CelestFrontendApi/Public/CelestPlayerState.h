@@ -26,6 +26,7 @@ public:
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") int32 SkillCatalogCount = -1;
     UFUNCTION(BlueprintPure, Category="Celest|Diagnostics") FString CharacterDataReport() const;
     void Load(const FCelestAdmission& Admission);
+    void Deactivate();
     FCelestPlayState Snapshot() const;
     bool GrantExperience(int64 Amount);
     bool RefreshLearnedStats();

@@ -15,11 +15,18 @@ public:
     virtual void Destroyed() override;
     virtual void OnRep_PlayerState() override;
     UFUNCTION(Server, Reliable) void ServerSubmitAdmission(const FString& Ticket);
-    UFUNCTION(Server, Reliable) void ServerSaveAndLeave(bool bLogout);
+    UFUNCTION(Server, Reliable) void ServerSaveAndLeave(bool bLogout, bool bQuit);
     UFUNCTION(Client, Reliable) void ClientEnteredGame();
     UFUNCTION(Client, Reliable) void ClientAdmissionFailed(const FString& Message);
     UFUNCTION(Client, Reliable) void ClientSaveFinished(bool bSuccess, bool bLogout, const FString& Message);
+    UFUNCTION(Client, Reliable) void ClientLeftGame(bool bLogout, bool bQuit, const FString& Message);
+    UFUNCTION(Client, Reliable) void ClientDeparturePending(bool bLogout,bool bQuit);
+    UFUNCTION(Client, Reliable) void ClientStorageCountdown(int32 Seconds,bool bRecoveryUsed);
+    void FinishLoadingGame();
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void SaveAndLeave(bool bLogout);
+    UFUNCTION(BlueprintCallable, Category="Celest|Game") void QuitGame();
+    bool HasEndedGameSession() const { return bServerSessionEnded; }
+    void MarkGameSessionEnded() { bServerSessionEnded = true; }
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMenu();
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleCharacterStats();
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleSkills();
@@ -47,6 +54,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMouseControl();
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PrintCharacterData();
 private:
+    bool bServerSessionEnded = false;
+    bool bAdmissionConfirmed=false,bEntryCompletionSent=false;
+    void TryCompleteAdmission();
     UPROPERTY(Transient) TObjectPtr<UUserWidget> ToolbarClearZone;
     UPROPERTY(Transient) TObjectPtr<UUserWidget> Frontend;
     UPROPERTY(Transient) TObjectPtr<UUserWidget> GameMenu;
@@ -74,6 +84,7 @@ private:
     TWeakObjectPtr<class ACelestTrainingTarget> TrainingTarget;
     double NextTrainingAttackTime=-1;
     void StartRunning();
+    void PreviewWindGesture();
     void StopRunning();
     void ZoomCameraIn();
     void ZoomCameraOut();

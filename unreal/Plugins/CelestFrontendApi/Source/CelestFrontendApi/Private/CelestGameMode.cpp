@@ -6,6 +6,7 @@
 #include "CelestTrainingTarget.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Misc/FileHelper.h"
 #include "CelestDedicatedApiSubsystem.h"
 #include "CelestFrontendApiSettings.h"
 #include "Engine/GameInstance.h"
@@ -13,6 +14,11 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/DefaultPawn.h"
 #include "TimerManager.h"
+#include "Misc/CoreDelegates.h"
+#include "EngineUtils.h"
+#include "CelestMagicProjectile.h"
+#include "HAL/PlatformMisc.h"
+#include "Engine/NetConnection.h"
 
 ACelestGameMode::ACelestGameMode()
 {
@@ -23,6 +29,9 @@ void ACelestGameMode::BeginPlay()
 {
     Super::BeginPlay();
     if (GetNetMode() != NM_DedicatedServer) return;
+    ExitHandle=FCoreDelegates::OnEnginePreExit.AddUObject(this,&ACelestGameMode::DrainForShutdown);
+    if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Api->StorageCountdown.AddUObject(this,&ACelestGameMode::StorageCountdownChanged);
+    GetWorldTimerManager().SetTimer(SessionTimer,this,&ACelestGameMode::CheckSessions,2.f,true);
     if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))
     {
         for(int32 I=0;I<2;++I)
@@ -55,21 +64,25 @@ void ACelestGameMode::PostLogin(APlayerController* NewPlayer)
     FTimerHandle Timeout;
     GetWorldTimerManager().SetTimer(Timeout, [Weak, PC]()
     {
-        if (Weak.IsValid() && PC.IsValid() && !Weak->Connections.Contains(PC.Get()))
-        { PC->ClientAdmissionFailed(TEXT("Charakter konnte nicht rechtzeitig geladen werden.")); PC->SetLifeSpan(1); }
+        if (Weak.IsValid() && PC.IsValid() && !PC->HasEndedGameSession() && !Weak->Connections.Contains(PC.Get()))
+        { PC->MarkGameSessionEnded(); PC->ClientAdmissionFailed(TEXT("Charakter konnte nicht rechtzeitig geladen werden.")); PC->SetLifeSpan(1); }
     }, 30, false);
 }
 void ACelestGameMode::Admit(ACelestPlayerController* Controller, const FString& Ticket)
 {
-    if (GetNetMode() != NM_DedicatedServer || !Controller || Connections.Contains(Controller) || PendingAdmissions.Contains(Controller)) return;
+    if (GetNetMode() != NM_DedicatedServer || bShuttingDown || !Controller || Controller->HasEndedGameSession() || Connections.Contains(Controller) || PendingAdmissions.Contains(Controller)) return;
     if (Ticket.Len() != 43) { Controller->ClientAdmissionFailed(TEXT("Kein gueltiges Eintrittsticket vorhanden.")); return; }
     auto* Api = GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>(); if (!Api) return;
+    if (!Api->IsRuntimeReady())
+    { Controller->MarkGameSessionEnded(); Controller->ClientAdmissionFailed(TEXT("Der Spielserver ist wegen einer Speicherprüfung oder Wartung noch nicht bereit.")); Controller->SetLifeSpan(1); return; }
     PendingAdmissions.Add(Controller);
     TWeakObjectPtr<ACelestGameMode> Weak(this); TWeakObjectPtr<ACelestPlayerController> PC(Controller);
     Api->Admit(Ticket, [Weak, PC](const FGuid& Handle, const FCelestAdmission& Admission, const FCelestFrontendError& Error)
     {
         if (!Weak.IsValid()) return;
         auto* Mode = Weak.Get(); Mode->PendingAdmissions.Remove(PC.Get());
+        if (Mode->bShuttingDown || (PC.IsValid() && PC->HasEndedGameSession()))
+        { if (Error.Code.IsEmpty()) Mode->SaveDisconnected(Handle,Admission.State,3); return; }
         if (!PC.IsValid()) { if (Error.Code.IsEmpty()) Mode->SaveDisconnected(Handle, Admission.State, 3); return; }
         if (!Error.Code.IsEmpty()) { PC->ClientAdmissionFailed(Error.Message.ToString()); return; }
         auto* State = PC->GetPlayerState<ACelestPlayerState>();
@@ -88,7 +101,7 @@ void ACelestGameMode::Admit(ACelestPlayerController* Controller, const FString& 
 FCelestPlayState ACelestGameMode::Snapshot(APlayerController* Controller, const FCelestGameConnection& Record) const
 {
     FCelestPlayState State = Record.LastState;
-    if (const auto* Player = Controller->GetPlayerState<ACelestPlayerState>()) State = Player->Snapshot();
+    if (const auto* Player = Controller->GetPlayerState<ACelestPlayerState>(); Player && Player->bCharacterLoaded) State = Player->Snapshot();
     if (const APawn* Pawn = Controller->GetPawn()) State.Position = Pawn->GetActorLocation();
     return State;
 }
@@ -165,38 +178,113 @@ void ACelestGameMode::Autosave()
         { if (PC.IsValid() && !Error.Code.IsEmpty()) PC->ClientSaveFinished(false, false, TEXT("Automatisches Speichern fehlgeschlagen. Bitte Verbindung zum Backend pruefen.")); });
     }
 }
-void ACelestGameMode::SaveAndLeave(ACelestPlayerController* Controller, bool bLogout)
+void ACelestGameMode::SaveAndLeave(ACelestPlayerController* Controller, bool bLogout, bool bQuit)
+{ EndParticipation(Controller,bLogout || bQuit,bQuit,TEXT("")); }
+
+void ACelestGameMode::EndParticipation(ACelestPlayerController* Controller,bool bLogout,bool bQuit,const FString& Reason,bool bNotify)
 {
-    auto* Record = Connections.Find(Controller); if (!Record || Record->bLeaving) return;
-    auto* Api = GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>(); if (!Api) return;
-    Record->bLeaving = true; Record->LastState = Snapshot(Controller, *Record);
-    if (auto* Character = Cast<ACharacter>(Controller->GetPawn())) Character->GetCharacterMovement()->DisableMovement();
-    TWeakObjectPtr<ACelestGameMode> Weak(this); TWeakObjectPtr<ACelestPlayerController> PC(Controller);
-    Api->Save(Record->Handle, Record->LastState, true, [Weak, PC, bLogout](const FCelestFrontendError& Error)
+    FCelestGameConnection Record;
+    if (!Controller || !Connections.RemoveAndCopyValue(Controller,Record)) return;
+    const auto State=Snapshot(Controller,Record);
+    Controller->MarkGameSessionEnded();
+    if (auto* PS=Controller->GetPlayerState<ACelestPlayerState>()) PS->Deactivate();
+    if (APawn* Pawn=Controller->GetPawn())
     {
-        if (!Weak.IsValid() || !PC.IsValid()) return;
-        if (Error.Code.IsEmpty()) Weak->Connections.Remove(PC.Get());
-        else if (auto* Current = Weak->Connections.Find(PC.Get())) Current->bLeaving = false;
-        PC->ClientSaveFinished(Error.Code.IsEmpty(), bLogout, Error.Code.IsEmpty() ? TEXT("") : TEXT("Speichern nicht bestaetigt. Du bleibst verbunden; bitte erneut versuchen."));
-    });
+        for (TActorIterator<ACelestMagicProjectile> It(GetWorld());It;++It) if (It->GetOwner()==Pawn) It->Destroy();
+        Controller->UnPossess(); Pawn->Destroy();
+    }
+    // The client cannot prolong participation by ignoring this RPC. It has no
+    // pawn or gameplay permissions from this point on. Persistence outlives it.
+    const bool WaitForSave=bNotify && Reason.IsEmpty();
+    TFunction<void()> Completed;
+    if (WaitForSave)
+    {
+        LeavingPlayers.Add(Controller,{bLogout,bQuit});
+        Controller->ClientDeparturePending(bLogout,bQuit);
+        TWeakObjectPtr<ACelestPlayerController> PC(Controller); TWeakObjectPtr<ACelestGameMode> Weak(this);
+        Completed=[Weak,PC,bLogout,bQuit]()
+        {
+            if (Weak.IsValid()) Weak->LeavingPlayers.Remove(PC.Get());
+            if (PC.IsValid()) { PC->ClientLeftGame(bLogout,bQuit,TEXT("")); if(auto* Link=PC->GetNetConnection()) Link->FlushNet(); PC->SetLifeSpan(1.f); }
+        };
+    }
+    if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Api->EndSession(Record.Handle,State,bLogout,MoveTemp(Completed));
+    if (bNotify && !WaitForSave) { Controller->ClientLeftGame(bLogout,bQuit,Reason); if(auto* Link=Controller->GetNetConnection()) Link->FlushNet(); Controller->SetLifeSpan(1.f); }
 }
 void ACelestGameMode::Disconnect(ACelestPlayerController* Controller)
 {
-    FCelestGameConnection Record;
-    if (Connections.RemoveAndCopyValue(Controller, Record)) SaveDisconnected(Record.Handle, Snapshot(Controller, Record), 3);
+    if (Controller) Controller->MarkGameSessionEnded();
+    EndParticipation(Controller,false,false,TEXT(""),false);
+    LeavingPlayers.Remove(Controller);
     PendingAdmissions.Remove(Controller);
 }
-void ACelestGameMode::SaveDisconnected(FGuid Handle, FCelestPlayState State, int32 Attempts)
+void ACelestGameMode::SaveDisconnected(FGuid Handle,FCelestPlayState State,int32)
 {
-    auto* Api = GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>(); if (!Api) return;
-    TWeakObjectPtr<ACelestGameMode> Weak(this);
-    Api->Save(Handle, State, true, [Weak, Handle, State, Attempts](const FCelestFrontendError& Error)
+    if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Api->EndSession(Handle,State,false);
+}
+void ACelestGameMode::CheckSessions()
+{
+    if (bShuttingDown) return;
+    if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>())
     {
-        if (!Weak.IsValid() || Error.Code.IsEmpty()) return;
-        if (Attempts <= 1) { if (auto* Service = Weak->GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Service->Abandon(Handle); return; }
-        FTimerHandle Timer;
-        Weak->GetWorldTimerManager().SetTimer(Timer, [Weak, Handle, State, Attempts]() { if (Weak.IsValid()) Weak->SaveDisconnected(Handle, State, Attempts - 1); }, 2, false);
-    });
+        TWeakObjectPtr<ACelestGameMode> Weak(this);
+        Api->CheckSessions([Weak](const TArray<FCelestSessionDecision>& Decisions)
+        {
+            if (!Weak.IsValid() || Weak->bShuttingDown) return;
+            for (const auto& Decision:Decisions) if (!Decision.bAllowed)
+            {
+                ACelestPlayerController* Controller=nullptr;
+                for (const auto& Pair:Weak->Connections) if (Pair.Value.Handle==Decision.Handle) { Controller=Cast<ACelestPlayerController>(Pair.Key); break; }
+                if (!IsValid(Controller)) continue;
+                const FString Reason=Decision.Code==TEXT("ACCOUNT_BANNED")
+                    ? TEXT("Dein Account wurde gesperrt. Grund: ")+Decision.Reason
+                    : TEXT("Deine Sitzung wurde beendet. Bitte erneut anmelden.");
+                Weak->EndParticipation(Controller,true,false,Reason);
+            }
+        });
+    }
+}
+void ACelestGameMode::DrainForShutdown()
+{
+    if (bShuttingDown || GetNetMode()!=NM_DedicatedServer) return;
+    bShuttingDown=true;
+    GetWorldTimerManager().ClearTimer(AutosaveTimer); GetWorldTimerManager().ClearTimer(SessionTimer);
+    TArray<APlayerController*> Players; Connections.GetKeys(Players);
+    for (auto* Player:Players) if (auto* PC=Cast<ACelestPlayerController>(Player))
+        EndParticipation(PC,false,false,TEXT("Der Spielserver wird heruntergefahren."));
+    if (bRollbackShutdown)
+    {
+        for (const auto& Pair:LeavingPlayers) if (auto* PC=Cast<ACelestPlayerController>(Pair.Key); IsValid(PC))
+        {
+            PC->ClientLeftGame(Pair.Value.bLogout,Pair.Value.bQuit,TEXT("Speicherung wegen Serverstörung nicht bestätigt. Beim nächsten Eintritt gilt der letzte gespeicherte Stand."));
+            if(auto* Link=PC->GetNetConnection()) Link->FlushNet();
+        }
+        LeavingPlayers.Empty();
+    }
+    if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>())
+        if (!Api->Drain(bRollbackShutdown?15.:-1.)) Api->DiscardForRollback();
+}
+void ACelestGameMode::StorageCountdownChanged(int32 Seconds)
+{
+    if (bShuttingDown || Seconds<0) return;
+    const bool RecoveryUsed=FPlatformMisc::GetEnvironmentVariable(TEXT("CELEST_STORAGE_RECOVERY_ATTEMPTED"))==TEXT("1");
+    for (auto It=GetWorld()->GetPlayerControllerIterator();It;++It)
+        if (auto* PC=Cast<ACelestPlayerController>(It->Get())) PC->ClientStorageCountdown(Seconds,RecoveryUsed);
+    if (Seconds!=0) return;
+    UE_LOG(LogTemp,Error,TEXT("[CelestStorage] %s due to persistent save failures; rollback to committed data if final retry fails."),RecoveryUsed?TEXT("Stopping after failed recovery"):TEXT("One supervised restart"));
+    bRollbackShutdown=true; DrainForShutdown();
+    const FString ExitFile=FPlatformMisc::GetEnvironmentVariable(TEXT("CELEST_STORAGE_EXIT_FILE"));
+    const FString Instance=FPlatformMisc::GetEnvironmentVariable(TEXT("CELEST_DEDICATED_INSTANCE_ID"));
+    const FString ExitMarker=FString::Printf(TEXT("{\"instanceID\":\"%s\",\"code\":%d}"),*Instance,RecoveryUsed?76:75);
+    if(ExitFile.IsEmpty() || !FFileHelper::SaveStringToFile(ExitMarker,*ExitFile,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
+        UE_LOG(LogTemp,Error,TEXT("[CelestStorage] Could not persist the supervised recovery request."));
+    FPlatformMisc::RequestExitWithStatus(false,RecoveryUsed?76:75);
+}
+void ACelestGameMode::EndPlay(const EEndPlayReason::Type Reason)
+{
+    DrainForShutdown();
+    FCoreDelegates::OnEnginePreExit.Remove(ExitHandle);
+    Super::EndPlay(Reason);
 }
 void ACelestGameMode::Logout(AController* Exiting)
 { if (auto* PC = Cast<ACelestPlayerController>(Exiting)) Disconnect(PC); Super::Logout(Exiting); }

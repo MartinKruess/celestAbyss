@@ -6,7 +6,7 @@ public class CelestFrontendApi : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "DeveloperSettings", "UMG" });
-        PrivateDependencyModuleNames.AddRange(new[] { "HTTP", "Json", "SlateCore", "Slate", "InputCore", "EnhancedInput" });
-        if (Target.bBuildEditor) PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "UMGEditor", "Kismet" });
+        PrivateDependencyModuleNames.AddRange(new[] { "HTTP", "Json", "SlateCore", "Slate", "InputCore", "EnhancedInput", "MoviePlayer" });
+        if (Target.bBuildEditor) PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "UMGEditor", "Kismet", "AnimGraph", "BlueprintGraph", "AssetRegistry" });
     }
 }

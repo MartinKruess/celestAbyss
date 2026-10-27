@@ -39,6 +39,7 @@ void ACelestPlayerController::BeginPlay()
     }
     else if (auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>())
     {
+        SetIgnoreMoveInput(true); SetIgnoreLookInput(true); Flow->RefreshLoadingScreen();
         FString Ticket = Flow->ConsumeTicket();
         if (Ticket.IsEmpty()) Flow->Returning(false, TEXT("Bitte zuerst einen Charakter auswaehlen."));
         else ServerSubmitAdmission(Ticket);
@@ -57,6 +58,7 @@ void ACelestPlayerController::SetupInputComponent()
     InputComponent->BindKey(EKeys::Tab,IE_Pressed,this,&ACelestPlayerController::CycleTrainingTarget);
     InputComponent->BindKey(EKeys::T,IE_Pressed,this,&ACelestPlayerController::TrainingSingleAttack);
     InputComponent->BindKey(EKeys::G,IE_Pressed,this,&ACelestPlayerController::TrainingAreaAttack);
+    InputComponent->BindKey(EKeys::One,IE_Pressed,this,&ACelestPlayerController::PreviewWindGesture);
     InputComponent->BindKey(EKeys::I, IE_Pressed, this, &ACelestPlayerController::ToggleInventory);
     InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ACelestPlayerController::InteractPickup);
     InputComponent->BindKey(EKeys::LeftShift,IE_Pressed,this,&ACelestPlayerController::StartRunning);
@@ -66,6 +68,11 @@ void ACelestPlayerController::SetupInputComponent()
 }
 void ACelestPlayerController::StartRunning()
 { if(!bShowMouseCursor) if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->SetRunning(true); }
+void ACelestPlayerController::PreviewWindGesture()
+{
+    if(!IsTrainingInputAllowed()) return;
+    if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->PreviewWindGesture();
+}
 void ACelestPlayerController::StopRunning()
 { if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->SetRunning(false); }
 void ACelestPlayerController::ZoomCameraIn() { ZoomCamera(-1); }
@@ -78,6 +85,7 @@ void ACelestPlayerController::ZoomCamera(float Direction)
 void ACelestPlayerController::PlayerTick(float Seconds)
 {
     Super::PlayerTick(Seconds);
+    if (IsLocalController()) TryCompleteAdmission();
     if(!IsLocalController() || !GetPawn()) return;
     if(TargetHUD && TargetHUD->GetVisibility()!=ESlateVisibility::Collapsed && (!TrainingTarget.IsValid() || FVector::DistSquared(GetPawn()->GetActorLocation(),TrainingTarget->GetActorLocation())>FMath::Square(2500.))) SetTrainingTarget(nullptr);
     auto* Arm=GetPawn()->FindComponentByClass<USpringArmComponent>(); if(!Arm) return;
@@ -88,8 +96,8 @@ void ACelestPlayerController::Destroyed()
 { if (ObservedState.IsValid()) ObservedState->StatsChanged.Remove(DataHandle); if (HasAuthority()) if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->Disconnect(this); Super::Destroyed(); }
 void ACelestPlayerController::ServerSubmitAdmission_Implementation(const FString& Ticket)
 { if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->Admit(this, Ticket); }
-void ACelestPlayerController::ServerSaveAndLeave_Implementation(bool bLogout)
-{ if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->SaveAndLeave(this, bLogout); }
+void ACelestPlayerController::ServerSaveAndLeave_Implementation(bool bLogout, bool bQuit)
+{ if (auto* Mode = GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->SaveAndLeave(this, bLogout, bQuit); }
 void ACelestPlayerController::ServerSetToolbarSettings_Implementation(int32 Mode, bool bIsLocked)
 {
     if (Mode < 0 || Mode > 3) return;
@@ -138,15 +146,28 @@ bool ACelestPlayerController::RequestToolbarItem(const FString& Id, int32 Bar, i
 }
 void ACelestPlayerController::ClientEnteredGame_Implementation()
 {
+    bAdmissionConfirmed=true; TryCompleteAdmission();
+}
+void ACelestPlayerController::TryCompleteAdmission()
+{
+    if (!bAdmissionConfirmed || bEntryCompletionSent || !GetPawn()) return;
+    const auto* PS=GetPlayerState<ACelestPlayerState>();
+    if (!PS || !PS->bCharacterLoaded || !PS->Health.bReady || !PS->Mana.bReady || !PS->bSkillsLoaded
+        || PS->Stats.Revision<=0 || PS->SkillCatalogCount!=PS->Skills.Num()) return;
+    bEntryCompletionSent=true;
+    if (auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->EnteredGame();
+}
+void ACelestPlayerController::FinishLoadingGame()
+{
     // The template controller previously installed these mappings. Our controller keeps that behavior.
     if (auto* Local = GetLocalPlayer()) if (auto* Input = Local->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
     {
         for (const TCHAR* Path : { TEXT("/Game/Input/IMC_Default.IMC_Default"), TEXT("/Game/Input/IMC_MouseLook.IMC_MouseLook") })
             if (auto* Context = LoadObject<UInputMappingContext>(nullptr, Path)) Input->AddMappingContext(Context, 0);
     }
-    if (auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->EnteredGame();
     if (Frontend) Frontend->RemoveFromParent();
     bEnteredGame = true; BindCharacterWidgets();
+    ResetIgnoreMoveInput(); ResetIgnoreLookInput(); bUiLookBlocked=false;
     bMouseControl = false; ApplyGameInputMode();
 }
 void ACelestPlayerController::ClientAdmissionFailed_Implementation(const FString& Message)
@@ -159,7 +180,28 @@ void ACelestPlayerController::ClientSaveFinished_Implementation(bool bSuccess, b
 void ACelestPlayerController::SaveAndLeave(bool bLogout)
 {
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>(); if (!Flow || GetNetMode() != NM_Client) return;
-    Flow->Saving(); ServerSaveAndLeave(bLogout);
+    if (Flow->GetStep()!=ECelestFrontendStep::Playing) return;
+    SetIgnoreMoveInput(true); SetIgnoreLookInput(true); StopRunning();
+    Flow->DeparturePending(bLogout,false); ServerSaveAndLeave(bLogout,false);
+}
+void ACelestPlayerController::QuitGame()
+{
+    auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
+    if (!Flow || GetNetMode()!=NM_Client || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
+    SetIgnoreMoveInput(true); SetIgnoreLookInput(true); StopRunning();
+    Flow->DeparturePending(true,true); ServerSaveAndLeave(true,true);
+}
+void ACelestPlayerController::ClientDeparturePending_Implementation(bool bLogout,bool bQuit)
+{
+    bEnteredGame=false; bAdmissionConfirmed=false;
+    if (auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->DeparturePending(bLogout,bQuit);
+}
+void ACelestPlayerController::ClientStorageCountdown_Implementation(int32 Seconds,bool bRecoveryUsed)
+{ if (auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->SetStorageCountdown(Seconds,bRecoveryUsed); }
+void ACelestPlayerController::ClientLeftGame_Implementation(bool bLogout,bool bQuit,const FString& Message)
+{
+    bEnteredGame=false; bAdmissionConfirmed=false; TrainingTarget.Reset();
+    if (auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->ServerEnded(bLogout,bQuit,Message);
 }
 void ACelestPlayerController::ToggleMenu()
 {

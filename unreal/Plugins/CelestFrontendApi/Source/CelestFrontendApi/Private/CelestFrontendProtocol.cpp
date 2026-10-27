@@ -107,5 +107,9 @@ FCelestFrontendError CelestFrontendProtocol::ParseHttpError(int32 HttpStatus, co
         for (TCHAR C : Candidate) if (!(C >= TEXT('A') && C <= TEXT('Z')) && !(C >= TEXT('0') && C <= TEXT('9')) && C != TEXT('_')) bSafe = false;
         if (bSafe) Code = Candidate;
     }
-    return Error(Code, HttpStatus);
+    auto Result = Error(Code, HttpStatus);
+    FString Reason;
+    if (Code == TEXT("ACCOUNT_BANNED") && Object && Object->TryGetStringField(TEXT("reason"), Reason) && Reason.Len() <= 500)
+        Result.Message = FText::FromString(TEXT("Dein Account wurde gesperrt. Grund: ") + Reason);
+    return Result;
 }
