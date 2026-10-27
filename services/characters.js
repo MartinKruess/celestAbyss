@@ -7,6 +7,7 @@ import '../models/itemSchema.js';
 import '../models/creatureSchema.js';
 import { characterRace, characterError } from './characterPolicy.js';
 import { inactivePlay } from './play.js';
+import { trackService } from './pendingWork.js';
 
 export function createCharacterService({ users = UserDataModel, characters = CharDataModel,
   inventories = InventoryModel, skills = SkillDataModel, startSession = () => mongoose.startSession(),
@@ -16,7 +17,7 @@ export function createCharacterService({ users = UserDataModel, characters = Cha
     try { return await session.withTransaction(() => work(session)); }
     finally { await session.endSession(); }
   };
-  return {
+  return trackService({
     // Character selection needs summaries, not populated inventory or skill documents.
     list: ({ accountID }) => characters.find({ accountID })
       .select('_id charName class race server level').sort({ _id: 1 }).lean(),
@@ -50,6 +51,6 @@ export function createCharacterService({ users = UserDataModel, characters = Cha
       .populate({ path: 'inventory', populate: { path: 'items.itemID' } })
       .populate('skills'),
     account: accountID => users.findById(accountID).select('_id username language maxChars characters').populate('characters'),
-  };
+  });
 }
 export const characterService = createCharacterService();

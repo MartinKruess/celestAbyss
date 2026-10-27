@@ -13,9 +13,9 @@ const accountID = 'a'.repeat(24), characterID = 'c'.repeat(24), sessionID = 'b'.
 const key = 'only-the-fixture-knows-this-service-key';
 const config = { key, serverID: 'local', address: '127.0.0.1:7777' };
 const state = { position: [1, 2, 3], level: 1, experience: 5, skillpoints: 0, moral: 0 };
-function fixture(loadStats = async () => ({ version: 1 })) {
+function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async () => []) {
   let time = new Date('2026-10-25T00:00:00Z'), counter = 0, ticketDoc, active = true, banned = false;
-  const doc = { _id: characterID, accountID, charName: 'Tester', inventory: ['unchanged'], skills: ['unchanged'], position: '0,0,0' };
+  const doc = { _id: characterID, accountID, charName: 'Tester', class: 'Hunter', level: 1, inventory: ['unchanged'], skills: ['unchanged'], position: '0,0,0' };
   const matches = query => Object.entries(query).every(([name, expected]) => {
     if (name === '$or') return expected.some(matches);
     const value = name.split('.').reduce((o, k) => o?.[k], doc);
@@ -27,7 +27,18 @@ function fixture(loadStats = async () => ({ version: 1 })) {
     return value === expected;
   });
   const chain = promise => ({ select() { return this; }, populate() { return this; }, then: (...args) => promise.then(...args) });
-  const service = createPlayService({ configuration: () => config, now: () => time, loadStats, loadSkills: async () => [],
+  const receipts = new Map();
+  const service = createPlayService({ configuration: () => config, now: () => time, loadStats, loadSkills,
+    runtime: { admit: async () => {} },
+    transaction: async work => {
+      const before=structuredClone(doc), beforeReceipts=structuredClone(receipts);
+      try { return await work(null); }
+      catch(error) { for(const key of Object.keys(doc)) delete doc[key];Object.assign(doc,before);receipts.clear();for(const [key,value] of beforeReceipts) receipts.set(key,value);throw error; }
+    },
+    receipts: {
+      exists: async filter => Object.entries(filter).every(([k,v])=>receipts.get(filter._id)?.[k]===v),
+      updateOne: async (filter,update) => receipts.set(filter._id,structuredClone(update.$set)),
+    },
     newSecret: () => String(++counter).padStart(43, 'x'),
     tickets: {
       findOneAndUpdate: async (filter, update) => { ticketDoc = { ...filter, ...update.$set }; },
@@ -96,7 +107,10 @@ test('final save releases the character, retries are idempotent, old leases cann
   await f.service.save({ serverID: 'local', characterID, body });
   assert.equal((await f.service.save({ serverID: 'local', characterID, body })).released, true);
   await admit(f);
-  await assert.rejects(f.service.save({ serverID: 'local', characterID, body }), /PLAY_SESSION/);
+  const current = structuredClone(f.doc);
+  assert.equal((await f.service.save({ serverID: 'local', characterID, body })).released,true);
+  assert.deepEqual(f.doc,current,'Lost final acknowledgement must not overwrite the new owner');
+  await assert.rejects(f.service.save({ serverID: 'local', characterID, body:{...body,state:{...state,experience:999}} }), /PLAY_SESSION/);
 });
 
 test('HUD toolbar settings survive autosave, final release and fresh admission', async () => {
@@ -175,10 +189,16 @@ test('runtime inventory rejects overcapacity, stacks, duplicate instances/slots 
   change(v=>v.capacity=65);
   for(const value of invalid) assert.throws(()=>normalizePlayState({...state,inventoryState:value}),/INVALID_INVENTORY_STATE/);
 });
-test('lease expiry fences a dead server; a fresh admission can recover the character', async () => {
+test('pending save recovers after a backend outage longer than the lease timer', async () => {
   const f = fixture(), play = await admit(f); f.expire(121000);
-  await assert.rejects(f.service.save({ serverID: 'local', characterID, body: saveBody(play) }), /PLAY_SESSION/);
-  assert.ok((await admit(f)).playSessionId);
+  const body = saveBody(play, { release: true });
+  assert.equal((await f.service.save({ serverID: 'local', characterID, body })).released, true);
+  assert.equal((await f.service.save({ serverID: 'local', characterID, body })).released, true);
+  await admit(f);
+  const current = structuredClone(f.doc);
+  assert.equal((await f.service.save({ serverID: 'local', characterID, body })).released,true);
+  assert.deepEqual(f.doc,current,'Lost final acknowledgement must not overwrite the new owner');
+  await assert.rejects(f.service.save({ serverID: 'local', characterID, body:{...body,state:{...state,experience:999}} }), /PLAY_SESSION/);
 });
 test('save schema rejects forged owner, inventory, nonfinite coordinates and invalid progression', () => {
   assert.deepEqual(normalizePlayState(state), { ...state, position: '1,2,3' });
@@ -201,7 +221,7 @@ test('failed stat profile cannot leave the character locked; successful profile 
 });
 test('HTTP Dedicated routes reject player credentials, then admit/save through the real service contract', async () => {
   const f = fixture(), app = express(); app.use(express.json());
-  const routers = createPlayRouters({ service: f.service,
+  const routers = createPlayRouters({ service: f.service, runtime: { assertCurrent: async () => {} },
     playerAuth: (req, res, next) => { req.auth = { accountID, sessionID }; next(); },
     serverAuth: dedicatedAuthentication(() => config) });
   app.use('/characters', routers.player); app.use('/dedicated', routers.dedicated);
@@ -250,4 +270,23 @@ test('special toolbar rows and cleared references persist without losing learned
  await f.service.save({serverID:'local',characterID,body:{...body,sequence:2,saveId:'fixture-save-0002',release:true,state:{...body.state,toolbarSkills:[]}}});
  const fresh=await admit(f);assert.deepEqual(fresh.character.toolbarSkills,[]);assert.deepEqual(fresh.character.learnedSkills,ranks);
  for(const b of [{bar:2,index:5,number:133},{bar:3,index:4,number:150}]) assert.throws(()=>normalizePlayState({...state,learnedSkills:ranks,toolbarSkills:[b]}));
+});
+
+
+test('an expired timestamp never permits a second owner while the previous save is pending',async()=>{
+  const f=fixture(),play=await admit(f);f.expire(3600000);
+  await assert.rejects(admit(f),/CHARACTER_IN_USE/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true})});
+  assert.ok((await admit(f)).playSessionId);
+});
+
+test('skill loading starts only after exclusive ownership and uses the exact saved character snapshot',async()=>{
+  let loads=0;
+  const f=fixture(async()=>({version:1}),async source=>{loads++;return structuredClone(source.learnedSkills || []);});
+  const play=await admit(f);assert.equal(loads,1);
+  await assert.rejects(admit(f),/CHARACTER_IN_USE/);assert.equal(loads,1,'Rejected entry cannot preload stale skills');
+  const learnedSkills=[{number:5,level:3}];
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,skillpoints:17,learnedSkills}})});
+  const next=await admit(f);assert.deepEqual(next.skillCatalog,learnedSkills);
+  assert.deepEqual(next.character.learnedSkills,learnedSkills);assert.equal(next.character.skillpoints,17);
 });

@@ -61,7 +61,7 @@ test('delete scopes character to account; missing character cannot delete invent
   await fixtureData.service.remove({ accountID: 'owner', characterID: 'char' });
   assert.equal(fixtureData.calls[0].delete._id, 'char');
   assert.equal(fixtureData.calls[0].delete.accountID, 'owner');
-  assert.ok(fixtureData.calls[0].delete.$or, 'A character in an active game cannot be deleted');
+  assert.deepEqual(fixtureData.calls[0].delete['activePlay.closed'],{$ne:false},'An unfinished save remains protected even after its old timestamp expires');
   fixtureData = fixture({ deleted: 0 });
   await assert.rejects(fixtureData.service.remove({ accountID: 'other', characterID: 'char' }));
   assert.equal(fixtureData.calls.includes('deleteInventory'), false);

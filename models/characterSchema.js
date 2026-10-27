@@ -98,7 +98,7 @@ const characterSchema = mongoose.Schema({
     currentMana: { type: Number, min: 0 },
     // Only the Dedicated API may set these fields; hidden from ordinary character replies.
     activePlay: { type: new Schema({
-        leaseHash: String, serverID: String, expiresAt: Date, sequence: Number, closed: Boolean,
+        leaseHash: String, serverID: String, instanceID: String, sessionID: String, expiresAt: Date, sequence: Number, closed: Boolean,
         lastSaveId: String, lastSaveHash: String,
     }, { _id: false }), select: false },
 });
