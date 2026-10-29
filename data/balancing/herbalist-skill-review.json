@@ -134,12 +134,16 @@
       "charClass": [
         "Witcher",
         "Herbalist",
-        "Knife",
+        "Knight",
         "Templar",
         "Archer",
         "Hunter",
         "Gladiator",
-        "Berserker"
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
@@ -430,8 +434,7 @@
         "furtherSkillLevelsStatus": "pending",
         "classOverrides": {
           "herbalist": 6
-        },
-        "minimumCharacterLevel": 6
+        }
       },
       "skillPointCosts": {
         "firstLevel": 10,
@@ -2567,7 +2570,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2740,7 +2743,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2901,7 +2904,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2933,7 +2936,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2956,7 +2959,7 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
       "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
       "dmgType": "passive",
       "maxSkillLv": 2,
@@ -2982,7 +2985,7 @@
         ]
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3020,7 +3023,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3114,7 +3117,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3207,7 +3210,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3284,7 +3287,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3316,7 +3319,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3438,7 +3441,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4342,7 +4345,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4691,11 +4694,11 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Schneidet deine Feinde mit Klingen aus Wind. Der magische Grundschaden des Skills beträgt 211 auf Skilllevel 1 und steigt um 71 je weiterer Stufe auf 850 auf Stufe 10. Dieser Wert erhöht nicht dauerhaft deinen magischen Angriff. Die Mana-Kosten 53 auf Stufe 1, +18 je weiterer Stufe, maximal 215 auf Stufe 10. Der Cooldown sinkt von 54 um 1 Sekunde je weiterer Stufe auf 45 Sekunden. Castzeit 0,2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-      "description_eng": "Cuts your enemies with blades of wind. The skill base magical damage starts at 211 at level 1 and increases by 71 per additional level to 850 at level 10. This value does not permanently increase your magical attack. Mana cost 53 at level 1, maximum 215 at level 10. Cooldown decreases from 54 by 1 second per additional level to 45 seconds. Cast time is 0.2 seconds.",
+      "description_de": "Schneidet deine Feinde mit Klingen aus Wind. Der magische Grundschaden des Skills beträgt 211 auf Skilllevel 1 und steigt um 71 je weiterer Stufe auf 850 auf Stufe 10. Dieser Wert erhöht nicht dauerhaft deinen magischen Angriff. Die Mana-Kosten 53 auf Stufe 1, +18 je weiterer Stufe, maximal 215 auf Stufe 10. Der Cooldown sinkt von 54 um 1 Sekunde je weiterer Stufe auf 45 Sekunden. Castzeit 0,2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Diese Werte beschreiben die Kräuterkundler-/Witcher-Variante mit zehn lernbaren Stufen. Druide und Alchemist verwenden ihre separate Variante mit 20 Stufen, maximal 921 Grundschaden und 233 Mana; Grund-Cooldown 54 bis 45 Sekunden.",
+      "description_eng": "Cuts your enemies with blades of wind. The skill base magical damage starts at 211 at level 1 and increases by 71 per additional level to 850 at level 10. This value does not permanently increase your magical attack. Mana cost 53 at level 1, maximum 215 at level 10. Cooldown decreases from 54 by 1 second per additional level to 45 seconds. Cast time is 0.2 seconds. These values describe the Herbalist/Witcher variant capped at ten learned levels. Druid and Alchemist use their separate 20-level variant, maximum 921 base damage and 233 Mana, base cooldown 54 to 45 seconds.",
       "dmgType": "spell",
       "matk": 211,
-      "maxSkillLv": 10,
+      "maxSkillLv": 20,
       "maxUpgradeLv": 10,
       "nr": 221,
       "skillName_de": "Windschlitzer",
@@ -5059,6 +5062,7 @@
       }
     }
   ],
-  "source": "Current database-exported skill catalog",
-  "equipment": "Original rank values; proposed strength changes not applied"
+  "source": "Generated from current data/skills.json; notes retained.",
+  "equipment": "Original rank values; proposed strength changes not applied",
+  "sourceCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3"
 }

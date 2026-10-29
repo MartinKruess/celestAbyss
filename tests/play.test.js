@@ -72,6 +72,57 @@ const issue = f => f.service.issue({ accountID, sessionID, characterID });
 const admit = async f => f.service.admit({ serverID: 'local', ticket: (await issue(f)).ticket });
 const saveBody = (play, extra = {}) => ({ playSessionId: play.playSessionId, sequence: 1, saveId: 'fixture-save-0001', release: false, state, ...extra });
 
+test('death, level-loss high-water mark and registered checkpoint survive logout and admission', async () => {
+  const f=fixture();const play=await admit(f);
+  const dead={...state,level:39,experience:700,highestLevel:40,isDead:true,currentHealth:0,currentMana:25,
+    respawnPoint:[10,-20,150],activeBuffs:[],completedSkillQuests:['foundation','specialization']};
+  const body=saveBody(play,{release:true,state:dead});
+  await f.service.save({serverID:'local',characterID,body});
+  await f.service.save({serverID:'local',characterID,body});
+  const rejoined=await admit(f);
+  for(const key of ['isDead','highestLevel','experience','level','currentHealth','currentMana','respawnPoint','completedSkillQuests'])
+    assert.deepEqual(rejoined.character[key],dead[key]);
+  assert.deepEqual(rejoined.character.activeBuffs,[]);
+  await f.service.save({serverID:'local',characterID,body:saveBody(rejoined,{release:true,state:{...dead,isDead:false,currentHealth:100}})});
+  assert.equal((await admit(f)).character.isDead,false);
+});
+
+test('death persistence rejects contradictory vitals, active buffs, invalid checkpoints and invalid high-water levels', () => {
+  const dead={...state,isDead:true,currentHealth:0,currentMana:20,highestLevel:1,respawnPoint:[0,0,150]};
+  assert.equal(normalizePlayState(dead).isDead,true);
+  for(const extra of [{isDead:'true'},{currentHealth:1},{isDead:false},{highestLevel:0},{highestLevel:1.5},
+    {respawnPoint:[0,0]},{respawnPoint:[0,Infinity,0]},{respawnPoint:'0,0,0'},
+    {activeBuffs:[{number:191,level:1,remainingSeconds:10}]}])
+    assert.throws(()=>normalizePlayState({...dead,...extra}),/INVALID_SAVE_STATE/);
+  const {currentHealth,currentMana,...missing}=dead;
+  assert.throws(()=>normalizePlayState(missing),/INVALID_SAVE_STATE/);
+});
+
+test('skill quest markers validate levels, keys and the foundation prerequisite', () => {
+  for (const [level, completedSkillQuests] of [[9,['foundation']], [39,['foundation','specialization']], [40,['specialization']], [40,['foundation','foundation']], [40,['unknown']]])
+    assert.throws(() => normalizePlayState({...state,level,completedSkillQuests}), /INVALID_SKILL_QUESTS/);
+  assert.deepEqual(normalizePlayState({...state,level:10,completedSkillQuests:['foundation']}).completedSkillQuests,['foundation']);
+  assert.deepEqual(normalizePlayState({...state,level:40,completedSkillQuests:['specialization','foundation']}).completedSkillQuests,['foundation','specialization']);
+  assert.equal('completedSkillQuests' in normalizePlayState(state),false);
+});
+
+test('skill quest completion survives save, release and the next admission', async () => {
+  const f=fixture(); const play=await admit(f);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,level:40,completedSkillQuests:['foundation','specialization']}})});
+  const rejoined=await admit(f);
+  assert.deepEqual(rejoined.character.completedSkillQuests,['foundation','specialization']);
+  assert.deepEqual(rejoined.character.skills,['unchanged']);
+});
+
+test('active buff rest time survives release and readmission without subtracting offline time',async()=>{
+  const f=fixture();const play=await admit(f);
+  const activeBuffs=[{number:191,level:3,remainingSeconds:123.5},{number:197,level:10,remainingSeconds:1700}];
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,level:40,learnedSkills:[{number:191,level:3},{number:197,level:10}],activeBuffs}})});
+  f.expire(86400000);
+  const rejoined=await admit(f);
+  assert.deepEqual(rejoined.character.activeBuffs,activeBuffs);
+});
+
 test('single-use ticket binds account, character, active login and intended server', async () => {
   const f = fixture(), grant = await issue(f);
   assert.equal(grant.serverAddress, '127.0.0.1:7777');

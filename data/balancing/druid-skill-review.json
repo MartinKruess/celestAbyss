@@ -1233,8 +1233,7 @@
           "druid": 6,
           "healer": 6,
           "luminet": 6
-        },
-        "minimumCharacterLevel": 6
+        }
       },
       "skillPointCosts": {
         "firstLevel": 30,
@@ -2056,7 +2055,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2229,7 +2228,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2390,7 +2389,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2422,7 +2421,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2445,7 +2444,7 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
       "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
       "dmgType": "passive",
       "maxSkillLv": 2,
@@ -2471,7 +2470,7 @@
         ]
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2509,7 +2508,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2603,7 +2602,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2696,7 +2695,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2773,7 +2772,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2805,7 +2804,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2927,7 +2926,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3395,7 +3394,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4432,8 +4431,8 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Druidenvariante von Windschlitzer mit 20 lernbaren Stufen. Einmaliger magischer Skill-Grundschaden 211 bis 921 gemäß ganzzahliger Stufentabelle, zuzüglich aktuellem M-Angriff. Mana-Kosten 53 bis 233 gemäß ganzzahliger Stufentabelle. Die Maximalwerte von Schaden und Mana entsprechen einer zusätzlichen Stufe der bisherigen Skalierung. Grund-Cooldown sinkt über die 20 Stufen gleichmäßig von 54 auf 45 Sekunden. Castzeit 0,2 Sekunden. Kräuterkundler und Witcher behalten unverändert ihre Variante mit zehn Stufen.",
-      "description_eng": "Druid specialization of Wind Slasher with 20 learnable levels. Deals magical skill base damage once, from 211 to 921 according to an integer level table, plus current magical attack. Mana cost 53 to 233 according to its integer level table. Maximum damage and Mana correspond to one extra level of the former progression. Base cooldown decreases evenly from 54 to 45 seconds over 20 levels. Cast time 0.2 seconds. Herbalist and Witcher retain their unchanged ten-level version.",
+      "description_de": "Schneidet deine Feinde mit Klingen aus Wind. Der magische Grundschaden des Skills beträgt 211 auf Skilllevel 1 und steigt um 71 je weiterer Stufe auf 850 auf Stufe 10. Dieser Wert erhöht nicht dauerhaft deinen magischen Angriff. Die Mana-Kosten 53 auf Stufe 1, +18 je weiterer Stufe, maximal 215 auf Stufe 10. Der Cooldown sinkt von 54 um 1 Sekunde je weiterer Stufe auf 45 Sekunden. Castzeit 0,2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Diese Werte beschreiben die Kräuterkundler-/Witcher-Variante mit zehn lernbaren Stufen. Druide und Alchemist verwenden ihre separate Variante mit 20 Stufen, maximal 921 Grundschaden und 233 Mana; Grund-Cooldown 54 bis 45 Sekunden.",
+      "description_eng": "Cuts your enemies with blades of wind. The skill base magical damage starts at 211 at level 1 and increases by 71 per additional level to 850 at level 10. This value does not permanently increase your magical attack. Mana cost 53 at level 1, maximum 215 at level 10. Cooldown decreases from 54 by 1 second per additional level to 45 seconds. Cast time is 0.2 seconds. These values describe the Herbalist/Witcher variant capped at ten learned levels. Druid and Alchemist use their separate 20-level variant, maximum 921 base damage and 233 Mana, base cooldown 54 to 45 seconds.",
       "dmgType": "spell",
       "matk": 211,
       "maxSkillLv": 20,
@@ -4446,7 +4445,7 @@
       "cooldownScaling": {
         "type": "linear",
         "base": 54,
-        "perLevel": -0.47368421052631576
+        "perLevel": -1
       },
       "mana": 53,
       "resourceCosts": [
@@ -4455,59 +4454,17 @@
           "reference": "maxMana",
           "unit": "flat",
           "scaling": {
-            "type": "table",
+            "type": "linear",
             "base": 53,
-            "values": [
-              53,
-              62,
-              72,
-              81,
-              91,
-              100,
-              110,
-              119,
-              129,
-              138,
-              148,
-              157,
-              167,
-              176,
-              186,
-              195,
-              205,
-              214,
-              224,
-              233
-            ]
+            "perLevel": 18
           }
         }
       ],
       "statScaling": {
         "matk": {
-          "type": "table",
+          "type": "linear",
           "base": 211,
-          "values": [
-            211,
-            248,
-            286,
-            323,
-            360,
-            398,
-            435,
-            473,
-            510,
-            547,
-            585,
-            622,
-            659,
-            697,
-            734,
-            772,
-            809,
-            846,
-            884,
-            921
-          ]
+          "perLevel": 71
         }
       },
       "manaPricing": {
@@ -4530,7 +4487,7 @@
               "rule": {
                 "kind": "linear",
                 "base": 54,
-                "perLevel": -0.47368421052631576
+                "perLevel": -1
               }
             },
             "source": "storedFormula"
@@ -4545,15 +4502,12 @@
               "kind": "bounded",
               "min": 0,
               "rule": {
-                "kind": "periodicSteps",
+                "kind": "linear",
                 "base": 53,
-                "steps": [
-                  9,
-                  10
-                ]
+                "perLevel": 18
               }
             },
-            "source": "verifiedExistingLevels"
+            "source": "storedFormula"
           },
           {
             "path": [
@@ -4561,20 +4515,11 @@
               "matk"
             ],
             "rule": {
-              "kind": "periodicSteps",
+              "kind": "linear",
               "base": 211,
-              "steps": [
-                37,
-                38,
-                37,
-                37,
-                38,
-                37,
-                38,
-                37
-              ]
+              "perLevel": 71
             },
-            "source": "verifiedExistingLevels"
+            "source": "storedFormula"
           }
         ],
         "extensionNeedsDefinition": []
@@ -5879,6 +5824,7 @@
       }
     }
   ],
-  "source": "Current database-exported skill catalog",
-  "equipment": "Original rank values; proposed strength changes not applied"
+  "source": "Generated from current data/skills.json; notes retained.",
+  "equipment": "Original rank values; proposed strength changes not applied",
+  "sourceCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3"
 }

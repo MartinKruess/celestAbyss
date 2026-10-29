@@ -45,12 +45,16 @@
       "charClass": [
         "Witcher",
         "Herbalist",
-        "Knife",
+        "Knight",
         "Templar",
         "Archer",
         "Hunter",
         "Gladiator",
-        "Berserker"
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
@@ -379,7 +383,7 @@
       "classificationVersion": 1,
       "effectKind": "movement",
       "target": "self",
-      "type": "buff",
+      "type": "movement",
       "learningRequirements": {
         "minimumCharacterLevel": 8,
         "status": "defined",
@@ -611,7 +615,7 @@
       "classificationVersion": 1,
       "effectKind": "movement",
       "target": "self",
-      "type": "buff",
+      "type": "movement",
       "learningRequirements": {
         "minimumCharacterLevel": 8,
         "status": "defined",
@@ -1041,8 +1045,7 @@
         "classOverrides": {
           "hunter": 6,
           "summoner": 6
-        },
-        "minimumCharacterLevel": 6
+        }
       },
       "skillPointCosts": {
         "firstLevel": 5,
@@ -2309,7 +2312,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2482,7 +2485,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2643,7 +2646,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2675,7 +2678,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2698,7 +2701,7 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
       "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
       "dmgType": "passive",
       "maxSkillLv": 2,
@@ -2724,7 +2727,7 @@
         ]
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2762,7 +2765,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2856,7 +2859,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2949,7 +2952,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3026,7 +3029,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3058,7 +3061,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3271,7 +3274,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4310,7 +4313,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4533,6 +4536,7 @@
       }
     }
   ],
-  "source": "Current database-exported skill catalog",
-  "equipment": "Original rank values; proposed strength changes not applied"
+  "source": "Generated from current data/skills.json; notes retained.",
+  "equipment": "Original rank values; proposed strength changes not applied",
+  "sourceCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3"
 }

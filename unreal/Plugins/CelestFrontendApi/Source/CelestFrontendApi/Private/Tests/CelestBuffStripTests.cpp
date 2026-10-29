@@ -1,0 +1,64 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestBuffStrip.h"
+#include "CelestCharacterWidget.h"
+#include "CelestPlayerState.h"
+#include "CelestCharacterHudLayout.h"
+#include "Components/WrapBox.h"
+#include "Components/SizeBox.h"
+#include "Components/TextBlock.h"
+#include "WidgetBlueprint.h"
+#include "Blueprint/WidgetBlueprintGeneratedClass.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBuffStripTest,"Celest.BuffStrip.Display",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestBuffStripTest::RunTest(const FString&)
+{
+    auto* World=UWorld::CreateWorld(EWorldType::Game,false);
+    auto* BP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestBuffStrip::StaticClass(),GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("BuffStripFixture")),BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
+    BP->bCanCallInitializedWithoutPlayerContext=true;FKismetEditorUtilities::CompileBlueprint(BP);
+    auto* Strip=CreateWidget<UCelestBuffStrip>(World,BP->GeneratedClass.Get());Strip->TakeWidget();
+    auto* State=World->SpawnActor<ACelestPlayerState>();State->bCharacterLoaded=true;Strip->BindState(State);
+    TestEqual(TEXT("No placeholders when no buffs are active"),Strip->Row->GetChildrenCount(),0);
+    TestEqual(TEXT("Empty strip is hidden"),Strip->GetVisibility(),ESlateVisibility::Collapsed);
+    FCelestSkillSummary Skill;Skill.Number=191;Skill.Name=TEXT("Flinke Füße");State->Skills.Add(Skill);
+    FCelestActiveBuff B;B.Number=191;B.Level=1;B.Until=World->GetTimeSeconds()+65;State->ActiveBuffs.Add(B);
+    State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Replicated change displays the buff"),Strip->Row->GetChildrenCount(),1);
+    TestEqual(TEXT("Hover can reach the icons"),Strip->GetVisibility(),ESlateVisibility::SelfHitTestInvisible);
+    TestTrue(TEXT("Tooltip names the buff and remaining time"),Strip->Tooltips[191]->GetText().ToString().Contains(TEXT("Flinke Füße\nVerbleibende Laufzeit: 1:05")));
+    const auto* ExistingIcon=Strip->Icons[191].Get();
+    State->ActiveBuffs[0].Until=World->GetTimeSeconds()+600;State->StatsChanged.Broadcast();
+    TestTrue(TEXT("Refresh retains the hovered icon"),Strip->Icons[191].Get()==ExistingIcon);
+    TestTrue(TEXT("Refresh updates the visible tooltip"),Strip->Tooltips[191]->GetText().ToString().Contains(TEXT("10:00")));
+    TestTrue(TEXT("Clicks are consumed rather than sent to gameplay"),Strip->NativeOnMouseButtonDown(FGeometry(),FPointerEvent()).IsEventHandled());
+    TestTrue(TEXT("Double clicks are consumed"),Strip->NativeOnMouseButtonDoubleClick(FGeometry(),FPointerEvent()).IsEventHandled());
+    TestEqual(TEXT("Clicks cannot dismiss the buff"),State->ActiveBuffs.Num(),1);
+    State->ActiveBuffs[0].Until=World->GetTimeSeconds()-1;Strip->Refresh();
+    TestEqual(TEXT("Expiry removes the icon"),Strip->Icons.Num(),0);
+    TestFalse(TEXT("Empty strip stops its countdown timer"),World->GetTimerManager().IsTimerActive(Strip->CountdownTimer));
+    State->ActiveBuffs.Reset();
+    for(int32 I=1;I<=18;++I){B.Number=I;B.Until=World->GetTimeSeconds()+200-I;State->ActiveBuffs.Add(B);}
+    State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Two rows of eight, with no extra row"),Strip->Row->GetChildrenCount(),16);
+    TestEqual(TEXT("Eight larger icon widths and seven gaps"),Strip->Row->GetWrapSize(),298.f);
+    TestEqual(TEXT("Six unit horizontal and two unit row spacing"),Strip->Row->GetInnerSlotPadding(),FVector2D(6,2));
+    for(const auto& Pair:Strip->Icons){TestEqual(TEXT("Slightly larger icon width"),Pair.Value->GetWidthOverride(),32.f);TestEqual(TEXT("Slightly larger icon height"),Pair.Value->GetHeightOverride(),32.f);}
+    TestEqual(TEXT("Shortest remaining buff is first despite input order"),Strip->DisplayedOrder[0],18);
+    TestFalse(TEXT("Longest two buffs stay outside the visible sixteen"),Strip->Icons.Contains(1)||Strip->Icons.Contains(2));
+    TestTrue(TEXT("First row starts with shortest icon"),Strip->Row->GetChildAt(0)==Strip->Icons[18]);
+    State->ActiveBuffs.Last().Until=World->GetTimeSeconds()+600;State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Recasting moves the next expiring buff to the front"),Strip->DisplayedOrder[0],17);
+    TestFalse(TEXT("Renewed long buff leaves visible subset"),Strip->Icons.Contains(18));
+    TestTrue(TEXT("Next shortest hidden buff fills the released space"),Strip->Icons.Contains(2));
+    auto OrderBeforeTick=Strip->DisplayedOrder;Strip->Refresh();TestTrue(TEXT("Countdown alone never reshuffles icons"),OrderBeforeTick==Strip->DisplayedOrder);
+    for(auto& Buff:State->ActiveBuffs)Buff.Until=World->GetTimeSeconds()+60;
+    State->StatsChanged.Broadcast();TestEqual(TEXT("Equal expiry is ordered deterministically"),Strip->DisplayedOrder[0],1);
+    TestEqual(TEXT("Fractional seconds round up"),UCelestBuffStrip::FormatRemaining(.1),FString(TEXT("0:01")));
+    TestEqual(TEXT("No negative duration"),UCelestBuffStrip::FormatRemaining(-2),FString(TEXT("0:00")));
+    Strip->BindState(nullptr);TestEqual(TEXT("Departure clears the strip"),Strip->Icons.Num(),0);
+    World->DestroyWorld(false);return true;
+}
+#endif

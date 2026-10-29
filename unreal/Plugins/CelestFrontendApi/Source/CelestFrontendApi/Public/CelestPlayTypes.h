@@ -30,12 +30,18 @@ struct CELESTFRONTENDAPI_API FCelestPlayState
     UPROPERTY(BlueprintReadOnly, Category="Celest|Character") FVector Position = FVector::ZeroVector;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Level = 1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int64 Experience = 0;
+    UPROPERTY() bool bDead=false;
+    UPROPERTY() int32 HighestLevel=1;
+    UPROPERTY() bool bHasRespawnPoint=false;
+    UPROPERTY() FVector RespawnPoint=FVector::ZeroVector;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Skillpoints = 0;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Character") int32 Moral = 0;
     UPROPERTY(BlueprintReadOnly, Category="Celest|HUD") FCelestToolbarSettings ToolbarSettings;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Inventory") FCelestInventoryState Inventory;
     UPROPERTY() TArray<FCelestLearnedSkill> LearnedSkills;
     UPROPERTY() TArray<FCelestToolbarSkill> ToolbarSkills;
+    UPROPERTY() TArray<FString> CompletedSkillQuests;
+    UPROPERTY() TArray<FCelestActiveBuff> ActiveBuffs;
     bool bHasVitals = false;
     double CurrentHealth = 0;
     double CurrentMana = 0;

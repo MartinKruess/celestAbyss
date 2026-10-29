@@ -1,0 +1,19 @@
+{
+  "status": "appliedAndVerified",
+  "backup": "data/balancing/history/skill-types-cleanup-1793222681810",
+  "movementSkillNumbers": [
+    14,
+    21,
+    25
+  ],
+  "retiredSkillNumbers": [
+    198,
+    199
+  ],
+  "replacementSkillNumber": 197,
+  "unassignedReserveSkillNumbersUnchanged": [
+    195,
+    196
+  ],
+  "stableNumbersPreserved": true
+}

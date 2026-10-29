@@ -1,0 +1,92 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "source": "Source/spell-icons-source.png",
+  "outputSize": 512,
+  "sourceSha256": "B1DD1B28CBA643C1851CC81649F084AF0C57F051B8A7ADC1CF2C136FAD954FD8",
+  "icons": [
+    {
+      "number": 18,
+      "width": 494,
+      "paddingY": 15,
+      "paddingX": 9,
+      "position": 1,
+      "x": 10,
+      "file": "bogenschiesstraining-018.png",
+      "height": 481,
+      "sha256": "E4A097B94833027758A740467A318B4000ED3FA246FD9603C7EF41DD071EA542",
+      "y": 8,
+      "name": "Bogenschießtraining",
+      "status": "assigned"
+    },
+    {
+      "number": 7,
+      "width": 496,
+      "paddingY": 15,
+      "paddingX": 8,
+      "position": 2,
+      "x": 520,
+      "file": "armbrusttraining-007.png",
+      "height": 481,
+      "sha256": "8AF507A154CAE4FE22F5E103B26F307A6A58AEE9353573875CB4E9320C0A2EE5",
+      "y": 8,
+      "name": "Armbrusttraining",
+      "status": "assigned"
+    },
+    {
+      "number": 131,
+      "width": 495,
+      "paddingY": 15,
+      "paddingX": 8,
+      "position": 3,
+      "x": 1032,
+      "file": "zweihaendiges-axtraining-131.png",
+      "height": 481,
+      "sha256": "2D2F83E44838472BEB3E3059472F2CF7B8F289A560696396B6CCEE103F0A6C1F",
+      "y": 8,
+      "name": "Zweihändiges Axttraining",
+      "status": "assigned"
+    },
+    {
+      "number": 26,
+      "width": 494,
+      "paddingY": 5,
+      "paddingX": 9,
+      "position": 4,
+      "x": 10,
+      "file": "dual-axtraining-026.png",
+      "height": 502,
+      "sha256": "FCF1708A7782CAC4F0FE66CCB3292F2F6C032CCF13A92786D7B9776826F0C7CF",
+      "y": 506,
+      "name": "Dual Axttraining",
+      "status": "assigned"
+    },
+    {
+      "number": 102,
+      "width": 496,
+      "paddingY": 5,
+      "paddingX": 8,
+      "position": 5,
+      "x": 520,
+      "file": "schwerttraining-102.png",
+      "height": 502,
+      "sha256": "66E1770EACE9BD69D78A0219F781B26F98E0BF4545C986A339DBB1EE767A7AB2",
+      "y": 506,
+      "name": "Schwerttraining",
+      "status": "assigned"
+    },
+    {
+      "number": 93,
+      "width": 495,
+      "paddingY": 5,
+      "paddingX": 8,
+      "position": 6,
+      "x": 1032,
+      "file": "schildangriffstraining-093.png",
+      "height": 502,
+      "sha256": "B294FA9022159CA6776467A3847584C86645A0322B860B72F77FEA4723D38EFD",
+      "y": 506,
+      "name": "Schildangriffstraining",
+      "status": "assigned"
+    }
+  ]
+}

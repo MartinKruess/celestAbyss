@@ -1,0 +1,80 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "source": "Source/spell-icons-source.png",
+  "icons": [
+    {
+      "y": 5,
+      "paddingX": 8,
+      "width": 496,
+      "x": 8,
+      "height": 482,
+      "sha256": "FFABC4F59503EAD4596C01F2A625983D379B490840C30F8431606DB251EE6A4A",
+      "file": "windschlitzer-221.png",
+      "number": 221,
+      "paddingY": 15,
+      "name": "Windschlitzer"
+    },
+    {
+      "y": 5,
+      "paddingX": 8,
+      "width": 496,
+      "x": 520,
+      "height": 482,
+      "sha256": "8CF90635FE3B0D3E8D423E86075C6A97463507689172B50FC8E07838120AB4EC",
+      "file": "feuerball-049.png",
+      "number": 49,
+      "paddingY": 15,
+      "name": "Feuerball"
+    },
+    {
+      "y": 5,
+      "paddingX": 8,
+      "width": 496,
+      "x": 1032,
+      "height": 482,
+      "sha256": "21B98825015A31DB2ED473CDD4251962D4F2A7996C4F1A8B9CB2C560259483F1",
+      "file": "kugelblitz-069.png",
+      "number": 69,
+      "paddingY": 15,
+      "name": "Kugelblitz"
+    },
+    {
+      "y": 504,
+      "paddingX": 8,
+      "width": 496,
+      "x": 8,
+      "height": 499,
+      "sha256": "AEBAB804374BD333BA8A231C07743A777863C6F369EA67BC4FB3678DD7F39932",
+      "file": "kristallisierte-wassersphaere-068.png",
+      "number": 68,
+      "paddingY": 6,
+      "name": "Kristallisierte Wassersphäre"
+    },
+    {
+      "y": 504,
+      "paddingX": 8,
+      "width": 496,
+      "x": 520,
+      "height": 499,
+      "sha256": "812E1B4FD4B120E68BCB0F1BA8941370DA1288A5E376C623513F1304FAE1334B",
+      "file": "luminus-231.png",
+      "number": 231,
+      "paddingY": 6,
+      "name": "Luminus"
+    },
+    {
+      "y": 504,
+      "paddingX": 8,
+      "width": 496,
+      "x": 1032,
+      "height": 499,
+      "sha256": "D59E69FA35F1919FCB2D0C7E1A07AB8E2842DC925221668AB96BCE674AEE5DD8",
+      "file": "seelenqual-104.png",
+      "number": 104,
+      "paddingY": 6,
+      "name": "Seelenqual"
+    }
+  ],
+  "sourceSha256": "39EB85051C38EE0497FBCFDDDDF35E0898921EE951F836930331538B522A2DCF",
+  "outputSize": 512
+}

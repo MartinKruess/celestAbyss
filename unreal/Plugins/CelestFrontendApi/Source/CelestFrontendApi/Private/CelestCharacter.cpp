@@ -4,7 +4,10 @@
 #include "CelestCreature.h"
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
+#include "CelestArrowProjectile.h"
+#include "CelestCombatRange.h"
 #include "CelestMagicFlight.h"
+#include "CelestAttackSpeed.h"
 #include "CelestCometStyle.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -50,7 +53,7 @@ void ACelestCharacter::BeginPlay()
     }
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
+{ GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
 void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false,true); }
 void ACelestCharacter::CastUnarmedMagic(ACelestCreature* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
@@ -79,9 +82,7 @@ void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
 }
 bool ACelestCharacter::ValidateMagicTarget(ACelestCreature* Target) const
 {
-    if(!IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld() || FVector::DistSquared(GetActorLocation(),Target->GetActorLocation())>FMath::Square(CelestMagic::AttackRange)) return false;
-    FHitResult Hit; FCollisionQueryParams Query; Query.AddIgnoredActor(this);
-    return !GetWorld()->LineTraceSingleByChannel(Hit,GetActorLocation(),Target->GetActorLocation(),ECC_Visibility,Query) || Hit.GetActor()==Target;
+    return IsValid(Target)&&!Target->bDead&&CelestCombatRange::VisibleWithin(const_cast<ACelestCharacter*>(this),Target,CelestCombatRange::Magic);
 }
 void ACelestCharacter::ServerCastUnarmedMagic_Implementation(ACelestCreature* Target)
 { TryUnarmedMagic(Target,false); }
@@ -90,7 +91,7 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature* Ta
     if(AutoAttack.bEnabled) { StopAutoAttack(); return; }
     auto* State=GetPlayerState<ACelestPlayerState>();
     if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || !IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld())return;
-    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))
+    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)&&!CelestArrow::IsClass(State->Character.ClassKey))
     { if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Dieser Magie-Autoangriff gilt fuer Herbalist, Ritualist, Luminet und Heiler."));return; }
     AutoAttack.bEnabled=true;AutoAttackTarget=Target;
     if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Auto-Attack an (Rechtsklick: aus)."));
@@ -125,6 +126,7 @@ void ACelestCharacter::BeginSkillAction(double Duration)
 bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
 {
     auto* State=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
+    if(State&&CelestArrow::IsClass(State->Character.ClassKey))return TryArrowAutoAttack(Target,bSilent);
     if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
     const double Now=GetWorld()->GetTimeSeconds();
     if(!AutoAttack.CanStart(Now)||GetWorldTimerManager().TimerExists(ReleaseTimer))return false;
@@ -134,12 +136,14 @@ bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
     auto* Animation=LoadObject<UAnimSequence>(nullptr,CelestMagic::AnimationPath(NextMagicVariant));
     if(!Animation)return false;
     // Preserve the source clips. Runtime attack speed and release share one rate.
-    const float PlayRate=FMath::Max(1.f,Animation->GetPlayLength()/float((1./CelestMagic::AutoAttacksPerSecond)*.9));
+    const double RawSpeed=State->Stats.Values.ContainsByPredicate([](const auto& V){return V.Key==TEXT("attackSpeed");})?State->Stats.Get(TEXT("attackSpeed")):1.;
+    const double Interval=CelestAttackSpeed::Interval(RawSpeed,CelestMagic::AutoAttacksPerSecond);
+    const float PlayRate=FMath::Max(1.f,Animation->GetPlayLength()/float((1./CelestMagic::AutoAttacksPerSecond)*.9))*float((1./CelestMagic::AutoAttacksPerSecond)/Interval);
     ActiveMagicReleaseDelay=CelestMagic::ReleaseDelay(NextMagicVariant)/PlayRate;
-    CastTarget=Target;bWantsToRun=false;AutoAttack.Started(Now);ActiveMagicVariant=NextMagicVariant;
+    CastTarget=Target;bWantsToRun=false;AutoAttack.Started(Now,Interval);ActiveMagicVariant=NextMagicVariant;
     MulticastMagicWindup(Target->GetActorLocation(),ActiveMagicVariant,PlayRate);
     GetWorldTimerManager().SetTimer(ReleaseTimer,this,&ACelestCharacter::ReleaseMagicProjectile,ActiveMagicReleaseDelay,false);
-    UE_LOG(LogTemp,Display,TEXT("[CelestAutoAttack] windup variant=%d time=%.4f interval=%.4f rate=%.4f release=%.4f"),ActiveMagicVariant,Now,1./CelestMagic::AutoAttacksPerSecond,PlayRate,ActiveMagicReleaseDelay);
+    UE_LOG(LogTemp,Display,TEXT("[CelestAutoAttack] windup variant=%d time=%.4f interval=%.4f rate=%.4f release=%.4f"),ActiveMagicVariant,Now,Interval,PlayRate,ActiveMagicReleaseDelay);
     return true;
 }
 void ACelestCharacter::MulticastMagicWindup_Implementation(FVector Aim,uint8 Variant,float PlayRate)
@@ -194,6 +198,13 @@ void ACelestCharacter::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
+    ApplyDeathState();
+    if(State->bDead)return;
+    if(SelfBuffMontage&&(State->Health.Current<=0||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))
+    {
+        if(auto* Instance=GetMesh()->GetAnimInstance())Instance->Montage_Stop(.06f,SelfBuffMontage);
+        SelfBuffMontage=nullptr;
+    }
     if(HasAuthority())
     {
         if(State->Health.Current<=0)StopAutoAttack();
@@ -211,7 +222,8 @@ void ACelestCharacter::Tick(float Seconds)
     if(HasAuthority() && State->Stamina.Current<=0 && bWantsToRun) { bWantsToRun=false; ForceNetUpdate(); }
     const bool Running=bWantsToRun && State->Stamina.Current>0 && State->Health.Current>0;
     const float SpeedFactor=FMath::Max(.1,State->Stats.Get(TEXT("movementSpeed")));
-    Movement->MaxWalkSpeed=(Running?600.f:240.f)*SpeedFactor;
+    // Buff rating points are absolute centimetres per second, shared by both modes.
+    Movement->MaxWalkSpeed=(Running?600.f:240.f)*SpeedFactor*(1.+State->MovementBuffFraction)+State->MovementBuffPoints;
     if(HasAuthority()) State->AdvanceStamina(Seconds,Running && Movement->IsMovingOnGround() && GetVelocity().SizeSquared2D()>1,Movement->IsFalling());
 }
 bool ACelestCharacter::CanJumpInternal_Implementation() const

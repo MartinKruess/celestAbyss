@@ -1,5 +1,6 @@
 #include "CelestSkillNodeWidget.h"
 #include "CelestUiStyle.h"
+#include "CelestSkillIcons.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -44,9 +45,7 @@ void UCelestSkillNodeWidget::NativeOnInitialized()
 void UCelestSkillNodeWidget::Configure(const FCelestSkillSummary& Skill,int32 CharacterLevel)
 {
     Number=Skill.Number; bCanDrag=Skill.bLearnedLevelKnown && Skill.LearnedLevel>0 && Skill.Type!=TEXT("passive");
-    // Art placeholders only: this does not classify the skill's damage or scaling.
-    const TCHAR* Path=Number%2?TEXT("/Game/UI/Icons/Skills/T_SkillPhysical.T_SkillPhysical"):TEXT("/Game/UI/Icons/Skills/T_SkillMagical.T_SkillMagical");
-    Icon->SetBrushFromTexture(LoadObject<UTexture2D>(nullptr,Path,nullptr,LOAD_NoWarn));
+    Icon->SetBrushFromTexture(CelestSkillIcon(Number));
     const bool LevelLocked=Skill.MinimumCharacterLevel>CharacterLevel;
     Icon->SetRenderOpacity(LevelLocked?.48f:1.f);
     RankLabel->SetText(FText::FromString(Skill.bLearnedLevelKnown?FString::Printf(TEXT("%d / %d"),Skill.LearnedLevel,Skill.MaximumLevel):FString::Printf(TEXT("0 / %d"),Skill.MaximumLevel)));

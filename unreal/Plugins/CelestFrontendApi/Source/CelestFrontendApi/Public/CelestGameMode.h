@@ -41,6 +41,9 @@ public:
     void MoveInventoryItem(ACelestPlayerController*,const FString& Id,int32 Slot,int32 Revision,bool bStorage=false);
     void SplitStack(ACelestPlayerController*,const FString& Id,bool bStorage,int32 Amount,int32 Slot,int32 Revision);
     void CompactStorage(ACelestPlayerController*);
+    void UseSkillQuestCube(ACelestPlayerController*,class ACelestSkillQuestCube*);
+    void RespawnPlayer(ACelestPlayerController*);
+    void SaveLifecycle(ACelestPlayerController*);
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestLifecycleTest;

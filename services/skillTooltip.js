@@ -214,7 +214,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
       if(!numeric(s[key]))continue;
       const damage=s.type==='skill'&&['patk','matk'].includes(key)&&Boolean(s.damageType);
       const name=damage?(key==='patk'?'Physischer Grundschaden':'Magischer Grundschaden'):label;
-      const unit=key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
+      const unit=key==='movementSpeed'&&s.nr===191?' cm/s':key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
       put('stat.'+key,name,damage?Math.floor(s[key]):s[key]*(s.statBonusUnits?.[key]==='fraction'?100:1),unit,!damage&&key!=='health');
     }
     for(const cost of s.resourceCosts??[]) {

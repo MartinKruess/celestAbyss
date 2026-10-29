@@ -16,6 +16,9 @@ public:
     virtual void OnRep_PlayerState() override;
     UFUNCTION(Server, Reliable) void ServerSubmitAdmission(const FString& Ticket);
     UFUNCTION(Server, Reliable) void ServerSaveAndLeave(bool bLogout, bool bQuit);
+    UFUNCTION(Server,Reliable) void ServerRequestRespawn();
+    bool IsDead() const;
+    void UpdateDeathScreen();
     UFUNCTION(Client, Reliable) void ClientEnteredGame();
     UFUNCTION(Client, Reliable) void ClientAdmissionFailed(const FString& Message);
     UFUNCTION(Client, Reliable) void ClientSaveFinished(bool bSuccess, bool bLogout, const FString& Message);
@@ -41,6 +44,7 @@ public:
     UFUNCTION(Server,Reliable) void ServerMoveItem(const FString& Id,int32 Slot,int32 Revision,bool bStorage);
     UFUNCTION(Server,Reliable) void ServerSplitStack(const FString& Id,bool bStorage,int32 Amount,int32 Slot,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerCompactStorage();
+    UFUNCTION(Server,Reliable) void ServerUseSkillQuestCube(class ACelestSkillQuestCube* Cube);
     void RequestSplitStack(const FString& Id,bool bStorage,int32 Slot);
     void CloseQuantity();
     UFUNCTION(Client,Reliable) void ClientOpenStorage();
@@ -73,6 +77,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMouseControl();
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PrintCharacterData();
 private:
+    bool bDeathInputLocked=false;
+    UPROPERTY(Transient) TObjectPtr<class UCelestDeathScreen> DeathScreen;
+    UPROPERTY(Transient) TObjectPtr<class ACameraActor> DeathCamera;
     bool bServerSessionEnded = false;
     bool bAdmissionConfirmed=false,bEntryCompletionSent=false;
     void TryCompleteAdmission();

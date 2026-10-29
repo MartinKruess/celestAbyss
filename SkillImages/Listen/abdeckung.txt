@@ -1,0 +1,18 @@
+SKILLBILD ABDECKUNG
+
+Katalog: 261 Skills
+Fest ausgewählt: 90 (34.48 %)
+Ohne ausgewähltes Bild: 171
+Davon mit benannter neuer Vorlage: 4
+
+Bilder: 90 ausgewählt, 1 vorläufig zugeordnet, 5 zur Stilprüfung/Überarbeitung, 15 Alternativen, 22 ungeklärt.
+Pro Skill wird höchstens ein ausgewähltes Bild gezählt. Unsichere Kandidaten, Alternativen, alte Entwürfe und Bossreserven erhöhen die Abdeckung nicht.
+
+TYP | GESAMT | BELEGT | FEHLEND
+skill | 130 | 54 | 76
+selfBuff | 43 | 10 | 33
+buff | 15 | 4 | 11
+passive | 70 | 20 | 50
+movement | 3 | 2 | 1
+
+85 ausgewählte Icons im eigentlichen Unreal-Projekt installiert und nativ geladen. Skill Tree und Aktionsleiste verwenden dieselbe Zuordnung nach Skillnummer. Noch kein sichtbarer PIE-Durchgang.

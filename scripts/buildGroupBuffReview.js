@@ -18,4 +18,5 @@ for(const s of skills.filter(isGroupBuff)){
  md+=`| ${s.skillName_de} | ${owners.map(c=>c.name.split(' / ')[0]).join(', ')} | ${r.maxSkillLv} | ${bonuses.join(', ')}${s.nr===150?' (nur Begleiter, nicht direkt Morrak)':''} | ${r.dur/60} Min. | ${fmt(r.castTimeSeconds)} s | ${fmt(r.mana)} |\n`;
 }
 md+='\nAurora-Segen gewährt ausschließlich die vier genannten Attribute und direkte MP-Regeneration; keine direkten Angriffs-/Abwehrboni. Macht des Wassers und Macht des Feuers erhöhen ausschließlich passenden Skillschaden, keinen allgemeinen Angriff und keine Auto-Attacks oder Beschwörungen. Mehrfachtreffer und periodische Treffer mit normalem Angriffsanteil profitieren je Treffer, reine feste Rest-DoTs unverändert. Wassers MP-Regeneration sowie Macht des Felsens, Macht des Geistes und Erweckung der Leidenschaft bleiben erhalten. Die ehemaligen separaten Heiler-Segen sind nicht zusätzlich zugeordnet. Reserve-Definitionen ohne aktuelle Klassenzuordnung werden nicht als zusätzliche aktive Gruppenbuffs aufgeführt.\n';
-await fs.writeFile('docs/balancing/group-buffs.md',md);console.log('Current assigned group-buff summary updated.');
+// Keep the calculation, but do not maintain another partial catalog beside all-skills.md.
+process.stdout.write(md);

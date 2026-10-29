@@ -1,6 +1,8 @@
 #include "CelestBreathingEditorLibrary.h"
 #include "CelestBreathing.h"
 #include "Animation/AnimBlueprint.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
 #if WITH_EDITOR
 #include "Animation/AnimBlueprintGeneratedClass.h"
 #include "AnimGraphNode_LinkedInputPose.h"
@@ -12,6 +14,16 @@
 #include "Kismet2/BlueprintEditorUtils.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #endif
+
+void UCelestBreathingEditorLibrary::PreviewAnimationPose(USkeletalMeshComponent* Mesh,UAnimSequence* Animation,float Seconds)
+{
+#if WITH_EDITOR
+    if(!IsValid(Mesh)||!IsValid(Animation)||!FMath::IsFinite(Seconds))return;
+    Mesh->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+    Mesh->SetAnimation(Animation);Mesh->SetPosition(FMath::Clamp(Seconds,0.f,Animation->GetPlayLength()),false);
+    Mesh->TickAnimation(0.f,false);Mesh->RefreshBoneTransforms();Mesh->MarkRenderTransformDirty();Mesh->MarkRenderDynamicDataDirty();
+#endif
+}
 
 UAnimBlueprint* UCelestBreathingEditorLibrary::CreateBreathingLayer(USkeleton* Skeleton)
 {

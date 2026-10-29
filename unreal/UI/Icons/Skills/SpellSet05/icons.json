@@ -1,0 +1,99 @@
+{
+  "sourceSha256": "08E435929BD54CF4063E6C22AF385EB4DFC92610AFF21BA3F59F05CA00E1953E",
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "icons": [
+    {
+      "height": 481,
+      "width": 494,
+      "file": "vakuumimpuls-118.png",
+      "y": 8,
+      "x": 10,
+      "number": 118,
+      "sha256": "2F0FC5AA97B7EE024743133392E3064CB62B3A7427D60ECB5D2D2D95FF60C4B1",
+      "name": "Vakuumimpuls",
+      "paddingX": 9,
+      "status": "assigned",
+      "position": 1,
+      "paddingY": 15
+    },
+    {
+      "sha256": "B036BCDBE9D1652C349F726806014DE5D45C94C4003EE83411F433D0FD5D9D55",
+      "x": 520,
+      "name": "Zorn des Henkers",
+      "width": 496,
+      "height": 481,
+      "y": 8,
+      "file": "zorn-des-henkers-234.png",
+      "position": 2,
+      "number": 234,
+      "status": "assigned",
+      "paddingX": 8,
+      "paddingY": 15,
+      "userLabel": "Ruf des Henkers"
+    },
+    {
+      "height": 481,
+      "width": 495,
+      "file": "meteoritenschauer-235.png",
+      "y": 8,
+      "x": 1032,
+      "number": 235,
+      "sha256": "691D71B0F0CEE2B4252D11AD11FC3315E941568104D60BC648AFE25696ECE10F",
+      "name": "Meteoritenschauer",
+      "paddingX": 8,
+      "status": "assigned",
+      "position": 3,
+      "paddingY": 15
+    },
+    {
+      "sha256": "2175DE9C93F0267F0447D44E6990F4FBBEE140D3A03436A683569BDD50E23465",
+      "x": 10,
+      "name": "Offen: Himmlisches Schwert",
+      "width": 494,
+      "height": 503,
+      "y": 505,
+      "file": "Unassigned/himmlisches-schwert.png",
+      "position": 4,
+      "number": null,
+      "status": "unassigned",
+      "paddingX": 9,
+      "candidates": [
+        "Nutzerbezeichnung: Himmlisches oder Heiliges Schwert; Katalogzuordnung noch offen"
+      ],
+      "paddingY": 4
+    },
+    {
+      "height": 503,
+      "width": 496,
+      "file": "himmelsbrecher-212.png",
+      "y": 505,
+      "x": 520,
+      "number": 212,
+      "sha256": "1ED312F744CB44242A51CC87303D899DBEC1F2FF9CF3E0FBAAF0C57A094379F5",
+      "name": "Himmelsbrecher",
+      "paddingX": 8,
+      "status": "assigned",
+      "position": 5,
+      "paddingY": 4
+    },
+    {
+      "sha256": "9CBD20B21850DCC66805F92CBAABA9DE054499279D4CD811B509B7DAE266C9F3",
+      "x": 1032,
+      "name": "Offen: Göttliche Nova",
+      "width": 495,
+      "height": 503,
+      "y": 505,
+      "file": "Unassigned/goettliche-nova.png",
+      "position": 6,
+      "number": null,
+      "status": "unassigned",
+      "paddingX": 8,
+      "candidates": [
+        "Göttliche Nova (217)"
+      ],
+      "paddingY": 4
+    }
+  ],
+  "outputSize": 512,
+  "source": "Source/spell-icons-source.png"
+}

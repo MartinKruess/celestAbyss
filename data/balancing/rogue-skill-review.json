@@ -829,8 +829,7 @@
         "furtherSkillLevelsStatus": "pending",
         "classOverrides": {
           "villian": 6
-        },
-        "minimumCharacterLevel": 6
+        }
       },
       "skillPointCosts": {
         "firstLevel": 5,
@@ -2720,7 +2719,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2893,7 +2892,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3054,7 +3053,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3086,7 +3085,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3109,7 +3108,7 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
       "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
       "dmgType": "passive",
       "maxSkillLv": 2,
@@ -3135,7 +3134,7 @@
         ]
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3173,7 +3172,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3267,7 +3266,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3360,7 +3359,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3437,7 +3436,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -3469,7 +3468,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3591,7 +3590,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4150,8 +4149,8 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Gruppenbuff: Laufgeschwindigkeitspunkte je Stufe 1 / 5,5 / 10. Das sind additive Rohpunkte zum Tempo, kein garantierter prozentualer Laufgeschwindigkeitsgewinn. Die konkrete Laufgeschwindigkeitskurve ist noch offen. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe.",
-      "description_eng": "Group buff: movement-speed rating by level 1 / 5.5 / 10. Additive raw speed points, not a guaranteed percentage movement-speed increase. The movement-speed curve remains pending. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional level.",
+      "description_de": "Gruppenbuff: +1 / +5,5 / +10 Laufgeschwindigkeitspunkte je Skillstufe. Ein Punkt erhöht sowohl Gehen als auch Laufen additiv um 1 cm/s. Bei den Grundwerten 240/600 cm/s ergibt Stufe 3 somit 250/610 cm/s. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe. Erneutes Wirken erneuert die Dauer, ohne den Bonus zu stapeln.",
+      "description_eng": "Group buff: +1 / +5.5 / +10 movement-speed points by skill rank. Each point adds 1 cm/s to both walking and running. With base speeds of 240/600 cm/s, rank 3 gives 250/610 cm/s. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional rank. Recasting refreshes duration without stacking the bonus.",
       "dmgType": "buff",
       "dur": 600,
       "maxSkillLv": 3,
@@ -4256,7 +4255,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -4707,6 +4706,7 @@
       }
     }
   ],
-  "source": "Current database-exported skill catalog",
-  "equipment": "Original rank values; proposed strength changes not applied"
+  "source": "Generated from current data/skills.json; notes retained.",
+  "equipment": "Original rank values; proposed strength changes not applied",
+  "sourceCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3"
 }

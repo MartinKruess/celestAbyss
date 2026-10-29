@@ -6,6 +6,7 @@
 #include "CelestPlayerController.h"
 #include "CelestCharacterHudLayout.h"
 #include "CelestClassEmblems.h"
+#include "CelestBuffStrip.h"
 #include "Components/Image.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -36,6 +37,7 @@ void UCelestCharacterWidget::NativeOnInitialized()
         ReleaseSlateResources(true);
         WidgetTree = NewObject<UWidgetTree>(this, TEXT("CelestRuntimeHUDTree"));
         BuildCelestCharacterHud(WidgetTree);
+        SetVisibility(ESlateVisibility::SelfHitTestInvisible);
         Title = Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("Title")));
         HUDLevel=Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("HUDLevel")));
         ClassEmblem=Cast<UImage>(WidgetTree->FindWidget(TEXT("ClassEmblem")));
@@ -55,7 +57,7 @@ void UCelestCharacterWidget::NativeOnInitialized()
             if (MPText) MPText->SetFont(CelestUi::Font(11));
             if (XPText) XPText->SetVisibility(ESlateVisibility::Collapsed);
             if (XPBar) XPBar->SetVisibility(ESlateVisibility::Collapsed);
-            SetVisibility(ESlateVisibility::HitTestInvisible);
+            SetVisibility(ESlateVisibility::SelfHitTestInvisible);
         }
         return;
     }
@@ -182,6 +184,7 @@ void UCelestCharacterWidget::BindState(ACelestPlayerState* NewState)
 {
     if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle);
     State = NewState; ChangeHandle.Reset();
+    if(!Detailed())if(auto* Buffs=Cast<UCelestBuffStrip>(WidgetTree->FindWidget(TEXT("ActiveBuffStrip"))))Buffs->BindState(NewState);
     if (State.IsValid()) ChangeHandle = State->StatsChanged.AddUObject(this, &UCelestCharacterWidget::Refresh);
     Refresh();
 }

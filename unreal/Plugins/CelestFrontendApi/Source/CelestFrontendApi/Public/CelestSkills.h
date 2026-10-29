@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "CelestCharacterStats.h"
 #include "CelestSkills.generated.h"
 USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestLearnedSkill
@@ -33,6 +34,38 @@ struct FCelestProjectileRank
     UPROPERTY() double Mana=0;
     UPROPERTY() double CastSeconds=0;
     UPROPERTY() double CooldownSeconds=0;
+    UPROPERTY() TArray<int32> ArrowWaves;
+};
+USTRUCT()
+struct FCelestBuffDamageBonus
+{
+    GENERATED_BODY()
+    UPROPERTY() double Amount=0;
+    UPROPERTY() bool bPhysical=false;
+    UPROPERTY() bool bMagical=false;
+    UPROPERTY() TArray<int32> SkillNumbers;
+};
+USTRUCT()
+struct FCelestMovementBuffRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double MovementPoints=0;
+    UPROPERTY() double MovementFraction=0;
+    UPROPERTY() double Mana=0;
+    UPROPERTY() double CastSeconds=0;
+    UPROPERTY() double CooldownSeconds=0;
+    UPROPERTY() double DurationSeconds=0;
+    UPROPERTY() TArray<FCelestStatBonus> Bonuses;
+    UPROPERTY() TArray<FCelestBuffDamageBonus> DamageBonuses;
+};
+USTRUCT()
+struct FCelestActiveBuff
+{
+    GENERATED_BODY()
+    UPROPERTY() int32 Number=0;
+    UPROPERTY() int32 Level=0;
+    UPROPERTY() double RemainingSeconds=0;
+    UPROPERTY() double Until=0; // Runtime server clock; only RemainingSeconds is saved.
 };
 USTRUCT()
 struct FCelestSkillCooldown
@@ -54,6 +87,8 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY() TArray<FCelestSkillValueColumn> TooltipRows;
     UPROPERTY() TArray<FCelestPassiveStatColumn> PassiveStats;
     UPROPERTY() TArray<FCelestProjectileRank> ProjectileRanks;
+    UPROPERTY() TArray<FCelestMovementBuffRank> MovementBuffRanks;
+    UPROPERTY() FString BuffUnavailableReason;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MaximumLevel = 1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 MinimumCharacterLevel = -1;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Skills") int32 FirstPointCost = -1;

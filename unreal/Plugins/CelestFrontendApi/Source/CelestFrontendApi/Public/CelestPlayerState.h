@@ -21,8 +21,19 @@ public:
     bool SpendJumpStamina();
     void AdvanceStamina(double Seconds,bool Running,bool Airborne);
     FCelestStatsChanged StatsChanged;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged,BlueprintReadOnly,Category="Celest|Death") bool bDead=false;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) double DeathScreenAt=0;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) int64 DeathExperienceLost=0;
+    void EnterDeath();
+    bool ReviveAtCheckpoint();
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") TArray<FCelestSkillSummary> Skills;
     UPROPERTY(ReplicatedUsing=OnStatsChanged) TArray<FCelestSkillCooldown> SkillCooldowns;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) TArray<FCelestActiveBuff> ActiveBuffs;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) double MovementBuffPoints=0;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) double MovementBuffFraction=0;
+    double BuffSkillDamageBonus(int32 Number,bool bPhysical) const;
+    bool ActivateMovementBuff(int32 Number,int32 Level,double DurationSeconds,bool bApply=true);
+    void RefreshMovementBuffs();
     double SkillCooldownRemaining(int32 Number,double ServerNow) const
     {
         const auto* C=SkillCooldowns.FindByPredicate([=](const auto& V){return V.Number==Number;});
@@ -36,6 +47,7 @@ public:
     FCelestPlayState Snapshot() const;
     bool GrantExperience(int64 Amount);
     bool RefreshLearnedStats();
+    int32 CompleteTestSkillQuests();
     void RegenerateVitals();
     UFUNCTION(BlueprintPure, Category="Celest|Stats") bool IsHealthRegenerationPaused() const { return bHealthRegenerationPaused; }
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -52,6 +64,7 @@ private:
     TArray<FCelestSkillSummary> PendingSkills; // Server-only; hidden definitions never replicate.
     FTimerHandle RegenerationTimer;
     FTimerHandle HealthRecoveryTimer;
+    FTimerHandle BuffExpiryTimer;
     bool bHealthRegenerationPaused=false;
     void ResumeHealthRegeneration();
     double StaminaRecoveryDelay=0, StaminaNotifySeconds=0;

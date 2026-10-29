@@ -1,5 +1,6 @@
 #include "CelestPlayerController.h"
 #include "CelestCharacter.h"
+#include "CelestArrowProjectile.h"
 #include "CelestCreature.h"
 #include "CelestTargetWidget.h"
 #include "Engine/DamageEvents.h"
@@ -11,6 +12,7 @@
 #include "CelestGameMode.h"
 #include "CelestFrontendWidget.h"
 #include "CelestGameMenu.h"
+#include "CelestDeathScreen.h"
 #include "CelestCharacterWidget.h"
 #include "CelestSkillsWidget.h"
 #include "CelestToolbarWidget.h"
@@ -18,6 +20,7 @@
 #include "CelestStorageWidget.h"
 #include "CelestQuantityWidget.h"
 #include "CelestStorageAccess.h"
+#include "CelestSkillQuestCube.h"
 #include "CelestWorldPickup.h"
 #include "CelestPickupPromptWidget.h"
 #include "EngineUtils.h"
@@ -108,6 +111,7 @@ void ACelestPlayerController::PlayerTick(float Seconds)
 {
     Super::PlayerTick(Seconds);
     if (IsLocalController()) TryCompleteAdmission();
+    if(IsLocalController()){UpdateDeathScreen();if(IsDead())return;}
     if(!IsLocalController() || !GetPawn()) return;
     if(TargetHUD && TargetHUD->GetVisibility()!=ESlateVisibility::Collapsed && (!TrainingTarget.IsValid() || FVector::DistSquared(GetPawn()->GetActorLocation(),TrainingTarget->GetActorLocation())>FMath::Square(2500.))) SetTrainingTarget(nullptr);
     auto* Arm=GetPawn()->FindComponentByClass<USpringArmComponent>(); if(!Arm) return;
@@ -158,6 +162,19 @@ void ACelestPlayerController::InteractPickup()
     if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
     if (auto* Item=FindNearbyPickup()) ServerPickupItem(Item);
     else if(auto* Storage=FindNearbyStorage())ServerOpenStorage(Storage);
+    else if(GetPawn())
+    {
+        ACelestSkillQuestCube* Best=nullptr;double Distance=220.*220.;
+        for(TActorIterator<ACelestSkillQuestCube> It(GetWorld());It;++It)
+        {
+            const double D=FVector::DistSquared(GetPawn()->GetActorLocation(),It->GetActorLocation());
+            if(D>Distance)continue;
+            FHitResult Hit;FCollisionQueryParams Params;Params.AddIgnoredActor(GetPawn());
+            if(GetWorld()->LineTraceSingleByChannel(Hit,GetPawn()->GetActorLocation(),It->GetActorLocation(),ECC_Visibility,Params)&&Hit.GetActor()!=*It)continue;
+            Best=*It;Distance=D;
+        }
+        if(Best)ServerUseSkillQuestCube(Best);
+    }
 }
 bool ACelestPlayerController::RequestToolbarItem(const FString& Id, int32 Bar, int32 Index)
 {
@@ -236,7 +253,7 @@ void ACelestPlayerController::ToggleMenu()
     CloseInventoryWindows();
     if (GameMenu->IsInViewport() && Flow->GetStep() != ECelestFrontendStep::Saving)
     { GameMenu->RemoveFromParent(); }
-    else { GameMenu->AddToViewport(); }
+    else { GameMenu->AddToViewport(IsDead()?200:0); }
     ApplyGameInputMode();
 }
 void ACelestPlayerController::OnRep_PlayerState()
@@ -267,6 +284,7 @@ void ACelestPlayerController::BindCharacterWidgets()
 }
 void ACelestPlayerController::ToggleCharacterStats()
 {
+    if(IsDead())return;
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!bEnteredGame || !Flow || Flow->GetStep() != ECelestFrontendStep::Playing) return;
     if (!CharacterWindow)
@@ -284,6 +302,7 @@ void ACelestPlayerController::ToggleCharacterStats()
 }
 void ACelestPlayerController::ToggleSkills()
 {
+    if(IsDead())return;
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!bEnteredGame || !Flow || Flow->GetStep() != ECelestFrontendStep::Playing) return;
     if (!SkillsWindow) SkillsWindow = CreateWidget<UCelestSkillsWidget>(this);
@@ -297,6 +316,7 @@ void ACelestPlayerController::ToggleSkills()
 }
 void ACelestPlayerController::ToggleInventory()
 {
+    if(IsDead())return;
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!bEnteredGame || !Flow || Flow->GetStep() != ECelestFrontendStep::Playing) return;
     if (!InventoryWindow) InventoryWindow = CreateWidget<UCelestInventoryWidget>(this);
@@ -313,6 +333,14 @@ void ACelestPlayerController::ToggleMouseControl()
 }
 void ACelestPlayerController::ApplyGameInputMode()
 {
+    if(IsDead())
+    {
+        bShowMouseCursor=true;FInputModeGameAndUI Mode;
+        Mode.SetHideCursorDuringCapture(false);Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+        if(GameMenu&&GameMenu->IsInViewport())Mode.SetWidgetToFocus(GameMenu->TakeWidget());
+        else if(DeathScreen)Mode.SetWidgetToFocus(DeathScreen->TakeWidget());
+        SetInputMode(Mode);return;
+    }
     UUserWidget* Window = nullptr;
     if (QuantityWindow && QuantityWindow->IsInViewport()) Window = QuantityWindow;
     else if (GameMenu && GameMenu->IsInViewport()) Window = GameMenu;
@@ -384,7 +412,7 @@ void ACelestPlayerController::EndToolbarDrag()
 
 bool ACelestPlayerController::IsTrainingInputAllowed() const
 {
-    return bEnteredGame && GetPawn() && !(GameMenu && GameMenu->IsInViewport())
+    return !IsDead() && bEnteredGame && GetPawn() && !(GameMenu && GameMenu->IsInViewport())
         && !(CharacterWindow && CharacterWindow->IsInViewport()) && !(SkillsWindow && SkillsWindow->IsInViewport())
         && !(InventoryWindow && InventoryWindow->IsInViewport()) && !(StorageWindow && StorageWindow->IsInViewport()) && !(QuantityWindow && QuantityWindow->IsInViewport());
 }
@@ -454,7 +482,7 @@ void ACelestPlayerController::TrainingSingleAttack()
     if(auto* Target=ResolveTrainingTarget())
     {
         const auto* State=GetPlayerState<ACelestPlayerState>();
-        if(State && CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))
+        if(State && (CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)||CelestArrow::IsClass(State->Character.ClassKey)))
         { if(auto* Caster=Cast<ACelestCharacter>(GetPawn())) Caster->CastUnarmedMagic(Target); }
         else ServerTrainingAttack(Target,false);
     }

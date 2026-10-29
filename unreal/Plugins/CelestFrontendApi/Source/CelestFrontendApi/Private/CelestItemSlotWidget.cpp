@@ -1,4 +1,5 @@
 #include "CelestItemSlotWidget.h"
+#include "CelestSkillIcons.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestSkillTooltipWidget.h"
@@ -55,7 +56,9 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
     const double Remaining=Skill?State->SkillCooldownRemaining(SkillNumber,Now):0.;
     const auto* Cooldown=Skill?State->SkillCooldowns.FindByPredicate([this](const auto& C){return C.Number==SkillNumber;}):nullptr;
     const auto* Rank=Skill&&Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->ProjectileRanks[Skill->LearnedLevel-1]:nullptr;
-    const bool bManaMissing=Rank&&(!State->Mana.bReady||State->Mana.Current<Rank->Mana);
+    const auto* BuffRank=Skill&&Skill->MovementBuffRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->MovementBuffRanks[Skill->LearnedLevel-1]:nullptr;
+    const double RequiredMana=Rank?Rank->Mana:BuffRank?BuffRank->Mana:0.;
+    const bool bManaMissing=(Rank||BuffRank)&&(!State->Mana.bReady||State->Mana.Current<RequiredMana);
     SkillIcon->SetRenderOpacity((Remaining>0||bManaMissing)? .35f:1.f);
     CooldownShade->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     CooldownProgress->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
@@ -82,8 +85,7 @@ void UCelestItemSlotWidget::Refresh()
     Label->SetText(FText::FromString(Item&&ItemDef?FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount):TEXT("")));
     if (SkillNumber>0)
     {
-        const TCHAR* Path=SkillNumber%2?TEXT("/Game/UI/Icons/Skills/T_SkillPhysical.T_SkillPhysical"):TEXT("/Game/UI/Icons/Skills/T_SkillMagical.T_SkillMagical");
-        SkillIcon->SetBrushFromTexture(LoadObject<UTexture2D>(nullptr,Path,nullptr,LOAD_NoWarn));
+        SkillIcon->SetBrushFromTexture(CelestSkillIcon(SkillNumber));
     }
     SkillIcon->SetVisibility(SkillNumber>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     RefreshSkillCooldown();

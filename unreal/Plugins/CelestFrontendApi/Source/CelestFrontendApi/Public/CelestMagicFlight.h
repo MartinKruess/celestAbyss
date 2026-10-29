@@ -1,10 +1,11 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "CelestCombatRange.h"
 
 namespace CelestMagic
 {
     constexpr double FlightSpeed=1100.;
-    constexpr double AttackRange=1000.;
+    constexpr double AttackRange=CelestCombatRange::Magic;
     constexpr double AutoAttacksPerSecond=1.1;
     constexpr double SkillRecoverySeconds=.5;
     constexpr double OrbDiameterCm=6.;
@@ -35,7 +36,7 @@ namespace CelestMagic
         bool bEnabled=false;
         double NextStart=0,SkillUntil=0;
         bool CanStart(double Now) const { return Now>=NextStart && Now>=SkillUntil; }
-        void Started(double Now) { NextStart=Now+1./AutoAttacksPerSecond; }
+        void Started(double Now,double Interval=1./AutoAttacksPerSecond) { NextStart=Now+Interval; }
         void SkillStarted(double Now,double Duration)
         { SkillUntil=Now+FMath::Max(0.,Duration)+SkillRecoverySeconds; }
     };

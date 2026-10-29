@@ -240,7 +240,6 @@ setMd=setMd.replace('# Rang-6-Rüstungssets – Morgenblüte und Dämmerblüte',
   .replace('Vier benannte Sets mit jeweils fünf Teilen.',`${definition.armorSets.length} benannte Sets beziehungsweise Arbeitsentwürfe mit jeweils fünf Rüstungsteilen und einem Umhang. Der Luminet trägt die Morgenblüten-Linie; für den Heiler ist das Numara-Set noch ein Arbeitsentwurf. Die Umhangwerte sind noch offen; die bestehende Abwehrverteilung gilt weiterhin nur für die fünf Rüstungsteile.`);
 await fs.writeFile('docs/balancing/r6-armor-sets.md',setMd);
 if(databaseVerified)await fs.writeFile('docs/balancing/r6-armor-sets.md',setMd.replace('Lokale Definitionen, noch keine Datenbank-Items.','Alle Teile, Umhänge und Setzuordnungen sind in MongoDB gespeichert und geprüft.'));
-await fs.writeFile('docs/balancing/r6-flower-armor-sets.md','# Rang-6-Rüstungssets\n\nDie aktuelle Übersicht enthält auch Schwarzstahl: [Rang-6-Rüstungssets](r6-armor-sets.md).\n');
 // Preserve the weapon section of the older R6 overview verbatim.
 const oldMd=await fs.readFile('docs/balancing/r6-equipment.md','utf8');
 const weaponSection=oldMd.slice(oldMd.indexOf('## Waffen'));

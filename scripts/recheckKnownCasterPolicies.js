@@ -5,7 +5,7 @@ import {simulateClass} from '../services/timedDamageSimulation.js';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const path='data/balancing/all-class-ten-minute-party-buff-final.json';
 const report=await read(path),comparison=await read('data/balancing/class-comparison-level60.json'),skills=await read('data/skills.json'),model=await read('data/balancing/attribute-model.json');
-const known=[...(await read('data/balancing/energy-strike-five-versus-ten-scenario.json')).results.find(r=>r.energyStrikeLevel===5).classes.filter(c=>['healer','druid'].includes(c.key)),...(await read('data/balancing/luminet-paired-spells-scenario.json')).classes,...(await read('data/balancing/single-intelligence-mages-damage-comparison.json')).classes.filter(c=>c.key==='ritualist')];
+const known=[...(await read('data/balancing/energy-strike-five-versus-ten-scenario.json')).results.find(r=>r.energyStrikeLevel===5).classes.filter(c=>['healer','druid'].includes(c.key)),...(await read('data/balancing/luminet-paired-spells-scenario.json')).classes,...(await read('data/balancing/caster-search-seeds.json')).classes.filter(c=>c.key==='ritualist')];
 const rotations=await read('data/balancing/all-class-damage-rotations.json');
 for(const candidate of known){
  const c=report.classes.find(c=>c.key===candidate.key),previous=c.skillsPreferred,p=candidate.skillsPreferred;

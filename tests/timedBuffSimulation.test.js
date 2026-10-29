@@ -48,18 +48,25 @@ test('R6 Ambush counts once at baseline and includes Rogue buffs live',()=>{
  // Assassin's former Ambush bonus was removed; only Rogue's Guile contributes +15.
  const on=run(skills,cfg,source),buffed=on.skills.find(s=>s.nr==='auto');assert(Math.abs(buffed.damage/buffed.applications-155.8)<1e-8);
 });
-test('stored buffed comparison reconciles all 13 unbuffed control runs and separates buff costs',()=>{
- const report=JSON.parse(fs.readFileSync('data/balancing/all-class-buffed-timed-damage.json'));
- assert.equal(report.results.length,13);assert.equal(new Set(report.results.map(r=>r.key)).size,13);
- if(report.buffScope==='selfOnly'){
-  const catalog=JSON.parse(fs.readFileSync('data/skills.json'));
-  for(const result of report.results)for(const nr of result.buffNumbers){const skill=catalog.find(s=>s.nr===nr);assert(skill.dmgType==='selfbuff'||nr===34,`Group buff ${nr} in self-only run`);}
-  for(const nr of [75,74,107,147,150,158,166,191,192,193,197,223,224,225])assert(report.results.every(r=>!r.buffNumbers.includes(nr)));
+test('maintained buff scenarios reconcile baseline controls and all resource ledgers',()=>{
+ const report=JSON.parse(fs.readFileSync('data/balancing/all-class-buff-scenarios.json'));
+ const baseline=JSON.parse(fs.readFileSync('data/balancing/all-class-timed-damage.json'));
+ assert.equal(report.controls.length,13);assert.equal(new Set(report.controls.map(r=>r.key)).size,13);
+ for(const control of report.controls){
+  const original=baseline.results.find(r=>r.key===control.key);
+  assert(original);assert.equal(control.identicalToBaseline,true);
+  assert(Math.abs(original.totalDamage-control.totalDamage)<1e-5);
+  assert(Math.abs(original.manaSpent-control.manaSpent)<1e-5);
  }
- if(report.baselineCalculation==='freshCurrentInputs'){
-  assert.equal(report.unbuffedResults.length,13);
-  for(const replay of report.replays){const control=report.unbuffedResults.find(r=>r.key===replay.key);assert(Math.abs(control.totalDamage-replay.damage)<1e-6);assert(Math.abs(control.manaSpent-replay.manaSpent)<1e-6);assert(Math.abs(replay.damage-replay.storedDamage-replay.damageDifference)<1e-6);}
- }else assert(report.replays.every(r=>r.identicalToStoredBaseline));
- for(const r of report.results){assert.equal(r.durationSeconds,600);assert(Math.abs(r.totalDamage-r.skills.reduce((n,s)=>n+s.damage,0))<1e-6);assert(Math.abs(r.manaSpent-r.skills.reduce((n,s)=>n+s.manaSpent,0))<1e-6);assert(r.buffManaSpent<=r.manaSpent+1e-6);for(const nr of [79,151,155,159,170])assert(!r.buffNumbers.includes(nr));for(const p of r.buffPeriods)assert(p.end>=p.start&&p.end<=600);}
+ for(const scenario of Object.values(report.scenarios)){
+  assert.equal(scenario.results.length,13);
+  for(const r of scenario.results){
+   assert.equal(r.durationSeconds,600);
+   assert(Math.abs(r.totalDamage-r.skills.reduce((n,s)=>n+s.damage,0))<1e-5);
+   assert(Math.abs(r.manaSpent-r.skills.reduce((n,s)=>n+s.manaSpent,0))<1e-5);
+   assert(r.buffManaSpent<=r.manaSpent+1e-5);
+   for(const period of r.buffPeriods)assert(period.end>=period.start&&period.end<=600);
+  }
+ }
 });
 

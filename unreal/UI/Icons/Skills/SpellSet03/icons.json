@@ -1,0 +1,92 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "sourceSha256": "F21B04C23F1A526803B6B2A8E8D26DE5FA87C6D7E01951BFB941FF0E751C80C5",
+  "icons": [
+    {
+      "x": 9,
+      "number": 256,
+      "width": 495,
+      "position": 1,
+      "paddingY": 15,
+      "name": "Felsensalve",
+      "sha256": "4F38BFCD5CBD3E52D87B80B9F281749458BB43C734B96ECB95818FB6FB1FEE8F",
+      "height": 482,
+      "paddingX": 8,
+      "file": "felsensalve-256.png",
+      "y": 7,
+      "status": "assigned"
+    },
+    {
+      "x": 520,
+      "number": 38,
+      "width": 496,
+      "position": 2,
+      "paddingY": 15,
+      "name": "Erdbeben",
+      "sha256": "8D199DD1290C403FAB4D4BCF96BE68E1F198442AF458AC723813BC615F9F834E",
+      "height": 482,
+      "paddingX": 8,
+      "file": "erdbeben-038.png",
+      "y": 7,
+      "status": "assigned"
+    },
+    {
+      "x": 1032,
+      "number": 39,
+      "width": 495,
+      "position": 3,
+      "paddingY": 15,
+      "name": "Erdbrecher",
+      "sha256": "26B152BA0F9A4B5BB46F1AA510DD538F3D417A1F55B1CC830A208D6FBB6C2CA4",
+      "height": 482,
+      "paddingX": 8,
+      "file": "erdbrecher-039.png",
+      "y": 7,
+      "status": "assigned"
+    },
+    {
+      "x": 9,
+      "number": 15,
+      "width": 495,
+      "position": 4,
+      "paddingY": 5,
+      "name": "Beben",
+      "sha256": "DE80B666F8C55DF5719A3C74FCCFD07183A25C9FAC8920E5B3871209E920656B",
+      "height": 502,
+      "paddingX": 8,
+      "file": "beben-015.png",
+      "y": 506,
+      "status": "assigned"
+    },
+    {
+      "x": 520,
+      "number": 62,
+      "width": 496,
+      "position": 5,
+      "paddingY": 5,
+      "name": "Infernal Zyklon",
+      "sha256": "A32F37745EA7915A9660ED7DCA0069C07DB6C9ABAE50002150C8017077653696",
+      "height": 502,
+      "paddingX": 8,
+      "file": "infernal-zyklon-062.png",
+      "y": 506,
+      "status": "assigned"
+    },
+    {
+      "x": 1032,
+      "number": 220,
+      "width": 495,
+      "position": 6,
+      "paddingY": 5,
+      "name": "Bannmagie",
+      "sha256": "8CDDE26BD7F5A1F487E4E8CF6D955CA7954B4EAAD24194F14762F222D026688C",
+      "height": 502,
+      "paddingX": 8,
+      "file": "bannmagie-220.png",
+      "y": 506,
+      "status": "assigned"
+    }
+  ],
+  "outputSize": 512,
+  "source": "Source/spell-icons-source.png"
+}

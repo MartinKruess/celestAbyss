@@ -16,6 +16,7 @@ import { emptyInventoryState, normalizeInventoryState } from './inventoryState.j
 import { trackService } from './pendingWork.js';
 import { publicBanReason } from '../security/accountBan.js';
 import { runtimeItemCatalog } from './runtimeItems.js';
+import { normalizeActiveBuffs } from './buffSkills.js';
 
 const id = value => typeof value === 'string' && /^[a-f\d]{24}$/i.test(value);
 const secret = value => typeof value === 'string' && /^[A-Za-z\d_-]{43}$/.test(value);
@@ -26,11 +27,35 @@ export const inactivePlay = () => ({ 'activePlay.closed': { $ne: false } });
 // Scalar gameplay fields and the bounded HUD profile. Inventories/skills stay in their own systems.
 export function normalizePlayState(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state)
-    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
+    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills', 'completedSkillQuests', 'activeBuffs','isDead','highestLevel','respawnPoint'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
+  const lifecycle = {};
+  if ('highestLevel' in state) {
+    if (!Number.isSafeInteger(state.highestLevel) || state.highestLevel < state.level || state.highestLevel > 2147483647) throw characterError('INVALID_SAVE_STATE',400);
+    lifecycle.highestLevel=state.highestLevel;
+  }
+  if ('isDead' in state) {
+    if (typeof state.isDead !== 'boolean' || !('currentHealth' in state) || (state.isDead ? state.currentHealth!==0 || (state.activeBuffs?.length??0)>0 : state.currentHealth<=0)) throw characterError('INVALID_SAVE_STATE',400);
+    lifecycle.isDead=state.isDead;
+  }
+  if ('respawnPoint' in state) {
+    if (!Array.isArray(state.respawnPoint) || state.respawnPoint.length!==3 || state.respawnPoint.some(n=>typeof n!=='number'||!Number.isFinite(n)||Math.abs(n)>1e8)) throw characterError('INVALID_SAVE_STATE',400);
+    lifecycle.respawnPoint=[...state.respawnPoint];
+  }
   const hud = 'hudProfile' in state ? { hudProfile: normalizeHudProfile(state.hudProfile) } : {};
   const inventory = 'inventoryState' in state ? { inventoryState: normalizeInventoryState(state.inventoryState) } : {};
   const ranks = 'learnedSkills' in state ? { learnedSkills: normalizeLearnedSkills(state.learnedSkills) } : {};
+  const buffs = 'activeBuffs' in state ? { activeBuffs: normalizeActiveBuffs(state.activeBuffs,ranks.learnedSkills) } : {};
   const toolbar = 'toolbarSkills' in state ? { toolbarSkills: normalizeToolbarSkills(state.toolbarSkills, ranks.learnedSkills, inventory.inventoryState) } : {};
+  const quests = {};
+  if ('completedSkillQuests' in state) {
+    const value = state.completedSkillQuests;
+    if (!Array.isArray(value) || value.length > 2 || new Set(value).size !== value.length
+      || value.some(q => !['foundation', 'specialization'].includes(q))
+      || (value.includes('foundation') && (state.highestLevel??state.level) < 10)
+      || (value.includes('specialization') && ((state.highestLevel??state.level) < 40 || !value.includes('foundation'))))
+      throw characterError('INVALID_SKILL_QUESTS', 400);
+    quests.completedSkillQuests = [...value].sort();
+  }
   const vitals = {};
   if ('currentHealth' in state) {
     for (const key of ['currentHealth', 'currentMana']) {
@@ -45,7 +70,7 @@ export function normalizePlayState(state) {
   if (!Array.isArray(state.position) || state.position.length !== 3
     || state.position.some(n => typeof n !== 'number' || !Number.isFinite(n) || Math.abs(n) > 1e8)) throw characterError('INVALID_SAVE_STATE', 400);
   return { level: state.level, experience: state.experience, skillpoints: state.skillpoints,
-    moral: state.moral, position: state.position.join(','), ...vitals, ...hud, ...inventory, ...ranks, ...toolbar };
+    moral: state.moral, position: state.position.join(','), ...vitals, ...hud, ...inventory, ...ranks, ...toolbar, ...quests, ...buffs, ...lifecycle };
 }
 
 export function createPlayService({ tickets = PlayTicketModel, characters = CharDataModel, users = UserDataModel,

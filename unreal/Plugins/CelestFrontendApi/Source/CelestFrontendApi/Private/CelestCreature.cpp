@@ -1,4 +1,5 @@
 #include "CelestCreature.h"
+#include "CelestArrowProjectile.h"
 #include "Net/UnrealNetwork.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -7,6 +8,7 @@
 #include "DrawDebugHelpers.h"
 #include "CelestGameMode.h"
 #include "CelestPlayerController.h"
+#include "TimerManager.h"
 
 ACelestCreature::ACelestCreature()
 {
@@ -40,6 +42,15 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent&, AController
         // Fence death before invoking variant/reward code, including reentrant damage callbacks.
         Health = 0; bDead = true; SetCanBeDamaged(false);
         Defeated(EventInstigator, Causer);
+        bSelected=false;
+        if(bRespawnEnabled)
+        {
+            const float Delay=FMath::IsFinite(RespawnSeconds)?FMath::Max(1.f,RespawnSeconds):30.f;
+            const float Corpse=FMath::IsFinite(CorpseSeconds)?FMath::Clamp(CorpseSeconds,0.f,Delay):5.f;
+            if(Corpse<=0)DespawnCorpse();
+            else GetWorldTimerManager().SetTimer(CorpseTimer,this,&ACelestCreature::DespawnCorpse,Corpse,false);
+            GetWorldTimerManager().SetTimer(RespawnTimer,this,&ACelestCreature::RespawnCreature,Delay,false);
+        }
     }
     RefreshCreature();ForceNetUpdate();
     return static_cast<float>(Applied);
@@ -54,6 +65,7 @@ void ACelestCreature::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestCreature, Health);
     DOREPLIFETIME(ACelestCreature, bDead);
+    DOREPLIFETIME(ACelestCreature,bCorpseHidden);
     DOREPLIFETIME(ACelestCreature, MaxHealth);
     DOREPLIFETIME(ACelestCreature, Level);
     DOREPLIFETIME(ACelestCreature, TargetNumber);
@@ -63,6 +75,7 @@ void ACelestCreature::SetTargetNumber(int32 Number){if(HasAuthority()){TargetNum
 void ACelestCreature::RefreshCreature()
 {
     SetActorEnableCollision(!bDead);
+    SetActorHiddenInGame(bCorpseHidden);
     if(CreatureLabel)
     {CreatureLabel->SetText(FText::FromString(FString::Printf(TEXT("%sTestkreatur %d · Level %d\n%.0f / %.0f HP%s"),bSelected?TEXT("> "):TEXT(""),TargetNumber,Level,Health,MaxHealth,bDead?TEXT(" · tot"):TEXT(""))));CreatureLabel->SetTextRenderColor(bDead?FColor::Silver:FColor(230,140,90));}
     Changed.Broadcast();
@@ -74,4 +87,25 @@ void ACelestCreature::Tick(float Seconds)
     {FVector Camera;FRotator Rotation;PC->GetPlayerViewPoint(Camera,Rotation);CreatureLabel->SetWorldRotation((Camera-CreatureLabel->GetComponentLocation()).Rotation());}
     if(bSelected&&!bDead)DrawDebugCircle(GetWorld(),GetActorLocation()-FVector(0,0,45),75,32,FColor::Yellow,false,-1,0,2,FVector(1,0,0),FVector(0,1,0),false);
 }
-void ACelestCreature::BeginPlay(){Super::BeginPlay();RefreshCreature();if(GetNetMode()==NM_DedicatedServer)SetActorTickEnabled(false);}
+void ACelestCreature::BeginPlay(){Super::BeginPlay();HomeTransform=GetActorTransform();RefreshCreature();if(GetNetMode()==NM_DedicatedServer)SetActorTickEnabled(false);}
+void ACelestCreature::RespawnCreature()
+{
+    if(!HasAuthority()||!bDead||!bRespawnEnabled)return;
+    RemoveEmbeddedArrows();
+    GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);
+    SetActorTransform(HomeTransform,false,nullptr,ETeleportType::TeleportPhysics);
+    Health=MaxHealth;bDead=false;bCorpseHidden=false;bSelected=false;SetCanBeDamaged(true);RefreshCreature();ForceNetUpdate();
+}
+void ACelestCreature::EndPlay(const EEndPlayReason::Type Reason)
+{RemoveEmbeddedArrows();GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);Super::EndPlay(Reason);}
+void ACelestCreature::RemoveEmbeddedArrows()
+{
+    if(!HasAuthority())return;
+    TArray<AActor*> Attached;GetAttachedActors(Attached,true,true);
+    for(auto* Actor:Attached)if(auto* Arrow=Cast<ACelestArrowProjectile>(Actor))Arrow->Destroy();
+}
+void ACelestCreature::DespawnCorpse()
+{
+    if(!HasAuthority()||!bDead)return;
+    RemoveEmbeddedArrows();bCorpseHidden=true;RefreshCreature();ForceNetUpdate();
+}

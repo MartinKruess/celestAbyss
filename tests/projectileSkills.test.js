@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildProjectileRanks} from '../services/projectileSkills.js';
 import {defaultHudProfile,normalizeHudProfile} from '../services/hudProfile.js';
+import catalog from '../data/skills.json' with {type:'json'};
 
 test('projectile transport resolves rank and class overrides without tooltip parsing',()=>{
  const skill={nr:36,type:'skill',maxSkillLv:2,matk:25,mana:6,cd:2.6,castTimeSeconds:.15,
@@ -17,4 +18,17 @@ test('new hotbars start unlocked and retain an explicitly saved lock',()=>{
  assert.equal(defaultHudProfile().fastSettings.toolbar.isLocked,false);
  const saved=defaultHudProfile();saved.fastSettings.toolbar.isLocked=true;
  assert.equal(normalizeHudProfile(saved).fastSettings.toolbar.isLocked,true);
+});
+
+test('six hunter shots resolve physical rank values and Salve wave counts only for hunter',()=>{
+ for(const nr of [37,51,86,88,97,121]){
+  const skill=catalog.find(s=>s.nr===nr),ranks=buildProjectileRanks(skill,'hunter');
+  assert.equal(ranks.length,skill.maxSkillLv);
+  assert.equal(ranks[0].baseDamage,skill.patk);
+  for(const rank of ranks){assert.ok(rank.mana>=0&&rank.castSeconds>=0&&rank.cooldownSeconds>0);assert.ok(rank.arrowWaves.length>0);}
+  assert.deepEqual(buildProjectileRanks(skill,'summoner'),[]);
+ }
+ const waves=buildProjectileRanks(catalog.find(s=>s.nr===88),'hunter').map(r=>r.arrowWaves);
+ assert.deepEqual(waves,[[3],[3,3],[4,3],[4,4],[5,4,3]]);
+ for(const nr of [53,63])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
 });

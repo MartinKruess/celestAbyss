@@ -51,6 +51,20 @@ Stand: 27. Oktober 2026. Diese Beispiele betreffen die vorhandenen Mannequin-Pro
 - Nicht für jeden Skill erneut starre Atemframes verlangen. Profil/relative Phasen passend zur Belastung wählen; individuelle Anpassung nur, wenn die konkrete Bewegung sie braucht. Kleine Heilsprüche können mit ruhiger Atmung auskommen.
 - Root, Beine und Fußkontakte durch die Atemebene erhalten. Hand-IK-Marker in Eltern-vor-Kind-Reihenfolge synchronisieren, insbesondere `ik_hand_gun` vor den Hand-Kindmarkern. Doppelatmung vermeiden.
 
+## Kurzer physischer Eigenbuff (29. Oktober 2026)
+
+- Separate Standvariante `/Game/Combat/Animations/Prototypes/A_PhysicalBuffBrace_Draft`, ursprünglicher Sammelclip bleibt erhalten. Linker Fuß etwa 7 cm zurück, beide Füße je 3,5 cm nach außen, geringe Knie-/Hüftbeugung, Oberarme leicht hinaus, Unterarme leicht angehoben und zurück zum Idle. Nacheinander umsetzen mit Gewichtsausgleich, beide Füße nie gleichzeitig angehoben. Front/Seite/Draufsicht und Schrittphasen betrachtet; Nutzer akzeptiert den Arbeitsstand zur Integration, Feinabstimmung später.
+- Authoring 0,9 s, Runtime-Montage vorläufig auf 0,5 s skaliert, Flammenkosmetik 1,2 s. Effektdauer ist keine zusätzliche Angriffssperre. Waffenabhängige Griff-/Überschneidungsprüfung noch offen.
+- Farbzuordnung vom Nutzer ausdrücklich korrigiert: physischer Angriff rot, physische Verteidigung orange. Die blaue Flammenprobe ist keine Freigabe für Magiebuffs; magischer Angriff und magischer Schutz erhalten später eigene geplante Effekte.
+
+## Vorhandener Sterbeclip und eingefrorene Editorpose (29. Oktober 2026)
+
+- Für den ersten Todesablauf vorhandenen Quinn-kompatiblen `A_Herby_DieAnim` unverändert verwendet. Die geprüften kurzen `MM_Death_Front/Back/Right`-Clips zeigten im letzten Frame noch keine vergleichbar vollständige Liegepose. Auswahl ist eine Arbeitsfassung, keine neu ausgearbeitete Fallbewegung oder Waffenfreigabe.
+- Fallzwischenpose und Endpose aus Front, Seite und oben gerendert. Post-Process-Atmung für die Leiche unterdrücken und beim Wiederbeleben restaurieren.
+- Bei eingefrorenen Single-Node-Posen im unbeaufsichtigten Editor genügte `SetPosition` allein nicht: Screenshots zeigten weiter die Referenzpose. `PreviewAnimationPose` wertet explizit mit `TickAnimation(0,false)` und `RefreshBoneTransforms` aus und aktualisiert die Renderdaten. Immer das tatsächlich gerenderte Ergebnis prüfen, statt aus gesetzter Zeit auf die sichtbare Pose zu schließen.
+
 ## Noch nicht erprobte Bewegungsarten
+
+Importbefund vom 29. Oktober: 14 Mixamo-Downloads als separate Quinn-Kandidaten aufgenommen, Übersicht in `docs/animation-download-review-2026-10-29.md`. Enthaltene `Take 001`-Modellspur vom eigentlichen `mixamo.com`-Take unterscheiden. Unbegrenzte automatische Abtastung erzeugte teils 420/1.920 fps; Kandidaten mit expliziten 60 fps importieren. Gerenderte Zwischenposen und ausgewählte Seiten-/Draufsichten sind eine erste Sichtung, keine Freigabe für Waffen, Kontakte oder die Gameplaybewegung von Rollen/Überschlägen. Daraus noch keine neuen allgemeinen Fall-/Sprungregeln ableiten.
 
 Vorwärtsrolle, Salto, Sprung/Absprung und Landung später anhand eigener Referenzen und gemeinsamer Korrektur erarbeiten. Dabei zusätzliche Zusammenhänge wie Impuls, Schwerpunkt, Bodenkontakt und Landung untersuchen, statt stehende Casting-Parameter zu übertragen. Neue gesicherte Erkenntnisse anschließend hier ergänzen oder bei wachsendem Umfang in eine eigene, aus `SKILL.md` verlinkte Referenz auslagern.

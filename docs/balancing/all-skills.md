@@ -1,6 +1,6 @@
 # Alle Skills – vollständige Gesamtliste
 
-263 Skilldefinitionen aus dem aktuellen Datenbankexport vom 2026-10-24T02:21:03.984Z. Aktive Skills, Passive und Reserve-Skills sind enthalten. Klassenbezeichnungen entsprechen den gespeicherten Zuordnungen einschließlich Aufstiegsklassen; Lernbegrenzungen und Klassenspezialisierungen stehen im vollständigen Datensatz.
+261 Skilldefinitionen aus dem aktuellen Datenbankexport vom 2026-10-28T21:24:43.355Z. Aktive Skills, Passive und Reserve-Skills sind enthalten. Klassenbezeichnungen entsprechen den gespeicherten Zuordnungen einschließlich Aufstiegsklassen; Lernbegrenzungen und Klassenspezialisierungen stehen im vollständigen Datensatz.
 
 Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert. Einheiten, Auslöser, abgeleitete Boni und Bedingungen sind in der Beschreibung und im vollständigen Datensatz angegeben. Unvollständige Definitionen werden unverändert dargestellt.
 
@@ -19,21 +19,21 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 11 | [Aufgeladener Schlag](#skill-11) | skill | 15 | Butcher, Destroyer |
 | 12 | [Aufladung](#skill-12) | selfBuff | 1 | Butcher, Destroyer |
 | 13 | [Ausbruch der Wut](#skill-13) | skill | 5 | Gladiator, Berserker |
-| 14 | [Ausweichrolle](#skill-14) | buff | 2 | Hunter, Archer, Abenteuer |
+| 14 | [Ausweichrolle](#skill-14) | movement | 2 | Hunter, Archer, Abenteuer |
 | 15 | [Beben](#skill-15) | skill | 20 | Shamane, High Elves |
 | 16 | [Wasserfesseln](#skill-16) | skill | 10 | Herbalist, Witcher |
 | 17 | [Blutklinge](#skill-17) | skill | 10 | Villian, Shadowwarrior |
 | 18 | [Bogenschießtraining](#skill-18) | passive | 10 | Archer, Hunter |
-| 19 | [Brecher der Deckung](#skill-19) | skill | 10 | Knife, Templar |
+| 19 | [Brecher der Deckung](#skill-19) | skill | 10 | Knight, Templar |
 | 20 | [Brecher des Lichts](#skill-20) | skill | 10 | Villian, Shadowwarrior |
-| 21 | [Dash](#skill-21) | buff | 10 | Summoner, Soulseeker, Abenteuer |
+| 21 | [Dash](#skill-21) | movement | 10 | Summoner, Soulseeker, Abenteuer |
 | 22 | [Dolchtraining](#skill-22) | passive | 10 | Villian, Shadowwarrior |
-| 23 | [Donnernde Lanze](#skill-23) | skill | 15 | Knife, Templar |
+| 23 | [Donnernde Lanze](#skill-23) | skill | 15 | Knight, Templar |
 | 24 | [Doppelschuss](#skill-24) | skill | 10 | Summoner, Soulseeker |
-| 25 | [Doppelsprung](#skill-25) | buff | 10 | Hunter, Archer, Abenteuer |
+| 25 | [Doppelsprung](#skill-25) | movement | 10 | Hunter, Archer, Abenteuer |
 | 26 | [Dual Axttraining](#skill-26) | passive | 10 | Gladiator, Berserker |
 | 27 | [Dunkler Schlag](#skill-27) | skill | 20 | Villian, Shadowwarrior |
-| 28 | [Eiserner Schild](#skill-28) | passive | 10 | Knife, Templar |
+| 28 | [Eiserner Schild](#skill-28) | passive | 10 | Knight, Templar |
 | 29 | [Eislanze](#skill-29) | skill | 10 | Herbalist, Witcher, Druide, Alchemist, Healer, Priest, Luminet, Lightmage |
 | 30 | [Eisranken](#skill-30) | skill | 10 | Druide, Alchemist, Healer, Priest |
 | 31 | [Elektrisches Feld](#skill-31) | skill | 10 | Herbalist, Witcher |
@@ -45,12 +45,12 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 37 | [Entzugspfeil](#skill-37) | skill | 10 | Hunter, Archer |
 | 38 | [Erdbeben](#skill-38) | skill | 10 | Shamane, High Elves, Butcher, Destroyer |
 | 39 | [Erdbrecher](#skill-39) | skill | 10 | Butcher, Destroyer |
-| 40 | [Erlösendes Feld](#skill-40) | skill | 10 | Knife, Templar |
+| 40 | [Erlösendes Feld](#skill-40) | skill | 10 | Knight, Templar |
 | 41 | [Erste Hilfe](#skill-41) | skill | 10 | Luminet, Lightmage, Abenteuer |
-| 42 | [Erwachen](#skill-42) | passive | 10 | Knife, Templar |
+| 42 | [Erwachen](#skill-42) | passive | 10 | Knight, Templar |
 | 43 | [Erweiterung der Sinne](#skill-43) | passive | 10 | Archer, Hunter, Summoner, Soulseeker, Villian, Shadowwarrior |
 | 44 | [Erweiterung des Geistes](#skill-44) | passive | 10 | Herbalist, Witcher, Ritualist, Bloodmage, Druide, Alchemist, Healer, Priest, Shamane, High Elves, Luminet, Lightmage |
-| 45 | [Erweiterung des Körpers](#skill-45) | passive | 10 | Knife, Templar, Gladiator, Berserker, Abenteuer, Butcher, Destroyer |
+| 45 | [Erweiterung des Körpers](#skill-45) | passive | 10 | Knight, Templar, Gladiator, Berserker, Abenteuer, Butcher, Destroyer |
 | 46 | [Ewiges Eis](#skill-46) | skill | 15 | Herbalist, Witcher |
 | 47 | [Explosionspfeil](#skill-47) | skill | 10 | Summoner, Soulseeker |
 | 48 | [Feuer der Verdammten](#skill-48) | skill | 5 | Ritualist, Bloodmage |
@@ -60,11 +60,11 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 52 | [Glück des Narrens](#skill-52) | passive | 5 | Gladiator, Berserker |
 | 53 | [Gebundener Schuss](#skill-53) | skill | 10 | Hunter, Archer |
 | 54 | [Gefrierbrand](#skill-54) | passive | 10 | Healer, Priest |
-| 55 | [Brecher des Geistes](#skill-55) | skill | 10 | Knife, Templar |
+| 55 | [Brecher des Geistes](#skill-55) | skill | 10 | Knight, Templar |
 | 56 | [Geladener Nebel](#skill-56) | skill | 15 | Herbalist, Witcher |
 | 57 | [Gezielter Blitz](#skill-57) | skill | 10 | Herbalist, Witcher |
 | 58 | [Kuss der Aurora](#skill-58) | skill | 6 | Healer, Priest |
-| 59 | [Göttlicher Schutz](#skill-59) | skill | 1 | Knife, Templar |
+| 59 | [Göttlicher Schutz](#skill-59) | skill | 1 | Knight, Templar |
 | 60 | [Hoffnungsschimmer](#skill-60) | passive | 10 | Healer, Priest, Luminet, Lightmage |
 | 61 | [Holzspalter](#skill-61) | skill | 20 | Gladiator, Berserker |
 | 62 | [Infernal Zyklon](#skill-62) | skill | 5 | Shamane, High Elves |
@@ -80,14 +80,14 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 72 | [Lebenssauger](#skill-72) | skill | 10 | Bloodmage, Ritualist |
 | 73 | [Lucky Strike](#skill-73) | passive | 5 |  |
 | 74 | [Festigung des Glaubens](#skill-74) | selfBuff | 10 | Luminet, Lightmage |
-| 75 | [Verstärkung des Körpers](#skill-75) | buff | 10 | Knife, Templar, Gladiator, Berserker, Abenteuer |
+| 75 | [Verstärkung des Körpers](#skill-75) | buff | 10 | Knight, Templar, Gladiator, Berserker, Abenteuer |
 | 76 | [Infernaler Kreuzschlag](#skill-76) | skill | 15 | Shamane, High Elves |
-| 77 | [Mächtiger Hieb](#skill-77) | skill | 10 | Gladiator, Berserker, Knife, Templar, Butcher, Destroyer |
+| 77 | [Mächtiger Hieb](#skill-77) | skill | 10 | Gladiator, Berserker, Knight, Templar, Butcher, Destroyer |
 | 78 | [Göttliche Heilung](#skill-78) | skill | 10 | Healer, Priest |
 | 79 | [Mentale Erweiterung](#skill-79) | selfBuff | 10 |  |
 | 80 | [Beweglichkeit](#skill-80) | selfBuff | 10 | Summoner, Soulseeker, Villian, Shadowwarrior |
 | 81 | [Naturgewalt](#skill-81) | passive | 1 | Herbalist, Witcher |
-| 82 | [Schutz Aura](#skill-82) | selfBuff | 10 | Knife, Templar |
+| 82 | [Schutz Aura](#skill-82) | selfBuff | 10 | Knight, Templar |
 | 83 | [Opfergabe](#skill-83) | passive | 10 | Bloodmage, Ritualist |
 | 84 | [Lähmung](#skill-84) | passive | 10 | Herbalist, Witcher |
 | 85 | [Pforte der Verbannung](#skill-85) | skill | 10 |  |
@@ -98,28 +98,28 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 90 | [Schattendolch](#skill-90) | skill | 15 | Villian, Shadowwarrior |
 | 91 | [Schattenfalle](#skill-91) | skill | 10 | Villian, Shadowwarrior |
 | 92 | [Schattenschlag](#skill-92) | skill | 10 | Villian, Shadowwarrior |
-| 93 | [Schildangriffstraining](#skill-93) | passive | 5 | Knife, Templar |
-| 94 | [Schildstoß](#skill-94) | skill | 20 | Knife, Templar |
-| 95 | [Schildsturm](#skill-95) | skill | 20 | Knife, Templar |
+| 93 | [Schildangriffstraining](#skill-93) | passive | 5 | Knight, Templar |
+| 94 | [Schildstoß](#skill-94) | skill | 20 | Knight, Templar |
+| 95 | [Schildsturm](#skill-95) | skill | 20 | Knight, Templar |
 | 96 | [Schmetterschlag](#skill-96) | skill | 10 | Butcher, Destroyer, Gladiator, Berserker |
 | 97 | [Schockschuss](#skill-97) | skill | 10 | Archer, Hunter |
 | 98 | [Schockwelle der Regeneration](#skill-98) | skill | 10 | Butcher, Destroyer |
 | 99 | [Schrei der Unterwelt](#skill-99) | skill | 6 | Bloodmage, Ritualist |
 | 100 | [Schwäche des Fleisches](#skill-100) | skill | 20 | Bloodmage, Ritualist |
 | 101 | [Schwerter des Lichtes](#skill-101) | skill | 10 | Healer, Priest, Luminet, Lightmage |
-| 102 | [Schwerttraining](#skill-102) | passive | 5 | Knife, Templar |
+| 102 | [Schwerttraining](#skill-102) | passive | 5 | Knight, Templar |
 | 103 | [Seelenfessel](#skill-103) | skill | 20 | Bloodmage, Ritualist |
 | 104 | [Seelenqual](#skill-104) | skill | 10 | Bloodmage, Ritualist |
 | 105 | [Seelenernte](#skill-105) | skill | 5 | Bloodmage, Ritualist |
 | 106 | [Sprungschlag](#skill-106) | skill | 10 | Gladiator, Berserker, Abenteuer, Shamane, High Elves |
-| 107 | [Stählerne Rüstung](#skill-107) | buff | 1 | Templar, Knife |
+| 107 | [Stählerne Rüstung](#skill-107) | buff | 1 | Templar, Knight |
 | 108 | [Strahlendes Aurafeld](#skill-108) | skill | 10 | Healer, Priest |
 | 109 | [Sturm der Wut](#skill-109) | skill | 10 | Gladiator, Berserker |
 | 110 | [Sturm des Feuers](#skill-110) | skill | 10 | Bloodmage, Ritualist |
 | 111 | [Sturmklinge](#skill-111) | skill | 10 | Villian, Shadowwarrior |
 | 112 | [Tobender Sturm](#skill-112) | skill | 10 | Herbalist, Witcher |
 | 113 | [Tödlicher Tanz](#skill-113) | skill | 10 | Villian, Shadowwarrior |
-| 114 | [Überlebenswille](#skill-114) | passive | 5 | Knife, Templar, Gladiator, Berserker, Abenteuer |
+| 114 | [Überlebenswille](#skill-114) | passive | 5 | Knight, Templar, Gladiator, Berserker, Abenteuer |
 | 115 | [Überschallklinge](#skill-115) | skill | 10 | Villian, Shadowwarrior |
 | 116 | [Unerschöpfliche Hoffnung](#skill-116) | passive | 10 | Luminet, Lightmage |
 | 117 | [Urteil des Himmels](#skill-117) | skill | 5 | Luminet, Lightmage |
@@ -138,18 +138,18 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 130 | [Zielschuss](#skill-130) | skill | 15 |  |
 | 131 | [Zweihändiges Axttraining](#skill-131) | passive | 10 | Butcher, Destroyer |
 | 132 | [Zweihändiges Streitkolbentraining](#skill-132) | passive | 10 | Druide, Alchemist |
-| 133 | [Tamen](#skill-133) | skill | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 134 | [Bindung](#skill-134) | passive | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 135 | [Kontrolle](#skill-135) | passive | 2 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 136 | [Beschwören](#skill-136) | skill | 1 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualiost, Shamane, High Elves, Villian, Shadowwarrior |
-| 137 | [Zurückrufen](#skill-137) | skill | 1 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 138 | [Zucht](#skill-138) | passive | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 139 | [Ausdauertraining](#skill-139) | passive | 20 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
-| 140 | [Standhaft](#skill-140) | passive | 10 | Butcher, Destroyer, Knife, Templar, Gladiator, Berserker |
-| 141 | [Eiserner Wille](#skill-141) | passive | 10 | Knife, Templar |
+| 133 | [Tamen](#skill-133) | skill | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 134 | [Bindung](#skill-134) | passive | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 135 | [Kontrolle](#skill-135) | passive | 2 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 136 | [Beschwören](#skill-136) | skill | 1 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualiost, Shamane, High Elves, Villian, Shadowwarrior |
+| 137 | [Zurückrufen](#skill-137) | skill | 1 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 138 | [Zucht](#skill-138) | passive | 3 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 139 | [Ausdauertraining](#skill-139) | passive | 20 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 140 | [Standhaft](#skill-140) | passive | 10 | Butcher, Destroyer, Knight, Templar, Gladiator, Berserker |
+| 141 | [Eiserner Wille](#skill-141) | passive | 10 | Knight, Templar |
 | 142 | [Ausweichtraining](#skill-142) | passive | 10 | Archer, Hunter, Summoner, Soulseeker |
 | 143 | [Immunität](#skill-143) | passive | 10 | Healer, Priest |
-| 144 | [Rüstungstraining](#skill-144) | passive | 10 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 144 | [Rüstungstraining](#skill-144) | passive | 10 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
 | 145 | [Durchhalten](#skill-145) | passive | 10 | Gladiator, Berserker, Abenteuer |
 | 146 | [List des Schurken](#skill-146) | selfBuff | 10 | Villian, Shadowwarrior |
 | 147 | [Erweckung der Leidenschaft](#skill-147) | buff | 5 | Summoner, Soulseeker, Abenteuer |
@@ -163,9 +163,9 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 155 | [Sechster Sinn](#skill-155) | selfBuff | 5 |  |
 | 156 | [Waldläufer](#skill-156) | selfBuff | 1 | Archer, Hunter |
 | 157 | [Pfeil der Vorfahren](#skill-157) | selfBuff | 10 | Archer, Hunter |
-| 158 | [Provozieren](#skill-158) | selfBuff | 2 | Gladiator, Berserker, Knife, Templar |
+| 158 | [Provozieren](#skill-158) | selfBuff | 2 | Gladiator, Berserker, Knight, Templar |
 | 159 | [Kritische Schläge](#skill-159) | selfBuff | 5 |  |
-| 160 | [Stolz des Kriegers](#skill-160) | selfBuff | 10 | Knife, Templar, Ritter, Tempelritter |
+| 160 | [Stolz des Kriegers](#skill-160) | selfBuff | 10 | Knight, Templar, Ritter, Tempelritter |
 | 161 | [Energie der Wut](#skill-161) | selfBuff | 10 | Gladiator, Berserker |
 | 162 | [Innere Kraft](#skill-162) | selfBuff | 15 | Gladiator, Berserker |
 | 163 | [Volles Potential](#skill-163) | selfBuff | 3 | Gladiator, Berserker |
@@ -176,7 +176,7 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 168 | [Widerliches Gebräu](#skill-168) | selfBuff | 10 |  |
 | 169 | [Innere Unruhe](#skill-169) | selfBuff | 10 | Herbalist, Witcher |
 | 170 | [Energie des Lebens](#skill-170) | selfBuff | 10 |  |
-| 171 | [Aktive Deckung](#skill-171) | selfBuff | 10 | Knife, Templar |
+| 171 | [Aktive Deckung](#skill-171) | selfBuff | 10 | Knight, Templar |
 | 172 | [Kampfinstinkt](#skill-172) | selfBuff | 10 | Butcher, Destroyer |
 | 173 | [Geist des Kriegers](#skill-173) | selfBuff | 10 | Butcher, Destroyer |
 | 174 | [Blutrausch](#skill-174) | selfBuff | 10 | Butcher, Destroyer |
@@ -203,10 +203,8 @@ Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert
 | 195 | [Lichtwaffe](#skill-195) | buff | 10 |  |
 | 196 | [Strahlende Rüstung](#skill-196) | buff | 10 |  |
 | 197 | [Aurora-Segen](#skill-197) | buff | 10 | Healer, Priest |
-| 198 | [Segen der Mentalität](#skill-198) | buff | 10 |  |
-| 199 | [Segen der Verteidigung](#skill-199) | buff | 10 |  |
 | 200 | [Mana Umwandlung](#skill-200) | skill | 10 |  |
-| 201 | [Waffentraining](#skill-201) | passive | 20 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
+| 201 | [Waffentraining](#skill-201) | passive | 20 | Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior |
 | 202 | [Verbrennen](#skill-202) | skill | 5 | Shamane, High Elves |
 | 203 | [Kanalisierung](#skill-203) | passive | 10 | Druide, Alchemist |
 | 204 | [Katalysator Rein](#skill-204) | skill | 5 | Druide, Alchemist |
@@ -894,6 +892,11 @@ Dauerhafter Attributanteil: je gelernter Stufe +2,5 Intelligenz, +0,5 Willenskra
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 30,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -944,12 +947,16 @@ Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 
   "charClass": [
     "Witcher",
     "Herbalist",
-    "Knife",
+    "Knight",
     "Templar",
     "Archer",
     "Hunter",
     "Gladiator",
-    "Berserker"
+    "Berserker",
+    "Adventurer",
+    "Adventure",
+    "Abenteuer",
+    "Scout"
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
@@ -2557,7 +2564,7 @@ Entfesselt bei mindestens 55 Wutpunkten einen einmaligen physischen Angriff und 
 
 ## 14: Ausweichrolle
 
-**Typ:** buff · **Stufen:** 2
+**Typ:** movement · **Stufen:** 2
 
 **Zuordnung:** Hunter, Archer, Abenteuer
 
@@ -2683,7 +2690,7 @@ Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner ma
   "classificationVersion": 1,
   "effectKind": "movement",
   "target": "self",
-  "type": "buff",
+  "type": "movement",
   "learningRequirements": {
     "minimumCharacterLevel": 8,
     "status": "defined",
@@ -3521,7 +3528,7 @@ Permanentes Bogenschießtraining mit zehn Stufen. Auf Stufe 1 +2 Geschicklichkei
 
 **Typ:** skill · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Trifft den Gegner mit einem Schildangriff und senkt seine physische Verteidigung für zunächst 15 Sekunden um 1 Prozent. Physischer Skill-Grundschaden 97 auf Stufe 1, +46 je weiterer Stufe, maximal 511 auf Stufe 10. Mana-Kosten 24 auf Stufe 1, +12 je weiterer Stufe, maximal 132 auf Stufe 10. Castzeit 0,1 Sekunden, Cooldown 36 Sekunden auf Stufe 1 und 27 Sekunden auf Stufe 10. Die Dauer der Verteidigungssenkung steigt um 1 Sekunde je weiterer Stufe auf 24 Sekunden; ihre Stärke bleibt bei 1 Prozent. Bei Anwendung werden zusätzlich einmalig 500 feste Aggropunkte gegen das Ziel erzeugt, nach dem schadensbezogenen Aggro-Multiplikator; dieser feste Bonus wird nicht erneut multipliziert. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -3548,7 +3555,7 @@ Trifft den Gegner mit einem Schildangriff und senkt seine physische Verteidigung
   "category": "active",
   "cd": 36,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -3921,7 +3928,7 @@ Führt zwei schnelle physische Angriffe aus. Der Grundschaden je Treffer steigt 
 
 ## 21: Dash
 
-**Typ:** buff · **Stufen:** 10
+**Typ:** movement · **Stufen:** 10
 
 **Zuordnung:** Summoner, Soulseeker, Abenteuer
 
@@ -4168,7 +4175,7 @@ Rutsche schnell in eine Richtung. Mit höheren Skillstufen sinken Ausdauerkosten
   "classificationVersion": 1,
   "effectKind": "movement",
   "target": "self",
-  "type": "buff",
+  "type": "movement",
   "learningRequirements": {
     "minimumCharacterLevel": 8,
     "status": "defined",
@@ -4349,7 +4356,7 @@ Permanentes Dolchtraining mit zehn Stufen. Spiegelt die Attributverteilung des D
 
 **Typ:** skill · **Stufen:** 15
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Erschafft eine Aura um dein Schwert oder deinen Streitkolben und stürmt zum Gegner vor, um ihn einmalig zu treffen. Physischer Skill-Grundschaden 280 auf Stufe 1, +194 je weiterer Stufe, maximal 2996 auf Stufe 15. Mana-Kosten 70 auf Stufe 1, +49 je weiterer Stufe, maximal 756 auf Stufe 15. Die Ansturmzeit hängt vom Abstand zum Gegner ab und liegt vorläufig zwischen 0,1 und 3 Sekunden. Keine anhaltende Schadenswirkung. Cooldown 37 Sekunden auf Stufe 1 und 37 Sekunden auf Stufe 15. Eine zusätzliche feste Castzeit sowie Reichweite und genaue Distanz-Zeit-Berechnung sind noch nicht festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -4381,7 +4388,7 @@ Erschafft eine Aura um dein Schwert oder deinen Streitkolben und stürmt zum Geg
   "category": "active",
   "cd": 37,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -4674,7 +4681,7 @@ Schießt zwei Pfeile schnell hintereinander auf ein Ziel. Jeder Treffer verursac
 
 ## 25: Doppelsprung
 
-**Typ:** buff · **Stufen:** 10
+**Typ:** movement · **Stufen:** 10
 
 **Zuordnung:** Hunter, Archer, Abenteuer
 
@@ -4841,7 +4848,7 @@ Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreic
   "classificationVersion": 1,
   "effectKind": "movement",
   "target": "self",
-  "type": "buff",
+  "type": "movement",
   "learningRequirements": {
     "minimumCharacterLevel": 8,
     "status": "defined",
@@ -5304,7 +5311,7 @@ Greift unmittelbar aus den Schatten an und verursacht einmalig physischen Schade
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Dauerhafter Attributanteil: je gelernter Stufe +0,5 Vitalität; auf Stufe 10 insgesamt +5 Vitalität. Dieser Anteil gilt ständig, unabhängig von zusätzlichen Auslöseeffekten. Zusätzlich je Stufe +1 M-Abwehr und +1 Blockpunkt, maximal +10 jeweils. Block ist ein Punktewert, keine Prozentchance.
 
@@ -5331,7 +5338,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +0,5 Vitalität; auf Stufe 10 ins
   "block": 1,
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -6174,6 +6181,11 @@ Erzeugt ein kreisförmiges elektrisches Feld auf dem Boden. Vorläufig werden di
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 10,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -6328,22 +6340,27 @@ Permanenter passiver Skill mit automatischem Kampfeffekt. Jeder dritte eigene An
   "classificationVersion": 1,
   "type": "passive",
   "skillPointCosts": {
-    "firstLevel": 10,
+    "firstLevel": 13,
     "rankCosts": [
-      10,
-      14,
+      13,
       19,
-      23,
-      28,
-      32,
+      25,
+      31,
       37,
-      41,
-      46,
-      50
+      43,
+      49,
+      55,
+      61,
+      67
     ],
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 60,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -7857,7 +7874,7 @@ Bricht den Boden auf und schleudert nahe Gegner zurück. Mächtiger einmaliger p
 
 **Typ:** skill · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Erschafft ein heiliges Feld, das deine Aggro auf Gegner erhöht. Beim Setzen trifft es betroffene Gegner einmal physisch: einmaliger Treffer. Physischer Skill-Grundschaden 187 auf Stufe 1, +120 je weiterer Stufe, maximal 1267 auf Stufe 10. Kein zusätzlicher Schaden über Zeit. Bei Aktivierung erzeugt das Feld auf betroffene Gegner einmalig 5000 zusätzliche Aggro. Dieser feste Bonus wird nach dem schadensbezogenen Aggro-Multiplikator addiert und nicht erneut multipliziert. Gruppenmitglieder im Feld erhalten 15 zusätzlichen magischen Angriff auf Stufe 1, plus 2,5 je weiterer Stufe bis zu 37,5 auf Stufe 10. Dieser Gruppenbonus ist vom Initialtreffer getrennt. Gegner im Feld verlieren auf Stufe 1 2 Prozent physische und 1 Prozent magische Verteidigung. Beide Reduktionen steigen um 1 Prozentpunkt je weiterer Stufe auf 11 Prozent physische und 10 Prozent magische Verteidigung. Die Dauer steigt gleichmäßig von 25 auf 30 Sekunden. Der Cooldown 83 Sekunden auf Stufe 1 und 74 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe 10. Castzeit 0,4 Sekunden. Ein Zeitfenster für das allgemeine Aggro-System wird hier nicht festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -7884,7 +7901,7 @@ Erschafft ein heiliges Feld, das deine Aggro auf Gegner erhöht. Beim Setzen tri
   "category": "active",
   "cd": 83,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -8361,7 +8378,7 @@ Heilt dich nach einer Cast Time von 0,2 Sekunden sofort um 50 Lebenspunkte. Je w
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Ein eigener Angriff unter 30 Prozent Leben aktiviert Erwachen, sofern der Skill bereit ist. Reduziert erlittenen physischen und magischen Schaden für 30 Sekunden um 1 Prozent je gelerntem Skilllevel, bis zu 10 Prozent auf Stufe 10. Cooldown 120 Sekunden. Automatischer passiver Effekt ohne Aktivierungskosten oder Castzeit; Begleiterangriffe lösen ihn nicht aus.
 
@@ -8387,7 +8404,7 @@ Ein eigener Angriff unter 30 Prozent Leben aktiviert Erwachen, sofern der Skill 
   "skillName_eng": "Awakening",
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -8875,7 +8892,7 @@ Permanenter passiver Bonus mit zehn Stufen. Intelligenz, Willenskraft und Geschi
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar, Gladiator, Berserker, Abenteuer, Butcher, Destroyer
+**Zuordnung:** Knight, Templar, Gladiator, Berserker, Abenteuer, Butcher, Destroyer
 
 Permanenter passiver Bonus mit zehn Stufen. Stärke, Vitalität und Willenskraft erhalten jeweils folgende Boni auf Stufe 1 bis 10: 1 / 1,5 / 2 / 2,5 / 3 / 3,5 / 4 / 4,5 / 5 / 10. Alle bisherigen Attributboni sind auf jeder Stufe halbiert. Keine Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -8901,7 +8918,7 @@ Permanenter passiver Bonus mit zehn Stufen. Stärke, Vitalität und Willenskraft
   "skillName_eng": "Expansion of the Body",
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar",
     "Gladiator",
     "Berserker",
@@ -9342,6 +9359,11 @@ Eis fliegt aus mehreren Richtungen auf einen Gegner zu und verfolgt dessen Beweg
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 20,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -11027,7 +11049,7 @@ Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen 
 
 **Typ:** skill · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Ein mächtiger Schildstoß verursacht einmalig physischen Schaden. Physischer Skill-Grundschaden 81 auf Stufe 1, +45 je weiterer Stufe, maximal 486 auf Stufe 10. Senkt die magische Verteidigung des Gegners um zunächst 1 Prozent und je weiterer Stufe um 1 Prozentpunkt mehr, bis zu 10 Prozent. Die Effektdauer steigt wie bisher von 21 um 1 Sekunde je weiterer Stufe auf 30 Sekunden. Der Cooldown 27 Sekunden auf Stufe 1 und 18 Sekunden auf Stufe 10. Mana-Kosten 20 auf Stufe 1, +11 je weiterer Stufe, maximal 119 auf Stufe 10. Castzeit 0,1 Sekunden. Bei Anwendung werden zusätzlich einmalig 500 feste Aggropunkte gegen das Ziel erzeugt, nach dem schadensbezogenen Aggro-Multiplikator; dieser feste Bonus wird nicht erneut multipliziert. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -11054,7 +11076,7 @@ Ein mächtiger Schildstoß verursacht einmalig physischen Schaden. Physischer Sk
   "category": "active",
   "cd": 27,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -11509,6 +11531,11 @@ Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 j
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 37,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -11652,22 +11679,27 @@ Schleudert einen gezielten Blitzschlag auf einen Gegner und verursacht einmalig 
   "damageType": "magical",
   "type": "skill",
   "skillPointCosts": {
-    "firstLevel": 10,
+    "firstLevel": 13,
     "rankCosts": [
-      10,
-      14,
+      13,
       19,
-      23,
-      28,
-      32,
+      25,
+      31,
       37,
-      41,
-      46,
-      50
+      43,
+      49,
+      55,
+      61,
+      67
     ],
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 55,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -11916,7 +11948,7 @@ Nutzt die Macht Auroras, um ein einzelnes verbündetes Ziel einmalig zu heilen. 
 
 **Typ:** skill · **Stufen:** 1
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Aktiver Schutzskill mit einer einzigen lernbaren Stufe. Du rammst deinen Schild in den Boden und erschaffst vor dir ein schützendes Abbild des Schildes. Verbündete hinter dem Schild erleiden durch abgefangene Angriffe für 5 Sekunden 30 % weniger Schaden. Castzeit 0,5 Sekunden, Cooldown 77 Sekunden, Aktivierungskosten 215 Mana. Die frühere zweite Stufe entfällt; die Werte der bisherigen ersten Stufe bleiben erhalten.
 
@@ -11934,7 +11966,7 @@ Aktiver Schutzskill mit einer einzigen lernbaren Stufe. Du rammst deinen Schild 
   "category": "active",
   "cd": 77,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -14010,6 +14042,11 @@ Verursacht einmalig magischen Skill-Grundschaden von 398 auf Stufe 1, plus 143 j
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 27,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -14366,6 +14403,11 @@ Erwecke die Lebensessenz eines Verbündeten oder Begleiters und heile ihn auf Sk
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 25,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -14884,7 +14926,7 @@ Selbstbuff des Lumineten. Gewährt je Skillstufe 3 Intelligenz und senkt währen
 
 **Typ:** buff · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar, Gladiator, Berserker, Abenteuer
+**Zuordnung:** Knight, Templar, Gladiator, Berserker, Abenteuer
 
 Gruppenbuff für dich, Gruppenmitglieder und Begleiter. Je Stufe +1 Stärke und +1 Vitalität, auf Stufe 10 jeweils +10. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 23 je weiterer Stufe.
 
@@ -14911,7 +14953,7 @@ Gruppenbuff für dich, Gruppenmitglieder und Begleiter. Je Stufe +1 Stärke und 
   "category": "active",
   "cd": 60,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar",
     "Gladiator",
     "Berserker",
@@ -15244,7 +15286,7 @@ Entzündet Flammen um deine beiden Einhand-Streitkolben und führt zwei aufeinan
 
 **Typ:** skill · **Stufen:** 10
 
-**Zuordnung:** Gladiator, Berserker, Knife, Templar, Butcher, Destroyer
+**Zuordnung:** Gladiator, Berserker, Knight, Templar, Butcher, Destroyer
 
 Trifft den Gegner nach 0,2 Sekunden Aufladen mit einem mächtigen Hieb. Der physische Skill-Grundschaden steigt gleichmäßig von 73 auf Stufe 1 auf 733 auf Stufe 10. Mana-Kosten 18 auf Stufe 1, +18 je weiterer Stufe, maximal 180 auf Stufe 10. Keine anhaltende Wirkungsdauer, bisheriger Cooldown 27 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -15273,7 +15315,7 @@ Trifft den Gegner nach 0,2 Sekunden Aufladen mit einem mächtigen Hieb. Der phys
   "charClass": [
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Butcher",
     "Destroyer"
@@ -16050,6 +16092,11 @@ Dauerhafter Attributanteil: je gelernter Stufe +5 Intelligenz, +5 Vitalität; au
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 42,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -16062,7 +16109,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +5 Intelligenz, +5 Vitalität; au
 
 **Typ:** selfBuff · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Eigenbuff, der physische und magische Verteidigung für 15 Sekunden auf Stufe 1 jeweils um 400 erhöht. Je weiterer Stufe kommen jeweils 100 hinzu, bis zu jeweils 1300 auf Stufe 10. Diese starke Verteidigungsskalierung wird in der abschließenden Klassen-Balancingrunde erneut geprüft. Castzeit fest 0,1 Sekunden., Cooldown 90 Sekunden. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
 
@@ -16089,7 +16136,7 @@ Eigenbuff, der physische und magische Verteidigung für 15 Sekunden auf Stufe 1 
   "category": "active",
   "cd": 90,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -16428,6 +16475,11 @@ Passiver automatischer Effekt. Jeder eigene elektrische Angriff prüft bei berei
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 42,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -17869,7 +17921,7 @@ Nur während der Tarnung einsetzbar. Verursacht einmalig physischen Grundschaden
 
 **Typ:** passive · **Stufen:** 5
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Verbessert dauerhaft deine Fertigkeiten im Kampf mit dem Schild. Stärke und Vita wurden gegenüber der bisherigen Fassung getauscht: Auf Stufe 1 +2 Stärke und +1 Vita. Je weiterer Stufe +1 Stärke und +0,5 Vita. Auf Stufe 5 insgesamt +6 Stärke und +3 Vita. Keine Aktivierungskosten, Castzeit, Cooldown oder begrenzte Wirkungsdauer.
 
@@ -17890,7 +17942,7 @@ Verbessert dauerhaft deine Fertigkeiten im Kampf mit dem Schild. Stärke und Vit
   "skillName_eng": "Shield Attack Training",
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -17979,7 +18031,7 @@ Verbessert dauerhaft deine Fertigkeiten im Kampf mit dem Schild. Stärke und Vit
 
 **Typ:** skill · **Stufen:** 20
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Stößt mit dem Schild gegen den Gegner und verursacht einmalig physischen Grundschaden von 137 auf Stufe 1, plus 47 je weiterer Stufe auf 1030 auf Stufe 20. Ab Skillstufe 20 löst ein erfolgreicher Treffer Verspotten für 2 Sekunden aus: Das getroffene Ziel muss unabhängig von seinem bisherigen Fokus den Ritter mit Auto-Attacks angreifen und kann währenddessen keine Skills einsetzen. Gilt gegen Monster und Spieler im PvP. Mana-Kosten 34 auf Stufe 1, +12 je weiterer Stufe, maximal 262 auf Stufe 20. Castzeit 0,1 Sekunden, vorläufige Animation 1 Sekunde, Cooldown 29 Sekunden auf Stufe 1 und 29 Sekunden auf Stufe 20. Keine anhaltende Schadenswirkung. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -18016,7 +18068,7 @@ Stößt mit dem Schild gegen den Gegner und verursacht einmalig physischen Grund
   "category": "active",
   "cd": 29,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -18161,7 +18213,7 @@ Stößt mit dem Schild gegen den Gegner und verursacht einmalig physischen Grund
 
 **Typ:** skill · **Stufen:** 20
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Stürmt mit dem Schild auf den Gegner zu und verursacht einmalig physischen Schaden. Physischer Skill-Grundschaden 272 auf Stufe 1, +65 je weiterer Stufe, maximal 1507 auf Stufe 20. Macht das Ziel zunächst 1 Sekunde benommen; die Effektdauer steigt wie bisher gleichmäßig auf 3 Sekunden auf Stufe 15 und bleibt auf Stufe 16 bis 20 bei 3 Sekunden. Mana-Kosten 68 auf Stufe 1, +16 je weiterer Stufe, maximal 372 auf Stufe 20. Castzeit 0,1 Sekunden, Cooldown 37 Sekunden. Keine anhaltende Schadenswirkung. Ansturmdistanz und genaue Einschränkungen durch Benommenheit werden später geprüft. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).
 
@@ -18198,7 +18250,7 @@ Stürmt mit dem Schild auf den Gegner zu und verursacht einmalig physischen Scha
   "category": "active",
   "cd": 37,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -19633,7 +19685,7 @@ Ein riesiges Schwert aus Licht spießt den anvisierten Gegner auf und verursacht
 
 **Typ:** passive · **Stufen:** 5
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Permanentes Schwerttraining des Ritters mit fünf Stufen. Stärke je Stufe 2/3/4/5/6. Vitalität ersetzt den bisherigen Geschickbonus unverändert im Verlauf: 1/1/1/1/2. Auf Stufe 5 insgesamt +6 Stärke und +2 Vitalität. Kein Geschickbonus. Keine Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -19654,7 +19706,7 @@ Permanentes Schwerttraining des Ritters mit fünf Stufen. Stärke je Stufe 2/3/4
   "skillName_eng": "Sword Training",
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -20672,7 +20724,7 @@ Springt senkrecht hoch und schlägt mit der Waffe auf den Boden. Trifft Gegner i
 
 **Typ:** buff · **Stufen:** 1
 
-**Zuordnung:** Templar, Knife
+**Zuordnung:** Templar, Knight
 
 Verstärkt verbündete Spieler in der Nähe um 80 physische und 60 magische Verteidigung. Eine lernbare Stufe. Dauer 30 Minuten, Cooldown 60 Sekunden, Castzeit 0,3 Sekunden. Mana-Kosten: 92.
 
@@ -20691,7 +20743,7 @@ Verstärkt verbündete Spieler in der Nähe um 80 physische und 60 magische Vert
   "cd": 60,
   "charClass": [
     "Templar",
-    "Knife"
+    "Knight"
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
@@ -21799,22 +21851,27 @@ Eine Gewitterwolke bedeckt einen kreisförmigen Bereich mit 16 Metern Durchmesse
   "damageType": "magical",
   "type": "skill",
   "skillPointCosts": {
-    "firstLevel": 10,
+    "firstLevel": 13,
     "rankCosts": [
-      10,
-      14,
+      13,
       19,
-      23,
-      28,
-      32,
+      25,
+      31,
       37,
-      41,
-      46,
-      50
+      43,
+      49,
+      55,
+      61,
+      67
     ],
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 65,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -22031,7 +22088,7 @@ Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Tr
 
 **Typ:** passive · **Stufen:** 5
 
-**Zuordnung:** Knife, Templar, Gladiator, Berserker, Abenteuer
+**Zuordnung:** Knight, Templar, Gladiator, Berserker, Abenteuer
 
 Eigene Angriffe können Überlebenswille auslösen, wenn der Skill bereit ist: unter 30 Prozent Leben mit 5 Prozent Chance, unter 20 Prozent mit 10 Prozent und unter 10 Prozent mit 30 Prozent. Es gilt nur die niedrigste passende Lebensschwelle. Der Buff erhöht für 12 Sekunden Stärke um 3 sowie physische und magische Verteidigung jeweils um 30. Je weiterer Skillstufe kommen 1 Stärke und jeweils 6 Verteidigung hinzu, bis zu 7 Stärke und jeweils 54 Verteidigung auf Level 5. Der Cooldown beträgt 30 Sekunden. Der Skill verändert weder Vitalität noch maximales Leben.
 
@@ -22053,7 +22110,7 @@ Eigene Angriffe können Überlebenswille auslösen, wenn der Skill bereit ist: u
   "category": "passive",
   "cd": 30,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar",
     "Gladiator",
     "Berserker",
@@ -23601,6 +23658,11 @@ Reduziert als passiver Bonus den Cooldown deiner Skills auf Skilllevel 1 um 5 Se
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 42,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -25223,7 +25285,7 @@ Verbessert dauerhaft deinen Umgang mit zweihändigen Streitkolben. Auf Skillleve
 
 **Typ:** skill · **Stufen:** 3
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.
 
@@ -25248,7 +25310,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -25421,7 +25483,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 
 **Typ:** passive · **Stufen:** 3
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweils 10 Stärke, Vitalität, Intelligenz und Willenskraft. Je weiterer Stufe kommen jeweils 5 hinzu, bis zu jeweils 20 auf Level 3. Der Spieler erhält diese Boni nicht. Normale Klassen können Level 1 lernen, der Abenteurer Level 3. Die zweite Spezialklasse ist noch festzulegen. Bindung hat keine Aktivierungskosten und keinen Cooldown.
 
@@ -25439,7 +25501,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -25600,7 +25662,7 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
     "extensionNeedsDefinition": []
   },
   "learningRequirements": {
-    "minimumCharacterLevel": 4,
+    "minimumCharacterLevel": 3,
     "status": "defined",
     "furtherSkillLevelsStatus": "pending"
   },
@@ -25632,9 +25694,9 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 
 **Typ:** passive · **Stufen:** 2
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
-Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.
+Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.
 
 <details>
 <summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
@@ -25650,7 +25712,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -25673,7 +25735,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
-  "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+  "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
   "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
   "dmgType": "passive",
   "maxSkillLv": 2,
@@ -25699,7 +25761,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
     ]
   },
   "learningRequirements": {
-    "minimumCharacterLevel": 4,
+    "minimumCharacterLevel": 3,
     "status": "defined",
     "furtherSkillLevelsStatus": "pending"
   },
@@ -25736,7 +25798,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 
 **Typ:** skill · **Stufen:** 1
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualiost, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualiost, Shamane, High Elves, Villian, Shadowwarrior
 
 Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und hat 5 Sekunden Cooldown. Es gibt keine anschließende Effektdauer.
 
@@ -25759,7 +25821,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -25852,7 +25914,7 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 
 **Typ:** skill · **Stufen:** 1
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Keine Cast Time oder anschließende Effektdauer.
 
@@ -25875,7 +25937,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -25968,7 +26030,7 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 
 **Typ:** passive · **Stufen:** 3
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält die gleichen Erfahrungspunkte wie du, zuzüglich 10 Prozent je gelerntem Skilllevel. Das entspricht 110 Prozent auf Level 1, 120 Prozent auf Level 2 und 130 Prozent auf Level 3. Permanent passiv ohne Kosten oder Cooldown. Normale Klassen können Level 1 lernen, der Abenteurer Level 3; die zweite Spezialklasse ist noch festzulegen.
 
@@ -25986,7 +26048,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -26063,7 +26125,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
     "extensionNeedsDefinition": []
   },
   "learningRequirements": {
-    "minimumCharacterLevel": 4,
+    "minimumCharacterLevel": 3,
     "status": "defined",
     "furtherSkillLevelsStatus": "pending"
   },
@@ -26095,7 +26157,7 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 
 **Typ:** passive · **Stufen:** 20
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skilllevel +1 Vitalität und +1 Willenskraft, auf Stufe 20 jeweils +20. Keine direkten Boni auf physische oder magische Verteidigung; die regulären Attributumrechnungen bleiben wirksam. Keine Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -26136,7 +26198,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -26258,7 +26320,7 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Butcher, Destroyer, Knife, Templar, Gladiator, Berserker
+**Zuordnung:** Butcher, Destroyer, Knight, Templar, Gladiator, Berserker
 
 Dauerhafter Attributanteil: je gelernter Stufe +1 Vitalität, +0,5 Willenskraft; auf Stufe 10 insgesamt +10 Vitalität, +5 Willenskraft. Dieser Anteil gilt ständig, unabhängig von zusätzlichen Auslöseeffekten. Keine Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -26286,7 +26348,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +1 Vitalität, +0,5 Willenskraft;
   "charClass": [
     "Butcher",
     "Destroyer",
-    "Knife",
+    "Knight",
     "Templar",
     "Gladiator",
     "Berserker"
@@ -26382,7 +26444,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +1 Vitalität, +0,5 Willenskraft;
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Dauerhafter Attributanteil: je gelernter Stufe +0,3 Stärke; auf Stufe 10 insgesamt +3 Stärke. Dieser Anteil gilt ständig, unabhängig von zusätzlichen Auslöseeffekten. Zusätzlich je Stufe +2 Blockpunkte, maximal +20. Je Stufe 1 % der aktuellen gesamten Vitalität als zusätzliche Stärke, maximal 10 %. Ausrüstung und aktive Vitalitätsboni zählen mit. Vitalität wird nicht abgezogen, intern keine Rundung.
 
@@ -26409,7 +26471,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +0,3 Stärke; auf Stufe 10 insges
   "block": 2,
   "category": "passive",
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -26818,7 +26880,7 @@ Dauerhafter Attributanteil: je gelernter Stufe +0,5 Intelligenz, +0,5 Willenskra
 
 **Typ:** passive · **Stufen:** 10
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter Stufe +3 physische und +6 magische Verteidigung, maximal +30 P-Abwehr und +60 M-Abwehr. Keine Vitalitätsboni, Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -26849,7 +26911,7 @@ Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter St
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -29227,7 +29289,7 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
 
 **Typ:** selfBuff · **Stufen:** 2
 
-**Zuordnung:** Gladiator, Berserker, Knife, Templar
+**Zuordnung:** Gladiator, Berserker, Knight, Templar
 
 Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stufe 1 lernen: Aggro aus verursachtem Schaden mal 2, laufende Kosten 25 Mana je Mana-Regenerationstick. Ritter/Templer können Stufe 2 lernen: Aggro aus verursachtem Schaden mal 3, laufende Kosten 45 Mana je Mana-Regenerationstick. Die bisherigen maximalen Wirkungen und laufenden Kosten bleiben erhalten; nur die Lernstufen wurden zusammengefasst. Fixe zusätzliche Aggro wird nicht mitmultipliziert. Keine feste Wirkungsdauer. Tickintervall vom Mana-Regenerationssystem; bei unzureichendem Mana vorläufig Abschalten. Umschalt-Cooldown 20 Sekunden, Castzeit 0 Sekunden.
 
@@ -29248,7 +29310,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
   "charClass": [
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -29298,7 +29360,7 @@ Aktivierbarer Toggle mit zwei lernbaren Stufen. Gladiator/Berserker können Stuf
     "classOverrides": {
       "Gladiator": 1,
       "Berserker": 1,
-      "Knife": 2,
+      "Knight": 2,
       "Templar": 2,
       "Ritter": 2,
       "Tempelritter": 2
@@ -29523,7 +29585,7 @@ Eigenbuff, der deinen Glückswert auf Stufe 1 um 1 erhöht. Je weiterer Stufe ko
 
 **Typ:** selfBuff · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar, Ritter, Tempelritter
+**Zuordnung:** Knight, Templar, Ritter, Tempelritter
 
 Selbstbuff. Gewährt je Skillstufe +1 Stärke und +1 Vitalität, bis zu jeweils +10 auf Stufe 10. Zusätzlich auf allen Stufen +35 P-Angriff und +35 M-Verteidigung. Dauer 300 Sekunden, Cooldown 60 Sekunden. Feste Castzeit 0,1 Sekunden. Aktivierungskosten 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 Mana auf Stufe 10 vor Vergünstigungen.
 
@@ -29550,7 +29612,7 @@ Selbstbuff. Gewährt je Skillstufe +1 Stärke und +1 Vitalität, bis zu jeweils 
   "category": "active",
   "cd": 60,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar",
     "Ritter",
     "Tempelritter"
@@ -30690,6 +30752,11 @@ Eigenbuff für 600 Sekunden. Physische und magische Verteidigung starten bei jew
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 17,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -31031,6 +31098,11 @@ Gruppenbuff: je Stufe +1 Intelligenz und +1 Willenskraft, auf Stufe 10 jeweils +
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 33,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -31217,6 +31289,11 @@ Eigenbuff gegen neue Vergiftungen. Wenn eine Vergiftung angewendet werden würde
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 15,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -31479,22 +31556,27 @@ Eigenbuff mit wechselndem magischem Schadensbonus. Für jede eigene magische Ski
   "target": "self",
   "type": "selfBuff",
   "skillPointCosts": {
-    "firstLevel": 10,
+    "firstLevel": 13,
     "rankCosts": [
-      10,
-      14,
+      13,
       19,
-      23,
-      28,
-      32,
+      25,
+      31,
       37,
-      41,
-      46,
-      50
+      43,
+      49,
+      55,
+      61,
+      67
     ],
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 60,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -31652,7 +31734,7 @@ Eigenbuff, der maximales Leben auf Stufe 1 direkt um 400 und zusätzlich Vitalit
 
 **Typ:** selfBuff · **Stufen:** 10
 
-**Zuordnung:** Knife, Templar
+**Zuordnung:** Knight, Templar
 
 Schneller Eigenbuff, der physische und magische Verteidigung auf Stufe 1 jeweils um 6 erhöht. Je weiterer Stufe kommen jeweils 3 hinzu, bis zu jeweils 33 auf Stufe 10. Gewährt auf allen Stufen zusätzlich 10 feste Blockpunkte, keine 10 Prozent. Castzeit fest 0,1 Sekunden. Bisherige Dauer 600 Sekunden und Cooldown 60 Sekunden. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
 
@@ -31680,7 +31762,7 @@ Schneller Eigenbuff, der physische und magische Verteidigung auf Stufe 1 jeweils
   "category": "active",
   "cd": 60,
   "charClass": [
-    "Knife",
+    "Knight",
     "Templar"
   ],
   "currentSkillLv": 0,
@@ -35158,7 +35240,7 @@ Aktiver Eigenbuff für 600 Sekunden mit zehn Stufen. Gewährt 0,8 Geschick je Sk
 
 **Zuordnung:** Villian, Shadowwarrior, Summoner, Soulseeker
 
-Gruppenbuff: Laufgeschwindigkeitspunkte je Stufe 1 / 5,5 / 10. Das sind additive Rohpunkte zum Tempo, kein garantierter prozentualer Laufgeschwindigkeitsgewinn. Die konkrete Laufgeschwindigkeitskurve ist noch offen. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe.
+Gruppenbuff: +1 / +5,5 / +10 Laufgeschwindigkeitspunkte je Skillstufe. Ein Punkt erhöht sowohl Gehen als auch Laufen additiv um 1 cm/s. Bei den Grundwerten 240/600 cm/s ergibt Stufe 3 somit 250/610 cm/s. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe. Erneutes Wirken erneuert die Dauer, ohne den Bonus zu stapeln.
 
 | Stufe | Mana | Cooldown | Dauer |
 | ---: | ---: | ---: | ---: |
@@ -35183,8 +35265,8 @@ Gruppenbuff: Laufgeschwindigkeitspunkte je Stufe 1 / 5,5 / 10. Das sind additive
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
-  "description_de": "Gruppenbuff: Laufgeschwindigkeitspunkte je Stufe 1 / 5,5 / 10. Das sind additive Rohpunkte zum Tempo, kein garantierter prozentualer Laufgeschwindigkeitsgewinn. Die konkrete Laufgeschwindigkeitskurve ist noch offen. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe.",
-  "description_eng": "Group buff: movement-speed rating by level 1 / 5.5 / 10. Additive raw speed points, not a guaranteed percentage movement-speed increase. The movement-speed curve remains pending. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional level.",
+  "description_de": "Gruppenbuff: +1 / +5,5 / +10 Laufgeschwindigkeitspunkte je Skillstufe. Ein Punkt erhöht sowohl Gehen als auch Laufen additiv um 1 cm/s. Bei den Grundwerten 240/600 cm/s ergibt Stufe 3 somit 250/610 cm/s. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe. Erneutes Wirken erneuert die Dauer, ohne den Bonus zu stapeln.",
+  "description_eng": "Group buff: +1 / +5.5 / +10 movement-speed points by skill rank. Each point adds 1 cm/s to both walking and running. With base speeds of 240/600 cm/s, rank 3 gives 250/610 cm/s. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional rank. Recasting refreshes duration without stacking the bonus.",
   "dmgType": "buff",
   "dur": 600,
   "maxSkillLv": 3,
@@ -36239,284 +36321,6 @@ Aurora-Segen vereint die bisherigen Angriffs-, Mentalitäts- und Verteidigungsse
 
 </details>
 
-<a id="skill-198"></a>
-
-## 198: Segen der Mentalität
-
-**Typ:** buff · **Stufen:** 10
-
-**Zuordnung:** 
-
-Erhöht die Mana-Regeneration aller Gruppenmitglieder um 18 sowie ihre Intelligenz und Weisheit um jeweils 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.
-
-| Stufe | Intelligenz | Willenskraft | Mana-Regeneration | Cooldown | Dauer |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2 | 2 | 18 | 60 | 1800 |
-| 2 | 4 | 4 | 36 | 60 | 1800 |
-| 3 | 6 | 6 | 54 | 60 | 1800 |
-| 4 | 8 | 8 | 72 | 60 | 1800 |
-| 5 | 10 | 10 | 90 | 60 | 1800 |
-| 6 | 12 | 12 | 108 | 60 | 1800 |
-| 7 | 14 | 14 | 126 | 60 | 1800 |
-| 8 | 16 | 16 | 144 | 60 | 1800 |
-| 9 | 18 | 18 | 162 | 60 | 1800 |
-| 10 | 20 | 20 | 180 | 60 | 1800 |
-
-<details>
-<summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
-
-```json
-{
-  "_id": "6acc1c7e4826525c70d04c29",
-  "skillName_eng": "Blessing of Mentality",
-  "category": "active",
-  "cd": 60,
-  "charClass": [],
-  "currentSkillLv": 0,
-  "currentUpgradeLv": 0,
-  "description_de": "Erhöht die Mana-Regeneration aller Gruppenmitglieder um 18 sowie ihre Intelligenz und Weisheit um jeweils 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
-  "description_eng": "Increases all group members' mana regeneration by 18 and their Intelligence and Wisdom by 2 each per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
-  "dmgType": "buff",
-  "dur": 1800,
-  "int": 2,
-  "maxSkillLv": 10,
-  "maxUpgradeLv": 10,
-  "nr": 198,
-  "skillName_de": "Segen der Mentalität",
-  "skillpoints": 1,
-  "wis": 2,
-  "manaRegen": 18,
-  "statBonusUnits": {
-    "manaRegen": "flat",
-    "int": "flat",
-    "wis": "flat"
-  },
-  "statScaling": {
-    "manaRegen": {
-      "type": "linear",
-      "base": 18,
-      "perLevel": 18
-    },
-    "int": {
-      "type": "linear",
-      "base": 2,
-      "perLevel": 2
-    },
-    "wis": {
-      "type": "linear",
-      "base": 2,
-      "perLevel": 2
-    }
-  },
-  "levelProgression": {
-    "version": 1,
-    "rules": [
-      {
-        "path": [
-          "statScaling",
-          "manaRegen"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 18,
-          "perLevel": 18
-        },
-        "source": "storedFormula"
-      },
-      {
-        "path": [
-          "statScaling",
-          "int"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 2,
-          "perLevel": 2
-        },
-        "source": "storedFormula"
-      },
-      {
-        "path": [
-          "statScaling",
-          "wis"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 2,
-          "perLevel": 2
-        },
-        "source": "storedFormula"
-      }
-    ],
-    "extensionNeedsDefinition": []
-  },
-  "classificationVersion": 1,
-  "target": "group",
-  "type": "buff",
-  "castTimeSeconds": 0.3,
-  "castTimeStatus": "defined",
-  "skillPointCosts": {
-    "firstLevel": 10,
-    "rankCosts": [
-      10,
-      14,
-      19,
-      23,
-      28,
-      32,
-      37,
-      41,
-      46,
-      50
-    ],
-    "classRankCosts": {},
-    "furtherLevelsStatus": "defined",
-    "version": 2
-  }
-}
-```
-
-</details>
-
-<a id="skill-199"></a>
-
-## 199: Segen der Verteidigung
-
-**Typ:** buff · **Stufen:** 10
-
-**Zuordnung:** 
-
-Erhöht die physische und magische Verteidigung aller Gruppenmitglieder um jeweils 18 sowie ihre Vitalität um 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.
-
-| Stufe | Vitalität | P-Abwehr | M-Abwehr | Cooldown | Dauer |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2 | 18 | 18 | 60 | 1800 |
-| 2 | 4 | 36 | 36 | 60 | 1800 |
-| 3 | 6 | 54 | 54 | 60 | 1800 |
-| 4 | 8 | 72 | 72 | 60 | 1800 |
-| 5 | 10 | 90 | 90 | 60 | 1800 |
-| 6 | 12 | 108 | 108 | 60 | 1800 |
-| 7 | 14 | 126 | 126 | 60 | 1800 |
-| 8 | 16 | 144 | 144 | 60 | 1800 |
-| 9 | 18 | 162 | 162 | 60 | 1800 |
-| 10 | 20 | 180 | 180 | 60 | 1800 |
-
-<details>
-<summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
-
-```json
-{
-  "_id": "6acc1c7e4826525c70d04c2a",
-  "skillName_eng": "Blessing of Defense",
-  "category": "active",
-  "cd": 60,
-  "charClass": [],
-  "currentSkillLv": 0,
-  "currentUpgradeLv": 0,
-  "description_de": "Erhöht die physische und magische Verteidigung aller Gruppenmitglieder um jeweils 18 sowie ihre Vitalität um 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
-  "description_eng": "Increases all group members' physical and magical defense by 18 each and their Vitality by 2 per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
-  "dmgType": "buff",
-  "dur": 1800,
-  "maxSkillLv": 10,
-  "maxUpgradeLv": 10,
-  "mdef": 18,
-  "nr": 199,
-  "pdef": 18,
-  "skillName_de": "Segen der Verteidigung",
-  "skillpoints": 1,
-  "vita": 2,
-  "statBonusUnits": {
-    "pdef": "flat",
-    "mdef": "flat",
-    "vita": "flat"
-  },
-  "statScaling": {
-    "pdef": {
-      "type": "linear",
-      "base": 18,
-      "perLevel": 18
-    },
-    "mdef": {
-      "type": "linear",
-      "base": 18,
-      "perLevel": 18
-    },
-    "vita": {
-      "type": "linear",
-      "base": 2,
-      "perLevel": 2
-    }
-  },
-  "levelProgression": {
-    "version": 1,
-    "rules": [
-      {
-        "path": [
-          "statScaling",
-          "pdef"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 18,
-          "perLevel": 18
-        },
-        "source": "storedFormula"
-      },
-      {
-        "path": [
-          "statScaling",
-          "mdef"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 18,
-          "perLevel": 18
-        },
-        "source": "storedFormula"
-      },
-      {
-        "path": [
-          "statScaling",
-          "vita"
-        ],
-        "rule": {
-          "kind": "linear",
-          "base": 2,
-          "perLevel": 2
-        },
-        "source": "storedFormula"
-      }
-    ],
-    "extensionNeedsDefinition": []
-  },
-  "classificationVersion": 1,
-  "target": "group",
-  "type": "buff",
-  "castTimeSeconds": 0.3,
-  "castTimeStatus": "defined",
-  "skillPointCosts": {
-    "firstLevel": 10,
-    "rankCosts": [
-      10,
-      14,
-      19,
-      23,
-      28,
-      32,
-      37,
-      41,
-      46,
-      50
-    ],
-    "classRankCosts": {},
-    "furtherLevelsStatus": "defined",
-    "version": 2
-  }
-}
-```
-
-</details>
-
 <a id="skill-200"></a>
 
 ## 200: Mana Umwandlung
@@ -36676,7 +36480,7 @@ Wandelt eigenes Leben in Mana um. Je gelerntem Skilllevel opferst du 50 HP und e
 
 **Typ:** passive · **Stufen:** 20
 
-**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knife, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
+**Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
 Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je gelernter Stufe +1 physischer und +1 magischer Angriff, maximal jeweils +20 auf Stufe 20. Keine Angriffsgeschwindigkeit, Aktivierungskosten, Castzeit oder Cooldown.
 
@@ -36717,7 +36521,7 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
     "Destroyer",
     "Gladiator",
     "Berserker",
-    "Knife",
+    "Knight",
     "Templar",
     "Herbalist",
     "Witcher",
@@ -37680,6 +37484,11 @@ Erschafft ein Verstärkungsfeld für Gruppenmitglieder der Völker Menschen und 
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 47,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -41937,6 +41746,11 @@ Erschafft für 9 Sekunden eine schützende Barriere mit 4 Metern Radius um dich.
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 37,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
   }
 }
 ```
@@ -43551,18 +43365,18 @@ Einstufige passive Verbesserung der questgebundenen Morrak-Beschwörung. Der Rit
 
 Eigenbuff mit zehn Stufen. Gewährt 0 bis 10 % zusätzliche Angriffsgeschwindigkeit, gleichmäßig über die zehn Stufen verteilt. Kein Ambush-Bonus. Dauer steigt von 11 auf 20 Sekunden. Cooldown 120 Sekunden, feste Castzeit 0,1 Sekunden unabhängig von Angriffs- oder Castgeschwindigkeit. Keine zusätzlichen oder doppelten Auto-Attack-Treffer. Bei gleichzeitig aktivem Herz des Verräters auf Stufe 5 stellt jeder eigene Auto-Attack 12 Mana wieder her. Aktivierungskosten 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 Mana vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet. Animationsdauer ist von der Castzeit getrennt.
 
-| Stufe | Mana | Angriffsgeschwindigkeit | Dauer |
-| ---: | ---: | ---: | ---: |
-| 1 | 50 | 0 | 11 |
-| 2 | 63 | 0.011111111111111112 | 12 |
-| 3 | 76 | 0.022222222222222223 | 13 |
-| 4 | 89 | 0.03333333333333333 | 14 |
-| 5 | 102 | 0.044444444444444446 | 15 |
-| 6 | 115 | 0.05555555555555556 | 16 |
-| 7 | 128 | 0.06666666666666667 | 17 |
-| 8 | 141 | 0.07777777777777778 | 18 |
-| 9 | 154 | 0.08888888888888889 | 19 |
-| 10 | 167 | 0.1 | 20 |
+| Stufe | Mana | Angriffsgeschwindigkeit | Cooldown | Dauer |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 50 | 0 | 120 | 11 |
+| 2 | 63 | 0.011111111111111112 | 120 | 12 |
+| 3 | 76 | 0.022222222222222223 | 120 | 13 |
+| 4 | 89 | 0.03333333333333333 | 120 | 14 |
+| 5 | 102 | 0.044444444444444446 | 120 | 15 |
+| 6 | 115 | 0.05555555555555556 | 120 | 16 |
+| 7 | 128 | 0.06666666666666667 | 120 | 17 |
+| 8 | 141 | 0.07777777777777778 | 120 | 18 |
+| 9 | 154 | 0.08888888888888889 | 120 | 19 |
+| 10 | 167 | 0.1 | 120 | 20 |
 
 <details>
 <summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
@@ -44089,11 +43903,11 @@ Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trif
 
 Sofort umschaltbarer Eigenbuff mit drei Stufen und ohne feste Laufzeit. Bleibt aktiv, bis er manuell ausgeschaltet wird oder das Mana für den nächsten Verbrauchstick nicht reicht. Bei jedem Mana-Regenerationstick kostet er auf Stufe 1/2/3 jeweils 13/21/29 Mana; zusätzlich einmalige Aktivierungskosten 50/63/76 Mana auf Stufe 1/2/3. Eiszauber haben bei aktivem Buff 2/4/6 Sekunden weniger Cooldown. Zusätzlich steigt die Einfrierchance von Eisangriffen auf allen drei Stufen um einen Prozentpunkt; Gefrierbrand erreicht damit auf Maximalstufe 11 statt 10 Prozent. Keine zusätzlichen Einfrierwürfe oder eigene Einfrierdauer. Castzeit fest 0,1 Sekunden. Beim Abschalten enden die Boni und der laufende Verbrauch. Umschalt-Cooldown 0 Sekunden. Mindest-Cooldown von Eiszaubern und Einfluss auf bereits laufende Cooldowns bleiben offen. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 76 auf Stufe 3, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
 
-| Stufe | Mana |
-| ---: | ---: |
-| 1 | 50 |
-| 2 | 63 |
-| 3 | 76 |
+| Stufe | Mana | Cooldown |
+| ---: | ---: | ---: |
+| 1 | 50 | 0 |
+| 2 | 63 | 0 |
+| 3 | 76 | 0 |
 
 <details>
 <summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
@@ -44500,13 +44314,13 @@ Permanenter passiver Vorratsbonus mit einer lernbaren Stufe. Je volle zehn aktue
 
 Eigenbuff für 600 Sekunden (10 Minuten). Erhöht das maximale Mana auf Stufe 1 um 200 und je weiterer Stufe um 25, auf Stufe 5 insgesamt um 300. Zusätzlich +5 direkte MP-Regeneration je gelerntem Skilllevel, auf Stufe 5 +25 pro Mana-Regenerationstick. Dies ist ein Max-Mana-Bonus, keine sofortige Mana-Wiederherstellung. Kostet 50 Mana auf Stufe 1 und +13 je weiterer Stufe, auf Stufe 5 102. Cooldown 60 Sekunden, Castzeit fest 0,1 Sekunden. Erneute Anwendung erneuert die Laufzeit, ohne die Boni mit sich selbst zu stapeln. Regenerationstick-Intervall und Umgang mit aktuellem Mana bei Max-Mana-Änderungen werden zentral festgelegt. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 102 auf Stufe 5, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
 
-| Stufe | Mana | Mana-Regeneration |
-| ---: | ---: | ---: |
-| 1 | 50 | 5 |
-| 2 | 63 | 10 |
-| 3 | 76 | 15 |
-| 4 | 89 | 20 |
-| 5 | 102 | 25 |
+| Stufe | Mana | Mana-Regeneration | Cooldown | Dauer |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 50 | 5 | 60 | 600 |
+| 2 | 63 | 10 | 60 | 600 |
+| 3 | 76 | 15 | 60 | 600 |
+| 4 | 89 | 20 | 60 | 600 |
+| 5 | 102 | 25 | 60 | 600 |
 
 <details>
 <summary>Vollständiger aktueller Datensatz einschließlich Effekten, Lernregeln und Klassenspezialisierungen</summary>
@@ -45538,7 +45352,10 @@ Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je w
   "learningRequirements": {
     "minimumCharacterLevel": 10,
     "status": "defined",
-    "furtherSkillLevelsStatus": "pending"
+    "furtherSkillLevelsStatus": "pending",
+    "classOverrides": {
+      "adventurer": 6
+    }
   },
   "skillPointCosts": {
     "firstLevel": 10,

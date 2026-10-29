@@ -6,6 +6,7 @@
 #include "CelestTrainingTarget.h"
 #include "CelestCreature.h"
 #include "CelestStorageAccess.h"
+#include "CelestSkillQuestCube.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/FileHelper.h"
@@ -69,6 +70,9 @@ void ACelestGameMode::BeginPlay()
         FVector StoragePosition(-750,250,50);FHitResult StorageGround;
         if(GetWorld()->LineTraceSingleByChannel(StorageGround,StoragePosition+FVector(0,0,1000),StoragePosition-FVector(0,0,1000),ECC_Visibility)&&StorageGround.ImpactNormal.Z>.9f)
         {StoragePosition.Z=StorageGround.ImpactPoint.Z+50;GetWorld()->SpawnActor<ACelestStorageAccess>(StoragePosition,FRotator::ZeroRotator);}
+        FVector QuestPosition(-450,-350,50);FHitResult QuestGround;
+        if(GetWorld()->LineTraceSingleByChannel(QuestGround,QuestPosition+FVector(0,0,1000),QuestPosition-FVector(0,0,1000),ECC_Visibility)&&QuestGround.ImpactNormal.Z>.9f)
+        {QuestPosition.Z=QuestGround.ImpactPoint.Z+50;GetWorld()->SpawnActor<ACelestSkillQuestCube>(QuestPosition,FRotator::ZeroRotator);}
         FVector Location(650,650,5); FHitResult Hit;
         if(GetWorld()->LineTraceSingleByChannel(Hit,Location+FVector(0,0,1000),Location-FVector(0,0,1000),ECC_Visibility) && Hit.ImpactNormal.Z>.9f)
         { Location.Z=Hit.ImpactPoint.Z+5; GetWorld()->SpawnActor<ACelestDamageTestZone>(Location,FRotator(0,180,0)); }
@@ -115,6 +119,8 @@ void ACelestGameMode::Admit(ACelestPlayerController* Controller, const FString& 
         if (!State) { Mode->SaveDisconnected(Handle, Admission.State, 3); PC->ClientAdmissionFailed(TEXT("Charakterzustand fehlt.")); return; }
         FCelestGameConnection Record; Record.Handle = Handle; Record.LastState = Admission.State;
         Mode->Connections.Add(PC.Get(), Record); State->Load(Admission);
+        if(!State->Progress.bHasRespawnPoint)
+            if(auto* Start=Mode->FindPlayerStart(PC.Get())){State->Progress.RespawnPoint=Start->GetActorLocation();State->Progress.bHasRespawnPoint=true;}
         if (!State->bCharacterLoaded) { Mode->Disconnect(PC.Get()); PC->ClientAdmissionFailed(TEXT("Charakterwerte konnten nicht berechnet werden.")); return; }
         if (Admission.bHasSavedPosition) Mode->RestartPlayerAtTransform(PC.Get(), FTransform(Admission.State.Position));
         else Mode->RestartPlayer(PC.Get());
@@ -150,7 +156,7 @@ void ACelestGameMode::SpawnInventoryTestItems(APawn* Pawn)
 void ACelestGameMode::Pickup(ACelestPlayerController* Controller, ACelestWorldPickup* Item)
 {
     auto* Record=Connections.Find(Controller); auto* PS=Controller ? Controller->GetPlayerState<ACelestPlayerState>() : nullptr;
-    if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded || !Controller->GetPawn() || !IsValid(Item) || !Item->IsAvailable()
+    if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded || PS->bDead || PS->Health.Current<=0 || !Controller->GetPawn() || !IsValid(Item) || !Item->IsAvailable()
         || FVector::DistSquared(Controller->GetPawn()->GetActorLocation(),Item->GetActorLocation()) > FMath::Square(220.f)) return;
     FHitResult Hit; FCollisionQueryParams Params; Params.AddIgnoredActor(Controller->GetPawn());
     if (GetWorld()->LineTraceSingleByChannel(Hit,Controller->GetPawn()->GetActorLocation(),Item->GetActorLocation(),ECC_Visibility,Params)) return;
@@ -330,7 +336,7 @@ void ACelestGameMode::LearnSkill(ACelestPlayerController* Controller,int32 Numbe
 {
     auto* Record=Connections.Find(Controller); auto* PS=Controller?Controller->GetPlayerState<ACelestPlayerState>():nullptr;
     auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>();
-    if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded || !Api) return;
+    if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded || PS->bDead || !Api) return;
     auto* Skill=PS->Skills.FindByPredicate([Number](const auto& S){ return S.Number==Number; });
     if (!Skill || Skill->LearnedLevel!=ExpectedRank || (!Skill->CanLearn(PS->Progress.Level,PS->Progress.Skillpoints) || !Skill->PrerequisitesMet(PS->Skills)))
     { Controller->ClientInventoryNotice(TEXT("Skill nicht lernbar: Voraussetzungen, Kosten oder Lernstand prüfen.")); return; }

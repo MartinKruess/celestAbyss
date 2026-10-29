@@ -4,10 +4,16 @@
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
 #include "Engine/World.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerController.h"
+#include "CelestGameMode.h"
 void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestPlayerState, Character);
+    DOREPLIFETIME(ACelestPlayerState,bDead);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState,DeathScreenAt,COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState,DeathExperienceLost,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Progress, COND_OwnerOnly);
     DOREPLIFETIME(ACelestPlayerState, bCharacterLoaded);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Stats, COND_OwnerOnly);
@@ -16,6 +22,9 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Stamina, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Skills, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCooldowns, COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState, ActiveBuffs, COND_OwnerOnly);
+    DOREPLIFETIME(ACelestPlayerState, MovementBuffPoints);
+    DOREPLIFETIME(ACelestPlayerState, MovementBuffFraction);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, bSkillsLoaded, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCatalogCount, COND_OwnerOnly);
 }
@@ -24,6 +33,10 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
     if (!HasAuthority()) return;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
+    Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
+    bDead=Progress.bDead||(Progress.bHasVitals&&Progress.CurrentHealth<=0);
+    Progress.bDead=bDead;DeathScreenAt=0;DeathExperienceLost=0;
+    ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
     Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0; SkillCooldowns.Reset();
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
     Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
@@ -31,7 +44,9 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     // Build the complete available stat sources before clamping persisted vitals.
     // Refreshing passives during play still preserves current values and never heals.
     if (!RefreshLearnedStats()) { Deactivate(); return; }
+    if(!bDead)for(const auto& B:Admission.State.ActiveBuffs)ActivateMovementBuff(B.Number,B.Level,B.RemainingSeconds);
     Health = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentHealth : Health.Maximum, Health.Maximum);
+    if(bDead)Health.Current=0;
     Mana = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentMana : Mana.Maximum, Mana.Maximum);
     SetPlayerName(Character.CharacterName); OnStatsChanged(); ForceNetUpdate();
     GetWorldTimerManager().ClearTimer(RegenerationTimer);
@@ -39,11 +54,12 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
         GetWorldTimerManager().SetTimer(RegenerationTimer,this,&ACelestPlayerState::RegenerateVitals,Profile.RegenerationIntervalSeconds,true);
 }
 void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
+{ GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
 void ACelestPlayerState::Deactivate()
 {
     if (!HasAuthority()) return;
     bCharacterLoaded=false; SkillCooldowns.Reset();
+    ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
     GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
     ForceNetUpdate();
 }
@@ -96,6 +112,10 @@ void ACelestPlayerState::AdvanceStamina(double Seconds,bool Running,bool Airborn
 FCelestPlayState ACelestPlayerState::Snapshot() const
 {
     auto Result = Progress; Result.bHasVitals = Health.bReady && Mana.bReady;
+    Result.ActiveBuffs.Reset();
+    const double Now=GetWorld()->GetTimeSeconds();
+    for(const auto& B:ActiveBuffs)if(B.Until>Now)
+    {auto Saved=B;Saved.RemainingSeconds=FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
     Result.CurrentHealth = Health.Current; Result.CurrentMana = Mana.Current; return Result;
 }
 bool ACelestPlayerState::SetStatSource(FName ID, ECelestBonusSource Kind, const TArray<FCelestStatBonus>& Bonuses)
@@ -125,7 +145,10 @@ void ACelestPlayerState::ChangeHealth(double Amount)
         bHealthRegenerationPaused=true;
         GetWorldTimerManager().SetTimer(HealthRecoveryTimer,this,&ACelestPlayerState::ResumeHealthRegeneration,3.f,false);
     }
-    Health = CelestStats::ClampVital(Health.Current + Amount, Health.Maximum); OnStatsChanged(); ForceNetUpdate();
+    if(bDead)return;
+    Health = CelestStats::ClampVital(Health.Current + Amount, Health.Maximum);
+    if(Health.Current<=0)EnterDeath();
+    OnStatsChanged(); ForceNetUpdate();
 }
 bool ACelestPlayerState::SpendMana(double Amount)
 {
@@ -148,16 +171,17 @@ FString ACelestPlayerState::CharacterDataReport() const
 
 bool ACelestPlayerState::GrantExperience(int64 Amount)
 {
-    if (!HasAuthority() || !bCharacterLoaded) return false;
+    if (!HasAuthority() || !bCharacterLoaded || bDead) return false;
     int32 Level=Progress.Level; int64 Xp=Progress.Experience;
     if (!CelestStats::AddExperience(Profile,Amount,Level,Xp)) return false;
     FCelestStatsSnapshot Check;
     if (!CelestStats::Calculate(Profile,Level,Sources,Check)) return false;
     int64 Points=Progress.Skillpoints;
-    for(int32 Reached=Progress.Level+1;Reached<=Level;++Reached)
+    for(int32 Reached=FMath::Max(Progress.Level,Progress.HighestLevel)+1;Reached<=Level;++Reached)
     { if(const auto* Award=Profile.SkillPointsOnReach.Find(Reached))Points+=*Award; }
     if(Points>MAX_int32) return false;
     Progress.Level=Level; Progress.Experience=Xp; Character.Level=Level;
+    Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Level);
     Progress.Skillpoints=static_cast<int32>(Points);
     RevealSkills();
     return Recalculate();
@@ -170,4 +194,25 @@ void ACelestPlayerState::RevealSkills()
     PendingSkills.RemoveAll([this](const auto& S){return Skills.ContainsByPredicate([&S](const auto& V){return V.Number==S.Number;});});
     Skills.Sort([](const auto& A,const auto& B){return A.Number<B.Number;});
     SkillCatalogCount=Skills.Num();
+}
+
+int32 ACelestPlayerState::CompleteTestSkillQuests()
+{
+    if (!HasAuthority() || !bCharacterLoaded || Health.Current<=0) return 0;
+    int32 Added=0;
+    for (const auto& Quest:TArray<TPair<int32,FString>>{{10,TEXT("foundation")},{40,TEXT("specialization")}})
+        if (Progress.Level>=Quest.Key && !Progress.CompletedSkillQuests.Contains(Quest.Value))
+        { Progress.CompletedSkillQuests.Add(Quest.Value);++Added; }
+    if (!Added) return 0;
+    // Match discoveredSkill in services/skillTree.js. Quest completion reveals
+    // definitions, never grants learned ranks, prerequisites or skill points.
+    const bool Foundation=Progress.CompletedSkillQuests.Contains(TEXT("foundation"));
+    const bool Specialization=Progress.CompletedSkillQuests.Contains(TEXT("specialization"));
+    for (auto& S:PendingSkills)
+    {
+        if (S.MinimumCharacterLevel<1) continue;
+        if (Foundation && S.MinimumCharacterLevel<=40) S.DiscoveryLevel=1;
+        else if (Foundation && Specialization) S.DiscoveryLevel=S.MinimumCharacterLevel==42?1:S.MinimumCharacterLevel;
+    }
+    RevealSkills();OnStatsChanged();ForceNetUpdate();return Added;
 }

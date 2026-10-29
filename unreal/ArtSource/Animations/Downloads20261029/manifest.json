@@ -1,0 +1,136 @@
+{
+  "reviewedOn": "2026-10-29",
+  "sourceFolder": "C:/Users/Nitram-PC/Downloads/animations",
+  "existingImportSourceMatches": 0,
+  "existingAnimationCount": 174,
+  "installedInLiveProject": false,
+  "status": "Separate candidate library; existing approved animations preserved; gameplay integration pending.",
+  "animations": [
+    {
+      "file": "Catwalk Walk Forward HighKnees.fbx",
+      "sha256": "38a20201df31bb18baf3641909839927fc77d94b18b9cae149d5d0e59afd6b77",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Catwalk_Walk_Forward_HighKnees.A_Mixamo_Catwalk_Walk_Forward_HighKnees",
+      "seconds": 1.2333333492279053,
+      "frames": 74,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Corkscrew Kip Up.fbx",
+      "sha256": "ebdcac8567c2dcff805d9408cdfba3a8a0cc729b0d7cc2ca781434c39b885a87",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Corkscrew_Kip_Up.A_Mixamo_Corkscrew_Kip_Up",
+      "seconds": 2.7666666507720947,
+      "frames": 166,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "death.fbx",
+      "sha256": "93a2a977898e56764d1f4c00a7b8f4690638d329e9aa4af3b0054179cfb31391",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_death.A_Mixamo_death",
+      "seconds": 3.5999999046325684,
+      "frames": 216,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Dual Weapon Combo.fbx",
+      "sha256": "b3bd4aa13131d3c098060fbcf721edce4b536bb8e86cc68a2f8cacf2232fdfa7",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Dual_Weapon_Combo.A_Mixamo_Dual_Weapon_Combo",
+      "seconds": 3.633333444595337,
+      "frames": 218,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Falling Back Death.fbx",
+      "sha256": "fc3d173f03a20b2a0aa80830bbb5de45b8f3cc483ee59992943f0ab669410449",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Falling_Back_Death.A_Mixamo_Falling_Back_Death",
+      "seconds": 2.183333396911621,
+      "frames": 131,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Flying Back Death.fbx",
+      "sha256": "297da4bb02cb02f18ebc6dc7b4f21a4709ed97aae8300efd8797f2af1c9f821e",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Flying_Back_Death.A_Mixamo_Flying_Back_Death",
+      "seconds": 3.0166666507720947,
+      "frames": 181,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Front Flip.fbx",
+      "sha256": "cf13276df8900ea91833c260b5ad978bd1102902c83aa9addde6ed6cde3c7566",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Front_Flip.A_Mixamo_Front_Flip",
+      "seconds": 1.6666666269302368,
+      "frames": 100,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "roll_forward.fbx",
+      "sha256": "7421c971171f1e24bb1712bc29b986c7ec2ab25fc169aebd389a6eb98dcfdb5d",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_roll_forward.A_Mixamo_roll_forward",
+      "seconds": 1.7833333015441895,
+      "frames": 107,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "rotier_schlag.fbx",
+      "sha256": "70a362e9d81ce8f1b03f80a4bc23994f270f8c52d252abba19942c0329e03859",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_rotier_schlag.A_Mixamo_rotier_schlag",
+      "seconds": 1.7333333492279053,
+      "frames": 104,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Run To Flip.fbx",
+      "sha256": "ec2ce4383d6e65ade83dea9b70b2512456f75c1aefb9cc4e73ded30c661a91f7",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Run_To_Flip.A_Mixamo_Run_To_Flip",
+      "seconds": 2.2333333492279053,
+      "frames": 134,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Stand To Roll.fbx",
+      "sha256": "6647ffb4f1782bbc76eee61b89161fd40a2e8f79d358b1f285ddc33de1d3d9a5",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Stand_To_Roll.A_Mixamo_Stand_To_Roll",
+      "seconds": 2.366666555404663,
+      "frames": 142,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Standing 2H Cast Spell 01.fbx",
+      "sha256": "5cfe5a990aa2bd99eb9ae13cca940797a38a72380f275a2301f37fda68f625f7",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Standing_2H_Cast_Spell_01.A_Mixamo_Standing_2H_Cast_Spell_01",
+      "seconds": 2.1666667461395264,
+      "frames": 130,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Sword And Shield Attack.fbx",
+      "sha256": "6b06f6e00db72bbaae3a5c1b8c70552c25d96a6166cb684670aa5af665e223a8",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Sword_And_Shield_Attack.A_Mixamo_Sword_And_Shield_Attack",
+      "seconds": 2.316666603088379,
+      "frames": 139,
+      "sampleRate": 60,
+      "gameplayBound": false
+    },
+    {
+      "file": "Sword And Shield Slash.fbx",
+      "sha256": "af47c27be527af8e82d85dd5113fbd6ca13fa3a4d80d2577776d7b994752a534",
+      "asset": "/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Sword_And_Shield_Slash.A_Mixamo_Sword_And_Shield_Slash",
+      "seconds": 2.433333396911621,
+      "frames": 146,
+      "sampleRate": 60,
+      "gameplayBound": false
+    }
+  ]
+}

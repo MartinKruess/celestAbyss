@@ -1,0 +1,4605 @@
+{
+  "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
+  "summary": {
+    "totalSkills": 261,
+    "selectedSkills": 90,
+    "coveragePercent": 34.48,
+    "missingSelectedImage": 171,
+    "skillsWithOnlyReworkReferences": 4,
+    "imageCounts": {
+      "selected": 90,
+      "alternative": 15,
+      "unassigned": 22,
+      "rework": 5,
+      "provisional": 1
+    },
+    "legacyDraftSkillCount": 42,
+    "unrealMappedSkills": 85,
+    "gameImported": false
+  },
+  "skills": [
+    {
+      "nr": 1,
+      "name": "Erleuchtung",
+      "type": "passive",
+      "classes": [
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage",
+        "Shamane",
+        "High Elves",
+        "Druide",
+        "Alchemist",
+        "Ritter",
+        "Tempelritter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 12,
+        "path": "SkillImages/Skills/001-erleuchtung/001-erleuchtung__bild-012.png",
+        "reason": "Selected as Erleuchtung, the Aurora racial passive. User proposed the Aurora racial skill; catalogue correction: Adaption belongs to Humans. Calm inward focus and luminous aura fit Erleuchtung."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
+      ]
+    },
+    {
+      "nr": 2,
+      "name": "Überleben",
+      "type": "passive",
+      "classes": [
+        "Butcher",
+        "Destroyer",
+        "Summoner",
+        "Soulseeker",
+        "Ritualist",
+        "Bloodmage",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 3,
+      "name": "Abräumer",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 4,
+      "name": "Abschöpfen",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 5,
+      "name": "Adaption",
+      "type": "passive",
+      "classes": [
+        "Witcher",
+        "Herbalist",
+        "Knight",
+        "Templar",
+        "Archer",
+        "Hunter",
+        "Gladiator",
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 158,
+        "path": "SkillImages/Skills/005-adaption/005-adaption__bild-158.png",
+        "reason": "User approved Adaption: central warrior and different combat styles."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 6,
+      "name": "Adrenalin",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves",
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 7,
+      "name": "Armbrusttraining",
+      "type": "passive",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 121,
+        "path": "SkillImages/Skills/007-armbrusttraining/007-armbrusttraining__bild-121.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
+      ]
+    },
+    {
+      "nr": 8,
+      "name": "Astralkörper",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 59,
+        "path": "SkillImages/Skills/008-astralkoerper/008-astralkoerper__bild-059.png",
+        "reason": "Ein astrales Körperabbild löst sich vom Anwender; charakteristisches Motiv für Astralkörper."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 9,
+      "name": "Ätherregen",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 95,
+        "path": "SkillImages/Skills/009-aetherregen/009-aetherregen__bild-095.png",
+        "reason": "New user-supplied Aetherregen version: recognizable falling aether drops, damage on one side and healing on the other, clearer shared composition than rejected 014/082. Selected for current set; source retained unchanged."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 10,
+      "name": "Auf der Jagd",
+      "type": "passive",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 11,
+      "name": "Aufgeladener Schlag",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 2,
+        "path": "SkillImages/Skills/011-aufgeladener-schlag/011-aufgeladener-schlag__bild-002.png",
+        "reason": "Aufgeladene Faust, klare Schlaghandlung; glaubwürdige Körper- und Materialdarstellung."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        36
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 12,
+      "name": "Aufladung",
+      "type": "selfBuff",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 13,
+      "name": "Ausbruch der Wut",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 23,
+        "path": "SkillImages/Skills/013-ausbruch-der-wut/013-ausbruch-der-wut__bild-023.png",
+        "reason": "Vom Nutzer als Ausbruch der Wut benannt und als Stilreferenz gewählt."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 14,
+      "name": "Ausweichrolle",
+      "type": "movement",
+      "classes": [
+        "Hunter",
+        "Archer",
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 22,
+        "path": "SkillImages/Skills/014-ausweichrolle/014-ausweichrolle__bild-022.png",
+        "reason": "Geduckte Ausweichrolle unter Geschossen; Handlung und Körperhaltung klar erkennbar."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 64,
+          "path": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-064.png",
+          "reason": "Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante."
+        },
+        {
+          "reviewNumber": 70,
+          "path": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-070.png",
+          "reason": "Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen."
+        }
+      ],
+      "uncertainCandidateNumbers": [
+        11,
+        57,
+        63
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 15,
+      "name": "Beben",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
+      ]
+    },
+    {
+      "nr": 16,
+      "name": "Wasserfesseln",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 60,
+        "path": "SkillImages/Skills/016-wasserfesseln/016-wasserfesseln__bild-060.png",
+        "reason": "User confirmed clear, restrained water restraint around the target. Accepted for Wasserfesseln; previous blanket style objection withdrawn."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
+      ]
+    },
+    {
+      "nr": 17,
+      "name": "Blutklinge",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 84,
+        "path": "SkillImages/Skills/017-blutklinge/017-blutklinge__bild-084.png",
+        "reason": "User explicitly identified 084 as Blutklinge."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 18,
+      "name": "Bogenschießtraining",
+      "type": "passive",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 123,
+        "path": "SkillImages/Skills/018-bogenschiesstraining/018-bogenschiesstraining__bild-123.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
+      ]
+    },
+    {
+      "nr": 19,
+      "name": "Brecher der Deckung",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 108,
+        "path": "SkillImages/Skills/019-brecher-der-deckung/019-brecher-der-deckung__bild-108.png",
+        "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 20,
+      "name": "Brecher des Lichts",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 21,
+      "name": "Dash",
+      "type": "movement",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        11,
+        30,
+        57,
+        63
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 22,
+      "name": "Dolchtraining",
+      "type": "passive",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 122,
+        "path": "SkillImages/Skills/022-dolchtraining/022-dolchtraining__bild-122.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
+      ]
+    },
+    {
+      "nr": 23,
+      "name": "Donnernde Lanze",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 24,
+      "name": "Doppelschuss",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 94,
+        "path": "SkillImages/Skills/024-doppelschuss/024-doppelschuss__bild-094.png",
+        "reason": "Zwei klar erkennbare Pfeile; vom Nutzer bevorzugte korrigierte Bogenvariante."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 25,
+      "name": "Doppelsprung",
+      "type": "movement",
+      "classes": [
+        "Hunter",
+        "Archer",
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 17,
+        "path": "SkillImages/Skills/025-doppelsprung/025-doppelsprung__bild-017.png",
+        "reason": "Vom Nutzer gewählte Einpersonen-Variante für Doppelsprung; Bewegung und Materialien passen."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 26,
+      "name": "Dual Axttraining",
+      "type": "passive",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 61,
+        "path": "SkillImages/Skills/026-dual-axttraining/026-dual-axttraining__bild-061.png",
+        "reason": "User selected the crossed axes for axe training; two axes map to Dual Axttraining."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
+      ]
+    },
+    {
+      "nr": 27,
+      "name": "Dunkler Schlag",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 28,
+      "name": "Eiserner Schild",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 29,
+      "name": "Eislanze",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher",
+        "Druide",
+        "Alchemist",
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 96,
+        "path": "SkillImages/Skills/029-eislanze/029-eislanze__bild-096.png",
+        "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 35,
+          "path": "SkillImages/Unzugeordnet/029-eislanze__bild-035.png",
+          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+        }
+      ],
+      "uncertainCandidateNumbers": [
+        69
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 30,
+      "name": "Eisranken",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist",
+        "Healer",
+        "Priest"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 86,
+        "path": "SkillImages/Skills/030-eisranken/030-eisranken__bild-086.png",
+        "reason": "User explicitly selected 086 for Eisranken; earlier blanket style objection superseded."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 31,
+      "name": "Elektrisches Feld",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 124,
+        "path": "SkillImages/Skills/031-elektrisches-feld/031-elektrisches-feld__bild-124.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 62,
+          "path": "SkillImages/Unzugeordnet/031-elektrisches-feld__bild-062.png",
+          "reason": "New clean electric-field dome selected; retain previous lightning-field variant as alternative."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
+      ]
+    },
+    {
+      "nr": 32,
+      "name": "Elementarenergie",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 66,
+        "path": "SkillImages/Skills/032-elementarenergie/032-elementarenergie__bild-066.png",
+        "reason": "User chose the sphere of fire, water, leaf and wind for Elementarenergie. Compact gathered elemental energy distinguishes it from Herr der Elemente (image 015)."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 33,
+      "name": "Energie Umwandler",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 34,
+      "name": "Energieausbruch",
+      "type": "selfBuff",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        51
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 35,
+      "name": "Energieentladung",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 87,
+        "path": "SkillImages/Skills/035-energieentladung/035-energieentladung__bild-087.png",
+        "reason": "User explicitly accepted radial energy burst for Energieentladung. Register icon choice only; no gameplay or knockback mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 36,
+      "name": "Energieschlag",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 8,
+        "path": "SkillImages/Skills/036-energieschlag/036-energieschlag__bild-008.png",
+        "reason": "Helle Lichtkugel wird aus der Hand gewirkt; entspricht dem Energieschlag als Ball aus purem Licht."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 37,
+      "name": "Entzugspfeil",
+      "type": "skill",
+      "classes": [
+        "Hunter",
+        "Archer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 38,
+      "name": "Erdbeben",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves",
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 106,
+        "path": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
+        "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 102,
+          "path": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
+          "reason": "Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
+      ]
+    },
+    {
+      "nr": 39,
+      "name": "Erdbrecher",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 9,
+        "path": "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png",
+        "reason": "User proposed 009 as Erdbrecher. Character impact breaks the ground; new ground-only image assigned separately to Erdbeben."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        36
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
+      ]
+    },
+    {
+      "nr": 40,
+      "name": "Erlösendes Feld",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 10,
+        "path": "SkillImages/Skills/040-erloesendes-feld/040-erloesendes-feld__bild-010.png",
+        "reason": "User accepted the holy field around a knight as Erlösendes Feld. Exact ground symbol may be refined later; no game effect or icon artwork changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 41,
+      "name": "Erste Hilfe",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 42,
+      "name": "Erwachen",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 43,
+      "name": "Erweiterung der Sinne",
+      "type": "passive",
+      "classes": [
+        "Archer",
+        "Hunter",
+        "Summoner",
+        "Soulseeker",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
+      ]
+    },
+    {
+      "nr": 44,
+      "name": "Erweiterung des Geistes",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher",
+        "Ritualist",
+        "Bloodmage",
+        "Druide",
+        "Alchemist",
+        "Healer",
+        "Priest",
+        "Shamane",
+        "High Elves",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
+      ]
+    },
+    {
+      "nr": 45,
+      "name": "Erweiterung des Körpers",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar",
+        "Gladiator",
+        "Berserker",
+        "Abenteuer",
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 27,
+        "path": "SkillImages/Skills/045-erweiterung-des-koerpers/045-erweiterung-des-koerpers__bild-027.png",
+        "reason": "User explicitly identified image 027 as Erweiterung des Körpers."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
+      ]
+    },
+    {
+      "nr": 46,
+      "name": "Ewiges Eis",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        69,
+        75
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 47,
+      "name": "Explosionspfeil",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 13,
+        "path": "SkillImages/Skills/047-explosionspfeil/047-explosionspfeil__bild-013.png",
+        "reason": "Pfeil trifft mit sichtbarer Explosion; eigene Bildaussage gegenüber einem bloß leuchtenden Pfeil."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 48,
+      "name": "Feuer der Verdammten",
+      "type": "skill",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 49,
+      "name": "Feuerball",
+      "type": "skill",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 48,
+        "path": "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png",
+        "reason": "User explicitly selected 048 as Feuerball. Multiple-meteor image is 031, not 048."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 88,
+          "path": "SkillImages/Unzugeordnet/049-feuerball__bild-088.png",
+          "reason": "Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
+      ]
+    },
+    {
+      "nr": 50,
+      "name": "Feuerlanze",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 51,
+      "name": "Feuerpfeil",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 52,
+      "name": "Glück des Narrens",
+      "type": "passive",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 109,
+        "path": "SkillImages/Skills/052-glueck-des-narrens/052-glueck-des-narrens__bild-109.png",
+        "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 4,
+          "path": "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png",
+          "reason": "New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 53,
+      "name": "Gebundener Schuss",
+      "type": "skill",
+      "classes": [
+        "Hunter",
+        "Archer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 89,
+        "path": "SkillImages/Skills/053-gebundener-schuss/053-gebundener-schuss__bild-089.png",
+        "reason": "User explicitly confirmed Gebundener Schuss for 089."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 54,
+      "name": "Gefrierbrand",
+      "type": "passive",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 55,
+      "name": "Brecher des Geistes",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 107,
+        "path": "SkillImages/Skills/055-brecher-des-geistes/055-brecher-des-geistes__bild-107.png",
+        "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 56,
+      "name": "Geladener Nebel",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
+      ]
+    },
+    {
+      "nr": 57,
+      "name": "Gezielter Blitz",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 110,
+        "path": "SkillImages/Skills/057-gezielter-blitz/057-gezielter-blitz__bild-110.png",
+        "reason": "New targeted lightning: one clear primary strike on one target with realistic material treatment."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 50,
+          "path": "SkillImages/Unzugeordnet/057-gezielter-blitz__bild-050.png",
+          "reason": "New Gezielter Blitz image selected; retain old ground-strike image as alternative."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 58,
+      "name": "Kuss der Aurora",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 135,
+        "path": "SkillImages/Skills/058-kuss-der-aurora/058-kuss-der-aurora__bild-135.png",
+        "reason": "Focused healing of one wounded ally illustrates Kuss der Aurora, the strong single-target heal identified by the user. Accepted current realistic fantasy style; no gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 59,
+      "name": "Göttlicher Schutz",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 79,
+        "path": "SkillImages/Skills/059-goettlicher-schutz/059-goettlicher-schutz__bild-079.png",
+        "reason": "User selected image 079 for Göttlicher Schutz; interpreted spoken Göttlicher Schuld as the existing skill Göttlicher Schutz."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 60,
+      "name": "Hoffnungsschimmer",
+      "type": "passive",
+      "classes": [
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 61,
+      "name": "Holzspalter",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 62,
+      "name": "Infernal Zyklon",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
+      ]
+    },
+    {
+      "nr": 63,
+      "name": "Kettenschuss",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Hunter",
+        "Archer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 5,
+        "path": "SkillImages/Skills/063-kettenschuss/063-kettenschuss__bild-005.png",
+        "reason": "Kettengebundene Pfeile zeigen das charakteristische Verbindungsmotiv; räumliche Figur und Materialien."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 64,
+      "name": "Heilung",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 74,
+        "path": "SkillImages/Skills/064-heilung/064-heilung__bild-074.png",
+        "reason": "Vom Nutzer gewählte ruhige Wundheilung; normale Heilung eines anderen Ziels."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 65,
+      "name": "Klingentornado",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 66,
+      "name": "Kopfschuss",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 67,
+      "name": "Körperbeherrschung",
+      "type": "passive",
+      "classes": [
+        "Villian",
+        "Shadowwarrior",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 68,
+      "name": "Kristallisierte Wasserspähre",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        75
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
+      ]
+    },
+    {
+      "nr": 69,
+      "name": "Kugelblitz",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 26,
+        "path": "SkillImages/Skills/069-kugelblitz/069-kugelblitz__bild-026.png",
+        "reason": "User explicitly accepted 026 as Kugelblitz without style rework."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
+      ]
+    },
+    {
+      "nr": 70,
+      "name": "Kunai Todesstoß",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 156,
+        "path": "SkillImages/Skills/070-kunai-todesstoss/070-kunai-todesstoss__bild-156.png",
+        "reason": "User approved Kunai Todesstoß; kunai impact conveys the targeted finishing attack. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 71,
+      "name": "Lebensessenz",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 72,
+      "name": "Lebenssauger",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 134,
+        "path": "SkillImages/Skills/072-lebenssauger/072-lebenssauger__bild-134.png",
+        "reason": "Red life-energy connection between enemy and caster illustrates damage and self-healing of Lebenssauger. Accepted current realistic fantasy style; no gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 73,
+      "name": "Lucky Strike",
+      "type": "passive",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 74,
+      "name": "Festigung des Glaubens",
+      "type": "selfBuff",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 75,
+      "name": "Verstärkung des Körpers",
+      "type": "buff",
+      "classes": [
+        "Knight",
+        "Templar",
+        "Gladiator",
+        "Berserker",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 76,
+      "name": "Infernaler Kreuzschlag",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 77,
+      "name": "Mächtiger Hieb",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        97,
+        98,
+        99
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 78,
+      "name": "Göttliche Heilung",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 136,
+        "path": "SkillImages/Skills/078-goettliche-heilung/078-goettliche-heilung__bild-136.png",
+        "reason": "Healer surrounded by multiple allies in a shared healing effect illustrates Göttliche Heilung, the group heal identified by the user. Accepted current realistic fantasy style; no gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 79,
+      "name": "Mentale Erweiterung",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 154,
+        "path": "SkillImages/Skills/079-mentale-erweiterung/079-mentale-erweiterung__bild-154.png",
+        "reason": "User approved Mentale Erweiterung; luminous mind represents magical empowerment. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 80,
+      "name": "Beweglichkeit",
+      "type": "selfBuff",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 155,
+        "path": "SkillImages/Skills/080-beweglichkeit/080-beweglichkeit__bild-155.png",
+        "reason": "User approved Beweglichkeit; agile vault conveys mobility and agility. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 81,
+      "name": "Naturgewalt",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        45,
+        47
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 82,
+      "name": "Schutz Aura",
+      "type": "selfBuff",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        51
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 83,
+      "name": "Opfergabe",
+      "type": "passive",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 84,
+      "name": "Lähmung",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 85,
+      "name": "Pforte der Verbannung",
+      "type": "skill",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 86,
+      "name": "Präzisionsschuss",
+      "type": "skill",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 87,
+      "name": "Rotier Schlag",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "rework-reference",
+      "selectedImage": null,
+      "draftImages": [
+        {
+          "reviewNumber": 78,
+          "path": "SkillImages/Unzugeordnet/087-rotier-schlag__bild-078.png",
+          "reason": "User corrected their earlier statement after looking at the wrong image. Keep 078 only as Rotier Schlag reference; rocks and lava remain a concern."
+        }
+      ],
+      "uncertainCandidateNumbers": [
+        33,
+        97,
+        98,
+        99
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 88,
+      "name": "Salve",
+      "type": "skill",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 140,
+        "path": "SkillImages/Skills/088-salve/088-salve__bild-140.png",
+        "reason": "Multiple waves of arrows illustrate Salve."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 89,
+      "name": "Schädelspalter",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 90,
+      "name": "Schattendolch",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 112,
+        "path": "SkillImages/Skills/090-schattendolch/090-schattendolch__bild-112.png",
+        "reason": "Visible forward-lunging dagger attack emerging from shadow; fits Schattendolch, which ends stealth."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 76,
+          "path": "SkillImages/Unzugeordnet/090-schattendolch__bild-076.png",
+          "reason": "New Schattendolch image selected; retain earlier provisional image as alternative."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 91,
+      "name": "Schattenfalle",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 20,
+        "path": "SkillImages/Skills/091-schattenfalle/091-schattenfalle__bild-020.png",
+        "reason": "User explicitly accepted Schattenfalle for use."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 92,
+      "name": "Schattenschlag",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 111,
+        "path": "SkillImages/Skills/092-schattenschlag/092-schattenschlag__bild-111.png",
+        "reason": "Attack from a nearly invisible shadow; fits Schattenschlag and its temporary exposure before returning to stealth."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 93,
+      "name": "Schildangriffstraining",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 116,
+        "path": "SkillImages/Skills/093-schildangriffstraining/093-schildangriffstraining__bild-116.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        118
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
+      ]
+    },
+    {
+      "nr": 94,
+      "name": "Schildstoß",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 38,
+        "path": "SkillImages/Skills/094-schildstoss/094-schildstoss__bild-038.png",
+        "reason": "Vom Nutzer ausdrücklich für Schildstoß ausgewählt."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 95,
+      "name": "Schildsturm",
+      "type": "skill",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 96,
+      "name": "Schmetterschlag",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 163,
+        "path": "SkillImages/Skills/096-schmetterschlag/096-schmetterschlag__bild-163.png",
+        "reason": "User identified and approved Schmetterschlag: twin axes impact the ground with radiating cracks."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 97,
+      "name": "Schockschuss",
+      "type": "skill",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        143
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 98,
+      "name": "Schockwelle der Regeneration",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 99,
+      "name": "Schrei der Unterwelt",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 100,
+      "name": "Schwäche des Fleisches",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 101,
+      "name": "Schwerter des Lichtes",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 102,
+      "name": "Schwerttraining",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 115,
+        "path": "SkillImages/Skills/102-schwerttraining/102-schwerttraining__bild-115.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        118
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/schwerttraining-102.png"
+      ]
+    },
+    {
+      "nr": 103,
+      "name": "Seelenfessel",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        80
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
+      ]
+    },
+    {
+      "nr": 104,
+      "name": "Seelenqual",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        80
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
+      ]
+    },
+    {
+      "nr": 105,
+      "name": "Seelenernte",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        80
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 106,
+      "name": "Sprungschlag",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker",
+        "Abenteuer",
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 107,
+      "name": "Stählerne Rüstung",
+      "type": "buff",
+      "classes": [
+        "Templar",
+        "Knight"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 108,
+      "name": "Strahlendes Aurafeld",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 109,
+      "name": "Sturm der Wut",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "rework-reference",
+      "selectedImage": null,
+      "draftImages": [
+        {
+          "reviewNumber": 162,
+          "path": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
+          "reason": "Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection."
+        }
+      ],
+      "uncertainCandidateNumbers": [
+        33
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 110,
+      "name": "Sturm des Feuers",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 111,
+      "name": "Sturmklinge",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 112,
+      "name": "Tobender Sturm",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 113,
+      "name": "Tödlicher Tanz",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 40,
+        "path": "SkillImages/Skills/113-toedlicher-tanz/113-toedlicher-tanz__bild-040.png",
+        "reason": "User describes the level-65 rogue skill jumping between enemies; catalogue confirms Tödlicher Tanz at level 65. Selected 040 for this action."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 114,
+      "name": "Überlebenswille",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar",
+        "Gladiator",
+        "Berserker",
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 153,
+        "path": "SkillImages/Skills/114-ueberlebenswille/114-ueberlebenswille__bild-153.png",
+        "reason": "User approved Überlebenswille; wounded fighter persists at low health. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 115,
+      "name": "Überschallklinge",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 150,
+        "path": "SkillImages/Skills/115-ueberschallklinge/115-ueberschallklinge__bild-150.png",
+        "reason": "User confirmed the blue crescent slash as Überschallklinge. Narrow blue-white cutting arc conveys a fast physical strike. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        46
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 116,
+      "name": "Unerschöpfliche Hoffnung",
+      "type": "passive",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 117,
+      "name": "Urteil des Himmels",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 118,
+      "name": "Vakuumimpuls",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
+      ]
+    },
+    {
+      "nr": 119,
+      "name": "Verbessertes Nachladen",
+      "type": "passive",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 120,
+      "name": "Reaper",
+      "type": "passive",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "rework-reference",
+      "selectedImage": null,
+      "draftImages": [
+        {
+          "reviewNumber": 49,
+          "path": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
+          "reason": "User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 121,
+      "name": "Verstärkter Pfeil",
+      "type": "skill",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 77,
+        "path": "SkillImages/Skills/121-verstaerkter-pfeil/121-verstaerkter-pfeil__bild-077.png",
+        "reason": "User identified charged or reinforced arrow. Catalogue has Verstärkter Pfeil; focused archer with empowered arrow matches."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 122,
+      "name": "Voll Durchziehen",
+      "type": "passive",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 123,
+      "name": "Wiederaufladung",
+      "type": "passive",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 124,
+      "name": "Wiederherstellung",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 39,
+        "path": "SkillImages/Skills/124-wiederherstellung/124-wiederherstellung__bild-039.png",
+        "reason": "User reiterated Wiederherstellung for 039. Gentle healing flow provides a distinct regenerative motif compared with direct wound healing 074."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        45,
+        47
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 125,
+      "name": "Windfesseln",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 103,
+        "path": "SkillImages/Skills/125-windfesseln/125-windfesseln__bild-103.png",
+        "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 7,
+          "path": "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png",
+          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+        },
+        {
+          "reviewNumber": 101,
+          "path": "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png",
+          "reason": "Triptych alternative; dedicated new single image selected instead."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png"
+      ]
+    },
+    {
+      "nr": 126,
+      "name": "Wirbelnde Klinge",
+      "type": "skill",
+      "classes": [
+        "Villian",
+        "Shadowwarrior",
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 25,
+        "path": "SkillImages/Skills/126-wirbelnde-klinge/126-wirbelnde-klinge__bild-025.png",
+        "reason": "User explicitly identified 025 as Wirbelnde Klinge; circling dual blades and stable close-combat action match."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        33,
+        46,
+        57
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 127,
+      "name": "Wutexplosion",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 128,
+      "name": "Wutklinge",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 161,
+        "path": "SkillImages/Skills/128-wutklinge/128-wutklinge__bild-161.png",
+        "reason": "User approved Wutklinge: clear weapon swing and red energy."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        34,
+        97,
+        98,
+        99
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 129,
+      "name": "Ewige Verderbnis",
+      "type": "passive",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 130,
+      "name": "Zielschuss",
+      "type": "skill",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 131,
+      "name": "Zweihändiges Axttraining",
+      "type": "passive",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 120,
+        "path": "SkillImages/Skills/131-zweihaendiges-axttraining/131-zweihaendiges-axttraining__bild-120.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png"
+      ]
+    },
+    {
+      "nr": 132,
+      "name": "Zweihändiges Streitkolbentraining",
+      "type": "passive",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 133,
+      "name": "Tamen",
+      "type": "skill",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
+      ]
+    },
+    {
+      "nr": 134,
+      "name": "Bindung",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
+      ]
+    },
+    {
+      "nr": 135,
+      "name": "Kontrolle",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
+      ]
+    },
+    {
+      "nr": 136,
+      "name": "Beschwören",
+      "type": "skill",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualiost",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        37,
+        131
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 137,
+      "name": "Zurückrufen",
+      "type": "skill",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        131
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 138,
+      "name": "Zucht",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 24,
+        "path": "SkillImages/Skills/138-zucht/138-zucht__bild-024.png",
+        "reason": "Vom Nutzer als Zucht benannt; Jungtier, Ei und Betreuung sind eindeutig und ruhig dargestellt."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png"
+      ]
+    },
+    {
+      "nr": 139,
+      "name": "Ausdauertraining",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
+      ]
+    },
+    {
+      "nr": 140,
+      "name": "Standhaft",
+      "type": "passive",
+      "classes": [
+        "Butcher",
+        "Destroyer",
+        "Knight",
+        "Templar",
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 141,
+      "name": "Eiserner Wille",
+      "type": "passive",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 142,
+      "name": "Ausweichtraining",
+      "type": "passive",
+      "classes": [
+        "Archer",
+        "Hunter",
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 143,
+      "name": "Immunität",
+      "type": "passive",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 144,
+      "name": "Rüstungstraining",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 117,
+        "path": "SkillImages/Skills/144-ruestungstraining/144-ruestungstraining__bild-117.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png"
+      ]
+    },
+    {
+      "nr": 145,
+      "name": "Durchhalten",
+      "type": "passive",
+      "classes": [
+        "Gladiator",
+        "Berserker",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 146,
+      "name": "List des Schurken",
+      "type": "selfBuff",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 148,
+        "path": "SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png",
+        "reason": "Smirking hooded rogue with dagger suits List des Schurken better than Herz des Verräters. Restrained realistic portrait; dark face noted during review. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 147,
+      "name": "Erweckung der Leidenschaft",
+      "type": "buff",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 148,
+      "name": "Scharfer Instinkt",
+      "type": "selfBuff",
+      "classes": [
+        "Summoner",
+        "Soulseeker",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 149,
+      "name": "Macht der Wildnis",
+      "type": "selfBuff",
+      "classes": [
+        "Shamane",
+        "High Elves",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 150,
+      "name": "Macht des Begleiters",
+      "type": "buff",
+      "classes": [
+        "Hunter",
+        "Archer",
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 151,
+      "name": "Für die Ehre",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 152,
+      "name": "Giftpfeil",
+      "type": "selfBuff",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 153,
+      "name": "Treffsicherheit",
+      "type": "selfBuff",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 154,
+      "name": "Auge des Falken",
+      "type": "selfBuff",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 155,
+      "name": "Sechster Sinn",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 156,
+      "name": "Waldläufer",
+      "type": "selfBuff",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 157,
+      "name": "Pfeil der Vorfahren",
+      "type": "selfBuff",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 125,
+        "path": "SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 158,
+      "name": "Provozieren",
+      "type": "selfBuff",
+      "classes": [
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 159,
+      "name": "Kritische Schläge",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 160,
+      "name": "Stolz des Kriegers",
+      "type": "selfBuff",
+      "classes": [
+        "Knight",
+        "Templar",
+        "Ritter",
+        "Tempelritter"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 161,
+      "name": "Energie der Wut",
+      "type": "selfBuff",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 160,
+        "path": "SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png",
+        "reason": "User approved Energie der Wut: empowered body, clenched fists and warrior symbol."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 162,
+      "name": "Innere Kraft",
+      "type": "selfBuff",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 163,
+      "name": "Volles Potential",
+      "type": "selfBuff",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 164,
+      "name": "Natürlicher Schutz",
+      "type": "selfBuff",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 165,
+      "name": "Aura Unterdrückung",
+      "type": "selfBuff",
+      "classes": [
+        "Herbalist",
+        "Witcher",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 166,
+      "name": "Alles im Fluss",
+      "type": "buff",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 167,
+      "name": "Entgiftung",
+      "type": "selfBuff",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 168,
+      "name": "Widerliches Gebräu",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 169,
+      "name": "Innere Unruhe",
+      "type": "selfBuff",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 170,
+      "name": "Energie des Lebens",
+      "type": "selfBuff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        45,
+        47
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 171,
+      "name": "Aktive Deckung",
+      "type": "selfBuff",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 126,
+        "path": "SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 52,
+          "path": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-052.png",
+          "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
+        },
+        {
+          "reviewNumber": 58,
+          "path": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-058.png",
+          "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 172,
+      "name": "Kampfinstinkt",
+      "type": "selfBuff",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 173,
+      "name": "Geist des Kriegers",
+      "type": "selfBuff",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 174,
+      "name": "Blutrausch",
+      "type": "selfBuff",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 175,
+      "name": "Bis in den Tot",
+      "type": "selfBuff",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 176,
+      "name": "Ewiger Sieger",
+      "type": "passive",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 177,
+      "name": "Ungebrochen",
+      "type": "passive",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 178,
+      "name": "Geist des Feuers",
+      "type": "selfBuff",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 179,
+      "name": "Dunkle Macht",
+      "type": "buff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 180,
+      "name": "Seelenplage",
+      "type": "skill",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 181,
+      "name": "Arkane Aufladung",
+      "type": "passive",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 182,
+      "name": "Macht der Seelen",
+      "type": "passive",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 183,
+      "name": "Gute Reflexe",
+      "type": "selfBuff",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 141,
+        "path": "SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png",
+        "reason": "User explicitly confirmed Gute Reflexe (183). Figure dodging incoming arrows illustrates improved reflexes; existing self-buff mechanics unchanged."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 184,
+      "name": "Hinterhältiger Pfeil",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 142,
+        "path": "SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png",
+        "reason": "User identified Hinterhältiger Pfeil. Arrow and separate marked impact convey the skill symbolically; exact delayed damage collection is not depicted literally. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 185,
+      "name": "Seelenschuss",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 186,
+      "name": "Seelensammler",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 187,
+      "name": "Hartes Training",
+      "type": "passive",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 149,
+        "path": "SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png",
+        "reason": "User explicitly identified Hartes Training. Exhausted character training on the ground communicates effort without excessive magic effects. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 188,
+      "name": "Dunkler Schleier",
+      "type": "selfBuff",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 113,
+        "path": "SkillImages/Skills/188-dunkler-schleier/188-dunkler-schleier__bild-113.png",
+        "reason": "Hooded figure dissolving into shadow; clear stealth motif for Dunkler Schleier."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 189,
+      "name": "Herz des Verräters",
+      "type": "selfBuff",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 190,
+      "name": "Keine Gnade",
+      "type": "selfBuff",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 191,
+      "name": "Flinke Füße",
+      "type": "buff",
+      "classes": [
+        "Villian",
+        "Shadowwarrior",
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        11
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 192,
+      "name": "Macht des Felsens",
+      "type": "buff",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 144,
+        "path": "SkillImages/Skills/192-macht-des-felsens/192-macht-des-felsens__bild-144.png",
+        "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        36
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png"
+      ]
+    },
+    {
+      "nr": 193,
+      "name": "Macht des Wassers",
+      "type": "buff",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 147,
+        "path": "SkillImages/Skills/193-macht-des-wassers/193-macht-des-wassers__bild-147.png",
+        "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 194,
+      "name": "Herr der Elemente",
+      "type": "selfBuff",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 15,
+        "path": "SkillImages/Skills/194-herr-der-elemente/194-herr-der-elemente__bild-015.png",
+        "reason": "User explicitly selected 015 for Herr der Elemente instead of 066."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 195,
+      "name": "Lichtwaffe",
+      "type": "buff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 196,
+      "name": "Strahlende Rüstung",
+      "type": "buff",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 197,
+      "name": "Aurora-Segen",
+      "type": "buff",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 200,
+      "name": "Mana Umwandlung",
+      "type": "skill",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 201,
+      "name": "Waffentraining",
+      "type": "passive",
+      "classes": [
+        "Abenteuer",
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker",
+        "Knight",
+        "Templar",
+        "Herbalist",
+        "Witcher",
+        "Archer",
+        "Hunter",
+        "Druide",
+        "Alchemist",
+        "Summoner",
+        "Soulseeker",
+        "Bloodmage",
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest",
+        "Ritualist",
+        "Shamane",
+        "High Elves",
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        118
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
+      ]
+    },
+    {
+      "nr": 202,
+      "name": "Verbrennen",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 203,
+      "name": "Kanalisierung",
+      "type": "passive",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 132,
+        "path": "SkillImages/Skills/203-kanalisierung/203-kanalisierung__bild-132.png",
+        "reason": "User identified Kanalisierung. Calm inward focus symbolizes the passive mana-capacity skill; no active mana regeneration mechanic added."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 204,
+      "name": "Katalysator Rein",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 205,
+      "name": "Katalysator Unrein",
+      "type": "skill",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 206,
+      "name": "Lunare Inkanation",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 207,
+      "name": "Himmlische Aufopferung",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 208,
+      "name": "Das ewige Wissen",
+      "type": "passive",
+      "classes": [
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 209,
+      "name": "Verloren in der Dunkelheit",
+      "type": "passive",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 210,
+      "name": "Lichtblitz",
+      "type": "skill",
+      "classes": [],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 211,
+      "name": "Aurora Wellen",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 212,
+      "name": "Himmelsbrecher",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 159,
+        "path": "SkillImages/Skills/212-himmelsbrecher/212-himmelsbrecher__bild-159.png",
+        "reason": "User approved Himmelsbrecher: warrior is the struck target; light impact and area shockwave."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png"
+      ]
+    },
+    {
+      "nr": 213,
+      "name": "Strafendes Licht",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 214,
+      "name": "Ausbrennen",
+      "type": "passive",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 215,
+      "name": "Heiliges Kreuz",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 216,
+      "name": "Heilige Vernichtung",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 217,
+      "name": "Göttliche Nova",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 218,
+      "name": "Licht kristallenes Gefängnis",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        75
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 219,
+      "name": "Manaexplosion",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 220,
+      "name": "Bannmagie",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
+      ]
+    },
+    {
+      "nr": 221,
+      "name": "Windschlitzer",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist",
+        "Herbalist",
+        "Witcher"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        46
+      ],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
+      ]
+    },
+    {
+      "nr": 222,
+      "name": "Vergessener Zauber",
+      "type": "passive",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 223,
+      "name": "Geschwindigkeit der Dox",
+      "type": "buff",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        30
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 224,
+      "name": "Macht des Feuers",
+      "type": "buff",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 146,
+        "path": "SkillImages/Skills/224-macht-des-feuers/224-macht-des-feuers__bild-146.png",
+        "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet04/macht-des-feuers-224.png"
+      ]
+    },
+    {
+      "nr": 225,
+      "name": "Macht des Geistes",
+      "type": "buff",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 145,
+        "path": "SkillImages/Skills/225-macht-des-geistes/225-macht-des-geistes__bild-145.png",
+        "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 226,
+      "name": "Seelenbegleiter",
+      "type": "skill",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 130,
+        "path": "SkillImages/Skills/226-seelenbegleiter/226-seelenbegleiter__bild-130.png",
+        "reason": "User identified Seelenbegleiter. Spectral wolf with the master provides a distinct soul-companion motif."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 227,
+      "name": "Dämonische Schockwelle",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 228,
+      "name": "Geheiligte Barriere",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 44,
+        "path": "SkillImages/Skills/228-geheiligte-barriere/228-geheiligte-barriere__bild-044.png",
+        "reason": "User proposes blue magical damage-reducing barrier. Catalogue confirms Geheiligte Barriere reduces magical damage; image selected for that skill."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        51
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 229,
+      "name": "Spektralketten",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        80
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 230,
+      "name": "Blutiger Durchbruch",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 231,
+      "name": "Luminus",
+      "type": "skill",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 133,
+        "path": "SkillImages/Skills/231-luminus/231-luminus__bild-133.png",
+        "reason": "User identified Luminos, catalog Luminus: a bird-shaped light impulse flies toward the enemy and deals one-time damage. Clear projectile silhouette and realistic materials fit the selected style. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png"
+      ]
+    },
+    {
+      "nr": 232,
+      "name": "Dunkler Impuls",
+      "type": "skill",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 233,
+      "name": "Kriegerischer Ansturm",
+      "type": "skill",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 234,
+      "name": "Zorn des Henkers",
+      "type": "skill",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
+      ]
+    },
+    {
+      "nr": 235,
+      "name": "Meteoritenschauer",
+      "type": "skill",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 104,
+        "path": "SkillImages/Skills/235-meteoritenschauer/235-meteoritenschauer__bild-104.png",
+        "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 31,
+          "path": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-031.png",
+          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+        },
+        {
+          "reviewNumber": 100,
+          "path": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-100.png",
+          "reason": "Triptych alternative; dedicated new single image selected instead."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png"
+      ]
+    },
+    {
+      "nr": 236,
+      "name": "Teufelspakt",
+      "type": "selfBuff",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 237,
+      "name": "Morrak´s Meister",
+      "type": "passive",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        37,
+        128
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 238,
+      "name": "Attentäter",
+      "type": "selfBuff",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 151,
+        "path": "SkillImages/Skills/238-attentaeter/238-attentaeter__bild-151.png",
+        "reason": "User explicitly assigned the red assassin image to Attentäter. Hooded dual-blade fighter and motion trails convey speed and precision. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        30
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 239,
+      "name": "Frostschauer",
+      "type": "skill",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [
+        69
+      ],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 240,
+      "name": "Permafrost",
+      "type": "selfBuff",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 241,
+      "name": "Zahl der Opfer",
+      "type": "passive",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 152,
+        "path": "SkillImages/Skills/241-zahl-der-opfer/241-zahl-der-opfer__bild-152.png",
+        "reason": "User approved Zahl der Opfer; numerous spectral souls represent the stored soul reserve. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 242,
+      "name": "Assimilation",
+      "type": "selfBuff",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 243,
+      "name": "Technische Perfektion",
+      "type": "passive",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 244,
+      "name": "Naturgeist",
+      "type": "skill",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 129,
+        "path": "SkillImages/Skills/244-naturgeist/244-naturgeist__bild-129.png",
+        "reason": "User identified Naturgeist. Wood, leaves and summoner provide a clear nature-spirit motif."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 245,
+      "name": "Breitschwert-Training",
+      "type": "passive",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
+      ]
+    },
+    {
+      "nr": 246,
+      "name": "Wilde Bindung",
+      "type": "passive",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 247,
+      "name": "Beharrlichkeit",
+      "type": "passive",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 248,
+      "name": "Kreuzhieb",
+      "type": "skill",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 249,
+      "name": "Rudelangriff",
+      "type": "skill",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "rework-reference",
+      "selectedImage": null,
+      "draftImages": [
+        {
+          "reviewNumber": 42,
+          "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-042.png",
+          "reason": "Two charging wolves make a readable pack attack motif. User proposes Rudelangriff. Keep as named reference: spirit-like wolf rendering should be adapted to the intended player-and-companion action and main style."
+        },
+        {
+          "reviewNumber": 114,
+          "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
+          "reason": "Character attacks with wolves, a better pack-attack reference than ghost wolves. Three wolves instead of up to two companions and dense debris need review; not selected as finished."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 250,
+      "name": "Lebenstransfer",
+      "type": "skill",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 127,
+        "path": "SkillImages/Skills/250-lebenstransfer/250-lebenstransfer__bild-127.png",
+        "reason": "User explicitly clarified pet healing as Lebenstransfer. Human tending an injured companion matches that skill."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 251,
+      "name": "Blutender Schnitt",
+      "type": "skill",
+      "classes": [
+        "Abenteuer"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 119,
+        "path": "SkillImages/Skills/251-blutender-schnitt/251-blutender-schnitt__bild-119.png",
+        "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 252,
+      "name": "Streitkolbentraining",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 253,
+      "name": "Gunst der Sylphen",
+      "type": "passive",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 254,
+      "name": "Weisheit des Salamanders",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 255,
+      "name": "Felszähne",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 105,
+        "path": "SkillImages/Skills/255-felszaehne/255-felszaehne__bild-105.png",
+        "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+      },
+      "draftImages": [
+        {
+          "reviewNumber": 41,
+          "path": "SkillImages/Unzugeordnet/255-felszaehne__bild-041.png",
+          "reason": "New Felszähne image selected; retain old stone-spike image as alternative."
+        }
+      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 256,
+      "name": "Felsensalve",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 139,
+        "path": "SkillImages/Skills/256-felsensalve/256-felsensalve__bild-139.png",
+        "reason": "Successive rocks launched toward an enemy illustrate Felsensalve."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png"
+      ]
+    },
+    {
+      "nr": 257,
+      "name": "Feurige Leidenschaft",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 258,
+      "name": "Erdsäule",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 138,
+        "path": "SkillImages/Skills/258-erdsaeule/258-erdsaeule__bild-138.png",
+        "reason": "Caster raised on a stone pillar clearly illustrates Erdsäule."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 259,
+      "name": "Weisheit des Erdweisen",
+      "type": "passive",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 260,
+      "name": "Läuterung",
+      "type": "passive",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 137,
+        "path": "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
+        "reason": "User identified Läuterung. Gentle light circle used symbolically for passive protection; catalog does not remove poison or cleanse a group. No mechanics changed."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 261,
+      "name": "Dornige Rose",
+      "type": "passive",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 157,
+        "path": "SkillImages/Skills/261-dornige-rose/261-dornige-rose__bild-157.png",
+        "reason": "User approved Dornige Rose; roses and prominent thorns identify the passive specialization. No gameplay change."
+      },
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 262,
+      "name": "Durchdringender Schuss",
+      "type": "skill",
+      "classes": [
+        "Summoner",
+        "Soulseeker"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    },
+    {
+      "nr": 263,
+      "name": "Stoßgebet",
+      "type": "skill",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "status": "missing",
+      "selectedImage": null,
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": []
+    }
+  ]
+}

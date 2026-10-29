@@ -1,0 +1,1049 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b71",
+    "skillName_eng": "Dodge Roll",
+    "__v": 0,
+    "category": "active",
+    "cd": 4,
+    "charClass": [
+      "Hunter",
+      "Archer",
+      "Abenteuer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner maximalen Ausdauer und hat 4 Sekunden Cooldown, auf Skilllevel 2 sind es 10 Prozent und 2 Sekunden. Die Rolle dauert vorläufig 1 Sekunde und kostet kein Mana.",
+    "description_eng": "Dodge with a roll. At skill level 1 it costs 15 percent of maximum stamina with a 4 second cooldown; at level 2 it costs 10 percent with a 2 second cooldown. The provisional roll duration is 1 second. It costs no mana.",
+    "dmgType": "Movement",
+    "maxSkillLv": 2,
+    "maxUpgradeLv": 10,
+    "nr": 14,
+    "skillName_de": "Ausweichrolle",
+    "skillpoints": 1,
+    "cooldownScaling": {
+      "type": "table",
+      "values": [
+        4,
+        2
+      ]
+    },
+    "dur": 1,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      },
+      {
+        "resource": "stamina",
+        "reference": "maxStamina",
+        "unit": "fraction",
+        "scaling": {
+          "type": "table",
+          "base": 0.15,
+          "values": [
+            0.15,
+            0.1
+          ]
+        }
+      }
+    ],
+    "castTimeSeconds": 0,
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 4,
+              "perLevel": -2
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "1",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "max": 1,
+            "rule": {
+              "kind": "linear",
+              "base": 0.15,
+              "perLevel": -0.04999999999999999
+            }
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "effectKind": "movement",
+    "target": "self",
+    "type": "buff",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 130,
+      "rankCosts": [
+        130,
+        170
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04b78",
+    "skillName_eng": "Dashing",
+    "__v": 0,
+    "category": "active",
+    "cd": 6,
+    "charClass": [
+      "Summoner",
+      "Soulseeker",
+      "Abenteuer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Rutsche schnell in eine Richtung. Mit höheren Skillstufen sinken Ausdauerkosten, Cooldown und Bewegungsdauer, während die Reichweite steigt. Auf Level 1 bewegst du dich 1 Meter in 1 Sekunde bei 6 Sekunden Cooldown und 50 Prozent Ausdauerkosten. Auf Level 10 sind es 2 Meter in 0,5 Sekunden bei 3 Sekunden Cooldown und 20 Prozent Ausdauerkosten. Dash kostet kein Mana.",
+    "description_eng": "Slide quickly in a direction. Higher skill levels reduce stamina cost, cooldown and movement duration while increasing distance. At level 1, move 1 meter in 1 second with a 6 second cooldown and 50 percent stamina cost. At level 10, move 2 meters in 0.5 seconds with a 3 second cooldown and 20 percent stamina cost. Dash costs no mana.",
+    "dmgType": "Movement",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 21,
+    "skillName_de": "Dash",
+    "skillpoints": 1,
+    "activation": "manual",
+    "cooldownScaling": {
+      "type": "table",
+      "values": [
+        6,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "dur": 1,
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        1,
+        1,
+        1,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "movement": {
+      "type": "directionalSlide",
+      "distanceMeters": 1,
+      "distanceScaling": {
+        "type": "table",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1.5,
+          1.5,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      },
+      {
+        "resource": "stamina",
+        "reference": "maxStamina",
+        "unit": "fraction",
+        "scaling": {
+          "type": "table",
+          "base": 0.5,
+          "values": [
+            0.5,
+            0.45,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.2
+          ]
+        }
+      }
+    ],
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "thresholds",
+              "base": 6,
+              "changes": [
+                {
+                  "level": 2,
+                  "value": 5
+                },
+                {
+                  "level": 3,
+                  "value": 4
+                },
+                {
+                  "level": 6,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 1,
+            "steps": [
+              0,
+              0,
+              -0.25,
+              0
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "movement",
+            "distanceScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 1,
+            "changes": [
+              {
+                "level": 5,
+                "value": 1.5
+              },
+              {
+                "level": 7,
+                "value": 2
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "1",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "max": 1,
+            "rule": {
+              "kind": "thresholds",
+              "base": 0.5,
+              "changes": [
+                {
+                  "level": 2,
+                  "value": 0.45
+                },
+                {
+                  "level": 3,
+                  "value": 0.4
+                },
+                {
+                  "level": 10,
+                  "value": 0.2
+                }
+              ]
+            }
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "effectKind": "movement",
+    "target": "self",
+    "type": "buff",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04b7c",
+    "skillName_eng": "Double Jump",
+    "__v": 0,
+    "category": "active",
+    "cd": 8,
+    "charClass": [
+      "Hunter",
+      "Archer",
+      "Abenteuer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreichen. Die vorläufige Sprunghöhe steigt von 1,50 auf 2,00 Meter. Die Ausdauerkosten sinken von 60 auf 25 Prozent, der Cooldown von 8 auf 4 Sekunden und die Bewegungsdauer von 2,5 auf 2 Sekunden. Die Bewegung wird später im Spiel geprüft.",
+    "description_eng": "An additional jump lets you jump higher and reach elevated locations. Provisional jump height increases from 1.50 to 2.00 meters. Stamina cost decreases from 60 to 25 percent, cooldown from 8 to 4 seconds, and movement duration from 2.5 to 2 seconds. Movement will be verified in game.",
+    "dmgType": "Movement",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 25,
+    "skillName_de": "Doppelsprung",
+    "skillpoints": 1,
+    "activation": "manual",
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 8,
+      "perLevel": -0.4444444444444444
+    },
+    "dur": 2.5,
+    "durationScaling": {
+      "type": "linear",
+      "base": 2.5,
+      "perLevel": -0.05555555555555555
+    },
+    "movement": {
+      "type": "doubleJump",
+      "heightMeters": 1.5,
+      "heightStatus": "provisional",
+      "heightScaling": {
+        "type": "linear",
+        "base": 1.5,
+        "perLevel": 0.05555555555555555
+      }
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      },
+      {
+        "resource": "stamina",
+        "reference": "maxStamina",
+        "unit": "fraction",
+        "scaling": {
+          "type": "linear",
+          "base": 0.6,
+          "perLevel": -0.03888888888888889
+        }
+      }
+    ],
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 8,
+              "perLevel": -0.4444444444444444
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2.5,
+            "perLevel": -0.05555555555555555
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "movement",
+            "heightScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 1.5,
+            "perLevel": 0.05555555555555555
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "1",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "max": 1,
+            "rule": {
+              "kind": "linear",
+              "base": 0.6,
+              "perLevel": -0.03888888888888889
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "effectKind": "movement",
+    "target": "self",
+    "type": "buff",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c26",
+    "skillName_eng": "Light Weapon",
+    "__v": 0,
+    "category": "active",
+    "cd": 60,
+    "charClass": [],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erhöhe den physischen Angriff aller Waffen. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
+    "description_eng": "Increase the physical attack of all weapons. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
+    "dmgType": "buff",
+    "dur": 1800,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 195,
+    "patk": 18,
+    "skillName_de": "Lichtwaffe",
+    "skillpoints": 1,
+    "levelProgression": {
+      "version": 1,
+      "rules": [],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "target": "group",
+    "type": "buff",
+    "castTimeSeconds": 0.3,
+    "castTimeStatus": "defined",
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c27",
+    "skillName_eng": "Radiant Armor",
+    "__v": 0,
+    "category": "active",
+    "cd": 60,
+    "charClass": [],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erhöhe die Verteidigung aller Rüstungen. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
+    "description_eng": "Increase the defense of all armors. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
+    "dmgType": "buff",
+    "dur": 1800,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 196,
+    "pdef": 18,
+    "skillName_de": "Strahlende Rüstung",
+    "skillpoints": 1,
+    "levelProgression": {
+      "version": 1,
+      "rules": [],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "target": "group",
+    "type": "buff",
+    "castTimeSeconds": 0.3,
+    "castTimeStatus": "defined",
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c28",
+    "skillName_eng": "Aurora's Blessing",
+    "__v": 0,
+    "category": "active",
+    "cd": 60,
+    "charClass": [
+      "Healer",
+      "Priest"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Aurora-Segen vereint die bisherigen Angriffs-, Mentalitäts- und Verteidigungssegen. Je Stufe +2 Stärke, Vitalität, Intelligenz und Willenskraft sowie +2 direkte MP-Regeneration je Tick. Auf Stufe 10 jeweils +20 der vier Attribute und +20 MP-Regeneration je Tick. Keine direkten Boni auf P-Angriff, M-Angriff, P-Abwehr oder M-Abwehr. Die bisherigen separaten Segen werden nicht zusätzlich gestapelt. Dauer 30 Minuten, Cooldown 60 Sekunden, Castzeit 0,3 Sekunden. Mana-Kosten: 35 + 21 je weiterer Stufe.",
+    "description_eng": "Combines the former Attack, Mentality and Defense blessings. Each level grants +2 Strength, Vitality, Intelligence and Wisdom and +2 direct Mana regeneration per tick. Level 10 grants +20 of each of those four attributes and +20 Mana regeneration per tick. No direct physical/magical attack or defense bonuses. Former separate blessings do not stack in addition. Duration 30 minutes, cooldown 60 seconds, cast time 0.3 seconds. Mana cost: 35 + 21 per additional level.",
+    "dmgType": "buff",
+    "dur": 1800,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 197,
+    "skillName_de": "Aurora-Segen",
+    "skillpoints": 1,
+    "str": 2,
+    "statBonusUnits": {
+      "str": "flat",
+      "vita": "flat",
+      "int": "flat",
+      "wis": "flat",
+      "manaRegen": "flat"
+    },
+    "statScaling": {
+      "str": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      },
+      "vita": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      },
+      "int": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      },
+      "wis": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      },
+      "manaRegen": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      }
+    },
+    "int": 2,
+    "manaRegen": 2,
+    "vita": 2,
+    "wis": 2,
+    "castTimeSeconds": 0.3,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 35,
+          "perLevel": 21
+        }
+      }
+    ],
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "str"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "vita"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "int"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "wis"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "manaRegen"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 35,
+              "perLevel": 21
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "target": "group",
+    "type": "buff",
+    "castTimeStatus": "defined",
+    "learningRequirements": {
+      "minimumCharacterLevel": 20,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c29",
+    "skillName_eng": "Blessing of Mentality",
+    "__v": 0,
+    "category": "active",
+    "cd": 60,
+    "charClass": [],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erhöht die Mana-Regeneration aller Gruppenmitglieder um 18 sowie ihre Intelligenz und Weisheit um jeweils 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
+    "description_eng": "Increases all group members' mana regeneration by 18 and their Intelligence and Wisdom by 2 each per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
+    "dmgType": "buff",
+    "dur": 1800,
+    "int": 2,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 198,
+    "skillName_de": "Segen der Mentalität",
+    "skillpoints": 1,
+    "wis": 2,
+    "manaRegen": 18,
+    "statBonusUnits": {
+      "manaRegen": "flat",
+      "int": "flat",
+      "wis": "flat"
+    },
+    "statScaling": {
+      "manaRegen": {
+        "type": "linear",
+        "base": 18,
+        "perLevel": 18
+      },
+      "int": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      },
+      "wis": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      }
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "manaRegen"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 18,
+            "perLevel": 18
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "int"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "wis"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "target": "group",
+    "type": "buff",
+    "castTimeSeconds": 0.3,
+    "castTimeStatus": "defined",
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c2a",
+    "skillName_eng": "Blessing of Defense",
+    "__v": 0,
+    "category": "active",
+    "cd": 60,
+    "charClass": [],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erhöht die physische und magische Verteidigung aller Gruppenmitglieder um jeweils 18 sowie ihre Vitalität um 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
+    "description_eng": "Increases all group members' physical and magical defense by 18 each and their Vitality by 2 per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
+    "dmgType": "buff",
+    "dur": 1800,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "mdef": 18,
+    "nr": 199,
+    "pdef": 18,
+    "skillName_de": "Segen der Verteidigung",
+    "skillpoints": 1,
+    "vita": 2,
+    "statBonusUnits": {
+      "pdef": "flat",
+      "mdef": "flat",
+      "vita": "flat"
+    },
+    "statScaling": {
+      "pdef": {
+        "type": "linear",
+        "base": 18,
+        "perLevel": 18
+      },
+      "mdef": {
+        "type": "linear",
+        "base": 18,
+        "perLevel": 18
+      },
+      "vita": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2
+      }
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "pdef"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 18,
+            "perLevel": 18
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "mdef"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 18,
+            "perLevel": 18
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "vita"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 2,
+            "perLevel": 2
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "target": "group",
+    "type": "buff",
+    "castTimeSeconds": 0.3,
+    "castTimeStatus": "defined",
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

@@ -1,6 +1,6 @@
 {
   "source": "data/skills.json",
-  "catalogCount": 263,
+  "catalogCount": 261,
   "grouping": "Union of base and advancement class; shared skill counted once",
   "defensive": "Additional non-exclusive active protection/avoidance tag",
   "starterIncluded": "Six creature skills 133-138 counted according to actual class assignment",
@@ -3784,5 +3784,6 @@
       "category": "offensive",
       "activeDefensive": false
     }
-  ]
+  ],
+  "sourceCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3"
 }

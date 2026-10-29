@@ -56,6 +56,9 @@ const characterSchema = mongoose.Schema({
         default: 1,
     },
     experience: number,
+    isDead: { type: Boolean, default: false },
+    highestLevel: { type: Number, min: 1 },
+    respawnPoint: { type: [Number], default: undefined },
     skillpoints: {
         type: Number,
         default: 0,
@@ -65,6 +68,11 @@ const characterSchema = mongoose.Schema({
         ref: 'skills'
     }],
     completedSkillQuests: { type: [{ type: String, enum: ['foundation', 'specialization'] }], default: () => [] },
+    activeBuffs: { type: [new Schema({
+        number: { type: Number, min: 1, max: 263, required: true },
+        level: { type: Number, min: 1, max: 1000, required: true },
+        remainingSeconds: { type: Number, min: 0, max: 86400, required: true },
+    }, { _id: false })], default: () => [] },
     toolbarSkills: { type: [new Schema({
         bar: { type: Number, min: 0, max: 3, required: true },
         index: { type: Number, min: 0, max: 9, required: true },

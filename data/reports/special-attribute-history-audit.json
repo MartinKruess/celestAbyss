@@ -1,0 +1,2270 @@
+{
+  "date": "2026-10-29",
+  "status": "reviewedCleanupApplied",
+  "scope": [
+    "Faith",
+    "Victim",
+    "Ambush"
+  ],
+  "scanSummary": {
+    "dataJsonFiles": 1794,
+    "matchingFiles": 368,
+    "byScope": {
+      "currentTree": 89,
+      "frozenSimulationInput": 86,
+      "history": 193
+    },
+    "historyCountIsAcrossDataIncludingLocalization": true
+  },
+  "currentTruth": [
+    {
+      "topic": "Faith/Victim as attack attributes",
+      "finding": "Retired. Current stat profile accepts only seven primary attributes; Luminet/Ritualist attack uses Intelligence. Zero compatibility fields or historical names do not imply an active conversion.",
+      "evidence": [
+        "services/characterStats.js:12",
+        "services/characterStats.js:58",
+        "tests/characterStats.test.js:15",
+        "tests/timedDamageSimulation.test.js:220",
+        "docs/character-stat-foundation.md"
+      ]
+    },
+    {
+      "topic": "Ambush/Hinterhalt",
+      "finding": "Still present in current skill definitions 146,148,151 and buff transport. Not an active primary-attribute attack conversion in characterStats. Legacy R6 comparisons contain a planned/unlocked physical attack assumption; preserve current fields until separately decided.",
+      "evidence": [
+        "data/skills.json",
+        "services/buffSkills.js:7",
+        "services/characterStats.js:40",
+        "data/balancing/attribute-model.json",
+        "data/balancing/class-comparison-level60.json",
+        "services/timedDamageSimulation.js:70"
+      ]
+    },
+    {
+      "topic": "Victim wording versus soul mechanics",
+      "finding": "Zahl der Opfer and souls are current mechanics; their names do not reintroduce the retired Victim attribute. Preserve independently.",
+      "evidence": [
+        "services/soulReserveBonus.js",
+        "services/timedDamageSimulation.js:68"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "category": "obsoleteNumericExperiments",
+      "finding": "INT 1.6/1.7 with old Faith/Victim factors and the separate factor-2 unlock scenario are superseded. Three Faith-fortification probes actually test INT/WIS alternatives, not Faith as an attack attribute. Current skill 74 has +30 INT/-10 WIS at rank 10; probes used +20/-10, +30/-15, +40/-20."
+    },
+    {
+      "category": "mixedStillConsumed",
+      "path": "data/balancing/single-intelligence-mages-damage-comparison.json",
+      "bytes": 2095230,
+      "finding": "Old damage totals are not live truth, but two scripts still read its attack-priority/search configuration.",
+      "consumers": [
+        "scripts/recheckKnownCasterPolicies.js",
+        "scripts/simulateFireballEnergyMinusHundred.js"
+      ],
+      "minimumPayloadCandidate": [
+        "classes[].key",
+        "classes[].skillsPreferred.search",
+        "classes[].skillsPreferred.result.config"
+      ],
+      "action": "Required Ritualist search configuration extracted unchanged to data/balancing/caster-search-seeds.json; both consumers updated; full old damage report removed.",
+      "verification": "600-second simulation produces exactly the same complete result; damage 1249733.8407 with current inputs."
+    },
+    {
+      "category": "mixedTestFixture",
+      "path": "data/balancing/single-intelligence-mages-decision.json",
+      "finding": "Current removal rule is valuable; before/after skill and item arrays are directly imported by tests. Some assertions are already obsolete after later balance changes.",
+      "consumers": [
+        "tests/singleIntelligenceMages.test.js",
+        "tests/skillProgression.test.js"
+      ],
+      "action": "Historical migration assertions retired; current attribute/storage invariants replace them. Unrelated progression tests now check current rank resolution and source immutability rather than an obsolete whole-catalog migration snapshot. Decision record removed; final rule preserved in character-stat-foundation.md."
+    },
+    {
+      "category": "contradictoryCurrentLabel",
+      "paths": [
+        "docs/balancing/all-class-timed-damage.md",
+        "scripts/calculateAllClassTimedDamage.js",
+        "data/balancing/class-comparison-level60.json"
+      ],
+      "finding": "Report/generator prose says Ambush removed, while the legacy comparison contains a 28.8 physical-attack contribution and the generator passes the planned Ambush factor. This is a model/documentation inconsistency, not proof that the runtime uses that conversion.",
+      "resolution": "Prose in report and generator corrected to identify the legacy Ambush comparison assumption. Calculated numbers and live definitions unchanged."
+    },
+    {
+      "category": "pinnedSimulationInputs",
+      "finding": "Frozen snapshots cannot all be deleted: timedDamageSimulation.test.js loads the exact skills snapshot by report.inputHashes. Current reports are historical checkpoints, not exports of the current skill catalog.",
+      "evidence": [
+        "tests/timedDamageSimulation.test.js:122",
+        "scripts/calculateAllClassTimedDamage.js:66"
+      ]
+    },
+    {
+      "category": "unrelatedMixedSnapshots",
+      "finding": "Many history files mention retired attributes only because they contain whole skill/class/item snapshots. They also preserve other changes. A keyword match is not clearance to remove the entire file."
+    }
+  ],
+  "focusReviewFiles": [
+    {
+      "path": "data/balancing/luminet-ritualist-int16-faith18-before.json",
+      "bytes": 192572,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/setTwoMageInt16Faith18.js"
+      ]
+    },
+    {
+      "path": "data/balancing/luminet-ritualist-int17-special19-before.json",
+      "bytes": 180660,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/setTwoMageInt17Special19.js"
+      ]
+    },
+    {
+      "path": "data/balancing/remove-three-caster-conversion-bonuses-before.json",
+      "bytes": 183768,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/removeThreeCasterConversionBonuses.js"
+      ]
+    },
+    {
+      "path": "data/balancing/special-attribute-unlock-scenario.json",
+      "bytes": 1645739,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/calculateSpecialAttributeUnlockScenario.js"
+      ]
+    },
+    {
+      "path": "data/balancing/luminet-faith-fortification-probe.json",
+      "bytes": 289444,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/probeLuminetFaithFortification.js"
+      ]
+    },
+    {
+      "path": "data/balancing/luminet-faith-fortification-thirty-probe.json",
+      "bytes": 297264,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/probeLuminetFaithFortificationThirty.js"
+      ]
+    },
+    {
+      "path": "data/balancing/luminet-faith-fortification-forty-probe.json",
+      "bytes": 312862,
+      "classification": "removedAfterConsumerReview",
+      "references": [
+        "scripts/probeLuminetFaithFortificationForty.js"
+      ]
+    },
+    {
+      "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/attribute-model.json",
+      "bytes": 11003,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/class-comparison-level60.json",
+      "bytes": 65248,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/database.json",
+      "bytes": 42110,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/ranked-equipment.json",
+      "bytes": 75112,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/weapon-attribute-rank-overrides.json",
+      "bytes": 9356,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/all-class-buffed-timed-damage.json",
+      "bytes": 6079674,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/all-class-timed-damage.json",
+      "bytes": 17705474,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/class-comparison-level60.json",
+      "bytes": 63349,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/conversions-before.json",
+      "bytes": 197514,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/before-faith-fortification-1792412087144/skill.json",
+      "bytes": 2410,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    },
+    {
+      "path": "data/balancing/history/retired-markdown/special-attribute-unlock-scenario.md",
+      "bytes": 847,
+      "classification": "removedAfterConsumerReview",
+      "references": []
+    }
+  ],
+  "preservedRuntimeAndSourceFiles": [
+    "data/skills.json",
+    "data/class-templates.json",
+    "data/balancing/attribute-model.json",
+    "data/balancing/class-comparison-level60.json",
+    "data/stat-definitions.json",
+    "data/source",
+    "data/creatures"
+  ],
+  "validation": {
+    "focusedTests": 34,
+    "focusedPassed": 34,
+    "focusedFailed": 0,
+    "progressionTests": 5,
+    "progressionPassed": 4,
+    "remainingPreExistingFailure": "special progression never invents table values and cooldowns have an explicit lower bound",
+    "baseline": "Before cleanup 35/39 passed; four failures. After retiring obsolete migration assertions 38/39 passed; the unrelated pre-existing failure remains.",
+    "seedPayloadUnchanged": true,
+    "full600SecondSimulationIdentical": true,
+    "consumerSyntaxChecks": "passed",
+    "removedPathsAbsent": true,
+    "protectedValueHashesUnchanged": true,
+    "databaseWritten": false,
+    "engineRestarted": false,
+    "logs": [
+      "tmp/special-attribute-cleanup-before-tests.log",
+      "tmp/special-attribute-cleanup-tests.log",
+      "tmp/special-attribute-cleanup-progression-tests.log",
+      "tmp/special-attribute-search-seed-verification.json"
+    ]
+  },
+  "changes": {
+    "filesDeleted": 31,
+    "dataFilesDeleted": 21,
+    "retiredScriptsDeleted": 10,
+    "bytesRemoved": 29569341,
+    "removed": [
+      {
+        "path": "data/balancing/luminet-ritualist-int16-faith18-before.json",
+        "sha256": "56c67978068d773c67c78820bfb425d5e1fcef548baf3cd098993d2c8f5425cc",
+        "bytes": 192572
+      },
+      {
+        "path": "data/balancing/luminet-ritualist-int17-special19-before.json",
+        "sha256": "de1b2320b0586428d347a99f99fef6f35d023fe4bba5c36abf0d4bb920c53da7",
+        "bytes": 180660
+      },
+      {
+        "path": "data/balancing/remove-three-caster-conversion-bonuses-before.json",
+        "sha256": "b4e0435e0a118e980d5a93e8565d4d224fa64c7da54e4f5e3e295d2ba96572d0",
+        "bytes": 183768
+      },
+      {
+        "path": "data/balancing/special-attribute-unlock-scenario.json",
+        "sha256": "6814118e718d53e9f1bde7320b79358a6e1822e37640fd338ee9365475c776cc",
+        "bytes": 1645739
+      },
+      {
+        "path": "data/balancing/luminet-faith-fortification-probe.json",
+        "sha256": "250d5fb7d21ed98c9af34d51c40fd25238e29e551dd889004a364db9f0ab13ee",
+        "bytes": 289444
+      },
+      {
+        "path": "data/balancing/luminet-faith-fortification-thirty-probe.json",
+        "sha256": "c4d18aeb653442d2fa68f0aba00a2309743fc2c8b0c6bfab4248e9bc78f5de0f",
+        "bytes": 297264
+      },
+      {
+        "path": "data/balancing/luminet-faith-fortification-forty-probe.json",
+        "sha256": "13fc1283f33039254880c49d516eebd623e9e496f6c3380178b7dd98289f27c3",
+        "bytes": 312862
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/attribute-model.json",
+        "sha256": "b8f59a598c9eb2864d1f583d8f4c5044f8cf18103ea07d00fa7f11b52db396f4",
+        "bytes": 11003
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/class-comparison-level60.json",
+        "sha256": "b7a4ec2fd9cbbaba42aecdc5786f9aa4c8a619c48401586e3613dbb003b17023",
+        "bytes": 65248
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/database.json",
+        "sha256": "2d5135522a4716e1ba2c6bd9b4de24bd451dbd737809421867131aef522629b9",
+        "bytes": 42110
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/ranked-equipment.json",
+        "sha256": "130e09a7de8e246870ce8733c75da947d64ade2888cbf8ff518d5cea8400f99e",
+        "bytes": 75112
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/weapon-attribute-rank-overrides.json",
+        "sha256": "198074e24beeb3267b9e302181486e88297ef7957524aab02ae953d8810af066",
+        "bytes": 9356
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/all-class-buffed-timed-damage.json",
+        "sha256": "59c3fd9ae437791b3d8038d2cc72070928f5e8e690363538348d6a80364e46df",
+        "bytes": 6079674
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/all-class-timed-damage.json",
+        "sha256": "21700ae0af9509c7462a3bd0427aa91b1e10ceb2a80147b5b102c9eb44ccb22d",
+        "bytes": 17705474
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/class-comparison-level60.json",
+        "sha256": "1de48c833261350756d90cdac54cda289d13912915d7c0fb63892b23d7905351",
+        "bytes": 63349
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/conversions-before.json",
+        "sha256": "bacd3d08e992cf50308d4c97c0fe543a7f7b0738d5c3d05734f475f0d678c383",
+        "bytes": 197514
+      },
+      {
+        "path": "data/balancing/history/before-faith-fortification-1792412087144/skill.json",
+        "sha256": "97defb7f17b973271c978aa9a2ed1ed6f74d3569ee1923d6322cc687201ee68b",
+        "bytes": 2410
+      },
+      {
+        "path": "data/balancing/history/retired-markdown/special-attribute-unlock-scenario.md",
+        "sha256": "d2ffeab6b60c43bb3f7f1e9fe0818d188f49a8d5d91abae8637ca0a5fc2e85f2",
+        "bytes": 847
+      },
+      {
+        "path": "data/balancing/single-intelligence-mages-decision.json",
+        "sha256": "6cbf3bac3c7494d4c1a82f55abdbc05743e6393b7b2f72bc0098a890514c55a7",
+        "bytes": 83393
+      },
+      {
+        "path": "data/balancing/single-intelligence-mages-damage-comparison.json",
+        "sha256": "c81e180aa39dc2425b809c7958b24edc4c154991810ba66e57cbf4994df20136",
+        "bytes": 2095230
+      },
+      {
+        "path": "data/balancing/luminet-faith-fortification-decision.json",
+        "sha256": "74bb4d881e089a4ec029ea09757678637976c3336f1186fe88ef69a49f67f360",
+        "bytes": 3587
+      },
+      {
+        "path": "scripts/setTwoMageInt16Faith18.js",
+        "sha256": "274503b05a288ce904fd261e10bef3693812e6227739f2804c5dcb23f8af14da",
+        "bytes": 2488
+      },
+      {
+        "path": "scripts/setTwoMageInt17Special19.js",
+        "sha256": "71aa307f3fa0cfe927d66b8151988a5354bb4b90f9a5e3e778808b7ea5f45cc9",
+        "bytes": 2400
+      },
+      {
+        "path": "scripts/removeThreeCasterConversionBonuses.js",
+        "sha256": "68b042114881e794c2c0bc2ed5045456d5e39d31278e2a7c0a59cdf0d0216800",
+        "bytes": 2771
+      },
+      {
+        "path": "scripts/calculateSpecialAttributeUnlockScenario.js",
+        "sha256": "6b2e331285fb252c623b76e86568fa7901f97bcd8d04c4e2581aac197e97b134",
+        "bytes": 2958
+      },
+      {
+        "path": "scripts/probeLuminetFaithFortification.js",
+        "sha256": "5ce908bd7131073f25efae6b3bf9d6f34d7d7e0222402a6d2ae6a820e1b63748",
+        "bytes": 4043
+      },
+      {
+        "path": "scripts/probeLuminetFaithFortificationThirty.js",
+        "sha256": "84319364b9f3293c93c37788853e717edb26405e32f86bfed37a0d1e2c5449ad",
+        "bytes": 2983
+      },
+      {
+        "path": "scripts/probeLuminetFaithFortificationForty.js",
+        "sha256": "560adbdac03a3b9583c0a0c994a8eedc7a7335522d3d5475cd754598c12c33f8",
+        "bytes": 2976
+      },
+      {
+        "path": "scripts/addRogueAmbushR6Conversion.js",
+        "sha256": "ca8379a7ab13277d52a217d00e769061bdb23e808e5f5aaa9e79b95a79daf161",
+        "bytes": 3263
+      },
+      {
+        "path": "scripts/applySingleIntelligenceMages.js",
+        "sha256": "4ab5f68672345554fd97f1d8654e3cff25b072bef6775bc694b452f2603fc34a",
+        "bytes": 5413
+      },
+      {
+        "path": "scripts/applyLuminetFaithFortification.js",
+        "sha256": "30c432234dc86c6b9c85d7f7457ef14e74452e44d31d0e17ffb53b16ae12ed33",
+        "bytes": 3430
+      }
+    ],
+    "extractedSearchSeed": "data/balancing/caster-search-seeds.json",
+    "searchSeedPreservedExactly": true,
+    "protectedHashesUnchanged": {
+      "data/skills.json": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3",
+      "data/skills.manifest.json": "7c7f69c50a1ac36046fe1b45cbe68f003e6afb99577a3eae4bfe30eb74748e07",
+      "data/class-templates.json": "cf89facc84e8462b2a8c54d59f49d675727cbe95e7b354a413c6443834525ead",
+      "data/balancing/attribute-model.json": "e06e32999426432bdc5a2b2ddfd1c403bfe8362c371bdbd522b988d9b3552b9c",
+      "data/balancing/class-comparison-level60.json": "1d3ff39cd5a1cfdb3eae52effbb1f04cae730123195f67926c6c6a9570c1549e",
+      "data/balancing/all-class-timed-damage.json": "a67d5463f8ddc2314240b27ee99e0a7ee8839613d2fb1ea124fa6542b4fd9aef"
+    },
+    "temporaryRecoveryBackup": "tmp/special-attribute-retirement-backup.zip",
+    "gameValuesChanged": false,
+    "databaseWritten": false,
+    "historyFilesDeleted": 11,
+    "activeDataFilesDeleted": 10
+  },
+  "percentageConclusion": "No project-wide deletion percentage inferred from this topic-limited scan. Matching-file counts are not deletion counts.",
+  "historicalSemanticBreakdown": {
+    "counts": {
+      "onlyAmbushOrCompatibilityDeclarations": 130,
+      "containsRetiredFaithVictimValues": 63
+    },
+    "files": [
+      {
+        "path": "data/balancing/history/before-active-attack-speed-1792371064271/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-approved-attack-rules-sync-1792562819246/class-baselines.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-approved-attack-rules-sync-1792562819246/class-templates.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-approved-attack-rules-sync-1792562819246/database-classes.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792564359671/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792564407747/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792564766623/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792635503295/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792635637770/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792635953739/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792636226093/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792664123505/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-armor-item-import-1792779245175/database-items.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[74].attributes.faith",
+          "[83].attributes.victim",
+          "[93].attributes.victim",
+          "[94].attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-buff-consolidation-2026-10-17T20-58-46.867Z/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-buff-consolidation-2026-10-17T20-58-46.867Z/skills-before.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792411681433/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792412092922/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792413457546/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792413831413/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792414113136/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792414848596/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792422526559/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792423408678/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792432118179/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792434063406/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792434466339/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792434785647/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792434910191/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792435148877/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792436409411/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792437771712/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792437784593/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792438429685/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792438461988/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792438964376/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792473171959/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792473666229/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792473933367/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792474011203/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792474314895/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792474625740/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792475108622/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792475337534/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792476138463/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792476323042/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792476476590/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792476603663/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-comparison-sp-refresh-1792478201131/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-crossbow-minus-one-1792515631235/weapons.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792321862968/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792325308816/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792326131943/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792326977789/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792330468853/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-druid-timed-1792330519496/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-weapon-test-1792243238677/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".passiveRows[5].knownAttributes.faith",
+          ".passiveRows[9].knownAttributes.faith",
+          ".passiveRows[11].knownAttributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-weapon-test-1792243724594/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[9].knownAttributes.faith",
+          ".rows[10].knownAttributes.victim",
+          ".passiveRows[5].knownAttributes.faith",
+          ".passiveRows[9].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-weapon-test-1792252709481/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[9].knownAttributes.faith",
+          ".rows[10].knownAttributes.victim",
+          ".passiveRows[5].knownAttributes.faith",
+          ".passiveRows[9].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-current-weapon-test-1792254781551/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[9].knownAttributes.faith",
+          ".rows[10].knownAttributes.victim",
+          ".passiveRows[5].knownAttributes.faith",
+          ".passiveRows[9].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-defense-conversion12-1792562775071/attribute-model.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-defense-conversion12-1792562775071/class-baselines.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-defense-conversion12-1792562775071/class-templates.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-defense-conversion12-1792562775071/database-classes.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-druid-class-comparison-1792322163151/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-forgotten-spell-attributes-1792320565827/skill.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".faith",
+          ".vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-full-skill-point-costs-1792808445550/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-gladiator-critical-potential-2026-10-17T21-01-15.789Z/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-group-buff-bonuses-1792483136880/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-group-buff-casting-1792482925191/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-group-buff-durations-1792482731874/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-group-skill-damage-1792502144388/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-knight-attribute-comparison-1792433229872/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-knight-block-comparison-1792432018015/comparison.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-knight-iron-will-cast-1792359661968/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-luminet-purification-1792411591186/catalog-before.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-mace-decisions-1792317597728/weapon-attribute-rank-overrides.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".Clearness of sins.attributes.faith",
+          ".Scepter of Lunar Eclipse.attributes.victim",
+          ".Glimmer of Hope.attributes.faith",
+          ".Soulstealer.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-mace-decisions-1792317945308/weapon-attribute-rank-overrides.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".Clearness of sins.attributes.faith",
+          ".Scepter of Lunar Eclipse.attributes.victim",
+          ".Glimmer of Hope.attributes.faith",
+          ".Soulstealer.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-mace-training-1792317911917/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[59].faith",
+          "[100].effects[0].stat",
+          "[115].statScaling.faith",
+          "[119].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-master-elements-selfbuff-1792320765023/skill.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".faith",
+          ".vic",
+          ".statScaling.faith",
+          ".statScaling.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-morrak-base-refinement-1792330950258/skill.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".effects[0].stat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-passive-attribute-budget-1792481963769/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-piercing-shot-1792437780107/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-r4-magical-calibration-1792664114957/class-comparison-level60.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-r4-physical-calibration-1792635440585/class-comparison-level60.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-r4-physical-calibration-1792635631829/class-comparison-level60.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-r4-physical-calibration-1792635950806/class-comparison-level60.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-rogue-ambush-r6-2026-10-17T21-21-39.324Z/conversions-before.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-rogue-perfection-assassin-1792476829407/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-salamander-wisdom-1792332682576/shaman-precombat.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".bonuses[2].stats.faith",
+          ".bonuses[2].stats.vic",
+          ".variants[0].passiveBonuses.faith",
+          ".variants[0].passiveBonuses.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-self-buff-alignment-1792408358637/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-self-buff-mana-rule-1792408440516/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792334155896/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792334155896/shaman-precombat.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".bonuses[2].stats.faith",
+          ".bonuses[2].stats.vic",
+          ".variants[0].passiveBonuses.faith",
+          ".variants[0].passiveBonuses.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792349356265/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792349356265/shaman-precombat.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".bonuses[2].stats.faith",
+          ".bonuses[2].stats.vic",
+          ".variants[0].passiveBonuses.faith",
+          ".variants[0].passiveBonuses.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792355930920/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-shaman-comparison-1792355930920/shaman-precombat.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".bonuses[2].stats.faith",
+          ".bonuses[2].stats.vic",
+          ".variants[0].passiveBonuses.faith",
+          ".variants[0].passiveBonuses.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-sharp-instinct-rename-1792804528491/skill.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/attribute-model.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/database.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".skills[0].faith",
+          ".skills[1].effects[0].stat",
+          ".skills[2].statScaling.faith",
+          ".skills[3].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-single-intelligence-mages-1792377021814/weapon-attribute-rank-overrides.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".Clearness of sins.attributes.faith",
+          ".Scepter of Lunar Eclipse.attributes.victim",
+          ".Glimmer of Hope.attributes.faith",
+          ".Soulstealer.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/history/before-skill-classification-1792422469611/skills.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-skill-description-audit-1792582086808/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-skill-description-audit-1792582086808/local-catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-skill-progression-1792352573368/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[59].faith",
+          "[100].effects[0].stat",
+          "[115].statScaling.faith",
+          "[119].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-speed-two-minute-1792371051398/class-comparison-level60.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".rows[8].knownAttributes.faith",
+          ".rows[9].knownAttributes.victim",
+          ".passiveRows[4].knownAttributes.faith",
+          ".passiveRows[8].knownAttributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-point-costs-1792799044963/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-point-costs-1792800261907/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792798478292/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799236595/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799320230/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799403498/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799461610/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799792060/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792799939250/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800052173/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800185255/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800252950/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800391069/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800427487/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800536698/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800621272/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800796570/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792800914731/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801417217/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801522216/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801572672/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801747912/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801791697/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801823804/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801845721/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801869964/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792801919110/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802063115/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802187677/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802227168/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802377928/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802548092/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802724668/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802803244/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802899432/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792802959263/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803017966/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803065243/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803192409/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803589817/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803618923/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803653304/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803807854/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792803962027/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804128955/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804155772/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804470263/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804658440/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804753003/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804843615/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792804907582/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805009602/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805289357/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805338504/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805445143/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805511205/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805603014/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805756319/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805850471/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792805895056/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792806009034/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792806054171/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792806279007/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-starter-skill-unlocks-1792806415133/catalog.json",
+        "category": "onlyAmbushOrCompatibilityDeclarations",
+        "retiredAttributeExamples": [],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-summon-base-stats-1792330454184/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[1].effects[0].stat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-sylph-favor-1792325819702/druid-precombat.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".bonuses[1].stats.faith",
+          ".bonuses[1].stats.vic",
+          ".variants[0].passiveBonuses.faith",
+          ".variants[0].passiveBonuses.vic"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-11-42.712Z/database-before.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[51].effects[0].stat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-11-42.712Z/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[59].faith",
+          "[100].effects[0].stat",
+          "[115].statScaling.faith",
+          "[119].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-11-53.653Z/database-before.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[51].effects[0].stat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-11-53.653Z/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[59].faith",
+          "[100].effects[0].stat",
+          "[115].statScaling.faith",
+          "[119].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-12-08.105Z/database-before.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[51].effects[0].stat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/history/before-three-tier-mana-2026-10-17T18-12-08.105Z/skills.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[59].faith",
+          "[100].effects[0].stat",
+          "[115].statScaling.faith",
+          "[119].soulStorageSettings.bonusStat"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792344808823.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792344931709.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792345171671.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792346011152.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792346300839.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith",
+          "[21].before.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792346541913.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith",
+          "[21].before.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792346794118.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith",
+          "[21].before.attributes.victim",
+          "[43].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-item-texts-1792346907730.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim",
+          "[2].before.attributes.faith",
+          "[21].before.attributes.victim",
+          "[43].before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-names-1792343124803.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-names-1792343304184.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/confirmed-names-1792355654619.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          "[0].before.attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/glimmer-description-1792344021285.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".before.attributes.faith"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/localization/history/before-missing-language-fill-1792336416329/source.json",
+        "category": "containsRetiredFaithVictimValues",
+        "retiredAttributeExamples": [
+          ".items[49].attributes.faith",
+          ".items[51].attributes.victim",
+          ".items[62].attributes.faith",
+          ".items[64].attributes.victim"
+        ],
+        "wholeFileDeletionApproved": false,
+        "reason": "Whole skill/class/item snapshots may also contain unrelated decisions; keyword presence alone is insufficient.",
+        "existsAfterCleanup": true
+      }
+    ]
+  },
+  "focusedReviewCount": 18,
+  "focusedReviewBytes": 27354406
+}

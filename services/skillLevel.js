@@ -39,8 +39,8 @@ export function resolveSkillAtLevel(definition,learnedLevel,{classKey,bonusLevel
  const output=basis=>baseOutput(out,basis);
  for(const entry of entries.filter(e=>e.rule.kind==='outputCost'))setPath(out,entry.path,{type:'fixed',base:evaluateProgression(entry.rule,level,{output})});
  for(const [stat,curve]of Object.entries(out.statScaling??{}))out[stat]=curveValue(curve,level);
- for(const [field,path]of Object.entries({cd:'cooldownScaling',dur:'durationScaling',castTimeSeconds:'castTimeScaling'}))if(out[path])out[field]=curveValue(out[path],level);
- for(const e of out.effects??[]){if(e.valueScaling)e.value=curveValue(e.valueScaling,level);if(e.durationScaling)e.durationSeconds=curveValue(e.durationScaling,level);}
+ for(const [field,path]of Object.entries({cd:'cooldownScaling',dur:'durationScaling',castTimeSeconds:'castTimeScaling'}))if(out[path]?.type)out[field]=curveValue(out[path],level);
+ for(const e of out.effects??[]){if(e.valueScaling?.type)e.value=curveValue(e.valueScaling,level);if(e.durationScaling?.type)e.durationSeconds=curveValue(e.durationScaling,level);}
  for(const [attribute,curve]of Object.entries(out.skillLevelGrant?.attributeCostScaling??{}))out.skillLevelGrant.attributeCost[attribute]=curveValue(curve,level);
  if(out.resurrectionSettings?.restoredHealthScaling)out.resurrectionSettings.restoredHealth=curveValue(out.resurrectionSettings.restoredHealthScaling,level);
  if(out.attributeConversionBonus?.amountPerPointScaling)out.attributeConversionBonus.amountPerPoint=curveValue(out.attributeConversionBonus.amountPerPointScaling,level);

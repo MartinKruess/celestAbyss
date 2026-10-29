@@ -1,0 +1,102 @@
+OFFENE BILDER UND VORLAGEN
+
+Alle Bildnummern bleiben unverändert. Keine stillschweigende Zuordnung bei mehreren plausiblen Skills.
+
+VORLAEUFIGE ZUORDNUNGEN
+
+049 | 120 Reaper
+    User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast.
+
+SKILL ERKANNT, STILPRUEFUNG ODER UEBERARBEITUNG
+
+042 | 249 Rudelangriff
+    Two charging wolves make a readable pack attack motif. User proposes Rudelangriff. Keep as named reference: spirit-like wolf rendering should be adapted to the intended player-and-companion action and main style.
+078 | 087 Rotier Schlag
+    User corrected their earlier statement after looking at the wrong image. Keep 078 only as Rotier Schlag reference; rocks and lava remain a concern.
+088 | 049 Feuerball
+    Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen.
+114 | 249 Rudelangriff
+    Character attacks with wolves, a better pack-attack reference than ghost wolves. Three wolves instead of up to two companions and dense debris need review; not selected as finished.
+162 | 109 Sturm der Wut
+    Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection.
+
+ALTERNATIVEN ZU BEREITS AUSGEWAEHLTEN BILDERN
+
+004 | 052 Glück des Narrens
+    New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative.
+007 | 125 Windfesseln
+    New replacement selected; old image retained only as an alternative, not deleted.
+031 | 235 Meteoritenschauer
+    New replacement selected; old image retained only as an alternative, not deleted.
+035 | 029 Eislanze
+    New replacement selected; old image retained only as an alternative, not deleted.
+041 | 255 Felszähne
+    New Felszähne image selected; retain old stone-spike image as alternative.
+050 | 057 Gezielter Blitz
+    New Gezielter Blitz image selected; retain old ground-strike image as alternative.
+052 | 171 Aktive Deckung
+    New Aktive Deckung selected; retain older shield poses as alternatives.
+058 | 171 Aktive Deckung
+    New Aktive Deckung selected; retain older shield poses as alternatives.
+062 | 031 Elektrisches Feld
+    New clean electric-field dome selected; retain previous lightning-field variant as alternative.
+064 | 014 Ausweichrolle
+    Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante.
+070 | 014 Ausweichrolle
+    Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen.
+076 | 090 Schattendolch
+    New Schattendolch image selected; retain earlier provisional image as alternative.
+100 | 235 Meteoritenschauer
+    Triptych alternative; dedicated new single image selected instead.
+101 | 125 Windfesseln
+    Triptych alternative; dedicated new single image selected instead.
+102 | 038 Erdbeben
+    Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected.
+
+ZUORDNUNG OFFEN
+
+011 | 014 Ausweichrolle / 021 Dash / 191 Flinke Füße
+    Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.
+030 | 021 Dash / 223 Geschwindigkeit der Dox / 238 Attentäter
+    User tentatively proposes Attentäter. Attentäter increases attack speed, not running speed. Image suggests rapid movement; exact speed/movement skill remains open.
+033 | 087 Rotier Schlag / 109 Sturm der Wut / 126 Wirbelnde Klinge
+    Kreisförmiger Nahkampfangriff passt zu mehreren Skills; zu viel Staub und Energieringe.
+034 | 128 Wutklinge
+    User tentatively proposes Wutklinge (128); keep proposal open, no final selection yet.
+036 | 011 Aufgeladener Schlag / 039 Erdbrecher / 192 Macht des Felsens
+    Steinfaust/Arm: aufgeladener Treffer, Erdbrecher oder Macht des Felsens nicht eindeutig.
+037 | 136 Beschwören / 237 Morrak´s Meister
+    Vom Nutzer unbedingt als Morrak-Referenz behalten. Morrak-Beschwörung nicht als eigener Katalogskill erfasst; 237 ist eine Passive und wird nicht automatisch belegt.
+045 | 081 Naturgewalt / 124 Wiederherstellung / 170 Energie des Lebens
+    Hand und keimendes Pflänzchen: Wachstum/Regeneration, genaue Fähigkeit offen.
+046 | 115 Überschallklinge / 126 Wirbelnde Klinge / 221 Windschlitzer
+    Wind-/Energiebewegung mit Figur; Windschlitzer oder Klingenangriff nicht eindeutig.
+047 | 081 Naturgewalt / 124 Wiederherstellung / 170 Energie des Lebens
+    Keimling mit Wachstumsaura; Naturgewalt, Wiederherstellung oder Lebensenergie nicht eindeutig.
+051 | 034 Energieausbruch / 082 Schutz Aura / 228 Geheiligte Barriere
+    Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären.
+057 | 014 Ausweichrolle / 021 Dash / 126 Wirbelnde Klinge
+    Geduckte Bewegung mit Dolchen; Ausweichrolle, Dash oder Klingenangriff offen.
+063 | 014 Ausweichrolle / 021 Dash
+    Niedrige Bewegung mit Bodenkontakt; Rolle oder Dash nicht eindeutig.
+069 | 029 Eislanze / 046 Ewiges Eis / 239 Frostschauer
+    Mehrere Eisspitzen: einzelne Eislanze, Ewiges Eis oder Frostschauer offen; Nutzer möchte Stilbewertung besprechen.
+075 | 046 Ewiges Eis / 068 Kristallisierte Wasserspähre / 218 Licht kristallenes Gefängnis
+    Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig.
+080 | 103 Seelenfessel / 104 Seelenqual / 105 Seelenernte / 229 Spektralketten
+    User wants to reconsider as soul restraint/harvest or spectral chains. Exact skill and style remain open. Do not discard or automatically assign.
+097 | 087 Rotier Schlag / 077 Mächtiger Hieb / 128 Wutklinge
+    New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.
+098 | 087 Rotier Schlag / 077 Mächtiger Hieb / 128 Wutklinge
+    New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.
+099 | 087 Rotier Schlag / 077 Mächtiger Hieb / 128 Wutklinge
+    New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.
+118 | 201 Waffentraining / 093 Schildangriffstraining / 102 Schwerttraining
+    Additional combined sword-and-shield motif; no exact skill named. Keep open rather than duplicate a selected training skill.
+128 | 237 Morrak´s Meister
+    User identified Morrak. Catalogue 237 is Morraks Meister, a passive improvement; the separate quest-bound base summon has no catalogue entry. Preserve new summoning reference without assigning it as the passive or inventing a new skill.
+131 | 136 Beschwören / 137 Zurückrufen
+    Combined summoning/recall image retained intact. User explicitly wants to discuss merging the two abilities later. No shared runtime icon or gameplay merge applied yet.
+143 | 097 Schockschuss
+    Electric arrow retained as possible Schockschuss 97. User has not named this extra image; no automatic assignment based solely on electricity.
+

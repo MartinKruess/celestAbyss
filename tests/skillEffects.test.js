@@ -399,7 +399,7 @@ for(const[name,stats]of [['Aurora-Segen',{patk:18,matk:18,str:2,manaRegen:18,int
 const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.maxSkillLv,10);
 for(const[k,v]of Object.entries(stats)){assert.equal(s[k],v);assert.equal(s.statScaling[k].base+9*s.statScaling[k].perLevel,v*10);}
 }
-for(const name of ['Segen der Mentalität','Segen der Verteidigung'])assert.ok(!skill(name).charClass.includes('Healer'));
+for(const name of ['Segen der Mentalität','Segen der Verteidigung'])assert.ok(!skills.some(s=>s.S_Name_de===name));
 });
 
 test('catalysts share exclusive area rules and scale to 125/250 over five levels',async()=>{

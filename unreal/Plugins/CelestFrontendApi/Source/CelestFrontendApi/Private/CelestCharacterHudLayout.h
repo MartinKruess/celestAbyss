@@ -12,6 +12,7 @@
 #include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
 #include "Components/Image.h"
+#include "CelestBuffStrip.h"
 
 // Shared by the editable HUD asset and the native fallback.
 inline void BuildCelestCharacterHud(UWidgetTree* Tree)
@@ -21,7 +22,9 @@ inline void BuildCelestCharacterHud(UWidgetTree* Tree)
     auto* Anchor = Canvas->AddChildToCanvas(Width); Anchor->SetAutoSize(true); Anchor->SetPosition({24,24});
     auto* Panel = Tree->ConstructWidget<UBorder>(); Panel->SetPadding(FMargin(12,10));
     Panel->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")).CopyWithNewOpacity(.94f), 7, CelestUi::Color(TEXT("344D60"))));
-    auto* Frame=Tree->ConstructWidget<UOverlay>(); Width->AddChild(Frame);
+    auto* HudColumn=Tree->ConstructWidget<UVerticalBox>();Width->AddChild(HudColumn);
+    auto* Frame=Tree->ConstructWidget<UOverlay>();HudColumn->AddChildToVerticalBox(Frame);
+    Frame->SetVisibility(ESlateVisibility::HitTestInvisible);
     auto* PanelSlot=Frame->AddChildToOverlay(Panel); PanelSlot->SetHorizontalAlignment(HAlign_Fill); PanelSlot->SetVerticalAlignment(VAlign_Fill);
     auto* Column = Tree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
     auto* Title = Tree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Title"));
@@ -58,5 +61,7 @@ inline void BuildCelestCharacterHud(UWidgetTree* Tree)
     auto* Level=Tree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("HUDLevel"));
     Level->SetFont(CelestUi::Font(18)); Level->SetColorAndOpacity(CelestUi::Ink()); Level->SetJustification(ETextJustify::Center);
     LevelFrame->SetHorizontalAlignment(HAlign_Center); LevelFrame->SetVerticalAlignment(VAlign_Center); LevelFrame->AddChild(Level);
-    Canvas->SetVisibility(ESlateVisibility::HitTestInvisible);
+    auto* Buffs=Tree->ConstructWidget<UCelestBuffStrip>(UCelestBuffStrip::StaticClass(),TEXT("ActiveBuffStrip"));
+    HudColumn->AddChildToVerticalBox(Buffs)->SetPadding(FMargin(40,2,0,0));
+    Canvas->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 }

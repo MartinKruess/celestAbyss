@@ -1,0 +1,555 @@
+{
+  "sourceDirectory": "C:/Users/Nitram-PC/Downloads/skills/new",
+  "copiedAtUtc": "2026-10-28T09:47:42.0280227Z",
+  "files": [
+    {
+      "file": "ätherregen-beben.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ätherregen-beben.png",
+      "bytes": 2236144,
+      "sha256": "BF242396B5E7A97A51748F4746FC975EB8641A06CE8B7F92528B037B3E90D85B",
+      "status": "unreviewed"
+    },
+    {
+      "file": "beben-ätherregen.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\beben-ätherregen.png",
+      "bytes": 2719736,
+      "sha256": "8EC1CA974F2FBEABF68A4BDC22C26739A3C36355E42DE98D9CA30C4123164752",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_011_Aufgeladener_Schlag.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_011_Aufgeladener_Schlag.png",
+      "bytes": 1534155,
+      "sha256": "F765DDCC61E171B3174CE98FF8A3D65E73608ADA44A4FF9B2D45D6BDE6E68F2B",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_025_Doppelsprung.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_025_Doppelsprung.png",
+      "bytes": 1320489,
+      "sha256": "8BDC02FA0F70D65F5DC4852724F582FB595C86B7B06E2A72DFD00E9CD8C1984B",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_052_Glueck_des_Narrens.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_052_Glueck_des_Narrens.png",
+      "bytes": 1395448,
+      "sha256": "9FC9CEFFAE61B5FD978CAF84A92DC4ECA7B499CF4FC22D7D3690A0A1D9DD5370",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_063_Kettenschuss.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_063_Kettenschuss.png",
+      "bytes": 1314213,
+      "sha256": "513A5034AA5B0423148CCC3DDE156F3CA5A8503F79C2A56C03B28C12178809A2",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_091_Schattenfalle.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_091_Schattenfalle.png",
+      "bytes": 1429537,
+      "sha256": "03E7EAB9191B9F4A62F47E043EDA57DE7229B687AE331889E0039A39CB9B647D",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Celest_Abyss_125_Windfesseln.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Celest_Abyss_125_Windfesseln.png",
+      "bytes": 1510753,
+      "sha256": "FF5637F051552957B80FB860A512508C08592AE43042625C8242ED00B1C25966",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_25-1.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_25-1.png",
+      "bytes": 2131669,
+      "sha256": "6A8ED8A12FD6D6C7F056816D962398F9150657140183F6BC41E4E0965AFC58F4",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_25-2.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_25-2.png",
+      "bytes": 2780656,
+      "sha256": "F2F3F7E29F440EC186E89E1C34900A539A00FE56177848D12BEE5CD512C5CC50",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_26-3.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_26-3.png",
+      "bytes": 2324762,
+      "sha256": "229FA16A2A7474012F1D3877BA521D223A25D70E5A5B17C59997E504A2CCBD56",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
+      "bytes": 2284062,
+      "sha256": "BCD5267834907DECD8F89A1D767BDAEF493CC7DE6B4B1B1F90BFD0BE0511F6C4",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_28-5.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_28-5.png",
+      "bytes": 2522681,
+      "sha256": "2E606EA6C41EAF2567C59A050A5F8ABFFFC5B55DD37E37C1295E3F39D66F3E98",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ChatGPT-Bild 28. Okt. 2026, 10_36_30-6.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ChatGPT-Bild 28. Okt. 2026, 10_36_30-6.png",
+      "bytes": 2165853,
+      "sha256": "76EE6B0211E7AC4D61EABADC0C9AF9B69C03B2CE8B25B67C4C154793918939A3",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Doppelschuss.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Doppelschuss.png",
+      "bytes": 2939965,
+      "sha256": "DB2F1AB4415CCFD636ECFE0E6765AA14E32A6231A10BCD049B06D46490F6EDC0",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Elementarmeister des vierfachen Zaubers.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Elementarmeister des vierfachen Zaubers.png",
+      "bytes": 2909742,
+      "sha256": "E8E3FCF051395EECEB0B05C8A09A9B3F9AEAFFC65AA57EC2BBB1FA50A517FE2C",
+      "status": "unreviewed"
+    },
+    {
+      "file": "ersatz.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\ersatz.png",
+      "bytes": 2797872,
+      "sha256": "3EEFDA96B94E3E52FE773A84BA0C3DE0E74A73C573D3EB4BCD75EE1318F6ACB2",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Schattenrolle im Funkensturm.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schattenrolle im Funkensturm.png",
+      "bytes": 2550833,
+      "sha256": "8E5D0B055FC16A387A7FDD2104AF0AA1D14C03A483593FDCD8F5B2B3906CED02",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set1.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set1.png",
+      "bytes": 2586416,
+      "sha256": "610469CB0D9AA03F46C495FC49555ECEDC45A4B314BFFD7A0B3B4D0E242BD22C",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set10.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set10.png",
+      "bytes": 2831833,
+      "sha256": "6F62E776084DA13D3ED6BE54B630F6EF09A633EAE3DE39ABF92284A2A57A16BB",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set2.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set2.png",
+      "bytes": 2862369,
+      "sha256": "DBC0DBB124329FF3D1948F80E829DC9BC65BFB9F9857FBFBE1BCC5B9A3F82A76",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set3.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set3.png",
+      "bytes": 2815651,
+      "sha256": "6A939E19D69B9F235D5FEC2AC404EC010DF2308FA785C759F3A281C73E47BC3D",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set4.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set4.png",
+      "bytes": 2799048,
+      "sha256": "E0931C5870E55EAB3E6CD81025161C57A48C4715629D5FC12502D5656B859BB4",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set5-ersatz.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set5-ersatz.png",
+      "bytes": 3080299,
+      "sha256": "DB2AD3157424A42BC7E5A83FE74755AA150E3CCB29FADEFDE584BF9FA4DA8F7A",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set5.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set5.png",
+      "bytes": 3034822,
+      "sha256": "F28503427F87B83365F97BF4CA0F811071CF610C34F701CE01C2D7198E8C9BC1",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set6-ersatz.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set6-ersatz.png",
+      "bytes": 3036830,
+      "sha256": "1E73D0D5F1CB4A05267B9E88F614CDB557198E22D3C7A04B9845C8148D4556CA",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set6.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set6.png",
+      "bytes": 2987036,
+      "sha256": "0111B5D55972052BD71E10EE68D9D1D8CE80BB5BEF275261D336E41EF273BDDB",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set7.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set7.png",
+      "bytes": 2974744,
+      "sha256": "6D2B5E3F049A5C4CD9896F436887B91E715D917AE76216651FA97CFD1F5CA43D",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set8.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set8.png",
+      "bytes": 3049312,
+      "sha256": "8B1F7F1366E040A748B1519406389A920A923D79701617233CDE9C61204F04D3",
+      "status": "unreviewed"
+    },
+    {
+      "file": "set9.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\set9.png",
+      "bytes": 2924238,
+      "sha256": "9BB63E6FFA484EA7289BC323E669093ECA8498B2E19E842F04732551CF5C7A1E",
+      "status": "unreviewed"
+    },
+    {
+      "file": "Aetherregen zwischen Schatten und Licht.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Aetherregen zwischen Schatten und Licht.png",
+      "bytes": 2384162,
+      "sha256": "ea3b70aed069e26155a80596cc751b4856ba4b9d47a09e41286b4468207f00e2",
+      "status": "reviewed"
+    },
+    {
+      "file": "Eislanze.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Eislanze.png",
+      "bytes": 2238195,
+      "sha256": "ad085d2fe3f5c9f290e2c85ad3a9868c2127bec55b1a92acf84bd006d2763b88",
+      "status": "reviewed"
+    },
+    {
+      "file": "Krieger rotiert.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Krieger rotiert.png",
+      "bytes": 2298971,
+      "sha256": "f225370f10409d99487aa20ac4b9dd20b96776fe865f151910a26ac0a0d14726",
+      "status": "reviewed"
+    },
+    {
+      "file": "Epischer Schwertstreich im Dunkeln-1.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Epischer Schwertstreich im Dunkeln-1.png",
+      "bytes": 2307808,
+      "sha256": "18cb1904462f04814225495bb2c032754ca05c7fc35b9982f5a09f42211bc246",
+      "status": "reviewed"
+    },
+    {
+      "file": "Legendärer Schwerthieb.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Legendärer Schwerthieb.png",
+      "bytes": 2233285,
+      "sha256": "e8e8c229ea4f8ae4cc93ae1e08b0a72e46023947ff7b420be8a2ccdac741944e",
+      "status": "reviewed"
+    },
+    {
+      "file": "Drei Elemente_ Meteore, Wind und Erdbeben.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Drei Elemente_ Meteore, Wind und Erdbeben.png",
+      "bytes": 2343940,
+      "sha256": "5c52fae664fa88309927b727b65ff0ac7e99b2e30b7141b4d6aebe69781621a3",
+      "status": "reviewed"
+    },
+    {
+      "file": "windfessel_neu.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\windfessel_neu.png",
+      "bytes": 2937202,
+      "sha256": "7f1053917e0fa52404e0732cf9378f29fb1ae5ac023056a547f11539ad2754d4",
+      "status": "reviewed"
+    },
+    {
+      "file": "Meteoritensturm_neu.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Meteoritensturm_neu.png",
+      "bytes": 2188323,
+      "sha256": "5d71eaa79bcf067e0feb9e90cec647c6c5c66c00f1fefa87089f8508da6867d5",
+      "status": "reviewed"
+    },
+    {
+      "file": "felszähne.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\felszähne.png",
+      "bytes": 2316097,
+      "sha256": "07cacde11bd4f20424aa5bf9dae12faf0c12f79e11531e8f99be7a0a762cc966",
+      "status": "reviewed"
+    },
+    {
+      "file": "erdbrecher.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\erdbrecher.png",
+      "bytes": 2472224,
+      "sha256": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
+      "status": "reviewed"
+    },
+    {
+      "file": "mentalbrecher.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\mentalbrecher.png",
+      "bytes": 2756689,
+      "sha256": "044a22e72536fa8fdfc95e4bb115ede8e8c1220ac6c081cfebe0abc94524f6dc",
+      "status": "reviewed"
+    },
+    {
+      "file": "rüstungsbrecher.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\rüstungsbrecher.png",
+      "bytes": 2732483,
+      "sha256": "2a650757344e204c3f107146155c2cb71d64a16df6bcd8356770ded6417a314c",
+      "status": "reviewed"
+    },
+    {
+      "file": "Schicksalswürfel im goldenen Wirbel.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schicksalswürfel im goldenen Wirbel.png",
+      "bytes": 2132700,
+      "sha256": "4385f8c9b27526739aea36f4c4d9b5543f2f40fb02d28307a8e42a3c12fe2670",
+      "status": "reviewed"
+    },
+    {
+      "file": "gezielterblitz.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\gezielterblitz.png",
+      "bytes": 2170335,
+      "sha256": "392013fe907041510fa78ba46a29c08bdbf7022c0624fb18445c873abf8334a4",
+      "status": "reviewed"
+    },
+    {
+      "file": "Schattenklinge im violetten Nebel.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schattenklinge im violetten Nebel.png",
+      "bytes": 1907731,
+      "sha256": "67a77a722796ce0fd6de5de220e842b7f7da7df1a3b3f05b6eb83edd9a855071",
+      "status": "reviewed"
+    },
+    {
+      "file": "Schattenstreich im Ruinennebel.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schattenstreich im Ruinennebel.png",
+      "bytes": 2187563,
+      "sha256": "5e4404504414f9b29cdca188a3b3ffb4b955b95172932111327efe040704c75c",
+      "status": "reviewed"
+    },
+    {
+      "file": "Schattenhüter im violetten Nebel.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schattenhüter im violetten Nebel.png",
+      "bytes": 2019831,
+      "sha256": "b2135acec3eb0800c7cc868d40c009dded13c294614b934b1cf58b26b241a56d",
+      "status": "reviewed"
+    },
+    {
+      "file": "Wolfsrudel im Schlachtensturm.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Wolfsrudel im Schlachtensturm.png",
+      "bytes": 2391365,
+      "sha256": "f4d81064f32ba95f50908d4557d844a8da320f2a542a1e45566d6d6a4fb609d8",
+      "status": "reviewed"
+    },
+    {
+      "file": "Schwert- und Schildmeisterschaft.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Schwert- und Schildmeisterschaft.png",
+      "bytes": 2667174,
+      "sha256": "2d7e34a3601cb46033e1923bec6927f7c2ebf8b2d1641df535c8594bc1fd58d1",
+      "status": "reviewed"
+    },
+    {
+      "file": "Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
+      "bytes": 1901340,
+      "sha256": "f55dba2a12b5c99396fba3a8944a173d0025b59a1b523706757c0d7247785cbe",
+      "status": "reviewed"
+    },
+    {
+      "file": "blutigerschnitt.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\blutigerschnitt.png",
+      "bytes": 2344157,
+      "sha256": "c483e7448397c054485dad3830397753f8b4aebe1d3e270abdea1470b69a2c70",
+      "status": "reviewed"
+    },
+    {
+      "file": "Elementare Waffen-Ikonen im Fantasy-Stil.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Elementare Waffen-Ikonen im Fantasy-Stil.png",
+      "bytes": 2572777,
+      "sha256": "071a20b1fae2481c593f483015842e6d49895e1fd01457cd7bfb26aa00a0d040",
+      "status": "reviewed"
+    },
+    {
+      "file": "elektrischesfeld.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\elektrischesfeld.png",
+      "bytes": 2231992,
+      "sha256": "956f7ac2bb8a6faf7d7229bc787dd396313116919f171b07258975579e412a96",
+      "status": "reviewed"
+    },
+    {
+      "file": "pfeil der urahnnen.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\pfeil der urahnnen.png",
+      "bytes": 2544926,
+      "sha256": "a94f42656cb31625dc0e8f8d8fbdf56e6ce39b1f7e0d698de9c138ab81f8a528",
+      "status": "reviewed",
+      "duplicateOriginalPaths": [
+        "C:/Users/NITRAM~1/AppData/Local/Temp/codex-clipboard-fc5fa20c-5183-4555-963d-221f01a0e127.png"
+      ]
+    },
+    {
+      "file": "aktive deckung.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\aktive deckung.png",
+      "bytes": 2497002,
+      "sha256": "a0fef5fd50cf7bd9afb82366ee3cc795a281b8e6d086bb71bcc7df21ea784c1b",
+      "status": "reviewed"
+    },
+    {
+      "file": "Magische Heilung zwischen Mensch und Wolf.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Magische Heilung zwischen Mensch und Wolf.png",
+      "bytes": 2726641,
+      "sha256": "92e636744ea5cd99da88bb81b56de2527bed3ab3e62bc9595158234b9aaf79df",
+      "status": "reviewed"
+    },
+    {
+      "file": "Höllenbestie und dunkler Magier bei Blutmond.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Höllenbestie und dunkler Magier bei Blutmond.png",
+      "bytes": 2468993,
+      "sha256": "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a",
+      "status": "reviewed"
+    },
+    {
+      "file": "Ehrfurcht vor dem Waldgeist.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Ehrfurcht vor dem Waldgeist.png",
+      "bytes": 2928686,
+      "sha256": "e0e84b30d9e2d8010c3a8ba0e020ed668a5845fdeba9a07837be12c85cd155a7",
+      "status": "reviewed"
+    },
+    {
+      "file": "Mystische Verbundenheit im Zauberwald.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Mystische Verbundenheit im Zauberwald.png",
+      "bytes": 3037828,
+      "sha256": "b0b0d12cc2ba8e0adbebe200a5925611cd4bd50f2116b4d4a2252eb5b93087a0",
+      "status": "reviewed"
+    },
+    {
+      "file": "Spektrale Wolfsbeschwörung – Eis und Gold.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Spektrale Wolfsbeschwörung – Eis und Gold.png",
+      "bytes": 2550206,
+      "sha256": "110019e9e8ef533b39e451ef3f615eab7d080f96742c9bf0c6602dfb8075139a",
+      "status": "reviewed"
+    },
+    {
+      "file": "Mystischer Magier im Energieportal.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Mystischer Magier im Energieportal.png",
+      "bytes": 2889082,
+      "sha256": "540d9cdee966cc5729e56f66e958ac8a40057323b33cc1870efea2c50107ae1d",
+      "status": "reviewed"
+    },
+    {
+      "file": "Magischer Lichtvogel im Ruinenkampf.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Magischer Lichtvogel im Ruinenkampf.png",
+      "bytes": 2060609,
+      "sha256": "844fdc20d75fa4bcdb314b0b318d87ff7eeddf7d1fb05329e5eb6a868f2aa733",
+      "status": "reviewed"
+    },
+    {
+      "file": "Dunkle Magie im Ruinenkampf.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Dunkle Magie im Ruinenkampf.png",
+      "bytes": 2159891,
+      "sha256": "28527a3c30eddc77114def13a3e653415755fa44b2254d8e0ce995aa3f7df8f6",
+      "status": "reviewed"
+    },
+    {
+      "file": "Goldener Segen im Ruinenlicht.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Goldener Segen im Ruinenlicht.png",
+      "bytes": 2471586,
+      "sha256": "14f5caa46c77a599c6f146da9cc43ac75c91746c383277882e8fff5b9150ef7b",
+      "status": "reviewed"
+    },
+    {
+      "file": "Goldene Heilung im Zauberwald.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Goldene Heilung im Zauberwald.png",
+      "bytes": 2472978,
+      "sha256": "c665b93a18c3f4848c7994ae9dcee31d58e54020d9ae30b64d69e98b7d052de4",
+      "status": "reviewed"
+    },
+    {
+      "file": "Sanfte Heilmagie im Ruinenlicht.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Sanfte Heilmagie im Ruinenlicht.png",
+      "bytes": 2352171,
+      "sha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+      "status": "reviewed"
+    },
+    {
+      "file": "Magier über den schwebenden Ruinen.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Magier über den schwebenden Ruinen.png",
+      "bytes": 2621980,
+      "sha256": "819cdabdc2bd85c6cfaa052f721e79eeb72dbdde66b906851a072bede837efa5",
+      "status": "reviewed"
+    },
+    {
+      "file": "Magischer Steinhagel in den Burgruinen.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Magischer Steinhagel in den Burgruinen.png",
+      "bytes": 2371291,
+      "sha256": "152d9814c75ee7c14b1323bf0527b98a8102ca9a00f58071aaae0fcc3beeba63",
+      "status": "reviewed"
+    },
+    {
+      "file": "Dreifacher Pfeilhagel im Burgruinengefecht.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Dreifacher Pfeilhagel im Burgruinengefecht.png",
+      "bytes": 2196595,
+      "sha256": "482dfa0ab61591c64ad00c7071432c60fa147a84186abbb2d95ab73b7a6c74df",
+      "status": "reviewed"
+    },
+    {
+      "file": "reflexe.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\reflexe.png",
+      "bytes": 2075610,
+      "sha256": "fd3166be24aeb43f72615e60327372fc740c2482ad30c0b512d1b452d0547c4d",
+      "status": "reviewed"
+    },
+    {
+      "file": "Magischer Pfeil im Ruinenkampf.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Magischer Pfeil im Ruinenkampf.png",
+      "bytes": 2183316,
+      "sha256": "f44989593fae2642d640f2fa01556a609a8fa0abc358e5cf78eedbf14d8ec9f4",
+      "status": "reviewed"
+    },
+    {
+      "file": "Blitzpfeil über den Ruinen.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Blitzpfeil über den Ruinen.png",
+      "bytes": 2081685,
+      "sha256": "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00",
+      "status": "reviewed"
+    },
+    {
+      "file": "macht des felsens.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\macht des felsens.png",
+      "bytes": 2310456,
+      "sha256": "1d2be8b7d29b25e7fc209f3b64da6dc108c89742860eda71b3e5927743a5d487",
+      "status": "reviewed"
+    },
+    {
+      "file": "macht des geistes.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\macht des geistes.png",
+      "bytes": 2510775,
+      "sha256": "48fccf029675152b42e62c6a7cd0b27771c42c8112e9e4c3c10c5c6c6ffdf9f3",
+      "status": "reviewed"
+    },
+    {
+      "file": "macht des feuers.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\macht des feuers.png",
+      "bytes": 2257304,
+      "sha256": "49df00b0a7938c0b5e2248b58ec03ba296a53c7d0c47d1ed93a6a65384fc5807",
+      "status": "reviewed"
+    },
+    {
+      "file": "macht des wassers.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\macht des wassers.png",
+      "bytes": 2274062,
+      "sha256": "312ef94b1ffd14ba26b86ffa847f0051e7c6443386f84130de5e20acd118323f",
+      "status": "reviewed"
+    },
+    {
+      "file": "verräter-schurke.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\verräter-schurke.png",
+      "bytes": 1870036,
+      "sha256": "8fb865ae37e0363e87bea95d0ec13f7afdbee3a2411edd6ca96ee059c899ab33",
+      "status": "reviewed"
+    },
+    {
+      "file": "hartes training.png",
+      "originalPath": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\hartes training.png",
+      "bytes": 1927727,
+      "sha256": "737439f592398ed59538008c97aa2870bd68316a00fe51167db2f015a0bfd940",
+      "status": "reviewed"
+    }
+  ]
+}

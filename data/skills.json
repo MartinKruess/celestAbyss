@@ -1993,7 +1993,7 @@
     "classificationVersion": 1,
     "effectKind": "movement",
     "target": "self",
-    "type": "buff",
+    "type": "movement",
     "learningRequirements": {
       "minimumCharacterLevel": 8,
       "status": "defined",
@@ -3251,7 +3251,7 @@
     "classificationVersion": 1,
     "effectKind": "movement",
     "target": "self",
-    "type": "buff",
+    "type": "movement",
     "learningRequirements": {
       "minimumCharacterLevel": 8,
       "status": "defined",
@@ -3795,7 +3795,7 @@
     "classificationVersion": 1,
     "effectKind": "movement",
     "target": "self",
-    "type": "buff",
+    "type": "movement",
     "learningRequirements": {
       "minimumCharacterLevel": 8,
       "status": "defined",
@@ -29204,8 +29204,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Gruppenbuff: Laufgeschwindigkeitspunkte je Stufe 1 / 5,5 / 10. Das sind additive Rohpunkte zum Tempo, kein garantierter prozentualer Laufgeschwindigkeitsgewinn. Die konkrete Laufgeschwindigkeitskurve ist noch offen. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe.",
-    "description_eng": "Group buff: movement-speed rating by level 1 / 5.5 / 10. Additive raw speed points, not a guaranteed percentage movement-speed increase. The movement-speed curve remains pending. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional level.",
+    "description_de": "Gruppenbuff: +1 / +5,5 / +10 Laufgeschwindigkeitspunkte je Skillstufe. Ein Punkt erhöht sowohl Gehen als auch Laufen additiv um 1 cm/s. Bei den Grundwerten 240/600 cm/s ergibt Stufe 3 somit 250/610 cm/s. Dauer 10 Minuten, Cooldown 60 Sekunden, Castzeit 0,2 Sekunden. Mana-Kosten: 47 + 19 je weiterer Stufe. Erneutes Wirken erneuert die Dauer, ohne den Bonus zu stapeln.",
+    "description_eng": "Group buff: +1 / +5.5 / +10 movement-speed points by skill rank. Each point adds 1 cm/s to both walking and running. With base speeds of 240/600 cm/s, rank 3 gives 250/610 cm/s. Duration 10 minutes, cooldown 60 seconds, cast time 0.2 seconds. Mana cost: 47 + 19 per additional rank. Recasting refreshes duration without stacking the bonus.",
     "dmgType": "buff",
     "dur": 600,
     "maxSkillLv": 3,
@@ -30051,222 +30051,6 @@
       "status": "defined",
       "furtherSkillLevelsStatus": "pending"
     },
-    "skillPointCosts": {
-      "firstLevel": 10,
-      "rankCosts": [
-        10,
-        14,
-        19,
-        23,
-        28,
-        32,
-        37,
-        41,
-        46,
-        50
-      ],
-      "classRankCosts": {},
-      "furtherLevelsStatus": "defined",
-      "version": 2
-    }
-  },
-  {
-    "_id": "6acc1c7e4826525c70d04c29",
-    "skillName_eng": "Blessing of Mentality",
-    "category": "active",
-    "cd": 60,
-    "charClass": [],
-    "currentSkillLv": 0,
-    "currentUpgradeLv": 0,
-    "description_de": "Erhöht die Mana-Regeneration aller Gruppenmitglieder um 18 sowie ihre Intelligenz und Weisheit um jeweils 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
-    "description_eng": "Increases all group members' mana regeneration by 18 and their Intelligence and Wisdom by 2 each per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
-    "dmgType": "buff",
-    "dur": 1800,
-    "int": 2,
-    "maxSkillLv": 10,
-    "maxUpgradeLv": 10,
-    "nr": 198,
-    "skillName_de": "Segen der Mentalität",
-    "skillpoints": 1,
-    "wis": 2,
-    "manaRegen": 18,
-    "statBonusUnits": {
-      "manaRegen": "flat",
-      "int": "flat",
-      "wis": "flat"
-    },
-    "statScaling": {
-      "manaRegen": {
-        "type": "linear",
-        "base": 18,
-        "perLevel": 18
-      },
-      "int": {
-        "type": "linear",
-        "base": 2,
-        "perLevel": 2
-      },
-      "wis": {
-        "type": "linear",
-        "base": 2,
-        "perLevel": 2
-      }
-    },
-    "levelProgression": {
-      "version": 1,
-      "rules": [
-        {
-          "path": [
-            "statScaling",
-            "manaRegen"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 18,
-            "perLevel": 18
-          },
-          "source": "storedFormula"
-        },
-        {
-          "path": [
-            "statScaling",
-            "int"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 2,
-            "perLevel": 2
-          },
-          "source": "storedFormula"
-        },
-        {
-          "path": [
-            "statScaling",
-            "wis"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 2,
-            "perLevel": 2
-          },
-          "source": "storedFormula"
-        }
-      ],
-      "extensionNeedsDefinition": []
-    },
-    "classificationVersion": 1,
-    "target": "group",
-    "type": "buff",
-    "castTimeSeconds": 0.3,
-    "castTimeStatus": "defined",
-    "skillPointCosts": {
-      "firstLevel": 10,
-      "rankCosts": [
-        10,
-        14,
-        19,
-        23,
-        28,
-        32,
-        37,
-        41,
-        46,
-        50
-      ],
-      "classRankCosts": {},
-      "furtherLevelsStatus": "defined",
-      "version": 2
-    }
-  },
-  {
-    "_id": "6acc1c7e4826525c70d04c2a",
-    "skillName_eng": "Blessing of Defense",
-    "category": "active",
-    "cd": 60,
-    "charClass": [],
-    "currentSkillLv": 0,
-    "currentUpgradeLv": 0,
-    "description_de": "Erhöht die physische und magische Verteidigung aller Gruppenmitglieder um jeweils 18 sowie ihre Vitalität um 2 pro Skilllevel. Castzeit 0,3 Sekunden. Cooldown 60 Sekunden.",
-    "description_eng": "Increases all group members' physical and magical defense by 18 each and their Vitality by 2 per skill level. Cast time is 0.3 seconds. Cooldown is 60 seconds.",
-    "dmgType": "buff",
-    "dur": 1800,
-    "maxSkillLv": 10,
-    "maxUpgradeLv": 10,
-    "mdef": 18,
-    "nr": 199,
-    "pdef": 18,
-    "skillName_de": "Segen der Verteidigung",
-    "skillpoints": 1,
-    "vita": 2,
-    "statBonusUnits": {
-      "pdef": "flat",
-      "mdef": "flat",
-      "vita": "flat"
-    },
-    "statScaling": {
-      "pdef": {
-        "type": "linear",
-        "base": 18,
-        "perLevel": 18
-      },
-      "mdef": {
-        "type": "linear",
-        "base": 18,
-        "perLevel": 18
-      },
-      "vita": {
-        "type": "linear",
-        "base": 2,
-        "perLevel": 2
-      }
-    },
-    "levelProgression": {
-      "version": 1,
-      "rules": [
-        {
-          "path": [
-            "statScaling",
-            "pdef"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 18,
-            "perLevel": 18
-          },
-          "source": "storedFormula"
-        },
-        {
-          "path": [
-            "statScaling",
-            "mdef"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 18,
-            "perLevel": 18
-          },
-          "source": "storedFormula"
-        },
-        {
-          "path": [
-            "statScaling",
-            "vita"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 2,
-            "perLevel": 2
-          },
-          "source": "storedFormula"
-        }
-      ],
-      "extensionNeedsDefinition": []
-    },
-    "classificationVersion": 1,
-    "target": "group",
-    "type": "buff",
-    "castTimeSeconds": 0.3,
-    "castTimeStatus": "defined",
     "skillPointCosts": {
       "firstLevel": 10,
       "rankCosts": [

@@ -944,7 +944,7 @@ const skillSchema = mongoose.Schema({
         required: true,
     },
     classificationVersion: { type: Number, enum: [1] },
-    type: { type: String, enum: ['skill', 'passive', 'selfBuff', 'buff'] },
+    type: { type: String, enum: ['skill', 'passive', 'selfBuff', 'buff', 'movement'] },
     damageType: { type: String, enum: ['physical', 'magical', 'mixed'] },
     effectKind: { type: String, enum: ['movement'] },
     target: { type: String, enum: ['self', 'group', 'companions'] },
@@ -1014,7 +1014,7 @@ const skillSchema = mongoose.Schema({
 skillSchema.pre('validate', function () {
     if (this.classificationVersion === 1 && !this.type) this.invalidate('type', 'Canonical skill type is required');
     if (this.damageType && this.type !== 'skill') this.invalidate('damageType', 'Only direct skills have a damage type');
-    if (this.effectKind === 'movement' && (this.type !== 'buff' || this.target !== 'self')) this.invalidate('effectKind', 'Movement is a self-targeted buff');
+    if ((this.effectKind === 'movement' || this.type === 'movement') && (this.type !== 'movement' || this.target !== 'self' || this.effectKind !== 'movement')) this.invalidate('effectKind', 'Movement must have its own movement type and target self');
     if (this.type === 'selfBuff' && this.target !== 'self') this.invalidate('target', 'Self buffs must target self');
 });
 

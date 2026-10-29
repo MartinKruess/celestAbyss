@@ -1,0 +1,98 @@
+{
+  "icons": [
+    {
+      "sha256": "3CE0D2375B862E8E71F30EE4F65B804F6EFDF36653EEE06C8FCB5A25D630CC23",
+      "y": 8,
+      "width": 494,
+      "status": "assigned",
+      "number": 22,
+      "position": 1,
+      "x": 10,
+      "name": "Dolchtraining",
+      "paddingX": 9,
+      "height": 481,
+      "file": "dolchtraining-022.png",
+      "paddingY": 15
+    },
+    {
+      "sha256": "3F8A664237BCEEDBA3A66A685C8B15A8238FD791610017D8B5D7B90DDB1ABD31",
+      "y": 8,
+      "width": 496,
+      "status": "assigned",
+      "number": 138,
+      "position": 2,
+      "x": 520,
+      "name": "Zucht",
+      "paddingX": 8,
+      "height": 481,
+      "file": "zucht-138.png",
+      "paddingY": 15
+    },
+    {
+      "sha256": "55C0C1604F74C12DB46D99FACCBE7CB0E9B30B42FCBD9188CB02C622B7675905",
+      "y": 8,
+      "width": 495,
+      "status": "assigned",
+      "number": 134,
+      "position": 3,
+      "x": 1032,
+      "name": "Bindung",
+      "paddingX": 8,
+      "height": 481,
+      "file": "bindung-134.png",
+      "paddingY": 15
+    },
+    {
+      "position": 4,
+      "paddingX": 9,
+      "width": 494,
+      "name": "Breitschwert-Training",
+      "userLabel": "Zweihand-Schwert-Training",
+      "file": "breitschwert-training-245.png",
+      "y": 506,
+      "height": 502,
+      "number": 245,
+      "sha256": "8870FFE9261554478A090E2177BB187ACD7002BF2C323C0934114315FCD45C55",
+      "status": "assigned",
+      "paddingY": 5,
+      "x": 10
+    },
+    {
+      "position": 5,
+      "paddingX": 8,
+      "width": 496,
+      "name": "Offen: Streitkolben",
+      "candidates": [
+        "Zweihändiges Streitkolbentraining (132)",
+        "Streitkolbentraining (252)"
+      ],
+      "y": 506,
+      "height": 502,
+      "number": null,
+      "sha256": "E9DF764B2C3794089A93F8F4CC4B6A0ED8D8C3E5E34DDE8FC4961FFA518CFA7A",
+      "paddingY": 5,
+      "status": "unassigned",
+      "note": "Nutzer ist mit dem Motiv noch unsicher: magischer Waffencharakter fehlt. Keine feste Zuordnung.",
+      "file": "Unassigned/streitkolben.png",
+      "x": 520
+    },
+    {
+      "sha256": "EA681DBEE733C818FC99A6E043F98EB5A76779EBBBA15D41278325EB1760D7CE",
+      "y": 506,
+      "width": 495,
+      "status": "assigned",
+      "number": 135,
+      "position": 6,
+      "x": 1032,
+      "name": "Kontrolle",
+      "paddingX": 8,
+      "height": 502,
+      "file": "kontrolle-135.png",
+      "paddingY": 5
+    }
+  ],
+  "source": "Source/spell-icons-source.png",
+  "sourceSha256": "5C6C6B3314C8498964A4C506E9F155F47CF599528E5F1EAB6B2D05362359520E",
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "outputSize": 512
+}

@@ -1,0 +1,15 @@
+newmtl Wood
+Kd .5 .5 .5
+
+newmtl Steel
+Kd .5 .5 .5
+
+newmtl Bronze
+Kd .5 .5 .5
+
+newmtl Wrap
+Kd .5 .5 .5
+
+newmtl Feather
+Kd .5 .5 .5
+

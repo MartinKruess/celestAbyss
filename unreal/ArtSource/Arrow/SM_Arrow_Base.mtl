@@ -1,0 +1,18 @@
+newmtl Wood
+Kd 0.2 0.075 0.025
+
+newmtl Steel
+Kd 0.34 0.4 0.47
+
+newmtl Nock
+Kd 0.035 0.025 0.018
+
+newmtl Binding
+Kd 0.4 0.23 0.07
+
+newmtl FeatherTeal
+Kd 0.025 0.22 0.22
+
+newmtl FeatherIvory
+Kd 0.65 0.58 0.4
+

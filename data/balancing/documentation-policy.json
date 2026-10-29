@@ -4,7 +4,7 @@
   "retired": [
     {
       "path": "docs/balancing/all-class-ten-minute-full-buff-attack-modes.md",
-      "replacement": "docs/balancing/all-class-ten-minute-party-buff-final.md"
+      "replacement": "docs/balancing/all-class-timed-damage.md"
     },
     {
       "path": "docs/balancing/all-class-timed-damage-baseline-2s-before-energy-change.md",

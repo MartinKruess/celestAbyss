@@ -15,7 +15,7 @@ const labels = { vitality: 'Vitalität', strength: 'Stärke', intelligence: 'Int
   physicalAttack: 'Physischer Angriff', magicalAttack: 'Magischer Angriff', physicalDefense: 'Physische Verteidigung',
   magicalDefense: 'Magische Verteidigung', attackSpeed: 'Angriffstempo', movementSpeed: 'Bewegungstempo',
   accuracy: 'Trefferwertung', dodge: 'Ausweichwertung', critChanceRating: 'Kritische Trefferwertung',
-  criticalDamageBonus: 'Kritischer Schaden', block: 'Blockwertung', penetration: 'Durchdringung',
+  criticalDamageBonus: 'Kritischer Schaden', block: 'Blockwertung', penetration: 'Durchdringung', ambush: 'Hinterhalt',
   healthRegen: 'HP-Regeneration', manaRegen: 'Mana-Regeneration', maxStamina: 'Max Ausdauer' };
 const fail = () => { throw characterError('CLASS_STATS_NOT_CONFIGURED', 503); };
 const finite = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 1e12;
@@ -37,7 +37,7 @@ export function buildCharacterStatProfile(template, level, experienceRows = expe
   const notices = [];
   if (Object.entries(base).some(([stat, value]) => !labels[stat] || !finite(value) || value < 0)) return fail();
   const stats = Object.entries(base).filter(([stat]) => labels[stat] && !primary.includes(stat)).map(([stat, value]) => ({ key: stat, label: labels[stat], value, known: true, attribute: false }));
-  for (const stat of ['accuracy','dodge','critChanceRating','criticalDamageBonus','block','penetration','healthRegen','manaRegen']) {
+  for (const stat of ['accuracy','dodge','critChanceRating','criticalDamageBonus','block','penetration','healthRegen','manaRegen','ambush']) {
     if (!stats.some(s => s.key === stat)) {
       const configured = stat === 'healthRegen' ? template.regeneration?.baseHealthPerTick : stat === 'manaRegen' ? template.regeneration?.baseManaPerTick : stat === 'criticalDamageBonus' ? model.criticalHitRules?.baseDamageBonus : 0;
       if (configured !== undefined && !finite(configured)) return fail();

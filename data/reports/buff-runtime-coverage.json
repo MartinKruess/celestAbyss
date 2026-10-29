@@ -1,0 +1,356 @@
+{
+  "scope": "Caster-only common stat and skill-damage buffs; no group distribution.",
+  "supported": 40,
+  "total": 58,
+  "classesTested": 42,
+  "skills": [
+    {
+      "number": 12,
+      "name": "Aufladung",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 34,
+      "name": "Energieausbruch",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Schild, gebundener Angriffsbonus, laufender Verbrauch."
+    },
+    {
+      "number": 74,
+      "name": "Festigung des Glaubens",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 75,
+      "name": "Verstärkung des Körpers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 79,
+      "name": "Mentale Erweiterung",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 80,
+      "name": "Beweglichkeit",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 82,
+      "name": "Schutz Aura",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 107,
+      "name": "Stählerne Rüstung",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 146,
+      "name": "List des Schurken",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 147,
+      "name": "Erweckung der Leidenschaft",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 148,
+      "name": "Scharfer Instinkt",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 149,
+      "name": "Macht der Wildnis",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 150,
+      "name": "Macht des Begleiters",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Begleiterbuff: benötigt die Begleiter-Ausführung."
+    },
+    {
+      "number": 151,
+      "name": "Für die Ehre",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 152,
+      "name": "Giftpfeil",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: trefferabhängiger Giftschaden."
+    },
+    {
+      "number": 153,
+      "name": "Treffsicherheit",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 154,
+      "name": "Auge des Falken",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 155,
+      "name": "Sechster Sinn",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 156,
+      "name": "Waldläufer",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 157,
+      "name": "Pfeil der Vorfahren",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: ausgelöste Zusatzangriffe."
+    },
+    {
+      "number": 158,
+      "name": "Provozieren",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf."
+    },
+    {
+      "number": 159,
+      "name": "Kritische Schläge",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 160,
+      "name": "Stolz des Kriegers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 161,
+      "name": "Energie der Wut",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Ressourcengewinn durch Angriffe."
+    },
+    {
+      "number": 162,
+      "name": "Innere Kraft",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 163,
+      "name": "Volles Potential",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 164,
+      "name": "Natürlicher Schutz",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 165,
+      "name": "Aura Unterdrückung",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Aggroänderung."
+    },
+    {
+      "number": 166,
+      "name": "Alles im Fluss",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 167,
+      "name": "Entgiftung",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Zustandsresistenz."
+    },
+    {
+      "number": 168,
+      "name": "Widerliches Gebräu",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
+    },
+    {
+      "number": 169,
+      "name": "Innere Unruhe",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: wechselnder Schadensbonus."
+    },
+    {
+      "number": 170,
+      "name": "Energie des Lebens",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 171,
+      "name": "Aktive Deckung",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 172,
+      "name": "Kampfinstinkt",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 173,
+      "name": "Geist des Kriegers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 174,
+      "name": "Blutrausch",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 175,
+      "name": "Bis in den Tot",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Attributtausch: Umgang mit aktuellen Lebenspunkten ist noch offen."
+    },
+    {
+      "number": 178,
+      "name": "Geist des Feuers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 179,
+      "name": "Dunkle Macht",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
+    },
+    {
+      "number": 183,
+      "name": "Gute Reflexe",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Skill-Verbrauchsrabatt."
+    },
+    {
+      "number": 188,
+      "name": "Dunkler Schleier",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Tarnung: Zielauswahl, Aufdeckung und Aggro müssen gemeinsam umgesetzt werden."
+    },
+    {
+      "number": 189,
+      "name": "Herz des Verräters",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Ressourcengewinn durch Angriffe."
+    },
+    {
+      "number": 190,
+      "name": "Keine Gnade",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 191,
+      "name": "Flinke Füße",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 192,
+      "name": "Macht des Felsens",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 193,
+      "name": "Macht des Wassers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 194,
+      "name": "Herr der Elemente",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 195,
+      "name": "Lichtwaffe",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
+    },
+    {
+      "number": 196,
+      "name": "Strahlende Rüstung",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
+    },
+    {
+      "number": 197,
+      "name": "Aurora-Segen",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 223,
+      "name": "Geschwindigkeit der Dox",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 224,
+      "name": "Macht des Feuers",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 225,
+      "name": "Macht des Geistes",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 236,
+      "name": "Teufelspakt",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 238,
+      "name": "Attentäter",
+      "status": "playable-on-caster",
+      "reason": ""
+    },
+    {
+      "number": 240,
+      "name": "Permafrost",
+      "status": "separate-mechanic-or-undefined",
+      "reason": "Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf."
+    },
+    {
+      "number": 242,
+      "name": "Assimilation",
+      "status": "playable-on-caster",
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "sourceSha256": "FE03A9B46F55AD5AAAE0DF37B69A4E64A240E804F954A100C4F87FDF9C40FE92",
+  "icons": [
+    {
+      "x": 10,
+      "number": 103,
+      "width": 494,
+      "position": 1,
+      "paddingY": 15,
+      "name": "Seelenfessel",
+      "sha256": "3E1D8D1F4F66AA1164D6287EC6FEEC607C0A09831EFB1BDF07F9920A75C33BCA",
+      "height": 481,
+      "paddingX": 9,
+      "file": "seelenfessel-103.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "x": 520,
+      "number": 224,
+      "width": 496,
+      "position": 2,
+      "paddingY": 15,
+      "name": "Macht des Feuers",
+      "sha256": "B70A2E60E639F208AA8855D113A799BD875857B7F37A527E942CF98CB60DEDF7",
+      "height": 481,
+      "paddingX": 8,
+      "file": "macht-des-feuers-224.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "x": 1032,
+      "number": 192,
+      "width": 495,
+      "position": 3,
+      "paddingY": 15,
+      "name": "Macht des Felsens",
+      "sha256": "03B10FA648EB8ABA7BCD3F6AE01BED04C4510C1ECBF04941595381EB467DEEE0",
+      "height": 481,
+      "paddingX": 8,
+      "file": "macht-des-felsens-192.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "status": "unassigned",
+      "width": 494,
+      "x": 10,
+      "candidates": [
+        "Adaption (5)",
+        "Naturgewalt (81)"
+      ],
+      "paddingY": 5,
+      "name": "Offen: Elementaraura",
+      "sha256": "3D5C7C2F7ABADE7E368693FC7F2CB18A4AED7100FE9E13CBFE6CE32C8DFD60FB",
+      "paddingX": 9,
+      "file": "Unassigned/elementaraura.png",
+      "position": 4,
+      "y": 506,
+      "height": 502,
+      "number": null
+    },
+    {
+      "x": 520,
+      "number": 1,
+      "width": 496,
+      "position": 5,
+      "paddingY": 5,
+      "name": "Erleuchtung",
+      "sha256": "62B4AB578B6DC8C81BBA639047792E0E3252F8004EAA947096164C329DDD3AA7",
+      "height": 502,
+      "paddingX": 8,
+      "file": "erleuchtung-001.png",
+      "y": 506,
+      "status": "assigned"
+    },
+    {
+      "status": "unassigned",
+      "width": 495,
+      "x": 1032,
+      "candidates": [
+        "Provozieren (158)",
+        "Aggressive Kraftentladung; noch kein Skill festgelegt"
+      ],
+      "paddingY": 5,
+      "name": "Offen: Roter Krieger",
+      "sha256": "FD3FB0CFB66E1B109F395F11D5DCFFDCE0D830AD0D0770632A628E0A078BBE84",
+      "paddingX": 8,
+      "file": "Unassigned/roter-krieger.png",
+      "position": 6,
+      "y": 506,
+      "height": 502,
+      "number": null
+    }
+  ],
+  "outputSize": 512,
+  "source": "Source/spell-icons-source.png"
+}
