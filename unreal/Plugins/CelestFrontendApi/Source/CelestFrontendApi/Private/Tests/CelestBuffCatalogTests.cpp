@@ -36,7 +36,7 @@ bool FCelestBuffCatalogTest::RunTest(const FString&)
         const auto Before=State->Stats;const double HP=State->Health.Maximum*.5;State->Health.Current=HP;const double MP=State->Mana.Current;
         const auto& Skill=State->Skills[0];const auto Rank=Skill.MovementBuffRanks[Skill.LearnedLevel-1];
         Pawn->ServerCastToolbarSkill_Implementation(1,0,nullptr);
-        TestEqual(Label+TEXT(" starts from its learned hotbar slot"),Pawn->CastingSkill,Skill.Number);
+        TestEqual(Label+TEXT(" starts from its learned hotbar slot"),Pawn->CastingSkill,Rank.CastSeconds>0?Skill.Number:0);
         Pawn->CompleteSkillCast();
         if(!TestEqual(Label+TEXT(" produces exactly one active buff"),State->ActiveBuffs.Num(),1))continue;
         ++Executed;

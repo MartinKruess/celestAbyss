@@ -1,5 +1,8 @@
 #include "CelestSkillTooltipWidget.h"
 #include "CelestUiStyle.h"
+#include "CelestPassiveMechanics.h"
+#include "CelestPlayerState.h"
+#include "GameFramework/PlayerController.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/SizeBox.h"
@@ -68,8 +71,25 @@ void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32
     Hash=HashCombine(Hash,GetTypeHash(Skill.MinimumCharacterLevel)); Hash=HashCombine(Hash,GetTypeHash(Skill.TooltipCategory));
     Hash=HashCombine(Hash,GetTypeHash(Skill.NextCost())); Hash=HashCombine(Hash,GetTypeHash(bFloating));
     for (const auto& S:Catalog) Hash=HashCombine(Hash,GetTypeHash(S.LearnedLevel));
-    for (const auto& R:Skill.Requirements) { Hash=HashCombine(Hash,GetTypeHash(R.Number)); Hash=HashCombine(Hash,GetTypeHash(Skill.RequiredRank(R))); }
+    Hash=HashCombine(Hash,GetTypeHash(Skill.bFractionalPrerequisites));
+    for (const auto& R:Skill.Requirements) { Hash=HashCombine(Hash,GetTypeHash(R.Number)); Hash=HashCombine(Hash,GetTypeHash(Skill.RequiredRank(R,Catalog))); }
     const int32 Rank=FMath::Max(1,Skill.LearnedLevel), Next=Skill.LearnedLevel+1;
+    double BaseCooldown=-1;
+    if(Skill.ProjectileRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.ProjectileRanks[Rank-1].CooldownSeconds;
+    else if(Skill.HealingRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.HealingRanks[Rank-1].CooldownSeconds;
+    else if(Skill.MovementBuffRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.MovementBuffRanks[Rank-1].CooldownSeconds;
+    else if(Skill.DashRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.DashRanks[Rank-1].CooldownSeconds;
+    const auto Modifiers=CelestSkillModifiers::Calculate(Skill.Number,Catalog);
+    double EffectiveCooldown=BaseCooldown>=0?CelestPassiveMechanics::Cooldown(FMath::Max(0.,BaseCooldown-Modifiers.CooldownSeconds),Catalog):-1;
+    if(BaseCooldown>=0)if(auto* Owner=GetOwningPlayer())if(auto* State=Owner->GetPlayerState<ACelestPlayerState>())EffectiveCooldown=State->EffectiveSkillCooldown(BaseCooldown,Skill.Number);
+    double BaseMana=-1,BaseCast=-1;
+    if(Skill.ProjectileRanks.IsValidIndex(Rank-1)){BaseMana=Skill.ProjectileRanks[Rank-1].Mana;BaseCast=Skill.ProjectileRanks[Rank-1].CastSeconds;}
+    else if(Skill.HealingRanks.IsValidIndex(Rank-1)){BaseMana=Skill.HealingRanks[Rank-1].Mana;BaseCast=Skill.HealingRanks[Rank-1].CastSeconds;}
+    else if(Skill.MovementBuffRanks.IsValidIndex(Rank-1)){BaseMana=Skill.MovementBuffRanks[Rank-1].Mana;BaseCast=Skill.MovementBuffRanks[Rank-1].CastSeconds;}
+    double DashCost=-1;
+    if(Skill.DashRanks.IsValidIndex(Rank-1))if(auto* Owner=GetOwningPlayer())if(auto* State=Owner->GetPlayerState<ACelestPlayerState>())if(State->bCharacterLoaded&&State->Stamina.bReady)DashCost=State->EffectiveDashStaminaCost(Skill.DashRanks[Rank-1].StaminaFraction);
+    Hash=HashCombine(Hash,GetTypeHash(DashCost));
+    Hash=HashCombine(Hash,GetTypeHash(EffectiveCooldown));
     for (const auto& C:Skill.TooltipRows)
     {
         Hash=HashCombine(Hash,GetTypeHash(C.Label));
@@ -86,7 +106,12 @@ void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32
     Section(Skill.LearnedLevel==0?TEXT("Vorschau auf Stufe 1"):TEXT("Aktuelle Skillwerte"));
     if (Skill.LearnedLevel==0) Text(TEXT("Noch nicht erlernt."));
     for (const auto& C:Skill.TooltipRows) if (C.Values.IsValidIndex(Rank-1) && C.Values[Rank-1]!=TEXT("—"))
-        Row(C.Label,C.Values[Rank-1],C.Key.StartsWith(TEXT("cost."))?CelestUi::Color(TEXT("8BC9F0")):CelestUi::Ink());
+        Row(C.Key==TEXT("cooldown")&&EffectiveCooldown>=0&&EffectiveCooldown<BaseCooldown?TEXT("Basisabklingzeit"):C.Label,C.Values[Rank-1],C.Key.StartsWith(TEXT("cost."))?CelestUi::Color(TEXT("8BC9F0")):CelestUi::Ink());
+    if(DashCost>=0)Row(TEXT("Ausdauerkosten aktuell"),FString::Printf(TEXT("%s Punkte"),*FString::SanitizeFloat(DashCost*100)),CelestUi::Accent());
+    if(BaseMana>=0&&Modifiers.ManaMultiplier<1)Row(TEXT("Manakosten mit Passiven"),FString::SanitizeFloat(BaseMana*Modifiers.ManaMultiplier),CelestUi::Accent());
+    if(BaseCast>=0&&Modifiers.CastSeconds>0)Row(TEXT("Castzeit mit Passiven"),FString::Printf(TEXT("%s s"),*FString::SanitizeFloat(FMath::Max(0.,BaseCast-Modifiers.CastSeconds))),CelestUi::Accent());
+    if(EffectiveCooldown>=0&&EffectiveCooldown<BaseCooldown)
+        Row(TEXT("Abklingzeit mit Passiven"),FString::Printf(TEXT("%s s"),*FString::SanitizeFloat(EffectiveCooldown)),CelestUi::Accent());
     const bool bMax=Skill.LearnedLevel>=Skill.MaximumLevel;
     if (bMax) { Section(TEXT("✓ Maximale Skillstufe erreicht")); }
     else if (Skill.LearnedLevel>0)
@@ -98,12 +123,13 @@ void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32
     }
     if (!bMax)
     {
-        Section(TEXT("Voraussetzungen"));
+        Section(FString::Printf(TEXT("Voraussetzungen für Stufe %d"),Next));
         Requirement(Skill.MinimumCharacterLevel>0?FString::Printf(TEXT("Charakterlevel %d"),Skill.MinimumCharacterLevel):TEXT("Charakterlevel nicht verfügbar"),Skill.MinimumCharacterLevel>0 && CharacterLevel>=Skill.MinimumCharacterLevel);
         for (const auto& R:Skill.Requirements)
         {
             const auto* Parent=Catalog.FindByPredicate([&R](const auto& S){return S.Number==R.Number;});
-            Requirement(FString::Printf(TEXT("%s Stufe %d"),Parent?*Parent->Name:TEXT("Weitere Fähigkeit"),Skill.RequiredRank(R)),Parent && Parent->bLearnedLevelKnown && Parent->LearnedLevel>=Skill.RequiredRank(R));
+            const int32 Required=Skill.RequiredRank(R,Catalog);
+            Requirement(Parent?FString::Printf(TEXT("%s Stufe %d"),*Parent->Name,Required):TEXT("Vorgänger noch nicht verfügbar"),Parent && Parent->bLearnedLevelKnown && Parent->LearnedLevel>=Required);
         }
         const int32 Cost=Skill.NextCost();
         Requirement(Cost>=0?FString::Printf(TEXT("%d Skillpunkte"),Cost):TEXT("Skillpunktkosten nicht verfügbar"),Cost>=0 && Points>=Cost);

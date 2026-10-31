@@ -50,6 +50,9 @@ private:
     void RefreshSelection();
     void ChooseNode(int32 Number);
     void LearnNode(int32 Number);
+    UPROPERTY(Transient) TObjectPtr<class UButton> GrantButton;
+    UPROPERTY(Transient) TObjectPtr<class UTextBlock> GrantLabel;
+    UFUNCTION() void SelectGrant();
     UFUNCTION() void Learn();
     UFUNCTION() void Close();
 };

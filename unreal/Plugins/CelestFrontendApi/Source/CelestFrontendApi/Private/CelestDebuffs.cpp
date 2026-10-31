@@ -11,8 +11,11 @@ bool FCelestDebuffSpec::IsValid() const
 {
     for(double V:{Value,Seconds,Chance,Interval,FirstTick})if(!FMath::IsFinite(V)||V<0||V>1e9)return false;
     if(Key.IsNone()||Key.ToString().Len()>96||Seconds<=0||Seconds>86400||Chance>1||Interval<=0||FirstTick<=0)return false;
+    if(!Status.IsNone()&&Status!=TEXT("poison")&&Status!=TEXT("curse"))return false;
+    if(!DamageSchool.IsNone()&&DamageSchool!=TEXT("poison")&&DamageSchool!=TEXT("darkness")&&DamageSchool!=TEXT("ice")&&DamageSchool!=TEXT("fire")&&DamageSchool!=TEXT("electric")&&DamageSchool!=TEXT("light")&&DamageSchool!=TEXT("soul"))return false;
+    if(SourceSkillOverride<0||SourceSkillOverride>263)return false;
     if(Kind==TEXT("stat"))return Value<=1&&(Stat==TEXT("physicalAttack")||Stat==TEXT("magicalAttack")||Stat==TEXT("physicalDefense")||Stat==TEXT("magicalDefense")||Stat==TEXT("attackSpeed")||Stat==TEXT("movementSpeed"));
-    return Kind==TEXT("dot")||(Value<=1&&(Kind==TEXT("root")||Kind==TEXT("stun")||Kind==TEXT("dazed")||Kind==TEXT("freeze")||Kind==TEXT("paralysis")||Kind==TEXT("spellSuppression")||Kind==TEXT("reduction")));
+    return Kind==TEXT("dot")||(Value<=1&&(Kind==TEXT("taunt")||Kind==TEXT("root")||Kind==TEXT("stun")||Kind==TEXT("dazed")||Kind==TEXT("freeze")||Kind==TEXT("paralysis")||Kind==TEXT("spellSuppression")||Kind==TEXT("reduction")||Kind==TEXT("lightVulnerability")||Kind==TEXT("replay")));
 }
 
 bool CelestDebuffs::Apply(TArray<FCelestCreatureDebuff>& List,int32 Number,AActor* Actor,AController* Instigator,const FCelestDebuffSpec& Spec,double Now)
@@ -28,7 +31,7 @@ bool CelestDebuffs::Apply(TArray<FCelestCreatureDebuff>& List,int32 Number,AActo
     D->Number=Number;D->Key=Spec.Key;D->Source=S;D->SourceActor=Identity;D->Instigator=Instigator;
     D->SourceName=S?S->Character.CharacterName:Actor->GetName();
     D->SourceLevel=S?S->Progress.Level:Cast<ACelestCreature>(Actor)?Cast<ACelestCreature>(Actor)->Level:1;
-    D->Kind=Spec.Kind;D->Stat=Spec.Stat;D->Value=Spec.Value;D->Until=Now+Spec.Seconds;D->Interval=Spec.Interval;
+    D->Status=Spec.Status;D->DamageSchool=Spec.DamageSchool;D->Kind=Spec.Kind;D->Group=Spec.Group;D->Stat=Spec.Stat;D->Value=Spec.Value;D->Until=Now+Spec.Seconds;D->Interval=Spec.Interval;
     D->DamagePerTick=Spec.Kind==TEXT("dot")?Spec.Value:0;
     D->bStun=Spec.Kind==TEXT("stun")||Spec.Kind==TEXT("dazed")||Spec.Kind==TEXT("freeze")||Spec.Kind==TEXT("paralysis");
     D->AttackSlow=0;D->MovementSlow=0;
@@ -42,6 +45,7 @@ double CelestDebuffs::Reduction(const TArray<FCelestCreatureDebuff>& List,FName 
         double Value=D.Kind==TEXT("stat")&&D.Stat==Stat?D.Value:0;
         if(Stat==TEXT("attackSpeed"))Value=FMath::Max(Value,D.AttackSlow);
         if(Stat==TEXT("movementSpeed"))Value=FMath::Max(Value,D.MovementSlow);
+        if(Stat==TEXT("lightVulnerability")&&D.Kind==TEXT("lightVulnerability"))Value=D.Value;
         if(Stat==TEXT("damageReduction")&&D.Kind==TEXT("reduction"))Value=D.Value;
         BySkill.FindOrAdd(D.Number)=FMath::Max(BySkill.FindRef(D.Number),Value);
     }
@@ -61,17 +65,31 @@ void CelestDebuffs::ApplyHitEffects(AActor* Target,AActor* Source,AController* I
     {
         if(!E.IsValid())continue;
         const FName Group=E.Group.IsNone()?E.Key:E.Group;
+        const auto* Parent=Effects.FindByPredicate([&](const auto& V){return V.Key==Group;});
+        if(const auto* C=Cast<ACelestCreature>(Target))if(C->bBoss&&Parent&&(Parent->Kind==TEXT("freeze")||Parent->Kind==TEXT("stun")||Parent->Kind==TEXT("dazed")||Parent->Kind==TEXT("paralysis")))continue;
         if(!Groups.Contains(Group))
         {
-            const auto* Parent=Effects.FindByPredicate([&](const auto& V){return V.Key==Group;});
             Groups.Add(Group,CelestCombat::RandomRoll()<(Parent?Parent->Chance:E.Chance));
         }
         if(!Groups[Group])continue;
         auto Guaranteed=E;Guaranteed.Chance=1;
-        if(auto* C=Cast<ACelestCreature>(Target))C->ApplyDebuffEffect(Number,Source,Instigator,Guaranteed);
-        else if(auto* S=Cast<ACelestPlayerState>(Target))S->ApplyDebuffEffect(Number,Source,Instigator,Guaranteed);
+        const int32 N=E.SourceSkillOverride>0?E.SourceSkillOverride:Number;
+        if(auto* C=Cast<ACelestCreature>(Target))C->ApplyDebuffEffect(N,Source,Instigator,Guaranteed);
+        else if(auto* S=Cast<ACelestPlayerState>(Target))S->ApplyDebuffEffect(N,Source,Instigator,Guaranteed);
     }
 }
 
 double CelestDebuffs::Now(const AActor* Actor)
 {auto* W=Actor->GetWorld();return W->GetGameState()?W->GetGameState()->GetServerWorldTimeSeconds():W->GetTimeSeconds();}
+
+void CelestDebuffs::TrimDependentEffects(TArray<FCelestCreatureDebuff>& List)
+{
+    TArray<int32> Remove;
+    for(int32 I=0;I<List.Num();++I)
+    {
+        auto& D=List[I];if(D.Group.IsNone()||D.Group==D.Key)continue;
+        const auto* Parent=List.FindByPredicate([&](const auto& P){return P.Key==D.Group&&P.SourceActor==D.SourceActor;});
+        if(!Parent)Remove.Add(I);else D.Until=FMath::Min(D.Until,Parent->Until);
+    }
+    for(int32 I=Remove.Num()-1;I>=0;--I)List.RemoveAt(Remove[I]);
+}

@@ -1,4 +1,5 @@
 #include "CelestTrainingTarget.h"
+#include "CelestCombatHit.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -8,6 +9,7 @@
 #include "DrawDebugHelpers.h"
 #include "CelestDamagePreviewTarget.h"
 #include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
 #include "GameFramework/GameStateBase.h"
 
 ACelestTrainingTarget::ACelestTrainingTarget()
@@ -74,14 +76,23 @@ void ACelestTrainingTarget::ConfigureDpsTarget()
 float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event, AController* EventInstigator, AActor* Causer)
 {
     if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<=0 || Damage>1e12f) return 0;
+    if(!Event.IsOfType(FCelestDamageEvent::ClassID)||!static_cast<const FCelestDamageEvent&>(Event).bReplay)ProcessReplayMarks();
     CelestCombat::FHitOutcome Outcome;
-    const double Resolved=ResolveIncomingDamage(Damage,Event,EventInstigator,&Outcome);
+    FCelestDamageEvent Prepared;const FDamageEvent* Effective=&Event;
+    if(Event.IsOfType(FCelestDamageEvent::ClassID)){Prepared=static_cast<const FCelestDamageEvent&>(Event);Effective=&Prepared;if(Prepared.bHasDamageParts&&(!Prepared.Parts.IsValid()||!FMath::IsNearlyEqual(Prepared.Parts.Total(),double(Damage),FMath::Max(1e-3,FMath::Abs(double(Damage))*1e-6))))return 0;if(auto* S=Prepared.PassiveSource.Get())S->PrepareTargetPassiveHit(Prepared.PassiveActionId,this,Prepared);}
+    const double Resolved=ResolveIncomingDamage(Prepared.bHasDamageParts?Prepared.Parts.Total():Damage,*Effective,EventInstigator,&Outcome);
     if(Resolved<=0)return 0;
     // Health is a replicated targeting fixture; reaching zero does not destroy it.
+    const double Before=Health;
     Health=FMath::Clamp(Health-Resolved,0.,MaximumHealth);
+    if(Before>Health)AddThreat(EventInstigator,Before-Health);
+    CollectReplayDamage(Before-Health,*Effective,EventInstigator);
+    ApplyHitHealing(Before-Health,*Effective,EventInstigator);
+    if(Before>Health)StartReplayMark(*Effective,EventInstigator);
     Hits.Count=FMath::Min(Hits.Count+1,1000000000); Hits.LastDamage=Resolved; Hits.TotalDamage+=Resolved;
-    ReportDamageNumber(Resolved,Event,EventInstigator,Outcome.bCritical);
-    ApplyLandedDebuffs(Event,EventInstigator,Causer);
+    ReportDamageNumber(Resolved,*Effective,EventInstigator,Outcome.bCritical);
+    ApplyLandedDebuffs(*Effective,EventInstigator,Causer);
+    if(!Prepared.bPeriodic&&!Prepared.bReplay)if(auto* S=Prepared.PassiveSource.Get())S->OnTargetPassiveHit(Prepared.PassiveActionId,this,EventInstigator,Prepared.SkillNumber);
     if(bDpsTarget)if(auto* PC=Cast<ACelestPlayerController>(EventInstigator))
     {
         for(auto It=PlayerMeters.CreateIterator();It;++It)if(!It.Key().IsValid())It.RemoveCurrent();

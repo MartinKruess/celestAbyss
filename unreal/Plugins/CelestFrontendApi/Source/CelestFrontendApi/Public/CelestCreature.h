@@ -13,6 +13,25 @@ class CELESTFRONTENDAPI_API ACelestCreature : public AActor
 {
     GENERATED_BODY()
 public:
+    struct FThreatEntry {double Value=0;uint64 LifeId=0;};
+    TMap<TWeakObjectPtr<AController>,FThreatEntry> Threat;
+    virtual void ForgetThreat(AController* Source);
+    virtual void AddThreat(AController* Source,double Amount,bool bFromDamage=true);
+    AController* HighestThreatTarget();
+    void ClearThreat(){Threat.Reset();}
+    struct FReplayMark
+    {
+        TWeakObjectPtr<class ACelestPlayerState> Source;
+        TWeakObjectPtr<AController> Controller;
+        uint64 LifeId=0;
+        int32 Number=0;
+        double Until=0,Collected=0,Fraction=0;
+    };
+    TArray<FReplayMark> ReplayMarks;
+    FTimerHandle ReplayTimer;
+    void ProcessReplayMarks();
+    void CollectReplayDamage(double ActualHealthDamage,const FDamageEvent& Event,AController* SourceController);
+    void StartReplayMark(const FDamageEvent& Event,AController* SourceController);
     UPROPERTY(ReplicatedUsing=OnRep_Debuffs) TArray<FCelestCreatureDebuff> Debuffs;
     bool ApplyDebuff(int32 Number,AController* Source,double Seconds,double DamagePerTick=0,double AttackSlow=0,double MovementSlow=0,bool bStun=false);
     void ApplyLandedDebuffs(const FDamageEvent& Event,AController* Source,AActor* Causer);
@@ -30,7 +49,7 @@ public:
     UPROPERTY(EditAnywhere,Category="Celest|Combat",meta=(ClampMin="0")) double CriticalDamageBonus=.8;
     UPROPERTY(EditAnywhere,Category="Celest|Combat",meta=(ClampMin="0",ClampMax="1")) double AdditionalBlockChance=0;
     CelestCombat::FRatings GetCombatRatings() const;
-    double AttackPlayer(class ACelestPlayerState* Target,const CelestCombat::FDamageParts& Damage,const CelestCombat::FHitRules& Rules={},int32 SkillNumber=0,const TArray<FCelestDebuffSpec>& Effects={});
+    double AttackPlayer(class ACelestPlayerState* Target,const CelestCombat::FDamageParts& Damage,const CelestCombat::FHitRules& Rules={},int32 SkillNumber=0,const TArray<FCelestDebuffSpec>& Effects={},FName DamageSchool=NAME_None);
     // Optional local-space anchor for exceptionally large variants; otherwise use mesh bounds.
     UPROPERTY(EditAnywhere,Category="Celest|Damage numbers") bool bOverrideDamageAnchor=false;
     UPROPERTY(EditAnywhere,Category="Celest|Damage numbers") FVector DamageAnchorOffset=FVector(0,0,100);
@@ -44,6 +63,9 @@ public:
     UPROPERTY(EditAnywhere,Category="Celest|Defense",meta=(ClampMin="0")) double MagicalDefense=0;
     UPROPERTY(EditAnywhere,Category="Celest|Defense",meta=(ClampMin="0",ClampMax="1")) double DamageReduction=0;
     UPROPERTY(EditAnywhere,Category="Celest|Defense") bool bDamageImmune=false;
+    UPROPERTY(EditAnywhere,Category="Celest|Defense") TArray<FName> CreatureTypes;
+    bool ApplyStatusHit(const struct FCelestDamageEvent& Event,AController* SourceController,AActor* Causer);
+    void ApplyHitHealing(double ActualHealthDamage,const FDamageEvent& Event,AController* SourceController);
     double ResolveIncomingDamage(double Damage,const FDamageEvent& Event,AController* EventInstigator,CelestCombat::FHitOutcome* Outcome=nullptr) const;
     ACelestCreature();
     virtual float TakeDamage(float Damage, const FDamageEvent& Event, AController* EventInstigator, AActor* Causer) override;

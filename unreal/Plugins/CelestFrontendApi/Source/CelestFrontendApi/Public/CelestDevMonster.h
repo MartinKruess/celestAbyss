@@ -18,6 +18,8 @@ public:
     virtual void RespawnCreature() override;
     virtual float TakeDamage(float Damage,const FDamageEvent& Event,AController* Instigator,AActor* Causer) override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+    virtual void ForgetThreat(AController* Source) override;
+    virtual void AddThreat(AController* Source,double Amount,bool bFromDamage=true) override;
     void StepAi();
     bool Engage(class ACelestPlayerController* Player);
     void ReturnHome();

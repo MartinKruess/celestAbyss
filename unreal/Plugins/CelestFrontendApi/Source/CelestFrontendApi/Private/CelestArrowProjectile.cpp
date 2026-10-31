@@ -106,8 +106,10 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     double Applied=0;
     if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor()))
     {
-        auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.bGuaranteedCritical=Effects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
+        auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.HitEffects=HitEffects;Event.bGuaranteedCritical=Effects.bGuaranteedCritical||HitEffects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
+        if(!bTriggeredArrow){Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;}
         Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
+        if(BoundPair)BoundPair->Record(Creature,BoundShotIndex,Applied,GetInstigatorController());
         if(Applied>0)if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
     }
     if(bVanishOnHit)Destroy();

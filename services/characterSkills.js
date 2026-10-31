@@ -1,3 +1,4 @@
+import {buildDashRanks} from './dashSkills.js';
 import { SkillDataModel } from '../models/skillSchema.js';
 import { ClassTemplateModel } from '../models/classTemplateSchema.js';
 import { canonicalStatClass } from './characterStats.js';
@@ -8,9 +9,14 @@ import { starterTreeMetadata, discoveredSkill } from './skillTree.js';
 import { characterError, classRaces } from './characterPolicy.js';
 import { buildSkillTooltip } from './skillTooltip.js';
 import { buildPassiveStatColumns } from './passiveStats.js';
+import {buildProtectionRanks,buildReactiveCritRanks,buildSuccessfulAttackRanks} from './combatProtection.js';
+import {buildTargetedModifierRanks} from './targetedSkillPassives.js';
 import { buildProjectileRanks } from './projectileSkills.js';
 import { buildMovementBuffRanks, buffUnavailableReason } from './buffSkills.js';
 import { buildHealingRanks } from './healingSkills.js';
+import { buildAttackSacrificeRanks,buildPassiveCooldownReductions,buildPassiveHealthDrainRanks } from './attackSkillPassives.js';
+import { buildAttackTriggeredPassiveRanks } from './attackTriggeredPassives.js';
+import { buildTargetProcRanks,targetPassiveSchools } from './targetPassives.js';
 const text = (value, max) => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, max);
 const integer = (n, min = 0) => Number.isSafeInteger(n) && n >= min;
 // Same legacy class/advancement names used by the existing skill-level resolver.
@@ -37,6 +43,17 @@ export function buildCharacterSkills(definitions, classKey, learned = [], race =
     return { number: s.nr, name: text(s.skillName_de || s.skillName_eng, 256), type: text(s.type, 32),
       ...buildSkillTooltip(s,classKey,skillNames), maximumLevel: max,
       passiveStats: buildPassiveStatColumns(s,classKey),
+      attackSacrificeRanks: buildAttackSacrificeRanks(s,classKey),
+      passiveCooldownReductions: buildPassiveCooldownReductions(s,classKey),
+      passiveHealthDrainRanks: buildPassiveHealthDrainRanks(s,classKey),
+      targetProcRanks: buildTargetProcRanks(s,classKey),
+      targetPassiveSchools: targetPassiveSchools(s.nr),
+      attackTriggerRanks: buildAttackTriggeredPassiveRanks(s,classKey).map(({chance,healthThresholds})=>({chance,healthThresholds})),
+      successfulAttackRanks: buildSuccessfulAttackRanks(s,classKey).map(({chance,manaBelowFraction})=>({chance,manaBelowFraction})),
+      reactiveCritRanks: buildReactiveCritRanks(s,classKey).map(({chance,heal})=>({chance,heal})),
+      protectionRanks: buildProtectionRanks(s,classKey),
+      targetedModifierRanks: buildTargetedModifierRanks(s,classKey),
+      dashRanks:buildDashRanks(s,classKey),
       projectileRanks: buildProjectileRanks(s,classKey),
       healingRanks: buildHealingRanks(s,classKey),
       magicalAction:s.damageType==='magical'||s.dmgType==='spell',
@@ -76,4 +93,19 @@ export function normalizeLearnedSkills(value) {
 export function dedicatedSkillCatalog(catalog, character) {
   return catalog.map(s=>({...s, discoveryLevel: discoveredSkill(s,character) ? 1
     : discoveredSkill(s,{...character,level:2147483647}) ? s.minimumCharacterLevel : -1 }));
+}
+
+// Server-issued alternatives retain purchased ranks and prerequisite metadata.
+// Only their numeric execution/tooltip columns are evaluated one level higher.
+export function buildSkillBonusCatalog(definitions,classKey,learned=[],race){
+ if(classKey!=='druid')return [];
+ const base=buildCharacterSkills(definitions,classKey,learned,race),result=[];
+ const fields=['dashRanks','passiveStats','attackSacrificeRanks','passiveCooldownReductions','passiveHealthDrainRanks','targetProcRanks','attackTriggerRanks','successfulAttackRanks','reactiveCritRanks','protectionRanks','targetedModifierRanks','projectileRanks','healingRanks','movementBuffRanks','tooltipRows'];
+ for(const s of definitions){if(s.nr===222)continue;try{const candidate=buildCharacterSkills([{...s,_runtimeLevelBonus:1}],classKey,learned.filter(r=>r.number===s.nr),race)[0];if(!candidate)continue;const original=base.find(r=>r.number===s.nr);if(!original)continue;const boosted={...original};for(const k of fields)boosted[k]=candidate[k];result.push(boosted);}catch(error){if(error.name!=='UndefinedProgressionError'&&!/progression|level|Invalid/i.test(error.message))throw error;}}
+ return result;
+}
+export async function loadCharacterSkillBonusCatalog(character){
+ const key=canonicalStatClass(character.class);if(key!=='druid')return [];
+ const definitions=await SkillDataModel.find({charClass:{$in:namesByClass[key]}}).lean();
+ return buildSkillBonusCatalog(definitions,key,character.learnedSkills??[],character.race);
 }

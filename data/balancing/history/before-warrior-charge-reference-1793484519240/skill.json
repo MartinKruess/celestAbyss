@@ -1,0 +1,176 @@
+{
+  "_id": "6acc1c7e4826525c70d04c4c",
+  "skillName_eng": "Warrior's Charge",
+  "__v": 0,
+  "atkSpeed": 0.1,
+  "category": "active",
+  "cd": 56,
+  "charClass": [
+    "Gladiator",
+    "Berserker"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Stürmt auf den Gegner zu und stößt ihn zurück. Verursacht einmalig physischen Grundschaden von 137 auf Skilllevel 1, plus 140 je weiterer Stufe, bis zu 1397 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +35 je weiterer Stufe, maximal 349 auf Stufe 10. Castzeit 0,3 Sekunden, Cooldown 56 Sekunden auf Stufe 1 und 56 Sekunden auf Stufe 10. Anschließend erhöht ein Eigenbuff Attack Speed um 10 Prozent auf Stufe 1, gleichmäßig steigend bis exakt 20 Prozent auf Stufe 10. Die Buffdauer steigt von 1 Sekunde um 0,2 Sekunden je weiterer Stufe auf 2,8 Sekunden. Der Angriff selbst verursacht keinen Schaden über Zeit. Ansturmdistanz und Rückstoß werden später genauer festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+  "description_eng": "Charges at the enemy and pushes them back. Deals base physical damage once, starting at 137 at skill level 1 and increasing by 140 per additional level to 1397 at level 10. Mana cost 34 at level 1, maximum 349 at level 10. Cast time is 0.3 seconds; Cooldown 56 seconds at level 1 and 56 seconds at level 10. A subsequent self buff increases attack speed by 10 percent at level 1, increasing evenly to exactly 20 percent at level 10. Buff duration increases from 1 second by 0.2 seconds per additional level to 2.8 seconds. The attack itself deals no damage over time. Charge distance and knockback details will be defined later.",
+  "dmgType": "physical",
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 233,
+  "patk": 137,
+  "skillName_de": "Kriegerischer Ansturm",
+  "skillpoints": 1,
+  "mana": 34,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 34,
+        "perLevel": 35
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 137,
+      "perLevel": 140
+    }
+  },
+  "castTimeSeconds": 0.3,
+  "dur": 1,
+  "durationScaling": {
+    "type": "linear",
+    "base": 1,
+    "perLevel": 0.2
+  },
+  "effects": [
+    {
+      "key": "warrior-charge-attack-speed",
+      "type": "statModifier",
+      "target": "self",
+      "stat": "atkSpeed",
+      "value": 0.1,
+      "unit": "fraction",
+      "valueScaling": {
+        "type": "linear",
+        "base": 0.1,
+        "perLevel": 0.011111111111111112
+      },
+      "durationSeconds": 1,
+      "durationScaling": {
+        "type": "linear",
+        "base": 1,
+        "perLevel": 0.2
+      }
+    }
+  ],
+  "statBonusUnits": {
+    "atkSpeed": "fraction"
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "outputCost",
+          "factor": 0.25,
+          "basis": "damage",
+          "minimum": 0
+        },
+        "source": "verifiedManaPricing"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 137,
+          "perLevel": 140
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 1,
+          "perLevel": 0.2
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "0",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 0.1,
+          "perLevel": 0.011111111111111112
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "0",
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 1,
+          "perLevel": 0.2
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending",
+    "minimumCharacterLevel": 47
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

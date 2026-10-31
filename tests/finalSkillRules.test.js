@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import catalog from '../data/skills.json' with {type:'json'};
+import {SkillDataModel} from '../models/skillSchema.js';
+import {buildSkillTooltip} from '../services/skillTooltip.js';
+test('Confirmed final skill policies survive schema persistence and describe the agreed rules',async()=>{
+ const persisted=new Map();
+ for(const nr of [70,83,108]){const model=new SkillDataModel(catalog.find(s=>s.nr===nr));await model.validate();persisted.set(nr,JSON.parse(JSON.stringify(model)));}
+ const kunai=persisted.get(70).burstUsage;
+ assert.equal(kunai.partialBurstResetStatus,'defined');
+ assert.equal(kunai.cooldownStartPolicy,'afterApplicationWindowRegardlessOfUses');
+ assert.equal(kunai.afterBurstCooldownSeconds,16);
+ const sacrifice=persisted.get(83).attackSacrificeSettings;
+ assert.equal(sacrifice.excludesBasicAttacks,true);
+ assert.equal(sacrifice.excludesNonAttackSkills,true);
+ assert.equal(sacrifice.nonAttackSkillInteractionStatus,'defined');
+ assert.equal(sacrifice.damageBonusCalculation,'normalAttackSkillDamageBonus');
+ assert.equal(sacrifice.damageBonusBasis,'totalAttackSkillDamage');
+ assert.equal(sacrifice.lethalCostPolicy,'rejectApplicationWhenCostWouldKill');
+ assert.equal(sacrifice.healthCostTiming,'onSuccessfulReleaseWithMana');
+ const aura=persisted.get(108).sustainedActionSettings;
+ assert.equal(aura.cancelsOnAnyOtherActiveAbility,true);
+ assert.equal(aura.cancelsOnStun,true);
+  assert.equal(aura.cancelsOnActionInterruptingControl,true);
+  assert.equal(aura.cancelsOnMovementOnlyControl,false);
+ assert.equal(aura.allowsMovement,true);
+ assert.equal(aura.cancelsOnIncomingDamage,false);
+ assert.equal(aura.ignoresOwnHealingTicksForCancellation,true);
+ assert.equal(aura.otherActionCancellationStatus,'defined');
+ assert.match(buildSkillTooltip(persisted.get(108)).description,/jede andere aktive Fähigkeit und handlungsunterbrechende Kontrolle/);
+ assert.match(buildSkillTooltip(persisted.get(108)).description,/reine Fesseln/);
+ assert.match(buildSkillTooltip(persisted.get(83)).description,/Andere Fähigkeiten und Autoangriffe bleiben davon unberührt/);
+});

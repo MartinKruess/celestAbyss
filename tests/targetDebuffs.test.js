@@ -21,7 +21,7 @@ test('single target root plus dot and silence use catalog delivery; specials and
  const ice=buildProjectileRanks(get(30),'healer').at(-1);assert.equal(ice.debuffs.length,2);assert.equal(ice.debuffs[1].value,44);assert.equal(ice.debuffs[1].seconds,4);
  assert.equal(buildProjectileRanks(get(220),'druid').at(-1).debuffs[0].kind,'spellSuppression');
  assert.equal(buildProjectileRanks(get(61),'gladiator')[0].rangeCentimeters,200);
- for(const n of [9,31,100,103,112,202])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
+ for(const n of [9,31,100,103,112])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
 });
 test('freeze protection shares the successful freeze roll and never applies independently',()=>{
  const d=buildProjectileRanks(get(46),'herbalist')[0].debuffs;assert.equal(d.length,2);

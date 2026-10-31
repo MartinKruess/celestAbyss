@@ -43,6 +43,8 @@ struct CELESTFRONTENDAPI_API FCelestPlayState
     UPROPERTY() TArray<FString> CompletedSkillQuests;
     UPROPERTY() TArray<FCelestActiveBuff> ActiveBuffs;
     bool bHasVitals = false;
+    UPROPERTY() int32 ForgottenSpellTarget=0;
+    double UnbrokenCooldownRemaining=0;
     double CurrentHealth = 0;
     double CurrentMana = 0;
 };
@@ -53,6 +55,7 @@ struct FCelestAdmission
     FCelestPlayState State;
     FCelestStatProfile StatProfile;
     TArray<FCelestSkillSummary> Skills;
+    TArray<FCelestSkillSummary> BonusSkills;
     bool bHasSavedPosition = false;
     FString PlaySessionId; // Server-only, not reflected or replicated.
 };

@@ -14,7 +14,7 @@ void ACelestCharacter::StartHealingCast(const FCelestSkillSummary& Skill)
 {
     auto* S=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
     if(!HasAuthority()||!S||!S->CanUseSkill(Skill)||!Skill.HealingRanks.IsValidIndex(Skill.LearnedLevel-1))return;
-    const auto& R=Skill.HealingRanks[Skill.LearnedLevel-1];
+    auto R=Skill.HealingRanks[Skill.LearnedLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Skill.Number);
     if(S->SkillCooldownRemaining(Skill.Number,GetWorld()->GetTimeSeconds())>0)return;
     if(!S->Mana.bReady||S->Mana.Current<R.Mana){if(PC)PC->ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
     if(R.CastSeconds>0&&(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))
@@ -35,7 +35,7 @@ void ACelestCharacter::CompleteHealingCast()
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||!Skill||!S->CanUseSkill(*Skill)
         ||Skill->LearnedLevel!=CastingHealingLevel||!Skill->HealingRanks.IsValidIndex(CastingHealingLevel-1))
     {CancelSkillCast();return;}
-    const auto R=Skill->HealingRanks[CastingHealingLevel-1];
+    auto R=Skill->HealingRanks[CastingHealingLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Number);
     if((R.CastSeconds>0&&(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))||S->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0||R.Pulses.IsEmpty())
     {CancelSkillCast();return;}
     for(double V:{R.Mana,R.CastSeconds,R.CooldownSeconds})if(!FMath::IsFinite(V)||V<0||V>1e9){CancelSkillCast();return;}
@@ -58,7 +58,7 @@ void ACelestCharacter::CompleteHealingCast()
         if(RecoveryVisual.IsValid())RecoveryVisual->StartForOwner(this,3,Viewer,Duration);
     }
     S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
-    FCelestSkillCooldown C;C.Number=Number;C.Duration=R.CooldownSeconds;C.Until=Now+R.CooldownSeconds;S->SkillCooldowns.Add(C);
+    FCelestSkillCooldown C;C.Number=Number;C.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Number);C.Until=Now+C.Duration;S->SkillCooldowns.Add(C);
     CastingSkill=0;CastingHealingLevel=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
     ProcessHealing();
     if(!PendingHeals.IsEmpty())GetWorldTimerManager().SetTimer(HealingTimer,this,&ACelestCharacter::ProcessHealing,.05f,true);
@@ -71,6 +71,7 @@ void ACelestCharacter::ProcessHealing()
     auto* S=GetPlayerState<ACelestPlayerState>();
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0)
     {PendingHeals.Reset();if(RecoveryVisual.IsValid())RecoveryVisual->Destroy();GetWorldTimerManager().ClearTimer(HealingTimer);return;}
+    if(S->IsStunned()||S->IsSilenced())CancelHealingAura();
     const double Now=GetWorld()->GetTimeSeconds();
     TArray<FPendingHeal> Due;
     PendingHeals.RemoveAll([&](const auto& P){if(P.At<=Now+1e-6){Due.Add(P);return true;}return false;});

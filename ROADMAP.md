@@ -1,5 +1,28 @@
 # Celest Abyss – gemeinsame Projektübersicht
 
+## Trefferpassiven: installiert und geprüft – 31. Oktober 2026
+
+Elementarenergie 32, Gefrierbrand 54 und Lähmung 84 sind am serverseitigen Trefferablauf angeschlossen und mit Sicherung im Spielprojekt installiert. 60 gezielte Backendtests und 16 native Testgruppen bestanden; alle 16 Gruppen auch im installierten Spielprojekt. Persönliche Spielabnahme bleibt offen. Elementarenergie zählt eigene Angriffsaktionen und wirkt nach dem Treffer; Lähmung betrifft tatsächlich getroffene Elektroziele, ohne Überspringen; Gefrierbrand addiert die Einfrierchance, gibt den Eisbonus und bindet seine beiden festen DoT-Ticks an das tatsächliche Einfrieren. Bosse erhalten weder Einfrieren/Paralyse noch den daran gebundenen Gefrierbrand-DoT. Installation: tmp/target-passives-installed.json.
+
+Nächste Arbeit: Einzelangriffe mit Lebensraub, Abwehrsenkung, Fesselung und Aggro; bereits beschlossene aktive Sondermechaniken; danach Flächen-/Mehrfachangriffe. Bewegungsumbau, Begleiter, Gruppen und vollständige Sonderressourcen bleiben zurückgestellt. Die älteren Abschnitte darunter dokumentieren frühere Zwischenstände.
+
+
+## Direkte Spielanbindung bestätigter Passiven – 31. Oktober 2026
+
+Nach Werteklärung unmittelbar nativ umgesetzt: Wiederaufladung 5/8/12 Sekunden,
+permanentes Ausbrennen mit 4–40 M-Angriff und ausdrücklich erlaubtem tödlichem
+HP-Verbrauch 18–72 alle 1,5 Sekunden sowie Adrenalin, Erwachen,
+Überlebenswille und Ewiger Sieger mit ihren gespeicherten Angriffsauslösern.
+60 gezielte Backend-/Kompatibilitätsfälle und 15 native Gruppen bestanden,
+15 Gruppen auch im installierten Zielprojekt. Mit Sicherung übernommen;
+persönliche Spielabnahme offen. Zusammen mit Opfergabe sieben der ursprünglich
+24 Sonderpassiven angeschlossen, 17 verbleiben. Begleiter und vollständige
+Sonderressourcen bleiben zurückgestellt. [Ausführungsstand](docs/skill-system-audit.md).
+
+## Skill-Lernregeln vom 31. Oktober 2026
+
+Die bestätigte Viertel-/Hälfteregel ist im Klassenkatalog, der serverseitigen Lernprüfung und der Skillbeschreibung umgesetzt. Direkte Nachfolger benötigen zum Einstieg nur Rassenskill 1; andere Nachfolger ein aufgerundetes Viertel ihres Vorgängers. Ausbau über die eigene Hälfte verlangt die aufgerundete Hälfte des Vorgängers. Einstufige Nachfolger bleiben bei der ersten Freischaltschwelle lernbar. Der Tooltip zeigt Voraussetzungen und Kosten ausdrücklich für den nächsten Rang; vorhandene Charakterlevel bleiben zusätzliche Bedingungen. Bestehende Ränge werden erhalten. Details und Beispiele: [Skill-Lernregeln](docs/skill-learning-rules.md). Anschließend folgen die offenen Skillwerte, danach die unvollständigen Passiven.
+
 ## Aktueller Abgleich – 30. Oktober 2026
 
 Skills bleiben Hauptfokus. Die ältere Übersicht vom 29. Oktober unten ist ein Verlaufsstand. Aktuelle technische Einzelheiten und die Trennung zwischen installiert und vorbereitet stehen in [Frontend-Stand](docs/frontend-level.md).
@@ -90,7 +113,11 @@ Stand: 27. Oktober 2026. Der führende Aufgabenbestand für das Frontend ist [Ce
 
 Entwicklungsstart laut Nutzerwunsch: Mit der bereits eingerichteten lokalen Testanmeldung automatisch bis zur Charakterauswahl starten; der Nutzer wählt seinen Charakter selbst. `unreal/StartDevelopment.ps1` verwendet dafür standardmäßig `Selection`. Zugangsdaten ausschließlich aus der vorhandenen lokalen Testdatei über den normalen Login-Ablauf verwenden, nicht ausgeben oder ins Repository kopieren. Nicht automatisch einen Charakter betreten und keine aktive Spiel-Sitzung für eine Anmeldung unterbrechen.
 
-Die Statusfolge im Board lautet Todo → PERMA → In Progress → Version → Testing → Error → Done. PERMA umfasst dauerhaft gepflegte Bereiche; es bedeutet weder bereits begonnen noch fertig. „Version“ bezeichnet einen nutzbaren Teilumfang mit ausdrücklich offenen späteren Erweiterungen, nicht den Abschluss des gesamten Bereichs. „Error“ ist für bestätigte Fehler vorgesehen. Das Frontend bleibt derzeit lokal und wird durch die Boardpflege nicht gepusht.
+Boardablauf nach Nutzerklärung vom 31. Oktober 2026: Todo → In Progress → Version für den aktuellen Entwicklungsumfang, mit laufenden lokalen Tests. PERMA umfasst dauerhaft gepflegte Bereiche; es bedeutet weder bereits begonnen noch fertig. „Version“ bezeichnet den umgesetzten, lokal beziehungsweise im Editor geprüften Stand mit ausdrücklich offenen späteren Erweiterungen. Für die spätere Cooking-/Serverphase ist Version der Vorrat der zu prüfenden Systeme: Version → Testing → Done bei bestandener Abnahme der bereitgestellten Client-/Server-Version; bei bestätigten Fehlern Testing → Error → Behebung → Testing. Error ist kein Pflichtschritt. Lokale Entwicklungstests bleiben Teil der laufenden Arbeit; Testing hält nicht dauerhaft jeden erst später notwendigen Ausfall-/Auslieferungstest. Nach Änderungen an beteiligten Systemen folgt eine abschließende Regression. Das Frontend bleibt derzeit lokal und wird durch die Boardpflege nicht gepusht.
+
+Abmelden/Charakterwechsel sowie Weltbeitritt/Laden/Speichern stehen für den aktuellen Umfang in Version. Bestätigte lokale Spieltests einschließlich Charakterwechsel im Todesstatus bleiben erledigt. Spätere Mehrclient-/Speicher-/Netzwerkstörungsprüfungen werden bei Weltbeitritt/Laden/Speichern zentral geführt und von Abmelden/Charakterwechsel referenziert. Vollständiger Clientneustart im Todesstatus sowie Cooking, eigenständige Client-/Server-Builds und Mapwechsel außerhalb des Editors bleiben für die spätere Serverabnahme offen; keine ungetesteten Fälle nachträglich abhaken.
+
+Nach interner Serverabnahme später Alpha- und Beta-Runden mit Spielern und abschließend eine finale Version vorsehen. Ein separates Test-/Releaseboard ist dafür eine spätere Option, noch kein jetzt anzulegendes Board. Entwicklungshistorie und abgenommene Karten erhalten beziehungsweise archivieren, nicht löschen. Die genauen späteren Versions-/Spaltennamen vor ihrem Einsatz abstimmen; die beispielhaft genannten drei Monate sind kein zugesagter Termin.
 
 ## Nächste Planungsschritte
 
@@ -126,9 +153,15 @@ Die fachliche Itemüberarbeitung ist noch offen: Waffen/Rüstung wurden teilweis
 
 ## Aktuell nachzuverfolgen
 
+Anschließender Nutzerauftrag vom 31. Oktober: Nahkampf-Autoattacks für Butcher, Abenteurer, Schamane, Druide, Ritter, Gladiator und Schurke implementiert, gebaut, elf native Testgruppen bestanden und mit Sicherung installiert. Gladiator/Schurke: zwei getrennte Kontakte mit 100/90 Prozent Schaden, gleichmäßig um einen halben Grundzyklus versetzt; andere Klassen ein Kontakt. Aktuelle physische Tempostat-Kurve, gemeinsame Treffer-/Block-/Crit-/Rüstungskette und Abbruchprüfung pro Hand. Waffenanimationen separat offen; Seelenjäger-Armbrust nicht durch diesen Nahkampfpfad umgesetzt. Details: [Nahkampf Autoattacks](docs/melee-auto-attacks.md). Danach gilt weiter die vereinbarte Reihenfolge Werteklärung → Passive.
+
+Vollständige Bestandsaufnahme vom 31. Oktober 2026: [Skills und begonnene Spielsysteme](docs/skill-system-audit.md), einschließlich Ausführung, Charakterwerten, Animationen/VFX, offenen Regelentscheidungen, Klassenübersicht und allen 245 zugewiesenen Skilldefinitionen. Reproduzierbare Auszählung: `node scripts/auditSkillSystem.js`; Ergebnis `data/reports/skill-system-audit.json`. Der Bericht trennt Katalogdefinition, vorhandenen Laufzeitpfad und tatsächliche Abnahme.
+
+Verbindliches anschließendes Nutzerfeedback: Zuerst offene Werte/Regeln klären, danach unvollständige Passive einschließlich Zusatzmechaniken der bereits stattragenden Passiven. Anschließend übrige Einzeltreffer samt mechanischen Wirkungen wie Festhalten, Abwehrsenkung und Lebensraub schließen. Flächen/Mehrfachangriffe erst spät nach den anderen einschlägigen Mechaniken, aber vor Abschluss aller Animationen möglich. Vollständige Sonderressourcen ebenfalls spät; vor oder nach Flächen noch offen. Gruppenwirkungen beim Bereich Soziale Funktionen/Gruppen umsetzen, Begleiter-/Beschwörungs-/Tamingwirkungen beim Begleitersystem. Vorbereitete Definitionen/Berechnungen nicht als fertige Spielausführung ausgeben. Bewegungsfähigkeiten wegen geplanter Änderungen nur vormerken. Alle 16 Reserve-Skills einschließlich Bildern aus der aktuellen Abarbeitung herausnehmen und erhalten; Löschentscheidung später separat. Keine neue unabhängige Baustelle durch diese Neuordnung beginnen.
+
 | Thema | Nächster offener Abgleich | Grundlage |
 | --- | --- | --- |
-| Spielbeitritt, Speicherung und Wiederherstellung | Aktuelle Lebenszyklus-Korrekturen im vollständigen Spielablauf mit mehreren Clients abnehmen; fehlgeschlagene Saves und Wiederanlauf prüfen. | [Frontend-Stand](docs/frontend-level.md), [Backend-Anbindung](docs/unreal-backend-connection.md) |
+| Spielbeitritt, Speicherung und Wiederherstellung | Aktueller Entwicklungsumfang in Version; bei späterer Serverabnahme Mehrclient-/Ausfall-/Wiederanlauffälle, vollständigen Clientneustart im Todesstatus und paketierte Builds gezielt prüfen. | [Frontend-Stand](docs/frontend-level.md), [Backend-Anbindung](docs/unreal-backend-connection.md) |
 | Fähigkeiten und Charakterwerte | Verbleibende fachliche Entscheidungen und den aktuellen Stand von Lernen, Voraussetzungen, Effekten und Kampfverwendung getrennt erfassen. Vorhandene UI-Reviews berücksichtigen. | [Frontend-Stand](docs/frontend-level.md), [Skill-Fortschritt](docs/skill-progression.md), [Skilleffekte](docs/skill-effects.md), [Charakterwerte](docs/character-stat-foundation.md) |
 | Balancing | Offene Klassenpunkte prüfen; Modellrechnungen später im tatsächlichen Kampf überprüfen. | [Nächste Balance-Runde](docs/balancing/next-balance-review.md), [Offene Klassenpunkte](docs/balancing/open-class-balance-points.md) |
 | Animationen und Zaubereffekte | Aktuellen Entwurfs- und Freigabestand gemeinsam festhalten und nächste Sichtprüfung auswählen. | [Frontend-Stand](docs/frontend-level.md), [Animations-Skill](.agents/skills/character-animation/SKILL.md) |

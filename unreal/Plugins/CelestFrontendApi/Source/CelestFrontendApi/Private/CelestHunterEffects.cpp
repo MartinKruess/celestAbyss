@@ -20,7 +20,7 @@ TArray<ACelestCreature*> ACelestCharacter::ArrowCandidates(ACelestCreature* Main
     {const double DA=FVector::DistSquared2D(Center,A.GetActorLocation()),DB=FVector::DistSquared2D(Center,B.GetActorLocation());return DA!=DB?DA<DB:A.GetUniqueID()<B.GetUniqueID();});
     Result.Append(Others);return Result;
 }
-TArray<ACelestArrowProjectile*> ACelestCharacter::SpawnArrowWave(ACelestCreature* Main,int32 Count,double Damage,int32 Number,const FCelestArrowEffects& Effects)
+TArray<ACelestArrowProjectile*> ACelestCharacter::SpawnArrowWave(ACelestCreature* Main,int32 Count,double Damage,int32 Number,const FCelestArrowEffects& Effects,uint64 PassiveActionId)
 {
     TArray<ACelestArrowProjectile*> Result;
     if(!HasAuthority()||Count<1||Count>5||!Effects.IsValid())return Result;
@@ -34,6 +34,7 @@ TArray<ACelestArrowProjectile*> ACelestCharacter::SpawnArrowWave(ACelestCreature
             if(const auto* S=GetPlayerState<ACelestPlayerState>())
                 if(const auto* Skill=S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}))
                     if(Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))A->DebuffEffects=Skill->ProjectileRanks[Skill->LearnedLevel-1].Debuffs;
+            A->PassiveSource=GetPlayerState<ACelestPlayerState>();A->PassiveActionId=PassiveActionId;
             Result.Add(A);}
     }
     return Result;

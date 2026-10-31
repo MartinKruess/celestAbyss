@@ -76,7 +76,7 @@ void UCelestBuffStrip::Refresh()
             }
             const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==FMath::Abs(B.Number);});
             const FString Name=S&&!S->Name.IsEmpty()?S->Name:(FString(B.Number<0?TEXT("Debuff "):TEXT("Buff "))+FString::FromInt(FMath::Abs(B.Number)));
-            const FText Text=FText::FromString(Name+TEXT("\nVerbleibende Laufzeit: ")+FormatRemaining(B.Until-Now));
+            const FText Text=FText::FromString(Name+((B.Number==240||B.Number==158)?TEXT("\nAktiv bis zum Ausschalten oder bis das Mana nicht reicht."):TEXT("\nVerbleibende Laufzeit: ")+FormatRemaining(B.Until-Now)));
             if(!Tooltips[B.Number]->GetText().EqualTo(Text))Tooltips[B.Number]->SetText(Text);
         }
     }

@@ -57,7 +57,7 @@ bool FCelestPlayContractTest::RunTest(const FString&)
     if(Admission.Skills.Num() && Admission.Skills[0].ProjectileRanks.Num())TestEqual(TEXT("Fractional cast time survives transport"),Admission.Skills[0].ProjectileRanks[0].CastSeconds,.1);
     TestFalse(TEXT("Negative spell mana rejected"),CelestPlayProtocol::ParseAdmission(WithProjectile.Replace(TEXT("\"mana\":16"),TEXT("\"mana\":-1")),Admission));
     TestFalse(TEXT("Incomplete projectile rank table rejected"),CelestPlayProtocol::ParseAdmission(WithProjectile.Replace(TEXT("\"maximumLevel\":1"),TEXT("\"maximumLevel\":2")),Admission));
-    TestFalse(TEXT("Unsupported projectile skill number rejected"),CelestPlayProtocol::ParseAdmission(WithProjectile.Replace(TEXT("\"number\":36"),TEXT("\"number\":99")),Admission));
+    TestTrue(TEXT("Authenticated executable ranks do not require a duplicate client skill-number allowlist"),CelestPlayProtocol::ParseAdmission(WithProjectile.Replace(TEXT("\"number\":36"),TEXT("\"number\":99")),Admission));
     TestTrue(TEXT("Original contract state restored"),CelestPlayProtocol::ParseAdmission(WithStats,Admission));
     TestEqual(TEXT("Saved position restored"), Admission.State.Position, FVector(12,34,56));
     TestEqual(TEXT("Experience loaded"), Admission.State.Experience, static_cast<int64>(25));

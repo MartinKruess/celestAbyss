@@ -1,0 +1,16 @@
+{
+  "scope": "Explicit light attacks from canonical skill descriptions; magical damage alone does not imply light. Other schools remain in their existing classification.",
+  "skills": {
+    "36": "light",
+    "101": "light",
+    "117": "light",
+    "210": "light",
+    "211": "light",
+    "213": "light",
+    "215": "light",
+    "216": "light",
+    "217": "light",
+    "218": "light",
+    "231": "light"
+  }
+}

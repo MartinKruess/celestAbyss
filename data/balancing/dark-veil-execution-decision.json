@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-31",
+  "warmupSeconds": 0.5,
+  "durationStartsAfterWarmup": true,
+  "visibleToSelf": true,
+  "onlyAttackException": 92,
+  "revealSeconds": 1,
+  "shadowDaggerBreaksAt": "movementStart",
+  "incomingHitCancelsWarmupAndResumption": true,
+  "groupAndCompanions": "laterSystems",
+  "status": "confirmedAndStored"
+}

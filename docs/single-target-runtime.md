@@ -1,0 +1,74 @@
+# Aktueller Stand der Einzelziel- und Sondermechaniken
+
+Stand 31. Oktober 2026. Die zuletzt beauftragten Anschlüsse sind im vorhandenen
+PvE-Spielpfad umgesetzt, nativ getestet und im lokalen Unreal-Spielprojekt installiert.
+Prüfnachweise stehen im [Abschlussprotokoll](single-target-runtime-completed.md).
+
+## Zuletzt abgeschlossen
+
+- Gebundener Schuss 53: erster Schuss, Vorwärtsrolle zwei Meter nach rechts aus
+  Sicht der Figur, zweiter Schuss auf dasselbe Ziel. Jeder Pfeil trägt die Hälfte
+  des Gesamtschadens einschließlich Charakterangriff. Nur beide erfolgreichen,
+  Schaden verursachenden Treffer lösen die vorhandene Fesselung (1–3 Sekunden) aus.
+  Mana und 17 Sekunden Cooldown einmal beim ersten Schuss; 0,4 Sekunden Vorbereitung,
+  danach Rolle im natürlichen Cliptempo (2,37 Sekunden). Keine Unverwundbarkeit.
+  Separate In-place-Kopie der vorhandenen Rolle, Original unverändert.
+
+- Dunkler Schleier 188: 0,1 Sekunden Cast, danach 0,5 Sekunden Anlauf mit kurzem
+  Verschwinden/Aufblinken für andere; anschließend volle 5/8 Sekunden Tarnung.
+  Selbst sichtbar, gegnerische Direktzielwahl und Näherungserkennung gesperrt,
+  nur eigene Monster-Aggro gelöscht. Treffer und normale Angriffe beenden dauerhaft.
+- Schattenschlag 92: Tarnungs-Einzelangriff mit einer Sekunde Sichtbarkeit nach
+  Ausführung; Rückkehr nur in ununterbrochene Restzeit, ohne Laufzeitverlängerung.
+- Schattendolch 90: Tarnungs-Ansturm bis drei Meter Zieloberflächenabstand;
+  beim Bewegungsstart nach der Castzeit dauerhaft sichtbar, einzelner Treffer
+  erst nach der Bewegung und erneuter Ziel-/Reichweitenprüfung.
+
+- Gute Reflexe 183: 600 Sekunden Eigenbuff mit 1–10 Agilität und konstantem
+  Dash-Rabatt von **0,20** normalisierter Ausdauer. Kostenminimum null.
+- Dash 21: vorhandene Rangwerte für 1–2 Meter, 1–0,5 Sekunden, 6–3 Sekunden Cooldown
+  und 0,50–0,20 Grund-Ausdauerkosten sind nativ angeschlossen. Mit Gute Reflexe
+  kostet Rang 1 noch 0,30, Rang 10 null. Kein Mana; Sprungkosten unverändert.
+
+- Energieausbruch 34: Schadensschild, gebundener Autoattack-Bonus, Mana-Verbrauch,
+  Ende des Supports bei Manamangel, Schildbruch und Ablauf.
+- Ungebrochen 177: letzte Kampfphase bei tödlichem Schaden, 80 % Lebenswiederherstellung,
+  temporäre Werte, erlaubte Heilung, regulärer Tod bei weiterem tödlichem Treffer oder
+  bei Ablauf; Phase und interner Cooldown über Wiederanmelden gespeichert.
+- Vergessener Zauber 222: Auswahl im Skillfenster, serverseitige Prüfung und Speicherung,
+  effektiver Zusatzrang einschließlich Überschreiten des Lernmaximums; gekaufte Ränge,
+  Voraussetzungen und Lernkosten bleiben korrekt.
+- Brecher 19/55: jeweils 500 feste Aggro bei Ausführung, auch bei Verfehlen/Block,
+  unabhängig vom Schadens-Aggromultiplikator.
+- Schildstoß 94: ab Rang 20 zwei Sekunden erzwungenes Gegnerziel und normale Angriffe;
+  Skills und Angriffe auf andere Spieler sind während der Provokation gesperrt.
+- Provozieren 158 und Aura Unterdrückung 165: definierte Schadens-Aggromultiplikatoren,
+  Provozieren als Toggle mit rangabhängigem Mana-Verbrauch.
+
+Für diese PvE-Anschlüsse ist keine weitere Regelentscheidung oder erneute Anbindung offen.
+Entgiftung, Läuterung, Beharrlichkeit, Feurige Leidenschaft, die Verräter/Attentäter-Synergie
+und Permafrost sind ebenfalls bereits abgeschlossen und werden nicht wieder geöffnet.
+
+## Gemeinsame Regel für PvE und PvP
+
+Alle Skills übernehmen zunächst dieselben Werte, Berechnungen und mechanischen
+Wirkungen in PvE und PvP. Es werden keine vorsorglichen PvP-Abschwächungen oder
+getrennten Skillvarianten eingeführt. Unterschiede werden erst umgesetzt, wenn
+der Nutzer sie für konkrete Skills ausdrücklich vorgibt oder wir sie später
+besprechen und beschließen. Aktueller Arbeitsumfang bleibt PvE; der allgemeine
+PvP-Ziel-/Angriffspfad ist ein späteres Systempaket und kein offener Anschluss
+jedes einzelnen bereits fertigen Skills. Das gilt auch für Schildstoß.
+
+## Eigene spätere Pakete
+
+Gruppen-/Begleitersichtbarkeit des Schleiers folgt erst mit diesen Systemen.
+Schattenschlag ist die einzige Angriffs-Ausnahme; die frühere Ausnahme für
+Schattenfalle ist auf ausdrückliche Präzisierung entfernt. Die Falle selbst
+wird durch den Tarnungsanschluss nicht vorzeitig als ausführbar erklärt.
+
+Bewegung: Kriegerischer Ansturm 233.
+Für Kriegerischer Ansturm sind Schildsturm als Bewegungsreferenz, ein Meter
+Rückstoß und keine Bossverschiebung bestätigt und in der Datenbank gespeichert.
+Seine native Ausführung folgt im späteren Bewegungsdurchgang.
+Kettenschuss 63 bleibt ausdrücklich zurückgestellt.
+Gruppen, Begleiter, Flächen/Mehrfachtreffer und Wut/Seelen bleiben eigene Pakete.

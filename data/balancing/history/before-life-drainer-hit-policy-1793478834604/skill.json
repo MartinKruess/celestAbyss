@@ -1,0 +1,226 @@
+{
+  "_id": "6acc1c7e4826525c70d04bab",
+  "skillName_eng": "Life Drainer",
+  "__v": 0,
+  "category": "active",
+  "cd": 48,
+  "charClass": [
+    "Bloodmage",
+    "Ritualist"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Greift einen Gegner einmalig magisch an und heilt den Anwender. Magischer Skill-Grundschaden 112 auf Stufe 1 und +43 je weiterer Stufe, auf Stufe 10 499. Mana 67 auf Stufe 1, gleichmäßig steigend auf 354 auf Stufe 10. Cooldown gleichmäßig von 48 auf 43 Sekunden über zehn Stufen. Castzeit 0,15 Sekunden, vorläufige Animation 0,5 Sekunden, kein Schaden über Zeit. Einmalige Selbstheilung: 35 HP je gelerntem Skilllevel, insgesamt 350 HP auf Stufe 10. Erst auf Stufe 10 zusätzlich 2 Prozent des tatsächlich durch diese Anwendung verursachten Lebensschadens. Beide Komponenten gehören zu derselben Heilung. Beispiele auf Stufe 10: 6000 Schaden heilt 470 HP; 10000 heilt 550 HP; 20000 heilt 750 HP; 100000 heilt 2350 HP. Kein höherer prozentualer Lebensraub und keine automatische prozentuale Steigerung über die Skillstufen. Heil-Auslösung bei verfehltem oder vollständig abgewehrtem Angriff wird noch geklärt.",
+  "description_eng": "Attacks one enemy once with magic and heals the caster. Magical skill base damage 112 plus 43 per additional level, reaching 499 at level 10. Mana 67 at level 1, increasing linearly to 354 at level 10. Cooldown decreases linearly from 48 to 43 seconds across ten levels. Cast time 0.15 seconds, provisional animation 0.5 seconds, no damage over time. One self-heal: 35 HP per learned skill level, totaling 350 at level 10. Only at level 10 additionally restores 2 percent of actual health damage dealt by this activation. Both components form the same heal. Level-10 examples: 6000 damage heals 470 HP; 10000 heals 550; 20000 heals 750; 100000 heals 2350. No higher percentage lifesteal or automatic percentage growth across skill levels. Healing on missed or fully blocked attacks remains pending.",
+  "dmgType": "spell",
+  "matk": 112,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 72,
+  "skillName_de": "Lebenssauger",
+  "skillpoints": 1,
+  "animationDurationSeconds": 0.5,
+  "animationTimingStatus": "provisional",
+  "castTimeSeconds": 0.15,
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 48,
+    "perLevel": -0.5555555555555556
+  },
+  "durationScaling": {
+    "type": "table",
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 67,
+        "perLevel": 31.88888888888889
+      }
+    }
+  ],
+  "statScaling": {
+    "matk": {
+      "type": "linear",
+      "base": 112,
+      "perLevel": 43
+    }
+  },
+  "effects": [
+    {
+      "key": "life-drainer-flat-heal",
+      "type": "heal",
+      "target": "self",
+      "value": 35,
+      "unit": "flat",
+      "valueScaling": {
+        "type": "linear",
+        "base": 35,
+        "perLevel": 35
+      },
+      "durationSeconds": 0
+    },
+    {
+      "key": "life-drainer-damage-heal",
+      "type": "heal",
+      "target": "self",
+      "value": 0,
+      "unit": "fraction",
+      "reference": "damageDealt",
+      "damageBasis": "actualHealthDamage",
+      "damageSource": "caster",
+      "targetSkillNumber": 72,
+      "appliesTo": "specificSkill",
+      "valueScaling": {
+        "type": "table",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.02
+        ]
+      },
+      "minimumSkillLevel": 10,
+      "durationSeconds": 0
+    }
+  ],
+  "effectsVersion": 1,
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 48,
+            "perLevel": -0.5555555555555556
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "constant",
+          "value": 0
+        },
+        "source": "verifiedExistingLevels"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 67,
+            "perLevel": 31.88888888888889
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "matk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 112,
+          "perLevel": 43
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "0",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 35,
+          "perLevel": 35
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "1",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "thresholds",
+          "base": 0,
+          "changes": [
+            {
+              "level": 10,
+              "value": 0.02
+            }
+          ]
+        },
+        "source": "verifiedExistingLevels"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "magical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 12,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

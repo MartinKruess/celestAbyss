@@ -1,0 +1,182 @@
+{
+  "_id": "6acc1c7e4826525c70d04ba9",
+  "skillName_eng": "Kunai Deathblow",
+  "__v": 0,
+  "category": "active",
+  "cd": 16,
+  "charClass": [
+    "Villian",
+    "Shadowwarrior"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Kunai-Angriff mit fünf Skillstufen und ganzzahligem physischem Grundschaden von 17/25/34/42/50. Start- und Maximalwirkung bleiben erhalten. Außerhalb der Lebensschwelle ist eine normale Anwendung ohne Schadensmultiplikator oder Rüstungsignorierung möglich. Stufe 1 erlaubt gegen Ziele unter 5 Prozent Leben zwei Anwendungen. Ab Stufe 2 liegt die Schwelle unter 6 Prozent und nur darunter verursacht jede Anwendung 1,5-fachen Schaden. Ab Stufe 4 sind unter dieser Schwelle drei Anwendungen möglich. Auf Stufe 5 wird im PvE und PvP unter derselben 6-Prozent-Schwelle zusätzlich die gegnerische Rüstung vollständig ignoriert. Kein doppelter Schadensmultiplikator. Zwischen Anwendungen liegen 0,5 Sekunden. Nach Ablauf des Anwendungsfensters beginnt der reguläre Cooldown von 16 Sekunden, unabhängig davon, ob nur ein Stoß oder die gesamte verfügbare Folge genutzt wurde. Keine Mana-Kosten, Castzeit 0 Sekunden, vorläufige Animation 1 Sekunde. Im PvP und vorläufig auch gegen Bosse einsetzbar. Finisher- und Boss-Balancing sowie allgemeiner PvP-Schadensfaktor bleiben offen. Rüstungsignorierung ist kein garantierter Todesstoß und ignoriert nicht automatisch Schilde oder andere Schadensreduktionen. Die Restnutzung verfällt mit dem Anwendungsfenster; eine unvollständige Folge verschiebt oder verhindert den regulären Cooldown nicht. Die genaue Länge des Anwendungsfensters und das Verhalten bei Heilung des Ziels über die Lebensschwelle bleiben separat festzulegen.",
+  "description_eng": "Kunai attack with five levels and integer physical base damage of 17/25/34/42/50. Starting and maximum effects are retained. Outside the target Health threshold, one normal use is possible without a damage multiplier or armor ignore. Level 1 allows two uses below 5 percent Health. From level 2, the threshold is below 6 percent and each use deals 1.5 times damage only below it. From level 4, three uses are allowed below the threshold. At level 5, PvE and PvP attacks additionally ignore all enemy armor below the same 6-percent threshold. No double-damage multiplier. Uses are separated by 0.5 seconds. The regular 16-second cooldown starts when the application window expires, whether one use or the full available sequence was used. No Mana cost, cast time 0 seconds, provisional animation 1 second. Allowed in PvP and provisionally against bosses. Finisher and boss balancing and general PvP damage factor remain pending. Armor ignore is not a guaranteed kill and does not bypass shields or other damage reductions automatically. Unused applications expire with the window; an incomplete sequence does not postpone or prevent the regular cooldown. The exact application-window duration and target healing above the health threshold remain separate details to define.",
+  "dmgType": "physical",
+  "maxSkillLv": 5,
+  "maxUpgradeLv": 10,
+  "nr": 70,
+  "patk": 17,
+  "skillName_de": "Kunai Todesstoß",
+  "skillpoints": 1,
+  "animationDurationSeconds": 1,
+  "animationTimingStatus": "provisional",
+  "castTimeSeconds": 0,
+  "hasLingeringDamage": false,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "fixed",
+        "base": 0
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "table",
+      "base": 17,
+      "values": [
+        17,
+        25,
+        34,
+        42,
+        50
+      ]
+    }
+  },
+  "burstUsage": {
+    "usesPerBurst": 1,
+    "belowTargetHealthFractionByLevel": [
+      0.05,
+      0.06,
+      0.06,
+      0.06,
+      0.06
+    ],
+    "usesBelowThresholdByLevel": [
+      2,
+      2,
+      2,
+      3,
+      3
+    ],
+    "betweenUsesCooldownSeconds": 0.5,
+    "afterBurstCooldownSeconds": 16,
+    "partialBurstResetStatus": "defined",
+    "cooldownStartPolicy": "afterApplicationWindowRegardlessOfUses"
+  },
+  "attackExecution": {
+    "targetMode": "singleEnemy",
+    "hitCount": 1,
+    "damageValueScope": "perHit",
+    "hitTimingStatus": "pending",
+    "damageMultiplierScaling": {
+      "type": "table",
+      "values": [
+        1,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ]
+    },
+    "damageMultiplierCondition": "targetBelowBurstHealthThreshold",
+    "armorIgnoreFractionByLevel": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "armorIgnoreCondition": "targetBelowBurstHealthThreshold",
+    "armorIgnoreMode": "pveAndPvp"
+  },
+  "usageRestrictions": {
+    "allowPvp": true,
+    "allowBossTargets": true,
+    "pvpDamageFactorStatus": "pending"
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "constant",
+            "value": 0
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "rounded",
+          "mode": "round",
+          "rule": {
+            "kind": "linear",
+            "base": 17,
+            "perLevel": 8.25
+          }
+        },
+        "source": "verifiedExistingLevels"
+      },
+      {
+        "path": [
+          "attackExecution",
+          "damageMultiplierScaling"
+        ],
+        "rule": {
+          "kind": "thresholds",
+          "base": 1,
+          "changes": [
+            {
+              "level": 2,
+              "value": 1.5
+            }
+          ]
+        },
+        "source": "verifiedExistingLevels"
+      }
+    ],
+    "extensionNeedsDefinition": [
+      "burstUsage.belowTargetHealthFractionByLevel",
+      "burstUsage.usesBelowThresholdByLevel",
+      "attackExecution.armorIgnoreFractionByLevel"
+    ]
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 10,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 30,
+    "rankCosts": [
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

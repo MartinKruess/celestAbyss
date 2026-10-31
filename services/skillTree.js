@@ -1,7 +1,15 @@
 import { learnableSkillLevel } from './skillLearningLimits.js';
 
-// Reviewed dependencies use predecessor rank 3, capped at its class-specific maximum.
-// Race foundations and the first attack retain their explicit rank-2 exceptions.
+// Existing class-scoped connections are retained; all rank thresholds are normalized below.
+export function predecessorThreshold(maximumLevel, fraction = .25) {
+  if(!Number.isInteger(maximumLevel)||maximumLevel<1)throw new Error('Invalid prerequisite class rank cap');
+  return Math.ceil(maximumLevel*fraction);
+}
+export function requiredPredecessorRank(skill,parent,nextRank=(skill.learnedLevel??0)+1) {
+  const initial=parent.raceCore?1:predecessorThreshold(parent.maximumLevel);
+  return skill.maximumLevel>1&&nextRank>Math.floor(skill.maximumLevel/2)
+    ? Math.max(initial,predecessorThreshold(parent.maximumLevel,.5)):initial;
+}
 export function starterTreeMetadata(skill, definitions, classKey = '') {
   const root=definitions.find(s=>s.unlockPhase==='race');
   const requirements=[];
@@ -55,7 +63,14 @@ export function starterTreeMetadata(skill, definitions, classKey = '') {
   else if([29,30,193].includes(skill.nr)) branch='water';
   else if([118,125,221,253].includes(skill.nr)) branch='wind';
   else if(skill.type==='passive') branch='training';
-  return {requirements,furtherPrerequisiteLevel:classKey==='gladiator'&&skill.nr===77?predecessorRank(61):0,treeBranch:branch,definedLearningRanks:learnableSkillLevel(skill,classKey)??1};
+  const normalized=[...new Set(requirements.map(r=>r.number))].map(number=>{
+    const source=definitions.find(s=>s.nr===number);
+    // Sparse diagnostic catalogs cannot infer a class cap; retain the reference.
+    // Actual learning fails closed when the required parent is absent.
+    if(!source)return {number,level:requirements.find(r=>r.number===number).level};
+    return {number,level:source.unlockPhase==='race'?1:predecessorThreshold(learnableSkillLevel(source,classKey))};
+  });
+  return {requirements:normalized,prerequisitePolicyVersion:2,furtherPrerequisiteLevel:0,treeBranch:branch,definedLearningRanks:learnableSkillLevel(skill,classKey)??1};
 }
 
 // Quest keys are server-owned completion markers. No quest content is invented here.

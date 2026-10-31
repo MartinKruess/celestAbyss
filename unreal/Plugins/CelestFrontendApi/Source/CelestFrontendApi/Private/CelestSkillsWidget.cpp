@@ -80,6 +80,7 @@ void UCelestSkillsWidget::NativeOnInitialized()
     LearnLabel=MakeText(TEXT("Lernen"),14); LearnLabel->SetAutoWrapText(false); LearnButton->AddChild(LearnLabel);
     LearnButton->OnClicked.AddDynamic(this,&UCelestSkillsWidget::Learn);
     DetailColumn->AddChildToVerticalBox(LearnButton)->SetPadding(FMargin(16));
+    GrantButton=WidgetTree->ConstructWidget<UButton>();GrantButton->SetStyle(CelestUi::Button(true));GrantLabel=MakeText(TEXT("Mit Vergessener Zauber verstärken"),12);GrantButton->AddChild(GrantLabel);GrantButton->OnClicked.AddDynamic(this,&UCelestSkillsWidget::SelectGrant);DetailColumn->AddChildToVerticalBox(GrantButton)->SetPadding(FMargin(16,0,16,16));GrantButton->SetVisibility(ESlateVisibility::Collapsed);
 
 }
 void UCelestSkillsWidget::BindState(ACelestPlayerState* NewState)
@@ -166,6 +167,10 @@ void UCelestSkillsWidget::RefreshSelection()
     const auto* Skill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& Value){ return Value.Number==SelectedNumber; }):nullptr;
     DetailDescription->SetVisibility(Skill?ESlateVisibility::Collapsed:ESlateVisibility::SelfHitTestInvisible);
     DetailTooltip->SetVisibility(Skill?ESlateVisibility::Visible:ESlateVisibility::Collapsed);
+    const bool HasGrant=State.IsValid()&&State->Skills.ContainsByPredicate([](const auto& S){return S.Number==222&&S.LearnedLevel>0;});
+    GrantButton->SetVisibility(HasGrant&&Skill&&Skill->Number!=222?ESlateVisibility::Visible:ESlateVisibility::Collapsed);
+    GrantButton->SetIsEnabled(HasGrant&&Skill&&Skill->LearnedLevel>0&&Skill->bCanReceiveLevelBonus&&!Skill->bHasLevelBonus);
+    GrantLabel->SetText(FText::FromString(Skill&&Skill->bHasLevelBonus?TEXT("Vergessener Zauber: +1 effektive Stufe aktiv"):TEXT("Mit Vergessener Zauber verstärken")));
     if (!Skill) { LearnButton->SetIsEnabled(false); return; }
     DetailTooltip->Configure(*Skill,State->Progress.Level,State->Progress.Skillpoints,State->Skills,false);
     const int32 NextCost=Skill->NextCost();
@@ -173,6 +178,8 @@ void UCelestSkillsWidget::RefreshSelection()
     LearnLabel->SetText(FText::FromString(Maxed?TEXT("Vollständig gelernt"):FString::Printf(TEXT("Stufe %d lernen · %s SP"),Skill->LearnedLevel+1,NextCost<0?TEXT("?"):*FString::FromInt(NextCost))));
     LearnButton->SetIsEnabled((Skill->CanLearn(State->Progress.Level,State->Progress.Skillpoints) && Skill->PrerequisitesMet(State->Skills)));
 }
+void UCelestSkillsWidget::SelectGrant()
+{if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))PC->ServerSelectForgottenSpell(SelectedNumber);}
 void UCelestSkillsWidget::Close()
 { if (auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ToggleSkills(); }
 

@@ -1,20 +1,86 @@
 {
-  "version":1,
-  "delivery":"direct",
-  "damageType":"physical",
-  "rangeCentimeters":200,
-  "status":"damageOnlyPrototype",
-  "skills":[
-    {"number":11,"name":"Aufgeladener Schlag","pending":["Waffenanimation und Trefferzeitpunkt"]},
-    {"number":17,"name":"Blutklinge","pending":["Lebensraub","Waffenanimation"]},
-    {"number":19,"name":"Brecher der Deckung","pending":["Schildausruestungspruefung","Verteidigungssenkung","Feste Aggro","Schildanimation"]},
-    {"number":27,"name":"Dunkler Schlag","pending":["Waffenanimation"]},
-    {"number":55,"name":"Brecher des Geistes","pending":["Schildausruestungspruefung","Magische Verteidigungssenkung","Feste Aggro","Schildanimation"]},
-    {"number":77,"name":"Maechtiger Hieb","pending":["Waffenanimation"]},
-    {"number":96,"name":"Schmetterschlag","pending":["Endgueltige Treffergeometrie","Waffenanimation"]},
-    {"number":234,"name":"Zorn des Henkers","pending":["Skillgebundener Kritbonus","Waffenanimation"]},
-    {"number":251,"name":"Blutender Schnitt","pending":["Blutgeruch-Markierung und Begleiterbonus","Waffenanimation"]}
+  "version": 1,
+  "delivery": "direct",
+  "damageType": "physical",
+  "rangeCentimeters": 200,
+  "status": "mechanicalSingleHitRuntimeWithVisualWorkRemaining",
+  "skills": [
+    {
+      "number": 11,
+      "name": "Aufgeladener Schlag",
+      "pending": [
+        "Waffenanimation und Trefferzeitpunkt"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Blutklinge",
+      "pending": [
+        "Waffenanimation"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Brecher der Deckung",
+      "pending": [
+        "Schildausruestungspruefung",
+        "Feste Aggro",
+        "Schildanimation"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Dunkler Schlag",
+      "pending": [
+        "Waffenanimation"
+      ]
+    },
+    {
+      "number": 55,
+      "name": "Brecher des Geistes",
+      "pending": [
+        "Schildausruestungspruefung",
+        "Feste Aggro",
+        "Schildanimation"
+      ]
+    },
+    {
+      "number": 77,
+      "name": "Maechtiger Hieb",
+      "pending": [
+        "Waffenanimation"
+      ]
+    },
+    {
+      "number": 96,
+      "name": "Schmetterschlag",
+      "pending": [
+        "Endgueltige Treffergeometrie",
+        "Waffenanimation"
+      ]
+    },
+    {
+      "number": 234,
+      "name": "Zorn des Henkers",
+      "pending": [
+        "Waffenanimation"
+      ]
+    },
+    {
+      "number": 251,
+      "name": "Blutender Schnitt",
+      "pending": [
+        "Blutgeruch-Markierung und Begleiterbonus",
+        "Waffenanimation"
+      ]
+    }
   ],
-  "deferredMovementSkills":[23,53,61,63,90,233,249],
-  "note":"Keine Ansturmbewegung, Fernkampftreffer, Flaechen, Mehrfachfolgen oder Sonderressourcen. Reichweite ist eine vorlaeufige Oberflaechen-Reichweite fuer den Einzelzieltest."
+  "deferredMovementSkills": [
+    23,
+    61,
+    63,
+    233,
+    249
+  ],
+  "note": "Keine Ansturmbewegung, Fernkampftreffer, Flaechen, Mehrfachfolgen oder Sonderressourcen. Reichweite ist eine vorlaeufige Oberflaechen-Reichweite fuer den Einzelzieltest."
 }

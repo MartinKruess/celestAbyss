@@ -61,7 +61,7 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
     const auto* Cooldown=Skill?State->SkillCooldowns.FindByPredicate([this](const auto& C){return C.Number==SkillNumber;}):nullptr;
     const auto* Rank=Skill&&Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->ProjectileRanks[Skill->LearnedLevel-1]:nullptr;
     const auto* BuffRank=Skill&&Skill->MovementBuffRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->MovementBuffRanks[Skill->LearnedLevel-1]:nullptr;
-    const double RequiredMana=Rank?Rank->Mana:BuffRank?BuffRank->Mana:0.;
+    const double RequiredMana=State.IsValid()?State->EffectiveSkillMana(Rank?Rank->Mana:BuffRank?BuffRank->Mana:0.,SkillNumber):0.;
     const bool bManaMissing=(Rank||BuffRank)&&(!State->Mana.bReady||State->Mana.Current<RequiredMana);
     SkillIcon->SetRenderOpacity((Remaining>0||bManaMissing)? .35f:1.f);
     CooldownShade->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);

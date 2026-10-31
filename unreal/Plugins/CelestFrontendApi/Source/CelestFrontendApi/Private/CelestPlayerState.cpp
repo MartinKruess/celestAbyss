@@ -26,6 +26,10 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCooldowns, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, ActiveBuffs, COND_OwnerOnly);
     DOREPLIFETIME(ACelestPlayerState, Debuffs);
+    DOREPLIFETIME(ACelestPlayerState,StealthActiveUntil);
+    DOREPLIFETIME(ACelestPlayerState,StealthFullAt);
+    DOREPLIFETIME(ACelestPlayerState,StealthRevealEnd);
+    DOREPLIFETIME(ACelestPlayerState,StealthWarmup);
     DOREPLIFETIME(ACelestPlayerState, MovementBuffPoints);
     DOREPLIFETIME(ACelestPlayerState, MovementBuffFraction);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, bSkillsLoaded, COND_OwnerOnly);
@@ -34,21 +38,27 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
 void ACelestPlayerState::OnStatsChanged() { StatsChanged.Broadcast(); }
 void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
+    ++CombatLifeId;
     if (!HasAuthority()) return;
+    GetWorldTimerManager().ClearTimer(StealthTimer);bStealthWasHidden=false;StealthActiveUntil=StealthFullAt=StealthRevealEnd=StealthWarmup=0;
     ClearDebuffs();
+    UnbrokenCooldownUntil=GetWorld()->GetTimeSeconds()+Admission.State.UnbrokenCooldownRemaining;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
     bDead=Progress.bDead||(Progress.bHasVitals&&Progress.CurrentHealth<=0);
     Progress.bDead=bDead;DeathScreenAt=0;DeathExperienceLost=0;
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
+    GetWorldTimerManager().ClearTimer(PassiveDrainTimer);PassiveDrainRank=0;NextPassiveDrainAt=0;
+    TargetPassiveActions.Reset();ElementalAttackCount=0;
     Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0; SkillCooldowns.Reset();
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
+    BaseSkillCatalog=Admission.Skills;BonusSkillCatalog=Admission.BonusSkills;
     Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
     bCharacterLoaded = true;
     // Build the complete available stat sources before clamping persisted vitals.
     // Refreshing passives during play still preserves current values and never heals.
     if (!RefreshLearnedStats()) { Deactivate(); return; }
-    if(!bDead)for(const auto& B:Admission.State.ActiveBuffs)if(B.Number!=157)ActivateMovementBuff(B.Number,B.Level,B.RemainingSeconds);
+    if(!bDead)for(const auto& B:Admission.State.ActiveBuffs)if(B.Number!=157)ActivateMovementBuff(B.Number,B.Level,B.RemainingSeconds,true,&B);
     Health = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentHealth : Health.Maximum, Health.Maximum);
     if(bDead)Health.Current=0;
     Mana = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentMana : Mana.Maximum, Mana.Maximum);
@@ -58,12 +68,16 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
         GetWorldTimerManager().SetTimer(RegenerationTimer,this,&ACelestPlayerState::RegenerateVitals,Profile.RegenerationIntervalSeconds,true);
 }
 void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(DebuffTimer); GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
+{ GetWorldTimerManager().ClearTimer(StealthTimer);GetWorldTimerManager().ClearTimer(PassiveDrainTimer); GetWorldTimerManager().ClearTimer(DebuffTimer); GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
 void ACelestPlayerState::Deactivate()
 {
+    ++CombatLifeId;
     if (!HasAuthority()) return;
+    GetWorldTimerManager().ClearTimer(StealthTimer);bStealthWasHidden=false;StealthActiveUntil=StealthFullAt=StealthRevealEnd=StealthWarmup=0;
     ClearDebuffs();
     bCharacterLoaded=false; SkillCooldowns.Reset();
+    TargetPassiveActions.Reset();ElementalAttackCount=0;
+    GetWorldTimerManager().ClearTimer(PassiveDrainTimer);PassiveDrainRank=0;NextPassiveDrainAt=0;
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
     GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
     ForceNetUpdate();
@@ -71,21 +85,25 @@ void ACelestPlayerState::Deactivate()
 void ACelestPlayerState::ResumeHealthRegeneration() { bHealthRegenerationPaused=false; }
 bool ACelestPlayerState::RefreshLearnedStats()
 {
+    ApplyForgottenSpellSelection();
+    RefreshModifiedSkillNames();
     if (!HasAuthority() || !bCharacterLoaded) return false;
     TArray<FCelestStatBonus> Bonuses;
     for (const auto& Skill:Skills) if (Skill.Type==TEXT("passive") && Skill.bLearnedLevelKnown && Skill.LearnedLevel>0)
         for (const auto& Column:Skill.PassiveStats) if (Column.Values.IsValidIndex(Skill.LearnedLevel-1))
         { FCelestStatBonus B; B.Key=Column.Key; B.Amount=Column.Values[Skill.LearnedLevel-1]; B.bFraction=Column.bFraction; B.SourceAttribute=Column.SourceAttribute; Bonuses.Add(B); }
     Sources.Add(TEXT("learned.passives"),MoveTemp(Bonuses)); SourceKinds.Add(TEXT("learned.passives"),ECelestBonusSource::Passive);
-    return Recalculate();
+    return Recalculate()&&RefreshPermanentPassives();
 }
 void ACelestPlayerState::RegenerateVitals()
 {
     if (!HasAuthority() || !bCharacterLoaded || !Health.bReady || !Mana.bReady || Health.Current<=0) return;
     const double HP=bHealthRegenerationPaused?Health.Current:FMath::Min(Health.Maximum,Health.Current+FMath::Max(0.,Stats.Get(TEXT("healthRegen"))));
     const double MP=FMath::Min(Mana.Maximum,Mana.Current+FMath::Max(0.,Stats.Get(TEXT("manaRegen"))));
-    if (HP==Health.Current && MP==Mana.Current) return;
-    Health.Current=HP; Mana.Current=MP; OnStatsChanged(); ForceNetUpdate();
+    const double BeforeHP=Health.Current,BeforeMP=Mana.Current;
+    Health.Current=HP;Mana.Current=MP;const bool ToggleChanged=ProcessToggleManaDrains();
+    if(HP==BeforeHP&&Mana.Current==BeforeMP&&!ToggleChanged)return;
+    OnStatsChanged();ForceNetUpdate();
 }
 bool ACelestPlayerState::Recalculate()
 {
@@ -116,11 +134,14 @@ void ACelestPlayerState::AdvanceStamina(double Seconds,bool Running,bool Airborn
 }
 FCelestPlayState ACelestPlayerState::Snapshot() const
 {
+    // A save exactly at phase expiry must not omit the buff while retaining a living character.
+    if(HasAuthority()&&!bDead&&ActiveBuffs.ContainsByPredicate([this](const auto& B){return B.Number==177&&B.Until<=GetWorld()->GetTimeSeconds();}))const_cast<ACelestPlayerState*>(this)->RefreshMovementBuffs();
     auto Result = Progress; Result.bHasVitals = Health.bReady && Mana.bReady;
     Result.ActiveBuffs.Reset();
     const double Now=GetWorld()->GetTimeSeconds();
+    Result.UnbrokenCooldownRemaining=FMath::Max(0.,UnbrokenCooldownUntil-Now);
     for(const auto& B:ActiveBuffs)if(B.Until>Now&&B.Number!=157)
-    {auto Saved=B;Saved.RemainingSeconds=FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
+    {auto Saved=B;if(B.Number==188){Saved.StealthDelayRemaining=FMath::Max(0.,B.StealthReadyAt-Now);Saved.StealthRevealRemaining=FMath::Min(B.Until-Now,FMath::Max(0.,B.StealthRevealUntil-Now));}Saved.RemainingSeconds=(B.Number==240||B.Number==158)?0:FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
     Result.CurrentHealth = Health.Current; Result.CurrentMana = Mana.Current; return Result;
 }
 bool ACelestPlayerState::SetStatSource(FName ID, ECelestBonusSource Kind, const TArray<FCelestStatBonus>& Bonuses)
@@ -134,18 +155,24 @@ void ACelestPlayerState::RemoveStatSource(FName ID)
 { if (HasAuthority() && Sources.Remove(ID)) { SourceKinds.Remove(ID); Recalculate(); } }
 double ACelestPlayerState::ReceiveCombatHit(const CelestCombat::FDamageParts& Raw,int32 AttackerLevel,
     const CelestCombat::FRatings& Attacker,const CelestCombat::FHitRules& Rules,int32 SkillNumber,
-    const TArray<FCelestDebuffSpec>& Effects,AActor* Source,AController* SourceController)
+    const TArray<FCelestDebuffSpec>& Effects,AActor* Source,AController* SourceController,FName DamageSchool)
 {
     if(!HasAuthority()||!bCharacterLoaded||!Health.bReady||Health.Current<=0)return 0;
     CelestCombat::FDefenseProfile Defense;Defense.Armor=CelestCombat::EArmorRule::Player;
     Defense.Physical=CombatStat(TEXT("physicalDefense"));Defense.Magical=CombatStat(TEXT("magicalDefense"));
-    Defense.Reduction=CelestDebuffs::Reduction(Debuffs,TEXT("damageReduction"),GetWorld()->GetTimeSeconds());
+    Defense.Reduction=FMath::Clamp(CelestDebuffs::Reduction(Debuffs,TEXT("damageReduction"),GetWorld()->GetTimeSeconds())+IncomingBuffDamageReduction(),0.,1.);
     CelestCombat::FDamageParts Result;CelestCombat::FHitOutcome Outcome;
-    if(!CelestCombat::ResolveAttack(Raw,AttackerLevel,Attacker,CelestCombat::PlayerRatings(Stats),Rules,Defense,Result,Outcome,
-        CelestCombat::RandomRoll(),CelestCombat::RandomRoll(),CelestCombat::RandomRoll())||Result.Total()<=0)return 0;
-    const double Before=Health.Current;ChangeHealth(-Result.Total(),Outcome.bCritical);
-    if(!bDead&&Source&&Before>Health.Current)CelestDebuffs::ApplyHitEffects(this,Source,SourceController,SkillNumber,Effects);
-    return Before-Health.Current;
+    auto Incoming=Raw;
+    const double SchoolMultiplier=1.-SchoolDamageReduction(DamageSchool);Incoming.Physical*=SchoolMultiplier;Incoming.Magical*=SchoolMultiplier;
+    if(DamageSchool==TEXT("light"))Incoming.Magical*=1.+CelestDebuffs::Reduction(Debuffs,TEXT("lightVulnerability"),CelestDebuffs::Now(this));
+    if(!CelestCombat::ResolveAttack(Incoming,AttackerLevel,Attacker,CelestCombat::PlayerRatings(Stats),Rules,Defense,Result,Outcome,
+        CelestCombat::RandomRoll(),CelestCombat::RandomRoll(),CelestCombat::RandomRoll()))return 0;
+    if(!Outcome.bMissed&&Raw.Total()>0)BreakStealth();
+    if(Result.Total()<=0)return 0;
+    const double Damage=AbsorbShieldDamage(Result.Total());const double Applied=FMath::Min(Health.Current,Damage);ChangeHealth(-Damage,Outcome.bCritical);
+    if(Applied>0&&!bDead&&Outcome.bCritical)TriggerReceivedCriticalPassives(CelestCombat::RandomRoll());
+    if(!bDead&&Source&&Applied>0)CelestDebuffs::ApplyHitEffects(this,Source,SourceController,SkillNumber,Effects);
+    return Applied;
 }
 double ACelestPlayerState::ReceiveCombatDamage(double RawDamage,int32 AttackerLevel,ECelestDamageType DamageType)
 {
@@ -158,6 +185,7 @@ void ACelestPlayerState::ChangeHealth(double Amount,bool bCritical)
     if (!HasAuthority() || !bCharacterLoaded || !FMath::IsFinite(Amount) || FMath::Abs(Amount) > 1e12) return;
     if(Amount<0 && Health.Current>0)
     {
+        BreakStealth();
         bHealthRegenerationPaused=true;
         GetWorldTimerManager().SetTimer(HealthRecoveryTimer,this,&ACelestPlayerState::ResumeHealthRegeneration,3.f,false);
     }
@@ -167,7 +195,7 @@ void ACelestPlayerState::ChangeHealth(double Amount,bool bCritical)
     if(Health.Current<BeforeDamage)
         if(auto* PC=Cast<ACelestPlayerController>(GetOwner()))
             if(APawn* DamagePawn=PC->GetPawn())PC->ClientDamageNumber(DamagePawn,DamagePawn->GetActorLocation()+FVector(0,0,80),BeforeDamage-Health.Current,false,true,bCritical);
-    if(Health.Current<=0)EnterDeath();
+    if(Health.Current<=0&&!TryBeginLastStand())EnterDeath();
     OnStatsChanged(); ForceNetUpdate();
 }
 bool ACelestPlayerState::SpendMana(double Amount)

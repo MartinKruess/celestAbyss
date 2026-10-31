@@ -27,6 +27,7 @@ namespace CelestCombat
     struct FHitRules
     {
         bool bPeriodic=false;
+        bool bGuaranteedHit=false;
         bool bGuaranteedCritical=false;
         double BlockableFraction=1;
     };
@@ -45,7 +46,7 @@ namespace CelestCombat
         for(double R:{HitRoll,BlockRoll,CritRoll})if(!FMath::IsFinite(R)||R<0||R>=1)return false;
         if(Rules.bPeriodic){Out.DamageMultiplier=1;return true;}
         const double Hit=FMath::Clamp(Attacker.BaseHitChance+RatingChance(Attacker.Accuracy,.5)-RatingChance(Defender.Dodge,.6),0.,1.);
-        if(HitRoll>=Hit){Out.bMissed=true;return true;}
+        if(!Rules.bGuaranteedHit&&HitRoll>=Hit){Out.bMissed=true;return true;}
         const double Block=FMath::Clamp(RatingChance(Defender.Block,.6)+Defender.AdditionalBlock-RatingChance(Attacker.Penetration,.6),0.,1.);
         Out.bBlocked=Rules.BlockableFraction>0&&BlockRoll<Block;
         Out.DamageMultiplier=Out.bBlocked?1.-Rules.BlockableFraction:1.;

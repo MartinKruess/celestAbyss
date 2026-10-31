@@ -8,6 +8,9 @@ UCLASS()
 class CELESTFRONTENDAPI_API ACelestDamageTestZone : public AActor
 {
     GENERATED_BODY()
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestStealthTest;
+#endif
 public:
     ACelestDamageTestZone();
     virtual void BeginPlay() override;

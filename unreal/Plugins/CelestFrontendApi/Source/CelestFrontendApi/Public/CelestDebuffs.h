@@ -6,10 +6,13 @@ USTRUCT()
 struct FCelestDebuffSpec
 {
     GENERATED_BODY()
+    UPROPERTY() FName Status;
+    UPROPERTY() FName DamageSchool;
     UPROPERTY() FName Key;
     UPROPERTY() FName Kind;
     UPROPERTY() FName Stat;
     UPROPERTY() FName Group;
+    UPROPERTY() int32 SourceSkillOverride=0;
     UPROPERTY() double Value=0;
     UPROPERTY() double Seconds=0;
     UPROPERTY() double Chance=1;
@@ -24,12 +27,15 @@ USTRUCT()
 struct FCelestCreatureDebuff
 {
     GENERATED_BODY()
+    UPROPERTY() FName Status;
+    UPROPERTY() FName DamageSchool;
     UPROPERTY() int32 Number=0;
     UPROPERTY() TObjectPtr<class ACelestPlayerState> Source=nullptr;
     UPROPERTY() TObjectPtr<AActor> SourceActor=nullptr;
     UPROPERTY() FString SourceName;
     UPROPERTY() FName Key;
     UPROPERTY() FName Kind;
+    UPROPERTY() FName Group;
     UPROPERTY() FName Stat;
     UPROPERTY() double Value=0;
     UPROPERTY() double Until=0;
@@ -46,6 +52,7 @@ struct FCelestCreatureDebuff
 namespace CelestDebuffs
 {
     double Now(const AActor* Actor);
+    void TrimDependentEffects(TArray<FCelestCreatureDebuff>& List);
     bool Apply(TArray<FCelestCreatureDebuff>& List,int32 Number,AActor* Source,AController* Instigator,
         const FCelestDebuffSpec& Spec,double Now);
     // Different skills add; duplicate sources of the same skill use the strongest.

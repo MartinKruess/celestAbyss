@@ -416,6 +416,8 @@ void ACelestPlayerController::PrintCharacterData()
     }
 }
 
+void ACelestPlayerController::ServerSelectForgottenSpell_Implementation(int32 Number)
+{if(auto* S=GetPlayerState<ACelestPlayerState>())if(S->SelectForgottenSpellTarget(Number))if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->SaveLifecycle(this);}
 void ACelestPlayerController::ServerLearnSkill_Implementation(int32 Number,int32 ExpectedRank)
 { if (auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->LearnSkill(this,Number,ExpectedRank); }
 void ACelestPlayerController::ClientSkillLearned_Implementation(int32 Number,int32 Rank)
@@ -503,7 +505,7 @@ void ACelestPlayerController::ToggleAutoAttack()
         if(ApproachTarget.IsValid()||PawnCharacter->bAutoAttackActive)
         {CancelAttackApproach();PawnCharacter->ServerCancelCombatAction();return;}
         auto* Target=ResolveTrainingTarget();const auto* S=GetPlayerState<ACelestPlayerState>();if(!Target||!S)return;
-        const double Range=CelestCombatRange::ForClass(S->Character.ClassKey);
+        const double Range=CelestCombatRange::ForAutoAttack(S->Character.ClassKey);
         if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range))QueueAttackApproach(Target,Range,-1,-1,0,true);
         else PawnCharacter->ServerToggleAutoAttack(Target);
     }
@@ -514,7 +516,7 @@ void ACelestPlayerController::TrainingSingleAttack()
     if(auto* Target=ResolveTrainingTarget())
     {
         const auto* State=GetPlayerState<ACelestPlayerState>();
-        if(State && (CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)||CelestArrow::IsClass(State->Character.ClassKey)))
+        if(State && (CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)||CelestArrow::IsClass(State->Character.ClassKey)||CelestMeleeAuto::IsClass(State->Character.ClassKey)))
         { if(auto* Caster=Cast<ACelestCharacter>(GetPawn())) Caster->CastUnarmedMagic(Target); }
         else ServerTrainingAttack(Target,false);
     }

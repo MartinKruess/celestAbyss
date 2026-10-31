@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-31",
+  "number": 83,
+  "name": "Opfergabe",
+  "status": "confirmedAndStored",
+  "lethalCostPolicy": "Reject the whole attack-skill application if current HP are less than or equal to its HP cost. Do not pay Mana or HP or begin cooldown for the rejected release.",
+  "costTiming": "Pay once when an own attack skill is successfully released, at the same payment point as its Mana cost. Starting a cast that is cancelled before release does not pay the HP cost.",
+  "costScope": "Per attack-skill application, never per target, hit, projectile or periodic damage tick. Repeated separate applications each pay once. Basic attacks remain excluded.",
+  "retainedValues": {
+    "maxHealthCostFractionPerRank": 0.0005,
+    "totalAttackSkillDamageBonusFractionPerRank": 0.001,
+    "rankTenExample": {
+      "maxHealth": 5000,
+      "costPerApplication": 25,
+      "applications": 10,
+      "totalCostBeforeHealing": 250
+    }
+  },
+  "healing": "Normal regeneration, healing, lifesteal where available and potions can offset the cost. No new regeneration bonus and no guarantee that regeneration fully covers the cost.",
+  "stillUnresolved": [],
+  "runtime": "Connected to native direct, magic-projectile and arrow-skill release. Atomic HP/Mana payment once per application, lethal-cost rejection, total offensive damage bonus, no repeated payment per hit/wave/tick. Resource cost does not pause regeneration. Ten native groups pass in host and installed target project.",
+  "nonOffensiveSkills": "Excluded: no sacrifice cost or bonus",
+  "damageCalculation": "Normal offensive skill damage bonus on total attack-skill damage including character/weapon contribution; excludes basic attacks"
+}

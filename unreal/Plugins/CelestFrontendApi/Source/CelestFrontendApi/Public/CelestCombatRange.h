@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Components/PrimitiveComponent.h"
 #include "Engine/World.h"
+#include "CelestMeleeAutoAttack.h"
 
 namespace CelestCombatRange
 {
@@ -10,6 +11,8 @@ namespace CelestCombatRange
     // will choose Bow/Crossbow explicitly when that gameplay path is connected.
     inline double ForClass(const FString& Key)
     {return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)?Bow:Magic;}
+    inline double ForAutoAttack(const FString& Key)
+    {return CelestMeleeAuto::IsClass(Key)?CelestMeleeAuto::Range:ForClass(Key);}
 
     inline bool FacingSurface(AActor* Target,const FVector& From,FVector& Surface)
     {

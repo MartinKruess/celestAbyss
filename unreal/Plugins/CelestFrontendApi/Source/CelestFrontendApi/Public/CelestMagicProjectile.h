@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "CelestSingleHitEffects.h"
 #include "GameFramework/Actor.h"
 #include "CelestMagicFlight.h"
 #include "CelestDebuffs.h"
@@ -26,6 +27,9 @@ class CELESTFRONTENDAPI_API ACelestMagicProjectile : public AActor
     GENERATED_BODY()
 public:
     int32 SourceSkillNumber=0;
+    FCelestSingleHitEffects HitEffects;
+    uint64 PassiveActionId=0;
+    TWeakObjectPtr<class ACelestPlayerState> PassiveSource;
     UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;
     ACelestMagicProjectile();
     virtual void BeginPlay() override;
@@ -40,6 +44,9 @@ protected:
     void ConfigureLargeSkillVisual();
 private:
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestCatalogModifierTest;
+    friend class FCelestTargetPassivesTest;
+    friend class FCelestAttackSkillPassivesTest;
     friend class FCelestMovingTargetTest;
     friend class FCelestProjectileSkillTest;
 #endif

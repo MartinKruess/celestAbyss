@@ -68,10 +68,18 @@ const characterSchema = mongoose.Schema({
         ref: 'skills'
     }],
     completedSkillQuests: { type: [{ type: String, enum: ['foundation', 'specialization'] }], default: () => [] },
+    forgottenSpellTarget:{type:Number,min:0,max:263,default:0},
+    unbrokenCooldownRemaining:{type:Number,min:0,max:86400,default:0},
     activeBuffs: { type: [new Schema({
         number: { type: Number, min: 1, max: 263, required: true },
         level: { type: Number, min: 1, max: 1000, required: true },
         remainingSeconds: { type: Number, min: 0, max: 86400, required: true },
+        stealthDelayRemaining:{type:Number,min:0,max:10},
+        stealthRevealRemaining:{type:Number,min:0,max:1},
+        shieldRemaining:{type:Number,min:0,max:1e12},
+        shieldSupport:Boolean,
+        rolledDamage: {type:Number,min:0,max:1e9},
+        exchangedVitality: {type:Number,min:0,max:1e9},
     }, { _id: false })], default: () => [] },
     toolbarSkills: { type: [new Schema({
         bar: { type: Number, min: 0, max: 3, required: true },

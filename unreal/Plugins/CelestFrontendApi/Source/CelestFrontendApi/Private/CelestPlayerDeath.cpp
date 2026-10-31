@@ -9,7 +9,9 @@ void ACelestPlayerState::EnterDeath()
 {
     if(!HasAuthority()||!bCharacterLoaded||bDead||Health.Current>0)return;
     // Fence before callbacks, saving or recalculation. Rejoining never calls this.
-    bDead=true;Progress.bDead=true;Health.Current=0;ClearDebuffs();
+    ++CombatLifeId;bDead=true;Progress.bDead=true;Health.Current=0;ClearDebuffs();
+    TargetPassiveActions.Reset();ElementalAttackCount=0;
+    GetWorldTimerManager().ClearTimer(PassiveDrainTimer);PassiveDrainRank=0;NextPassiveDrainAt=0;
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
     int64 Needed=Profile.ExperienceToNext.FindRef(Progress.Level);
     if(Needed<=0&&Progress.Level==Profile.MaximumLevel)Needed=Profile.ExperienceToNext.FindRef(Progress.Level-1);
@@ -38,6 +40,7 @@ bool ACelestPlayerState::ReviveAtCheckpoint()
 {
     if(!HasAuthority()||!bCharacterLoaded||!bDead||GetWorld()->GetTimeSeconds()<DeathScreenAt)return false;
     bDead=false;Progress.bDead=false;DeathScreenAt=0;DeathExperienceLost=0;
+    RefreshPermanentPassives();
     Health.Current=Health.Maximum;Stamina.Current=Stamina.Maximum;StaminaRecoveryDelay=0;
     bHealthRegenerationPaused=false;GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
     if(auto* Pawn=Cast<ACelestCharacter>(GetPawn()))Pawn->ApplyDeathState();

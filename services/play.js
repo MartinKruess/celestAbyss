@@ -9,7 +9,7 @@ import { sessionService } from '../security/sessions.js';
 import { dedicatedConfiguration } from '../security/dedicated.js';
 import { characterError } from './characterPolicy.js';
 import { loadCharacterStatProfile } from './characterStats.js';
-import { loadCharacterSkills, normalizeLearnedSkills } from './characterSkills.js';
+import { loadCharacterSkills, loadCharacterSkillBonusCatalog, normalizeLearnedSkills } from './characterSkills.js';
 import { defaultHudProfile, normalizeHudProfile } from './hudProfile.js';
 import { normalizeToolbarSkills } from './toolbarSkills.js';
 import { emptyInventoryState, normalizeInventoryState } from './inventoryState.js';
@@ -27,8 +27,9 @@ export const inactivePlay = () => ({ 'activePlay.closed': { $ne: false } });
 // Scalar gameplay fields and the bounded HUD profile. Inventories/skills stay in their own systems.
 export function normalizePlayState(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state)
-    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills', 'completedSkillQuests', 'activeBuffs','isDead','highestLevel','respawnPoint'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
+    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills', 'completedSkillQuests', 'activeBuffs','isDead','highestLevel','respawnPoint','unbrokenCooldownRemaining','forgottenSpellTarget'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
   const lifecycle = {};
+  if('unbrokenCooldownRemaining' in state){if(!Number.isFinite(state.unbrokenCooldownRemaining)||state.unbrokenCooldownRemaining<0||state.unbrokenCooldownRemaining>86400)throw characterError('INVALID_SAVE_STATE',400);lifecycle.unbrokenCooldownRemaining=state.unbrokenCooldownRemaining;}
   if ('highestLevel' in state) {
     if (!Number.isSafeInteger(state.highestLevel) || state.highestLevel < state.level || state.highestLevel > 2147483647) throw characterError('INVALID_SAVE_STATE',400);
     lifecycle.highestLevel=state.highestLevel;
@@ -44,7 +45,9 @@ export function normalizePlayState(state) {
   const hud = 'hudProfile' in state ? { hudProfile: normalizeHudProfile(state.hudProfile) } : {};
   const inventory = 'inventoryState' in state ? { inventoryState: normalizeInventoryState(state.inventoryState) } : {};
   const ranks = 'learnedSkills' in state ? { learnedSkills: normalizeLearnedSkills(state.learnedSkills) } : {};
-  const buffs = 'activeBuffs' in state ? { activeBuffs: normalizeActiveBuffs(state.activeBuffs,ranks.learnedSkills) } : {};
+  if('forgottenSpellTarget' in state){const n=state.forgottenSpellTarget;if(!Number.isInteger(n)||n<0||n===222||n>263||(n>0&&(!ranks.learnedSkills?.some(r=>r.number===222)||!ranks.learnedSkills?.some(r=>r.number===n))))throw characterError('INVALID_FORGOTTEN_TARGET',400);lifecycle.forgottenSpellTarget=n;}
+  const buffs = 'activeBuffs'  in state ? { activeBuffs: normalizeActiveBuffs(state.activeBuffs,ranks.learnedSkills) } : {};
+  if(buffs.activeBuffs?.some(b=>b.number===177&&(!(state.unbrokenCooldownRemaining>0)||state.unbrokenCooldownRemaining<b.remainingSeconds)))throw characterError('INVALID_ACTIVE_BUFFS',400);
   const toolbar = 'toolbarSkills' in state ? { toolbarSkills: normalizeToolbarSkills(state.toolbarSkills, ranks.learnedSkills, inventory.inventoryState) } : {};
   const quests = {};
   if ('completedSkillQuests' in state) {
@@ -112,7 +115,7 @@ export function createPlayService({ tickets = PlayTicketModel, characters = Char
         document.hudProfile = document.hudProfile ? normalizeHudProfile(document.hudProfile) : defaultHudProfile();
         document.inventoryState = document.inventoryState ? normalizeInventoryState(document.inventoryState, { upgradeLegacy: true }) : emptyInventoryState();
         document.toolbarSkills = normalizeToolbarSkills(document.toolbarSkills ?? [], document.learnedSkills ?? [], document.inventoryState);
-        return { playSessionId, sequence: 0, leaseExpiresAt: expiresAt.toISOString(), character: document, statProfile, skillCatalog, itemCatalog: runtimeItemCatalog };
+        return { playSessionId, sequence: 0, leaseExpiresAt: expiresAt.toISOString(), character: document, statProfile, skillCatalog, skillBonusCatalog:await loadCharacterSkillBonusCatalog(document), itemCatalog: runtimeItemCatalog };
       });
     },
     save: async ({ serverID, characterID, body }) => {

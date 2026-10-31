@@ -12,6 +12,7 @@ bool ACelestCreature::ApplyDebuff(int32 Number,AController* Source,double Second
     for(double V:{Seconds,TickDamage,AttackSlow,MovementSlow})if(!FMath::IsFinite(V)||V<0||V>1e9)return false;
     if(Seconds<=0||Seconds>86400||AttackSlow>1||MovementSlow>1)return false;
     FCelestDebuffSpec Spec;Spec.Key=TEXT("legacy");Spec.Kind=TickDamage>0?TEXT("dot"):Stun?TEXT("stun"):TEXT("stat");
+    if(Number==152){Spec.DamageSchool=TEXT("poison");Spec.Status=TEXT("poison");}
     Spec.Stat=TEXT("attackSpeed");Spec.Value=TickDamage>0?TickDamage:AttackSlow;Spec.Seconds=Seconds;
     if(!ApplyDebuffEffect(Number,State,Source,Spec))return false;
     auto* D=Debuffs.FindByPredicate([&](const auto& V){return V.Number==Number&&V.Key==Spec.Key&&V.Source==State;});
@@ -19,6 +20,7 @@ bool ACelestCreature::ApplyDebuff(int32 Number,AController* Source,double Second
 }
 bool ACelestCreature::ApplyDebuffEffect(int32 Number,AActor* Source,AController* SourceController,const FCelestDebuffSpec& Spec)
 {
+    if(bBoss&&(Spec.Kind==TEXT("freeze")||Spec.Kind==TEXT("stun")||Spec.Kind==TEXT("dazed")||Spec.Kind==TEXT("paralysis")))return false;
     if(!HasAuthority()||bDead||!IsValid(Source)||Source->GetWorld()!=GetWorld()||!Spec.IsValid()||CelestCombat::RandomRoll()>=Spec.Chance)return false;
     if(!CelestDebuffs::Apply(Debuffs,Number,Source,SourceController,Spec,CelestDebuffs::Now(this)))return false;
     if(!GetWorldTimerManager().IsTimerActive(DebuffTimer))GetWorldTimerManager().SetTimer(DebuffTimer,this,&ACelestCreature::ProcessDebuffs,.05f,true);
@@ -29,6 +31,7 @@ void ACelestCreature::ProcessDebuffs()
     if(!HasAuthority())return;
     if(bDead){Debuffs.Reset();GetWorldTimerManager().ClearTimer(DebuffTimer);OnRep_Debuffs();ForceNetUpdate();return;}
     const double Now=CelestDebuffs::Now(this);
+    CelestDebuffs::TrimDependentEffects(Debuffs);
     for(int32 I=0;I<Debuffs.Num();++I)
     {
         // Advance before TakeDamage: a lethal tick may clear the array reentrantly.
@@ -38,8 +41,9 @@ void ACelestCreature::ProcessDebuffs()
             const auto D=Debuffs[I];Debuffs[I].NextTick+=D.Interval;
             if(D.SourceActor&&(!D.Source||D.Source->bCharacterLoaded))
             {
-                auto Event=CelestCombat::HitEvent({0,D.DamagePerTick},D.SourceLevel,true);
-                TakeDamage(float(D.DamagePerTick),Event,D.Instigator.Get(),D.SourceActor);
+                auto Event=CelestCombat::HitEvent({0,D.DamagePerTick+(D.Source?D.Source->RandomSkillDamageBonus():0)},D.SourceLevel,true);
+                Event.HitEffects.DamageSchool=D.DamageSchool;
+                TakeDamage(float(Event.Parts.Total()),Event,D.Instigator.Get(),D.SourceActor);
                 if(bDead)return;
             }
         }

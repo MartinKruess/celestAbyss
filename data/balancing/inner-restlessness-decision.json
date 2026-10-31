@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-31",
+  "number": 169,
+  "name": "Innere Unruhe",
+  "rollTiming": "Once on successful buff activation; retain for the entire activation",
+  "distribution": "Uniform whole integers, including both endpoints",
+  "rankOneRange": [
+    13,
+    31
+  ],
+  "rankTenRange": [
+    58,
+    121
+  ],
+  "rangeIncrementPerAdditionalRank": [
+    5,
+    10
+  ],
+  "eligible": "Each own magical skill hit and magical damage-over-time tick",
+  "excluded": [
+    "basicAttacks",
+    "companionAttacks"
+  ],
+  "unchanged": "Duration 30–35s, cooldown 70–61s, fixed cast 0.1s, activation Mana 50–167",
+  "runtime": "Implemented in authoritative Unreal combat, built and installed with backup. All 19 native regression groups passed in host and installed game project. Manifest: tmp/special-mechanics-installed.json; logs: tmp/special-mechanics-host-native.log and tmp/special-mechanics-native.log. Personal play review pending.",
+  "runtimeStatus": "implementedTestedAndInstalled"
+}

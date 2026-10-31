@@ -4,6 +4,7 @@ import {skills} from '../scripts/skilldata.js';
 import {mapSkill} from '../scripts/seedData.js';
 import {SkillDataModel} from '../models/skillSchema.js';
 import {skillEffectFingerprint} from '../services/skillDescriptions.js';
+import {resolveSkillAtLevel} from '../services/skillLevel.js';
 const skill=name=>mapSkill(skills.find(s=>s.S_Name_de===name),0);
 test('Charge is a self buff and replaces magical attack with physical attack',async()=>{
 const value=skill('Aufladung');const doc=new SkillDataModel(value);await doc.validate();
@@ -325,10 +326,13 @@ assert.equal(s.durationScaling.base+9*s.durationScaling.perLevel,24.5);
 assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,102);
 });
 
-test('Soul Separation heals self 150 to 750 and Recharge reduces cooldown by 5/10/15',async()=>{
-const soul=skill('Seelenernte');const recharge=skill('Wiederaufladung');await new SkillDataModel(soul).validate();await new SkillDataModel(recharge).validate();
+test('Soul Separation heals self 150 to 750',async()=>{
+const soul=skill('Seelenernte');await new SkillDataModel(soul).validate();
 assert.equal(soul.maxSkillLv,5);assert.equal(soul.effects[0].target,'self');assert.equal(soul.effects[0].valueScaling.base+4*soul.effects[0].valueScaling.perLevel,750);assert.equal(soul.cooldownScaling.base+4*soul.cooldownScaling.perLevel,180);
-assert.equal(recharge.maxSkillLv,3);assert.equal(recharge.effects[0].appliesTo,'allSkills');assert.deepEqual([0,1,2].map(i=>recharge.effects[0].valueScaling.base+i*recharge.effects[0].valueScaling.perLevel),[5,10,15]);assert.equal(recharge.dur,0);
+});
+test('Recharge reduces cooldown by the confirmed 5/8/12 through legacy seed mapping',async()=>{
+const recharge=skill('Wiederaufladung');await new SkillDataModel(recharge).validate();
+assert.equal(recharge.maxSkillLv,3);assert.equal(recharge.effects[0].appliesTo,'allSkills');assert.deepEqual([1,2,3].map(rank=>resolveSkillAtLevel(recharge,rank).effects[0].value),[5,8,12]);assert.equal(recharge.dur??0,0);
 });
 
 test('Iron Will retains permanent block rating and the confirmed 4/16/16/20 progression',async()=>{

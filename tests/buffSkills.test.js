@@ -27,13 +27,13 @@ test('all common buffs export every class rank with bounded costs and explicit s
     if(buffUnavailableReason(s)){assert.deepEqual(buildMovementBuffRanks(s),[]);continue;}
     supported++;
     for(const key of keys)for(const r of buildMovementBuffRanks(s,key)) {
-      assert.ok(r.durationSeconds>0&&r.durationSeconds<=86400);
+      assert.ok((r.toggle?r.durationSeconds===0:r.durationSeconds>0)&&r.durationSeconds<=86400);
       assert.ok(r.mana>=0&&r.castSeconds>=0&&r.cooldownSeconds>=0);
       assert.ok(r.bonuses.every(b=>Number.isFinite(b.amount)&&b.sourceAttribute===''));
     }
   }
-  assert.equal(supported,42);
-  assert.match(buffUnavailableReason(catalog.find(s=>s.nr===175)),/Lebenspunkten/);
+  assert.equal(supported,52);
+  assert.equal(buffUnavailableReason(catalog.find(s=>s.nr===175)),'');
 });
 test('fractional attack speed stays additive; raw points are normalized exactly once; movement keeps its own units',()=>{
   const ranks=nr=>buildMovementBuffRanks(catalog.find(s=>s.nr===nr));

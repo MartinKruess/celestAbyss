@@ -32,21 +32,21 @@ void ACelestDevMonster::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 bool ACelestDevMonster::VisiblePlayer(ACelestPlayerController* Player) const
 {
     const auto* S=Player?Player->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=Player?Player->GetPawn():nullptr;
-    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
+    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
     FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(this);
     return !GetWorld()->LineTraceSingleByChannel(Hit,GetActorLocation(),Pawn->GetActorLocation(),ECC_Visibility,Q)||Hit.GetActor()==Pawn;
 }
 bool ACelestDevMonster::Engage(ACelestPlayerController* Player)
 {
     const auto* State=Player?Player->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=Player?Player->GetPawn():nullptr;
-    if(!HasAuthority()||!bConfigured||bDead||Behavior==ECelestDevMonsterState::Returning||!State||!State->bCharacterLoaded||State->Health.Current<=0||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
+    if(!HasAuthority()||!bConfigured||bDead||Behavior==ECelestDevMonsterState::Returning||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
     if(Behavior==ECelestDevMonsterState::Idle){EngagementOrigin=GetActorLocation();NextAttack=GetWorld()->GetTimeSeconds()+.5;}
     Enemy=Player;Behavior=ECelestDevMonsterState::Chasing;LastProgress=GetWorld()->GetTimeSeconds();PreviousDistance=1e9;RefreshCreature();ForceNetUpdate();return true;
 }
 void ACelestDevMonster::ReturnHome()
 {
     if(!HasAuthority()||bDead)return;
-    Enemy.Reset();Behavior=ECelestDevMonsterState::Returning;Debuffs.Reset();OnRep_Debuffs();LastProgress=GetWorld()->GetTimeSeconds();PreviousDistance=1e9;RefreshCreature();ForceNetUpdate();
+    ClearThreat();Enemy.Reset();Behavior=ECelestDevMonsterState::Returning;Debuffs.Reset();OnRep_Debuffs();LastProgress=GetWorld()->GetTimeSeconds();PreviousDistance=1e9;RefreshCreature();ForceNetUpdate();
 }
 float ACelestDevMonster::TakeDamage(float Damage,const FDamageEvent& Event,AController* Source,AActor* Causer)
 {
@@ -98,8 +98,9 @@ void ACelestDevMonster::StepAi()
         if(FVector::Dist2D(GetActorLocation(),WanderPoint)>30)MoveToward(WanderPoint,Speed*.5);
         return;
     }
+    if(auto* Preferred=Cast<ACelestPlayerController>(HighestThreatTarget()))if(Preferred!=Enemy.Get())Engage(Preferred);
     auto* PC=Enemy.Get();auto* S=PC?PC->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=PC?PC->GetPawn():nullptr;
-    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX
+    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX
         ||FVector::Dist2D(Pawn->GetActorLocation(),EngagementOrigin)>CelestDevMap::leashRadiusCentimeters||FVector::Dist2D(GetActorLocation(),EngagementOrigin)>CelestDevMap::leashRadiusCentimeters)
     {ReturnHome();return;}
     FVector Surface;const double Distance=CelestCombatRange::FacingSurface(Pawn,GetActorLocation(),Surface)?FVector::Distance(GetActorLocation(),Surface):FVector::Distance(GetActorLocation(),Pawn->GetActorLocation());
@@ -114,7 +115,7 @@ void ACelestDevMonster::StepAi()
     }
 }
 void ACelestDevMonster::RespawnCreature()
-{Super::RespawnCreature();if(!bDead){Behavior=ECelestDevMonsterState::Idle;Enemy.Reset();SpawnPoint=GetActorLocation();WanderPoint=SpawnPoint;IgnoreAggroUntil=GetWorld()->GetTimeSeconds()+2;RefreshCreature();}}
+{Super::RespawnCreature();ClearThreat();if(!bDead){Behavior=ECelestDevMonsterState::Idle;Enemy.Reset();SpawnPoint=GetActorLocation();WanderPoint=SpawnPoint;IgnoreAggroUntil=GetWorld()->GetTimeSeconds()+2;RefreshCreature();}}
 void ACelestDevMonster::RefreshCreature()
 {
     Super::RefreshCreature();if(!CreatureLabel)return;

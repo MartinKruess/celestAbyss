@@ -2,6 +2,8 @@
 #include "CoreMinimal.h"
 #include "CelestCharacterStats.h"
 #include "CelestDebuffs.h"
+#include "CelestSingleHitEffects.h"
+#include "CelestSkillModifiers.h"
 #include "CelestSkills.generated.h"
 USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestLearnedSkill
@@ -53,15 +55,40 @@ struct FCelestArrowEffects
     }
 };
 USTRUCT()
+struct FCelestDashRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double DistanceCentimeters=0;
+    UPROPERTY() double DurationSeconds=0;
+    UPROPERTY() double CooldownSeconds=0;
+    UPROPERTY() double StaminaFraction=0;
+};
+USTRUCT()
 struct FCelestProjectileRank
 {
     GENERATED_BODY()
+    UPROPERTY(NotReplicated) FCelestSingleHitEffects HitEffects;
+    UPROPERTY() bool bRequiresStealth=false;
+    UPROPERTY() double TemporaryRevealSeconds=0;
+    UPROPERTY() double BoundRollCentimeters=0;
+    UPROPERTY() double BoundRollSeconds=0;
+    UPROPERTY() double ShadowChargeMinSeconds=0;
+    UPROPERTY() double ShadowChargeMaxSeconds=0;
+    UPROPERTY() double ActivationThreat=0;
     UPROPERTY() double BaseDamage=0;
     UPROPERTY() double Mana=0;
     UPROPERTY() double CastSeconds=0;
     UPROPERTY() double CooldownSeconds=0;
     UPROPERTY() TArray<int32> ArrowWaves;
     UPROPERTY() bool bPhysicalDirect=false;
+    UPROPERTY() bool bPhysicalProjectile=false;
+    UPROPERTY() bool bStatusOnly=false;
+    UPROPERTY() double BurstWindowSeconds=0;
+    UPROPERTY() double BurstIntervalSeconds=0;
+    UPROPERTY() double BurstThreshold=0;
+    UPROPERTY() int32 BurstUses=1;
+    UPROPERTY() double BurstMultiplier=1;
+    UPROPERTY() double BurstArmorIgnore=0;
     UPROPERTY() bool bCharge=false;
     UPROPERTY() double RangeCentimeters=1000;
     UPROPERTY() FCelestArrowEffects ArrowEffects;
@@ -100,6 +127,27 @@ USTRUCT()
 struct FCelestMovementBuffRank
 {
     GENERATED_BODY()
+    UPROPERTY() bool bStealth=false;
+    UPROPERTY() double StealthDelaySeconds=0;
+    UPROPERTY() double DashStaminaReduction=0;
+    UPROPERTY() double ShieldFraction=0;
+    UPROPERTY() double ShieldManaFraction=0;
+    UPROPERTY() double BasicAttackMultiplier=1;
+    UPROPERTY() double ThreatMultiplier=1;
+    UPROPERTY() double ReprieveHealthFraction=0;
+    UPROPERTY() double SuccessfulBasicMagicDamage=0;
+    UPROPERTY() double SuccessfulBasicManaGain=0;
+    UPROPERTY() bool bToggle=false;
+    UPROPERTY() double ManaDrainPerTick=0;
+    UPROPERTY() double MinimumIceCooldownSeconds=0;
+    UPROPERTY() double IceCooldownReduction=0;
+    UPROPERTY() double FreezeChanceBonus=0;
+    UPROPERTY() double BasicAttackManaGain=0;
+    UPROPERTY() TArray<int32> RequiredActiveSkills;
+    UPROPERTY() double PoisonResistance=0;
+    UPROPERTY() int32 RandomDamageMinimum=0;
+    UPROPERTY() int32 RandomDamageMaximum=0;
+    UPROPERTY() double VitalityExchangeFraction=0;
     UPROPERTY() double MovementPoints=0;
     UPROPERTY() double MovementFraction=0;
     UPROPERTY() double Mana=0;
@@ -108,6 +156,7 @@ struct FCelestMovementBuffRank
     UPROPERTY() double DurationSeconds=0;
     UPROPERTY() TArray<FCelestStatBonus> Bonuses;
     UPROPERTY() TArray<FCelestBuffDamageBonus> DamageBonuses;
+    UPROPERTY() double IncomingDamageReduction=0;
     UPROPERTY() FCelestArrowEffects ArrowEffects;
 };
 USTRUCT()
@@ -116,6 +165,13 @@ struct FCelestActiveBuff
     GENERATED_BODY()
     UPROPERTY() int32 Number=0;
     UPROPERTY() int32 Level=0;
+    UPROPERTY() double StealthReadyAt=0;
+    UPROPERTY() double StealthRevealUntil=0;
+    double StealthDelayRemaining=0,StealthRevealRemaining=0;
+    UPROPERTY() double ShieldRemaining=0;
+    UPROPERTY() bool bShieldSupport=true;
+    UPROPERTY() double RolledDamage=0;
+    UPROPERTY() double ExchangedVitality=0;
     UPROPERTY() double RemainingSeconds=0;
     UPROPERTY() double Until=0; // Runtime server clock; only RemainingSeconds is saved.
 };
@@ -123,9 +179,62 @@ USTRUCT()
 struct FCelestSkillCooldown
 {
     GENERATED_BODY()
+    UPROPERTY() double StartsAt=0;
     UPROPERTY() int32 Number=0;
     UPROPERTY() double Until=0;
     UPROPERTY() double Duration=0;
+};
+USTRUCT()
+struct FCelestPassiveHealthDrainRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double MagicalAttack=0;
+    UPROPERTY() double Health=0;
+    UPROPERTY() double IntervalSeconds=0;
+};
+USTRUCT()
+struct FCelestAttackTriggerRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double Chance=0;
+    UPROPERTY() TArray<double> HealthThresholds;
+    UPROPERTY() TArray<double> HealthChances;
+};
+USTRUCT()
+struct FCelestTargetProcRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double Chance=0;
+    UPROPERTY() double DurationSeconds=0;
+    UPROPERTY() double CooldownSeconds=0;
+    UPROPERTY() double SelfIntelligence=0;
+    UPROPERTY() double DefenseReduction=0;
+    UPROPERTY() int32 EveryAttackActions=1;
+    UPROPERTY() double TickDamage=0;
+    UPROPERTY() double TickSeconds=0;
+    UPROPERTY() double IceDamageFraction=0;
+};
+USTRUCT()
+struct FCelestSuccessfulAttackRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double Chance=0;
+    UPROPERTY() double ManaBelowFraction=0;
+};
+USTRUCT()
+struct FCelestReactiveCritRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double Chance=0;
+    UPROPERTY() double Heal=0;
+};
+USTRUCT()
+struct FCelestProtectionRank
+{
+    GENERATED_BODY()
+    UPROPERTY() double PoisonDamageReduction=0;
+    UPROPERTY() double DarknessDamageReduction=0;
+    UPROPERTY() double CurseResistance=0;
 };
 USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestSkillSummary
@@ -139,6 +248,22 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY() FString TooltipCategory;
     UPROPERTY() TArray<FCelestSkillValueColumn> TooltipRows;
     UPROPERTY() TArray<FCelestPassiveStatColumn> PassiveStats;
+    UPROPERTY() TArray<double> SacrificeHealthFractions;
+    UPROPERTY() TArray<double> SacrificeDamageFractions;
+    UPROPERTY() TArray<double> PassiveCooldownReductions;
+    UPROPERTY() TArray<FCelestPassiveHealthDrainRank> PassiveHealthDrainRanks;
+    UPROPERTY() TArray<FCelestAttackTriggerRank> AttackTriggerRanks;
+    UPROPERTY() TArray<FCelestTargetProcRank> TargetProcRanks;
+    UPROPERTY() bool bIceAttack=false;
+    UPROPERTY() bool bElectricAttack=false;
+    UPROPERTY() TArray<FCelestSuccessfulAttackRank> SuccessfulAttackRanks;
+    UPROPERTY() TArray<FCelestReactiveCritRank> ReactiveCritRanks;
+    UPROPERTY() TArray<FCelestProtectionRank> ProtectionRanks;
+    UPROPERTY() TArray<FCelestTargetedModifierRank> TargetedModifierRanks;
+    UPROPERTY() bool bCanReceiveLevelBonus=false;
+    UPROPERTY() bool bHasLevelBonus=false;
+    UPROPERTY() FString CatalogName;
+    UPROPERTY() TArray<FCelestDashRank> DashRanks;
     UPROPERTY() TArray<FCelestProjectileRank> ProjectileRanks;
     UPROPERTY() TArray<FCelestMovementBuffRank> MovementBuffRanks;
     UPROPERTY() TArray<FCelestHealingRank> HealingRanks;
@@ -155,13 +280,23 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY() FString TreeBranch;
     UPROPERTY() int32 DefinedLearningRanks=1;
     UPROPERTY() int32 FurtherPrerequisiteLevel=0;
-    int32 RequiredRank(const FCelestLearnedSkill& R) const { return LearnedLevel>0?FMath::Max(R.Level,FurtherPrerequisiteLevel):R.Level; }
+    UPROPERTY() bool bFractionalPrerequisites=false;
+    int32 RequiredRank(const FCelestLearnedSkill& R,const TArray<FCelestSkillSummary>& Catalog) const
+    {
+        if(!bFractionalPrerequisites)return LearnedLevel>0?FMath::Max(R.Level,FurtherPrerequisiteLevel):R.Level;
+        const auto* Parent=Catalog.FindByPredicate([&R](const auto& S){return S.Number==R.Number;});
+        if(!Parent||Parent->MaximumLevel<1)return MAX_int32;
+        // A one-rank child is indivisible: its only rank uses the initial unlock threshold.
+        const bool bUpperHalf=MaximumLevel>1&&LearnedLevel+1>MaximumLevel/2;
+        const int32 Initial=Parent->bRaceCore?1:(Parent->MaximumLevel+3)/4;
+        return bUpperHalf?FMath::Max(Initial,(Parent->MaximumLevel+1)/2):Initial;
+    }
     bool PrerequisitesMet(const TArray<FCelestSkillSummary>& Catalog) const
     {
         for (const auto& R:Requirements)
         {
             const auto* S=Catalog.FindByPredicate([&R](const auto& V){return V.Number==R.Number;});
-            if (!S || !S->bLearnedLevelKnown || S->LearnedLevel<RequiredRank(R)) return false;
+            if (!S || !S->bLearnedLevelKnown || S->LearnedLevel<RequiredRank(R,Catalog)) return false;
         }
         return true;
     }

@@ -24,7 +24,7 @@ test('projectile transport resolves rank and class overrides without tooltip par
  const skill={nr:36,type:'skill',maxSkillLv:2,matk:25,mana:6,cd:2.6,castTimeSeconds:.15,
   statScaling:{matk:{type:'linear',base:25,perLevel:20}},resourceCosts:[{resource:'mana',unit:'flat',scaling:{type:'linear',base:6,perLevel:5}}],
   classCombatOverrides:{luminet:{matk:63,cd:12,castTimeSeconds:.1,statScaling:{matk:{type:'linear',base:63,perLevel:24}}}}};
- assert.deepEqual(buildProjectileRanks(skill,'healer'),[{baseDamage:25,mana:6,castSeconds:.15,cooldownSeconds:2.6},{baseDamage:45,mana:11,castSeconds:.15,cooldownSeconds:2.6}]);
+ assert.deepEqual(buildProjectileRanks(skill,'healer').map(({hitEffects,...rank})=>rank),[{baseDamage:25,mana:6,castSeconds:.15,cooldownSeconds:2.6},{baseDamage:45,mana:11,castSeconds:.15,cooldownSeconds:2.6}]);
  assert.equal(buildProjectileRanks(skill,'luminet')[1].baseDamage,87);
  assert.equal(buildProjectileRanks(skill,'luminet')[0].castSeconds,.1);
  assert.deepEqual(buildProjectileRanks({...skill,nr:69},'luminet'),[]);
@@ -46,7 +46,7 @@ test('six hunter shots resolve physical rank values and Salve wave counts only f
  }
  const waves=buildProjectileRanks(catalog.find(s=>s.nr===88),'hunter').map(r=>r.arrowWaves);
  assert.deepEqual(waves,[[3],[3,3],[4,3],[4,4],[5,4,3]]);
- for(const nr of [53,63])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
+ for(const nr of [63])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
 });
 
 test('reviewed simple spells use the same rank transport and preserve class variants',()=>{

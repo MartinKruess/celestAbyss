@@ -18,7 +18,7 @@ double ACelestPlayerState::DebuffAttackMultiplier() const
 {return IsStunned()?0:1.-CelestDebuffs::Reduction(Debuffs,TEXT("attackSpeed"),CelestDebuffs::Now(this));}
 bool ACelestPlayerState::CanUseSkill(const FCelestSkillSummary& Skill) const
 {
-    if(IsStunned())return false;
+    if(IsStunned()||CelestDebuffs::Control(Debuffs,TEXT("taunt"),CelestDebuffs::Now(this)))return false;
     if(!IsSilenced())return true;
     return !Skill.bMagicalAction&&(Skill.ProjectileRanks.IsEmpty()||Skill.ProjectileRanks[0].bPhysicalDirect||!Skill.ProjectileRanks[0].ArrowWaves.IsEmpty());
 }
@@ -26,7 +26,9 @@ bool ACelestPlayerState::ApplyDebuffEffect(int32 Number,AActor* Source,AControll
 {
     if(!HasAuthority()||!bCharacterLoaded||bDead||Health.Current<=0||!IsValid(Source)||Source->GetWorld()!=GetWorld()
         ||!Spec.IsValid()||CelestCombat::RandomRoll()>=Spec.Chance)return false;
+    if(!Spec.Status.IsNone()&&ShouldResistStatus(Spec.Status,CelestCombat::RandomRoll()))return false;
     if(!CelestDebuffs::Apply(Debuffs,Number,Source,SourceController,Spec,CelestDebuffs::Now(this)))return false;
+    BreakStealth();
     if(!GetWorldTimerManager().IsTimerActive(DebuffTimer))GetWorldTimerManager().SetTimer(DebuffTimer,this,&ACelestPlayerState::ProcessDebuffs,.05f,true);
     if(auto* C=Cast<ACelestCharacter>(GetPawn()))C->EnforceDebuffControls();
     OnStatsChanged();ForceNetUpdate();return true;
@@ -36,6 +38,7 @@ void ACelestPlayerState::ProcessDebuffs()
     if(!HasAuthority())return;
     if(!bCharacterLoaded||bDead||Health.Current<=0){ClearDebuffs();return;}
     const double Now=CelestDebuffs::Now(this);
+    CelestDebuffs::TrimDependentEffects(Debuffs);
     for(int32 I=0;I<Debuffs.Num();++I)
     {
         int32 CatchUp=0;
@@ -45,7 +48,7 @@ void ACelestPlayerState::ProcessDebuffs()
             if(D.SourceActor&&(!D.Source||D.Source->bCharacterLoaded))
             {
                 CelestCombat::FHitRules Rules;Rules.bPeriodic=true;
-                ReceiveCombatHit({0,D.DamagePerTick},D.SourceLevel,{},Rules);
+                ReceiveCombatHit({0,D.DamagePerTick+(D.Source?D.Source->RandomSkillDamageBonus():0)},D.SourceLevel,{},Rules,D.Number,{},D.SourceActor,D.Instigator.Get(),D.DamageSchool);
                 if(bDead)return;
             }
         }
@@ -55,3 +58,11 @@ void ACelestPlayerState::ProcessDebuffs()
 }
 void ACelestPlayerState::ClearDebuffs()
 {Debuffs.Reset();GetWorldTimerManager().ClearTimer(DebuffTimer);OnStatsChanged();ForceNetUpdate();}
+
+AActor* ACelestPlayerState::ForcedAttackTarget() const
+{
+ const double Now=GetWorld()->GetTimeSeconds();const FCelestCreatureDebuff* Last=nullptr;
+ for(const auto& D:Debuffs)if(D.Kind==TEXT("taunt")&&D.Until>Now&&D.SourceActor&&(!Last||D.Until>=Last->Until))
+ {if(D.Source&&(!D.Source->bCharacterLoaded||D.Source->bDead||D.Source->Health.Current<=0))continue;Last=&D;}
+ if(!Last)return nullptr;if(Last->Source)return Last->Source->GetPawn();return Last->SourceActor;
+}

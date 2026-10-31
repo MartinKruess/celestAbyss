@@ -1,0 +1,8 @@
+{
+  "scope": "Explicit ice/electric classification needed by Frostburn and Paralysis, based on canonical descriptions and reviewed legacy school tags. Not a complete elemental damage model.",
+  "skills": {
+    "29": ["ice"], "30": ["ice"], "31": ["electric"],
+    "46": ["ice"], "56": ["electric"], "57": ["electric"],
+    "68": ["ice"], "69": ["electric"], "112": ["electric"], "239": ["ice"]
+  }
+}

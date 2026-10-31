@@ -17,14 +17,31 @@ namespace CelestArrow
     inline bool IsSkill(int32 N){return N==37||N==51||N==86||N==88||N==97||N==121;}
 }
 
+// Shared only by the two arrows of one server-authorized activation.
+struct FCelestBoundShotPair
+{
+    TWeakObjectPtr<class ACelestCreature> Target;
+    TWeakObjectPtr<class ACelestPlayerState> Source;
+    uint64 LifeId=0;
+    uint8 HitMask=0;
+    bool bRootApplied=false;
+    TArray<FCelestDebuffSpec> RootEffects;
+    void Record(class ACelestCreature* HitTarget,uint8 Shot,double Applied,AController* Controller);
+};
+
 UCLASS()
 class CELESTFRONTENDAPI_API ACelestArrowProjectile : public AActor
 {
     GENERATED_BODY()
 public:
+    TSharedPtr<FCelestBoundShotPair> BoundPair;
+    uint8 BoundShotIndex=0;
     FCelestArrowEffects Effects;
+    FCelestSingleHitEffects HitEffects;
     UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;
     int32 SourceSkillNumber=0;
+    uint64 PassiveActionId=0;
+    TWeakObjectPtr<class ACelestPlayerState> PassiveSource;
     bool bBasicAttack=false,bTriggeredArrow=false;
     UPROPERTY(Replicated) bool bVanishOnHit=false;
     ACelestArrowProjectile();
@@ -36,6 +53,7 @@ public:
     bool GetReleasePlane(FVector& Origin,FVector& Normal)const;
 private:
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestSpecialMechanicsTest;
     friend class FCelestHunterEffectsTest;
     friend class FCelestArrowTest;
     friend class FCelestArrowVisualTest;

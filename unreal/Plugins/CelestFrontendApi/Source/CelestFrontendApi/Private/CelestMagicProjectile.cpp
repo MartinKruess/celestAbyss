@@ -193,7 +193,8 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
     double Applied=0;
     if(auto* Target=Cast<ACelestCreature>(Hit.GetActor()))
     {
-        auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
+        auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;Event.HitEffects=HitEffects;
+        Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;
         Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,GetInstigatorController(),this);
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);

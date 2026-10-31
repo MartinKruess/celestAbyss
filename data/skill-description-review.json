@@ -1421,23 +1421,28 @@
       "decision": {
         "effects": [
           {
-            "key": "all-skills-cooldown-reduction",
+            "valueScaling": {
+              "type": "table",
+              "values": [
+                5,
+                8,
+                12
+              ]
+            },
             "type": "cooldownReduction",
             "target": "self",
-            "appliesTo": "allSkills",
             "value": 5,
             "unit": "flat",
-            "valueScaling": {
-              "type": "linear",
-              "base": 5,
-              "perLevel": 5
-            },
-            "durationSeconds": 0
+            "appliesTo": "allSkills",
+            "damageTypes": [],
+            "durationSeconds": 0,
+            "key": "all-skills-cooldown-reduction"
           }
         ],
-        "minimumCooldown": "pending",
-        "balancing": "Compare complete Witcher skill set, then compare with other mage classes",
-        "scopeReview": "Determine eligible skills and exceptions only during full class review"
+        "minimumCooldown": 0,
+        "balancing": "Confirmed permanent 5/8/12 seconds",
+        "scopeReview": "All own skills, no list or exceptions added; basic attacks and items are not skill cooldowns",
+        "runtime": "Native attack/healing/buff execution connected and tested"
       }
     },
     {
@@ -1658,7 +1663,7 @@
       "nr": 184,
       "name": "Hinterhältige Falle",
       "issue": "Text speichert Schaden30s und wiederholt ihn; dur600. Trigger und Zeitfenster nicht strukturiert.",
-      "status": "partiallyResolved",
+      "status": "valuesResolvedRuntimePending",
       "decision": {
         "effects": [
           {
@@ -1669,25 +1674,34 @@
             "disablesEffects": [],
             "hitChance": 0.5,
             "hitChanceAtMaxLevel": 0.6,
-            "valueAtMaxLevel": 0.9,
-            "durationAtMaxLevelSeconds": 30,
-            "progressionStatus": "pending",
+            "valueAtMaxLevel": 0.75,
+            "durationAtMaxLevelSeconds": 15,
+            "progressionStatus": "defined",
             "damageSource": "caster",
             "excludeReplayDamage": true,
             "valueScaling": {
-              "values": []
+              "type": "linear",
+              "base": 0.6,
+              "perLevel": 0.016666666666666666
             },
             "durationScaling": {
-              "values": []
+              "type": "linear",
+              "base": 5,
+              "perLevel": 1.1111111111111112
             },
             "type": "damageReplay",
             "target": "enemy",
             "allowedRaces": [],
-            "value": 0.8,
+            "value": 0.6,
             "unit": "fraction",
             "damageTypes": [],
-            "durationSeconds": 20,
-            "key": "collected-damage-replay"
+            "durationSeconds": 5,
+            "key": "collected-damage-replay",
+            "hitChanceScaling": {
+              "type": "linear",
+              "base": 0.5,
+              "perLevel": 0.011111111111111112
+            }
           }
         ],
         "cooldownScaling": {
@@ -1696,10 +1710,11 @@
           "perLevel": -2
         },
         "formulaCooldown": "base + (skillLevel - 1) * perLevel",
-        "intermediateEffectValues": "pending balancing",
-        "runtime": "Dedicated server damage tracking pending",
-        "damageAccounting": "Actual damage after mitigation/shields; do not mitigate replay again; replay share still applies",
-        "cancelOnDeath": "Caster or target death cancels effect"
+        "intermediateEffectValues": "Defined linear progression: proc 50–60%, collection 5–15s, replay 60–75%",
+        "runtime": "Native damage collection and replay pending",
+        "damageAccounting": "Caster subsequent actual health damage; basic attacks and skills included; no second mitigation or hit roll; replay excluded",
+        "cancelOnDeath": "Caster or target death cancels effect",
+        "confirmedDecision": "data/balancing/sneaky-arrow-decision.json"
       }
     },
     {
@@ -1929,36 +1944,40 @@
       "decision": {
         "effects": [
           {
-            "key": "blood-magic-strength",
-            "type": "statModifier",
-            "target": "self",
-            "stat": "matk",
-            "value": 8,
-            "unit": "flat",
             "valueScaling": {
               "type": "linear",
-              "base": 8,
-              "perLevel": 8
+              "base": 4,
+              "perLevel": 4
             },
-            "durationSeconds": 0
+            "type": "statModifier",
+            "target": "self",
+            "allowedRaces": [],
+            "stat": "matk",
+            "value": 4,
+            "unit": "flat",
+            "damageTypes": [],
+            "durationSeconds": 0,
+            "key": "blood-magic-strength"
           },
           {
-            "key": "blood-magic-health-drain",
-            "type": "resourceDrain",
-            "target": "self",
-            "resource": "health",
-            "value": 18,
-            "unit": "flat",
             "valueScaling": {
               "type": "linear",
               "base": 18,
               "perLevel": 6
             },
+            "type": "resourceDrain",
+            "target": "self",
+            "allowedRaces": [],
+            "value": 18,
+            "unit": "flat",
+            "resource": "health",
+            "damageTypes": [],
             "intervalSeconds": 1.5,
-            "durationSeconds": 0
+            "durationSeconds": 0,
+            "key": "blood-magic-health-drain"
           }
         ],
-        "magicAttackAtLevel10": 80,
+        "magicAttackAtLevel10": 40,
         "healthDrainAtLevel10": 72,
         "intervalSeconds": 1.5,
         "healthDrainOver30SecondsAtLevel10": 1440,
@@ -1968,10 +1987,11 @@
           "healthDrainOver30SecondsAtLevel10": 720,
           "implementation": "future"
         },
-        "activation": "Toggle or always-on still pending confirmation",
-        "lowHealthRules": "pending; no automatic lethal self damage assumption",
+        "activation": "Permanent learned passive, no toggle",
+        "lowHealthRules": "User explicitly permits lethal drain; regular death lifecycle",
         "duration": "No fixed timer defined; effects last while enhancement is enabled",
-        "runtime": "Dedicated server execution pending"
+        "runtime": "Native stat source and periodic drain connected and tested",
+        "balanceConfirmation": "data/balancing/burnout-retained-balance-decision.json"
       }
     },
     {

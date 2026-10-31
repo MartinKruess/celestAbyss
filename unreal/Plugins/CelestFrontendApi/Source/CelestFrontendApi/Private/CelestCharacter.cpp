@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestMeleeAutoAttack.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -53,7 +54,7 @@ void ACelestCharacter::BeginPlay()
     }
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
+{ CancelMeleeAutoAttack();GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
 void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false,true); }
 void ACelestCharacter::CastUnarmedMagic(ACelestCreature* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
@@ -91,8 +92,8 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature* Ta
     if(AutoAttack.bEnabled) { StopAutoAttack(); return; }
     auto* State=GetPlayerState<ACelestPlayerState>();
     if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || !IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld())return;
-    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)&&!CelestArrow::IsClass(State->Character.ClassKey))
-    { if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Dieser Magie-Autoangriff gilt fuer Herbalist, Ritualist, Luminet und Heiler."));return; }
+    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)&&!CelestArrow::IsClass(State->Character.ClassKey)&&!CelestMeleeAuto::IsClass(State->Character.ClassKey))
+    { if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Fuer diese Klasse ist noch kein Autoangriff angeschlossen."));return; }
     AutoAttack.bEnabled=true;AutoAttackTarget=Target;
     if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Auto-Attack an (Rechtsklick: aus)."));
 }
@@ -113,6 +114,7 @@ void ACelestCharacter::StopAutoAttack()
 void ACelestCharacter::ServerCancelCombatAction_Implementation(){StopAutoAttack();}
 void ACelestCharacter::CancelMagicWindup()
 {
+    CancelMeleeAutoAttack();
     if(!CastTarget.IsValid() && !GetWorldTimerManager().TimerExists(ReleaseTimer))return;
     GetWorldTimerManager().ClearTimer(ReleaseTimer);CastTarget.Reset();MulticastCancelMagicWindup();
 }
@@ -131,6 +133,7 @@ void ACelestCharacter::BeginSkillAction(double Duration)
 bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
 {
     auto* State=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
+    if(State&&CelestMeleeAuto::IsClass(State->Character.ClassKey))return TryMeleeAutoAttack(Target,bSilent);
     if(State&&CelestArrow::IsClass(State->Character.ClassKey))return TryArrowAutoAttack(Target,bSilent);
     if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStunned()||State->DebuffAttackMultiplier()<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
     const double Now=GetWorld()->GetTimeSeconds();
@@ -180,11 +183,13 @@ void ACelestCharacter::ReleaseMagicProjectile()
     { SurfaceNormal=Surface.ImpactNormal; Aim=Surface.ImpactPoint+SurfaceNormal*7.5; }
     if(auto* Projectile=GetWorld()->SpawnActor<ACelestMagicProjectile>(Origin,(Aim-Origin).Rotation(),Params))
     {
+        Projectile->PassiveSource=State;Projectile->PassiveActionId=State->BeginTargetPassiveAction(0);
         Projectile->LaunchHoming(Aim,Target,Damage,CelestMagic::AttackRange,ActiveMagicVariant,SurfaceNormal,CelestMagic::CometStyleForClass(State->Character.ClassKey));
         // Capture the projectile's original endpoint first, then let the opt-in
         // target react to the actual release. Homing then follows its new position.
         if(auto* Training=Cast<ACelestTrainingTarget>(Target))Training->OnProjectileLaunchedFrom(GetActorLocation());
         NextMagicVariant=(ActiveMagicVariant+1)%3;
+        State->TriggerOwnAttackPassives();State->TriggerBasicAttackResourceGains();
     }
 }
 void ACelestCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -208,6 +213,8 @@ void ACelestCharacter::Tick(float Seconds)
     Super::Tick(Seconds);
     EnforceDebuffControls();
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
+    UpdateStealthVisibility();
+    if(HasAuthority())TickDash();
     ApplyDeathState();
     if(State->bDead)return;
     if(SelfBuffMontage&&(State->Health.Current<=0||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))
@@ -218,11 +225,11 @@ void ACelestCharacter::Tick(float Seconds)
     if(HasAuthority())
     {
         bAutoAttackActive=AutoAttack.bEnabled;
-        bCombatActionActive=AutoAttack.bEnabled||CastingSkill!=0||CastTarget.IsValid()||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
+        bCombatActionActive=bDashActive||AutoAttack.bEnabled||CastingSkill!=0||CastTarget.IsValid()||PendingMeleeHand!=INDEX_NONE||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
         if(State->Health.Current<=0)StopAutoAttack();
         else
         {
-            if(GetCharacterMovement()->IsFalling()||(!bShieldSkillActive&&GetVelocity().SizeSquared2D()>25)){CancelMagicWindup();CancelSkillCast();}
+            if(GetCharacterMovement()->IsFalling()||(!bShieldSkillActive&&!bDashActive&&GetVelocity().SizeSquared2D()>25)){CancelMagicWindup();CancelSkillCast();}
             if(bShieldSkillActive)TickShieldCharge();
             if(AutoAttack.bEnabled)
             {
@@ -257,11 +264,15 @@ void ACelestCharacter::EnforceDebuffControls()
     {
         ConsumeMovementInputVector();GetCharacterMovement()->StopMovementImmediately();
         if(HasAuthority()&&bShieldSkillActive&&CastingRank.bCharge)CancelSkillCast();
+        if(HasAuthority()&&bDashActive)CancelDash();
     }
     if(!HasAuthority())return;
-    if(S->IsStunned()){StopAutoAttack();return;}
+    if(S->IsStunned()){CancelHealingAura();StopAutoAttack();return;}
+    if(auto* Forced=S->ForcedAttackTarget())
+    {CancelHealingAura();CancelSkillCast();if(auto* Creature=Cast<ACelestCreature>(Forced)){if(AutoAttackTarget.Get()!=Creature)CancelMagicWindup();AutoAttack.bEnabled=true;AutoAttackTarget=Creature;}else StopAutoAttack();}
     if(S->IsSilenced())
     {
+        CancelHealingAura();
         if(const auto* Skill=S->Skills.FindByPredicate([&](const auto& V){return V.Number==CastingSkill;}))
             if(!S->CanUseSkill(*Skill))CancelSkillCast();
     }

@@ -82,6 +82,7 @@ public:
     bool RequestToolbarSkill(int32 Number,int32 Bar,int32 Index);
     void ActivateSkillSlot(int32 Index);
     void RequestActivateSkill(int32 Bar,int32 Index);
+    UFUNCTION(Server,Reliable) void ServerSelectForgottenSpell(int32 Number);
     UFUNCTION(Server, Reliable) void ServerLearnSkill(int32 Number, int32 ExpectedRank);
     UFUNCTION(Client, Reliable) void ClientSkillLearned(int32 Number,int32 Rank);
     UFUNCTION(Client, Reliable) void ClientInventoryNotice(const FString& Message);

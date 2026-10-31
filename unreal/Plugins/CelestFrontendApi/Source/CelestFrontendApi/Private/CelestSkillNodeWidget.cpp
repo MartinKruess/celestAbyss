@@ -49,7 +49,7 @@ void UCelestSkillNodeWidget::Configure(const FCelestSkillSummary& Skill,int32 Ch
     Icon->SetBrushFromTexture(CelestSkillIcon(Number));
     const bool LevelLocked=Skill.MinimumCharacterLevel>CharacterLevel;
     Icon->SetRenderOpacity(LevelLocked?.48f:1.f);
-    RankLabel->SetText(FText::FromString(Skill.bLearnedLevelKnown?FString::Printf(TEXT("%d / %d"),Skill.LearnedLevel,Skill.MaximumLevel):FString::Printf(TEXT("0 / %d"),Skill.MaximumLevel)));
+    RankLabel->SetText(FText::FromString(Skill.bHasLevelBonus?FString::Printf(TEXT("%d+1 / %d"),Skill.LearnedLevel,Skill.MaximumLevel):Skill.bLearnedLevelKnown?FString::Printf(TEXT("%d / %d"),Skill.LearnedLevel,Skill.MaximumLevel):FString::Printf(TEXT("0 / %d"),Skill.MaximumLevel)));
 }
 void UCelestSkillNodeWidget::UpdateTooltip(int32 CharacterLevel,int32 Points,const TArray<FCelestSkillSummary>& Catalog)
 {

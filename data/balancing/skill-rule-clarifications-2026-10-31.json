@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-31",
+  "status": "confirmedRulesInDevelopmentCatalogRuntimeIntegrationSeparate",
+  "decisions": [
+    {
+      "skills": [
+        46,
+        69
+      ],
+      "decision": "Remove the previous-water-hit bonus from both skills. Eternal Ice retains its independent base freeze chance; no wet-target requirement. Ball Lightning has no water-dependent damage bonus."
+    },
+    {
+      "skills": [
+        184
+      ],
+      "decision": "The follow-up energy wave shares the initial arrow hit outcome. An initial miss, dodge or block prevents the follow-up hit; a successful initial hit does not trigger a second independent hit roll.",
+      "resolution": "User confirmed delayed collection and replay, not an immediate second hit. After a successful arrow, roll separately for mark application (50–60 percent). Collect for 5–15 seconds and replay 60–75 percent on expiry; see sneaky-arrow-decision.json."
+    },
+    {
+      "skills": [
+        108
+      ],
+      "decision": "Own attacks, any other active ability, every stun and other control effects that interrupt active attacks or abilities cancel the aura. Movement-only roots or snares do not cancel it. Ordinary movement and incoming attacks or damage do not cancel it. Otherwise it ends at the regular duration. Its own healing ticks do not cancel it.",
+      "retained": "Existing twelve-second duration and upfront Mana cost retained; no continuous drain introduced."
+    }
+  ],
+  "discussionPending": [
+    63
+  ]
+}

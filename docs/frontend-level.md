@@ -1,3 +1,42 @@
+
+## Trefferpassiven: installiert und geprüft – 31. Oktober 2026
+
+Elementarenergie 32, Gefrierbrand 54 und Lähmung 84 sind am serverseitigen Trefferablauf angeschlossen und mit Sicherung im Spielprojekt installiert. 60 gezielte Backendtests und 16 native Testgruppen bestanden; alle 16 Gruppen auch im installierten Spielprojekt. Persönliche Spielabnahme bleibt offen. Elementarenergie zählt eigene Angriffsaktionen und wirkt nach dem Treffer; Lähmung betrifft tatsächlich getroffene Elektroziele, ohne Überspringen; Gefrierbrand addiert die Einfrierchance, gibt den Eisbonus und bindet seine beiden festen DoT-Ticks an das tatsächliche Einfrieren. Bosse erhalten weder Einfrieren/Paralyse noch den daran gebundenen Gefrierbrand-DoT. Installation: tmp/target-passives-installed.json.
+
+Nächste Arbeit: Einzelangriffe mit Lebensraub, Abwehrsenkung, Fesselung und Aggro; bereits beschlossene aktive Sondermechaniken; danach Flächen-/Mehrfachangriffe. Bewegungsumbau, Begleiter, Gruppen und vollständige Sonderressourcen bleiben zurückgestellt. Die älteren Abschnitte darunter dokumentieren frühere Zwischenstände.
+
+## Passive Spielanbindung vom 31. Oktober 2026
+
+Wiederaufladung wirkt permanent mit 5/8/12 Sekunden in den Angriffs-, Heil- und
+Buffpfaden. Ausbrennen gewährt 4–40 M-Angriff und verbraucht alle 1,5 Sekunden
+18–72 HP; tödlicher Verbrauch führt nach ausdrücklicher Nutzerentscheidung durch
+den regulären Tod-/Speicher-/Wiederbelebungsablauf. Kein Verbrauch während
+Abmeldung oder Tod und keine Nachzahlung dieser Zeit. Zusätzlich Adrenalin,
+Erwachen, Überlebenswille und Ewiger Sieger an eigene Skills und Autoattacks
+angeschlossen. Bestehende Werte und Chancen übernommen; temporäre Vitalität heilt
+nicht. Tooltip zeigt die durch Passive verkürzte Abklingzeit.
+
+60 gezielte Backend-/Kompatibilitätstests und 15 native Testgruppen bestanden;
+alle 15 auch direkt im installierten Zielprojekt. Mit Sicherung und Hashprüfung
+installiert; persönliche Spielabnahme offen. Sieben der ursprünglich 24
+Sonderpassiven sind jetzt angeschlossen. [Aktueller Skillbericht](skill-system-audit.md)
+und [Arbeitsliste der Spielanbindung](passive-runtime-worklist.md).
+
+## Skill-Lernregeln vom 31. Oktober 2026
+
+Neuer Anschluss am selben Tag: Opfergabe 83 im echten Angriffspfad mit atomarer
+HP-/Mana-Zahlung, tödlicher Kostensperre und Gesamtskillschadensbonus; keine
+erneute Zahlung pro Pfeilwelle oder Tick. Aurafeld-Abbruchregeln für andere
+aktive Fähigkeiten und handlungsunterbrechende Kontrolle angeschlossen; reine
+Fesseln lassen es bestehen. 54 Backendtests und zehn native Testgruppen bestanden,
+mit Sicherung installiert. Details im [Skillbericht](skill-system-audit.md).
+
+Viertel-/Hälfteregel einschließlich Rassenskill-Einstieg ab Rang 1 und einstufiger Nachfolger umgesetzt. Tooltip zeigt dynamisch die Voraussetzungen für den nächsten Rang, dieselben Vorgängerränge prüft der Server. Vorhandene erste Charakterlevel, Kosten und gelernte Ränge bleiben erhalten. 52 gezielte Backendtests und sechs native Testgruppen bestanden; mit Sicherung und Hashprüfung installiert. Details: [Skill-Lernregeln](skill-learning-rules.md). Persönliche Sicht-/Spielabnahme steht aus.
+
+## Nahkampf Autoattacks vom 31. Oktober 2026
+
+Butcher, Abenteurer, Schamane, Druide, Ritter, Gladiator und Schurke sind jetzt an den regulären Autoattack-Pfad angeschlossen. Einzelwaffen ein Treffer pro Grundzyklus; Gladiator/Schurke zwei getrennte, um einen halben Zyklus versetzte Kontakte mit 100/90 Prozent des aktuellen physischen Angriffs. Server prüft vor jedem Kontakt Ziel, Oberflächenreichweite 200 cm, Sicht, Leben, Bewegung und Kontrollzustände. Skillstart, Stoppen und Zielwechsel entfernen ausstehende Schläge. Zauberreichweiten bleiben getrennt. Passende Waffenmontagen sind noch anzuschließen; replizierte Hand-/Kontaktzeiten stehen bereit. Seelenjäger-Armbrust bleibt separat. Build, elf native Regressionen und drei Prüfgruppen direkt im installierten Zielprojekt bestanden; Sicherung/Hashes unter `tmp/melee-auto-installed.json`. Details: [Nahkampf Autoattacks](melee-auto-attacks.md). Keine gespeicherten Charakterdaten oder laufende Backendprozesse für die isolierten Prüfungen verändert.
+
 ## Ritter-Schildskills und Hotbar-Tausch (30.10.2026, installiert)
 
 Nach ausdrücklicher Neustartfreigabe: null aktive Spielsessions bestätigt, Editor-Spielmodus regulär beendet, gesicherten Editor geschlossen, getestete DLL/Quellen/Assets mit Sicherung und Hashprüfung installiert. Sicherung `E:/CelestAbyss_UE/CelestAbyss/Saved/CombatCoreBackup/20261030-205455-975`. Backend neu gestartet (Readiness 200), Dedicated lauscht auf UDP 7777; neu geöffneter Editor zeigt die Charakterauswahl. Damit sind auch Item-Infobox, Questbeute-Sperre und Skillplatz-Tausch live. Frühere Vormerkungen unten sind überholt. Persönliche Spielabnahme der neuen Schild-Anbindung steht aus; kein Charakter automatisch betreten.
@@ -12,7 +51,7 @@ Kompiliert; 71 gezielte Backendtests und 16 native Testgruppen bestanden, einsch
 
 Quinn-Ansturm zusätzlich in 36 echten Phasenbildern aus Front/Seite/oben gerendert; ausgewählte Lauf- und Übergangsphasen visuell geprüft (`tmp/shield-storm/quinn-views`). Keine vollständige Mesh-/Schildkollisions- oder Mehrclientabnahme dadurch behauptet. Für entgegenkommende Gegner beendet bereits die tatsächliche nahe Zieloberfläche die Laufphase; die ursprüngliche Zielposition muss dann nicht mehr erreicht werden. Besitzerclient erhält dieselbe Bewegungsquelle, Abschluss/Abbruch räumen sie wieder auf; endgültiges Netzwerkspielgefühl bleibt beim gemeinsamen Spieltest zu beurteilen.
 
-Ritter-Auto-Attacks fehlen weiterhin: bestehender Auto-Attack-Pfad unterstützt Magieklassen und Jäger, nicht allgemeinen Waffen-Nahkampf. Einzelne Treffer ohne Schaden können durch Treffer-/Ausweich-/Blockberechnung entstehen; aus dem Nutzerbericht keine konkrete Ursache für den letzten Treffer ableiten.
+Zum damaligen Test fehlten Ritter-Autoattacks noch; dieser Mechanikanschluss ist mit dem oben dokumentierten Stand vom 31. Oktober umgesetzt. Einzelne Treffer ohne Schaden können durch Treffer-/Ausweich-/Blockberechnung entstehen; aus dem Nutzerbericht keine konkrete Ursache für den letzten Treffer ableiten.
 
 ## Schildansturm: erster Lauf-Einschub als Animationsentwurf (30.10.2026)
 
@@ -1041,3 +1080,43 @@ Validierung der Senkung: 76 Backendtests und 18 native Gruppen bestanden; alle z
 
 Nach erneutem Charaktereinstieg meldete der Dedicated Server „Attempted to send bunch exceeding max allowed size“, 65.616 gegenüber maximal 65.536 Byte, auf dem PlayerState-Kanal. Backend war bereit (HTTP 200), Dedicated hörte auf UDP 7777; die Ursache war die Replikationsgröße, nicht ein ausgefallener Server. FCelestProjectileRank.Debuffs ist nun explizit NotReplicated: Alle-Rang-Ausführungsdaten bleiben serverseitig. Aktive Ziel-Debuffs, Werte, Ablauf und Tooltipzeilen werden weiterhin übertragen. Die Serverberechnung und die JSON-Admission behalten den vollständigen Effektvertrag. Native Regression prüft CPF_RepSkip des Feldes. 18 native Gruppen bestanden; bestehende 76 Backendprüfungen unverändert gültig. Installation gesichert unter Saved/CombatCoreBackup/20261030-224017-237. Tatsächlicher erneuter Charaktereinstieg wird separat geprüft.
 Reale Verifikation nach Installation: Tanky zuerst um 22:40:35 und erneut um 22:42:21 Uhr Berliner Zeit erfolgreich im Spiel, jeweils Stats ready=1 und Skills loaded=1 mit 28 Skills, einschließlich Brecher der Deckung Rang 10. Logout dazwischen mit null aktiven Sitzungen bestätigt. Im neuen Dedicated-Protokoll kein übergroßes Datenpaket mehr. Alle 83 installierten Dateien anhand ihrer Hashes verifiziert.
+
+
+31.10.2026: Verbleibende PvE-Skillanschlüsse 34/177/222/19/55/94/158/165 umgesetzt
+und im lokalen Spielprojekt mit Sicherung installiert. 49 gezielte JS-, 23 Backend-
+HTTP-/Speichertests und 23 native Gruppen grün, native Wiederholung im Spielprojekt.
+Vergessener Zauber hat eine Zielauswahl im Skillfenster; Schild/letzte Kampfphase und
+Aggro sind im Dedicated ausgeführt. Für alle Skills werden zunächst dieselben Regeln in PvE und PvP übernommen;
+Abweichungen nur nach ausdrücklicher Entscheidung. PvP-Infrastruktur ist ein späteres
+Systempaket und kein erneut offener Anschluss von Schildstoß. Aktueller verbindlicher Reststand: docs/single-target-runtime.md;
+Nachweise: docs/single-target-runtime-completed.md, tmp/remaining-mechanics-installed.json.
+
+31.10.2026: Nutzer bestätigt allgemein: Jeder Skill nutzt zunächst identische Werte,
+Berechnungen und Wirkungen in PvE/PvP. Keine vorsorglichen PvP-Sondervarianten.
+Abweichungen werden nur für ausdrücklich besprochene Skills ergänzt. Aktueller Fokus bleibt PvE.
+
+31.10.2026: Gute Reflexe 183 und Dash 21 nativ angeschlossen und installiert.
+Nutzer ändert den Dash-Rabatt ausdrücklich auf 0,20 normalisierte Ausdauer; Minimum
+null, Rang-10-Dash damit kostenlos. Agilitätsbuff, serverseitige Kosten/Cooldowns,
+vorhandene sichere Boden-/Hindernisprüfung und Root-Motion-Ausführung implementiert.
+Keine Animationsassets geändert. 52 JS-Tests und 24 native Gruppen erfolgreich.
+Kriegerischer Ansturm 233: Schildsturm-Referenz, 1 m Rückstoß, keine Bossverschiebung
+in der Datenbank gespeichert; Ausführung bleibt beim späteren Bewegungsdurchgang.
+Nachweise: docs/single-target-runtime-completed.md, tmp/good-reflexes-dash-installed.json.
+
+31.10.2026: Dunkler Schleier 188, Schattenschlag 92 und Schattendolch 90 angeschlossen.
+Bestätigt und in DB gespeichert: 0,5 s Anlauf nach Cast, danach 5/8 s Tarnung,
+Selbstsichtbarkeit, nur eigene Aggro löschen, Treffer brechen Vorbereitung/Rückkehr
+ab, einzige Angriffs-Ausnahme Schattenschlag (1 s sichtbar ohne Zeitverlängerung),
+Schattendolch dauerhaft sichtbar ab Bewegungsstart. Schattenfallen-Ausnahme entfernt.
+Öffentliche Tarnungs-Zeitstempel für Fremdsicht, Kollision bleibt aktiv. Echte
+Schadensfläche im nativen Test trifft und deckt auf. 55 JS-Tests und 25 native Gruppen
+erfolgreich. Keine Animationsassets geändert; Gruppen/Pets und persönliche Sichtabnahme
+später. Aktueller Stand: docs/single-target-runtime.md, Nachweise im Abschlussprotokoll.
+
+
+Gebundener Schuss 53 (31.10.2026): Schuss, Rolle 2 Meter nach rechts aus
+Figurensicht, zweiter Schuss. Pro Pfeil halber Gesamtangriff; nur beide
+Schadentreffer fesseln. Mana/CD einmal beim ersten Schuss. Datenbank und
+serverautoritative Unreal-Ausführung umgesetzt; 26 native Testgruppen grün.
+Separate In-place-Rollkopie erhält den vorhandenen Originalclip.

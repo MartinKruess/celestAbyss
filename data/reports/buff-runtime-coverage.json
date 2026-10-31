@@ -1,8 +1,8 @@
 {
   "scope": "Caster-only common stat and skill-damage buffs; no group distribution.",
-  "supported": 40,
+  "supported": 52,
   "total": 58,
-  "classesTested": 42,
+  "classesTested": 56,
   "skills": [
     {
       "number": 12,
@@ -13,8 +13,8 @@
     {
       "number": 34,
       "name": "Energieausbruch",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Schild, gebundener Angriffsbonus, laufender Verbrauch."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 74,
@@ -91,8 +91,8 @@
     {
       "number": 152,
       "name": "Giftpfeil",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: trefferabhängiger Giftschaden."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 153,
@@ -121,14 +121,14 @@
     {
       "number": 157,
       "name": "Pfeil der Vorfahren",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: ausgelöste Zusatzangriffe."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 158,
       "name": "Provozieren",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 159,
@@ -169,8 +169,8 @@
     {
       "number": 165,
       "name": "Aura Unterdrückung",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Aggroänderung."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 166,
@@ -181,8 +181,8 @@
     {
       "number": 167,
       "name": "Entgiftung",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Zustandsresistenz."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 168,
@@ -193,8 +193,8 @@
     {
       "number": 169,
       "name": "Innere Unruhe",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: wechselnder Schadensbonus."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 170,
@@ -229,8 +229,8 @@
     {
       "number": 175,
       "name": "Bis in den Tot",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Attributtausch: Umgang mit aktuellen Lebenspunkten ist noch offen."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 178,
@@ -247,20 +247,20 @@
     {
       "number": 183,
       "name": "Gute Reflexe",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Skill-Verbrauchsrabatt."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 188,
       "name": "Dunkler Schleier",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Tarnung: Zielauswahl, Aufdeckung und Aggro müssen gemeinsam umgesetzt werden."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 189,
       "name": "Herz des Verräters",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Diese Wirkung ist im Spiel noch nicht verfügbar: Ressourcengewinn durch Angriffe."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 190,
@@ -343,8 +343,8 @@
     {
       "number": 240,
       "name": "Permafrost",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf."
+      "status": "playable-on-caster",
+      "reason": ""
     },
     {
       "number": 242,
