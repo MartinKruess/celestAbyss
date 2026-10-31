@@ -4,7 +4,7 @@ import { learnableSkillLevel } from './skillLearningLimits.js';
 const keys={vita:'vitality',str:'strength',int:'intelligence',wis:'wisdom',dex:'dexterity',agi:'agility',luck:'luck',
   patk:'physicalAttack',matk:'magicalAttack',pdef:'physicalDefense',mdef:'magicalDefense',atkSpeed:'attackSpeed',
   maxHealth:'maxHealth',maxMana:'maxMana',healthRegen:'healthRegen',manaRegen:'manaRegen',movementSpeed:'movementSpeed',
-  block:'block',penetration:'penetration',accuracy:'accuracy',dodge:'dodge',critChanceRating:'critChanceRating',criticalDamageBonus:'criticalDamageBonus'};
+  block:'block',additionalBlockChance:'additionalBlockChance',penetration:'penetration',accuracy:'accuracy',dodge:'dodge',critChanceRating:'critChanceRating',criticalDamageBonus:'criticalDamageBonus'};
 
 // Numeric runtime data, independent of translated/rounded tooltip strings.
 export function buildPassiveStatColumns(skill,classKey) {
@@ -22,12 +22,12 @@ export function buildPassiveStatColumns(skill,classKey) {
     // These two definitions explicitly separate permanent attributes from their triggers.
     const permanentKeys=s.nr===243?['str']:s.nr===177?['wis']:[];
     for(const [legacy,key]of Object.entries(keys))
-      if(!conditional||permanentKeys.includes(legacy)) add(rank,key,s[legacy],s.statBonusUnits?.[legacy]==='fraction');
+      if(!conditional||permanentKeys.includes(legacy)) add(rank,key,key==='additionalBlockChance'&&s.statBonusUnits?.[legacy]==='percentagePoints'?s[legacy]/100:s[legacy],key!=='additionalBlockChance'&&s.statBonusUnits?.[legacy]==='fraction');
     if(s.nr===203)add(rank,'maxMana',s.mana);
     if(!conditional && !(s.effects??[]).some(e=>e.type==='resourceDrain'))
       for(const e of s.effects??[])
         if(e.type==='statModifier'&&e.target==='self'&&!e.durationSeconds&&!e.endWith&&rank>=(e.minimumSkillLevel??1))
-          add(rank,keys[e.stat],e.value,e.unit==='fraction');
+          add(rank,keys[e.stat],e.stat==='additionalBlockChance'&&e.unit==='percentagePoints'?e.value/100:e.value,e.stat!=='additionalBlockChance'&&e.unit==='fraction');
     const c=s.attributeConversionBonus;
     if(c&&(!conditional||s.nr===243))add(rank,keys[c.targetStat],c.amountPerPoint,false,keys[c.sourceStat]);
   }

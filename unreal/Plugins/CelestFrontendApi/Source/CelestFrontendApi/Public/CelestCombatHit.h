@@ -1,0 +1,30 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "Engine/DamageEvents.h"
+#include "CelestCombatDamage.h"
+#include "CelestDebuffs.h"
+
+// Server-only payload. DamageAmount passed to TakeDamage must equal Parts.Total().
+// No network request accepts these values from an attacking client.
+struct FCelestDamageEvent : FDamageEvent
+{
+    static constexpr int32 ClassID=73101;
+    bool bPeriodic=false;
+    bool bHasDamageParts=false;
+    CelestCombat::FDamageParts Parts;
+    int32 AttackerLevel=1;
+    bool bHasAttackerRatings=false;
+    CelestCombat::FRatings AttackerRatings;
+    double BlockableFraction=1;
+    bool bGuaranteedCritical=false;
+    int32 SkillNumber=0;
+    TArray<FCelestDebuffSpec> Debuffs;
+    virtual int32 GetTypeID() const override { return ClassID; }
+    virtual bool IsOfType(int32 ID) const override { return ID==ClassID||FDamageEvent::IsOfType(ID); }
+};
+
+namespace CelestCombat
+{
+    inline FCelestDamageEvent HitEvent(const FDamageParts& Parts,int32 Level=1,bool Periodic=false)
+    {FCelestDamageEvent Event;Event.bHasDamageParts=true;Event.Parts=Parts;Event.AttackerLevel=Level;Event.bPeriodic=Periodic;return Event;}
+}

@@ -4,6 +4,7 @@
 #include "CelestStorageAccess.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
+#include "CelestLootPolicy.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
@@ -15,10 +16,11 @@ void ACelestGameMode::RewardCreature(ACelestPlayerController* PC,ACelestCreature
     if(Creature->GoldReward<0||Bag.Gold>9007199254740991LL-Creature->GoldReward)return;
     const FString Key=Creature->ItemRewardDefinition.IsEmpty()?(FMath::RandBool()?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion")):Creature->ItemRewardDefinition;
     const int32 Count=Creature->ItemRewardAmount;
-    if(!Bag.Definition(Key)||Count<1||Count>1000000)return;
+    const auto* Definition=Bag.Definition(Key);if(!Definition||Count<1||Count>1000000)return;
+    const bool DropAllowed=CelestLoot::MayReceiveWorldDrop(*Definition);
     if(!PS->GrantExperience(Creature->ExperienceReward))return;
     Bag.Gold+=Creature->GoldReward;++Bag.Revision;
-    if(auto* Drop=GetWorld()->SpawnActor<ACelestWorldPickup>(Creature->GetActorLocation()+FVector(70,0,-25),FRotator::ZeroRotator))Drop->SetItem(Key,PS->Character.CharacterId,Count);
+    if(DropAllowed)if(auto* Drop=GetWorld()->SpawnActor<ACelestWorldPickup>(Creature->GetActorLocation()+FVector(70,0,-25),FRotator::ZeroRotator))Drop->SetItem(Key,PS->Character.CharacterId,Count);
     PC->ClientInventoryNotice(FString::Printf(TEXT("+%lld Gold · +%lld XP"),Creature->GoldReward,Creature->ExperienceReward));
     PS->StatsChanged.Broadcast();PS->ForceNetUpdate();SaveInventoryChange(PC);
 }
@@ -33,8 +35,8 @@ void ACelestGameMode::UseItem(ACelestPlayerController* PC,const FString& Id,int3
     const int64 Now=FDateTime::UtcNow().ToUnixTimestamp();
     const auto* Cool=Bag.Cooldowns.FindByPredicate([&](const auto& C){return C.DefinitionId==D->Key;});
     if(Cool&&Cool->UntilUtc>Now){PC->ClientInventoryNotice(TEXT("Trank ist noch im Cooldown."));return;}
-    if((D->Health<=0||PS->Health.Current>=PS->Health.Maximum)&&(D->Mana<=0||PS->Mana.Current>=PS->Mana.Maximum))
-    {PC->ClientInventoryNotice(TEXT("Trank nicht verbraucht: Ressource bereits voll oder Item nicht benutzbar."));return;}
+    if(D->Health<=0&&D->Mana<=0)
+    {PC->ClientInventoryNotice(TEXT("Item nicht benutzbar."));return;}
     const auto Spec=*D;
     if(!Bag.ConsumeOne(Id))return;
     if(Spec.Health>0)PS->ChangeHealth(Spec.Health);if(Spec.Mana>0)PS->RestoreMana(Spec.Mana);

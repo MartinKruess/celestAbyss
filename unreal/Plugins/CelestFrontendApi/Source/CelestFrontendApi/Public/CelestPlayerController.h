@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "CelestDpsMeter.h"
 #include "GameFramework/PlayerController.h"
 #include "CelestPlayerController.generated.h"
 class UUserWidget;
@@ -9,6 +10,18 @@ class CELESTFRONTENDAPI_API ACelestPlayerController : public APlayerController
 {
     GENERATED_BODY()
 public:
+    UFUNCTION(Server,Reliable) void ServerOpenMerchant(class ACelestMerchant* Merchant);
+    UFUNCTION(Server,Reliable) void ServerSellItem(const FString& Id,int32 Amount,int32 Revision);
+    UFUNCTION(Client,Reliable) void ClientOpenMerchant(class ACelestMerchant* Merchant);
+    class ACelestMerchant* FindNearbyMerchant() const;
+    void CloseMerchant();
+    bool IsMerchantOpen() const;
+    bool IsMerchantNearby() const;
+    UFUNCTION(Client,Reliable) void ClientTrainingMeter(class ACelestTrainingTarget* Target,double Total,double Started,double Last);
+    FString TrainingMeterText(class ACelestTrainingTarget* Target) const;
+    TMap<TWeakObjectPtr<class ACelestTrainingTarget>,FCelestDpsMeter> TrainingMeters;
+    UFUNCTION(Client, Unreliable) void ClientDamageNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false);
+    UFUNCTION(Server,Reliable) void ServerVisitDamagePreview();
     virtual void BeginPlay() override;
     virtual void SetupInputComponent() override;
     virtual void PlayerTick(float Seconds) override;
@@ -77,6 +90,22 @@ public:
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMouseControl();
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PrintCharacterData();
 private:
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestTargetingTest;
+#endif
+    void GatherTrainingTargets(TArray<class ACelestCreature*>& Out) const;
+    void EscapeCombat();
+    bool HasManualMovementInput() const;
+    void CancelAttackApproach();
+    void QueueAttackApproach(class ACelestCreature* Target,double Range,int32 Bar,int32 Index,int32 Number,bool bAuto=false);
+    void TickAttackApproach();
+    TWeakObjectPtr<class ACelestCreature> ApproachTarget;
+    int32 ApproachBar=-1,ApproachIndex=-1,ApproachNumber=0;
+    double ApproachRange=0,ApproachStarted=0,ApproachProgress=0,ApproachSettled=-1;
+    FVector ApproachPosition=FVector::ZeroVector;
+    bool bApproachAuto=false,bAwaitingCombatCancel=false;
+    UPROPERTY(Transient) TObjectPtr<class UCelestDamageNumbers> DamageNumbers;
+    TOptional<FVector> DamagePreviewReturn;
     bool bDeathInputLocked=false;
     UPROPERTY(Transient) TObjectPtr<class UCelestDeathScreen> DeathScreen;
     UPROPERTY(Transient) TObjectPtr<class ACameraActor> DeathCamera;
@@ -92,6 +121,8 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UCelestSkillsWidget> SkillsWindow;
     UPROPERTY(Transient) TObjectPtr<class UCelestInventoryWidget> InventoryWindow;
     UPROPERTY(Transient) TObjectPtr<class UCelestStorageWidget> StorageWindow;
+    UPROPERTY(Transient) TObjectPtr<class UCelestMerchantWidget> MerchantWindow;
+    TWeakObjectPtr<class ACelestMerchant> ActiveMerchant;
     UPROPERTY(Transient) TObjectPtr<class UCelestQuantityWidget> QuantityWindow;
     void CloseInventoryWindows();
     UPROPERTY(Transient) TObjectPtr<class UCelestPickupPromptWidget> PickupPrompt;

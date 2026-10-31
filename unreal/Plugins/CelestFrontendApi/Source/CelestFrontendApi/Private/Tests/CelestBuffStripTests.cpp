@@ -58,6 +58,13 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     State->StatsChanged.Broadcast();TestEqual(TEXT("Equal expiry is ordered deterministically"),Strip->DisplayedOrder[0],1);
     TestEqual(TEXT("Fractional seconds round up"),UCelestBuffStrip::FormatRemaining(.1),FString(TEXT("0:01")));
     TestEqual(TEXT("No negative duration"),UCelestBuffStrip::FormatRemaining(-2),FString(TEXT("0:00")));
+    State->ActiveBuffs.Reset();
+    FCelestCreatureDebuff D;D.Number=191;D.Until=World->GetTimeSeconds()+5;State->Debuffs.Add(D);
+    D.Key=TEXT("second-effect");D.Until+=1;State->Debuffs.Add(D);State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Player debuffs appear once per skill"),Strip->Icons.Num(),1);
+    TestTrue(TEXT("Debuff cannot collide with buff icon identity"),Strip->Icons.Contains(-191)&&!Strip->Icons.Contains(191));
+    TestTrue(TEXT("Player debuff tooltip uses skill name"),Strip->Tooltips[-191]->GetText().ToString().Contains(TEXT("Flinke Füße")));
+    State->Debuffs.Reset();State->StatsChanged.Broadcast();TestTrue(TEXT("Removed player debuff disappears"),Strip->Icons.IsEmpty());
     Strip->BindState(nullptr);TestEqual(TEXT("Departure clears the strip"),Strip->Icons.Num(),0);
     World->DestroyWorld(false);return true;
 }

@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import catalog from '../data/skills.json' with {type:'json'};
+import {buildProjectileRanks} from '../services/projectileSkills.js';
+import {targetDebuffs} from '../services/targetDebuffs.js';
+const get=n=>catalog.find(s=>s.nr===n);
+test('both shield breakers reach exactly thirty seconds on their maximum learned rank',()=>{
+ for(const nr of [19,55])for(const key of ['knight','templar']){
+  const ranks=buildProjectileRanks(get(nr),key);
+  assert.equal(ranks.at(-1).debuffs.find(e=>e.kind==='stat').seconds,30);
+  for(const [i,r] of ranks.entries())assert.ok(Math.abs(r.debuffs.find(e=>e.kind==='stat').value-(i+1)*.01)<1e-9);
+ }
+});
+test('enemy modifiers and controls retain resolved rank values and durations',()=>{
+ const defense=buildProjectileRanks(get(55),'knight').at(-1).debuffs;
+ assert.equal(defense[0].stat,'magicalDefense');assert.ok(Math.abs(defense[0].value-.1)<1e-9);assert.equal(defense[0].seconds,30);
+ const root=buildProjectileRanks(get(16),'herbalist').at(-1).debuffs[0];assert.equal(root.kind,'root');assert.equal(root.seconds,3);
+ const slow=buildProjectileRanks(get(125),'herbalist').at(-1).debuffs[0];assert.ok(Math.abs(slow.value-.1)<1e-9);assert.equal(slow.seconds,5);
+});
+test('single target root plus dot and silence use catalog delivery; specials and areas stay gated',()=>{
+ const ice=buildProjectileRanks(get(30),'healer').at(-1);assert.equal(ice.debuffs.length,2);assert.equal(ice.debuffs[1].value,44);assert.equal(ice.debuffs[1].seconds,4);
+ assert.equal(buildProjectileRanks(get(220),'druid').at(-1).debuffs[0].kind,'spellSuppression');
+ assert.equal(buildProjectileRanks(get(61),'gladiator')[0].rangeCentimeters,200);
+ for(const n of [9,31,100,103,112,202])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
+});
+test('freeze protection shares the successful freeze roll and never applies independently',()=>{
+ const d=buildProjectileRanks(get(46),'herbalist')[0].debuffs;assert.equal(d.length,2);
+ assert.equal(d[0].chance,.5);assert.equal(d[1].kind,'reduction');assert.equal(d[1].value,.2);assert.equal(d[1].group,d[0].key);
+});
+test('effect compiler rejects invalid effect magnitudes and ignores conditional passive triggers',()=>{
+ assert.deepEqual(targetDebuffs(get(152)),[]);
+ assert.throws(()=>targetDebuffs({nr:1,effects:[{key:'bad',type:'statModifier',target:'enemy',stat:'pdef',value:-2,unit:'fraction',durationSeconds:2}]}));
+});

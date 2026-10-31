@@ -1,4 +1,6 @@
 #include "CelestPlayerState.h"
+#include "CelestLevelUpVisual.h"
+#include "GameFramework/PlayerController.h"
 #include "CelestStamina.h"
 #include "CelestCombatDamage.h"
 #include "Net/UnrealNetwork.h"
@@ -23,6 +25,7 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Skills, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCooldowns, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, ActiveBuffs, COND_OwnerOnly);
+    DOREPLIFETIME(ACelestPlayerState, Debuffs);
     DOREPLIFETIME(ACelestPlayerState, MovementBuffPoints);
     DOREPLIFETIME(ACelestPlayerState, MovementBuffFraction);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, bSkillsLoaded, COND_OwnerOnly);
@@ -32,6 +35,7 @@ void ACelestPlayerState::OnStatsChanged() { StatsChanged.Broadcast(); }
 void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
     if (!HasAuthority()) return;
+    ClearDebuffs();
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
     bDead=Progress.bDead||(Progress.bHasVitals&&Progress.CurrentHealth<=0);
@@ -44,7 +48,7 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     // Build the complete available stat sources before clamping persisted vitals.
     // Refreshing passives during play still preserves current values and never heals.
     if (!RefreshLearnedStats()) { Deactivate(); return; }
-    if(!bDead)for(const auto& B:Admission.State.ActiveBuffs)ActivateMovementBuff(B.Number,B.Level,B.RemainingSeconds);
+    if(!bDead)for(const auto& B:Admission.State.ActiveBuffs)if(B.Number!=157)ActivateMovementBuff(B.Number,B.Level,B.RemainingSeconds);
     Health = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentHealth : Health.Maximum, Health.Maximum);
     if(bDead)Health.Current=0;
     Mana = CelestStats::ClampVital(Progress.bHasVitals ? Progress.CurrentMana : Mana.Maximum, Mana.Maximum);
@@ -54,10 +58,11 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
         GetWorldTimerManager().SetTimer(RegenerationTimer,this,&ACelestPlayerState::RegenerateVitals,Profile.RegenerationIntervalSeconds,true);
 }
 void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
+{ GetWorldTimerManager().ClearTimer(DebuffTimer); GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
 void ACelestPlayerState::Deactivate()
 {
     if (!HasAuthority()) return;
+    ClearDebuffs();
     bCharacterLoaded=false; SkillCooldowns.Reset();
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
     GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
@@ -114,7 +119,7 @@ FCelestPlayState ACelestPlayerState::Snapshot() const
     auto Result = Progress; Result.bHasVitals = Health.bReady && Mana.bReady;
     Result.ActiveBuffs.Reset();
     const double Now=GetWorld()->GetTimeSeconds();
-    for(const auto& B:ActiveBuffs)if(B.Until>Now)
+    for(const auto& B:ActiveBuffs)if(B.Until>Now&&B.Number!=157)
     {auto Saved=B;Saved.RemainingSeconds=FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
     Result.CurrentHealth = Health.Current; Result.CurrentMana = Mana.Current; return Result;
 }
@@ -127,17 +132,28 @@ bool ACelestPlayerState::SetStatSource(FName ID, ECelestBonusSource Kind, const 
 }
 void ACelestPlayerState::RemoveStatSource(FName ID)
 { if (HasAuthority() && Sources.Remove(ID)) { SourceKinds.Remove(ID); Recalculate(); } }
-double ACelestPlayerState::ReceiveCombatDamage(double RawDamage,int32 AttackerLevel,ECelestDamageType DamageType)
+double ACelestPlayerState::ReceiveCombatHit(const CelestCombat::FDamageParts& Raw,int32 AttackerLevel,
+    const CelestCombat::FRatings& Attacker,const CelestCombat::FHitRules& Rules,int32 SkillNumber,
+    const TArray<FCelestDebuffSpec>& Effects,AActor* Source,AController* SourceController)
 {
-    if(!HasAuthority() || !bCharacterLoaded || !Health.bReady || Health.Current<=0) return 0;
-    double Damage=0,Reduction=0;
-    const double Defense=Stats.Get(DamageType==ECelestDamageType::Physical?TEXT("physicalDefense"):TEXT("magicalDefense"));
-    if(!CelestCombat::CalculatePlayerDamage(RawDamage,Defense,AttackerLevel,DamageType,Damage,Reduction) || Damage<=0) return 0;
-    const double Before=Health.Current;
-    ChangeHealth(-Damage);
+    if(!HasAuthority()||!bCharacterLoaded||!Health.bReady||Health.Current<=0)return 0;
+    CelestCombat::FDefenseProfile Defense;Defense.Armor=CelestCombat::EArmorRule::Player;
+    Defense.Physical=CombatStat(TEXT("physicalDefense"));Defense.Magical=CombatStat(TEXT("magicalDefense"));
+    Defense.Reduction=CelestDebuffs::Reduction(Debuffs,TEXT("damageReduction"),GetWorld()->GetTimeSeconds());
+    CelestCombat::FDamageParts Result;CelestCombat::FHitOutcome Outcome;
+    if(!CelestCombat::ResolveAttack(Raw,AttackerLevel,Attacker,CelestCombat::PlayerRatings(Stats),Rules,Defense,Result,Outcome,
+        CelestCombat::RandomRoll(),CelestCombat::RandomRoll(),CelestCombat::RandomRoll())||Result.Total()<=0)return 0;
+    const double Before=Health.Current;ChangeHealth(-Result.Total(),Outcome.bCritical);
+    if(!bDead&&Source&&Before>Health.Current)CelestDebuffs::ApplyHitEffects(this,Source,SourceController,SkillNumber,Effects);
     return Before-Health.Current;
 }
-void ACelestPlayerState::ChangeHealth(double Amount)
+double ACelestPlayerState::ReceiveCombatDamage(double RawDamage,int32 AttackerLevel,ECelestDamageType DamageType)
+{
+    if(DamageType!=ECelestDamageType::Physical&&DamageType!=ECelestDamageType::Magical)return 0;
+    CelestCombat::FRatings Attacker;Attacker.BaseHitChance=.90;
+    return ReceiveCombatHit(DamageType==ECelestDamageType::Physical?CelestCombat::FDamageParts{RawDamage,0}:CelestCombat::FDamageParts{0,RawDamage},AttackerLevel,Attacker);
+}
+void ACelestPlayerState::ChangeHealth(double Amount,bool bCritical)
 {
     if (!HasAuthority() || !bCharacterLoaded || !FMath::IsFinite(Amount) || FMath::Abs(Amount) > 1e12) return;
     if(Amount<0 && Health.Current>0)
@@ -146,7 +162,11 @@ void ACelestPlayerState::ChangeHealth(double Amount)
         GetWorldTimerManager().SetTimer(HealthRecoveryTimer,this,&ACelestPlayerState::ResumeHealthRegeneration,3.f,false);
     }
     if(bDead)return;
+    const double BeforeDamage=Health.Current;
     Health = CelestStats::ClampVital(Health.Current + Amount, Health.Maximum);
+    if(Health.Current<BeforeDamage)
+        if(auto* PC=Cast<ACelestPlayerController>(GetOwner()))
+            if(APawn* DamagePawn=PC->GetPawn())PC->ClientDamageNumber(DamagePawn,DamagePawn->GetActorLocation()+FVector(0,0,80),BeforeDamage-Health.Current,false,true,bCritical);
     if(Health.Current<=0)EnterDeath();
     OnStatsChanged(); ForceNetUpdate();
 }
@@ -172,6 +192,7 @@ FString ACelestPlayerState::CharacterDataReport() const
 bool ACelestPlayerState::GrantExperience(int64 Amount)
 {
     if (!HasAuthority() || !bCharacterLoaded || bDead) return false;
+    const int32 PreviousLevel=Progress.Level;
     int32 Level=Progress.Level; int64 Xp=Progress.Experience;
     if (!CelestStats::AddExperience(Profile,Amount,Level,Xp)) return false;
     FCelestStatsSnapshot Check;
@@ -184,7 +205,13 @@ bool ACelestPlayerState::GrantExperience(int64 Amount)
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Level);
     Progress.Skillpoints=static_cast<int32>(Points);
     RevealSkills();
-    return Recalculate();
+    const bool bCalculated=Recalculate();
+    if(bCalculated && CelestLevelUp::ShouldCelebrate(PreviousLevel,Level))
+        if(auto* Viewer=Cast<APlayerController>(GetOwner()))
+            if(APawn* Recipient=Viewer->GetPawn())
+                if(auto* Visual=GetWorld()->SpawnActor<ACelestLevelUpVisual>())
+                    Visual->StartForOwner(Recipient,Level,Viewer);
+    return bCalculated;
 }
 
 void ACelestPlayerState::RevealSkills()

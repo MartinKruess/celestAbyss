@@ -11,12 +11,6 @@
     "description_de": "Ein heiliger Stab, durchdrungen von Auroras Licht. Einst ein Zeichen für Hoffnung und Erlösung gegen die Mächte der Dunkelheit.",
     "description_eng": "A sacred staff imbued with Aurora’s light. Once a symbol of hope and salvation against the forces of darkness."
   },
-  "Salamander Ignes": {
-    "name_de": "Salamander Ignis",
-    "name_eng": "Salamander Ignis",
-    "description_de": "Dies ist eine ungewöhnliche leere Karte. Du kannst sie verwenden, um einen Salamander Ignis zu zähmen.",
-    "description_eng": "This is an unusual blank card. You can use it to tame a Salamander Ignis."
-  },
   "Balanced Crossbow": {
     "name_de": "Ausbalancierter Bogen",
     "name_eng": "Balanced Bow",
@@ -136,13 +130,18 @@
     "name_eng": "Crossbow of the Shadow Hunter"
   },
   "Small Brew of the Shamane": {
-    "name_eng": "Small Shaman's Brew"
+    "name_eng": "Small Alchemist's Brew",
+    "name_de": "Kleines Gebräu des Alchemisten",
+    "description_de": "Stellt 250 Leben und 125 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen.",
+    "description_eng": "Restores 250 Health and 125 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined."
   },
   "Elven Stee": {
     "name_eng": "Elven Steel"
   },
   "Phoenix Feath": {
-    "name_eng": "Phoenix Feather"
+    "name_eng": "Phoenix Feather",
+    "description_de": "Eine seltene Feder, die bei bestimmten Gegnern gefunden werden kann und die Selbstwiederbelebung ermöglicht. Gegnerzuordnung, Dropchance und genaue Wiederbelebungswerte sind noch offen.",
+    "description_eng": "A rare feather found on certain enemies that allows self-resurrection. The eligible enemies, drop chance, and exact resurrection restoration values are not yet defined."
   },
   "The Huntress of the Shaddow": {
     "name_eng": "The Huntress of the Shadow"
@@ -163,5 +162,25 @@
     "name_eng": "Anguish of a Peaceful Mind",
     "description_de": "Ein düsterer Streitkolben, dessen Schläge von einer unheimlichen Stille begleitet werden. Einst von einem Krieger geführt, der vergeblich nach innerem Frieden suchte, trägt er dessen rastlosen Zorn in sich. In der Hand liegt er ruhig, doch jeder Hieb erzählt von einem Geist, der niemals Ruhe fand.",
     "description_eng": "A grim mace whose blows are accompanied by an eerie silence. Once wielded by a warrior who sought inner peace in vain, it carries his restless fury within. It rests calmly in the hand, yet every strike tells of a soul that never found peace."
+  },
+  "Medium Brew of the Shamane": {
+    "name_de": "Mittleres Gebräu des Alchemisten",
+    "name_eng": "Medium Alchemist's Brew",
+    "description_de": "Stellt 500 Leben und 250 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen.",
+    "description_eng": "Restores 500 Health and 250 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined."
+  },
+  "Big Brew of the Shamane": {
+    "name_de": "Großes Gebräu des Alchemisten",
+    "name_eng": "Large Alchemist's Brew",
+    "description_de": "Stellt 800 Leben und 800 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen.",
+    "description_eng": "Restores 800 Health and 800 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined."
+  },
+  "Regenium Flower": {
+    "description_de": "Eine Alchemie-Zutat für die spätere Herstellung der Gebräue des Alchemisten. Rezepte und benötigte Mengen sind noch offen. Keine eigene Heil- oder Manatrankwirkung.",
+    "description_eng": "An alchemy ingredient for future crafting of Alchemist's Brews. Recipes and required quantities are not yet defined. It has no healing or Mana potion effect of its own."
+  },
+  "Rebirth scroll": {
+    "description_de": "Belebt einen anderen Spieler wieder, ohne verlorene Erfahrungspunkte zurückzugeben. Die genaue Wiederherstellung von Leben und Mana ist noch offen.",
+    "description_eng": "Resurrects another player without returning any lost experience. The exact amounts of Health and Mana restored are not yet defined."
   }
 }

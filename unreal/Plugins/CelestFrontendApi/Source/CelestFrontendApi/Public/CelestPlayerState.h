@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerState.h"
 #include "CelestPlayTypes.h"
+#include "CelestCombatDamage.h"
 #include "CelestPlayerState.generated.h"
 DECLARE_MULTICAST_DELEGATE(FCelestStatsChanged);
 
@@ -10,6 +11,20 @@ class CELESTFRONTENDAPI_API ACelestPlayerState : public APlayerState
 {
     GENERATED_BODY()
 public:
+    double ReceiveCombatHit(const CelestCombat::FDamageParts& Raw,int32 AttackerLevel,
+        const CelestCombat::FRatings& Attacker,const CelestCombat::FHitRules& Rules={},int32 SkillNumber=0,
+        const TArray<FCelestDebuffSpec>& Effects={},AActor* Source=nullptr,AController* SourceController=nullptr);
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) TArray<FCelestCreatureDebuff> Debuffs;
+    bool ApplyDebuffEffect(int32 Number,AActor* Source,AController* SourceController,const FCelestDebuffSpec& Spec);
+    void ProcessDebuffs();
+    void ClearDebuffs();
+    double CombatStat(FName Key) const;
+    double DebuffMovementMultiplier() const;
+    double DebuffAttackMultiplier() const;
+    bool IsStunned() const;
+    bool IsRooted() const;
+    bool IsSilenced() const;
+    bool CanUseSkill(const FCelestSkillSummary& Skill) const;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Character") FCelestCharacterSummary Character;
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Character") FCelestPlayState Progress;
@@ -54,7 +69,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SetStatSource(FName SourceID, ECelestBonusSource Kind, const TArray<FCelestStatBonus>& Bonuses);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RemoveStatSource(FName SourceID);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Combat") double ReceiveCombatDamage(double RawDamage, int32 AttackerLevel, ECelestDamageType DamageType);
-    UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void ChangeHealth(double Amount);
+    UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void ChangeHealth(double Amount,bool bCritical=false);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SpendMana(double Amount);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RestoreMana(double Amount);
 private:
@@ -65,6 +80,7 @@ private:
     FTimerHandle RegenerationTimer;
     FTimerHandle HealthRecoveryTimer;
     FTimerHandle BuffExpiryTimer;
+    FTimerHandle DebuffTimer;
     bool bHealthRegenerationPaused=false;
     void ResumeHealthRegeneration();
     double StaminaRecoveryDelay=0, StaminaNotifySeconds=0;

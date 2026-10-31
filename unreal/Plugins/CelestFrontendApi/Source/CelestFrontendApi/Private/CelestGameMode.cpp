@@ -3,6 +3,7 @@
 #include "CelestPlayerState.h"
 #include "CelestWorldPickup.h"
 #include "CelestDamageTestZone.h"
+#include "CelestDamagePreviewArea.h"
 #include "CelestTrainingTarget.h"
 #include "CelestCreature.h"
 #include "CelestStorageAccess.h"
@@ -20,6 +21,7 @@
 #include "Misc/CoreDelegates.h"
 #include "EngineUtils.h"
 #include "CelestMagicProjectile.h"
+#include "CelestLootPolicy.h"
 #include "HAL/PlatformMisc.h"
 #include "Engine/NetConnection.h"
 
@@ -35,48 +37,7 @@ void ACelestGameMode::BeginPlay()
     ExitHandle=FCoreDelegates::OnEnginePreExit.AddUObject(this,&ACelestGameMode::DrainForShutdown);
     if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Api->StorageCountdown.AddUObject(this,&ACelestGameMode::StorageCountdownChanged);
     GetWorldTimerManager().SetTimer(SessionTimer,this,&ACelestGameMode::CheckSessions,2.f,true);
-    if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))
-    {
-        // Keep one immortal moving target and one defeatable creature. The
-        // three-creature inventory/stack test has been completed.
-        for(int32 I=1;I<2;++I)
-        {
-            FVector TargetLocation(300,650+300*I,50); FHitResult Ground;
-            if(I==1)TargetLocation.X-=200.; // Two 1-metre fields left for the moving-target fixture.
-            if(GetWorld()->LineTraceSingleByChannel(Ground,TargetLocation+FVector(0,0,1000),TargetLocation-FVector(0,0,1000),ECC_Visibility) && Ground.ImpactNormal.Z>.9f)
-            {
-                TargetLocation.Z=Ground.ImpactPoint.Z+50;
-                if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(TargetLocation,FRotator::ZeroRotator))
-                {
-                    Target->SetTargetNumber(I+1);
-                    if(I==1)Target->ConfigureProjectileMovementTest();
-                }
-            }
-        }
-        for(int32 I=0;I<1;++I)
-        {
-            FVector Position(-500,450+250*I,50);FHitResult Ground;
-            if(GetWorld()->LineTraceSingleByChannel(Ground,Position+FVector(0,0,1000),Position-FVector(0,0,1000),ECC_Visibility)&&Ground.ImpactNormal.Z>.9f)
-            {
-                Position.Z=Ground.ImpactPoint.Z+50;
-                if(auto* Creature=GetWorld()->SpawnActor<ACelestCreature>(Position,FRotator::ZeroRotator))
-                {
-                    Creature->SetTargetNumber(3+I);Creature->InitializeCreature(1,80,100,25);
-                    Creature->ItemRewardDefinition=TEXT("test-small-mana-potion");
-                    constexpr int32 DropAmounts[]={600,250,260};Creature->ItemRewardAmount=DropAmounts[I];
-                }
-            }
-        }
-        FVector StoragePosition(-750,250,50);FHitResult StorageGround;
-        if(GetWorld()->LineTraceSingleByChannel(StorageGround,StoragePosition+FVector(0,0,1000),StoragePosition-FVector(0,0,1000),ECC_Visibility)&&StorageGround.ImpactNormal.Z>.9f)
-        {StoragePosition.Z=StorageGround.ImpactPoint.Z+50;GetWorld()->SpawnActor<ACelestStorageAccess>(StoragePosition,FRotator::ZeroRotator);}
-        FVector QuestPosition(-450,-350,50);FHitResult QuestGround;
-        if(GetWorld()->LineTraceSingleByChannel(QuestGround,QuestPosition+FVector(0,0,1000),QuestPosition-FVector(0,0,1000),ECC_Visibility)&&QuestGround.ImpactNormal.Z>.9f)
-        {QuestPosition.Z=QuestGround.ImpactPoint.Z+50;GetWorld()->SpawnActor<ACelestSkillQuestCube>(QuestPosition,FRotator::ZeroRotator);}
-        FVector Location(650,650,5); FHitResult Hit;
-        if(GetWorld()->LineTraceSingleByChannel(Hit,Location+FVector(0,0,1000),Location-FVector(0,0,1000),ECC_Visibility) && Hit.ImpactNormal.Z>.9f)
-        { Location.Z=Hit.ImpactPoint.Z+5; GetWorld()->SpawnActor<ACelestDamageTestZone>(Location,FRotator(0,180,0)); }
-    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))SpawnDevMapFixtures();
     if (auto* PawnClass = GetDefault<UCelestFrontendApiSettings>()->CharacterPawnClass.TryLoadClass<APawn>()) DefaultPawnClass = PawnClass;
     GetWorldTimerManager().SetTimer(AutosaveTimer, this, &ACelestGameMode::Autosave, 30, true);
 }
@@ -163,6 +124,9 @@ void ACelestGameMode::Pickup(ACelestPlayerController* Controller, ACelestWorldPi
     if(!Item->DefinitionId.IsEmpty())
     {
         if(Item->OwnerCharacterId!=PS->Character.CharacterId)return;
+        const auto* Definition=PS->Progress.Inventory.Definition(Item->DefinitionId);
+        if(Definition&&!CelestLoot::MayReceiveWorldDrop(*Definition))
+        {Controller->ClientInventoryNotice(TEXT("Questgegenstand: Eine passende aktive Quest ist erforderlich."));return;}
         auto Copy=PS->Progress.Inventory;
         if(!Copy.AddItem(Item->DefinitionId,Item->Amount)){Controller->ClientInventoryNotice(TEXT("Nicht genug Platz für die gesamte Itemmenge oder Item unbekannt."));return;}
         if(!Item->Claim())return;
@@ -228,6 +192,7 @@ void ACelestGameMode::EndParticipation(ACelestPlayerController* Controller,bool 
     FCelestGameConnection Record;
     if (!Controller || !Connections.RemoveAndCopyValue(Controller,Record)) return;
     OpenStorages.Remove(Controller);
+    OpenMerchants.Remove(Controller);
     const auto State=Snapshot(Controller,Record);
     Controller->MarkGameSessionEnded();
     if (auto* PS=Controller->GetPlayerState<ACelestPlayerState>()) PS->Deactivate();

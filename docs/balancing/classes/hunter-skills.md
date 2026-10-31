@@ -12,10 +12,10 @@ Die SP-Spalte zeigt die Kosten der ersten Skillstufe. Die vollständigen Kosten 
 | 1 | Adaption | — | — | 5 | 20 | 1 |
 | 2 | Ausdauertraining | — | — | 139 | 20 | 1 |
 | 2 | Waffentraining | — | — | 201 | 20 | 1 |
-| 4 | Bindung | — | — | 134 | 1 | 6 |
-| 4 | Kontrolle | — | — | 135 | 1 | 4 |
+| 3 | Bindung | — | — | 134 | 1 | 6 |
+| 3 | Kontrolle | — | — | 135 | 1 | 4 |
+| 3 | Zucht | — | — | 138 | 1 | 5 |
 | 4 | Rüstungstraining | — | — | 144 | 10 | 1 |
-| 4 | Zucht | — | — | 138 | 1 | 5 |
 | 5 | Beschwören | — | — | 136 | 1 | 1 |
 | 5 | Tamen | — | — | 133 | 1 | 10 |
 | 5 | Zurückrufen | — | — | 137 | 1 | 1 |
@@ -73,19 +73,19 @@ R1 auf Level 1/10, R2 auf 20, R3 auf 30, R4 auf 40, R5 auf 50 und R6 auf 60. Kei
 | Mana | 111 | 381 | 681 | 981 | 1.281 | 1.581 | 1.881 |
 | P-Angriff | 13 | 29,2 | 47,2 | 65,2 | 83,2 | 101,2 | 119,2 |
 | M-Angriff | 3 | 19,2 | 37,2 | 55,2 | 73,2 | 91,2 | 109,2 |
-| P-Defense | 6 | 24 | 44 | 64 | 84 | 104 | 124 |
-| M-Defense | 8 | 26 | 46 | 66 | 86 | 106 | 126 |
+| P-Defense | 6 | 16,8 | 28,8 | 40,8 | 52,8 | 64,8 | 76,8 |
+| M-Defense | 8 | 19,88 | 33,08 | 46,28 | 59,48 | 72,68 | 85,88 |
 
 ### Mit Rüstung und Bogen
 
 | Wert | Level 1 | Level 10 | Level 20 | Level 30 | Level 40 | Level 50 | Level 60 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Leben | 534 | 804 | 1.279 | 1.754 | 2.229 | 2.854 | 3.504 |
-| Mana | 436 | 706 | 1.166 | 1.631 | 2.106 | 2.731 | 3.381 |
+| Leben | 184 | 454 | 754 | 1.054 | 1.354 | 1.654 | 1.954 |
+| Mana | 111 | 381 | 681 | 981 | 1.281 | 1.581 | 1.881 |
 | P-Angriff | 44 | 60,2 | 111,2 | 179,2 | 276,2 | 421,2 | 644,2 |
 | M-Angriff | 3 | 19,2 | 37,2 | 55,2 | 73,2 | 91,2 | 109,2 |
-| P-Defense | 65 | 83 | 139 | 213 | 321 | 440 | 612 |
-| M-Defense | 68 | 86 | 153 | 208 | 319 | 432 | 546 |
+| P-Defense | 19,05 | 29,85 | 51,89 | 81,2 | 122,69 | 184,31 | 278,8 |
+| M-Defense | 20,93 | 32,81 | 55,94 | 86,28 | 128,67 | 191,01 | 285,88 |
 
 Ein Bogen ist angesetzt. Sein Geschicklichkeitsbonus trägt mit 1,8 P-Angriff je Punkt zum Angriff bei. Waffen-Speed ist noch nicht eingerechnet. Equipment-Vorschläge sind nicht übernommen. Grundregeneration: 25 Mana und 12 HP pro Tick. Das Intervall wird später in Unreal geprüft. Bestehende gemeinsame Skillwerte werden übernommen; fehlende Werte werden nicht geschätzt.
 
@@ -97,15 +97,15 @@ Ein Bogen ist angesetzt. Sein Geschicklichkeitsbonus trägt mit 1,8 P-Angriff je
 | 139 | Ausdauertraining | Passive | 20 | Vita +1<br>Wisdom +1 | Vita: 1 bis 20<br>Wisdom: 1 bis 20 | Keine | Entfällt | Entfällt | Permanent | Gemeinsame Definition |
 | 201 | Waffentraining | Passive | 20 | P-Angriff +1<br>M-Angriff +1 | P-Angriff: 1 bis 20<br>M-Angriff: 1 bis 20 | Keine aktive Nutzung | Entfällt | Entfällt | Permanent | Gemeinsame Definition |
 | 134 | Bindung | Passive | 3 / Jäger 1 | Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweils 10 Stärke, Vitalität, Intelligenz und Willenskraft. Je weiterer Stufe kommen jeweils 5 hinzu, bis zu jeweils 20 auf Level 3. Der Spieler erhält diese Boni nicht. Normale Klassen können Level 1 lernen, der Abenteurer Level 3. Die zweite Spezialklasse ist noch festzulegen. Bindung hat keine Aktivierungskosten und keinen Cooldown.<br>statModifier, Ziel companion, str, 10<br>statModifier, Ziel companion, vita, 10<br>statModifier, Ziel companion, int, 10<br>statModifier, Ziel companion, wis, 10 | statModifier/str: 10 bis 20<br>statModifier/vita: 10 bis 20<br>statModifier/int: 10 bis 20<br>statModifier/wis: 10 bis 20 | Keine | Entfällt | Entfällt | str: 0 s<br>vita: 0 s<br>int: 0 s<br>wis: 0 s | Gemeinsame Definition |
-| 135 | Kontrolle | Passive | 2 / Jäger 1 | Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 5. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen. | Nicht vollständig gespeichert | Keine aktive Nutzung | Entfällt | Entfällt | Permanent | Gemeinsame Definition; Levelskalierung prüfen |
-| 144 | Rüstungstraining | Passive | 10 | P-Defense +3<br>M-Defense +6 | P-Defense: 3 bis 30<br>M-Defense: 6 bis 60 | Keine | Entfällt | Entfällt | Permanent | Gemeinsame Definition |
+| 135 | Kontrolle | Passive | 2 / Jäger 1 | Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen. | Nicht vollständig gespeichert | Keine aktive Nutzung | Entfällt | Entfällt | Permanent | Gemeinsame Definition; Levelskalierung prüfen |
 | 138 | Zucht | Passive | 3 / Jäger 1 | Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält die gleichen Erfahrungspunkte wie du, zuzüglich 10 Prozent je gelerntem Skilllevel. Das entspricht 110 Prozent auf Level 1, 120 Prozent auf Level 2 und 130 Prozent auf Level 3. Permanent passiv ohne Kosten oder Cooldown. Normale Klassen können Level 1 lernen, der Abenteurer Level 3; die zweite Spezialklasse ist noch festzulegen.<br>experienceBonus, Ziel companion, 0,1 | experienceBonus/: 10 bis 30 % | Keine | Entfällt | Entfällt | experienceBonus: 0 s | Gemeinsame Definition |
+| 144 | Rüstungstraining | Passive | 10 | P-Defense +3<br>M-Defense +6 | P-Defense: 3 bis 30<br>M-Defense: 6 bis 60 | Keine | Entfällt | Entfällt | Permanent | Gemeinsame Definition |
 | 136 | Beschwören | Skill | 1 | Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und hat 5 Sekunden Cooldown. Es gibt keine anschließende Effektdauer. | Nicht vollständig gespeichert | Mana-Kosten: 5 bis 5 | 5 | 1 | Nicht gespeichert | Gemeinsame Definition |
-| 133 | Tamen | Skill | 3 / Jäger 1 | Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen. | Chancenfaktor ×1,0 / ×1,1 / ×1,2; normale Lerngrenze 1 | Mana-Kosten: 100 bis 150 | 60 bis 40 | 3 bis 2 | 0 (keine anschließende Wirkung) | Gemeinsame Definition; Levelskalierung prüfen |
+| 133 | Tamen | Skill | 3 / Jäger 1 | Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen. | Nicht vollständig gespeichert | Mana-Kosten: 100 bis 150 | 60 bis 40 | 3 bis 2 | 0 (keine anschließende Wirkung) | Gemeinsame Definition; Levelskalierung prüfen |
 | 137 | Zurückrufen | Skill | 1 | Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Keine Cast Time oder anschließende Effektdauer. | Nicht vollständig gespeichert | Mana-Kosten: 5 bis 5 | 5 | 0 | Nicht gespeichert | Gemeinsame Definition |
 | 51 | Feuerpfeil | Skill / physisch | 20 | P-Angriff +67<br>Animation 0,8 s (vorläufig) | P-Angriff: 67 bis 428 | Mana-Kosten: 17 bis 112 | 23 bis 9 | 0 | Wirkung einmalig; Animation 0,8 s | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
-| 14 | Ausweichrolle | Buff / Bewegung (selbst) | 2 | Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner maximalen Ausdauer und hat 4 Sekunden Cooldown, auf Skilllevel 2 sind es 10 Prozent und 2 Sekunden. Die Rolle dauert vorläufig 1 Sekunde und kostet kein Mana. | Nicht vollständig gespeichert | Mana-Kosten: 0 bis 0<br>stamina-Kosten: 0,15 bis 0,1 (Anteil) | 4 bis 2 | 0 | 1 | Levelskalierung prüfen |
-| 25 | Doppelsprung | Buff / Bewegung (selbst) | 10 | Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreichen. Die vorläufige Sprunghöhe steigt von 1,50 auf 2,00 Meter. Die Ausdauerkosten sinken von 60 auf 25 Prozent, der Cooldown von 8 auf 4 Sekunden und die Bewegungsdauer von 2,5 auf 2 Sekunden. Die Bewegung wird später im Spiel geprüft. | Nicht vollständig gespeichert | Mana-Kosten: 0 bis 0<br>stamina-Kosten: 0,6 bis 0,25 (Anteil) | 8 bis 4 | Offen | 2,5 bis 2 | Levelskalierung prüfen; Cast Time offen |
+| 14 | Ausweichrolle | Bewegung | 2 | Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner maximalen Ausdauer und hat 4 Sekunden Cooldown, auf Skilllevel 2 sind es 10 Prozent und 2 Sekunden. Die Rolle dauert vorläufig 1 Sekunde und kostet kein Mana. | Nicht vollständig gespeichert | Mana-Kosten: 0 bis 0<br>stamina-Kosten: 0,15 bis 0,1 (Anteil) | 4 bis 2 | 0 | 1 | Levelskalierung prüfen |
+| 25 | Doppelsprung | Bewegung | 10 | Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreichen. Die vorläufige Sprunghöhe steigt von 1,50 auf 2,00 Meter. Die Ausdauerkosten sinken von 60 auf 25 Prozent, der Cooldown von 8 auf 4 Sekunden und die Bewegungsdauer von 2,5 auf 2 Sekunden. Die Bewegung wird später im Spiel geprüft. | Nicht vollständig gespeichert | Mana-Kosten: 0 bis 0<br>stamina-Kosten: 0,6 bis 0,25 (Anteil) | 8 bis 4 | Offen | 2,5 bis 2 | Levelskalierung prüfen; Cast Time offen |
 | 43 | Erweiterung der Sinne | Passive | 10 | Vita +0,5<br>Wisdom +0,5<br>Agility +1<br>Dexterity +1 | Dexterity: 1 bis 10<br>Agility: 1 bis 10<br>Vita: 0,5 bis 5<br>Wisdom: 0,5 bis 5 | Keine | Entfällt | Entfällt | Permanent | Gemeinsame Definition |
 | 142 | Ausweichtraining | Passive | 10 | Agility +1<br>Dexterity +0,5 | Agility: 1 bis 10<br>Dexterity: 0,5 bis 5 | Keine | Entfällt | Entfällt | Permanent | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
 | 63 | Kettenschuss | Skill / physisch | 5 | P-Angriff +52 | P-Angriff: 52 bis 144 | Mana-Kosten: 13 bis 37 | 60 bis 56 | 0.2 | 1 bis 8 | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
@@ -122,7 +122,7 @@ Ein Bogen ist angesetzt. Sein Geschicklichkeitsbonus trägt mit 1,8 P-Angriff je
 | 121 | Verstärkter Pfeil | Skill / physisch | 20 | P-Angriff +257 | P-Angriff: 257 bis 1.625 | Mana-Kosten: 64 bis 406 | 67 bis 48 | 0.4 | 0 (einmalig) | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
 | 226 | Seelenbegleiter | Skill | 1 | Beschwört einen Seelenbegleiter für maximal 360 Sekunden (6 Minuten), sofern er nicht vorher stirbt. Eine lernbare Stufe. Mana-Kosten 132, Cooldown 360 Sekunden, Castzeit 0,4 Sekunden. Er greift ausschließlich mit physischen Fernkampf-Auto-Attacks an und bufft den Meister nicht. Seine Attribute entsprechen live jeweils 10 Prozent des aktuellen Geschicks, der Vitalität und der Wisdom seines Meisters. Standardumrechnung für physische Fernkämpfer: je Geschick 1,8 P-Angriff und 1,6 Genauigkeit; je Vita 30 Max-HP, 2 P-Abwehr und 4 HP-Regeneration pro Tick; je Wisdom 30 Max-Mana, 2 M-Abwehr und 3 MP-Regeneration pro Tick. Keine direkte Übernahme von Waffenangriff oder fertigen Kampfwerten des Meisters. Kein eigener M-Angriff. Buffs und Debuffs des Meisters verändern die übernommenen Attribute live. Macht des Begleiters wirkt direkt auf seine Attribute, zusätzlich zu den übernommenen Meisterattributen. Der Begleiter ist angreifbar, wird von Flächeneffekten getroffen und belegt keinen dauerhaften Pet-Platz. Maximal ein Seelenbegleiter dieses Skills gleichzeitig; erneutes Beschwören ersetzt den bisherigen. Grund-Angriffstempo 100 Prozent wie bei Morrak; keine Übernahme von Agilität. Reichweite und Anpassung aktueller HP bei wechselndem Max-Leben bleiben offen. Der Cooldown beginnt mit der Beschwörung. Bei vorzeitigem Tod verschwindet der Begleiter; erneutes Rufen ist erst nach Ablauf des noch laufenden Beschwörungs-Cooldowns möglich. Tod startet keine zusätzliche Wartezeit. Bei voller Laufzeit von 360 Sekunden kann er nach Ablauf erneut gerufen werden. Kein Wiederbeleben auf 1 HP und keine separate Todessperre. Zusätzliche eigene Grundwerte: 500 Max-Leben, 100 P-Angriff, 0 M-Angriff, 63 P-Verteidigung und 52 M-Verteidigung. Diese Werte werden zur bisherigen Vererbung addiert. Grundfrequenz 1,5 Angriffe pro Sekunde. Bindung wirkt direkt und zusätzlich auf die Kreaturenattribute; die normale Lerngrenze des Meisters ist zu beachten. | Nicht vollständig gespeichert | Mana-Kosten: 132 bis 132 | 360 | 0.4 | 360 | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
 | 86 | Präzisionsschuss | Skill / physisch | 15 | P-Angriff +491<br>statModifier, Ziel enemy, atkSpeed, 0<br>statModifier, Ziel enemy, movementSpeed, 0<br>Ein einzelnes Ziel | P-Angriff: 491 bis 2.409<br>statModifier/atkSpeed: 0 bis -7,5 %<br>statModifier/movementSpeed: 0 bis -5 % | Mana-Kosten: 221 bis 1.089 | 71 bis 57 | 0.4 | atkSpeed: 15 bis 29 s<br>movementSpeed: 15 bis 29 s | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
-| 157 | Pfeil der Vorfahren | Selbstbuff | 10 | Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.<br>triggeredAttack, Ziel enemy, 12 | triggeredAttack/: 12 bis 120 | Mana-Kosten: 50 bis 167 | 90 | 0.1 | triggeredAttack: 12 s | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
+| 157 | Pfeil der Vorfahren | Selbstbuff | 10 | Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten.<br>triggeredAttack, Ziel enemy, 12 | triggeredAttack/: 12 bis 120 | Mana-Kosten: 50 bis 167 | 90 | 0.1 | triggeredAttack: 12 s | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
 | 156 | Waldläufer | Selbstbuff | 1 | Agility +2<br>Dexterity +3 | Agility: 2 bis 2<br>Dexterity: 3 bis 3 | Mana-Kosten: 54 bis 54 | 60 | 0.1 | 600 | Keine zusätzliche Lernvoraussetzung festgelegt; Ausführung ggf. prüfen |
 | 88 | Salve | Skill / physisch | 5 | P-Angriff +138<br>Animation 1 s (vorläufig)<br>Fläche: 4 m Radius um anvisiertes Ziel | Nicht vollständig gespeichert | Mana-Kosten: 104 bis 414 | 72 bis 64 | 0.2 | Wirkung einmalig; Animation 1 s | Levelskalierung prüfen |
 
@@ -136,29 +136,6 @@ Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.rankCosts.1 | 2 |
-| skillPointCosts.rankCosts.2 | 4 |
-| skillPointCosts.rankCosts.3 | 5 |
-| skillPointCosts.rankCosts.4 | 7 |
-| skillPointCosts.rankCosts.5 | 8 |
-| skillPointCosts.rankCosts.6 | 10 |
-| skillPointCosts.rankCosts.7 | 11 |
-| skillPointCosts.rankCosts.8 | 13 |
-| skillPointCosts.rankCosts.9 | 14 |
-| skillPointCosts.rankCosts.10 | 16 |
-| skillPointCosts.rankCosts.11 | 17 |
-| skillPointCosts.rankCosts.12 | 19 |
-| skillPointCosts.rankCosts.13 | 20 |
-| skillPointCosts.rankCosts.14 | 22 |
-| skillPointCosts.rankCosts.15 | 23 |
-| skillPointCosts.rankCosts.16 | 25 |
-| skillPointCosts.rankCosts.17 | 26 |
-| skillPointCosts.rankCosts.18 | 28 |
-| skillPointCosts.rankCosts.19 | 29 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
 | skillName_eng | Adaptation |
 | category | Human |
 | charClass[0] | Witcher |
@@ -169,6 +146,10 @@ Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 
 | charClass[5] | Hunter |
 | charClass[6] | Gladiator |
 | charClass[7] | Berserker |
+| charClass[8] | Adventurer |
+| charClass[9] | Adventure |
+| charClass[10] | Abenteuer |
+| charClass[11] | Scout |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
 | description_de | Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 Vitalität und +0,5 Willenskraft, auf Stufe 20 jeweils +10. Direkte HP- und MP-Regeneration bleiben jeweils bei +0,5 je Stufe, auf Stufe 20 jeweils +10 je zugehörigem Regenerationstick. Diese Boni werden zur Grundregeneration und anderen Boni addiert. Keine Aktivierungskosten, Castzeit oder Cooldown. |
@@ -230,6 +211,29 @@ Permanenter passiver Menschen-Grundskill mit 20 Stufen. Je gelernter Stufe +0,5 
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.rankCosts[1] | 2 |
+| skillPointCosts.rankCosts[2] | 4 |
+| skillPointCosts.rankCosts[3] | 5 |
+| skillPointCosts.rankCosts[4] | 7 |
+| skillPointCosts.rankCosts[5] | 8 |
+| skillPointCosts.rankCosts[6] | 10 |
+| skillPointCosts.rankCosts[7] | 11 |
+| skillPointCosts.rankCosts[8] | 13 |
+| skillPointCosts.rankCosts[9] | 14 |
+| skillPointCosts.rankCosts[10] | 16 |
+| skillPointCosts.rankCosts[11] | 17 |
+| skillPointCosts.rankCosts[12] | 19 |
+| skillPointCosts.rankCosts[13] | 20 |
+| skillPointCosts.rankCosts[14] | 22 |
+| skillPointCosts.rankCosts[15] | 23 |
+| skillPointCosts.rankCosts[16] | 25 |
+| skillPointCosts.rankCosts[17] | 26 |
+| skillPointCosts.rankCosts[18] | 28 |
+| skillPointCosts.rankCosts[19] | 29 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 139: Ausdauertraining
 
@@ -237,29 +241,6 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.rankCosts.1 | 2 |
-| skillPointCosts.rankCosts.2 | 4 |
-| skillPointCosts.rankCosts.3 | 5 |
-| skillPointCosts.rankCosts.4 | 7 |
-| skillPointCosts.rankCosts.5 | 8 |
-| skillPointCosts.rankCosts.6 | 10 |
-| skillPointCosts.rankCosts.7 | 11 |
-| skillPointCosts.rankCosts.8 | 13 |
-| skillPointCosts.rankCosts.9 | 14 |
-| skillPointCosts.rankCosts.10 | 16 |
-| skillPointCosts.rankCosts.11 | 17 |
-| skillPointCosts.rankCosts.12 | 19 |
-| skillPointCosts.rankCosts.13 | 20 |
-| skillPointCosts.rankCosts.14 | 22 |
-| skillPointCosts.rankCosts.15 | 23 |
-| skillPointCosts.rankCosts.16 | 25 |
-| skillPointCosts.rankCosts.17 | 26 |
-| skillPointCosts.rankCosts.18 | 28 |
-| skillPointCosts.rankCosts.19 | 29 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
 | skillName_eng | Endurance Training |
 | category | passive |
 | charClass[0] | Abenteuer |
@@ -325,6 +306,29 @@ Permanentes Ausdauertraining mit 20 Stufen für alle Klassen. Je gelerntem Skill
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.rankCosts[1] | 2 |
+| skillPointCosts.rankCosts[2] | 4 |
+| skillPointCosts.rankCosts[3] | 5 |
+| skillPointCosts.rankCosts[4] | 7 |
+| skillPointCosts.rankCosts[5] | 8 |
+| skillPointCosts.rankCosts[6] | 10 |
+| skillPointCosts.rankCosts[7] | 11 |
+| skillPointCosts.rankCosts[8] | 13 |
+| skillPointCosts.rankCosts[9] | 14 |
+| skillPointCosts.rankCosts[10] | 16 |
+| skillPointCosts.rankCosts[11] | 17 |
+| skillPointCosts.rankCosts[12] | 19 |
+| skillPointCosts.rankCosts[13] | 20 |
+| skillPointCosts.rankCosts[14] | 22 |
+| skillPointCosts.rankCosts[15] | 23 |
+| skillPointCosts.rankCosts[16] | 25 |
+| skillPointCosts.rankCosts[17] | 26 |
+| skillPointCosts.rankCosts[18] | 28 |
+| skillPointCosts.rankCosts[19] | 29 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 201: Waffentraining
 
@@ -332,32 +336,6 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.rankCosts.1 | 2 |
-| skillPointCosts.rankCosts.2 | 4 |
-| skillPointCosts.rankCosts.3 | 5 |
-| skillPointCosts.rankCosts.4 | 7 |
-| skillPointCosts.rankCosts.5 | 8 |
-| skillPointCosts.rankCosts.6 | 10 |
-| skillPointCosts.rankCosts.7 | 11 |
-| skillPointCosts.rankCosts.8 | 13 |
-| skillPointCosts.rankCosts.9 | 14 |
-| skillPointCosts.rankCosts.10 | 16 |
-| skillPointCosts.rankCosts.11 | 17 |
-| skillPointCosts.rankCosts.12 | 19 |
-| skillPointCosts.rankCosts.13 | 20 |
-| skillPointCosts.rankCosts.14 | 22 |
-| skillPointCosts.rankCosts.15 | 23 |
-| skillPointCosts.rankCosts.16 | 25 |
-| skillPointCosts.rankCosts.17 | 26 |
-| skillPointCosts.rankCosts.18 | 28 |
-| skillPointCosts.rankCosts.19 | 29 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 2 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Weapon Training |
 | category | passive |
 | charClass[0] | Abenteuer |
@@ -419,8 +397,34 @@ Permanentes allgemeines Waffentraining mit 20 Stufen für alle Klassen. Je geler
 | levelProgression.rules[1].rule.perLevel | 1 |
 | levelProgression.rules[1].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 2 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.rankCosts[1] | 2 |
+| skillPointCosts.rankCosts[2] | 4 |
+| skillPointCosts.rankCosts[3] | 5 |
+| skillPointCosts.rankCosts[4] | 7 |
+| skillPointCosts.rankCosts[5] | 8 |
+| skillPointCosts.rankCosts[6] | 10 |
+| skillPointCosts.rankCosts[7] | 11 |
+| skillPointCosts.rankCosts[8] | 13 |
+| skillPointCosts.rankCosts[9] | 14 |
+| skillPointCosts.rankCosts[10] | 16 |
+| skillPointCosts.rankCosts[11] | 17 |
+| skillPointCosts.rankCosts[12] | 19 |
+| skillPointCosts.rankCosts[13] | 20 |
+| skillPointCosts.rankCosts[14] | 22 |
+| skillPointCosts.rankCosts[15] | 23 |
+| skillPointCosts.rankCosts[16] | 25 |
+| skillPointCosts.rankCosts[17] | 26 |
+| skillPointCosts.rankCosts[18] | 28 |
+| skillPointCosts.rankCosts[19] | 29 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 134: Bindung
 
@@ -428,16 +432,6 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 6 |
-| skillPointCosts.rankCosts.0 | 6 |
-| skillPointCosts.classRankCosts.adventurer.0 | 6 |
-| skillPointCosts.classRankCosts.adventurer.1 | 7 |
-| skillPointCosts.classRankCosts.adventurer.2 | 8 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 4 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Bond |
 | category | creature |
 | charClass[0] | Abenteuer |
@@ -554,24 +548,25 @@ Die Bindung stärkt dauerhaft deine Kreatur. Auf Skilllevel 1 erhält sie jeweil
 | levelProgression.rules[3].rule.perLevel | 5 |
 | levelProgression.rules[3].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 3 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 6 |
+| skillPointCosts.rankCosts[0] | 6 |
+| skillPointCosts.classRankCosts.adventurer[0] | 6 |
+| skillPointCosts.classRankCosts.adventurer[1] | 7 |
+| skillPointCosts.classRankCosts.adventurer[2] | 8 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 135: Kontrolle
 
-Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.
+Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 4 |
-| skillPointCosts.rankCosts.0 | 4 |
-| skillPointCosts.classRankCosts.adventurer.0 | 4 |
-| skillPointCosts.classRankCosts.adventurer.1 | 5 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 4 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Control |
 | category | creature |
 | charClass[0] | Abenteuer |
@@ -601,7 +596,7 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | charClass[24] | Shadowwarrior |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
-| description_de | Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen. |
+| description_de | Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen. |
 | description_eng | Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending. |
 | dmgType (Altformat) | passive |
 | maxSkillLv | 2 |
@@ -618,95 +613,19 @@ Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzah
 | levelProgression.version | 1 |
 | levelProgression.rules | [] |
 | levelProgression.extensionNeedsDefinition[0] | companionControlSettings.maximumControlledCreaturesByLevel |
+| learningRequirements.minimumCharacterLevel | 3 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
 | companionControlSettings.maximumControlledCreaturesByLevel[0] | 1 |
 | companionControlSettings.maximumControlledCreaturesByLevel[1] | 2 |
-
-### 144: Rüstungstraining
-
-Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter Stufe +3 physische und +6 magische Verteidigung, maximal +30 P-Abwehr und +60 M-Abwehr. Keine Vitalitätsboni, Aktivierungskosten, Castzeit oder Cooldown.
-
-| Feld | Gespeicherter Wert |
-| --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.rankCosts.1 | 7 |
-| skillPointCosts.rankCosts.2 | 14 |
-| skillPointCosts.rankCosts.3 | 20 |
-| skillPointCosts.rankCosts.4 | 27 |
-| skillPointCosts.rankCosts.5 | 33 |
-| skillPointCosts.rankCosts.6 | 40 |
-| skillPointCosts.rankCosts.7 | 46 |
-| skillPointCosts.rankCosts.8 | 53 |
-| skillPointCosts.rankCosts.9 | 59 |
+| skillPointCosts.firstLevel | 4 |
+| skillPointCosts.rankCosts[0] | 4 |
+| skillPointCosts.classRankCosts.adventurer[0] | 4 |
+| skillPointCosts.classRankCosts.adventurer[1] | 5 |
 | skillPointCosts.furtherLevelsStatus | defined |
 | skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 4 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
-| skillName_eng | Armor Training |
-| category | passive |
-| charClass[0] | Abenteuer |
-| charClass[1] | Butcher |
-| charClass[2] | Destroyer |
-| charClass[3] | Gladiator |
-| charClass[4] | Berserker |
-| charClass[5] | Knight |
-| charClass[6] | Templar |
-| charClass[7] | Herbalist |
-| charClass[8] | Witcher |
-| charClass[9] | Archer |
-| charClass[10] | Hunter |
-| charClass[11] | Druide |
-| charClass[12] | Alchemist |
-| charClass[13] | Summoner |
-| charClass[14] | Soulseeker |
-| charClass[15] | Bloodmage |
-| charClass[16] | Luminet |
-| charClass[17] | Lightmage |
-| charClass[18] | Healer |
-| charClass[19] | Priest |
-| charClass[20] | Ritualist |
-| charClass[21] | Shamane |
-| charClass[22] | High Elves |
-| charClass[23] | Villian |
-| charClass[24] | Shadowwarrior |
-| currentSkillLv | 0 |
-| currentUpgradeLv | 0 |
-| description_de | Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter Stufe +3 physische und +6 magische Verteidigung, maximal +30 P-Abwehr und +60 M-Abwehr. Keine Vitalitätsboni, Aktivierungskosten, Castzeit oder Cooldown. |
-| description_eng | Permanent Armor Training with ten levels for all classes. Each learned level grants +3 physical and +6 magical defense, reaching +30 physical and +60 magical defense. No Vitality bonus, activation costs, cast time or cooldown. |
-| dmgType (Altformat) | passive |
-| maxSkillLv | 10 |
-| maxUpgradeLv | 10 |
-| nr | 144 |
-| pdef | 3 |
-| skillName_de | Rüstungstraining |
-| skillpoints | 1 |
-| mdef | 6 |
-| resourceCosts | [] |
-| statScaling.pdef.type | linear |
-| statScaling.pdef.base | 3 |
-| statScaling.pdef.perLevel | 3 |
-| statScaling.mdef.type | linear |
-| statScaling.mdef.base | 6 |
-| statScaling.mdef.perLevel | 6 |
-| levelProgression.version | 1 |
-| levelProgression.rules[0].path[0] | statScaling |
-| levelProgression.rules[0].path[1] | pdef |
-| levelProgression.rules[0].rule.kind | linear |
-| levelProgression.rules[0].rule.base | 3 |
-| levelProgression.rules[0].rule.perLevel | 3 |
-| levelProgression.rules[0].source | storedFormula |
-| levelProgression.rules[1].path[0] | statScaling |
-| levelProgression.rules[1].path[1] | mdef |
-| levelProgression.rules[1].rule.kind | linear |
-| levelProgression.rules[1].rule.base | 6 |
-| levelProgression.rules[1].rule.perLevel | 6 |
-| levelProgression.rules[1].source | storedFormula |
-| levelProgression.extensionNeedsDefinition | [] |
-| classificationVersion | 1 |
-| type | passive |
 
 ### 138: Zucht
 
@@ -714,16 +633,6 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 5 |
-| skillPointCosts.rankCosts.0 | 5 |
-| skillPointCosts.classRankCosts.adventurer.0 | 5 |
-| skillPointCosts.classRankCosts.adventurer.1 | 6 |
-| skillPointCosts.classRankCosts.adventurer.2 | 7 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 4 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Breed |
 | category | creature |
 | charClass[0] | Abenteuer |
@@ -786,8 +695,103 @@ Ermöglicht deiner Kreatur, Erfahrung zu sammeln und aufzuleveln. Sie erhält di
 | levelProgression.rules[0].rule.perLevel | 0,1 |
 | levelProgression.rules[0].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 3 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 5 |
+| skillPointCosts.rankCosts[0] | 5 |
+| skillPointCosts.classRankCosts.adventurer[0] | 5 |
+| skillPointCosts.classRankCosts.adventurer[1] | 6 |
+| skillPointCosts.classRankCosts.adventurer[2] | 7 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
+
+### 144: Rüstungstraining
+
+Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter Stufe +3 physische und +6 magische Verteidigung, maximal +30 P-Abwehr und +60 M-Abwehr. Keine Vitalitätsboni, Aktivierungskosten, Castzeit oder Cooldown.
+
+| Feld | Gespeicherter Wert |
+| --- | --- |
+| skillName_eng | Armor Training |
+| category | passive |
+| charClass[0] | Abenteuer |
+| charClass[1] | Butcher |
+| charClass[2] | Destroyer |
+| charClass[3] | Gladiator |
+| charClass[4] | Berserker |
+| charClass[5] | Knight |
+| charClass[6] | Templar |
+| charClass[7] | Herbalist |
+| charClass[8] | Witcher |
+| charClass[9] | Archer |
+| charClass[10] | Hunter |
+| charClass[11] | Druide |
+| charClass[12] | Alchemist |
+| charClass[13] | Summoner |
+| charClass[14] | Soulseeker |
+| charClass[15] | Bloodmage |
+| charClass[16] | Luminet |
+| charClass[17] | Lightmage |
+| charClass[18] | Healer |
+| charClass[19] | Priest |
+| charClass[20] | Ritualist |
+| charClass[21] | Shamane |
+| charClass[22] | High Elves |
+| charClass[23] | Villian |
+| charClass[24] | Shadowwarrior |
+| currentSkillLv | 0 |
+| currentUpgradeLv | 0 |
+| description_de | Permanentes Rüstungstraining mit zehn Stufen für alle Klassen. Je gelernter Stufe +3 physische und +6 magische Verteidigung, maximal +30 P-Abwehr und +60 M-Abwehr. Keine Vitalitätsboni, Aktivierungskosten, Castzeit oder Cooldown. |
+| description_eng | Permanent Armor Training with ten levels for all classes. Each learned level grants +3 physical and +6 magical defense, reaching +30 physical and +60 magical defense. No Vitality bonus, activation costs, cast time or cooldown. |
+| dmgType (Altformat) | passive |
+| maxSkillLv | 10 |
+| maxUpgradeLv | 10 |
+| nr | 144 |
+| pdef | 3 |
+| skillName_de | Rüstungstraining |
+| skillpoints | 1 |
+| mdef | 6 |
+| resourceCosts | [] |
+| statScaling.pdef.type | linear |
+| statScaling.pdef.base | 3 |
+| statScaling.pdef.perLevel | 3 |
+| statScaling.mdef.type | linear |
+| statScaling.mdef.base | 6 |
+| statScaling.mdef.perLevel | 6 |
+| levelProgression.version | 1 |
+| levelProgression.rules[0].path[0] | statScaling |
+| levelProgression.rules[0].path[1] | pdef |
+| levelProgression.rules[0].rule.kind | linear |
+| levelProgression.rules[0].rule.base | 3 |
+| levelProgression.rules[0].rule.perLevel | 3 |
+| levelProgression.rules[0].source | storedFormula |
+| levelProgression.rules[1].path[0] | statScaling |
+| levelProgression.rules[1].path[1] | mdef |
+| levelProgression.rules[1].rule.kind | linear |
+| levelProgression.rules[1].rule.base | 6 |
+| levelProgression.rules[1].rule.perLevel | 6 |
+| levelProgression.rules[1].source | storedFormula |
+| levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 4 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| classificationVersion | 1 |
+| type | passive |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.rankCosts[1] | 7 |
+| skillPointCosts.rankCosts[2] | 14 |
+| skillPointCosts.rankCosts[3] | 20 |
+| skillPointCosts.rankCosts[4] | 27 |
+| skillPointCosts.rankCosts[5] | 33 |
+| skillPointCosts.rankCosts[6] | 40 |
+| skillPointCosts.rankCosts[7] | 46 |
+| skillPointCosts.rankCosts[8] | 53 |
+| skillPointCosts.rankCosts[9] | 59 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 136: Beschwören
 
@@ -795,13 +799,6 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 5 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Summon |
 | category | creature |
 | cd | 5 |
@@ -857,25 +854,22 @@ Beschwört deine Kreatur nach einer Cast Time von 1 Sekunde. Kostet 5 Mana und h
 | levelProgression.rules[0].rule.rule.value | 5 |
 | levelProgression.rules[0].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
-| classificationVersion | 1 |
-| type | skill |
-
-### 133: Tamen
-
-Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.
-
-| Feld | Gespeicherter Wert |
-| --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.classRankCosts.adventurer.0 | 10 |
-| skillPointCosts.classRankCosts.adventurer.1 | 11 |
-| skillPointCosts.classRankCosts.adventurer.2 | 12 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
 | learningRequirements.minimumCharacterLevel | 5 |
 | learningRequirements.status | defined |
 | learningRequirements.furtherSkillLevelsStatus | pending |
+| classificationVersion | 1 |
+| type | skill |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
+
+### 133: Tamen
+
+Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.
+
+| Feld | Gespeicherter Wert |
+| --- | --- |
 | skillName_eng | Tame |
 | category | creature |
 | cd | 60 |
@@ -906,9 +900,9 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | charClass[24] | Shadowwarrior |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
-| description_de | Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen. |
-| description_eng | Attempts to tame a creature. Requires a taming card matching the creature variant. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, card mappings, item consumption, target distance and interruption conditions remain to be defined. |
-| dmgType | spell |
+| description_de | Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen. |
+| description_eng | Attempts to tame a creature. Requires a binding stone suitable for the creature; the exact stone mapping remains to be defined. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, binding stone mappings, item consumption, target distance and interruption conditions remain to be defined. |
+| dmgType (Altformat) | spell |
 | maxSkillLv | 3 |
 | maxUpgradeLv | 10 |
 | nr | 133 |
@@ -921,7 +915,7 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | cooldownScaling.type | linear |
 | cooldownScaling.base | 60 |
 | cooldownScaling.perLevel | -10 |
-| mana | 100 |
+| mana (Aktivierungskosten, kein Bonus) | 100 |
 | resourceCosts[0].resource | mana |
 | resourceCosts[0].reference | maxMana |
 | resourceCosts[0].unit | flat |
@@ -970,8 +964,19 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
 | levelProgression.rules[3].rule.base | 1 |
 | levelProgression.rules[3].rule.perLevel | 0,1 |
 | levelProgression.rules[3].source | storedFormula |
+| levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 5 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | skill |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.classRankCosts.adventurer[0] | 10 |
+| skillPointCosts.classRankCosts.adventurer[1] | 11 |
+| skillPointCosts.classRankCosts.adventurer[2] | 12 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 137: Zurückrufen
 
@@ -979,13 +984,6 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 1 |
-| skillPointCosts.rankCosts.0 | 1 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 5 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Recall |
 | category | creature |
 | cd | 5 |
@@ -1041,8 +1039,15 @@ Ruft deine Kreatur sofort zurück. Kostet 5 Mana und hat 5 Sekunden Cooldown. Ke
 | levelProgression.rules[0].rule.rule.value | 5 |
 | levelProgression.rules[0].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 5 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | skill |
+| skillPointCosts.firstLevel | 1 |
+| skillPointCosts.rankCosts[0] | 1 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 51: Feuerpfeil
 
@@ -1050,74 +1055,6 @@ Schießt einen brennenden Pfeil auf dein Ziel. Verursacht einmalig physischen Gr
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 5 |
-| skillPointCosts.rankCosts.0 | 5 |
-| skillPointCosts.rankCosts.1 | 6 |
-| skillPointCosts.rankCosts.2 | 7 |
-| skillPointCosts.rankCosts.3 | 8 |
-| skillPointCosts.rankCosts.4 | 9 |
-| skillPointCosts.rankCosts.5 | 10 |
-| skillPointCosts.rankCosts.6 | 11 |
-| skillPointCosts.rankCosts.7 | 12 |
-| skillPointCosts.rankCosts.8 | 13 |
-| skillPointCosts.rankCosts.9 | 14 |
-| skillPointCosts.rankCosts.10 | 16 |
-| skillPointCosts.rankCosts.11 | 17 |
-| skillPointCosts.rankCosts.12 | 18 |
-| skillPointCosts.rankCosts.13 | 19 |
-| skillPointCosts.rankCosts.14 | 20 |
-| skillPointCosts.rankCosts.15 | 21 |
-| skillPointCosts.rankCosts.16 | 22 |
-| skillPointCosts.rankCosts.17 | 23 |
-| skillPointCosts.rankCosts.18 | 24 |
-| skillPointCosts.rankCosts.19 | 25 |
-| skillPointCosts.classRankCosts.hunter.0 | 12 |
-| skillPointCosts.classRankCosts.hunter.1 | 12 |
-| skillPointCosts.classRankCosts.hunter.2 | 13 |
-| skillPointCosts.classRankCosts.hunter.3 | 13 |
-| skillPointCosts.classRankCosts.hunter.4 | 13 |
-| skillPointCosts.classRankCosts.hunter.5 | 14 |
-| skillPointCosts.classRankCosts.hunter.6 | 14 |
-| skillPointCosts.classRankCosts.hunter.7 | 14 |
-| skillPointCosts.classRankCosts.hunter.8 | 15 |
-| skillPointCosts.classRankCosts.hunter.9 | 15 |
-| skillPointCosts.classRankCosts.hunter.10 | 15 |
-| skillPointCosts.classRankCosts.hunter.11 | 15 |
-| skillPointCosts.classRankCosts.hunter.12 | 16 |
-| skillPointCosts.classRankCosts.hunter.13 | 16 |
-| skillPointCosts.classRankCosts.hunter.14 | 16 |
-| skillPointCosts.classRankCosts.hunter.15 | 17 |
-| skillPointCosts.classRankCosts.hunter.16 | 17 |
-| skillPointCosts.classRankCosts.hunter.17 | 17 |
-| skillPointCosts.classRankCosts.hunter.18 | 18 |
-| skillPointCosts.classRankCosts.hunter.19 | 18 |
-| skillPointCosts.classRankCosts.summoner.0 | 12 |
-| skillPointCosts.classRankCosts.summoner.1 | 12 |
-| skillPointCosts.classRankCosts.summoner.2 | 13 |
-| skillPointCosts.classRankCosts.summoner.3 | 13 |
-| skillPointCosts.classRankCosts.summoner.4 | 13 |
-| skillPointCosts.classRankCosts.summoner.5 | 14 |
-| skillPointCosts.classRankCosts.summoner.6 | 14 |
-| skillPointCosts.classRankCosts.summoner.7 | 14 |
-| skillPointCosts.classRankCosts.summoner.8 | 15 |
-| skillPointCosts.classRankCosts.summoner.9 | 15 |
-| skillPointCosts.classRankCosts.summoner.10 | 15 |
-| skillPointCosts.classRankCosts.summoner.11 | 15 |
-| skillPointCosts.classRankCosts.summoner.12 | 16 |
-| skillPointCosts.classRankCosts.summoner.13 | 16 |
-| skillPointCosts.classRankCosts.summoner.14 | 16 |
-| skillPointCosts.classRankCosts.summoner.15 | 17 |
-| skillPointCosts.classRankCosts.summoner.16 | 17 |
-| skillPointCosts.classRankCosts.summoner.17 | 17 |
-| skillPointCosts.classRankCosts.summoner.18 | 18 |
-| skillPointCosts.classRankCosts.summoner.19 | 18 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
-| learningRequirements.classOverrides.hunter | 6 |
-| learningRequirements.classOverrides.summoner | 6 |
-| learningRequirements.minimumCharacterLevel | 6 |
 | skillName_eng | Fire Arrow |
 | category | active |
 | cd | 23 |
@@ -1206,6 +1143,73 @@ Schießt einen brennenden Pfeil auf dein Ziel. Verursacht einmalig physischen Gr
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| learningRequirements.classOverrides.hunter | 6 |
+| learningRequirements.classOverrides.summoner | 6 |
+| skillPointCosts.firstLevel | 5 |
+| skillPointCosts.rankCosts[0] | 5 |
+| skillPointCosts.rankCosts[1] | 6 |
+| skillPointCosts.rankCosts[2] | 7 |
+| skillPointCosts.rankCosts[3] | 8 |
+| skillPointCosts.rankCosts[4] | 9 |
+| skillPointCosts.rankCosts[5] | 10 |
+| skillPointCosts.rankCosts[6] | 11 |
+| skillPointCosts.rankCosts[7] | 12 |
+| skillPointCosts.rankCosts[8] | 13 |
+| skillPointCosts.rankCosts[9] | 14 |
+| skillPointCosts.rankCosts[10] | 16 |
+| skillPointCosts.rankCosts[11] | 17 |
+| skillPointCosts.rankCosts[12] | 18 |
+| skillPointCosts.rankCosts[13] | 19 |
+| skillPointCosts.rankCosts[14] | 20 |
+| skillPointCosts.rankCosts[15] | 21 |
+| skillPointCosts.rankCosts[16] | 22 |
+| skillPointCosts.rankCosts[17] | 23 |
+| skillPointCosts.rankCosts[18] | 24 |
+| skillPointCosts.rankCosts[19] | 25 |
+| skillPointCosts.classRankCosts.hunter[0] | 12 |
+| skillPointCosts.classRankCosts.hunter[1] | 12 |
+| skillPointCosts.classRankCosts.hunter[2] | 13 |
+| skillPointCosts.classRankCosts.hunter[3] | 13 |
+| skillPointCosts.classRankCosts.hunter[4] | 13 |
+| skillPointCosts.classRankCosts.hunter[5] | 14 |
+| skillPointCosts.classRankCosts.hunter[6] | 14 |
+| skillPointCosts.classRankCosts.hunter[7] | 14 |
+| skillPointCosts.classRankCosts.hunter[8] | 15 |
+| skillPointCosts.classRankCosts.hunter[9] | 15 |
+| skillPointCosts.classRankCosts.hunter[10] | 15 |
+| skillPointCosts.classRankCosts.hunter[11] | 15 |
+| skillPointCosts.classRankCosts.hunter[12] | 16 |
+| skillPointCosts.classRankCosts.hunter[13] | 16 |
+| skillPointCosts.classRankCosts.hunter[14] | 16 |
+| skillPointCosts.classRankCosts.hunter[15] | 17 |
+| skillPointCosts.classRankCosts.hunter[16] | 17 |
+| skillPointCosts.classRankCosts.hunter[17] | 17 |
+| skillPointCosts.classRankCosts.hunter[18] | 18 |
+| skillPointCosts.classRankCosts.hunter[19] | 18 |
+| skillPointCosts.classRankCosts.summoner[0] | 12 |
+| skillPointCosts.classRankCosts.summoner[1] | 12 |
+| skillPointCosts.classRankCosts.summoner[2] | 13 |
+| skillPointCosts.classRankCosts.summoner[3] | 13 |
+| skillPointCosts.classRankCosts.summoner[4] | 13 |
+| skillPointCosts.classRankCosts.summoner[5] | 14 |
+| skillPointCosts.classRankCosts.summoner[6] | 14 |
+| skillPointCosts.classRankCosts.summoner[7] | 14 |
+| skillPointCosts.classRankCosts.summoner[8] | 15 |
+| skillPointCosts.classRankCosts.summoner[9] | 15 |
+| skillPointCosts.classRankCosts.summoner[10] | 15 |
+| skillPointCosts.classRankCosts.summoner[11] | 15 |
+| skillPointCosts.classRankCosts.summoner[12] | 16 |
+| skillPointCosts.classRankCosts.summoner[13] | 16 |
+| skillPointCosts.classRankCosts.summoner[14] | 16 |
+| skillPointCosts.classRankCosts.summoner[15] | 17 |
+| skillPointCosts.classRankCosts.summoner[16] | 17 |
+| skillPointCosts.classRankCosts.summoner[17] | 17 |
+| skillPointCosts.classRankCosts.summoner[18] | 18 |
+| skillPointCosts.classRankCosts.summoner[19] | 18 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 14: Ausweichrolle
 
@@ -1213,14 +1217,6 @@ Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner ma
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 130 |
-| skillPointCosts.rankCosts.0 | 130 |
-| skillPointCosts.rankCosts.1 | 170 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 8 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Dodge Roll |
 | category | active |
 | cd | 4 |
@@ -1284,7 +1280,15 @@ Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner ma
 | classificationVersion | 1 |
 | effectKind | movement |
 | target | self |
-| type | buff |
+| type | movement |
+| learningRequirements.minimumCharacterLevel | 8 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 130 |
+| skillPointCosts.rankCosts[0] | 130 |
+| skillPointCosts.rankCosts[1] | 170 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 25: Doppelsprung
 
@@ -1292,22 +1296,6 @@ Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreic
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 8 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Double Jump |
 | category | active |
 | cd | 8 |
@@ -1390,7 +1378,23 @@ Ein zusätzlicher Sprung lässt dich höher springen und erhöhte Stellen erreic
 | classificationVersion | 1 |
 | effectKind | movement |
 | target | self |
-| type | buff |
+| type | movement |
+| learningRequirements.minimumCharacterLevel | 8 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 43: Erweiterung der Sinne
 
@@ -1398,22 +1402,6 @@ Permanenter passiver Bonus mit zehn Stufen. Je gelernter Stufe +1 Agilität, +1 
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 12 |
-| skillPointCosts.rankCosts.0 | 12 |
-| skillPointCosts.rankCosts.1 | 16 |
-| skillPointCosts.rankCosts.2 | 20 |
-| skillPointCosts.rankCosts.3 | 24 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 36 |
-| skillPointCosts.rankCosts.7 | 40 |
-| skillPointCosts.rankCosts.8 | 44 |
-| skillPointCosts.rankCosts.9 | 48 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 9 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Expansion of the Senses |
 | category | passive |
 | charClass[0] | Archer |
@@ -1474,9 +1462,25 @@ Permanenter passiver Bonus mit zehn Stufen. Je gelernter Stufe +1 Agilität, +1 
 | levelProgression.rules[3].rule.perLevel | 0,5 |
 | levelProgression.rules[3].source | storedFormula |
 | levelProgression.extensionNeedsDefinition | [] |
+| learningRequirements.minimumCharacterLevel | 9 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
 | wis | 0,5 |
+| skillPointCosts.firstLevel | 12 |
+| skillPointCosts.rankCosts[0] | 12 |
+| skillPointCosts.rankCosts[1] | 16 |
+| skillPointCosts.rankCosts[2] | 20 |
+| skillPointCosts.rankCosts[3] | 24 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 36 |
+| skillPointCosts.rankCosts[7] | 40 |
+| skillPointCosts.rankCosts[8] | 44 |
+| skillPointCosts.rankCosts[9] | 48 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 142: Ausweichtraining
 
@@ -1484,19 +1488,6 @@ Permanentes passives Ausweichtraining. Gewährt 1 Agilität und 0,5 Geschicklich
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
 | skillName_eng | Dodge Training |
 | agi | 1 |
 | category | passive |
@@ -1541,6 +1532,19 @@ Permanentes passives Ausweichtraining. Gewährt 1 Agilität und 0,5 Geschicklich
 | learningRequirements.furtherSkillLevelsStatus | pending |
 | classificationVersion | 1 |
 | type | passive |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 63: Kettenschuss
 
@@ -1548,17 +1552,6 @@ Ein Pfeil verbindet dich über ein Seil oder Energieband mit dem Ziel. Auf Stufe
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 30 |
-| skillPointCosts.rankCosts.0 | 30 |
-| skillPointCosts.rankCosts.1 | 45 |
-| skillPointCosts.rankCosts.2 | 60 |
-| skillPointCosts.rankCosts.3 | 75 |
-| skillPointCosts.rankCosts.4 | 90 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 12 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Chain Shot |
 | category | active |
 | cd | 60 |
@@ -1669,6 +1662,17 @@ Ein Pfeil verbindet dich über ein Seil oder Energieband mit dem Ziel. Auf Stufe
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 12 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 30 |
+| skillPointCosts.rankCosts[0] | 30 |
+| skillPointCosts.rankCosts[1] | 45 |
+| skillPointCosts.rankCosts[2] | 60 |
+| skillPointCosts.rankCosts[3] | 75 |
+| skillPointCosts.rankCosts[4] | 90 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 18: Bogenschießtraining
 
@@ -1676,22 +1680,6 @@ Permanentes Bogenschießtraining mit zehn Stufen. Auf Stufe 1 +2 Geschicklichkei
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 15 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Bow Training |
 | category | passive |
 | charClass[0] | Archer |
@@ -1721,6 +1709,22 @@ Permanentes Bogenschießtraining mit zehn Stufen. Auf Stufe 1 +2 Geschicklichkei
 | levelProgression.extensionNeedsDefinition | [] |
 | classificationVersion | 1 |
 | type | passive |
+| learningRequirements.minimumCharacterLevel | 15 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 53: Gebundener Schuss
 
@@ -1728,22 +1732,6 @@ Dein Charakter hüpft zunächst nach links und schießt einen Seilpfeil über de
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 17 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Bound Shot |
 | category | active |
 | cd | 17 |
@@ -1827,6 +1815,22 @@ Dein Charakter hüpft zunächst nach links und schießt einen Seilpfeil über de
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 17 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 153: Treffsicherheit
 
@@ -1834,22 +1838,6 @@ Eigenbuff für 600 Sekunden. Gewährt 1,2 Geschicklichkeit je Skillstufe bis 12 
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 20 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Accuracy |
 | category | active |
 | cd | 60 |
@@ -1924,6 +1912,22 @@ Eigenbuff für 600 Sekunden. Gewährt 1,2 Geschicklichkeit je Skillstufe bis 12 
 | classificationVersion | 1 |
 | target | self |
 | type | selfBuff |
+| learningRequirements.minimumCharacterLevel | 20 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 97: Schockschuss
 
@@ -1931,22 +1935,6 @@ Schießt einen Pfeil auf deinen Gegner. Physischer Skill-Grundschaden 236, plus 
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 21 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Shock Shot |
 | category | active |
 | cd | 49 |
@@ -2026,6 +2014,22 @@ Schießt einen Pfeil auf deinen Gegner. Physischer Skill-Grundschaden 236, plus 
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 21 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 37: Entzugspfeil
 
@@ -2033,22 +2037,6 @@ Verursacht einmalig physischen Schaden und heilt dich um einen festen Lebensbetr
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 22 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Draining Arrow |
 | category | active |
 | cd | 54 |
@@ -2115,6 +2103,22 @@ Verursacht einmalig physischen Schaden und heilt dich um einen festen Lebensbetr
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 22 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 152: Giftpfeil
 
@@ -2122,22 +2126,6 @@ Eigenbuff mit zehn Skillstufen für 600 Sekunden. Jeder eigene erfolgreich treff
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 23 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Poison Arrow |
 | category | active |
 | cd | 60 |
@@ -2230,6 +2218,22 @@ Eigenbuff mit zehn Skillstufen für 600 Sekunden. Jeder eigene erfolgreich treff
 | classificationVersion | 1 |
 | target | self |
 | type | selfBuff |
+| learningRequirements.minimumCharacterLevel | 23 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 122: Voll Durchziehen
 
@@ -2237,22 +2241,6 @@ Erhöht dauerhaft die Durchschlagskraft deiner Pfeile. Je gelerntem Skilllevel e
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 27 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Full Draw |
 | category | passive |
 | charClass[0] | Archer |
@@ -2310,6 +2298,22 @@ Erhöht dauerhaft die Durchschlagskraft deiner Pfeile. Je gelerntem Skilllevel e
 | levelProgression.extensionNeedsDefinition | [] |
 | classificationVersion | 1 |
 | type | passive |
+| learningRequirements.minimumCharacterLevel | 27 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 154: Auge des Falken
 
@@ -2317,22 +2321,6 @@ Eigenbuff für 600 Sekunden. Gewährt 1 P-Angriff je Skillstufe, maximal 10. Gen
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 30 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Hawk Eye |
 | category | active |
 | cd | 60 |
@@ -2440,6 +2428,22 @@ Eigenbuff für 600 Sekunden. Gewährt 1 P-Angriff je Skillstufe, maximal 10. Gen
 | classificationVersion | 1 |
 | target | self |
 | type | selfBuff |
+| learningRequirements.minimumCharacterLevel | 30 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 10: Auf der Jagd
 
@@ -2447,17 +2451,6 @@ Dauerhafter Attributanteil: je gelernter Stufe +1,6 Geschick, +0,2 Agilität; au
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 30 |
-| skillPointCosts.rankCosts.0 | 30 |
-| skillPointCosts.rankCosts.1 | 45 |
-| skillPointCosts.rankCosts.2 | 60 |
-| skillPointCosts.rankCosts.3 | 75 |
-| skillPointCosts.rankCosts.4 | 90 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 33 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | On the Hunt |
 | agi | 0,2 |
 | category | passive |
@@ -2497,6 +2490,17 @@ Dauerhafter Attributanteil: je gelernter Stufe +1,6 Geschick, +0,2 Agilität; au
 | levelProgression.extensionNeedsDefinition | [] |
 | classificationVersion | 1 |
 | type | passive |
+| learningRequirements.minimumCharacterLevel | 33 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 30 |
+| skillPointCosts.rankCosts[0] | 30 |
+| skillPointCosts.rankCosts[1] | 45 |
+| skillPointCosts.rankCosts[2] | 60 |
+| skillPointCosts.rankCosts[3] | 75 |
+| skillPointCosts.rankCosts[4] | 90 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 150: Macht des Begleiters
 
@@ -2504,22 +2508,6 @@ Verstärkt ausschließlich Gruppenbegleiter, keine Spieler. Je Stufe +2 Geschick
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 10 |
-| skillPointCosts.rankCosts.0 | 10 |
-| skillPointCosts.rankCosts.1 | 14 |
-| skillPointCosts.rankCosts.2 | 19 |
-| skillPointCosts.rankCosts.3 | 23 |
-| skillPointCosts.rankCosts.4 | 28 |
-| skillPointCosts.rankCosts.5 | 32 |
-| skillPointCosts.rankCosts.6 | 37 |
-| skillPointCosts.rankCosts.7 | 41 |
-| skillPointCosts.rankCosts.8 | 46 |
-| skillPointCosts.rankCosts.9 | 50 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 37 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Power of the Pet |
 | category | active |
 | cd | 60 |
@@ -2596,6 +2584,22 @@ Verstärkt ausschließlich Gruppenbegleiter, keine Spieler. Je Stufe +2 Geschick
 | statBonusUnits.dex | flat |
 | statBonusUnits.vita | flat |
 | statBonusUnits.wis | flat |
+| learningRequirements.minimumCharacterLevel | 37 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 10 |
+| skillPointCosts.rankCosts[0] | 10 |
+| skillPointCosts.rankCosts[1] | 14 |
+| skillPointCosts.rankCosts[2] | 19 |
+| skillPointCosts.rankCosts[3] | 23 |
+| skillPointCosts.rankCosts[4] | 28 |
+| skillPointCosts.rankCosts[5] | 32 |
+| skillPointCosts.rankCosts[6] | 37 |
+| skillPointCosts.rankCosts[7] | 41 |
+| skillPointCosts.rankCosts[8] | 46 |
+| skillPointCosts.rankCosts[9] | 50 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 121: Verstärkter Pfeil
 
@@ -2603,32 +2607,6 @@ Verstärke deinen Pfeil und füge einem Gegner einmalig physischen Schaden zu. S
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 5 |
-| skillPointCosts.rankCosts.0 | 5 |
-| skillPointCosts.rankCosts.1 | 6 |
-| skillPointCosts.rankCosts.2 | 7 |
-| skillPointCosts.rankCosts.3 | 8 |
-| skillPointCosts.rankCosts.4 | 9 |
-| skillPointCosts.rankCosts.5 | 10 |
-| skillPointCosts.rankCosts.6 | 11 |
-| skillPointCosts.rankCosts.7 | 12 |
-| skillPointCosts.rankCosts.8 | 13 |
-| skillPointCosts.rankCosts.9 | 14 |
-| skillPointCosts.rankCosts.10 | 16 |
-| skillPointCosts.rankCosts.11 | 17 |
-| skillPointCosts.rankCosts.12 | 18 |
-| skillPointCosts.rankCosts.13 | 19 |
-| skillPointCosts.rankCosts.14 | 20 |
-| skillPointCosts.rankCosts.15 | 21 |
-| skillPointCosts.rankCosts.16 | 22 |
-| skillPointCosts.rankCosts.17 | 23 |
-| skillPointCosts.rankCosts.18 | 24 |
-| skillPointCosts.rankCosts.19 | 25 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 37 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Enhanced Arrow |
 | category | active |
 | charClass[0] | Archer |
@@ -2691,6 +2669,32 @@ Verstärke deinen Pfeil und füge einem Gegner einmalig physischen Schaden zu. S
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 37 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 5 |
+| skillPointCosts.rankCosts[0] | 5 |
+| skillPointCosts.rankCosts[1] | 6 |
+| skillPointCosts.rankCosts[2] | 7 |
+| skillPointCosts.rankCosts[3] | 8 |
+| skillPointCosts.rankCosts[4] | 9 |
+| skillPointCosts.rankCosts[5] | 10 |
+| skillPointCosts.rankCosts[6] | 11 |
+| skillPointCosts.rankCosts[7] | 12 |
+| skillPointCosts.rankCosts[8] | 13 |
+| skillPointCosts.rankCosts[9] | 14 |
+| skillPointCosts.rankCosts[10] | 16 |
+| skillPointCosts.rankCosts[11] | 17 |
+| skillPointCosts.rankCosts[12] | 18 |
+| skillPointCosts.rankCosts[13] | 19 |
+| skillPointCosts.rankCosts[14] | 20 |
+| skillPointCosts.rankCosts[15] | 21 |
+| skillPointCosts.rankCosts[16] | 22 |
+| skillPointCosts.rankCosts[17] | 23 |
+| skillPointCosts.rankCosts[18] | 24 |
+| skillPointCosts.rankCosts[19] | 25 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 226: Seelenbegleiter
 
@@ -2698,13 +2702,6 @@ Beschwört einen Seelenbegleiter für maximal 360 Sekunden (6 Minuten), sofern e
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 300 |
-| skillPointCosts.rankCosts.0 | 300 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 42 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Spirit Animal |
 | category | active |
 | cd | 360 |
@@ -2769,6 +2766,13 @@ Beschwört einen Seelenbegleiter für maximal 360 Sekunden (6 Minuten), sofern e
 | levelProgression.extensionNeedsDefinition | [] |
 | classificationVersion | 1 |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 42 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 300 |
+| skillPointCosts.rankCosts[0] | 300 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 86: Präzisionsschuss
 
@@ -2776,27 +2780,6 @@ Ein gezielter Schuss, der garantiert kritisch trifft. Physischer Skill-Grundscha
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 8 |
-| skillPointCosts.rankCosts.0 | 8 |
-| skillPointCosts.rankCosts.1 | 11 |
-| skillPointCosts.rankCosts.2 | 13 |
-| skillPointCosts.rankCosts.3 | 16 |
-| skillPointCosts.rankCosts.4 | 19 |
-| skillPointCosts.rankCosts.5 | 21 |
-| skillPointCosts.rankCosts.6 | 24 |
-| skillPointCosts.rankCosts.7 | 27 |
-| skillPointCosts.rankCosts.8 | 29 |
-| skillPointCosts.rankCosts.9 | 32 |
-| skillPointCosts.rankCosts.10 | 35 |
-| skillPointCosts.rankCosts.11 | 37 |
-| skillPointCosts.rankCosts.12 | 40 |
-| skillPointCosts.rankCosts.13 | 43 |
-| skillPointCosts.rankCosts.14 | 45 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 55 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Precision Shot |
 | category | active |
 | cd | 71 |
@@ -2928,29 +2911,34 @@ Ein gezielter Schuss, der garantiert kritisch trifft. Physischer Skill-Grundscha
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 55 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 8 |
+| skillPointCosts.rankCosts[0] | 8 |
+| skillPointCosts.rankCosts[1] | 11 |
+| skillPointCosts.rankCosts[2] | 13 |
+| skillPointCosts.rankCosts[3] | 16 |
+| skillPointCosts.rankCosts[4] | 19 |
+| skillPointCosts.rankCosts[5] | 21 |
+| skillPointCosts.rankCosts[6] | 24 |
+| skillPointCosts.rankCosts[7] | 27 |
+| skillPointCosts.rankCosts[8] | 29 |
+| skillPointCosts.rankCosts[9] | 32 |
+| skillPointCosts.rankCosts[10] | 35 |
+| skillPointCosts.rankCosts[11] | 37 |
+| skillPointCosts.rankCosts[12] | 40 |
+| skillPointCosts.rankCosts[13] | 43 |
+| skillPointCosts.rankCosts[14] | 45 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 157: Pfeil der Vorfahren
 
-Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
+Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten.
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 13 |
-| skillPointCosts.rankCosts.0 | 13 |
-| skillPointCosts.rankCosts.1 | 19 |
-| skillPointCosts.rankCosts.2 | 25 |
-| skillPointCosts.rankCosts.3 | 31 |
-| skillPointCosts.rankCosts.4 | 37 |
-| skillPointCosts.rankCosts.5 | 43 |
-| skillPointCosts.rankCosts.6 | 49 |
-| skillPointCosts.rankCosts.7 | 55 |
-| skillPointCosts.rankCosts.8 | 61 |
-| skillPointCosts.rankCosts.9 | 67 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 60 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Ancestor's Arrow |
 | category | active |
 | cd | 90 |
@@ -2958,8 +2946,8 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
 | charClass[1] | Hunter |
 | currentSkillLv | 0 |
 | currentUpgradeLv | 0 |
-| description_de | Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet. |
-| description_eng | Self buff lasting 12 seconds, bound to the enemy targeted on activation. Each successful own basic attack against that enemy triggers three additional ancestral arrows at the same target. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 36 to 360 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Separate hit/critical rules and behavior on target death remain pending. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. Ongoing Mana drain is calculated separately. |
+| description_de | Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. |
+| description_eng | Self buff lasting 12 seconds, usable without selecting an enemy. Each successful own basic attack triggers two additional ancestral arrows at the enemy just hit. Ancestors follow your target changes, including after an enemy dies. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 24 to 240 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Additional arrows use ordinary physical hit, block and critical calculations. Arrows already in flight retain their target. Switching targets does not refresh the buff duration or cooldown. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. |
 | dmgType (Altformat) | selfbuff |
 | dur | 12 |
 | maxSkillLv | 10 |
@@ -2968,7 +2956,7 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
 | skillName_de | Pfeil der Vorfahren |
 | skillpoints | 1 |
 | castTimeSeconds | 0,1 |
-| effects[0].key | ancestor-three-arrows |
+| effects[0].key | ancestor-two-arrows |
 | effects[0].type | triggeredAttack |
 | effects[0].target | enemy |
 | effects[0].value | 12 |
@@ -2978,8 +2966,8 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
 | effects[0].valueScaling.perLevel | 12 |
 | effects[0].durationSeconds | 12 |
 | effects[0].applicationTrigger | ownBasicAttackHit |
-| effects[0].additionalProjectileCount | 3 |
-| effects[0].requiresOriginalTarget | true |
+| effects[0].additionalProjectileCount | 2 |
+| effects[0].requiresOriginalTarget | false |
 | effects[0].affectsOnlyTriggerTarget | true |
 | effects[0].excludesTriggeredAttacks | true |
 | effects[0].excludeCompanionAttacks | true |
@@ -3022,6 +3010,27 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
 | classificationVersion | 1 |
 | target | self |
 | type | selfBuff |
+| learningRequirements.minimumCharacterLevel | 60 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 13 |
+| skillPointCosts.rankCosts[0] | 13 |
+| skillPointCosts.rankCosts[1] | 19 |
+| skillPointCosts.rankCosts[2] | 25 |
+| skillPointCosts.rankCosts[3] | 31 |
+| skillPointCosts.rankCosts[4] | 37 |
+| skillPointCosts.rankCosts[5] | 43 |
+| skillPointCosts.rankCosts[6] | 49 |
+| skillPointCosts.rankCosts[7] | 55 |
+| skillPointCosts.rankCosts[8] | 61 |
+| skillPointCosts.rankCosts[9] | 67 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
+| astralVisualSettings.projectionCount | 2 |
+| astralVisualSettings.placement | behindCasterLeftAndRight |
+| astralVisualSettings.scale | 1,12 |
+| astralVisualSettings.style | translucentAstralPrototype |
+| astralVisualSettings.projectilesEmbed | false |
 
 ### 156: Waldläufer
 
@@ -3029,13 +3038,6 @@ Eigenbuff mit einer einzigen Skillstufe für 600 Sekunden. Gewährt +2 Agilität
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 400 |
-| skillPointCosts.rankCosts.0 | 400 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 60 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Ranger |
 | agi | 2 |
 | category | active |
@@ -3102,6 +3104,13 @@ Eigenbuff mit einer einzigen Skillstufe für 600 Sekunden. Gewährt +2 Agilität
 | classificationVersion | 1 |
 | target | self |
 | type | selfBuff |
+| learningRequirements.minimumCharacterLevel | 60 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 400 |
+| skillPointCosts.rankCosts[0] | 400 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ### 88: Salve
 
@@ -3109,17 +3118,6 @@ Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: 
 
 | Feld | Gespeicherter Wert |
 | --- | --- |
-| skillPointCosts.firstLevel | 40 |
-| skillPointCosts.rankCosts.0 | 40 |
-| skillPointCosts.rankCosts.1 | 60 |
-| skillPointCosts.rankCosts.2 | 80 |
-| skillPointCosts.rankCosts.3 | 100 |
-| skillPointCosts.rankCosts.4 | 120 |
-| skillPointCosts.furtherLevelsStatus | defined |
-| skillPointCosts.version | 2 |
-| learningRequirements.minimumCharacterLevel | 65 |
-| learningRequirements.status | defined |
-| learningRequirements.furtherSkillLevelsStatus | pending |
 | skillName_eng | Salve |
 | category | active |
 | charClass[0] | Archer |
@@ -3149,8 +3147,10 @@ Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: 
 | attackExecution.projectileWavesByLevel[4].counts[2] | 3 |
 | attackExecution.damageValueScope | perHit |
 | attackExecution.timingStatus | pending |
-| attackExecution.projectileTargetDistributionStatus | pending |
+| attackExecution.projectileTargetDistributionStatus | defined |
 | attackExecution.canRepeatTarget | true |
+| attackExecution.areaRadiusMeters | 4 |
+| attackExecution.targetDistribution | roundRobinBeforeRepeating |
 | castTimeSeconds | 0,2 |
 | hasLingeringDamage | false |
 | attackArea.shape | circle |
@@ -3199,6 +3199,17 @@ Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: 
 | classificationVersion | 1 |
 | damageType | physical |
 | type | skill |
+| learningRequirements.minimumCharacterLevel | 65 |
+| learningRequirements.status | defined |
+| learningRequirements.furtherSkillLevelsStatus | pending |
+| skillPointCosts.firstLevel | 40 |
+| skillPointCosts.rankCosts[0] | 40 |
+| skillPointCosts.rankCosts[1] | 60 |
+| skillPointCosts.rankCosts[2] | 80 |
+| skillPointCosts.rankCosts[3] | 100 |
+| skillPointCosts.rankCosts[4] | 120 |
+| skillPointCosts.furtherLevelsStatus | defined |
+| skillPointCosts.version | 2 |
 
 ## Gemeinsame Blöcke
 
@@ -3207,44 +3218,3 @@ Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: 
 ## Reihenfolge
 
 Diese Klassenrunde beginnt jetzt. Bereits bestätigte gemeinsame Skills sind mit aktuellen Werten enthalten. Klassenspezifische Wirkungen, Kosten und Skalierungen werden noch geprüft.
-
-<!-- full-skill-point-costs:start -->
-## Skillpunktkosten je Stufe
-
-Aktuell vollständig gespeichert: **8227 SP** für alle 32 Skills einschließlich günstiger Taming-Sonderkosten. Weitere Charakterlevel für einzelne Ausbaustufen sind davon getrennt und noch zu verteilen. Alte Pauschalsummen in historischen Prüfabschnitten gelten nicht für diese Preise.
-
-| Nr | Skill | SP je Skillstufe | Gesamt-SP |
-| ---: | --- | --- | ---: |
-| 5 | Adaption | 1 / 2 / 4 / 5 / 7 / 8 / 10 / 11 / 13 / 14 / 16 / 17 / 19 / 20 / 22 / 23 / 25 / 26 / 28 / 29 | 300 |
-| 10 | Auf der Jagd | 30 / 45 / 60 / 75 / 90 | 300 |
-| 14 | Ausweichrolle | 130 / 170 | 300 |
-| 18 | Bogenschießtraining | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 25 | Doppelsprung | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 37 | Entzugspfeil | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 43 | Erweiterung der Sinne | 12 / 16 / 20 / 24 / 28 / 32 / 36 / 40 / 44 / 48 | 300 |
-| 51 | Feuerpfeil | 12 / 12 / 13 / 13 / 13 / 14 / 14 / 14 / 15 / 15 / 15 / 15 / 16 / 16 / 16 / 17 / 17 / 17 / 18 / 18 | 300 |
-| 53 | Gebundener Schuss | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 63 | Kettenschuss | 30 / 45 / 60 / 75 / 90 | 300 |
-| 86 | Präzisionsschuss | 8 / 11 / 13 / 16 / 19 / 21 / 24 / 27 / 29 / 32 / 35 / 37 / 40 / 43 / 45 | 400 |
-| 88 | Salve | 40 / 60 / 80 / 100 / 120 | 400 |
-| 97 | Schockschuss | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 121 | Verstärkter Pfeil | 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 17 / 18 / 19 / 20 / 21 / 22 / 23 / 24 / 25 | 300 |
-| 122 | Voll Durchziehen | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 133 | Tamen | 10 | 10 |
-| 134 | Bindung | 6 | 6 |
-| 135 | Kontrolle | 4 | 4 |
-| 136 | Beschwören | 1 | 1 |
-| 137 | Zurückrufen | 1 | 1 |
-| 138 | Zucht | 5 | 5 |
-| 139 | Ausdauertraining | 1 / 2 / 4 / 5 / 7 / 8 / 10 / 11 / 13 / 14 / 16 / 17 / 19 / 20 / 22 / 23 / 25 / 26 / 28 / 29 | 300 |
-| 142 | Ausweichtraining | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 144 | Rüstungstraining | 1 / 7 / 14 / 20 / 27 / 33 / 40 / 46 / 53 / 59 | 300 |
-| 150 | Macht des Begleiters | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 152 | Giftpfeil | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 153 | Treffsicherheit | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 154 | Auge des Falken | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
-| 156 | Waldläufer | 400 | 400 |
-| 157 | Pfeil der Vorfahren | 13 / 19 / 25 / 31 / 37 / 43 / 49 / 55 / 61 / 67 | 400 |
-| 201 | Waffentraining | 1 / 2 / 4 / 5 / 7 / 8 / 10 / 11 / 13 / 14 / 16 / 17 / 19 / 20 / 22 / 23 / 25 / 26 / 28 / 29 | 300 |
-| 226 | Seelenbegleiter | 300 | 300 |
-<!-- full-skill-point-costs:end -->

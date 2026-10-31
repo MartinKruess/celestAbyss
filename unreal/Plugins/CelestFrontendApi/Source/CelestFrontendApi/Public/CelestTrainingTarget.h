@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "CelestCreature.h"
+#include "CelestDpsMeter.h"
 #include "CelestTrainingTarget.generated.h"
 
 DECLARE_MULTICAST_DELEGATE(FCelestTrainingTargetChanged);
@@ -29,9 +30,12 @@ public:
     // Opt-in development fixture. Called after spawn only for training target 2.
     void ConfigureProjectileMovementTest(bool bSideStep=false);
     void OnProjectileLaunchedFrom(const FVector& ShooterLocation);
+    void ConfigureDpsTarget();
+    UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bDpsTarget=false;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) FCelestTrainingHits Hits;
     static constexpr double MaximumHealth=1000;
 private:
+    TMap<TWeakObjectPtr<class ACelestPlayerController>,FCelestDpsMeter> PlayerMeters;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileMovementTest=false;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileSideStep=false;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) uint8 MovementTestStage=0; // off, ready, away, wait, return

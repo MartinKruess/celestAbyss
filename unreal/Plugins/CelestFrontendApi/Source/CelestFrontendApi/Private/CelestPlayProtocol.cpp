@@ -8,6 +8,40 @@
 
 namespace
 {
+    bool ArrowEffects(const TSharedPtr<FJsonObject>& Rank,FCelestArrowEffects& Out)
+    {
+        if(!Rank->HasField(TEXT("arrowEffects")))return true;
+        const TSharedPtr<FJsonObject>* E;if(!Rank->TryGetObjectField(TEXT("arrowEffects"),E)||!(*E)->TryGetBoolField(TEXT("guaranteedCritical"),Out.bGuaranteedCritical))return false;
+        struct FField{const TCHAR* Key;double* Value;};
+        const FField Fields[]={{TEXT("heal"),&Out.Heal},{TEXT("stunChance"),&Out.StunChance},{TEXT("stunSeconds"),&Out.StunSeconds},
+            {TEXT("attackSlowFraction"),&Out.AttackSlowFraction},{TEXT("movementSlowFraction"),&Out.MovementSlowFraction},{TEXT("slowSeconds"),&Out.SlowSeconds},
+            {TEXT("areaRadiusCentimeters"),&Out.AreaRadiusCentimeters},{TEXT("poisonDamage"),&Out.PoisonDamage},{TEXT("poisonChance"),&Out.PoisonChance},
+            {TEXT("poisonSeconds"),&Out.PoisonSeconds},{TEXT("ancestorDamage"),&Out.AncestorDamage}};
+        for(const auto& F:Fields)if(!(*E)->TryGetNumberField(F.Key,*F.Value))return false;
+        double Count;if(!(*E)->TryGetNumberField(TEXT("ancestorCount"),Count)||!FMath::IsFinite(Count)||Count<0||Count>2||Count!=FMath::FloorToDouble(Count))return false;
+        Out.AncestorCount=int32(Count);return Out.IsValid();
+    }
+    bool DebuffEffects(const TSharedPtr<FJsonObject>& Rank,TArray<FCelestDebuffSpec>& Out)
+    {
+        if(!Rank->HasField(TEXT("debuffs")))return true;
+        const TArray<TSharedPtr<FJsonValue>>* Values;
+        if(!Rank->TryGetArrayField(TEXT("debuffs"),Values)||Values->Num()>16)return false;
+        TSet<FName> Keys;
+        for(const auto& V:*Values)
+        {
+            const TSharedPtr<FJsonObject>* O;FCelestDebuffSpec E;FString Key,Kind,Stat,Group;
+            if(!V->TryGetObject(O)||!(*O)->TryGetStringField(TEXT("key"),Key)||!(*O)->TryGetStringField(TEXT("kind"),Kind)
+                ||!(*O)->TryGetStringField(TEXT("stat"),Stat)||!(*O)->TryGetStringField(TEXT("group"),Group)
+                ||Key.Len()>96||Group.Len()>96||!(*O)->TryGetNumberField(TEXT("value"),E.Value)
+                ||!(*O)->TryGetNumberField(TEXT("seconds"),E.Seconds)||!(*O)->TryGetNumberField(TEXT("chance"),E.Chance)
+                ||!(*O)->TryGetNumberField(TEXT("interval"),E.Interval)||!(*O)->TryGetNumberField(TEXT("firstTick"),E.FirstTick))return false;
+            E.Key=FName(*Key);E.Kind=FName(*Kind);E.Stat=FName(*Stat);E.Group=FName(*Group);
+            if(!E.IsValid()||Keys.Contains(E.Key))return false;
+            Keys.Add(E.Key);Out.Add(E);
+        }
+        for(const auto& E:Out)if(E.Group!=E.Key&&!Keys.Contains(E.Group))return false;
+        return true;
+    }
     bool Integer(const TSharedPtr<FJsonObject>& Object, const TCHAR* Name, double Min, double Max, double& Out)
     {
         return Object->TryGetNumberField(Name, Out) && FMath::IsFinite(Out) && Out >= Min && Out <= Max && FMath::FloorToDouble(Out) == Out;
@@ -102,6 +136,29 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         Skill.Number = static_cast<int32>(Nr); Skill.MaximumLevel = static_cast<int32>(Max);
         Skill.MinimumCharacterLevel = static_cast<int32>(Min); Skill.FirstPointCost = static_cast<int32>(Cost); Skill.LearnedLevel = static_cast<int32>(Learned);
         if((*S)->HasField(TEXT("buffUnavailableReason"))&&(!(*S)->TryGetStringField(TEXT("buffUnavailableReason"),Skill.BuffUnavailableReason)||Skill.BuffUnavailableReason.Len()>512))return false;
+        if ((*S)->HasField(TEXT("healingRanks")))
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Ranks;
+            if(!(*S)->TryGetArrayField(TEXT("healingRanks"),Ranks)||Ranks->Num()>1000||(!Ranks->IsEmpty()&&(Skill.Type!=TEXT("skill")||Ranks->Num()!=Skill.MaximumLevel)))return false;
+            for(const auto& V:*Ranks)
+            {
+                const TSharedPtr<FJsonObject>* R;FCelestHealingRank Rank;
+                if(!V->TryGetObject(R)||!(*R)->TryGetNumberField(TEXT("mana"),Rank.Mana)||!(*R)->TryGetNumberField(TEXT("castSeconds"),Rank.CastSeconds)||!(*R)->TryGetNumberField(TEXT("cooldownSeconds"),Rank.CooldownSeconds)||!(*R)->TryGetBoolField(TEXT("aura"),Rank.bAura))return false;
+                for(double N:{Rank.Mana,Rank.CastSeconds,Rank.CooldownSeconds})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
+                const TArray<TSharedPtr<FJsonValue>>* Pulses;
+                if(!(*R)->TryGetArrayField(TEXT("pulses"),Pulses)||Pulses->IsEmpty()||Pulses->Num()>32)return false;
+                double Last=-1;
+                for(const auto& P:*Pulses)
+                {
+                    const TSharedPtr<FJsonObject>* E;FCelestHealPulse Pulse;
+                    if(!P->TryGetObject(E)||!(*E)->TryGetNumberField(TEXT("delay"),Pulse.Delay)||!(*E)->TryGetNumberField(TEXT("flat"),Pulse.Flat)||!(*E)->TryGetNumberField(TEXT("fraction"),Pulse.Fraction))return false;
+                    for(double N:{Pulse.Delay,Pulse.Flat,Pulse.Fraction})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
+                    if(Pulse.Delay>60||Pulse.Delay<Last||Pulse.Fraction>1)return false;
+                    Last=Pulse.Delay;Rank.Pulses.Add(Pulse);
+                }
+                Skill.HealingRanks.Add(Rank);
+            }
+        }
         if ((*S)->HasField(TEXT("movementBuffRanks")))
         {
             const TArray<TSharedPtr<FJsonValue>>* Ranks;
@@ -143,14 +200,18 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                         Rank.DamageBonuses.Add(Bonus);
                     }
                 }
+                if(!ArrowEffects(*R,Rank.ArrowEffects))return false;
                 Skill.MovementBuffRanks.Add(Rank);
             }
         }
+        if((*S)->HasField(TEXT("magicalAction"))&&!(*S)->TryGetBoolField(TEXT("magicalAction"),Skill.bMagicalAction))return false;
         if ((*S)->HasField(TEXT("projectileRanks")))
         {
             const TArray<TSharedPtr<FJsonValue>>* Ranks;
             const bool Arrow=Parsed.Character.ClassKey.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)&&(Skill.Number==37||Skill.Number==51||Skill.Number==86||Skill.Number==88||Skill.Number==97||Skill.Number==121);
-            if(!(*S)->TryGetArrayField(TEXT("projectileRanks"),Ranks) || (Ranks->Num()!=0 && (Ranks->Num()!=Skill.MaximumLevel || (!Arrow&&Skill.Number!=36&&Skill.Number!=232)))) return false;
+            // Only the authenticated backend supplies executable ranks. Target actors
+            // and the damage calculator never maintain a skill-number allowlist.
+            if(!(*S)->TryGetArrayField(TEXT("projectileRanks"),Ranks) || (Ranks->Num()!=0 && Ranks->Num()!=Skill.MaximumLevel)) return false;
             for(const auto& V:*Ranks)
             {
                 const TSharedPtr<FJsonObject>* R; FCelestProjectileRank Rank;
@@ -158,6 +219,17 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     || !(*R)->TryGetNumberField(TEXT("mana"),Rank.Mana) || !(*R)->TryGetNumberField(TEXT("castSeconds"),Rank.CastSeconds)
                     || !(*R)->TryGetNumberField(TEXT("cooldownSeconds"),Rank.CooldownSeconds)) return false;
                 for(double N:{Rank.BaseDamage,Rank.Mana,Rank.CastSeconds,Rank.CooldownSeconds})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
+                if((*R)->HasField(TEXT("delivery"))||(*R)->HasField(TEXT("damageType"))||(*R)->HasField(TEXT("rangeCentimeters")))
+                {
+                    FString Delivery,DamageType;
+                    if(Arrow||!(*R)->TryGetStringField(TEXT("delivery"),Delivery)||(Delivery!=TEXT("direct")&&Delivery!=TEXT("charge"))
+                        ||!(*R)->TryGetStringField(TEXT("damageType"),DamageType)||DamageType!=TEXT("physical")
+                        ||!(*R)->TryGetNumberField(TEXT("rangeCentimeters"),Rank.RangeCentimeters)
+                        ||!FMath::IsFinite(Rank.RangeCentimeters)||Rank.RangeCentimeters<=0||Rank.RangeCentimeters>(Delivery==TEXT("charge")?500:300))return false;
+                    Rank.bCharge=Delivery==TEXT("charge");
+                    if(Rank.bCharge&&((Skill.Number!=23&&Skill.Number!=95)||(!Parsed.Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)&&!Parsed.Character.ClassKey.Equals(TEXT("templar"),ESearchCase::IgnoreCase))))return false;
+                    Rank.bPhysicalDirect=true;
+                }
                 if(Arrow)
                 {
                     const TArray<TSharedPtr<FJsonValue>>* Waves;
@@ -165,6 +237,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     for(const auto& Wave:*Waves){double Count;if(!Wave->TryGetNumber(Count)||!FMath::IsFinite(Count)||Count<1||Count>5||Count!=FMath::FloorToDouble(Count))return false;Rank.ArrowWaves.Add(int32(Count));}
                     if(Skill.Number!=88&&(Rank.ArrowWaves.Num()!=1||Rank.ArrowWaves[0]!=1))return false;
                 }
+                if(!ArrowEffects(*R,Rank.ArrowEffects)||!DebuffEffects(*R,Rank.Debuffs))return false;
                 Skill.ProjectileRanks.Add(Rank);
             }
         }

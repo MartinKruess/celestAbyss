@@ -53,7 +53,7 @@ void ACelestCharacter::BeginPlay()
     }
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
-{ GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
+{ GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
 void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false,true); }
 void ACelestCharacter::CastUnarmedMagic(ACelestCreature* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
@@ -98,6 +98,7 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature* Ta
 }
 void ACelestCharacter::ServerUpdateAutoAttackTarget_Implementation(ACelestCreature* Target)
 {
+    CancelMagicWindup();CancelSkillCast();
     if(!AutoAttack.bEnabled)return;
     if(!IsValid(Target)||Target->bDead||Target->GetWorld()!=GetWorld()){StopAutoAttack();return;}
     CancelMagicWindup();AutoAttackTarget=Target;
@@ -106,7 +107,10 @@ void ACelestCharacter::StopAutoAttack()
 {
     if(!HasAuthority())return;
     AutoAttack.bEnabled=false;AutoAttackTarget.Reset();CancelMagicWindup();CancelSkillCast();
+    GetWorldTimerManager().ClearTimer(ArrowWaveTimer);PendingArrowWaves.Reset();ArrowWaveTarget.Reset();
+    bCombatActionActive=false;bAutoAttackActive=false;
 }
+void ACelestCharacter::ServerCancelCombatAction_Implementation(){StopAutoAttack();}
 void ACelestCharacter::CancelMagicWindup()
 {
     if(!CastTarget.IsValid() && !GetWorldTimerManager().TimerExists(ReleaseTimer))return;
@@ -114,6 +118,7 @@ void ACelestCharacter::CancelMagicWindup()
 }
 void ACelestCharacter::MulticastCancelMagicWindup_Implementation()
 {
+    if(!HasAuthority()&&ShieldRootMotionId)ResetShieldSkill();
     GetWorldTimerManager().ClearTimer(ChargeTimer);HideCharge();
     if(AttackMontage)if(auto* Instance=GetMesh()->GetAnimInstance())Instance->Montage_Stop(.06f,AttackMontage);
     AttackMontage=nullptr;
@@ -127,7 +132,7 @@ bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
 {
     auto* State=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
     if(State&&CelestArrow::IsClass(State->Character.ClassKey))return TryArrowAutoAttack(Target,bSilent);
-    if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
+    if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStunned()||State->DebuffAttackMultiplier()<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
     const double Now=GetWorld()->GetTimeSeconds();
     if(!AutoAttack.CanStart(Now)||GetWorldTimerManager().TimerExists(ReleaseTimer))return false;
     if(!ValidateMagicTarget(Target))
@@ -137,9 +142,10 @@ bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
     if(!Animation)return false;
     // Preserve the source clips. Runtime attack speed and release share one rate.
     const double RawSpeed=State->Stats.Values.ContainsByPredicate([](const auto& V){return V.Key==TEXT("attackSpeed");})?State->Stats.Get(TEXT("attackSpeed")):1.;
-    const double Interval=CelestAttackSpeed::Interval(RawSpeed,CelestMagic::AutoAttacksPerSecond);
+    const double Interval=CelestAttackSpeed::Interval(RawSpeed,CelestMagic::AutoAttacksPerSecond)/FMath::Max(.001,State->DebuffAttackMultiplier());
     const float PlayRate=FMath::Max(1.f,Animation->GetPlayLength()/float((1./CelestMagic::AutoAttacksPerSecond)*.9))*float((1./CelestMagic::AutoAttacksPerSecond)/Interval);
     ActiveMagicReleaseDelay=CelestMagic::ReleaseDelay(NextMagicVariant)/PlayRate;
+    CancelHealingAura();
     CastTarget=Target;bWantsToRun=false;AutoAttack.Started(Now,Interval);ActiveMagicVariant=NextMagicVariant;
     MulticastMagicWindup(Target->GetActorLocation(),ActiveMagicVariant,PlayRate);
     GetWorldTimerManager().SetTimer(ReleaseTimer,this,&ACelestCharacter::ReleaseMagicProjectile,ActiveMagicReleaseDelay,false);
@@ -162,7 +168,7 @@ void ACelestCharacter::ReleaseMagicProjectile()
     auto* Target=CastTarget.Get();CastTarget.Reset();
     auto* State=GetPlayerState<ACelestPlayerState>();
     if(!HasAuthority() || !State || State->Health.Current<=0 || !ValidateMagicTarget(Target) || GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()) return;
-    const double Damage=State->Stats.Get(TEXT("magicalAttack"));
+    const double Damage=State->CombatStat(TEXT("magicalAttack"));
     if(!FMath::IsFinite(Damage) || Damage<=0) return;
     FActorSpawnParameters Params; Params.Owner=this; Params.Instigator=this; Params.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     const FVector Origin=ChargeOrb->GetComponentLocation();
@@ -182,7 +188,10 @@ void ACelestCharacter::ReleaseMagicProjectile()
     }
 }
 void ACelestCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
-{ Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestCharacter,bWantsToRun); }
+{ Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestCharacter,bWantsToRun);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,bCombatActionActive,COND_OwnerOnly);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,bAutoAttackActive,COND_OwnerOnly);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,CastingSkill,COND_OwnerOnly); }
 void ACelestCharacter::SetRunning(bool Requested)
 {
     if(!IsLocallyControlled()) return;
@@ -197,6 +206,7 @@ void ACelestCharacter::ServerSetRunning_Implementation(bool Requested)
 void ACelestCharacter::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    EnforceDebuffControls();
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
     ApplyDeathState();
     if(State->bDead)return;
@@ -207,10 +217,13 @@ void ACelestCharacter::Tick(float Seconds)
     }
     if(HasAuthority())
     {
+        bAutoAttackActive=AutoAttack.bEnabled;
+        bCombatActionActive=AutoAttack.bEnabled||CastingSkill!=0||CastTarget.IsValid()||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
         if(State->Health.Current<=0)StopAutoAttack();
         else
         {
-            if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling()){CancelMagicWindup();CancelSkillCast();}
+            if(GetCharacterMovement()->IsFalling()||(!bShieldSkillActive&&GetVelocity().SizeSquared2D()>25)){CancelMagicWindup();CancelSkillCast();}
+            if(bShieldSkillActive)TickShieldCharge();
             if(AutoAttack.bEnabled)
             {
                 if(!AutoAttackTarget.IsValid() || AutoAttackTarget->bDead)StopAutoAttack();
@@ -223,16 +236,33 @@ void ACelestCharacter::Tick(float Seconds)
     const bool Running=bWantsToRun && State->Stamina.Current>0 && State->Health.Current>0;
     const float SpeedFactor=FMath::Max(.1,State->Stats.Get(TEXT("movementSpeed")));
     // Buff rating points are absolute centimetres per second, shared by both modes.
-    Movement->MaxWalkSpeed=(Running?600.f:240.f)*SpeedFactor*(1.+State->MovementBuffFraction)+State->MovementBuffPoints;
+    Movement->MaxWalkSpeed=((Running?600.f:240.f)*SpeedFactor*(1.+State->MovementBuffFraction)+State->MovementBuffPoints)*State->DebuffMovementMultiplier();
     if(HasAuthority()) State->AdvanceStamina(Seconds,Running && Movement->IsMovingOnGround() && GetVelocity().SizeSquared2D()>1,Movement->IsFalling());
 }
 bool ACelestCharacter::CanJumpInternal_Implementation() const
 {
     const auto* State=GetPlayerState<ACelestPlayerState>();
-    return State && State->bCharacterLoaded && State->Health.Current>0 && State->Stamina.bReady && State->Stamina.Current+1e-9>=.05 && Super::CanJumpInternal_Implementation();
+    return State && !State->IsRooted() && State->bCharacterLoaded && State->Health.Current>0 && State->Stamina.bReady && State->Stamina.Current+1e-9>=.05 && Super::CanJumpInternal_Implementation();
 }
 void ACelestCharacter::OnJumped_Implementation()
 {
     if(HasAuthority()) if(auto* State=GetPlayerState<ACelestPlayerState>()) State->SpendJumpStamina();
     Super::OnJumped_Implementation();
+}
+
+void ACelestCharacter::EnforceDebuffControls()
+{
+    const auto* S=GetPlayerState<ACelestPlayerState>();if(!S)return;
+    if(S->IsRooted())
+    {
+        ConsumeMovementInputVector();GetCharacterMovement()->StopMovementImmediately();
+        if(HasAuthority()&&bShieldSkillActive&&CastingRank.bCharge)CancelSkillCast();
+    }
+    if(!HasAuthority())return;
+    if(S->IsStunned()){StopAutoAttack();return;}
+    if(S->IsSilenced())
+    {
+        if(const auto* Skill=S->Skills.FindByPredicate([&](const auto& V){return V.Number==CastingSkill;}))
+            if(!S->CanUseSkill(*Skill))CancelSkillCast();
+    }
 }

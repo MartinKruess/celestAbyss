@@ -1,0 +1,40 @@
+#include "CelestGameMode.h"
+#include "CelestTrainingTarget.h"
+#include "CelestDevMonster.h"
+#include "CelestStorageAccess.h"
+#include "CelestSkillQuestCube.h"
+#include "CelestMerchant.h"
+#include "CelestDamageTestZone.h"
+#include "CelestDamagePreviewArea.h"
+#include "Engine/World.h"
+#include "CelestDevMapConfig.inl"
+
+void ACelestGameMode::SpawnDevMapFixtures()
+{
+    auto Ground=[&](FVector P,double Height)->TOptional<FVector>
+    {
+        FHitResult Hit;
+        if(!GetWorld()->LineTraceSingleByChannel(Hit,P+FVector(0,0,1000),P-FVector(0,0,1000),ECC_Visibility)||Hit.ImpactNormal.Z<.9)return {};
+        return FVector(P.X,P.Y,Hit.ImpactPoint.Z+Height);
+    };
+    auto Station=[&](UClass* Class,FVector Position)
+    {if(const auto P=Ground(Position,50);P.IsSet())GetWorld()->SpawnActor<AActor>(Class,P.GetValue(),FRotator(0,180,0));};
+    Station(ACelestStorageAccess::StaticClass(),CelestDevMap::storagePosition);
+    Station(ACelestSkillQuestCube::StaticClass(),CelestDevMap::skillNpcPosition);
+    Station(ACelestMerchant::StaticClass(),CelestDevMap::merchantPosition);
+    if(const auto P=Ground(CelestDevMap::dpsPosition,50);P.IsSet())
+        if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
+        {Target->SetTargetNumber(2);Target->ConfigureDpsTarget();}
+    for(int32 I=0;I<3;++I)
+    {
+        if(const auto P=Ground(CelestDevMap::areaPositions[I],50);P.IsSet())
+            if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
+            {Target->SetTargetNumber(30+I);Target->ConfigureDpsTarget();}
+        if(const auto P=Ground(CelestDevMap::monsterPositions[I],52);P.IsSet())
+            if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(P.GetValue(),FRotator::ZeroRotator))
+            {Monster->Configure(I==0,3+I);Monster->ItemRewardDefinition=I==0?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion");Monster->ItemRewardAmount=5;}
+    }
+    // Keep the synthetic floating-number fixtures outside the expanded arena.
+    GetWorld()->SpawnActor<ACelestDamagePreviewArea>(FVector(8500,0,0),FRotator::ZeroRotator);
+    if(const auto P=Ground(FVector(-800,900,0),5);P.IsSet())GetWorld()->SpawnActor<ACelestDamageTestZone>(P.GetValue(),FRotator(0,180,0));
+}

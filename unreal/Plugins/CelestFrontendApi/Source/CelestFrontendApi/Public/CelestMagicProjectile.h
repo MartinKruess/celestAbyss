@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "CelestMagicFlight.h"
+#include "CelestDebuffs.h"
 #include "CelestMagicProjectile.generated.h"
 
 USTRUCT()
@@ -24,6 +25,8 @@ class CELESTFRONTENDAPI_API ACelestMagicProjectile : public AActor
 {
     GENERATED_BODY()
 public:
+    int32 SourceSkillNumber=0;
+    UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;
     ACelestMagicProjectile();
     virtual void BeginPlay() override;
     virtual void Tick(float Seconds) override;
@@ -57,6 +60,7 @@ private:
     double Travelled=0,DepartureProgress=0;
     FVector LastHomingDirection=FVector::ForwardVector;
     double DamageSnapshot=0,LaunchTime=0;
+    int32 AttackerLevelSnapshot=1;
     FVector LaunchOrigin=FVector::ZeroVector;
     bool bImpacted=false;
     double VisualScale=1;

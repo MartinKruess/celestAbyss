@@ -1,0 +1,11 @@
+    if(Source==TEXT("ItemImages/Originals/heal0.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_01.T_ItemApproved_01");
+    if(Source==TEXT("ItemImages/Originals/heal1.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_02.T_ItemApproved_02");
+    if(Source==TEXT("ItemImages/Originals/heal2.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_03.T_ItemApproved_03");
+    if(Source==TEXT("ItemImages/Originals/mana0.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_04.T_ItemApproved_04");
+    if(Source==TEXT("ItemImages/Originals/mana1.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_05.T_ItemApproved_05");
+    if(Source==TEXT("ItemImages/Originals/mana2.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_06.T_ItemApproved_06");
+    if(Source==TEXT("ItemImages/Originals/Elixiere0.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_07.T_ItemApproved_07");
+    if(Source==TEXT("ItemImages/Originals/gewöhnlich.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_08.T_ItemApproved_08");
+    if(Source==TEXT("ItemImages/Originals/ungewöhnlich.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_09.T_ItemApproved_09");
+    if(Source==TEXT("ItemImages/Originals/selten.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_10.T_ItemApproved_10");
+    if(Source==TEXT("ItemImages/Originals/unique bindungsstein.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_11.T_ItemApproved_11");

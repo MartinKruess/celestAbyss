@@ -14,6 +14,7 @@
 #include "Engine/Texture2D.h"
 #include "InputCoreTypes.h"
 #include "CelestItemSlotWidget.h"
+#include "CelestDragPreview.h"
 #include "CelestSkillTooltipWidget.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 
@@ -95,7 +96,6 @@ void UCelestSkillNodeWidget::NativeOnDragDetected(const FGeometry&,const FPointe
 {
     if (!bCanDrag) return;
     auto* Drag=NewObject<UCelestItemDragOperation>(); Drag->SkillNumber=Number;
-    auto* Visual=NewObject<USizeBox>(Drag); Visual->SetWidthOverride(56); Visual->SetHeightOverride(56);
-    auto* Picture=NewObject<UImage>(Visual); Picture->SetBrush(Icon->GetBrush()); Visual->AddChild(Picture);
+    auto* Visual=MakeCelestDragPreview(Drag,Icon->GetBrush(),true,FText::GetEmpty());
     Drag->DefaultDragVisual=Visual; Drag->Pivot=EDragPivot::CenterCenter; Operation=Drag;
 }

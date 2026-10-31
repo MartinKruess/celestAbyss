@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import {buildProjectileRanks} from '../services/projectileSkills.js';
 import {defaultHudProfile,normalizeHudProfile} from '../services/hudProfile.js';
 import catalog from '../data/skills.json' with {type:'json'};
+import basicAttacks from '../data/basic-attack-execution.json' with {type:'json'};
+import basicMelee from '../data/basic-melee-execution.json' with {type:'json'};
+import shieldSkills from '../data/shield-skill-execution.json' with {type:'json'};
+
+test('knight shield skills preserve rank costs and distinguish charge acquisition from melee impact',()=>{
+ for(const entry of shieldSkills.skills){
+  const skill=catalog.find(s=>s.nr===entry.number);
+  for(const key of ['knight','templar']){
+   const ranks=buildProjectileRanks(skill,key);assert.equal(ranks.length,skill.maxSkillLv);
+   assert.equal(ranks[0].baseDamage,skill.patk);assert.equal(ranks[0].mana,skill.mana);
+   assert.equal(ranks[0].cooldownSeconds,skill.cd);assert.equal(ranks[0].castSeconds,.1);
+   for(const rank of ranks){assert.equal(rank.delivery,entry.delivery);assert.equal(rank.rangeCentimeters,entry.rangeCentimeters);assert.equal(rank.damageType,'physical');}
+  }
+ }
+ for(const nr of [23,94,95])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
+});
 
 test('projectile transport resolves rank and class overrides without tooltip parsing',()=>{
  const skill={nr:36,type:'skill',maxSkillLv:2,matk:25,mana:6,cd:2.6,castTimeSeconds:.15,
@@ -31,4 +47,31 @@ test('six hunter shots resolve physical rank values and Salve wave counts only f
  const waves=buildProjectileRanks(catalog.find(s=>s.nr===88),'hunter').map(r=>r.arrowWaves);
  assert.deepEqual(waves,[[3],[3,3],[4,3],[4,4],[5,4,3]]);
  for(const nr of [53,63])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
+});
+
+test('reviewed simple spells use the same rank transport and preserve class variants',()=>{
+ for(const entry of basicAttacks.skills){
+  const skill=catalog.find(s=>s.nr===entry.number);
+  assert.equal(skill.type,'skill');assert.equal(skill.damageType,'magical');assert.ok(skill.matk>0);
+  assert.ok(!skill.attackArea);assert.ok(!(skill.effects??[]).some(e=>e.type==='periodicDamage'));
+  const ranks=buildProjectileRanks(skill,'herbalist');
+  assert.ok(ranks.length>0,entry.name);assert.equal(ranks[0].baseDamage,skill.matk);
+  for(const rank of ranks)for(const key of ['baseDamage','mana','castSeconds','cooldownSeconds'])assert.ok(Number.isFinite(rank[key])&&rank[key]>=0);
+ }
+ const water=buildProjectileRanks(catalog.find(s=>s.nr===16),'herbalist');
+ assert.equal(water[2].baseDamage,89);assert.equal(water[2].mana,22);assert.equal(water[2].castSeconds,.2);
+ for(const nr of [9,13,103,105,219,229,249,256])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'herbalist'),[]);
+ const wind=catalog.find(s=>s.nr===221);
+ assert.equal(buildProjectileRanks(wind,'herbalist').length,10);assert.equal(buildProjectileRanks(wind,'druid').length,20);
+});
+
+test('simple physical hits carry explicit short-range delivery and leave dashes and areas disabled',()=>{
+ for(const entry of basicMelee.skills){
+  const skill=catalog.find(s=>s.nr===entry.number),ranks=buildProjectileRanks(skill,'villian');
+  assert.ok(ranks.length>0,entry.name);assert.equal(ranks[0].baseDamage,skill.patk);
+  assert.equal(skill.damageType,'physical');assert.ok(!skill.attackArea);
+  for(const rank of ranks){assert.equal(rank.delivery,'direct');assert.equal(rank.damageType,'physical');assert.equal(rank.rangeCentimeters,200);}
+ }
+ for(const nr of [...basicMelee.deferredMovementSkills,3,15,39,65,98,248,256])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'villian'),[]);
+ const magical=buildProjectileRanks(catalog.find(s=>s.nr===16),'herbalist')[0];assert.equal(magical.delivery,undefined);
 });

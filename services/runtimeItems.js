@@ -7,4 +7,6 @@ export const runtimeItems = new Map(runtimeItemCatalog.map(item => [item.key, Ob
 if (runtimeItems.size !== runtimeItemCatalog.length || runtimeItemCatalog.some(item =>
   !/^[a-z0-9-]{1,64}$/.test(item.key) || !Number.isInteger(item.stackLimit) || item.stackLimit < 1 || item.stackLimit > 1000000
   || !Number.isInteger(item.minimumLevel) || item.minimumLevel < 1 || item.minimumLevel > 200
-  || ['health', 'mana', 'cooldownSeconds'].some(key => !Number.isFinite(item[key]) || item[key] < 0))) throw new Error('INVALID_RUNTIME_ITEM_CATALOG');
+  || ['health', 'mana', 'cooldownSeconds'].some(key => !Number.isFinite(item[key]) || item[key] < 0)
+  || typeof item.sellable!=='boolean'||typeof item.questItem!=='boolean'||!Number.isSafeInteger(item.sellPrice)||item.sellPrice<0
+  || (item.sellable&&(item.questItem||item.sellPrice<=0)))) throw new Error('INVALID_RUNTIME_ITEM_CATALOG');

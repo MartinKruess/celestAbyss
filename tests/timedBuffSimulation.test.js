@@ -29,11 +29,11 @@ test('Rogue Mana restoration requires both own buffs and reconciles with the res
  assert(Math.abs(r.finalMana-(r.initialMana-r.manaSpent+r.manaRegenerated+r.manaFromBuffAttacks))<1e-8);
  const single=run(skills.filter(s=>s.nr===189),{duration:8},{...pre,key:'villian'});assert.equal(single.manaFromBuffAttacks,0);
 });
-test('ancestral arrows trigger three flat projectiles without adding weapon attack again',()=>{
+test('ancestral arrows trigger two flat projectiles without adding weapon attack again',()=>{
  const skills=JSON.parse(fs.readFileSync('data/skills.json')).filter(s=>s.nr===157);
  const r=run(skills,{duration:10},{...pre,key:'hunter'});
  const arrows=r.skills.find(s=>s.nr===157),auto=r.skills.find(s=>s.nr==='auto');
- assert.equal(arrows.applications,1);assert.equal(arrows.damage,auto.applications*360);
+ assert.equal(arrows.applications,1);assert.equal(arrows.damage,auto.applications*240);
 });
 test('maximum resource buffs do not grant free immediate Health or Mana',()=>{
  const skills=JSON.parse(fs.readFileSync('data/skills.json')).filter(s=>s.nr===163);

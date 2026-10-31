@@ -1,0 +1,136 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerState.h"
+#include "CelestPlayerController.h"
+#include "CelestCreature.h"
+#include "CelestPlayTypes.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/RootMotionSource.h"
+#include "Misc/FileHelper.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "Engine/SkeletalMesh.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestShieldSkillsTest,"Celest.ShieldSkills.Execution",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestShieldSkillsTest::RunTest(const FString&)
+{
+    auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
+    auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);
+    Floor->InitBoxExtent({3000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
+    auto* C=W->SpawnActor<ACelestCharacter>(FVector(0,0,96),FRotator::ZeroRotator);
+    const double GroundedZ=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.15;
+    C->SetActorLocation({0,0,GroundedZ});
+    auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);
+    S->bCharacterLoaded=true;S->Character.ClassKey=TEXT("knight");S->Health=CelestStats::ClampVital(1000,1000);S->Mana=CelestStats::ClampVital(10000,10000);
+    for(const auto& P:TArray<TPair<FName,double>>{{TEXT("accuracy"),350},{TEXT("penetration"),350},{TEXT("physicalAttack"),80}})
+    {FCelestStatValue V;V.Key=P.Key;V.Value=P.Value;S->Stats.Values.Add(V);}
+    auto* Target=W->SpawnActor<ACelestCreature>(FVector(250,0,GroundedZ),FRotator::ZeroRotator);Target->InitializeCreature(1,100000,0,0);
+    FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;
+    if(!FParse::Value(FCommandLine::Get(),TEXT("CelestShieldFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))
+    {AddError(TEXT("Missing real shield backend fixtures"));W->DestroyWorld(false);return false;}
+    TestEqual(TEXT("Five real knight skills supplied"),Cases.Num(),5);
+    for(const auto& Case:Cases)
+    {
+        FString Json;auto Writer=TJsonWriterFactory<>::Create(&Json);FJsonSerializer::Serialize(Case->AsObject().ToSharedRef(),Writer);
+        FCelestAdmission Admission;
+        if(!TestTrue(TEXT("Real shield admission parses"),CelestPlayProtocol::ParseAdmission(Json,Admission)))continue;
+        const auto& Skill=Admission.Skills[0];S->Skills={Skill};S->Progress.ToolbarSkills=Admission.State.ToolbarSkills;S->SkillCooldowns.Reset();S->Mana.Current=10000;
+        const auto& Rank=Skill.ProjectileRanks[Skill.LearnedLevel-1];
+        TestTrue(TEXT("Shield ranks use physical damage"),Rank.bPhysicalDirect);
+        C->SetActorLocation({0,0,GroundedZ});C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);C->GetCharacterMovement()->StopMovementImmediately();Target->SetActorLocation({250,0,GroundedZ});
+        const double HP=Target->Health;
+        C->ServerCastToolbarSkill_Implementation(1,0,Target);
+        if(Rank.CastSeconds>0)
+        {
+            TestEqual(TEXT("Cast time is a separate delay before animation"),C->ShieldPhase,uint8(4));
+            TestTrue(TEXT("Delay uses the configured cast time"),FMath::IsNearlyEqual(W->GetTimerManager().GetTimerRemaining(C->SkillCastTimer),Rank.CastSeconds,.001));
+            TestEqual(TEXT("No damage during delay"),Target->Health,HP);
+            C->BeginShieldAnimation();
+        }
+        TestTrue(TEXT("Authored animation starts its own timer"),FMath::IsNearlyEqual(W->GetTimerManager().GetTimerRemaining(C->SkillCastTimer),Rank.bCharge?.4:6./30.,.001));
+        if(!Rank.bCharge)
+        {
+            TestEqual(TEXT("Ordinary shield hit is pending during windup"),C->ShieldPhase,uint8(3));
+            TestEqual(TEXT("No damage before contact"),Target->Health,HP);TestEqual(TEXT("No cost before contact"),S->Mana.Current,10000.);
+            C->CompleteShieldImpact();TestTrue(TEXT("Stationary shield attack damages at contact"),Target->Health<HP);
+            TestEqual(TEXT("Stationary attack pays once"),S->Mana.Current,10000.-Rank.Mana);
+            const double After=Target->Health;C->CompleteShieldImpact();TestEqual(TEXT("Duplicate contact cannot damage again"),Target->Health,After);
+            TestEqual(TEXT("Stationary attack does not move player"),C->GetActorLocation(),FVector(0,0,GroundedZ));
+        }
+        else
+        {
+            C->CancelSkillCast();
+            uint64 TimerFrame=GFrameCounter+100;
+            for(double Delay:{0.,.1,.6})
+            {
+                auto TimedRank=Rank;TimedRank.CastSeconds=Delay;
+                C->StartShieldSkillCast(Skill,TimedRank,Target);
+                TestEqual(TEXT("Zero delay starts immediately; positive delay waits"),C->ShieldPhase,uint8(Delay>0?4:1));
+                if(Delay>0)
+                {
+                    {TGuardValue<uint64> Frame(GFrameCounter,TimerFrame++);W->GetTimerManager().Tick(0.f);}
+                    {TGuardValue<uint64> Frame(GFrameCounter,TimerFrame++);W->GetTimerManager().Tick(float(Delay+.001));}
+                }
+                TestEqual(TEXT("Delay timer starts preparation, not a hit or charge"),C->ShieldPhase,uint8(1));
+                TestTrue(TEXT("Preparation duration is independent of cast delay"),FMath::IsNearlyEqual(W->GetTimerManager().GetTimerRemaining(C->SkillCastTimer),.4,.001));
+                TestEqual(TEXT("No damage before authored contact"),Target->Health,HP);
+                C->CancelSkillCast();
+            }
+            C->CancelSkillCast();S->SkillCooldowns.Reset();Target->SetActorLocation({550,0,GroundedZ});
+            C->ServerCastToolbarSkill_Implementation(1,0,Target);TestTrue(TEXT("Charge starts within five metre surface range"),C->bShieldSkillActive);
+            C->BeginShieldAnimation();C->BeginShieldCharge();TestEqual(TEXT("Charge enters movement phase"),C->ShieldPhase,uint8(2));
+            TestTrue(TEXT("Movement uses CharacterMovement root motion source"),C->ShieldRootMotionId!=0&&C->GetCharacterMovement()->GetRootMotionSourceByID(C->ShieldRootMotionId).IsValid());
+            TestEqual(TEXT("Still no damage or remote melee hit during movement"),Target->Health,HP);
+            const uint16 MotionId=C->ShieldRootMotionId;C->CancelSkillCast();
+            TestFalse(TEXT("Cancel clears pending charge"),C->bShieldSkillActive);TestEqual(TEXT("Cancel before contact is free"),S->Mana.Current,10000.);
+            const auto Cancelled=C->GetCharacterMovement()->GetRootMotionSourceByID(MotionId);
+            TestTrue(TEXT("Cancel removes or marks root motion for removal"),!Cancelled.IsValid()||Cancelled->Status.HasFlag(ERootMotionSourceStatusFlags::MarkedForRemoval));
+            C->ServerCastToolbarSkill_Implementation(1,0,Target);
+            const FVector OldGoal=C->ShieldGoal;
+            Target->SetActorLocation({420,0,GroundedZ});C->BeginShieldAnimation();C->BeginShieldCharge();
+            TestEqual(TEXT("Enemy approaching during preparation does not block charge into stale goal"),C->ShieldPhase,uint8(2));
+            TestTrue(TEXT("Charge destination refreshes before movement"),C->ShieldGoal.X<OldGoal.X-100);
+            C->CancelSkillCast();Target->SetActorLocation({550,0,GroundedZ});
+            C->ServerCastToolbarSkill_Implementation(1,0,Target);C->BeginShieldAnimation();C->BeginShieldCharge();
+            // Exercise the actual movement source through CharacterMovement ticks.
+            PC->UnPossess();C->SetPlayerState(S);C->GetCharacterMovement()->bRunPhysicsWithNoController=true;
+            for(int32 I=0;I<80&&C->ShieldPhase==2;++I)
+            {W->TimeSeconds+=.016;C->GetCharacterMovement()->TickComponent(.016f,LEVELTICK_All,nullptr);C->TickShieldCharge();}
+            PC->Possess(C);C->SetPlayerState(S);
+            AddInfo(FString::Printf(TEXT("Charge physics result: skill=%d phase=%d position=%s mode=%d"),Skill.Number,int32(C->ShieldPhase),*C->GetActorLocation().ToString(),int32(C->GetCharacterMovement()->MovementMode)));
+            TestTrue(TEXT("Charge really advances toward target"),C->GetActorLocation().X>100);
+            TestEqual(TEXT("Arrival switches to finish, not distant damage"),C->ShieldPhase,uint8(3));
+            TestEqual(TEXT("No damage before finish contact"),Target->Health,HP);
+            C->CompleteShieldImpact();TestTrue(TEXT("Charge damages once at destination"),Target->Health<HP);
+            TestEqual(TEXT("Charge pays configured mana once"),S->Mana.Current,10000.-Rank.Mana);
+            const double After=Target->Health;C->CompleteShieldImpact();TestEqual(TEXT("Repeated finish cannot hit twice"),Target->Health,After);
+            C->CancelSkillCast();S->SkillCooldowns.Reset();S->Mana.Current=10000;C->SetActorLocation({0,0,GroundedZ});C->GetCharacterMovement()->StopMovementImmediately();
+            Target->SetActorLocation({700,0,GroundedZ});C->ServerCastToolbarSkill_Implementation(1,0,Target);TestFalse(TEXT("Charge cannot start beyond acquisition range"),C->bShieldSkillActive);
+            Target->SetActorLocation({550,0,GroundedZ});C->ServerCastToolbarSkill_Implementation(1,0,Target);C->BeginShieldAnimation();C->BeginShieldCharge();Target->bDead=true;C->TickShieldCharge();
+            TestFalse(TEXT("Target death cancels movement"),C->bShieldSkillActive);Target->bDead=false;
+            // A pit and an occluding wall must not be bypassed by charge movement.
+            Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->ServerCastToolbarSkill_Implementation(1,0,Target);TestFalse(TEXT("Missing ground rejects charge"),C->bShieldSkillActive);Floor->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+            auto* WallActor=W->SpawnActor<AActor>();auto* Wall=NewObject<UBoxComponent>(WallActor);WallActor->SetRootComponent(Wall);Wall->InitBoxExtent({15,150,150});Wall->SetCollisionProfileName(TEXT("BlockAll"));Wall->RegisterComponent();WallActor->SetActorLocation({220,0,100});
+            C->ServerCastToolbarSkill_Implementation(1,0,Target);TestFalse(TEXT("Wall prevents charge and damage"),C->bShieldSkillActive);WallActor->Destroy();
+        }
+        C->CancelSkillCast();
+    }
+    auto* Mesh=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
+    for(const TCHAR* Name:{TEXT("A_ShieldStrike_Quinn"),TEXT("A_ShieldStorm_Start_Quinn"),TEXT("A_ShieldStorm_Run_Quinn"),TEXT("A_ShieldStorm_Finish_Quinn")})
+    {
+        const FString Asset=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);
+        if(TestNotNull(TEXT("Bound shield clip loads"),Clip)&&Mesh)TestEqual(TEXT("Clip is retargeted to player skeleton"),Clip->GetSkeleton(),Mesh->GetSkeleton());
+    }
+    W->DestroyWorld(false);return true;
+}
+#endif
+

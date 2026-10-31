@@ -5,6 +5,7 @@
 #include "CelestArrowProjectile.h"
 #include "CelestArrowSkillVisual.h"
 #include "CelestAttackSpeed.h"
+#include "CelestCombatDamage.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
@@ -34,21 +35,22 @@ ACelestArrowProjectile* ACelestCharacter::SpawnArrow(ACelestCreature* Target,dou
 bool ACelestCharacter::TryArrowAutoAttack(ACelestCreature* Target,bool bSilent)
 {
     auto* S=GetPlayerState<ACelestPlayerState>();
-    if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||!CelestArrow::IsClass(S->Character.ClassKey)||CastingSkill||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))return false;
+    if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStunned()||S->DebuffAttackMultiplier()<=0||!CelestArrow::IsClass(S->Character.ClassKey)||CastingSkill||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))return false;
     const double Now=GetWorld()->GetTimeSeconds();
     if(!AutoAttack.CanStart(Now)||!ValidateSkillTarget(Target)||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())return false;
-    const double Damage=S->Stats.Get(TEXT("physicalAttack"));if(!FMath::IsFinite(Damage)||Damage<=0)return false;
-    if(!SpawnArrow(Target,Damage))return false;
+    const double Damage=S->CombatStat(TEXT("physicalAttack"));if(!FMath::IsFinite(Damage)||Damage<=0)return false;
+    auto* BasicArrow=SpawnArrow(Target,Damage);if(!BasicArrow)return false;BasicArrow->bBasicAttack=true;CancelHealingAura();
     const double Speed=S->Stats.Values.ContainsByPredicate([](const auto& V){return V.Key==TEXT("attackSpeed");})?S->Stats.Get(TEXT("attackSpeed")):1.;
-    AutoAttack.Started(Now,CelestAttackSpeed::Interval(Speed,CelestMagic::AutoAttacksPerSecond));
+    AutoAttack.Started(Now,CelestAttackSpeed::Interval(Speed,CelestMagic::AutoAttacksPerSecond)/FMath::Max(.001,S->DebuffAttackMultiplier()));
     MulticastArrowFacing(Target->GetActorLocation());bWantsToRun=false;
     return true;
 }
 void ACelestCharacter::StartArrowSkillCast(const FCelestSkillSummary& Skill,ACelestCreature* Target)
 {
+    CancelHealingAura();
     auto* S=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
     auto Notice=[&](const TCHAR* M){if(PC)PC->ClientInventoryNotice(M);};
-    if(!S||!Skill.ProjectileRanks.IsValidIndex(Skill.LearnedLevel-1))return;
+    if(!S||!S->CanUseSkill(Skill)||!Skill.ProjectileRanks.IsValidIndex(Skill.LearnedLevel-1))return;
     if(S->SkillCooldownRemaining(Skill.Number,GetWorld()->GetTimeSeconds())>0){Notice(TEXT("Skill ist noch in der Abklingzeit."));return;}
     if(!ValidateSkillTarget(Target)){Notice(TEXT("Schuss: lebendes Ziel, freie Sicht und hoechstens 12 Meter bis zur Trefferflaeche erforderlich."));return;}
     if(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()){Notice(TEXT("Zum Schiessen bitte stehen bleiben."));return;}
@@ -65,20 +67,24 @@ void ACelestCharacter::CompleteArrowSkillCast()
     auto* S=GetPlayerState<ACelestPlayerState>();auto* T=SkillTarget.Get();const int32 Number=CastingSkill;
     const auto* Definition=S?S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}):nullptr;
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||!Definition||Definition->LearnedLevel<1
-        ||!Definition->ProjectileRanks.IsValidIndex(Definition->LearnedLevel-1)||!ValidateSkillTarget(T)
+        ||!S->CanUseSkill(*Definition)||!Definition->ProjectileRanks.IsValidIndex(Definition->LearnedLevel-1)||!ValidateSkillTarget(T)
         ||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()||S->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0){CancelSkillCast();return;}
     const auto R=Definition->ProjectileRanks[Definition->LearnedLevel-1];
     if(R.ArrowWaves.IsEmpty()||!S->Mana.bReady||S->Mana.Current<R.Mana){CancelSkillCast();return;}
-    const double Damage=R.BaseDamage+S->Stats.Get(TEXT("physicalAttack"))+S->BuffSkillDamageBonus(Number,true);
+    CelestCombat::FDamageParts Raw;
+    if(!CelestCombat::BuildAttack({R.BaseDamage,0},{S->CombatStat(TEXT("physicalAttack")),0},{1,0},{S->BuffSkillDamageBonus(Number,true),0},Raw))
+    {CancelSkillCast();return;}
+    const double Damage=Raw.Total();
     if(!FMath::IsFinite(Damage)||Damage<=0){CancelSkillCast();return;}
     // Allocate first wave before paying. No projectile advances until the next tick.
-    TArray<ACelestArrowProjectile*> First;
-    for(int32 I=0;I<R.ArrowWaves[0];++I)if(auto* A=SpawnArrow(T,Damage,Number==51,CelestArrowStyle::ForSkill(Number)))First.Add(A);
+    ArrowDistributionCursor=0;ArrowAreaCenter=T->GetActorLocation();
+    TArray<ACelestArrowProjectile*> First=SpawnArrowWave(T,R.ArrowWaves[0],Damage,Number,R.ArrowEffects);
     if(First.Num()!=R.ArrowWaves[0]||!S->SpendMana(R.Mana)){for(auto* A:First)A->Destroy();CancelSkillCast();return;}
     const double Now=GetWorld()->GetTimeSeconds();
     S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
     FCelestSkillCooldown C;C.Number=Number;C.Duration=R.CooldownSeconds;C.Until=Now+R.CooldownSeconds;S->SkillCooldowns.Add(C);
     PendingArrowWaves=R.ArrowWaves;ArrowWaveIndex=1;ArrowWaveTarget=T;ArrowWaveDamage=Damage;
+    ArrowWaveEffects=R.ArrowEffects;ArrowWaveSkillNumber=Number;
     MulticastArrowCharge(0,false);
     CastingSkill=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
     if(ArrowWaveIndex<PendingArrowWaves.Num())GetWorldTimerManager().SetTimer(ArrowWaveTimer,this,&ACelestCharacter::ReleaseArrowWave,CelestArrow::WaveSpacing,true);
@@ -89,9 +95,9 @@ void ACelestCharacter::CompleteArrowSkillCast()
 void ACelestCharacter::ReleaseArrowWave()
 {
     auto* S=GetPlayerState<ACelestPlayerState>();auto* T=ArrowWaveTarget.Get();
-    if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||!ValidateSkillTarget(T)||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()||!PendingArrowWaves.IsValidIndex(ArrowWaveIndex))
+    if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||(ArrowWaveEffects.AreaRadiusCentimeters<=0&&!ValidateSkillTarget(T))||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()||!PendingArrowWaves.IsValidIndex(ArrowWaveIndex))
     {GetWorldTimerManager().ClearTimer(ArrowWaveTimer);PendingArrowWaves.Reset();ArrowWaveTarget.Reset();return;}
-    for(int32 I=0;I<PendingArrowWaves[ArrowWaveIndex];++I)SpawnArrow(T,ArrowWaveDamage);
+    SpawnArrowWave(T,PendingArrowWaves[ArrowWaveIndex],ArrowWaveDamage,ArrowWaveSkillNumber,ArrowWaveEffects);
     ++ArrowWaveIndex;
     if(ArrowWaveIndex>=PendingArrowWaves.Num()){GetWorldTimerManager().ClearTimer(ArrowWaveTimer);PendingArrowWaves.Reset();ArrowWaveTarget.Reset();}
 }

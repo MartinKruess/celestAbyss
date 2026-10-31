@@ -1,6 +1,6 @@
 # Alle Skills – vollständige Gesamtliste
 
-261 Skilldefinitionen aus dem aktuellen Datenbankexport vom 2026-10-28T21:24:43.355Z. Aktive Skills, Passive und Reserve-Skills sind enthalten. Klassenbezeichnungen entsprechen den gespeicherten Zuordnungen einschließlich Aufstiegsklassen; Lernbegrenzungen und Klassenspezialisierungen stehen im vollständigen Datensatz.
+261 Skilldefinitionen aus dem aktuellen Datenbankexport vom 2026-10-30T17:19:31.203Z. Aktive Skills, Passive und Reserve-Skills sind enthalten. Klassenbezeichnungen entsprechen den gespeicherten Zuordnungen einschließlich Aufstiegsklassen; Lernbegrenzungen und Klassenspezialisierungen stehen im vollständigen Datensatz.
 
 Die Wertetabellen zeigen den auf der jeweiligen Stufe aufgelösten direkten Wert. Einheiten, Auslöser, abgeleitete Boni und Bedingungen sind in der Beschreibung und im vollständigen Datensatz angegeben. Unvollständige Definitionen werden unverändert dargestellt.
 
@@ -17108,8 +17108,10 @@ Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: 
     ],
     "damageValueScope": "perHit",
     "timingStatus": "pending",
-    "projectileTargetDistributionStatus": "pending",
-    "canRepeatTarget": true
+    "projectileTargetDistributionStatus": "defined",
+    "canRepeatTarget": true,
+    "areaRadiusMeters": 4,
+    "targetDistribution": "roundRobinBeforeRepeating"
   },
   "castTimeSeconds": 0.2,
   "hasLingeringDamage": false,
@@ -25287,7 +25289,7 @@ Verbessert dauerhaft deinen Umgang mit zweihändigen Streitkolben. Auf Skillleve
 
 **Zuordnung:** Abenteuer, Butcher, Destroyer, Gladiator, Berserker, Knight, Templar, Herbalist, Witcher, Archer, Hunter, Druide, Alchemist, Summoner, Soulseeker, Bloodmage, Luminet, Lightmage, Healer, Priest, Ritualist, Shamane, High Elves, Villian, Shadowwarrior
 
-Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.
+Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.
 
 | Stufe | Mana | Cooldown |
 | ---: | ---: | ---: |
@@ -25333,8 +25335,8 @@ Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
-  "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
-  "description_eng": "Attempts to tame a creature. Requires a taming card matching the creature variant. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, card mappings, item consumption, target distance and interruption conditions remain to be defined.",
+  "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
+  "description_eng": "Attempts to tame a creature. Requires a binding stone suitable for the creature; the exact stone mapping remains to be defined. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, binding stone mappings, item consumption, target distance and interruption conditions remain to be defined.",
   "dmgType": "spell",
   "maxSkillLv": 3,
   "maxUpgradeLv": 10,
@@ -29125,7 +29127,7 @@ Eigenbuff mit einer einzigen Skillstufe für 600 Sekunden. Gewährt +2 Agilität
 
 **Zuordnung:** Archer, Hunter
 
-Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.
+Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten.
 
 | Stufe | Mana | Cooldown | Dauer |
 | ---: | ---: | ---: | ---: |
@@ -29155,8 +29157,8 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
   ],
   "currentSkillLv": 0,
   "currentUpgradeLv": 0,
-  "description_de": "Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
-  "description_eng": "Self buff lasting 12 seconds, bound to the enemy targeted on activation. Each successful own basic attack against that enemy triggers three additional ancestral arrows at the same target. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 36 to 360 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Separate hit/critical rules and behavior on target death remain pending. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. Ongoing Mana drain is calculated separately.",
+  "description_de": "Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten.",
+  "description_eng": "Self buff lasting 12 seconds, usable without selecting an enemy. Each successful own basic attack triggers two additional ancestral arrows at the enemy just hit. Ancestors follow your target changes, including after an enemy dies. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 24 to 240 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Additional arrows use ordinary physical hit, block and critical calculations. Arrows already in flight retain their target. Switching targets does not refresh the buff duration or cooldown. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts.",
   "dmgType": "selfbuff",
   "dur": 12,
   "maxSkillLv": 10,
@@ -29167,7 +29169,7 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
   "castTimeSeconds": 0.1,
   "effects": [
     {
-      "key": "ancestor-three-arrows",
+      "key": "ancestor-two-arrows",
       "type": "triggeredAttack",
       "target": "enemy",
       "value": 12,
@@ -29179,8 +29181,8 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
       },
       "durationSeconds": 12,
       "applicationTrigger": "ownBasicAttackHit",
-      "additionalProjectileCount": 3,
-      "requiresOriginalTarget": true,
+      "additionalProjectileCount": 2,
+      "requiresOriginalTarget": false,
       "affectsOnlyTriggerTarget": true,
       "excludesTriggeredAttacks": true,
       "excludeCompanionAttacks": true,
@@ -29277,6 +29279,13 @@ Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. 
     "classRankCosts": {},
     "furtherLevelsStatus": "defined",
     "version": 2
+  },
+  "astralVisualSettings": {
+    "projectionCount": 2,
+    "placement": "behindCasterLeftAndRight",
+    "scale": 1.12,
+    "style": "translucentAstralPrototype",
+    "projectilesEmbed": false
   }
 }
 ```

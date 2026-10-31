@@ -12,11 +12,16 @@ struct CELESTFRONTENDAPI_API FCelestItemDefinition
     GENERATED_BODY()
     UPROPERTY(BlueprintReadOnly) FString Key;
     UPROPERTY(BlueprintReadOnly) FString Name;
+    UPROPERTY(BlueprintReadOnly) FString Thumbnail;
+    UPROPERTY(BlueprintReadOnly) FVector4 ThumbnailRegion=FVector4(0,0,0,0);
     UPROPERTY(BlueprintReadOnly) int32 StackLimit=1;
     UPROPERTY(BlueprintReadOnly) int32 MinimumLevel=1;
     UPROPERTY(BlueprintReadOnly) double Health=0;
     UPROPERTY(BlueprintReadOnly) double Mana=0;
     UPROPERTY(BlueprintReadOnly) double CooldownSeconds=0;
+    UPROPERTY(BlueprintReadOnly) bool bSellable=false;
+    UPROPERTY(BlueprintReadOnly) bool bQuestItem=false;
+    UPROPERTY(BlueprintReadOnly) int64 SellPrice=0;
 };
 
 USTRUCT()
@@ -58,6 +63,7 @@ struct CELESTFRONTENDAPI_API FCelestInventoryState
     const FCelestItemDefinition* Definition(const FString& Key) const;
     bool AddItem(const FString& Key,int32 Amount);
     bool ConsumeOne(const FString& Id);
+    bool Sell(const FString& Id,int32 Amount);
     bool Transfer(const FString& Id,bool bDeposit,int32 Amount);
     bool TransferGold(bool bDeposit,int64 Amount);
     bool Move(const FString& Id,int32 Slot,bool bStorage=false);

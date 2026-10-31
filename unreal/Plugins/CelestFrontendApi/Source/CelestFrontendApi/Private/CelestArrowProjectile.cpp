@@ -1,5 +1,9 @@
 #include "CelestArrowProjectile.h"
 #include "CelestCreature.h"
+#include "CelestCombatHit.h"
+#include "CelestPlayerState.h"
+#include "CelestCharacter.h"
+#include "GameFramework/Controller.h"
 #include "CelestFireArrowVisual.h"
 #include "CelestArrowSkillVisual.h"
 #include "Components/SphereComponent.h"
@@ -31,7 +35,7 @@ void ACelestArrowProjectile::BeginPlay()
     OnRep_Stuck();OnRep_Release();
 }
 void ACelestArrowProjectile::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps)const
-{Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestArrowProjectile,bStuck);DOREPLIFETIME(ACelestArrowProjectile,bFireArrow);DOREPLIFETIME(ACelestArrowProjectile,SkillVisualStyle);DOREPLIFETIME(ACelestArrowProjectile,ReleaseOrigin);DOREPLIFETIME(ACelestArrowProjectile,ReleaseNormal);}
+{Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestArrowProjectile,bVanishOnHit);DOREPLIFETIME(ACelestArrowProjectile,bStuck);DOREPLIFETIME(ACelestArrowProjectile,bFireArrow);DOREPLIFETIME(ACelestArrowProjectile,SkillVisualStyle);DOREPLIFETIME(ACelestArrowProjectile,ReleaseOrigin);DOREPLIFETIME(ACelestArrowProjectile,ReleaseNormal);}
 FVector ACelestArrowProjectile::ChooseAim(AActor* Target,FVector From,int32 Sequence)
 {
     if(!IsValid(Target))return From;
@@ -50,6 +54,7 @@ void ACelestArrowProjectile::Launch(AActor* Target,double Damage,int32 Sequence,
 {
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12)return;
     TargetActor=Target;DamageSnapshot=Damage;
+    if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
     ReleaseOrigin=GetActorLocation();ReleaseNormal=(ChooseAim(Target,ReleaseOrigin,Sequence)-ReleaseOrigin).GetSafeNormal();
     bFireArrow=bFire;OnRep_Fire();
     SkillVisualStyle=bFire?0:FMath::Min<uint8>(Style,3);OnRep_SkillStyle();
@@ -99,11 +104,17 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     if(SkillVisualStyle)MulticastSkillImpact(Hit.ImpactPoint,Normal,Hit.GetComponent(),Hit.BoneName,SkillVisualStyle);
     TargetActor.Reset();SetLifeSpan(CelestArrow::Retention);ForceNetUpdate();
     double Applied=0;
-    if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor()))Applied=Creature->TakeDamage(float(DamageSnapshot),FDamageEvent(),GetInstigatorController(),this);
+    if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor()))
+    {
+        auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.bGuaranteedCritical=Effects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
+        Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
+        if(Applied>0)if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
+    }
+    if(bVanishOnHit)Destroy();
     UE_LOG(LogTemp,Display,TEXT("[CelestArrow] impact actor=%s surface=%s tip=%s penetration=5cm retention=20s damage=%.3f"),*GetNameSafe(Hit.GetActor()),*Hit.ImpactPoint.ToString(),*GetActorLocation().ToString(),Applied);
 }
 void ACelestArrowProjectile::OnRep_Stuck()
-{if(bStuck){Tip->SetCollisionEnabled(ECollisionEnabled::NoCollision);SetActorTickEnabled(false);if(IsValid(FireVisual)){FireVisual->StopFlight();FireVisual=nullptr;}if(IsValid(SkillVisual)){SkillVisual->StopFlight();SkillVisual=nullptr;}}UpdateMeshReveal();}
+{if(bStuck){Tip->SetCollisionEnabled(ECollisionEnabled::NoCollision);SetActorTickEnabled(false);if(bVanishOnHit)Mesh->SetVisibility(false);if(IsValid(FireVisual)){FireVisual->StopFlight();FireVisual=nullptr;}if(IsValid(SkillVisual)){SkillVisual->StopFlight();SkillVisual=nullptr;}}UpdateMeshReveal();}
 void ACelestArrowProjectile::OnRep_Fire()
 {
     if(GetNetMode()==NM_DedicatedServer||ReleaseNormal.IsNearlyZero()||!bFireArrow||bStuck||IsValid(FireVisual))return;
@@ -134,6 +145,7 @@ bool ACelestArrowProjectile::GetReleasePlane(FVector& Origin,FVector& Normal)con
 void ACelestArrowProjectile::OnRep_Release(){UpdateMeshReveal();OnRep_Fire();OnRep_SkillStyle();}
 void ACelestArrowProjectile::UpdateMeshReveal()
 {
+    if(bVanishOnHit&&bStuck){Mesh->SetVisibility(false);return;}
     if(ReleaseNormal.IsNearlyZero()&&!bStuck){Mesh->SetVisibility(false);return;}
     const double Alignment=FVector::DotProduct(GetActorForwardVector(),ReleaseNormal);
     const double Distance=FMath::Max(0.,FVector::DotProduct(GetActorLocation()-ReleaseOrigin,ReleaseNormal));

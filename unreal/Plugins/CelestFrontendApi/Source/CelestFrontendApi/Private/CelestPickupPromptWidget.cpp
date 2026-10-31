@@ -28,6 +28,7 @@ void UCelestPickupPromptWidget::NativeTick(const FGeometry& Geometry, float Delt
         else Prompt=Nearby->bExperienceReward?TEXT("F · Y-Box · 350.000 Erfahrungspunkte"):TEXT("F · X-Box · 500 Skillpunkte");
     }
     else if(PC&&PC->FindNearbyStorage())Prompt=TEXT("F · Persönliches Lager öffnen");
+    else if(PC&&PC->FindNearbyMerchant())Prompt=TEXT("F · Testhaendler oeffnen");
     Label->SetText(FText::FromString(Prompt));
     Label->SetColorAndOpacity(CelestUi::Ink());
 }

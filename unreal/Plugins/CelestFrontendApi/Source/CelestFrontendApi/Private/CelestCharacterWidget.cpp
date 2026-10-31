@@ -174,7 +174,7 @@ void UCelestCharacterWidget::RefreshStatusPanel()
             const bool Percent = Entry.Key == TEXT("attackSpeed") || Entry.Key == TEXT("movementSpeed") || Entry.Key == TEXT("criticalDamageBonus");
             // Stamina is stored as a normalized pool; present one full pool as 100 units.
             const double Scale = Percent || Entry.Key == TEXT("maxStamina") ? 100.0 : 1.0;
-            Text = N(Value->Value * Scale) + (Percent ? TEXT(" %") : TEXT(""));
+            Text = N(State->CombatStat(FName(*Entry.Key)) * Scale) + (Percent ? TEXT(" %") : TEXT(""));
         }
         Entry.Value->SetText(FText::FromString(Text));
     }
@@ -209,8 +209,12 @@ void UCelestCharacterWidget::Refresh()
             ClassEmblem->SetBrushFromTexture(Texture);
             ClassEmblem->SetVisibility(Texture?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
         }
-        HPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("HP  ") : TEXT("")) + N(State->Health.Current) + TEXT(" / ") + N(State->Health.Maximum) : TEXT("— / —")));
-        MPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("Mana  ") : TEXT("")) + N(State->Mana.Current) + TEXT(" / ") + N(State->Mana.Maximum) : TEXT("— / —")));
+        FNumberFormattingOptions VitalFormat;
+        VitalFormat.SetMaximumFractionalDigits(0);
+        VitalFormat.SetRoundingMode(ERoundingMode::ToNegativeInfinity);
+        const auto VitalNumber = [&VitalFormat](double Value) { return FText::AsNumber(Value, &VitalFormat).ToString(); };
+        HPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("HP  ") : TEXT("")) + VitalNumber(State->Health.Current) + TEXT(" / ") + VitalNumber(State->Health.Maximum) : TEXT("— / —")));
+        MPText->SetText(FText::FromString(Ready ? (Detailed() ? TEXT("Mana  ") : TEXT("")) + VitalNumber(State->Mana.Current) + TEXT(" / ") + VitalNumber(State->Mana.Maximum) : TEXT("— / —")));
         if (XPText) XPText->SetText(FText::FromString(Ready ? TEXT("XP  ") + N(State->Progress.Experience) + TEXT(" / ") + (State->Stats.NeededExperience ? N(State->Stats.NeededExperience) : TEXT("Max")) : TEXT("XP --")));
         HPBar->SetPercent(Ready ? Fraction(State->Health.Current, State->Health.Maximum) : 0);
         MPBar->SetPercent(Ready ? Fraction(State->Mana.Current, State->Mana.Maximum) : 0);
@@ -234,10 +238,10 @@ void UCelestCharacterWidget::Refresh()
                 }
                 else
                 {
-                    auto Append=[&Content](const FCelestStatValue& V)
+                    auto Append=[&Content,this](const FCelestStatValue& V)
                     {
                         const bool Critical=V.Key==TEXT("criticalDamageBonus");
-                        Content+=V.Label+TEXT(": ")+(V.bKnown?TEXT(""):TEXT("Bekannter Zusatz "))+N(Critical?V.Value*100:V.Value)+(Critical?TEXT(" % Zusatzschaden"):TEXT(""))+TEXT("\n");
+                        Content+=V.Label+TEXT(": ")+(V.bKnown?TEXT(""):TEXT("Bekannter Zusatz "))+N(Critical?V.Value*100:State->CombatStat(V.Key))+(Critical?TEXT(" % Zusatzschaden"):TEXT(""))+TEXT("\n");
                     };
                     Content=TEXT("ATTRIBUTE\n");
                     for (const auto& V:State->Stats.Values) if(V.bAttribute) Append(V);

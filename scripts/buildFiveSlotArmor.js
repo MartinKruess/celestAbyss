@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {ARMOR_SLOTS,allocateArmorTotal} from '../services/armorAllocation.js';
 import {armorRanksFromAnchor,sumArmorDefense} from '../services/armorRankProgression.js';
+import {armorEnglishFields} from '../services/armorLocalization.js';
 
 const read = async path => JSON.parse(await fs.readFile(path, 'utf8'));
 const audit = await read('data/balancing/armor-source-audit.json');
@@ -160,6 +161,7 @@ for(const sourceClass of Object.keys(themes)) for(let rank=names.cloaks.firstRan
 assert.equal(definition.cloaks.length,52);
 for(const set of definition.armorSets) assert.equal(set.partIds.length,6);
 assert.equal(new Set([...parts,...definition.cloaks].map(p=>p.id)).size,442);
+for(const part of [...definition.parts,...definition.cloaks])Object.assign(part,armorEnglishFields(part));
 const manifest=await read('data/balancing/armor-database-manifest.json').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
 const definitionHash=createHash('sha256').update(JSON.stringify({parts:definition.parts,cloaks:definition.cloaks,sets:definition.armorSets})).digest('hex');
 const databaseVerified=manifest?.status==='importedAndVerified'&&manifest.definitionHash===definitionHash;

@@ -36,6 +36,8 @@ public:
     void RewardCreature(ACelestPlayerController*,class ACelestCreature*);
     void UseItem(ACelestPlayerController*,const FString& Id,int32 Revision);
     void OpenStorage(ACelestPlayerController*,class ACelestStorageAccess*);
+    void OpenMerchant(ACelestPlayerController*,class ACelestMerchant*);
+    void SellItem(ACelestPlayerController*,const FString& Id,int32 Amount,int32 Revision);
     void TransferItem(ACelestPlayerController*,const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
     void TransferGold(ACelestPlayerController*,bool bDeposit,int64 Amount,int32 Revision);
     void MoveInventoryItem(ACelestPlayerController*,const FString& Id,int32 Slot,int32 Revision,bool bStorage=false);
@@ -51,6 +53,7 @@ private:
 #endif
     void SaveInventoryChange(ACelestPlayerController* Controller);
     void SpawnInventoryTestItems(APawn* Pawn);
+    void SpawnDevMapFixtures();
     bool bTestItemsSpawned = false;
     FCelestPlayState Snapshot(APlayerController* Controller, const FCelestGameConnection& Record) const;
     void Autosave();
@@ -63,6 +66,8 @@ private:
     TMap<APlayerController*, FCelestGameConnection> Connections;
     TMap<ACelestPlayerController*,TWeakObjectPtr<class ACelestStorageAccess>> OpenStorages;
     bool CanUseStorage(ACelestPlayerController*) const;
+    TMap<ACelestPlayerController*,TWeakObjectPtr<class ACelestMerchant>> OpenMerchants;
+    bool CanUseMerchant(ACelestPlayerController*) const;
     TMap<APlayerController*, FCelestLeavingPlayer> LeavingPlayers;
     TSet<APlayerController*> PendingAdmissions;
     FTimerHandle AutosaveTimer;

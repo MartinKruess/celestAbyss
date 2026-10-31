@@ -3406,7 +3406,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Leather Vest",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 1."
     },
     {
       "id": "armor-butcher-r1-pants",
@@ -3430,7 +3432,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 1."
     },
     {
       "id": "armor-butcher-r1-helmet",
@@ -3454,7 +3458,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Leather Cap",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 1."
     },
     {
       "id": "armor-butcher-r1-gloves",
@@ -3478,7 +3484,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Wrapped Gloves",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 1."
     },
     {
       "id": "armor-butcher-r1-boots",
@@ -3502,7 +3510,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Worn Boots",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 1."
     },
     {
       "id": "armor-butcher-r2-chest",
@@ -3526,7 +3536,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Jerkin",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 2."
     },
     {
       "id": "armor-butcher-r2-pants",
@@ -3550,7 +3562,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Sturdy Fur Trousers",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 2."
     },
     {
       "id": "armor-butcher-r2-helmet",
@@ -3574,7 +3588,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Open Leather Cowl",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 2."
     },
     {
       "id": "armor-butcher-r2-gloves",
@@ -3598,7 +3614,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Studded Gloves",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 2."
     },
     {
       "id": "armor-butcher-r2-boots",
@@ -3622,7 +3640,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Heavy Leather Boots",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 2."
     },
     {
       "id": "armor-butcher-r3-chest",
@@ -3646,7 +3666,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Studded Leather Cuirass",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 3."
     },
     {
       "id": "armor-butcher-r3-pants",
@@ -3670,7 +3692,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Hardened Leather Legguards",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 3."
     },
     {
       "id": "armor-butcher-r3-helmet",
@@ -3694,7 +3718,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron-Studded Cap",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 3."
     },
     {
       "id": "armor-butcher-r3-gloves",
@@ -3718,7 +3744,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Armored Leather Gloves",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 3."
     },
     {
       "id": "armor-butcher-r3-boots",
@@ -3742,7 +3770,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron-Toed Boots",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 3."
     },
     {
       "id": "armor-butcher-r4-chest",
@@ -3766,7 +3796,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Battlemaster's Armor",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 4."
     },
     {
       "id": "armor-butcher-r4-pants",
@@ -3790,7 +3822,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Bloodstitched Greaves",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 4."
     },
     {
       "id": "armor-butcher-r4-helmet",
@@ -3814,7 +3848,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Broken Iron Mask",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 4."
     },
     {
       "id": "armor-butcher-r4-gloves",
@@ -3838,7 +3874,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Mail Wraps",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 4."
     },
     {
       "id": "armor-butcher-r4-boots",
@@ -3862,7 +3900,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Bonebreaker Boots",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 4."
     },
     {
       "id": "armor-butcher-r5-chest",
@@ -3886,7 +3926,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Butcher's Plate – Chest R5",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 5."
     },
     {
       "id": "armor-butcher-r5-pants",
@@ -3910,7 +3952,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Butcher's Plate – Leggings R5",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 5."
     },
     {
       "id": "armor-butcher-r5-helmet",
@@ -3934,7 +3978,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Butcher's Plate – Helmet R5",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 5."
     },
     {
       "id": "armor-butcher-r5-gloves",
@@ -3958,7 +4004,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Butcher's Plate – Gloves R5",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 5."
     },
     {
       "id": "armor-butcher-r5-boots",
@@ -3982,7 +4030,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Butcher's Plate – Shoes R5",
+      "description_eng": "Armor piece for Butcher / Destroyer, rank 5."
     },
     {
       "id": "armor-butcher-r6-chest",
@@ -4008,7 +4058,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel-Studded Leather Vest",
+      "description_eng": "A sturdy leather vest with narrow blacksteel plates over the chest and ribs. The arms remain free."
     },
     {
       "id": "armor-butcher-r6-pants",
@@ -4034,7 +4086,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Leather Trousers with Blacksteel Splints",
+      "description_eng": "Sturdy leather trousers with individually fastened blacksteel splints over the shins and thighs."
     },
     {
       "id": "armor-butcher-r6-helmet",
@@ -4060,7 +4114,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Open Blacksteel Mask",
+      "description_eng": "An open mask of matte blacksteel framing the forehead and cheeks."
     },
     {
       "id": "armor-butcher-r6-gloves",
@@ -4086,7 +4142,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Wraps",
+      "description_eng": "Sturdy leather wraps with small blacksteel plates over the knuckles and backs of the hands."
     },
     {
       "id": "armor-butcher-r6-boots",
@@ -4112,7 +4170,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel-Trimmed Boots",
+      "description_eng": "Sturdy leather boots with blacksteel toe caps and flexible shaft reinforcements."
     },
     {
       "id": "armor-gladiator-r1-chest",
@@ -4136,7 +4196,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Lined Leather Jerkin",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 1."
     },
     {
       "id": "armor-gladiator-r1-pants",
@@ -4160,7 +4222,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Cloth Trousers",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 1."
     },
     {
       "id": "armor-gladiator-r1-helmet",
@@ -4184,7 +4248,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Leather Cap",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 1."
     },
     {
       "id": "armor-gladiator-r1-gloves",
@@ -4208,7 +4274,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Light Leather Gloves",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 1."
     },
     {
       "id": "armor-gladiator-r1-boots",
@@ -4232,7 +4300,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Sturdy Leather Shoes",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 1."
     },
     {
       "id": "armor-gladiator-r2-chest",
@@ -4256,7 +4326,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Ringmail Vest",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 2."
     },
     {
       "id": "armor-gladiator-r2-pants",
@@ -4280,7 +4352,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Trousers",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 2."
     },
     {
       "id": "armor-gladiator-r2-helmet",
@@ -4304,7 +4378,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Open Iron Helmet",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 2."
     },
     {
       "id": "armor-gladiator-r2-gloves",
@@ -4328,7 +4404,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Studded Gloves",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 2."
     },
     {
       "id": "armor-gladiator-r2-boots",
@@ -4352,7 +4430,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Studded Leather Boots",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 2."
     },
     {
       "id": "armor-gladiator-r3-chest",
@@ -4376,7 +4456,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Breastplate",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 3."
     },
     {
       "id": "armor-gladiator-r3-pants",
@@ -4400,7 +4482,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Greaves",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 3."
     },
     {
       "id": "armor-gladiator-r3-helmet",
@@ -4424,7 +4508,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Nasal Helmet",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 3."
     },
     {
       "id": "armor-gladiator-r3-gloves",
@@ -4448,7 +4534,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Gauntlets",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 3."
     },
     {
       "id": "armor-gladiator-r3-boots",
@@ -4472,7 +4560,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Splinted Boots",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 3."
     },
     {
       "id": "armor-gladiator-r4-chest",
@@ -4496,7 +4586,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Challenger's Cuirass",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 4."
     },
     {
       "id": "armor-gladiator-r4-pants",
@@ -4520,7 +4612,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Sandscarred Legguards",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 4."
     },
     {
       "id": "armor-gladiator-r4-helmet",
@@ -4544,7 +4638,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Helm of the Final Round",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 4."
     },
     {
       "id": "armor-gladiator-r4-gloves",
@@ -4568,7 +4664,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Victor's Grasp",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 4."
     },
     {
       "id": "armor-gladiator-r4-boots",
@@ -4592,7 +4690,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Sandring Boots",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 4."
     },
     {
       "id": "armor-gladiator-r5-chest",
@@ -4616,7 +4716,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Arena Armor – Chest R5",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 5."
     },
     {
       "id": "armor-gladiator-r5-pants",
@@ -4640,7 +4742,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Arena Armor – Leggings R5",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 5."
     },
     {
       "id": "armor-gladiator-r5-helmet",
@@ -4664,7 +4768,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Arena Armor – Helmet R5",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 5."
     },
     {
       "id": "armor-gladiator-r5-gloves",
@@ -4688,7 +4794,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Arena Armor – Gloves R5",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 5."
     },
     {
       "id": "armor-gladiator-r5-boots",
@@ -4712,7 +4820,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Arena Armor – Shoes R5",
+      "description_eng": "Armor piece for Gladiator / Berserker, rank 5."
     },
     {
       "id": "armor-gladiator-r6-chest",
@@ -4738,7 +4848,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Armor",
+      "description_eng": "A heavy breastplate of overlapping blacksteel plates with broad, riveted shoulder pieces."
     },
     {
       "id": "armor-gladiator-r6-pants",
@@ -4764,7 +4876,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Hardened Blacksteel Legplates",
+      "description_eng": "Hardened blacksteel legplates worn over sturdy leather straps."
     },
     {
       "id": "armor-gladiator-r6-helmet",
@@ -4790,7 +4904,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Ironbreaker Helm",
+      "description_eng": "A massive blacksteel helmet with a prominent brow ridge and wide eye slits."
     },
     {
       "id": "armor-gladiator-r6-gloves",
@@ -4816,7 +4932,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Handguards",
+      "description_eng": "Heavy handguards with black metal plates over the backs of the hands and cuffs."
     },
     {
       "id": "armor-gladiator-r6-boots",
@@ -4842,7 +4960,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Combat Boots",
+      "description_eng": "Tall combat boots with sturdy blacksteel splints and broad metal toe caps."
     },
     {
       "id": "armor-tank-r1-chest",
@@ -4866,7 +4986,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Quilted Cloth Armor",
+      "description_eng": "Armor piece for Knight / Templar, rank 1."
     },
     {
       "id": "armor-tank-r1-pants",
@@ -4890,7 +5012,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Lined Linen Trousers",
+      "description_eng": "Armor piece for Knight / Templar, rank 1."
     },
     {
       "id": "armor-tank-r1-helmet",
@@ -4914,7 +5038,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Padded Cap",
+      "description_eng": "Armor piece for Knight / Templar, rank 1."
     },
     {
       "id": "armor-tank-r1-gloves",
@@ -4938,7 +5064,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Thick Leather Gloves",
+      "description_eng": "Armor piece for Knight / Templar, rank 1."
     },
     {
       "id": "armor-tank-r1-boots",
@@ -4962,7 +5090,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Sturdy Leather Boots",
+      "description_eng": "Armor piece for Knight / Templar, rank 1."
     },
     {
       "id": "armor-tank-r2-chest",
@@ -4986,7 +5116,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Simple Mail Shirt",
+      "description_eng": "Armor piece for Knight / Templar, rank 2."
     },
     {
       "id": "armor-tank-r2-pants",
@@ -5010,7 +5142,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Trousers",
+      "description_eng": "Armor piece for Knight / Templar, rank 2."
     },
     {
       "id": "armor-tank-r2-helmet",
@@ -5034,7 +5168,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Skullcap",
+      "description_eng": "Armor piece for Knight / Templar, rank 2."
     },
     {
       "id": "armor-tank-r2-gloves",
@@ -5058,7 +5194,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Mail Gloves",
+      "description_eng": "Armor piece for Knight / Templar, rank 2."
     },
     {
       "id": "armor-tank-r2-boots",
@@ -5082,7 +5220,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Studded Boots",
+      "description_eng": "Armor piece for Knight / Templar, rank 2."
     },
     {
       "id": "armor-tank-r3-chest",
@@ -5106,7 +5246,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Plate Cuirass",
+      "description_eng": "Armor piece for Knight / Templar, rank 3."
     },
     {
       "id": "armor-tank-r3-pants",
@@ -5130,7 +5272,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Legguards",
+      "description_eng": "Armor piece for Knight / Templar, rank 3."
     },
     {
       "id": "armor-tank-r3-helmet",
@@ -5154,7 +5298,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Enclosed Iron Helmet",
+      "description_eng": "Armor piece for Knight / Templar, rank 3."
     },
     {
       "id": "armor-tank-r3-gloves",
@@ -5178,7 +5324,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Plate Gauntlets",
+      "description_eng": "Armor piece for Knight / Templar, rank 3."
     },
     {
       "id": "armor-tank-r3-boots",
@@ -5202,7 +5350,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Iron Sabatons",
+      "description_eng": "Armor piece for Knight / Templar, rank 3."
     },
     {
       "id": "armor-tank-r4-chest",
@@ -5226,7 +5376,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Oathwatch",
+      "description_eng": "Armor piece for Knight / Templar, rank 4."
     },
     {
       "id": "armor-tank-r4-pants",
@@ -5250,7 +5402,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Bulwark Legguards",
+      "description_eng": "Armor piece for Knight / Templar, rank 4."
     },
     {
       "id": "armor-tank-r4-helmet",
@@ -5274,7 +5428,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Visor of the Dawn Watch",
+      "description_eng": "Armor piece for Knight / Templar, rank 4."
     },
     {
       "id": "armor-tank-r4-gloves",
@@ -5298,7 +5454,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian's Gloves",
+      "description_eng": "Armor piece for Knight / Templar, rank 4."
     },
     {
       "id": "armor-tank-r4-boots",
@@ -5322,7 +5480,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Stance of the Unyielding",
+      "description_eng": "Armor piece for Knight / Templar, rank 4."
     },
     {
       "id": "armor-tank-r5-chest",
@@ -5346,7 +5506,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian Plate – Chest R5",
+      "description_eng": "Armor piece for Knight / Templar, rank 5."
     },
     {
       "id": "armor-tank-r5-pants",
@@ -5370,7 +5532,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian Plate – Leggings R5",
+      "description_eng": "Armor piece for Knight / Templar, rank 5."
     },
     {
       "id": "armor-tank-r5-helmet",
@@ -5394,7 +5558,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian Plate – Helmet R5",
+      "description_eng": "Armor piece for Knight / Templar, rank 5."
     },
     {
       "id": "armor-tank-r5-gloves",
@@ -5418,7 +5584,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian Plate – Gloves R5",
+      "description_eng": "Armor piece for Knight / Templar, rank 5."
     },
     {
       "id": "armor-tank-r5-boots",
@@ -5442,7 +5610,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Guardian Plate – Shoes R5",
+      "description_eng": "Armor piece for Knight / Templar, rank 5."
     },
     {
       "id": "armor-tank-r6-chest",
@@ -5468,7 +5638,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Plate Cuirass",
+      "description_eng": "An enclosed blacksteel cuirass with a high collar and broad shoulder plates."
     },
     {
       "id": "armor-tank-r6-pants",
@@ -5494,7 +5666,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Enclosed Blacksteel Legguards",
+      "description_eng": "Full legguards of overlapping blacksteel plates enclosing the hips, knees, and shins."
     },
     {
       "id": "armor-tank-r6-helmet",
@@ -5520,7 +5694,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Visored Helm",
+      "description_eng": "An enclosed blacksteel helmet with a movable visor and a narrow eye slit."
     },
     {
       "id": "armor-tank-r6-gloves",
@@ -5546,7 +5722,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Gauntlets",
+      "description_eng": "Articulated blacksteel gauntlets with long, protective cuffs."
     },
     {
       "id": "armor-tank-r6-boots",
@@ -5572,7 +5750,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blacksteel Sabatons",
+      "description_eng": "Enclosed sabatons of articulated blacksteel plates with reinforced heels."
     },
     {
       "id": "armor-villain-r1-chest",
@@ -5596,7 +5776,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Light Leather Jerkin",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 1."
     },
     {
       "id": "armor-villain-r1-pants",
@@ -5620,7 +5802,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Trousers",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 1."
     },
     {
       "id": "armor-villain-r1-helmet",
@@ -5644,7 +5828,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Hood",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 1."
     },
     {
       "id": "armor-villain-r1-gloves",
@@ -5668,7 +5854,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Thin Leather Gloves",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 1."
     },
     {
       "id": "armor-villain-r1-boots",
@@ -5692,7 +5880,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Soft Leather Shoes",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 1."
     },
     {
       "id": "armor-villain-r2-chest",
@@ -5716,7 +5906,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Supple Leather Jacket",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 2."
     },
     {
       "id": "armor-villain-r2-pants",
@@ -5740,7 +5932,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Suede Trousers",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 2."
     },
     {
       "id": "armor-villain-r2-helmet",
@@ -5764,7 +5958,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Leather Hood",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 2."
     },
     {
       "id": "armor-villain-r2-gloves",
@@ -5788,7 +5984,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Gloves",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 2."
     },
     {
       "id": "armor-villain-r2-boots",
@@ -5812,7 +6010,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Light Hiking Boots",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 2."
     },
     {
       "id": "armor-villain-r3-chest",
@@ -5836,7 +6036,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Riveted Leather Cuirass",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 3."
     },
     {
       "id": "armor-villain-r3-pants",
@@ -5860,7 +6062,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Double-Stitched Leather Trousers",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 3."
     },
     {
       "id": "armor-villain-r3-helmet",
@@ -5884,7 +6088,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Hunting Hood",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 3."
     },
     {
       "id": "armor-villain-r3-gloves",
@@ -5908,7 +6114,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Nimblefinger Gloves",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 3."
     },
     {
       "id": "armor-villain-r3-boots",
@@ -5932,7 +6140,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft-Soled Hunting Boots",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 3."
     },
     {
       "id": "armor-villain-r4-chest",
@@ -5956,7 +6166,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Jerkin of the False Trail",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 4."
     },
     {
       "id": "armor-villain-r4-pants",
@@ -5980,7 +6192,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Hidden Pockets",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 4."
     },
     {
       "id": "armor-villain-r4-helmet",
@@ -6004,7 +6218,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nameless Mask",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 4."
     },
     {
       "id": "armor-villain-r4-gloves",
@@ -6028,7 +6244,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Lockpicker's Gloves",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 4."
     },
     {
       "id": "armor-villain-r4-boots",
@@ -6052,7 +6270,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Silent Soles",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 4."
     },
     {
       "id": "armor-villain-r5-chest",
@@ -6076,7 +6296,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Shadow Leather – Chest R5",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 5."
     },
     {
       "id": "armor-villain-r5-pants",
@@ -6100,7 +6322,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Shadow Leather – Leggings R5",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 5."
     },
     {
       "id": "armor-villain-r5-helmet",
@@ -6124,7 +6348,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Shadow Leather – Helmet R5",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 5."
     },
     {
       "id": "armor-villain-r5-gloves",
@@ -6148,7 +6374,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Shadow Leather – Gloves R5",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 5."
     },
     {
       "id": "armor-villain-r5-boots",
@@ -6172,7 +6400,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Shadow Leather – Shoes R5",
+      "description_eng": "Armor piece for Rogue / Shadow Warrior, rank 5."
     },
     {
       "id": "armor-villain-r6-chest",
@@ -6198,7 +6428,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Nightscale Vest of the Duskbloom",
+      "description_eng": "A close-fitting leather vest with small, matte-black scales. The emblem of a Duskbloom is hidden beneath the collar."
     },
     {
       "id": "armor-villain-r6-pants",
@@ -6224,7 +6456,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Nightleather Leggings of the Duskbloom",
+      "description_eng": "Dark leather leggings with reinforced knees and concealed seams. Narrow violet edging breaks up the black."
     },
     {
       "id": "armor-villain-r6-helmet",
@@ -6250,7 +6484,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Shadow Hood of the Duskbloom",
+      "description_eng": "A deeply projecting hood with a soft lining. The Duskbloom is visible only on the inside of the hem."
     },
     {
       "id": "armor-villain-r6-gloves",
@@ -6276,7 +6512,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Blackscale Gloves of the Duskbloom",
+      "description_eng": "Flexible leather gloves with black scales over the backs of the hands and knuckles. The fingers remain free of plates."
     },
     {
       "id": "armor-villain-r6-boots",
@@ -6302,7 +6540,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Silent Boots of the Duskbloom",
+      "description_eng": "Dark boots with soft shafts, flat fastenings, and layered soles. A small flower emblem lies beneath each buckle."
     },
     {
       "id": "armor-bloodmage-r1-chest",
@@ -6326,7 +6566,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Tunic",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 1."
     },
     {
       "id": "armor-bloodmage-r1-pants",
@@ -6350,7 +6592,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 1."
     },
     {
       "id": "armor-bloodmage-r1-helmet",
@@ -6374,7 +6618,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Cowl",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 1."
     },
     {
       "id": "armor-bloodmage-r1-gloves",
@@ -6398,7 +6644,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Gloves",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 1."
     },
     {
       "id": "armor-bloodmage-r1-boots",
@@ -6422,7 +6670,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Shoes",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 1."
     },
     {
       "id": "armor-bloodmage-r2-chest",
@@ -6446,7 +6696,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Plain Wool Robe",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 2."
     },
     {
       "id": "armor-bloodmage-r2-pants",
@@ -6470,7 +6722,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft Cloth Trousers",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 2."
     },
     {
       "id": "armor-bloodmage-r2-helmet",
@@ -6494,7 +6748,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Wool Hood",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 2."
     },
     {
       "id": "armor-bloodmage-r2-gloves",
@@ -6518,7 +6774,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Fine-Woven Gloves",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 2."
     },
     {
       "id": "armor-bloodmage-r2-boots",
@@ -6542,7 +6800,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Shoes",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 2."
     },
     {
       "id": "armor-bloodmage-r3-chest",
@@ -6566,7 +6826,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Silk Robe",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 3."
     },
     {
       "id": "armor-bloodmage-r3-pants",
@@ -6590,7 +6852,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Trousers",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 3."
     },
     {
       "id": "armor-bloodmage-r3-helmet",
@@ -6614,7 +6878,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Hood",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 3."
     },
     {
       "id": "armor-bloodmage-r3-gloves",
@@ -6638,7 +6904,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Gloves",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 3."
     },
     {
       "id": "armor-bloodmage-r3-boots",
@@ -6662,7 +6930,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Velvet Shoes",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 3."
     },
     {
       "id": "armor-bloodmage-r4-chest",
@@ -6686,7 +6956,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Garb of the Final Invocation",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 4."
     },
     {
       "id": "armor-bloodmage-r4-pants",
@@ -6710,7 +6982,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ashwoven Leggings",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 4."
     },
     {
       "id": "armor-bloodmage-r4-helmet",
@@ -6734,7 +7008,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Veil of the Nameless",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 4."
     },
     {
       "id": "armor-bloodmage-r4-gloves",
@@ -6758,7 +7034,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Sacrificial Hands",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 4."
     },
     {
       "id": "armor-bloodmage-r4-boots",
@@ -6782,7 +7060,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Steps into the Beyond",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 4."
     },
     {
       "id": "armor-bloodmage-r5-chest",
@@ -6806,7 +7086,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ritual Garb – Chest R5",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 5."
     },
     {
       "id": "armor-bloodmage-r5-pants",
@@ -6830,7 +7112,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ritual Garb – Leggings R5",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 5."
     },
     {
       "id": "armor-bloodmage-r5-helmet",
@@ -6854,7 +7138,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ritual Garb – Helmet R5",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 5."
     },
     {
       "id": "armor-bloodmage-r5-gloves",
@@ -6878,7 +7164,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ritual Garb – Gloves R5",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 5."
     },
     {
       "id": "armor-bloodmage-r5-boots",
@@ -6902,7 +7190,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ritual Garb – Shoes R5",
+      "description_eng": "Armor piece for Ritualist / Blood Mage, rank 5."
     },
     {
       "id": "armor-bloodmage-r6-chest",
@@ -6928,7 +7218,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Nightweaver Robe of the Duskbloom",
+      "description_eng": "A dark violet robe with a smoke-gray lining. Intertwined embroidery leads to a half-closed Duskbloom at the hem."
     },
     {
       "id": "armor-bloodmage-r6-pants",
@@ -6954,7 +7246,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ashsilk Leggings of the Duskbloom",
+      "description_eng": "Ash-gray silk leggings with dark side panels. Their delicate patterns become visible only up close."
     },
     {
       "id": "armor-bloodmage-r6-helmet",
@@ -6980,7 +7274,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ashen Cowl of the Duskbloom",
+      "description_eng": "A deep-cut cowl of matte gray cloth. Violet threads form the narrow petals of a Duskbloom along its edge."
     },
     {
       "id": "armor-bloodmage-r6-gloves",
@@ -7006,7 +7302,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Shadowthread Grips of the Duskbloom",
+      "description_eng": "Long, close-fitting gloves with dark thread wrapped around the fingers. Small flower emblems are embroidered on the backs."
     },
     {
       "id": "armor-bloodmage-r6-boots",
@@ -7032,7 +7330,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ritual Shoes of the Duskbloom",
+      "description_eng": "Dark shoes with flat buckles and carefully stitched cloth inserts. Their violet decorative stitching echoes the lines of ancient ritual circles."
     },
     {
       "id": "armor-healer-r1-chest",
@@ -7056,7 +7356,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Tunic",
+      "description_eng": "Armor piece for Healer / Priest, rank 1."
     },
     {
       "id": "armor-healer-r1-pants",
@@ -7080,7 +7382,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Healer / Priest, rank 1."
     },
     {
       "id": "armor-healer-r1-helmet",
@@ -7104,7 +7408,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Cowl",
+      "description_eng": "Armor piece for Healer / Priest, rank 1."
     },
     {
       "id": "armor-healer-r1-gloves",
@@ -7128,7 +7434,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Gloves",
+      "description_eng": "Armor piece for Healer / Priest, rank 1."
     },
     {
       "id": "armor-healer-r1-boots",
@@ -7152,7 +7460,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Shoes",
+      "description_eng": "Armor piece for Healer / Priest, rank 1."
     },
     {
       "id": "armor-healer-r2-chest",
@@ -7176,7 +7486,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Plain Wool Robe",
+      "description_eng": "Armor piece for Healer / Priest, rank 2."
     },
     {
       "id": "armor-healer-r2-pants",
@@ -7200,7 +7512,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft Cloth Trousers",
+      "description_eng": "Armor piece for Healer / Priest, rank 2."
     },
     {
       "id": "armor-healer-r2-helmet",
@@ -7224,7 +7538,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Wool Hood",
+      "description_eng": "Armor piece for Healer / Priest, rank 2."
     },
     {
       "id": "armor-healer-r2-gloves",
@@ -7248,7 +7564,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Fine-Woven Gloves",
+      "description_eng": "Armor piece for Healer / Priest, rank 2."
     },
     {
       "id": "armor-healer-r2-boots",
@@ -7272,7 +7590,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Shoes",
+      "description_eng": "Armor piece for Healer / Priest, rank 2."
     },
     {
       "id": "armor-healer-r3-chest",
@@ -7296,7 +7616,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Silk Robe",
+      "description_eng": "Armor piece for Healer / Priest, rank 3."
     },
     {
       "id": "armor-healer-r3-pants",
@@ -7320,7 +7642,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Trousers",
+      "description_eng": "Armor piece for Healer / Priest, rank 3."
     },
     {
       "id": "armor-healer-r3-helmet",
@@ -7344,7 +7668,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Hood",
+      "description_eng": "Armor piece for Healer / Priest, rank 3."
     },
     {
       "id": "armor-healer-r3-gloves",
@@ -7368,7 +7694,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Gloves",
+      "description_eng": "Armor piece for Healer / Priest, rank 3."
     },
     {
       "id": "armor-healer-r3-boots",
@@ -7392,7 +7720,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Velvet Shoes",
+      "description_eng": "Armor piece for Healer / Priest, rank 3."
     },
     {
       "id": "armor-healer-r4-chest",
@@ -7416,7 +7746,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Robe of Quiet Refuge",
+      "description_eng": "Armor piece for Healer / Priest, rank 4."
     },
     {
       "id": "armor-healer-r4-pants",
@@ -7440,7 +7772,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Linen of Recovery",
+      "description_eng": "Armor piece for Healer / Priest, rank 4."
     },
     {
       "id": "armor-healer-r4-helmet",
@@ -7464,7 +7798,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cowl of Morning Light",
+      "description_eng": "Armor piece for Healer / Priest, rank 4."
     },
     {
       "id": "armor-healer-r4-gloves",
@@ -7488,7 +7824,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Hands of Mercy",
+      "description_eng": "Armor piece for Healer / Priest, rank 4."
     },
     {
       "id": "armor-healer-r4-boots",
@@ -7512,7 +7850,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Pilgrim's Shoes",
+      "description_eng": "Armor piece for Healer / Priest, rank 4."
     },
     {
       "id": "armor-healer-r5-chest",
@@ -7536,7 +7876,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Blessed Garb – Chest R5",
+      "description_eng": "Armor piece for Healer / Priest, rank 5."
     },
     {
       "id": "armor-healer-r5-pants",
@@ -7560,7 +7902,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Blessed Garb – Leggings R5",
+      "description_eng": "Armor piece for Healer / Priest, rank 5."
     },
     {
       "id": "armor-healer-r5-helmet",
@@ -7584,7 +7928,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Blessed Garb – Helmet R5",
+      "description_eng": "Armor piece for Healer / Priest, rank 5."
     },
     {
       "id": "armor-healer-r5-gloves",
@@ -7608,7 +7954,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Blessed Garb – Gloves R5",
+      "description_eng": "Armor piece for Healer / Priest, rank 5."
     },
     {
       "id": "armor-healer-r5-boots",
@@ -7632,7 +7980,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Blessed Garb – Shoes R5",
+      "description_eng": "Armor piece for Healer / Priest, rank 5."
     },
     {
       "id": "armor-healer-r6-chest",
@@ -7658,7 +8008,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Fine Robe of Numara",
+      "description_eng": "A fine robe with softly draped cloth panels and a densely woven lining. Subtle embroidery follows the collar and long hem."
     },
     {
       "id": "armor-healer-r6-pants",
@@ -7684,7 +8036,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Restweaver Leggings of Numara",
+      "description_eng": "Supple cloth leggings with flat seams and carefully reinforced knees. The hems bear the same fine patterns as the robe."
     },
     {
       "id": "armor-healer-r6-helmet",
@@ -7710,7 +8064,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Guardian's Cowl of Numara",
+      "description_eng": "A light cowl with a soft inner band. Narrow embroidered lines border the brow and the draping cloth sides."
     },
     {
       "id": "armor-healer-r6-gloves",
@@ -7736,7 +8092,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Soothing Hands of Numara",
+      "description_eng": "Fine gloves with supple fingers and reinforced palms. Long cuffs fit neatly against the sleeves of the robe."
     },
     {
       "id": "armor-healer-r6-boots",
@@ -7762,7 +8120,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Gentle Steps of Numara",
+      "description_eng": "Light shoes with soft cloth uppers and sturdy leather soles. Small embroideries on the tongues echo the patterns of the other pieces."
     },
     {
       "id": "armor-lightmage-r1-chest",
@@ -7786,7 +8146,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Tunic",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 1."
     },
     {
       "id": "armor-lightmage-r1-pants",
@@ -7810,7 +8172,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 1."
     },
     {
       "id": "armor-lightmage-r1-helmet",
@@ -7834,7 +8198,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Cowl",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 1."
     },
     {
       "id": "armor-lightmage-r1-gloves",
@@ -7858,7 +8224,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Gloves",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 1."
     },
     {
       "id": "armor-lightmage-r1-boots",
@@ -7882,7 +8250,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Shoes",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 1."
     },
     {
       "id": "armor-lightmage-r2-chest",
@@ -7906,7 +8276,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Plain Wool Robe",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 2."
     },
     {
       "id": "armor-lightmage-r2-pants",
@@ -7930,7 +8302,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft Cloth Trousers",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 2."
     },
     {
       "id": "armor-lightmage-r2-helmet",
@@ -7954,7 +8328,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Wool Hood",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 2."
     },
     {
       "id": "armor-lightmage-r2-gloves",
@@ -7978,7 +8354,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Fine-Woven Gloves",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 2."
     },
     {
       "id": "armor-lightmage-r2-boots",
@@ -8002,7 +8380,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Shoes",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 2."
     },
     {
       "id": "armor-lightmage-r3-chest",
@@ -8026,7 +8406,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Silk Robe",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 3."
     },
     {
       "id": "armor-lightmage-r3-pants",
@@ -8050,7 +8432,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Trousers",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 3."
     },
     {
       "id": "armor-lightmage-r3-helmet",
@@ -8074,7 +8458,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Embroidered Hood",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 3."
     },
     {
       "id": "armor-lightmage-r3-gloves",
@@ -8098,7 +8484,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Silk Gloves",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 3."
     },
     {
       "id": "armor-lightmage-r3-boots",
@@ -8122,7 +8510,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Velvet Shoes",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 3."
     },
     {
       "id": "armor-lightmage-r4-chest",
@@ -8146,7 +8536,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Mantle of Refraction",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 4."
     },
     {
       "id": "armor-lightmage-r4-pants",
@@ -8170,7 +8562,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Sunsilk Leggings",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 4."
     },
     {
       "id": "armor-lightmage-r4-helmet",
@@ -8194,7 +8588,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Diadem of the First Ray",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 4."
     },
     {
       "id": "armor-lightmage-r4-gloves",
@@ -8218,7 +8614,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Prism Gloves",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 4."
     },
     {
       "id": "armor-lightmage-r4-boots",
@@ -8242,7 +8640,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Steps of Twilight",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 4."
     },
     {
       "id": "armor-lightmage-r5-chest",
@@ -8266,7 +8666,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Light Garb – Chest R5",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 5."
     },
     {
       "id": "armor-lightmage-r5-pants",
@@ -8290,7 +8692,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Light Garb – Leggings R5",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 5."
     },
     {
       "id": "armor-lightmage-r5-helmet",
@@ -8314,7 +8718,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Light Garb – Helmet R5",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 5."
     },
     {
       "id": "armor-lightmage-r5-gloves",
@@ -8338,7 +8744,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Light Garb – Gloves R5",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 5."
     },
     {
       "id": "armor-lightmage-r5-boots",
@@ -8362,7 +8770,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Light Garb – Shoes R5",
+      "description_eng": "Armor piece for Luminet / Light Mage, rank 5."
     },
     {
       "id": "armor-lightmage-r6-chest",
@@ -8388,7 +8798,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Fine Robe of the Dawn Petal",
+      "description_eng": "A fine, ivory-colored robe. Silver stitching traces the open petals of a Dawn Petal along the hem."
     },
     {
       "id": "armor-lightmage-r6-pants",
@@ -8414,7 +8826,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Leggings of the Dawn Petal",
+      "description_eng": "Softly draped leggings of dense, light-colored fabric. The intricate stitching is hidden on the inside."
     },
     {
       "id": "armor-lightmage-r6-helmet",
@@ -8440,7 +8854,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Silverweaver Cowl of the Dawn Petal",
+      "description_eng": "A light cowl with a mesh of fine silver threads. A small embroidered Dawn Petal rests above the forehead."
     },
     {
       "id": "armor-lightmage-r6-gloves",
@@ -8466,7 +8882,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Keeper's Gloves of the Dawn Petal",
+      "description_eng": "Supple gloves with carefully reinforced palms. Pale floral patterns adorn the long cuffs."
     },
     {
       "id": "armor-lightmage-r6-boots",
@@ -8492,7 +8910,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Gentle Steps of the Dawn Petal",
+      "description_eng": "Soft shoes with light cloth uppers and silver-edged tongues. Their shape is designed for long journeys and a steady footing."
     },
     {
       "id": "armor-kräuterkundler-r1-chest",
@@ -8516,7 +8936,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Leather Jacket",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 1."
     },
     {
       "id": "armor-kräuterkundler-r1-pants",
@@ -8540,7 +8962,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Linen Trousers",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 1."
     },
     {
       "id": "armor-kräuterkundler-r1-helmet",
@@ -8564,7 +8988,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Cap",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 1."
     },
     {
       "id": "armor-kräuterkundler-r1-gloves",
@@ -8588,7 +9014,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Work Gloves",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 1."
     },
     {
       "id": "armor-kräuterkundler-r1-boots",
@@ -8612,7 +9040,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Worn Leather Shoes",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 1."
     },
     {
       "id": "armor-kräuterkundler-r2-chest",
@@ -8636,7 +9066,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Sturdy Traveling Jerkin",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 2."
     },
     {
       "id": "armor-kräuterkundler-r2-pants",
@@ -8660,7 +9092,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Leather Trousers",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 2."
     },
     {
       "id": "armor-kräuterkundler-r2-helmet",
@@ -8684,7 +9118,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Hood",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 2."
     },
     {
       "id": "armor-kräuterkundler-r2-gloves",
@@ -8708,7 +9144,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Sturdy Leather Gloves",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 2."
     },
     {
       "id": "armor-kräuterkundler-r2-boots",
@@ -8732,7 +9170,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Hiking Boots",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 2."
     },
     {
       "id": "armor-kräuterkundler-r3-chest",
@@ -8756,7 +9196,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Waxed Leather Jacket",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 3."
     },
     {
       "id": "armor-kräuterkundler-r3-pants",
@@ -8780,7 +9222,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Thornproof Leather Trousers",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 3."
     },
     {
       "id": "armor-kräuterkundler-r3-helmet",
@@ -8804,7 +9248,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Wide-Brimmed Leather Hat",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 3."
     },
     {
       "id": "armor-kräuterkundler-r3-gloves",
@@ -8828,7 +9274,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Work Gloves",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 3."
     },
     {
       "id": "armor-kräuterkundler-r3-boots",
@@ -8852,7 +9300,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Traveling Boots",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 3."
     },
     {
       "id": "armor-kräuterkundler-r4-chest",
@@ -8876,7 +9326,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Poisoner's Apron",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 4."
     },
     {
       "id": "armor-kräuterkundler-r4-pants",
@@ -8900,7 +9352,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Thornproof Trousers",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 4."
     },
     {
       "id": "armor-kräuterkundler-r4-helmet",
@@ -8924,7 +9378,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Gatherer's Hood",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 4."
     },
     {
       "id": "armor-kräuterkundler-r4-gloves",
@@ -8948,7 +9404,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Rootgrips",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 4."
     },
     {
       "id": "armor-kräuterkundler-r4-boots",
@@ -8972,7 +9430,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Moor Boots",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 4."
     },
     {
       "id": "armor-kräuterkundler-r5-chest",
@@ -8996,7 +9456,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Herbal Leather – Chest R5",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 5."
     },
     {
       "id": "armor-kräuterkundler-r5-pants",
@@ -9020,7 +9482,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Herbal Leather – Leggings R5",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 5."
     },
     {
       "id": "armor-kräuterkundler-r5-helmet",
@@ -9044,7 +9508,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Herbal Leather – Helmet R5",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 5."
     },
     {
       "id": "armor-kräuterkundler-r5-gloves",
@@ -9068,7 +9534,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Herbal Leather – Gloves R5",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 5."
     },
     {
       "id": "armor-kräuterkundler-r5-boots",
@@ -9092,7 +9560,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Herbal Leather – Shoes R5",
+      "description_eng": "Armor piece for Herbalist / Witcher, rank 5."
     },
     {
       "id": "armor-kräuterkundler-r6-chest",
@@ -9118,7 +9588,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ashen Robe of the Ghost Rose",
+      "description_eng": "An ashen robe of dense cloth with a faded rose-colored lining. Fine embroidery on the chest and hem depicts the pale blossoms of the Ghost Rose."
     },
     {
       "id": "armor-kräuterkundler-r6-pants",
@@ -9144,7 +9616,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ashlinen Leggings of the Ghost Rose",
+      "description_eng": "Trousers of ash-gray linen with soft leather patches at the knees. Small floral patterns are embroidered between the reinforced seams."
     },
     {
       "id": "armor-kräuterkundler-r6-helmet",
@@ -9170,7 +9644,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ghost Rose Veil",
+      "description_eng": "A light cloth hood with a thin veil that can be folded back. Pale rose embroidery and gray threads border its edges."
     },
     {
       "id": "armor-kräuterkundler-r6-gloves",
@@ -9196,7 +9672,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Alchemist's Gloves of the Ghost Rose",
+      "description_eng": "Supple work gloves with carefully reinforced palms. Outlines of Ghost Roses are embroidered on the long cuffs."
     },
     {
       "id": "armor-kräuterkundler-r6-boots",
@@ -9222,7 +9700,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ashpath Boots",
+      "description_eng": "Sturdy leather boots with ash-gray cloth shafts and flat fastenings. Faded rose-colored stitching runs around the shaft edges."
     },
     {
       "id": "armor-archer-r1-chest",
@@ -9246,7 +9726,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Light Leather Jerkin",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 1."
     },
     {
       "id": "armor-archer-r1-pants",
@@ -9270,7 +9752,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Trousers",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 1."
     },
     {
       "id": "armor-archer-r1-helmet",
@@ -9294,7 +9778,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Hood",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 1."
     },
     {
       "id": "armor-archer-r1-gloves",
@@ -9318,7 +9804,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Thin Leather Gloves",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 1."
     },
     {
       "id": "armor-archer-r1-boots",
@@ -9342,7 +9830,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Soft Leather Shoes",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 1."
     },
     {
       "id": "armor-archer-r2-chest",
@@ -9366,7 +9856,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Supple Leather Jacket",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 2."
     },
     {
       "id": "armor-archer-r2-pants",
@@ -9390,7 +9882,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Suede Trousers",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 2."
     },
     {
       "id": "armor-archer-r2-helmet",
@@ -9414,7 +9908,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Leather Hood",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 2."
     },
     {
       "id": "armor-archer-r2-gloves",
@@ -9438,7 +9934,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Gloves",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 2."
     },
     {
       "id": "armor-archer-r2-boots",
@@ -9462,7 +9960,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Light Hiking Boots",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 2."
     },
     {
       "id": "armor-archer-r3-chest",
@@ -9486,7 +9986,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Riveted Leather Cuirass",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 3."
     },
     {
       "id": "armor-archer-r3-pants",
@@ -9510,7 +10012,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Double-Stitched Leather Trousers",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 3."
     },
     {
       "id": "armor-archer-r3-helmet",
@@ -9534,7 +10038,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Hunting Hood",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 3."
     },
     {
       "id": "armor-archer-r3-gloves",
@@ -9558,7 +10064,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Nimblefinger Gloves",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 3."
     },
     {
       "id": "armor-archer-r3-boots",
@@ -9582,7 +10090,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft-Soled Hunting Boots",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 3."
     },
     {
       "id": "armor-archer-r4-chest",
@@ -9606,7 +10116,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Jerkin of the Long Vigil",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 4."
     },
     {
       "id": "armor-archer-r4-pants",
@@ -9630,7 +10142,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fernrunner Trousers",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 4."
     },
     {
       "id": "armor-archer-r4-helmet",
@@ -9654,7 +10168,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Trail Hood",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 4."
     },
     {
       "id": "armor-archer-r4-gloves",
@@ -9678,7 +10194,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Tendon Guards",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 4."
     },
     {
       "id": "armor-archer-r4-boots",
@@ -9702,7 +10220,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Game-Trail Shoes",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 4."
     },
     {
       "id": "armor-archer-r5-chest",
@@ -9726,7 +10246,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ranger Leather – Chest R5",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 5."
     },
     {
       "id": "armor-archer-r5-pants",
@@ -9750,7 +10272,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ranger Leather – Leggings R5",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 5."
     },
     {
       "id": "armor-archer-r5-helmet",
@@ -9774,7 +10298,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ranger Leather – Helmet R5",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 5."
     },
     {
       "id": "armor-archer-r5-gloves",
@@ -9798,7 +10324,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ranger Leather – Gloves R5",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 5."
     },
     {
       "id": "armor-archer-r5-boots",
@@ -9822,7 +10350,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Ranger Leather – Shoes R5",
+      "description_eng": "Armor piece for Hunter / Marksman, rank 5."
     },
     {
       "id": "armor-archer-r6-chest",
@@ -9848,7 +10378,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Wildfire Jerkin of the Ferox",
+      "description_eng": "A sturdy hunting jerkin of thick Ferox hide. Reddish-gold fur trim covers the shoulders; irregular scars remain visible as traces of the wild beast."
     },
     {
       "id": "armor-archer-r6-pants",
@@ -9874,7 +10406,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Thickhide Leggings of the Ferox",
+      "description_eng": "Leggings of dense Ferox hide with overlapping reinforcements at the knees and thighs. Narrow strips of fur line the outer sides."
     },
     {
       "id": "armor-archer-r6-helmet",
@@ -9900,7 +10434,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Goldenmane Hood",
+      "description_eng": "A leather hunting hood with a thick, reddish-gold fur collar. Particularly bright patches shimmer yellow-white like the heart of a flame."
     },
     {
       "id": "armor-archer-r6-gloves",
@@ -9926,7 +10462,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Beastgrip of the Ferox",
+      "description_eng": "Sturdy hunting gloves of Ferox hide with fur-covered backs. The palms are carefully worked to keep the fingers flexible despite the thick material."
     },
     {
       "id": "armor-archer-r6-boots",
@@ -9952,7 +10490,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Emberfur Boots",
+      "description_eng": "Tall boots of thick Ferox hide with reddish-gold fur on the shafts. Wide leather straps hold the reinforced sections close to the legs."
     },
     {
       "id": "armor-shamane-r1-chest",
@@ -9976,7 +10516,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Cloth Tunic",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 1."
     },
     {
       "id": "armor-shamane-r1-pants",
@@ -10000,7 +10542,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 1."
     },
     {
       "id": "armor-shamane-r1-helmet",
@@ -10024,7 +10568,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Soft Cloth Cap",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 1."
     },
     {
       "id": "armor-shamane-r1-gloves",
@@ -10048,7 +10594,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Leather Gloves",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 1."
     },
     {
       "id": "armor-shamane-r1-boots",
@@ -10072,7 +10620,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Leather Sandals",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 1."
     },
     {
       "id": "armor-shamane-r2-chest",
@@ -10096,7 +10646,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Naturally Dyed Robe",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 2."
     },
     {
       "id": "armor-shamane-r2-pants",
@@ -10120,7 +10672,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Woven Wool Trousers",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 2."
     },
     {
       "id": "armor-shamane-r2-helmet",
@@ -10144,7 +10698,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Fur-Trimmed Hood",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 2."
     },
     {
       "id": "armor-shamane-r2-gloves",
@@ -10168,7 +10724,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Suede Gloves",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 2."
     },
     {
       "id": "armor-shamane-r2-boots",
@@ -10192,7 +10750,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Moccasins",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 2."
     },
     {
       "id": "armor-shamane-r3-chest",
@@ -10216,7 +10776,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Barkfiber Robe",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 3."
     },
     {
       "id": "armor-shamane-r3-pants",
@@ -10240,7 +10802,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Nettlecloth Trousers",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 3."
     },
     {
       "id": "armor-shamane-r3-helmet",
@@ -10264,7 +10828,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Feather-Trimmed Hood",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 3."
     },
     {
       "id": "armor-shamane-r3-gloves",
@@ -10288,7 +10854,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Rootfiber Gloves",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 3."
     },
     {
       "id": "armor-shamane-r3-boots",
@@ -10312,7 +10880,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Supple Fur Boots",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 3."
     },
     {
       "id": "armor-shamane-r4-chest",
@@ -10336,7 +10906,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Garb of Ancestral Voices",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 4."
     },
     {
       "id": "armor-shamane-r4-pants",
@@ -10360,7 +10932,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Raindance Leggings",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 4."
     },
     {
       "id": "armor-shamane-r4-helmet",
@@ -10384,7 +10958,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Mask of the Four Winds",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 4."
     },
     {
       "id": "armor-shamane-r4-gloves",
@@ -10408,7 +10984,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Emberkeeper",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 4."
     },
     {
       "id": "armor-shamane-r4-boots",
@@ -10432,7 +11010,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Earthwalker",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 4."
     },
     {
       "id": "armor-shamane-r5-chest",
@@ -10456,7 +11036,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Spirit Garb – Chest R5",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 5."
     },
     {
       "id": "armor-shamane-r5-pants",
@@ -10480,7 +11062,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Spirit Garb – Leggings R5",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 5."
     },
     {
       "id": "armor-shamane-r5-helmet",
@@ -10504,7 +11088,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Spirit Garb – Helmet R5",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 5."
     },
     {
       "id": "armor-shamane-r5-gloves",
@@ -10528,7 +11114,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Spirit Garb – Gloves R5",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 5."
     },
     {
       "id": "armor-shamane-r5-boots",
@@ -10552,7 +11140,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Spirit Garb – Shoes R5",
+      "description_eng": "Armor piece for Shaman / High Elf, rank 5."
     },
     {
       "id": "armor-shamane-r6-chest",
@@ -10578,7 +11168,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ancestral Garb of the Windcallers",
+      "description_eng": "A densely woven garment with soft leather trim. Embroidered ancestral symbols line the chest and shoulders; dyed ribbons hang at the sides."
     },
     {
       "id": "armor-shamane-r6-pants",
@@ -10604,7 +11196,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ribbon-Trimmed Hiking Trousers",
+      "description_eng": "Sturdy cloth leggings with reinforced knees. Red and blue ribbons are worked into the side seams."
     },
     {
       "id": "armor-shamane-r6-helmet",
@@ -10630,7 +11224,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Windcaller Mask",
+      "description_eng": "A carved wooden mask with a leather inner band. Curved grooves depict the paths of the wind."
     },
     {
       "id": "armor-shamane-r6-gloves",
@@ -10656,7 +11252,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Ancestral Emberwraps",
+      "description_eng": "Dark cloth handwraps with leather palms. Their red stitching forms traditional ember symbols."
     },
     {
       "id": "armor-shamane-r6-boots",
@@ -10682,7 +11280,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Steps of the Earthcallers",
+      "description_eng": "Soft leather boots with braided fastenings. Earth-toned cloth inserts and small ancestral symbols adorn the shafts."
     },
     {
       "id": "armor-druid-r1-chest",
@@ -10706,7 +11306,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Cloth Tunic",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 1."
     },
     {
       "id": "armor-druid-r1-pants",
@@ -10730,7 +11332,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Linen Trousers",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 1."
     },
     {
       "id": "armor-druid-r1-helmet",
@@ -10754,7 +11358,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Soft Cloth Cap",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 1."
     },
     {
       "id": "armor-druid-r1-gloves",
@@ -10778,7 +11384,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Leather Gloves",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 1."
     },
     {
       "id": "armor-druid-r1-boots",
@@ -10802,7 +11410,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Leather Sandals",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 1."
     },
     {
       "id": "armor-druid-r2-chest",
@@ -10826,7 +11436,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Naturally Dyed Robe",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 2."
     },
     {
       "id": "armor-druid-r2-pants",
@@ -10850,7 +11462,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Woven Wool Trousers",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 2."
     },
     {
       "id": "armor-druid-r2-helmet",
@@ -10874,7 +11488,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Fur-Trimmed Hood",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 2."
     },
     {
       "id": "armor-druid-r2-gloves",
@@ -10898,7 +11514,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Suede Gloves",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 2."
     },
     {
       "id": "armor-druid-r2-boots",
@@ -10922,7 +11540,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Moccasins",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 2."
     },
     {
       "id": "armor-druid-r3-chest",
@@ -10946,7 +11566,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Barkfiber Robe",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 3."
     },
     {
       "id": "armor-druid-r3-pants",
@@ -10970,7 +11592,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Nettlecloth Trousers",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 3."
     },
     {
       "id": "armor-druid-r3-helmet",
@@ -10994,7 +11618,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Feather-Trimmed Hood",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 3."
     },
     {
       "id": "armor-druid-r3-gloves",
@@ -11018,7 +11644,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Rootfiber Gloves",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 3."
     },
     {
       "id": "armor-druid-r3-boots",
@@ -11042,7 +11670,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Supple Fur Boots",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 3."
     },
     {
       "id": "armor-druid-r4-chest",
@@ -11066,7 +11696,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Bark of the Ancient Grove",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 4."
     },
     {
       "id": "armor-druid-r4-pants",
@@ -11090,7 +11722,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Mosswoven Leggings",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 4."
     },
     {
       "id": "armor-druid-r4-helmet",
@@ -11114,7 +11748,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Crown of the Turning Year",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 4."
     },
     {
       "id": "armor-druid-r4-gloves",
@@ -11138,7 +11774,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Hands of Wild Growth",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 4."
     },
     {
       "id": "armor-druid-r4-boots",
@@ -11162,7 +11800,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Rootpath",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 4."
     },
     {
       "id": "armor-druid-r5-chest",
@@ -11186,7 +11826,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nature Garb – Chest R5",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 5."
     },
     {
       "id": "armor-druid-r5-pants",
@@ -11210,7 +11852,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nature Garb – Leggings R5",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 5."
     },
     {
       "id": "armor-druid-r5-helmet",
@@ -11234,7 +11878,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nature Garb – Helmet R5",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 5."
     },
     {
       "id": "armor-druid-r5-gloves",
@@ -11258,7 +11904,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nature Garb – Gloves R5",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 5."
     },
     {
       "id": "armor-druid-r5-boots",
@@ -11282,7 +11930,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nature Garb – Shoes R5",
+      "description_eng": "Armor piece for Druid / Alchemist, rank 5."
     },
     {
       "id": "armor-druid-r6-chest",
@@ -11308,7 +11958,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Grovewarden Garb",
+      "description_eng": "A garment of finely interwoven bark fibers with a soft leather lining. Leaf-shaped overlapping panels cover the shoulders and chest."
     },
     {
       "id": "armor-druid-r6-pants",
@@ -11334,7 +11986,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Barkfiber Leggings of the Ancient Grove",
+      "description_eng": "Supple leggings of densely woven fibers. Soft leather reinforces the knees, while braided bands border the hems."
     },
     {
       "id": "armor-druid-r6-helmet",
@@ -11360,7 +12014,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Woven Willow Crown",
+      "description_eng": "An open circlet of carefully bent willow branches. Small carved leaves sit among the woven strands."
     },
     {
       "id": "armor-druid-r6-gloves",
@@ -11386,7 +12042,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Rootgrips of the Ancient Grove",
+      "description_eng": "Soft leather gloves with thin root fibers woven over the backs. The fingertips remain exposed."
     },
     {
       "id": "armor-druid-r6-boots",
@@ -11412,7 +12070,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Mosspath Boots",
+      "description_eng": "Leather boots with a soft fiber lining and leaf-shaped shaft tabs. Moss-green stitching extends down to the heels."
     },
     {
       "id": "armor-seelenjäger-r1-chest",
@@ -11436,7 +12096,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Light Leather Jerkin",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 1."
     },
     {
       "id": "armor-seelenjäger-r1-pants",
@@ -11460,7 +12122,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Cloth Trousers",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 1."
     },
     {
       "id": "armor-seelenjäger-r1-helmet",
@@ -11484,7 +12148,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Hood",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 1."
     },
     {
       "id": "armor-seelenjäger-r1-gloves",
@@ -11508,7 +12174,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Thin Leather Gloves",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 1."
     },
     {
       "id": "armor-seelenjäger-r1-boots",
@@ -11532,7 +12200,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Soft Leather Shoes",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 1."
     },
     {
       "id": "armor-seelenjäger-r2-chest",
@@ -11556,7 +12226,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Supple Leather Jacket",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 2."
     },
     {
       "id": "armor-seelenjäger-r2-pants",
@@ -11580,7 +12252,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Suede Trousers",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 2."
     },
     {
       "id": "armor-seelenjäger-r2-helmet",
@@ -11604,7 +12278,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Leather Hood",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 2."
     },
     {
       "id": "armor-seelenjäger-r2-gloves",
@@ -11628,7 +12304,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Leather Gloves",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 2."
     },
     {
       "id": "armor-seelenjäger-r2-boots",
@@ -11652,7 +12330,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Light Hiking Boots",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 2."
     },
     {
       "id": "armor-seelenjäger-r3-chest",
@@ -11676,7 +12356,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Riveted Leather Cuirass",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 3."
     },
     {
       "id": "armor-seelenjäger-r3-pants",
@@ -11700,7 +12382,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Double-Stitched Leather Trousers",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 3."
     },
     {
       "id": "armor-seelenjäger-r3-helmet",
@@ -11724,7 +12408,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Hunting Hood",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 3."
     },
     {
       "id": "armor-seelenjäger-r3-gloves",
@@ -11748,7 +12434,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Nimblefinger Gloves",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 3."
     },
     {
       "id": "armor-seelenjäger-r3-boots",
@@ -11772,7 +12460,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Soft-Soled Hunting Boots",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 3."
     },
     {
       "id": "armor-seelenjäger-r4-chest",
@@ -11796,7 +12486,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cuirass of the Lost Trail",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 4."
     },
     {
       "id": "armor-seelenjäger-r4-pants",
@@ -11820,7 +12512,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Nightleather Trousers",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 4."
     },
     {
       "id": "armor-seelenjäger-r4-helmet",
@@ -11844,7 +12538,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Gaze Beyond the Veil",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 4."
     },
     {
       "id": "armor-seelenjäger-r4-gloves",
@@ -11868,7 +12564,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulcatcher's Grasp",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 4."
     },
     {
       "id": "armor-seelenjäger-r4-boots",
@@ -11892,7 +12590,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Steps of the Hunted",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 4."
     },
     {
       "id": "armor-seelenjäger-r5-chest",
@@ -11916,7 +12616,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulhunter Leather – Chest R5",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 5."
     },
     {
       "id": "armor-seelenjäger-r5-pants",
@@ -11940,7 +12642,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulhunter Leather – Leggings R5",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 5."
     },
     {
       "id": "armor-seelenjäger-r5-helmet",
@@ -11964,7 +12668,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulhunter Leather – Helmet R5",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 5."
     },
     {
       "id": "armor-seelenjäger-r5-gloves",
@@ -11988,7 +12694,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulhunter Leather – Gloves R5",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 5."
     },
     {
       "id": "armor-seelenjäger-r5-boots",
@@ -12012,7 +12720,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Soulhunter Leather – Shoes R5",
+      "description_eng": "Armor piece for Night Hunter / Soulhunter, rank 5."
     },
     {
       "id": "armor-seelenjäger-r6-chest",
@@ -12038,7 +12748,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Nightmare Cuirass",
+      "description_eng": "A dark-dyed leather cuirass with narrow scales over the chest and shoulders. Smoke-gray lines trace the outline of a barely discernible figure."
     },
     {
       "id": "armor-seelenjäger-r6-pants",
@@ -12064,7 +12776,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Tracker's Leggings of the Nightmare",
+      "description_eng": "Supple hunting leggings with reinforced knees and concealed seams. Pale trail patterns disappear between the dark leather panels."
     },
     {
       "id": "armor-seelenjäger-r6-helmet",
@@ -12090,7 +12804,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Nightmare Hood",
+      "description_eng": "A deep-cut hood with a narrow face covering that can be folded back. Gray embroidery breaks up the outline of its dark cloth."
     },
     {
       "id": "armor-seelenjäger-r6-gloves",
@@ -12116,7 +12832,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Soulgrips of the Nightmare",
+      "description_eng": "Close-fitting leather gloves with scale-covered backs. Fine, smoke-gray threads run along the cuffs like fleeting silhouettes."
     },
     {
       "id": "armor-seelenjäger-r6-boots",
@@ -12142,7 +12860,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Stalking Boots of the Nightmare",
+      "description_eng": "Dark hunting boots with soft shafts and flat fastenings. Narrow leather bands conceal the joins between the individual reinforcements."
     },
     {
       "id": "armor-adventure-r1-chest",
@@ -12166,7 +12886,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Simple Leather Jacket",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 1."
     },
     {
       "id": "armor-adventure-r1-pants",
@@ -12190,7 +12912,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Coarse Linen Trousers",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 1."
     },
     {
       "id": "armor-adventure-r1-helmet",
@@ -12214,7 +12938,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Cloth Cap",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 1."
     },
     {
       "id": "armor-adventure-r1-gloves",
@@ -12238,7 +12964,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Work Gloves",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 1."
     },
     {
       "id": "armor-adventure-r1-boots",
@@ -12262,7 +12990,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 0
+      "bonusSlotLimit": 0,
+      "name_eng": "Worn Leather Shoes",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 1."
     },
     {
       "id": "armor-adventure-r2-chest",
@@ -12286,7 +13016,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Sturdy Traveling Jerkin",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 2."
     },
     {
       "id": "armor-adventure-r2-pants",
@@ -12310,7 +13042,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Leather Trousers",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 2."
     },
     {
       "id": "armor-adventure-r2-helmet",
@@ -12334,7 +13068,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Hood",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 2."
     },
     {
       "id": "armor-adventure-r2-gloves",
@@ -12358,7 +13094,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Sturdy Leather Gloves",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 2."
     },
     {
       "id": "armor-adventure-r2-boots",
@@ -12382,7 +13120,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Hiking Boots",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 2."
     },
     {
       "id": "armor-adventure-r3-chest",
@@ -12406,7 +13146,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Waxed Leather Jacket",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 3."
     },
     {
       "id": "armor-adventure-r3-pants",
@@ -12430,7 +13172,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Thornproof Leather Trousers",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 3."
     },
     {
       "id": "armor-adventure-r3-helmet",
@@ -12454,7 +13198,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Wide-Brimmed Leather Hat",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 3."
     },
     {
       "id": "armor-adventure-r3-gloves",
@@ -12478,7 +13224,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Reinforced Work Gloves",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 3."
     },
     {
       "id": "armor-adventure-r3-boots",
@@ -12502,7 +13250,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Traveling Boots",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 3."
     },
     {
       "id": "armor-adventure-r4-chest",
@@ -12526,7 +13276,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Much-Patched Traveling Jacket",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 4."
     },
     {
       "id": "armor-adventure-r4-pants",
@@ -12550,7 +13302,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Trousers of a Thousand Paths",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 4."
     },
     {
       "id": "armor-adventure-r4-helmet",
@@ -12574,7 +13328,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Weather Cap",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 4."
     },
     {
       "id": "armor-adventure-r4-gloves",
@@ -12598,7 +13354,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Finder's Gloves",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 4."
     },
     {
       "id": "armor-adventure-r4-boots",
@@ -12622,7 +13380,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Farstrider Boots",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 4."
     },
     {
       "id": "armor-adventure-r5-chest",
@@ -12646,7 +13406,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Wanderer Leather – Chest R5",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 5."
     },
     {
       "id": "armor-adventure-r5-pants",
@@ -12670,7 +13432,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Wanderer Leather – Leggings R5",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 5."
     },
     {
       "id": "armor-adventure-r5-helmet",
@@ -12694,7 +13458,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Wanderer Leather – Helmet R5",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 5."
     },
     {
       "id": "armor-adventure-r5-gloves",
@@ -12718,7 +13484,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Wanderer Leather – Gloves R5",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 5."
     },
     {
       "id": "armor-adventure-r5-boots",
@@ -12742,7 +13510,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Wanderer Leather – Shoes R5",
+      "description_eng": "Armor piece for Adventurer / Scout, rank 5."
     },
     {
       "id": "armor-adventure-r6-chest",
@@ -12768,7 +13538,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Sea Serpent Scale Cuirass",
+      "description_eng": "A sturdy leather cuirass with overlapping blue-green sea serpent scales across the chest and shoulders. Light stitching borders the irregular patches of scales."
     },
     {
       "id": "armor-adventure-r6-pants",
@@ -12794,7 +13566,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Sea Serpent Legguards",
+      "description_eng": "Flexible legguards of sturdy leather, with separate bands of scales over the knees and shins. Wide straps hold the reinforcements together."
     },
     {
       "id": "armor-adventure-r6-helmet",
@@ -12820,7 +13594,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Deep-Sea Circlet",
+      "description_eng": "A narrow circlet with an elongated blue-green scale at its center. Engravings along its sides recall the waves of a deep sea."
     },
     {
       "id": "armor-adventure-r6-gloves",
@@ -12846,7 +13622,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Tide Gloves",
+      "description_eng": "Sturdy leather gloves with small scales on the backs. The worn cuffs bear light, wave-shaped decorative stitching."
     },
     {
       "id": "armor-adventure-r6-boots",
@@ -12872,7 +13650,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 3
+      "bonusSlotLimit": 3,
+      "name_eng": "Surfstrider Boots",
+      "description_eng": "Tall traveling boots of dark leather with scale-covered shafts. Faded stitching and replaced buckles tell of long journeys along distant shores."
     }
   ],
   "armorSets": [
@@ -13181,7 +13961,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-butcher-r4-cloak",
@@ -13206,7 +13988,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-butcher-r5-cloak",
@@ -13231,7 +14015,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Butcher R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-butcher-r6-cloak",
@@ -13257,7 +14043,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "blacksteel-butcher-r6"
+      "setId": "blacksteel-butcher-r6",
+      "name_eng": "Smoke-Gray War Mantle",
+      "description_eng": "A heavy, smoke-gray cloth mantle with dark leather trim and a plain blacksteel clasp."
     },
     {
       "id": "armor-gladiator-r3-cloak",
@@ -13282,7 +14070,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-gladiator-r4-cloak",
@@ -13307,7 +14097,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-gladiator-r5-cloak",
@@ -13332,7 +14124,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Gladiator R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-gladiator-r6-cloak",
@@ -13358,7 +14152,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "blacksteel-gladiator-r6"
+      "setId": "blacksteel-gladiator-r6",
+      "name_eng": "Smoke-Gray War Mantle",
+      "description_eng": "A heavy, smoke-gray cloth mantle with dark leather trim and a plain blacksteel clasp."
     },
     {
       "id": "armor-tank-r3-cloak",
@@ -13383,7 +14179,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-tank-r4-cloak",
@@ -13408,7 +14206,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-tank-r5-cloak",
@@ -13433,7 +14233,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Knight R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-tank-r6-cloak",
@@ -13459,7 +14261,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "blacksteel-knight-r6"
+      "setId": "blacksteel-knight-r6",
+      "name_eng": "Smoke-Gray War Mantle",
+      "description_eng": "A heavy, smoke-gray cloth mantle with dark leather trim and a plain blacksteel clasp."
     },
     {
       "id": "armor-villain-r3-cloak",
@@ -13484,7 +14288,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-villain-r4-cloak",
@@ -13509,7 +14315,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-villain-r5-cloak",
@@ -13534,7 +14342,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Rogue R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-villain-r6-cloak",
@@ -13560,7 +14370,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "duskbloom-rogue-r6"
+      "setId": "duskbloom-rogue-r6",
+      "name_eng": "Bloodred Mantle of the Duskbloom",
+      "description_eng": "A bloodred mantle with a dark lining. Violet embroidery shaped like half-closed Duskblooms runs along its hem."
     },
     {
       "id": "armor-bloodmage-r3-cloak",
@@ -13585,7 +14397,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-bloodmage-r4-cloak",
@@ -13610,7 +14424,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fine-Woven Traveling Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-bloodmage-r5-cloak",
@@ -13635,7 +14451,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Ritualist R5",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-bloodmage-r6-cloak",
@@ -13661,7 +14479,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "duskbloom-ritualist-r6"
+      "setId": "duskbloom-ritualist-r6",
+      "name_eng": "Bloodred Mantle of the Duskbloom",
+      "description_eng": "A bloodred mantle with a dark lining. Violet embroidery shaped like half-closed Duskblooms runs along its hem."
     },
     {
       "id": "armor-healer-r3-cloak",
@@ -13686,7 +14506,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-healer-r4-cloak",
@@ -13711,7 +14533,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fine-Woven Traveling Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-healer-r5-cloak",
@@ -13736,7 +14560,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Healer R5",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-healer-r6-cloak",
@@ -13762,7 +14588,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "numara-healer-r6"
+      "setId": "numara-healer-r6",
+      "name_eng": "Numara's Mantle of Comfort",
+      "description_eng": "A flowing, softly lined mantle with a plain fastening. Curved decorative stitching follows the shoulders and converges at the hem."
     },
     {
       "id": "armor-lightmage-r3-cloak",
@@ -13787,7 +14615,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-lightmage-r4-cloak",
@@ -13812,7 +14642,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fine-Woven Traveling Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-lightmage-r5-cloak",
@@ -13837,7 +14669,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Luminet R5",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-lightmage-r6-cloak",
@@ -13863,7 +14697,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "morningbloom-luminet-r6"
+      "setId": "morningbloom-luminet-r6",
+      "name_eng": "Petal-Blue Mantle of the Dawn Petal",
+      "description_eng": "A petal-blue mantle with a light lining. Silver threads trace the open petals of the Dawn Petal along its hem."
     },
     {
       "id": "armor-kräuterkundler-r3-cloak",
@@ -13888,7 +14724,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-kräuterkundler-r4-cloak",
@@ -13913,7 +14751,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-kräuterkundler-r5-cloak",
@@ -13938,7 +14778,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Herbalist R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-kräuterkundler-r6-cloak",
@@ -13964,7 +14806,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "ghostrose-herbalist-r6"
+      "setId": "ghostrose-herbalist-r6",
+      "name_eng": "Rose-Ash Mantle",
+      "description_eng": "A flowing, ash-gray mantle with a pale rose-colored lining. Embroidered petals lie along the lower hem like scattered rose ash."
     },
     {
       "id": "armor-archer-r3-cloak",
@@ -13989,7 +14833,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-archer-r4-cloak",
@@ -14014,7 +14860,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-archer-r5-cloak",
@@ -14039,7 +14887,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Hunter R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-archer-r6-cloak",
@@ -14065,7 +14915,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "ferox-leather-hunter-r6"
+      "setId": "ferox-leather-hunter-r6",
+      "name_eng": "Flamefur Mantle of the Ferox",
+      "description_eng": "A heavy mantle of Ferox hide with extensive fur panels. Reddish-gold areas fade into pale yellow-white at the collar and some fur tips; the natural gradient resembles blazing fire."
     },
     {
       "id": "armor-shamane-r3-cloak",
@@ -14090,7 +14942,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-shamane-r4-cloak",
@@ -14115,7 +14969,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fine-Woven Traveling Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-shamane-r5-cloak",
@@ -14140,7 +14996,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Shaman R5",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-shamane-r6-cloak",
@@ -14166,7 +15024,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "windcallers-shaman-r6"
+      "setId": "windcallers-shaman-r6",
+      "name_eng": "Ancestral Mantle of the Four Winds",
+      "description_eng": "A flowing cloth mantle with leather-reinforced shoulders. Four long, dyed ribbons accompany the embroidered ancestral symbols."
     },
     {
       "id": "armor-druid-r3-cloak",
@@ -14191,7 +15051,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Lined Cloth Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-druid-r4-cloak",
@@ -14216,7 +15078,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Fine-Woven Traveling Cloak",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-druid-r5-cloak",
@@ -14241,7 +15105,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Druid R5",
+      "description_eng": "A lined cloak of densely woven cloth."
     },
     {
       "id": "armor-druid-r6-cloak",
@@ -14267,7 +15133,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "old-grove-druid-r6"
+      "setId": "old-grove-druid-r6",
+      "name_eng": "Leaf Mantle of the Ancient Grove",
+      "description_eng": "A mantle of overlapping, leaf-shaped fiber panels. Thin braided bands and a carved wooden clasp hold it together over the shoulders."
     },
     {
       "id": "armor-seelenjäger-r3-cloak",
@@ -14292,7 +15160,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-seelenjäger-r4-cloak",
@@ -14317,7 +15187,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-seelenjäger-r5-cloak",
@@ -14342,7 +15214,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Night Hunter R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-seelenjäger-r6-cloak",
@@ -14368,7 +15242,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "nightmare-soulhunter-r6"
+      "setId": "nightmare-soulhunter-r6",
+      "name_eng": "Veil Mantle of the Nightmare",
+      "description_eng": "A smoke-gray mantle with a dark lining and irregularly overlapping cloth panels. Embroidered silhouettes dissolve into fine lines at the hem."
     },
     {
       "id": "armor-adventure-r3-cloak",
@@ -14393,7 +15269,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 1
+      "bonusSlotLimit": 1,
+      "name_eng": "Weatherproof Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-adventure-r4-cloak",
@@ -14418,7 +15296,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Supple Leather Cloak",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-adventure-r5-cloak",
@@ -14443,7 +15323,9 @@
         null,
         null
       ],
-      "bonusSlotLimit": 2
+      "bonusSlotLimit": 2,
+      "name_eng": "Cloak – Adventurer R5",
+      "description_eng": "A sturdy cloak of supple, worked leather."
     },
     {
       "id": "armor-adventure-r6-cloak",
@@ -14469,7 +15351,9 @@
         null
       ],
       "bonusSlotLimit": 3,
-      "setId": "sea-serpent-adventurer-r6"
+      "setId": "sea-serpent-adventurer-r6",
+      "name_eng": "Mantle of Distant Shores",
+      "description_eng": "A sea-blue traveling cloak with a sand-colored lining. Its repeatedly mended hem bears embroidered coastlines and a small clasp shaped like a sea serpent."
     }
   ],
   "cloakStatus": "Available from R3. Defense and bonus values pending; not included in the five-slot defense allocation or combat comparison.",

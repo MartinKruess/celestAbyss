@@ -1,4 +1,5 @@
 #include "CelestCreature.h"
+#include "CelestCombatHit.h"
 #include "CelestArrowProjectile.h"
 #include "Net/UnrealNetwork.h"
 #include "Components/StaticMeshComponent.h"
@@ -9,6 +10,8 @@
 #include "CelestGameMode.h"
 #include "CelestPlayerController.h"
 #include "TimerManager.h"
+#include "CelestDamageNumbers.h"
+#include "CelestPlayerState.h"
 
 ACelestCreature::ACelestCreature()
 {
@@ -32,11 +35,15 @@ bool ACelestCreature::InitializeCreature(int32 InLevel, double InMaximumHealth, 
     RefreshCreature();ForceNetUpdate();
     return true;
 }
-float ACelestCreature::TakeDamage(float Damage, const FDamageEvent&, AController* EventInstigator, AActor* Causer)
+float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, AController* EventInstigator, AActor* Causer)
 {
     if (!HasAuthority() || !IsAlive() || !FMath::IsFinite(Damage) || Damage <= 0 || Damage > 1e12f) return 0;
-    const double Applied = FMath::Min(Health, static_cast<double>(Damage));
+    CelestCombat::FHitOutcome Outcome;
+    const double Resolved=ResolveIncomingDamage(Damage,Event,EventInstigator,&Outcome);
+    if(Resolved<=0)return 0;
+    const double Applied = FMath::Min(Health,Resolved);
     Health -= Applied;
+    ReportDamageNumber(Applied,Event,EventInstigator,Outcome.bCritical);
     if (Health <= 0)
     {
         // Fence death before invoking variant/reward code, including reentrant damage callbacks.
@@ -52,8 +59,79 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent&, AController
             GetWorldTimerManager().SetTimer(RespawnTimer,this,&ACelestCreature::RespawnCreature,Delay,false);
         }
     }
+    if(IsAlive())ApplyLandedDebuffs(Event,EventInstigator,Causer);
     RefreshCreature();ForceNetUpdate();
     return static_cast<float>(Applied);
+}
+CelestCombat::FRatings ACelestCreature::GetCombatRatings() const
+{
+    CelestCombat::FRatings R;R.BaseHitChance=bBoss?.95:.90;
+    R.Accuracy=Accuracy;R.Dodge=Dodge;R.Block=Block;R.Penetration=Penetration;
+    R.Crit=CritChanceRating;R.CriticalDamageBonus=CriticalDamageBonus;R.AdditionalBlock=AdditionalBlockChance;return R;
+}
+double ACelestCreature::AttackPlayer(ACelestPlayerState* Target,const CelestCombat::FDamageParts& Damage,const CelestCombat::FHitRules& Rules,int32 SkillNumber,const TArray<FCelestDebuffSpec>& Effects)
+{
+    if(!HasAuthority()||!IsAlive()||IsStunned()||GetAttackSpeedMultiplier()<=0||!IsValid(Target))return 0;
+    const double Now=GetWorld()->GetTimeSeconds();
+    const CelestCombat::FDamageParts Weakened{Damage.Physical*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("physicalAttack"),Now)),Damage.Magical*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("magicalAttack"),Now))};
+    return Target->ReceiveCombatHit(Weakened,Level,GetCombatRatings(),Rules,SkillNumber,Effects,this,nullptr);
+}
+double ACelestCreature::ResolveIncomingDamage(double Damage,const FDamageEvent& Event,AController* EventInstigator,CelestCombat::FHitOutcome* OutOutcome) const
+{
+    if(!HasAuthority()||!FMath::IsFinite(Damage)||Damage<=0||Damage>1e12)return 0;
+    CelestCombat::FDamageParts Raw{Damage,0};int32 AttackerLevel=1;
+    CelestCombat::FRatings Attacker;CelestCombat::FHitRules Rules;bool bRollCombat=false;
+    if(const auto* PC=Cast<ACelestPlayerController>(EventInstigator))
+        if(const auto* State=PC->GetPlayerState<ACelestPlayerState>())
+        {AttackerLevel=State->Progress.Level;Attacker=CelestCombat::PlayerRatings(State->Stats);bRollCombat=State->bCharacterLoaded;}
+    if(Event.IsOfType(FCelestDamageEvent::ClassID))
+    {
+        const auto& Hit=static_cast<const FCelestDamageEvent&>(Event);
+        Rules.bPeriodic=Hit.bPeriodic;Rules.BlockableFraction=Hit.BlockableFraction;
+        Rules.bGuaranteedCritical=Hit.bGuaranteedCritical;
+        if(Hit.bHasAttackerRatings){Attacker=Hit.AttackerRatings;bRollCombat=true;}
+        if(Hit.bHasDamageParts)
+        {
+            if(!Hit.Parts.IsValid()||!FMath::IsNearlyEqual(Hit.Parts.Total(),Damage,FMath::Max(1e-3,FMath::Abs(Damage)*1e-6)))return 0;
+            Raw=Hit.Parts;AttackerLevel=Hit.AttackerLevel;
+        }
+    }
+    CelestCombat::FDefenseProfile Profile;
+    const double Now=GetWorld()->GetTimeSeconds();
+    Profile.Physical=PhysicalDefense*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("physicalDefense"),Now));
+    Profile.Magical=MagicalDefense*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("magicalDefense"),Now));
+    Profile.Reduction=1.-(1.-DamageReduction)*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("damageReduction"),Now));
+    Profile.bImmune=bDamageImmune;Profile.Armor=bUseMonsterArmor?CelestCombat::EArmorRule::Monster:CelestCombat::EArmorRule::None;
+    CelestCombat::FDamageParts Result;
+    if(bRollCombat)
+    {
+        CelestCombat::FHitOutcome Outcome;
+        if(!CelestCombat::ResolveAttack(Raw,AttackerLevel,Attacker,GetCombatRatings(),Rules,Profile,Result,Outcome,
+            CelestCombat::RandomRoll(),CelestCombat::RandomRoll(),CelestCombat::RandomRoll()))return 0;
+        if(OutOutcome)*OutOutcome=Outcome;
+        return Result.Total();
+    }
+    return CelestCombat::ResolveHit(Raw,AttackerLevel,Profile,Result)?Result.Total():0;
+}
+FVector ACelestCreature::GetDamageNumberAnchor() const
+{
+    if(bOverrideDamageAnchor)return GetActorTransform().TransformPosition(DamageAnchorOffset);
+    const auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent());
+    return Mesh?FVector(Mesh->Bounds.Origin.X,Mesh->Bounds.Origin.Y,Mesh->Bounds.Origin.Z+Mesh->Bounds.BoxExtent.Z+25):GetActorLocation()+FVector(0,0,100);
+}
+void ACelestCreature::ReportDamageNumber(double Applied,const FDamageEvent& Event,AController* EventInstigator,bool bCritical)
+{
+    if(!HasAuthority()||!FMath::IsFinite(Applied)||Applied<=0)return;
+    if(auto* AttackerPC=Cast<ACelestPlayerController>(EventInstigator))
+        AttackerPC->ClientDamageNumber(this,GetDamageNumberAnchor(),Applied,CelestDamageNumbers::Periodic(Event),false,bCritical);
+    else if(bDamageNumberPreview)
+        for(auto It=GetWorld()->GetPlayerControllerIterator();It;++It)
+            if(auto* PC=Cast<ACelestPlayerController>(It->Get()))
+            {
+                const auto* State=PC->GetPlayerState<ACelestPlayerState>();
+                if(State&&State->bCharacterLoaded&&PC->GetPawn()&&FVector::DistSquared(PC->GetPawn()->GetActorLocation(),GetActorLocation())<=FMath::Square(2500.))
+                    PC->ClientDamageNumber(this,GetDamageNumberAnchor(),Applied,CelestDamageNumbers::Periodic(Event),false,bCritical);
+            }
 }
 void ACelestCreature::Defeated(AController* EventInstigator, AActor*)
 {
@@ -69,6 +147,7 @@ void ACelestCreature::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(ACelestCreature, MaxHealth);
     DOREPLIFETIME(ACelestCreature, Level);
     DOREPLIFETIME(ACelestCreature, TargetNumber);
+    DOREPLIFETIME(ACelestCreature, Debuffs);
 }
 void ACelestCreature::SetSelected(bool Value){bSelected=Value;RefreshCreature();}
 void ACelestCreature::SetTargetNumber(int32 Number){if(HasAuthority()){TargetNumber=Number;RefreshCreature();ForceNetUpdate();}}
@@ -95,9 +174,10 @@ void ACelestCreature::RespawnCreature()
     GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);
     SetActorTransform(HomeTransform,false,nullptr,ETeleportType::TeleportPhysics);
     Health=MaxHealth;bDead=false;bCorpseHidden=false;bSelected=false;SetCanBeDamaged(true);RefreshCreature();ForceNetUpdate();
+    Debuffs.Reset();GetWorldTimerManager().ClearTimer(DebuffTimer);OnRep_Debuffs();
 }
 void ACelestCreature::EndPlay(const EEndPlayReason::Type Reason)
-{RemoveEmbeddedArrows();GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);Super::EndPlay(Reason);}
+{RemoveEmbeddedArrows();GetWorldTimerManager().ClearTimer(DebuffTimer);GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);Super::EndPlay(Reason);}
 void ACelestCreature::RemoveEmbeddedArrows()
 {
     if(!HasAuthority())return;
@@ -108,4 +188,13 @@ void ACelestCreature::DespawnCorpse()
 {
     if(!HasAuthority()||!bDead)return;
     RemoveEmbeddedArrows();bCorpseHidden=true;RefreshCreature();ForceNetUpdate();
+}
+
+void ACelestCreature::ApplyLandedDebuffs(const FDamageEvent& Event,AController* EventInstigator,AActor* Causer)
+{
+    if(!HasAuthority()||bDead||!Event.IsOfType(FCelestDamageEvent::ClassID))return;
+    const auto& E=static_cast<const FCelestDamageEvent&>(Event);
+    AActor* Source=EventInstigator?EventInstigator->GetPlayerState<ACelestPlayerState>():nullptr;
+    if(!Source)Source=Causer;
+    if(!E.bPeriodic)CelestDebuffs::ApplyHitEffects(this,Source,EventInstigator,E.SkillNumber,E.Debuffs);
 }

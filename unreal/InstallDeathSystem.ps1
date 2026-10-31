@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $repoRoot=Split-Path $PSScriptRoot
 $targetRoot=(Resolve-Path -LiteralPath $ProjectRoot).Path
 if(!(Test-Path -LiteralPath (Join-Path $targetRoot 'CelestAbyss.uproject'))){throw 'Unexpected project root'}
-$running=@(Get-CimInstance Win32_Process -Filter "Name = 'UnrealEditor.exe'" | Where-Object {$_.CommandLine.Replace('/','\') -like "*$targetRoot*"})
+$running=@(Get-CimInstance Win32_Process -Filter "Name = 'UnrealEditor.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Replace('/','\') -like "*$targetRoot*"})
 if($running.Count){throw 'Close the saved project editor and server before installation.'}
 $log=Get-Content -LiteralPath (Join-Path $repoRoot 'tmp/death-native.log') -Raw
 foreach($test in @('Celest.Arrow.Execution','Celest.Death.Creature','Celest.Death.Persistence','Celest.Death.State','Celest.FrontendApi.PlayContract','Celest.FrontendApi.ServerLogout','Celest.BodyBuff.Visual','Celest.BodyBuff.Activation','Celest.MovementBuff.Execution','Celest.MovementBuff.Visual','Celest.BuffCatalog.Execution')){

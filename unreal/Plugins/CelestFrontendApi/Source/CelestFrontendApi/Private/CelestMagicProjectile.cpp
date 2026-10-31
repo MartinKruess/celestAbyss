@@ -1,6 +1,9 @@
 #include "CelestMagicProjectile.h"
 #include "CelestCometStyle.h"
 #include "CelestCreature.h"
+#include "CelestCombatHit.h"
+#include "CelestPlayerState.h"
+#include "GameFramework/Controller.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/GameStateBase.h"
@@ -65,6 +68,7 @@ void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 
 {
     if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<0 || Damage>1e12 || AimPoint.ContainsNaN() || SurfaceNormal.ContainsNaN()) return;
     DamageSnapshot=Damage; LaunchOrigin=GetActorLocation(); LaunchTime=GetWorld()->GetTimeSeconds();
+    if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
     Flight.Origin=LaunchOrigin; Flight.End=AimPoint; Flight.SurfaceNormal=SurfaceNormal;
     Flight.HomingTarget=nullptr;Flight.MaximumTravel=0;
     SetReplicateMovement(false);
@@ -188,7 +192,10 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
     const double Distance=FVector::Distance(LaunchOrigin,Hit.Location);
     double Applied=0;
     if(auto* Target=Cast<ACelestCreature>(Hit.GetActor()))
-        Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),FDamageEvent(),GetInstigatorController(),this);
+    {
+        auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
+        Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,GetInstigatorController(),this);
+    }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     Destroy();
 }

@@ -2698,8 +2698,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Trifft den Gegner mit einem Schildangriff und senkt seine physische Verteidigung für zunächst 15 Sekunden um 1 Prozent. Physischer Skill-Grundschaden 97 auf Stufe 1, +46 je weiterer Stufe, maximal 511 auf Stufe 10. Mana-Kosten 24 auf Stufe 1, +12 je weiterer Stufe, maximal 132 auf Stufe 10. Castzeit 0,1 Sekunden, Cooldown 36 Sekunden auf Stufe 1 und 27 Sekunden auf Stufe 10. Die Dauer der Verteidigungssenkung steigt um 1 Sekunde je weiterer Stufe auf 24 Sekunden; ihre Stärke bleibt bei 1 Prozent. Bei Anwendung werden zusätzlich einmalig 500 feste Aggropunkte gegen das Ziel erzeugt, nach dem schadensbezogenen Aggro-Multiplikator; dieser feste Bonus wird nicht erneut multipliziert. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Hits the enemy with a shield attack and reduces physical defense by 1 percent for initially 15 seconds.  Cast time is 0.1 seconds; Cooldown 36 seconds at level 1 and 27 seconds at level 10. Defense reduction duration increases by 1 second per additional level to 24 seconds; reduction strength remains at 1 percent. On activation adds 500 flat threat toward the target once, after damage-based threat multiplication; this fixed bonus is not multiplied again. Physical skill base damage 97 at level 1, +46 per additional level, maximum 511 at level 10. Mana cost 24 +12 per additional level, maximum 132. Current physical attack is added once per target hit. Other effects and cast time are unchanged.",
+    "description_de": "Trifft den Gegner mit einem Schildangriff und senkt seine physische Verteidigung für zunächst 15 Sekunden um 1 Prozent. Physischer Skill-Grundschaden 97 auf Stufe 1, +46 je weiterer Stufe, maximal 511 auf Stufe 10. Mana-Kosten 24 auf Stufe 1, +12 je weiterer Stufe, maximal 132 auf Stufe 10. Castzeit 0,1 Sekunden, Cooldown 36 Sekunden auf Stufe 1 und 27 Sekunden auf Stufe 10. Die Dauer der Verteidigungssenkung steigt gleichmäßig von 15 Sekunden auf Stufe 1 auf 30 Sekunden auf Stufe 10; die Stärke steigt um einen Prozentpunkt je Skillstufe von 1 Prozent auf Stufe 1 auf 10 Prozent auf Stufe 10. Bei Anwendung werden zusätzlich einmalig 500 feste Aggropunkte gegen das Ziel erzeugt, nach dem schadensbezogenen Aggro-Multiplikator; dieser feste Bonus wird nicht erneut multipliziert. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Hits the enemy with a shield attack and reduces physical defense by 1 percent for initially 15 seconds.  Cast time is 0.1 seconds; Cooldown 36 seconds at level 1 and 27 seconds at level 10. Defense reduction duration increases evenly from 15 seconds at level 1 to 30 seconds at level 10; reduction strength increases by one percentage point per skill level, from 1 percent at level 1 to 10 percent at level 10. On activation adds 500 flat threat toward the target once, after damage-based threat multiplication; this fixed bonus is not multiplied again. Physical skill base damage 97 at level 1, +46 per additional level, maximum 511 at level 10. Mana cost 24 +12 per additional level, maximum 132. Current physical attack is added once per target hit. Other effects and cast time are unchanged.",
     "dmgType": "physical",
     "dur": 15,
     "maxSkillLv": 10,
@@ -2721,7 +2721,12 @@
         "durationScaling": {
           "type": "linear",
           "base": 15,
-          "perLevel": 1
+          "perLevel": 1.6666666666666667
+        },
+        "valueScaling": {
+          "type": "linear",
+          "base": -0.01,
+          "perLevel": -0.01
         }
       },
       {
@@ -2763,7 +2768,7 @@
     "durationScaling": {
       "type": "linear",
       "base": 15,
-      "perLevel": 1
+      "perLevel": 1.6666666666666667
     },
     "patk": 97,
     "manaPricing": {
@@ -2785,7 +2790,7 @@
           "rule": {
             "kind": "linear",
             "base": 15,
-            "perLevel": 1
+            "perLevel": 1.6666666666666667
           },
           "source": "storedFormula"
         },
@@ -2840,9 +2845,22 @@
           "rule": {
             "kind": "linear",
             "base": 15,
-            "perLevel": 1
+            "perLevel": 1.6666666666666667
           },
           "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": -0.01,
+            "perLevel": -0.01
+          },
+          "source": "userConfirmedShieldBreakerScaling"
         }
       ],
       "extensionNeedsDefinition": []
@@ -14118,8 +14136,10 @@
       ],
       "damageValueScope": "perHit",
       "timingStatus": "pending",
-      "projectileTargetDistributionStatus": "pending",
-      "canRepeatTarget": true
+      "projectileTargetDistributionStatus": "defined",
+      "canRepeatTarget": true,
+      "areaRadiusMeters": 4,
+      "targetDistribution": "roundRobinBeforeRepeating"
     },
     "castTimeSeconds": 0.2,
     "hasLingeringDamage": false,
@@ -19615,8 +19635,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Heilt ein einzelnes anvisiertes verbündetes Ziel über Zeit. 20 lernbare Stufen. Die bestehende kumulative Heilkurve wird fortgesetzt: Heilwert pro Tick = Stufe × (Stufe + 10), von 11 auf Stufe 1 bis 600 auf Stufe 20. Ein Tick je Sekunde, erster Tick nach einer Sekunde, kein Sofort-Tick. Dauer auf Stufen 1–14: 3 Sekunden; ab Stufe 15: 4 Sekunden. Auf Stufe 20 insgesamt 2400 HP. Mana-Kosten 12 auf Stufe 1, Stufenwerte 12, 25, 41, 59, 79, 101, 125, 151, 180, 210, 243, 277, 314, 353, 525, 582, 643, 706, 771, 840, maximal 840 auf Stufe 20. Castzeit 0,2 Sekunden. Cooldown 41 Sekunden minus 1 je weiterer Stufe, maximal gelernt 22 Sekunden. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Single-target allied heal over time, 20 learnable levels. Extends the existing cumulative curve: heal per tick = level * (level + 10), from 11 at level 1 to 600 at level 20. One tick per second, first after one second, no instant tick. Duration 3 seconds at levels 1-14, 4 seconds from level 15 onward. Level 20 total healing 2400 HP, Mana cost 12 at level 1, maximum 840 at level 20.2 seconds, cooldown 22 seconds (41 minus 1 per additional level).",
+    "description_de": "Heilt zunächst den Anwender über Zeit; gezielte Verbündetenheilung folgt mit dem Gruppensystem. 20 lernbare Stufen. Heilwert je Tick = Stufe × (Stufe + 10), von 11 auf Stufe 1 bis 600 auf Stufe 20. Ein Tick alle 3 Sekunden, erster Tick nach 3 Sekunden, kein Sofort-Tick. Dauer: 3 Sekunden auf Stufe 1–4, 6 auf Stufe 5–9, 9 auf Stufe 10–14, 12 auf Stufe 15–19 und 15 auf Stufe 20. Auf Stufe 20 fünfmal 600 HP, insgesamt 3000 HP. Mana-Kosten nach der bestehenden 35-Prozent-Regel aus der Gesamtheilung: 4, 8, 14, 20, 53, 67, 83, 101, 120, 210, 243, 277, 314, 353, 525, 582, 643, 706, 771, 1050 auf Stufe 1–20. Castzeit 0,2 Sekunden. Cooldown 41 Sekunden minus 1 je weiterer Stufe, auf Stufe 20 22 Sekunden. Auch bei vollem Leben anwendbar; spätere Ticks heilen später fehlendes Leben. Keine kritische Heilung, keine zusätzliche Skalierung mit Charakterangriff.",
+    "description_eng": "Heal over time, initially on the caster; allied targeting follows with the group system. Twenty learnable ranks. Healing per tick = rank * (rank + 10), from 11 to 600 HP. One tick every 3 seconds, first after 3 seconds, no immediate tick. Duration is 3 seconds at ranks 1–4, 6 at 5–9, 9 at 10–14, 12 at 15–19 and 15 at rank 20. Rank 20 heals five times for 600 HP (3000 total), costing 1050 Mana under the existing 35 percent pricing rule. Cast time 0.2 seconds; cooldown 41 minus one per additional rank, reaching 22 seconds. Usable at full health; later ticks can restore health lost afterwards. Healing cannot critically hit and has no additional character attack scaling.",
     "dmgType": "spell",
     "dur": 3,
     "health": 11,
@@ -19660,22 +19680,22 @@
         3,
         3,
         3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        4,
-        4,
-        4,
-        4,
-        4,
-        4
+        6,
+        6,
+        6,
+        6,
+        6,
+        9,
+        9,
+        9,
+        9,
+        9,
+        12,
+        12,
+        12,
+        12,
+        12,
+        15
       ]
     },
     "effects": [
@@ -19710,8 +19730,8 @@
             600
           ]
         },
-        "intervalSeconds": 1,
-        "firstTickAfterSeconds": 1,
+        "intervalSeconds": 3,
+        "firstTickAfterSeconds": 3,
         "durationSeconds": 3,
         "durationScaling": {
           "type": "table",
@@ -19720,22 +19740,22 @@
             3,
             3,
             3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4
+            6,
+            6,
+            6,
+            6,
+            6,
+            9,
+            9,
+            9,
+            9,
+            9,
+            12,
+            12,
+            12,
+            12,
+            12,
+            15
           ]
         }
       }
@@ -19748,16 +19768,17 @@
         "unit": "flat",
         "scaling": {
           "type": "table",
+          "base": 4,
           "values": [
-            12,
-            25,
-            41,
-            59,
-            79,
+            4,
+            8,
+            14,
+            20,
+            53,
+            67,
+            83,
             101,
-            125,
-            151,
-            180,
+            120,
             210,
             243,
             277,
@@ -19768,9 +19789,8 @@
             643,
             706,
             771,
-            840
-          ],
-          "base": 12
+            1050
+          ]
         }
       }
     ],
@@ -19813,8 +19833,20 @@
             "base": 3,
             "changes": [
               {
+                "level": 5,
+                "value": 6
+              },
+              {
+                "level": 10,
+                "value": 9
+              },
+              {
                 "level": 15,
-                "value": 4
+                "value": 12
+              },
+              {
+                "level": 20,
+                "value": 15
               }
             ]
           },
@@ -19847,8 +19879,20 @@
             "base": 3,
             "changes": [
               {
+                "level": 5,
+                "value": 6
+              },
+              {
+                "level": 10,
+                "value": 9
+              },
+              {
                 "level": 15,
-                "value": 4
+                "value": 12
+              },
+              {
+                "level": 20,
+                "value": 15
               }
             ]
           },
@@ -19920,7 +19964,8 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
-    }
+    },
+    "mana": 4
   },
   {
     "_id": "6acc1c7e4826525c70d04be0",
@@ -20962,8 +21007,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
-    "description_eng": "Attempts to tame a creature. Requires a taming card matching the creature variant. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, card mappings, item consumption, target distance and interruption conditions remain to be defined.",
+    "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
+    "description_eng": "Attempts to tame a creature. Requires a binding stone suitable for the creature; the exact stone mapping remains to be defined. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, binding stone mappings, item consumption, target distance and interruption conditions remain to be defined.",
     "dmgType": "spell",
     "maxSkillLv": 3,
     "maxUpgradeLv": 10,
@@ -24113,8 +24158,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Eigenbuff für 12 Sekunden, gebunden an den bei Aktivierung anvisierten Gegner. Jeder erfolgreiche eigene Auto-Attack gegen dieses Ziel löst drei zusätzliche Ahnenpfeile auf dasselbe Ziel aus. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 36 bis 360 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Eigenständige Treffer-/Krit-Regeln und Verhalten beim Tod des Ziels bleiben zu klären. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
-    "description_eng": "Self buff lasting 12 seconds, bound to the enemy targeted on activation. Each successful own basic attack against that enemy triggers three additional ancestral arrows at the same target. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 36 to 360 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Separate hit/critical rules and behavior on target death remain pending. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. Ongoing Mana drain is calculated separately.",
+    "description_de": "Eigenbuff für 12 Sekunden, ohne festes Gegnerziel aktivierbar. Jeder erfolgreiche eigene Auto-Attack löst zwei zusätzliche Ahnenpfeile auf den gerade getroffenen Gegner aus. Die Ahnen folgen eigenen Zielwechseln, auch nachdem ein Gegner stirbt. Jeder Zusatzpfeil verursacht 12 physischen Grundschaden je Skillstufe bis 120 auf Stufe 10: insgesamt 24 bis 240 Zusatzschaden pro auslösendem Treffer vor gegnerischer Verteidigung. Kein zusätzlicher Charakter- oder Waffenangriff, keine weiteren Gegner. Zusatzpfeile und Begleiter lösen keine Ahnenpfeile aus. Cooldown 90 Sekunden. Zusatzpfeile verwenden die normale physische Treffer-, Block- und Kritberechnung. Bereits abgeschossene Pfeile behalten ihr Ziel; Zielwechsel verlängern weder Buffdauer noch Cooldown. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten.",
+    "description_eng": "Self buff lasting 12 seconds, usable without selecting an enemy. Each successful own basic attack triggers two additional ancestral arrows at the enemy just hit. Ancestors follow your target changes, including after an enemy dies. Each arrow deals 12 physical base damage per skill level to 120 at level 10, totaling 24 to 240 bonus damage per triggering hit before defense. No additional character or weapon attack and no other targets. Triggered arrows and companion attacks cannot trigger further arrows. Cooldown 90 seconds. Additional arrows use ordinary physical hit, block and critical calculations. Arrows already in flight retain their target. Switching targets does not refresh the buff duration or cooldown. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts.",
     "dmgType": "selfbuff",
     "dur": 12,
     "maxSkillLv": 10,
@@ -24125,7 +24170,7 @@
     "castTimeSeconds": 0.1,
     "effects": [
       {
-        "key": "ancestor-three-arrows",
+        "key": "ancestor-two-arrows",
         "type": "triggeredAttack",
         "target": "enemy",
         "value": 12,
@@ -24137,8 +24182,8 @@
         },
         "durationSeconds": 12,
         "applicationTrigger": "ownBasicAttackHit",
-        "additionalProjectileCount": 3,
-        "requiresOriginalTarget": true,
+        "additionalProjectileCount": 2,
+        "requiresOriginalTarget": false,
         "affectsOnlyTriggerTarget": true,
         "excludesTriggeredAttacks": true,
         "excludeCompanionAttacks": true,
@@ -24235,6 +24280,13 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "astralVisualSettings": {
+      "projectionCount": 2,
+      "placement": "behindCasterLeftAndRight",
+      "scale": 1.12,
+      "style": "translucentAstralPrototype",
+      "projectilesEmbed": false
     }
   },
   {

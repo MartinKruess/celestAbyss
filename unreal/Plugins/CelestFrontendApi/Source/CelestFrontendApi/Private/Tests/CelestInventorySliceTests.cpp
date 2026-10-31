@@ -5,6 +5,9 @@
 #include "CelestCreature.h"
 #include "CelestWorldPickup.h"
 #include "CelestStorageAccess.h"
+#include "CelestMerchant.h"
+#include "CelestLootPolicy.h"
+#include "EngineUtils.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestQuantityWidget.h"
 #include "Components/EditableTextBox.h"
@@ -111,9 +114,24 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestEqual(TEXT("Duplicate revision cannot consume twice"),PS->Progress.Inventory.Entries[0].Amount,1);
     Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
     TestEqual(TEXT("Cooldown rejects even a fresh revision"),PS->Progress.Inventory.Entries[0].Amount,1);
-    PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum;
+    PS->Progress.Inventory=Bag;PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum;
     Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
-    TestEqual(TEXT("Full health does not waste potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    TestEqual(TEXT("Full health permits consuming a potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    TestEqual(TEXT("Full health potion never overheals"),PS->Health.Current,PS->Health.Maximum);
+    TestTrue(TEXT("Full health potion still starts cooldown"),!PS->Progress.Inventory.Cooldowns.IsEmpty());
+    PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum-1;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("One missing HP is sufficient; excess healing is discarded"),PS->Health.Current,PS->Health.Maximum);
+    TestTrue(TEXT("Last potion is consumed with only one HP missing"),PS->Progress.Inventory.Entries.IsEmpty());
+    PS->Progress.Inventory=Bag;PS->Progress.Inventory.Definitions[0].Health=0;PS->Progress.Inventory.Definitions[0].Mana=100;
+    PS->Mana.Current=PS->Mana.Maximum;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Full mana permits consuming a mana potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    TestEqual(TEXT("Mana potion never exceeds maximum"),PS->Mana.Current,PS->Mana.Maximum);
+    PS->Progress.Inventory.Cooldowns.Empty();PS->Mana.Current=PS->Mana.Maximum-1;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestTrue(TEXT("Mana potion consumed with one MP missing"),PS->Progress.Inventory.Entries.IsEmpty());
+    TestEqual(TEXT("Excess mana restoration is discarded"),PS->Mana.Current,PS->Mana.Maximum);
     Mode->TransferGold(PC,true,50,PS->Progress.Inventory.Revision);
     TestEqual(TEXT("Gold transfer denied without storage interaction"),PS->Progress.Inventory.StorageGold,50LL);
     Mode->TransferItem(PC,UseId,true,1,PS->Progress.Inventory.Revision);
@@ -126,7 +144,9 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestEqual(TEXT("Repeated stale split cannot create another stack"),PS->Progress.Inventory.Entries.Num(),CountAfterSplit);
     auto* Pawn=World->SpawnActor<ADefaultPawn>(FVector(-1000,0,300),FRotator::ZeroRotator);PC->Possess(Pawn);
     auto* DamageTarget=World->SpawnActor<ACelestCreature>(FVector(-800,0,300),FRotator::ZeroRotator);
-    FCelestStatValue Attack;Attack.Key=TEXT("physicalAttack");Attack.Value=10.2;PS->Stats.Values={Attack};
+    FCelestStatValue Attack;Attack.Key=TEXT("physicalAttack");Attack.Value=10.2;
+    FCelestStatValue Accuracy;Accuracy.Key=TEXT("accuracy");Accuracy.Value=350; // Verify damage deterministically, not a random miss.
+    PS->Stats.Values={Attack,Accuracy};
     const FString OldCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
     PC->ServerTrainingAttack_Implementation(DamageTarget,false);FCommandLine::Set(*OldCommand);
     TestTrue(TEXT("T uses character attack 10.2 rather than a fixed 100"),FMath::IsNearlyEqual(DamageTarget->Health,69.8,1e-5));
@@ -265,6 +285,31 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Repeated Enter does not submit invalid value"),Quantity->ErrorLabel->GetText().IsEmpty());
     TestTrue(TEXT("Enter uses the same quantity validation as OK"),Quantity->NativeOnPreviewKeyDown(FGeometry(),FKeyEvent(EKeys::Enter,FModifierKeysState(),0,false,0,0)).IsEventHandled());
     TestFalse(TEXT("Invalid Enter quantity leaves a correction message"),Quantity->ErrorLabel->GetText().IsEmpty());
+    // Selling uses catalog prices and a live, nearby merchant interaction.
+    FCelestInventoryState SaleBag;Mana.bSellable=true;Mana.SellPrice=14;SaleBag.Definitions.Add(Mana);
+    FCelestItemDefinition Quest=Heal;Quest.Key=TEXT("quest-tail");Quest.bQuestItem=true;Quest.bSellable=true;Quest.SellPrice=12;SaleBag.Definitions.Add(Quest);
+    SaleBag.AddItem(Mana.Key,10);SaleBag.AddItem(Quest.Key,1);const FString SaleId=SaleBag.Entries[0].InstanceId,QuestId=SaleBag.Entries[1].InstanceId;SaleBag.AssignItem(SaleId,0,0,false);
+    PS->Progress.Inventory=SaleBag;PS->Health=CelestStats::ClampVital(100,100);Pawn->SetActorLocation({-5000,0,300});
+    auto* Merchant=World->SpawnActor<ACelestMerchant>(FVector(-4900,0,300),FRotator::ZeroRotator);
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Selling without merchant interaction gives no gold"),PS->Progress.Inventory.Gold,0LL);
+    Mode->OpenMerchant(PC,Merchant);TestTrue(TEXT("Nearby merchant passes authoritative proximity and sight checks"),Mode->CanUseMerchant(PC));
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Two mana potions pay two catalog prices"),PS->Progress.Inventory.Gold,28LL);TestEqual(TEXT("Only sold units removed"),PS->Progress.Inventory.Entries[0].Amount,8);
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Replayed sale revision cannot credit twice"),PS->Progress.Inventory.Gold,28LL);
+    const int32 SaleRevision=PS->Progress.Inventory.Revision;Mode->SellItem(PC,QuestId,1,SaleRevision);TestEqual(TEXT("Quest flag prevents sale even if sellable was set"),PS->Progress.Inventory.Revision,SaleRevision);
+    Mode->SellItem(PC,SaleId,9,SaleRevision);TestEqual(TEXT("Cannot sell more units than owned"),PS->Progress.Inventory.Gold,28LL);
+    Pawn->SetActorLocation({-6000,0,300});Mode->SellItem(PC,SaleId,1,SaleRevision);TestEqual(TEXT("Walking away prevents further sales"),PS->Progress.Inventory.Gold,28LL);
+    Pawn->SetActorLocation({-5000,0,300});PS->Progress.Inventory.Gold=9007199254740990LL;Mode->SellItem(PC,SaleId,1,SaleRevision);TestEqual(TEXT("Gold overflow cannot remove items"),PS->Progress.Inventory.Entries[0].Amount,8);
+    PS->Progress.Inventory.Gold=28;Mode->SellItem(PC,SaleId,8,SaleRevision);TestEqual(TEXT("Whole stack pays exactly once"),PS->Progress.Inventory.Gold,140LL);TestTrue(TEXT("Selling final units removes dangling hotkey binding"),PS->Progress.Inventory.Toolbar[0].IsEmpty());TestEqual(TEXT("Unsellable quest item remains"),PS->Progress.Inventory.Entries[0].InstanceId,QuestId);
+    TestTrue(TEXT("Ordinary consumables can drop without a quest"),CelestLoot::MayReceiveWorldDrop(Mana));
+    TestFalse(TEXT("Real quest items cannot drop while active quest eligibility is unimplemented"),CelestLoot::MayReceiveWorldDrop(Quest));
+    auto* QuestDrop=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);QuestDrop->SetItem(Quest.Key,PS->Character.CharacterId,1);
+    const int32 BeforeQuestPickup=PS->Progress.Inventory.Revision;Mode->Pickup(PC,QuestDrop);
+    TestEqual(TEXT("Already existing world quest bundle cannot be picked up without a quest"),PS->Progress.Inventory.Revision,BeforeQuestPickup);TestTrue(TEXT("Rejected quest pickup is not claimed or consumed"),QuestDrop->IsAvailable());
+    auto* QuestCreature=World->SpawnActor<ACelestCreature>(FVector(-4700,0,300),FRotator::ZeroRotator);QuestCreature->InitializeCreature(1,80,0,1);QuestCreature->bDead=true;QuestCreature->ItemRewardDefinition=Quest.Key;
+    auto DropCount=[&](){int32 Count=0;for(TActorIterator<ACelestWorldPickup> It(World);It;++It)if(!It->IsActorBeingDestroyed())++Count;return Count;};
+    const int32 BeforeQuestLoot=DropCount();const FString BeforeLootCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    Mode->RewardCreature(PC,QuestCreature);FCommandLine::Set(*BeforeLootCommand);
+    TestEqual(TEXT("Defeating a configured quest-drop monster creates no quest item without an active quest"),DropCount(),BeforeQuestLoot);
     World->DestroyWorld(false);return true;
 }
 #endif

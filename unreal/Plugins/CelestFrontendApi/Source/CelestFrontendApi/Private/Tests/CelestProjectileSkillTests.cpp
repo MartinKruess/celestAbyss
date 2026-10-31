@@ -5,10 +5,13 @@
 #include "CelestCreature.h"
 #include "CelestMagicProjectile.h"
 #include "CelestItemSlotWidget.h"
+#include "CelestSkillIcons.h"
 #include "Components/Border.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
 #include "Components/Image.h"
+#include "Components/SizeBox.h"
+#include "Components/Overlay.h"
 #include "WidgetBlueprint.h"
 #include "Blueprint/WidgetBlueprintGeneratedClass.h"
 #include "Kismet2/KismetEditorUtilities.h"
@@ -81,6 +84,73 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestEqual(TEXT("Expiry removes cooldown shade"),Slot->CooldownShade->GetVisibility(),ESlateVisibility::Collapsed);
  TestEqual(TEXT("Ready skill returns to full opacity"),Slot->SkillIcon->GetRenderOpacity(),1.f);
  State->Mana.Current=0;Slot->RefreshSkillCooldown();TestTrue(TEXT("Insufficient mana dims skill independently of cooldown"),Slot->SkillIcon->GetRenderOpacity()<1.f);
+ // A newly supplied executable rank needs no native skill-number registration.
+ State->Character.ClassKey=TEXT("herbalist");State->Skills[0].Number=16;State->Progress.ToolbarSkills[0].Number=16;
+ auto& WaterRank=State->Skills[0].ProjectileRanks[0];WaterRank.BaseDamage=89;WaterRank.Mana=22;WaterRank.CastSeconds=.2;WaterRank.CooldownSeconds=35.8889;
+ State->Mana.Current=100;Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("New single-target skill enters generic cast path"),Pawn->CastingSkill,16);
+ Pawn->CompleteSkillCast();TestEqual(TEXT("New skill pays its configured mana exactly once"),State->Mana.Current,78.);
+ TestTrue(TEXT("New skill retains unrounded gameplay cooldown"),State->SkillCooldownRemaining(16,World->GetTimeSeconds())>35.88);
+ bool FoundWater=false;
+ for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
+  if(!It->IsActorBeingDestroyed()&&FMath::IsNearlyEqual(It->DamageSnapshot,89+State->Stats.Get(TEXT("magicalAttack")),1e-8))FoundWater=true;
+ TestTrue(TEXT("New skill uses generic base-plus-attack construction"),FoundWater);
+ // Physical prototype: genuine short-range hit, no ranged substitute or dash.
+ State->Character.ClassKey=TEXT("villian");State->Skills[0].Number=27;State->Progress.ToolbarSkills[0].Number=27;
+ FCelestStatValue PhysicalAttack;PhysicalAttack.Key=TEXT("physicalAttack");PhysicalAttack.Value=80;State->Stats.Values.Add(PhysicalAttack);
+ auto& MeleeRank=State->Skills[0].ProjectileRanks[0];MeleeRank.BaseDamage=100;MeleeRank.Mana=10;MeleeRank.CastSeconds=.1;MeleeRank.CooldownSeconds=8;MeleeRank.bPhysicalDirect=true;MeleeRank.RangeCentimeters=200;
+ State->Mana.Current=100;Target->SetActorLocation(FVector(500,0,150));
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("Physical skill refuses a ranged target without cost"),State->Mana.Current,100.);TestEqual(TEXT("No distant melee cast"),Pawn->CastingSkill,0);
+ Target->SetActorLocation(FVector(250,0,150));Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("Melee can start at exactly two metres from surface"),Pawn->CastingSkill,27);
+ Target->SetActorLocation(FVector(300,0,150));Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Leaving melee range during cast is free"),State->Mana.Current,100.);
+ Target->SetActorLocation(FVector(250,0,150));Target->bUseMonsterArmor=true;Target->MagicalDefense=1e6;
+ const double BeforeMelee=Target->Health;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Physical hit pays once"),State->Mana.Current,90.);
+ TestTrue(TEXT("Physical base plus physical attack uses physical armor, not magical armor"),FMath::IsNearlyEqual(Target->Health,BeforeMelee-162.,1e-4));
+ TestEqual(TEXT("Melee prototype does not teleport or dash the caster"),Pawn->GetActorLocation(),FVector(0,0,150));
+ // Real drag creation must retain the source slot, never inventory slot zero.
+ FCelestItemDefinition ManaDef;ManaDef.Key=TEXT("drag-mana");ManaDef.Name=TEXT("Mana");ManaDef.Thumbnail=TEXT("ItemImages/Originals/mana0.png");ManaDef.Mana=100;ManaDef.StackLimit=500;
+ FCelestItemDefinition HealDef=ManaDef;HealDef.Key=TEXT("drag-heal");HealDef.Name=TEXT("Heal");HealDef.Thumbnail=TEXT("ItemImages/Originals/heal0.png");HealDef.Mana=0;HealDef.Health=100;
+ auto& Bag=State->Progress.Inventory;Bag.Definitions={ManaDef,HealDef};Bag.Entries.Reset();Bag.StorageEntries.Reset();
+ FCelestInventoryEntry First;First.InstanceId=TEXT("first-360");First.DefinitionId=ManaDef.Key;First.Slot=0;First.Amount=360;Bag.Entries.Add(First);
+ FCelestInventoryEntry Second=First;Second.InstanceId=TEXT("second-20");Second.DefinitionId=HealDef.Key;Second.Slot=9;Second.Amount=20;Bag.Entries.Add(Second);
+ FCelestInventoryEntry Stored=Second;Stored.InstanceId=TEXT("stored-140");Stored.Slot=14;Stored.Amount=140;Bag.StorageEntries.Add(Stored);Bag.Toolbar[4]=Second.InstanceId;
+ auto CheckDrag=[&](int32 Bar,int32 Index,const FString& ExpectedCount,bool bSkill)
+ {
+     // No owning local player exists in this headless fixture, so configure the
+     // skill appearance directly rather than constructing its unrelated tooltip.
+     if(bSkill){Slot->Bar=Bar;Slot->Index=Index;Slot->SkillNumber=27;Slot->InstanceId.Empty();Slot->Label->SetText(FText::GetEmpty());Slot->SkillIcon->SetBrushFromTexture(CelestSkillIcon(27));Slot->SkillIcon->SetVisibility(ESlateVisibility::HitTestInvisible);}
+     else Slot->Configure(Bar,Index);
+     UDragDropOperation* Operation=nullptr;
+     Slot->NativeOnDragDetected(FGeometry(),FPointerEvent(),Operation);
+     if(!TestNotNull(TEXT("Nonempty source creates drag"),Operation))return;
+     auto* Visual=Cast<USizeBox>(Operation->DefaultDragVisual);if(!TestNotNull(TEXT("Drag is a stateless size box, never another inventory widget"),Visual))return;
+     Visual->TakeWidget();auto* Frame=Cast<UBorder>(Visual->GetChildAt(0));auto* Overlay=Frame?Cast<UOverlay>(Frame->GetChildAt(0)):nullptr;
+     if(!TestNotNull(TEXT("Preview contains icon and amount overlay"),Overlay))return;
+     auto* Image=Cast<UImage>(Overlay->GetChildAt(0));auto* Count=Cast<UTextBlock>(Overlay->GetChildAt(1));
+     TestEqual(TEXT("Preview copies source icon resource"),Image->GetBrush().GetResourceObject(),Slot->SkillIcon->GetBrush().GetResourceObject());
+     TestEqual(TEXT("Preview copies the actual source count, never 360 from slot zero"),Count->GetText().ToString(),ExpectedCount);
+     TestEqual(TEXT("Preview retains skill or item payload"),Cast<UCelestItemDragOperation>(Operation)->SkillNumber,bSkill?27:0);
+     Bag.Entries[0].Amount=499;State->StatsChanged.Broadcast();Visual->TakeWidget();
+     TestEqual(TEXT("Inventory updates cannot overwrite an existing drag preview"),Count->GetText().ToString(),ExpectedCount);
+ };
+ CheckDrag(-1,9,TEXT("20"),false);CheckDrag(-2,14,TEXT("140"),false);CheckDrag(0,4,TEXT("20"),false);CheckDrag(1,0,TEXT(""),true);
+ Slot->Configure(-1,9);auto* ItemInfo=Slot->GetToolTip();
+ TestNotNull(TEXT("Inventory item has an actual hover information card"),ItemInfo);
+ TestTrue(TEXT("Item information includes its real name"),Slot->GetToolTipText().ToString().Contains(HealDef.Name));
+ Slot->Refresh();Slot->Refresh();
+ TestEqual(TEXT("Repeated inventory refresh never clears an unchanged item tooltip"),Slot->GetToolTip(),ItemInfo);
+ FCelestItemDefinition QuestItem=HealDef;QuestItem.Key=TEXT("quest-tail");QuestItem.Name=TEXT("Wolfschwanz");QuestItem.Health=0;QuestItem.bQuestItem=true;QuestItem.bSellable=false;QuestItem.SellPrice=0;Bag.Definitions.Add(QuestItem);
+ FCelestInventoryEntry QuestEntry=Second;QuestEntry.InstanceId=TEXT("quest-info");QuestEntry.DefinitionId=QuestItem.Key;QuestEntry.Slot=12;QuestEntry.Amount=3;Bag.Entries.Add(QuestEntry);
+ Slot->Configure(-1,12);const FString QuestInfo=Slot->GetToolTipText().ToString();
+ TestTrue(TEXT("Quest card names the actual quest item"),QuestInfo.Contains(TEXT("Wolfschwanz")));
+ TestTrue(TEXT("Quest card identifies its type and sale restriction"),QuestInfo.Contains(TEXT("Questgegenstand"))&&QuestInfo.Contains(TEXT("Nicht verkaufbar")));
+ TestFalse(TEXT("Nonconsumable quest item does not show fake zero healing or mana"),QuestInfo.Contains(TEXT("Stellt 0")));
+ Slot->Configure(-1,63);TestNull(TEXT("Empty inventory slot removes the previous item's card"),Slot->GetToolTip());
  World->DestroyWorld(false);return true;
 }
 #endif

@@ -1,9 +1,12 @@
 #include "CelestItemSlotWidget.h"
 #include "CelestSkillIcons.h"
+#include "CelestItemIcons.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestSkillTooltipWidget.h"
 #include "CelestSlotLayout.h"
+#include "CelestDragPreview.h"
+#include "CelestItemTooltip.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -29,7 +32,7 @@ void UCelestItemSlotWidget::NativeOnInitialized()
     CooldownProgress=WidgetTree->ConstructWidget<UProgressBar>();ProgressSize->AddChild(CooldownProgress);CooldownProgress->SetFillColorAndOpacity(CelestUi::Experience());
     ProgressSize->SetVisibility(ESlateVisibility::HitTestInvisible);
     CooldownShade->SetVisibility(ESlateVisibility::Collapsed);CooldownProgress->SetVisibility(ESlateVisibility::Collapsed);
-    Label=WidgetTree->ConstructWidget<UTextBlock>(); Label->SetFont(CelestUi::CompactFont(12,true)); Label->SetColorAndOpacity(CelestUi::Experience());
+    Label=WidgetTree->ConstructWidget<UTextBlock>(); Label->SetFont(CelestUi::CompactFont(12,true)); Label->SetColorAndOpacity(FLinearColor::White);
     Label->SetVisibility(ESlateVisibility::HitTestInvisible);
     auto* Position=Overlay->AddChildToOverlay(Label); Position->SetHorizontalAlignment(HAlign_Center); Position->SetVerticalAlignment(VAlign_Center);
     KeyLabel=WidgetTree->ConstructWidget<UTextBlock>(); KeyLabel->SetFont(CelestUi::CompactFont(10)); KeyLabel->SetColorAndOpacity(CelestUi::Muted());
@@ -40,7 +43,8 @@ void UCelestItemSlotWidget::Configure(int32 InBar,int32 InIndex,const FString& I
 { if (auto* Box=Cast<USizeBox>(WidgetTree->RootWidget)) { Box->SetWidthOverride(Size); Box->SetHeightOverride(Size); } Bar=InBar; Index=InIndex; if (KeyLabel) KeyLabel->SetText(FText::FromString(InKey)); Refresh(); }
 void UCelestItemSlotWidget::NativeConstruct()
 {
-    Super::NativeConstruct(); auto* PC=GetOwningPlayer(); State=PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
+    Super::NativeConstruct(); if(bDragPreview)return;
+    auto* PC=GetOwningPlayer(); State=PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
     if (State.IsValid()) Changed=State->StatsChanged.AddUObject(this,&UCelestItemSlotWidget::Refresh);
     Refresh();
 }
@@ -50,7 +54,7 @@ void UCelestItemSlotWidget::NativeTick(const FGeometry& Geometry,float DeltaTime
 {Super::NativeTick(Geometry,DeltaTime);RefreshSkillCooldown();}
 void UCelestItemSlotWidget::RefreshSkillCooldown()
 {
-    if(!CooldownShade||!SkillIcon)return;
+    if(bDragPreview||!CooldownShade||!SkillIcon)return;
     const auto* Skill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& S){return S.Number==SkillNumber;}):nullptr;
     const double Now=GetWorld()&&GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()?GetWorld()->GetTimeSeconds():0.;
     const double Remaining=Skill?State->SkillCooldownRemaining(SkillNumber,Now):0.;
@@ -71,7 +75,7 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
 }
 void UCelestItemSlotWidget::Refresh()
 {
-    if (!Label) return;
+    if (bDragPreview||!Label) return;
     InstanceId.Reset(); SkillNumber=0;
     if (State.IsValid() && State->bCharacterLoaded)
     {
@@ -85,9 +89,19 @@ void UCelestItemSlotWidget::Refresh()
     Label->SetText(FText::FromString(Item&&ItemDef?FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount):TEXT("")));
     if (SkillNumber>0)
     {
+        SkillIcon->SetBrush(FSlateBrush());
         SkillIcon->SetBrushFromTexture(CelestSkillIcon(SkillNumber));
     }
-    SkillIcon->SetVisibility(SkillNumber>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+    FSlateBrush ItemBrush;
+    const bool bItemIcon=SkillNumber==0&&ItemDef&&CelestItemIconBrush(ItemDef->Thumbnail,ItemBrush,ItemDef->ThumbnailRegion);
+    if(bItemIcon)
+    {
+        SkillIcon->SetBrush(ItemBrush);
+        Label->SetText(FText::AsNumber(Item->Amount));
+    }
+    if(auto* Position=Cast<UOverlaySlot>(Label->Slot))
+    {Position->SetHorizontalAlignment(bItemIcon?HAlign_Right:HAlign_Center);Position->SetVerticalAlignment(bItemIcon?VAlign_Bottom:VAlign_Center);}
+    SkillIcon->SetVisibility(SkillNumber>0||bItemIcon?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     RefreshSkillCooldown();
     const auto* BoundSkill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& S){return S.Number==SkillNumber;}):nullptr;
     if (BoundSkill)
@@ -98,12 +112,13 @@ void UCelestItemSlotWidget::Refresh()
     }
     else
     {
-        SetToolTip(nullptr);
         const TCHAR* Help=Bar==-2?TEXT("Doppelklick: ganzen Stapel entnehmen · Shift+Klick: Menge wählen\nShift+Ziehen: aufteilen"):
             Bar==-1?TEXT("Doppelklick: benutzen; bei offenem Lager: ganzen Stapel einlagern\nShift+Klick bei offenem Lager: Menge wählen · Shift+Ziehen: aufteilen"):
             TEXT("Klick: benutzen");
-        const FText Tooltip=ItemDef?FText::FromString(FString::Printf(TEXT("%s\nMenge %d / %d · ab Level %d\n+%.0f HP · +%.0f Mana · %.0f s Cooldown\n%s"),*ItemDef->Name,Item->Amount,ItemDef->StackLimit,ItemDef->MinimumLevel,ItemDef->Health,ItemDef->Mana,ItemDef->CooldownSeconds,Help)):FText::GetEmpty();
-        if (!GetToolTipText().EqualTo(Tooltip)) SetToolTipText(Tooltip);
+        const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,Help):FText::GetEmpty();
+        if(Tooltip.IsEmpty()){SetToolTip(nullptr);SetToolTipText(FText::GetEmpty());}
+        else if(!GetToolTipText().EqualTo(Tooltip)||!GetToolTip()||GetToolTip()==SkillTooltip)
+        {SetToolTipText(Tooltip);SetToolTip(MakeCelestItemInfoBox(this,Tooltip));}
     }
 }
 FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPointerEvent& Event)
@@ -111,12 +126,13 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPo
     bItemDragStarted=false;bShiftItemPress=Event.IsShiftDown();
     if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty())
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())){if(Bar==-2)PC->RequestItemTransfer(InstanceId,false);else PC->RequestUseItem(InstanceId);}return FReply::Handled();}
-    if (InstanceId.IsEmpty() && SkillNumber==0) return FReply::Unhandled();
+    if (InstanceId.IsEmpty() && SkillNumber==0) return Bar>=0?FReply::Handled():FReply::Unhandled();
     if (Bar>=0 && State.IsValid() && State->Progress.ToolbarSettings.bIsLocked) return FReply::Handled();
     return UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
 }
 FReply UCelestItemSlotWidget::NativeOnMouseButtonDoubleClick(const FGeometry&,const FPointerEvent& Event)
 {
+    if(Bar>=0&&Event.GetEffectingButton()==EKeys::LeftMouseButton)return FReply::Handled();
     if(Event.GetEffectingButton()==EKeys::LeftMouseButton&&!InstanceId.IsEmpty())
     {bItemDragStarted=false;HandleItemClick(Event.IsShiftDown(),true);return FReply::Handled();}
     return FReply::Unhandled();
@@ -138,9 +154,8 @@ void UCelestItemSlotWidget::NativeOnDragDetected(const FGeometry&,const FPointer
     auto* Drag=NewObject<UCelestItemDragOperation>(); Drag->InstanceId=InstanceId; Drag->SkillNumber=SkillNumber;
     Drag->SourceBar=Bar; Drag->SourceIndex=Index; Drag->SourceController=Cast<ACelestPlayerController>(GetOwningPlayer());
     if (Bar>=0 && Drag->SourceController.IsValid()) Drag->SourceController->BeginToolbarDrag();
-    auto* Visual=CreateWidget<UCelestItemSlotWidget>(GetOwningPlayer()); Visual->TakeWidget();
-    Visual->Label->SetText(FText::FromString(SkillNumber>0?TEXT(""):TEXT("X"))); Visual->SetRenderOpacity(.8f);
-    if (SkillNumber>0) { Visual->SkillIcon->SetBrush(SkillIcon->GetBrush()); Visual->SkillIcon->SetVisibility(ESlateVisibility::HitTestInvisible); }
+    auto* Visual=MakeCelestDragPreview(Drag,SkillIcon->GetBrush(),SkillIcon->GetVisibility()!=ESlateVisibility::Collapsed,
+        SkillNumber>0?FText::GetEmpty():Label->GetText());
     Drag->DefaultDragVisual=Visual; Drag->Pivot=EDragPivot::CenterCenter; Operation=Drag;
 }
 bool UCelestItemSlotWidget::NativeOnDrop(const FGeometry&,const FDragDropEvent& Event,UDragDropOperation* Operation)

@@ -23,7 +23,7 @@
       "accuracy": {
         "scale": 350,
         "capRating": 350,
-        "maximum": 0.8
+        "maximum": 0.5
       },
       "penetration": {
         "scale": 350,
@@ -32,15 +32,57 @@
       }
     },
     "accuracyMeaning": "Bonus in probability points, not final hit chance",
-    "penetrationMeaning": "Provisional counter-strength only; block interaction not yet defined",
+    "penetrationMeaning": "Subtract converted penetration from total block chance, including additional block chance outside the rating curve.",
     "baseHitChance": 0.8333333333333334,
+    "creatureBaseHitChance": 0.9,
+    "bossBaseHitChance": 0.95,
+    "criticalHitRule": {
+      "status": "implementedNative",
+      "eligible": "Direct damage only; never periodic damage, healing, resurrection, buffs, self-buffs or other support effects.",
+      "baseDamageBonus": 0.8,
+      "formula": "directDamage * (1 + criticalDamageBonus)",
+      "dotInheritsTriggerCriticalMultiplier": false,
+      "supportInheritsTriggerCriticalMultiplier": false
+    },
+    "hitChanceRule": {
+      "status": "implementedNative",
+      "formula": "clamp(baseHitChance + accuracyBonus - targetDodgeChance, 0, 1)",
+      "accuracyMaximum": 0.5,
+      "dodgeMaximum": 0.6,
+      "notes": "Combine before clamping; no additional minimum hit chance."
+    },
+    "blockRule": {
+      "status": "implementedNative",
+      "formula": "clamp(targetBlockChanceFromRating + targetAdditionalBlockChance - attackerPenetrationChance, 0, 1)",
+      "additionalBlockMeaning": "Direct probability-point bonus outside the rating curve; does not consume the 350 rating cap and is reduced by penetration.",
+      "damagePreventedOnSuccess": 1,
+      "eligibleDamageTypes": [
+        "physical",
+        "magical"
+      ],
+      "eligibleRanges": [
+        "melee",
+        "ranged"
+      ],
+      "rollScope": "Each individual direct hit; each arrow of a volley separately.",
+      "additionalArmorOnBlock": 0
+    },
+    "dotApplicationRule": {
+      "status": "nativeTickRulesImplementedTriggerApplicationPendingDotSkills",
+      "requiresSuccessfulTriggerHit": true,
+      "blockedTriggerAppliesDot": false,
+      "ticksRollHitDodgeOrBlock": false,
+      "notes": "After the triggering hit succeeds, apply the DoT without a second application roll. Damage mitigation is separate; DoT critical-hit rules remain undecided."
+    },
     "combatRollsEnabled": false,
     "notes": [
       "Primary attribute conversion factors remain unchanged.",
       "Critical damage bonus is not diminished by this model.",
       "No random critical, block, dodge or hit rolls are added to damage simulations.",
-      "Weapon critical and shield block units remain unresolved and are not silently combined with ratings."
-    ]
+      "Weapon critical and shield block units remain unresolved and are not silently combined with ratings.",
+      "Native server combat resolves hit, block and critical rolls; legacy balancing simulations remain deterministic. Additional block chance is stored as an additive fraction, not rating points."
+    ],
+    "nativeCombatRollsEnabled": true
   },
   "scenario": "Current equipment and permanent passives; no active buffs",
   "scenarios": [
@@ -58,7 +100,7 @@
         "critChanceRating": 0,
         "dodge": 0.058695652173913045,
         "block": 0,
-        "accuracy": 0.08975188781014025,
+        "accuracy": 0.05609492988133765,
         "penetration": 0.38208373904576437
       }
     },
@@ -76,7 +118,7 @@
         "critChanceRating": 0,
         "dodge": 0.025174825174825177,
         "block": 0,
-        "accuracy": 0.03575418994413408,
+        "accuracy": 0.0223463687150838,
         "penetration": 0.4097836312323612
       }
     },
@@ -94,7 +136,7 @@
         "critChanceRating": 0,
         "dodge": 0,
         "block": 0,
-        "accuracy": 0.06994535519125683,
+        "accuracy": 0.04371584699453552,
         "penetration": 0.3176470588235294
       }
     },
@@ -130,7 +172,7 @@
         "critChanceRating": 0,
         "dodge": 0,
         "block": 0,
-        "accuracy": 0.06994535519125683,
+        "accuracy": 0.04371584699453552,
         "penetration": 0.2421892816419612
       }
     },
@@ -148,7 +190,7 @@
         "critChanceRating": 0,
         "dodge": 0,
         "block": 0,
-        "accuracy": 0.06994535519125683,
+        "accuracy": 0.04371584699453552,
         "penetration": 0.2421892816419612
       }
     },
@@ -166,7 +208,7 @@
         "critChanceRating": 0.021645997745208572,
         "dodge": 0.09908256880733946,
         "block": 0,
-        "accuracy": 0.3621573828470381,
+        "accuracy": 0.22634836427939878,
         "penetration": 0.30352187833511207
       }
     },
@@ -202,7 +244,7 @@
         "critChanceRating": 0.021645997745208572,
         "dodge": 0,
         "block": 0,
-        "accuracy": 0.06994535519125683,
+        "accuracy": 0.04371584699453552,
         "penetration": 0.2421892816419612
       }
     },
@@ -220,7 +262,7 @@
         "critChanceRating": 0,
         "dodge": 0.025174825174825177,
         "block": 0,
-        "accuracy": 0.10267379679144387,
+        "accuracy": 0.06417112299465241,
         "penetration": 0.2738699007717751
       }
     },
@@ -238,7 +280,7 @@
         "critChanceRating": 0,
         "dodge": 0.025174825174825177,
         "block": 0,
-        "accuracy": 0.10267379679144387,
+        "accuracy": 0.06417112299465241,
         "penetration": 0.2738699007717751
       }
     },
@@ -256,7 +298,7 @@
         "critChanceRating": 0,
         "dodge": 0,
         "block": 0,
-        "accuracy": 0.06994535519125683,
+        "accuracy": 0.04371584699453552,
         "penetration": 0.3393442622950819
       }
     },
@@ -274,7 +316,7 @@
         "critChanceRating": 0,
         "dodge": 0.17934386391251517,
         "block": 0,
-        "accuracy": 0.31677360219981676,
+        "accuracy": 0.19798350137488546,
         "penetration": 0.2738699007717751
       }
     },
@@ -292,7 +334,7 @@
         "critChanceRating": 0,
         "dodge": 0.1867310012062726,
         "block": 0,
-        "accuracy": 0.1641025641025641,
+        "accuracy": 0.10256410256410256,
         "penetration": 0.3259105098855359
       }
     }

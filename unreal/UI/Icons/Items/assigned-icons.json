@@ -1,0 +1,70 @@
+{
+  "icons": [
+    {
+      "source": "ItemImages/Originals/heal0.png",
+      "sha256": "9bc3d96ca791133536c6f63428ff6165aa4f7a726411953dfad5a7c259ff3bc5",
+      "assetName": "T_ItemApproved_01",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_01.T_ItemApproved_01"
+    },
+    {
+      "source": "ItemImages/Originals/heal1.png",
+      "sha256": "f66385e4182b26d25a094ca9055c1f94545b555c92d3ca9f86fe9c433675350f",
+      "assetName": "T_ItemApproved_02",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_02.T_ItemApproved_02"
+    },
+    {
+      "source": "ItemImages/Originals/heal2.png",
+      "sha256": "9a2d7eb2b84b99b81253390f1dddde8d0ffa5257bde1ce1be29c2889ba37c211",
+      "assetName": "T_ItemApproved_03",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_03.T_ItemApproved_03"
+    },
+    {
+      "source": "ItemImages/Originals/mana0.png",
+      "sha256": "2a6b7d7153830ee3b4fb8cd9dbce7687daf5167f65ede834c14bcf3bfc81c189",
+      "assetName": "T_ItemApproved_04",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_04.T_ItemApproved_04"
+    },
+    {
+      "source": "ItemImages/Originals/mana1.png",
+      "sha256": "e5020f6e509bc3c6727352ea11beb369046f0a171ad7f4bc6cb68cbc055eabf6",
+      "assetName": "T_ItemApproved_05",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_05.T_ItemApproved_05"
+    },
+    {
+      "source": "ItemImages/Originals/mana2.png",
+      "sha256": "5bb73a4a04f164d299896ec3e1f08000a8419c72f145716a9565a48c59d16517",
+      "assetName": "T_ItemApproved_06",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_06.T_ItemApproved_06"
+    },
+    {
+      "source": "ItemImages/Originals/Elixiere0.png",
+      "sha256": "bc2398941016b145c0b35c5ddc1a4f31863c8c7dcb6e4d86e254805b2f652d9a",
+      "assetName": "T_ItemApproved_07",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_07.T_ItemApproved_07"
+    },
+    {
+      "source": "ItemImages/Originals/gewöhnlich.png",
+      "sha256": "2565a8f0a4bef2a9b607ed090d32718d0dbda50cec71ef18826e03403f1b7bc7",
+      "assetName": "T_ItemApproved_08",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_08.T_ItemApproved_08"
+    },
+    {
+      "source": "ItemImages/Originals/ungewöhnlich.png",
+      "sha256": "39a78c18bc901b0d35c0020bf3196a5c4a62293ec3fc4d4e77cb1a309e914c50",
+      "assetName": "T_ItemApproved_09",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_09.T_ItemApproved_09"
+    },
+    {
+      "source": "ItemImages/Originals/selten.png",
+      "sha256": "36ca35b2b6caafc502664c00bec9b713ae86b03f2f337f7a040a05f19d60151a",
+      "assetName": "T_ItemApproved_10",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_10.T_ItemApproved_10"
+    },
+    {
+      "source": "ItemImages/Originals/unique bindungsstein.png",
+      "sha256": "2a0bb4811f753f3653fd5a71f699cf914c958a17402a7c8035b6c0c6300ffb40",
+      "assetName": "T_ItemApproved_11",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_11.T_ItemApproved_11"
+    }
+  ]
+}

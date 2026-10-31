@@ -42,6 +42,19 @@ bool CelestInventoryProtocol::Parse(const TSharedPtr<FJsonObject>& Root,const TS
                 ||!Int(*O,TEXT("minimumLevel"),1,200,Level))return false;
             for(const auto& Pair:{TPair<const TCHAR*,double*>(TEXT("health"),&D.Health),{TEXT("mana"),&D.Mana},{TEXT("cooldownSeconds"),&D.CooldownSeconds}})
                 if(!(*O)->TryGetNumberField(Pair.Key,*Pair.Value)||!FMath::IsFinite(*Pair.Value)||*Pair.Value<0||*Pair.Value>1e12)return false;
+            if((*O)->HasField(TEXT("thumbnail"))&&(!(*O)->HasTypedField<EJson::String>(TEXT("thumbnail"))||!(*O)->TryGetStringField(TEXT("thumbnail"),D.Thumbnail)||D.Thumbnail.Len()>256))return false;
+            if((*O)->HasField(TEXT("thumbnailRegion")))
+            {
+                const TSharedPtr<FJsonObject>* R;double X,Y,W,H;
+                if(!(*O)->TryGetObjectField(TEXT("thumbnailRegion"),R)||!Int(*R,TEXT("x"),0,16384,X)||!Int(*R,TEXT("y"),0,16384,Y)
+                    ||!Int(*R,TEXT("width"),1,16384,W)||!Int(*R,TEXT("height"),1,16384,H))return false;
+                D.ThumbnailRegion=FVector4(X,Y,W,H);
+            }
+            double Price=0;
+            if((*O)->HasField(TEXT("sellable"))&&!(*O)->TryGetBoolField(TEXT("sellable"),D.bSellable))return false;
+            if((*O)->HasField(TEXT("questItem"))&&!(*O)->TryGetBoolField(TEXT("questItem"),D.bQuestItem))return false;
+            if((*O)->HasField(TEXT("sellPrice"))&&!Int(*O,TEXT("sellPrice"),0,9007199254740991.,Price))return false;
+            D.SellPrice=int64(Price);if(D.bSellable&&(D.bQuestItem||D.SellPrice<=0))return false;
             D.StackLimit=static_cast<int32>(Stack);D.MinimumLevel=static_cast<int32>(Level);Bag.Definitions.Add(D);Keys.Add(D.Key);
         }
     }

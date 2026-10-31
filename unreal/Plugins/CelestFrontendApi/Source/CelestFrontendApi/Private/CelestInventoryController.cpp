@@ -70,7 +70,7 @@ void ACelestPlayerController::CloseStorage()
 void ACelestPlayerController::CloseQuantity()
 {if(QuantityWindow)QuantityWindow->RemoveFromParent();QuantityWindow=nullptr;ApplyGameInputMode();}
 void ACelestPlayerController::CloseInventoryWindows()
-{CloseQuantity();if(StorageWindow)StorageWindow->RemoveFromParent();if(InventoryWindow)InventoryWindow->RemoveFromParent();}
+{CloseQuantity();CloseMerchant();if(StorageWindow)StorageWindow->RemoveFromParent();if(InventoryWindow)InventoryWindow->RemoveFromParent();}
 void ACelestPlayerController::ServerSplitStack_Implementation(const FString& Id,bool Storage,int32 Amount,int32 Slot,int32 Revision)
 {if(Id.Len()==32)if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->SplitStack(this,Id,Storage,Amount,Slot,Revision);}
 void ACelestPlayerController::ServerCompactStorage_Implementation()

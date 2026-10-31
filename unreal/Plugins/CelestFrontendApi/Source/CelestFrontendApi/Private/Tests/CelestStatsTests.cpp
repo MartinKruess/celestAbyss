@@ -154,12 +154,14 @@ bool FCelestStatsContractTest::RunTest(const FString&)
     TestEqual(TEXT("Health regeneration resumes after damage cooldown"),RegenState->Health.Current,800.);
     for(auto& Value:RegenState->Stats.Values) if(Value.Key==TEXT("physicalDefense")) Value.Value=215.688;
     RegenState->Health.Current=800;
-    TestTrue(TEXT("Server damage entry point uses live physical armor"),FMath::IsNearlyEqual(RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),50.,1e-9));
+    CelestCombat::FRatings GuaranteedAttacker;GuaranteedAttacker.BaseHitChance=1;GuaranteedAttacker.Penetration=350;
+    for(auto& Value:RegenState->Stats.Values)if(Value.Key==TEXT("dodge")||Value.Key==TEXT("additionalBlockChance"))Value.Value=0;
+    TestTrue(TEXT("Server damage entry point uses live physical armor"),FMath::IsNearlyEqual(RegenState->ReceiveCombatHit({100,0},66,GuaranteedAttacker),50.,1e-9));
     TestTrue(TEXT("Armored damage pauses HP regeneration"),RegenState->IsHealthRegenerationPaused());
     TestEqual(TEXT("Damage entry point rejects invalid input"),RegenState->ReceiveCombatDamage(-100,66,ECelestDamageType::Physical),0.);
     RegenState->Health.Current=20;
-    TestEqual(TEXT("Lethal damage clamps to remaining health"),RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),20.);
-    TestEqual(TEXT("Dead characters reject further combat damage"),RegenState->ReceiveCombatDamage(100,66,ECelestDamageType::Physical),0.);
+    TestEqual(TEXT("Lethal damage clamps to remaining health"),RegenState->ReceiveCombatHit({100,0},66,GuaranteedAttacker),20.);
+    TestEqual(TEXT("Dead characters reject further combat damage"),RegenState->ReceiveCombatHit({100,0},66,GuaranteedAttacker),0.);
     RegenState->Health.Current=0;RegenState->Mana.Current=0;RegenState->RegenerateVitals();
     TestEqual(TEXT("Regeneration cannot resurrect a dead character"),RegenState->Health.Current,0.);
     TestEqual(TEXT("Dead character does not regenerate mana"),RegenState->Mana.Current,0.);

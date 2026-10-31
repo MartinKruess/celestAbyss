@@ -3,11 +3,12 @@ import { learnableSkillLevel } from './skillLearningLimits.js';
 import { characterError } from './characterPolicy.js';
 import catalog from '../data/skills.json' with { type: 'json' };
 import { curveValue } from './skillProgression.js';
+import {arrowEffects,isArrowBuffEffect} from './hunterExecutionEffects.js';
 
 const keys={vita:'vitality',str:'strength',int:'intelligence',wis:'wisdom',dex:'dexterity',agi:'agility',luck:'luck',amb:'ambush',
   patk:'physicalAttack',matk:'magicalAttack',pdef:'physicalDefense',mdef:'magicalDefense',atkSpeed:'attackSpeed',
   health:'maxHealth',maxHealth:'maxHealth',maxMana:'maxMana',healthRegen:'healthRegen',manaRegen:'manaRegen',
-  accuracy:'accuracy',dodge:'dodge',critChanceRating:'critChanceRating',critDamageBonus:'criticalDamageBonus',criticalDamageBonus:'criticalDamageBonus',block:'block',penetration:'penetration'};
+  accuracy:'accuracy',dodge:'dodge',critChanceRating:'critChanceRating',critDamageBonus:'criticalDamageBonus',criticalDamageBonus:'criticalDamageBonus',block:'block',additionalBlockChance:'additionalBlockChance',penetration:'penetration'};
 export function buffUnavailableReason(s) {
   if(!['buff','selfBuff'].includes(s.type))return '';
   if(s.effectKind==='movement')return 'Bewegungsfähigkeit: benötigt ihren eigenen Bewegungsablauf.';
@@ -15,7 +16,7 @@ export function buffUnavailableReason(s) {
   if(s.activation==='toggle')return 'Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf.';
   if(s.attributeExchangeSettings?.sourceStat)return 'Attributtausch: Umgang mit aktuellen Lebenspunkten ist noch offen.';
   if(s.stealthSettings?.preventsDirectTargeting)return 'Tarnung: Zielauswahl, Aufdeckung und Aggro müssen gemeinsam umgesetzt werden.';
-  const unsupported=(s.effects??[]).filter(e=>!(e.type==='statModifier'&&e.target==='self'&&keys[e.stat])&&!(e.type==='damageBonus'&&e.target==='self'&&e.appliesTo==='allSkills'&&e.unit==='flat'&&(e.damageTypes?.length||e.eligibleSkillNumbers?.length)));
+  const unsupported=(s.effects??[]).filter(e=>!isArrowBuffEffect(e)&&!(e.type==='statModifier'&&e.target==='self'&&keys[e.stat])&&!(e.type==='damageBonus'&&e.target==='self'&&e.appliesTo==='allSkills'&&e.unit==='flat'&&(e.damageTypes?.length||e.eligibleSkillNumbers?.length)));
   const effectNames={shield:'Schild',damageBonus:'gebundener Angriffsbonus',resourceDrain:'laufender Verbrauch',periodicDamage:'trefferabhängiger Giftschaden',triggeredAttack:'ausgelöste Zusatzangriffe',resourceGain:'Ressourcengewinn durch Angriffe',threatMultiplier:'Aggroänderung',statusResistance:'Zustandsresistenz',randomDamageBonus:'wechselnder Schadensbonus',resourceCostReduction:'Skill-Verbrauchsrabatt'};
   if(unsupported.length)return 'Diese Wirkung ist im Spiel noch nicht verfügbar: '+[...new Set(unsupported.map(e=>effectNames[e.type]??'Sonderwirkung'))].join(', ')+'.';
   const first=resolveSkillAtLevel(s,1);
@@ -31,17 +32,18 @@ export function buildMovementBuffRanks(skill,classKey) {
     for(const [legacy,key]of Object.entries(keys))if(Number.isFinite(s[legacy])) {
       // Speed fractions are stored raw speed accumulators, not percentages of the total.
       const amount=legacy==='atkSpeed'&&s.statBonusUnits?.[legacy]==='ratingPoints'?s[legacy]/100:s[legacy];
-      add(key,amount,legacy!=='atkSpeed'&&!['critDamageBonus','criticalDamageBonus'].includes(legacy)&&s.statBonusUnits?.[legacy]==='fraction');
+      add(key,key==='additionalBlockChance'&&s.statBonusUnits?.[legacy]==='percentagePoints'?amount/100:amount,legacy!=='atkSpeed'&&!['critDamageBonus','criticalDamageBonus','additionalBlockChance'].includes(legacy)&&s.statBonusUnits?.[legacy]==='fraction');
     }
     if(s.statScaling?.mana?.type)add('maxMana',curveValue(s.statScaling.mana,i+1));
     const damageBonuses=[];
     for(const e of s.effects??[]) {
       if((e.minimumSkillLevel??1)>i+1)continue;
-      if(e.type==='statModifier'&&!Number.isFinite(s[e.stat])&&!s.statScaling?.[e.stat])add(keys[e.stat],e.value,e.unit==='fraction'&&!['atkSpeed','critDamageBonus','criticalDamageBonus'].includes(e.stat));
+      if(e.type==='statModifier'&&!Number.isFinite(s[e.stat])&&!s.statScaling?.[e.stat])add(keys[e.stat],e.stat==='additionalBlockChance'&&e.unit==='percentagePoints'?e.value/100:e.value,e.unit==='fraction'&&!['atkSpeed','critDamageBonus','criticalDamageBonus','additionalBlockChance'].includes(e.stat));
       if(e.type==='damageBonus')damageBonuses.push({amount:e.value,physical:e.damageTypes?.includes('physical')??false,magical:e.damageTypes?.includes('magical')||Boolean(e.damageSchool),skillNumbers:e.eligibleSkillNumbers??[]});
     }
     const fraction=s.statBonusUnits?.movementSpeed==='fraction';
     const rank={movementPoints:fraction?0:s.movementSpeed??0,movementFraction:fraction?s.movementSpeed??0:0,mana:s.mana,castSeconds:s.castTimeSeconds,cooldownSeconds:s.cd,durationSeconds:s.dur,bonuses,damageBonuses};
+    if(s.effects?.some(isArrowBuffEffect))rank.arrowEffects=arrowEffects(s);
     if([rank.movementPoints,rank.movementFraction,rank.mana,rank.castSeconds,rank.cooldownSeconds,rank.durationSeconds].some(v=>!Number.isFinite(v)||v<0||v>1e9)||rank.durationSeconds<=0||rank.durationSeconds>86400
       ||bonuses.some(b=>Math.abs(b.amount)>1e9)||damageBonuses.some(b=>!Number.isFinite(b.amount)||b.amount<0||b.amount>1e9))throw Error('Invalid buff rank');
     return rank;

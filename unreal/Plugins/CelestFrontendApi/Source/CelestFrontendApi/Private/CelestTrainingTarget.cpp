@@ -6,6 +6,9 @@
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
 #include "DrawDebugHelpers.h"
+#include "CelestDamagePreviewTarget.h"
+#include "CelestPlayerController.h"
+#include "GameFramework/GameStateBase.h"
 
 ACelestTrainingTarget::ACelestTrainingTarget()
 {
@@ -17,6 +20,7 @@ void ACelestTrainingTarget::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestTrainingTarget,Hits);
+    DOREPLIFETIME(ACelestTrainingTarget,bDpsTarget);
     DOREPLIFETIME(ACelestTrainingTarget,bProjectileMovementTest);
     DOREPLIFETIME(ACelestTrainingTarget,bProjectileSideStep);
     DOREPLIFETIME(ACelestTrainingTarget,MovementTestStage);
@@ -43,7 +47,7 @@ void ACelestTrainingTarget::OnProjectileLaunchedFrom(const FVector& ShooterLocat
 void ACelestTrainingTarget::AdvanceMovementTest(float Seconds)
 {
     if(!HasAuthority()||!bProjectileMovementTest||MovementTestStage<2||!FMath::IsFinite(Seconds)||Seconds<=0)return;
-    MovementTestElapsed+=Seconds;
+    MovementTestElapsed+=Seconds*GetMovementMultiplier();
     if(MovementTestStage==3)
     {
         if(MovementTestElapsed<2.)return;
@@ -65,19 +69,40 @@ void ACelestTrainingTarget::AdvanceMovementTest(float Seconds)
 void ACelestTrainingTarget::SetTargetNumber(int32 Number)
 { if(HasAuthority()) { TargetNumber=Number; RefreshAppearance(); ForceNetUpdate(); } }
 void ACelestTrainingTarget::SetSelected(bool Value) { bSelected=Value; RefreshAppearance(); }
-float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const&, AController*, AActor*)
+void ACelestTrainingTarget::ConfigureDpsTarget()
+{if(HasAuthority()){bDpsTarget=true;bProjectileMovementTest=false;Health=MaximumHealth;RefreshAppearance();ForceNetUpdate();}}
+float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event, AController* EventInstigator, AActor* Causer)
 {
     if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<=0 || Damage>1e12f) return 0;
+    CelestCombat::FHitOutcome Outcome;
+    const double Resolved=ResolveIncomingDamage(Damage,Event,EventInstigator,&Outcome);
+    if(Resolved<=0)return 0;
     // Health is a replicated targeting fixture; reaching zero does not destroy it.
-    Health=FMath::Clamp(Health-Damage,0.,MaximumHealth);
-    Hits.Count=FMath::Min(Hits.Count+1,1000000000); Hits.LastDamage=Damage; Hits.TotalDamage+=Damage;
+    Health=FMath::Clamp(Health-Resolved,0.,MaximumHealth);
+    Hits.Count=FMath::Min(Hits.Count+1,1000000000); Hits.LastDamage=Resolved; Hits.TotalDamage+=Resolved;
+    ReportDamageNumber(Resolved,Event,EventInstigator,Outcome.bCritical);
+    ApplyLandedDebuffs(Event,EventInstigator,Causer);
+    if(bDpsTarget)if(auto* PC=Cast<ACelestPlayerController>(EventInstigator))
+    {
+        for(auto It=PlayerMeters.CreateIterator();It;++It)if(!It.Key().IsValid())It.RemoveCurrent();
+        auto& Meter=PlayerMeters.FindOrAdd(PC);Meter.Add(GetWorld()->GetTimeSeconds(),Resolved);
+        PC->ClientTrainingMeter(this,Meter.Total,Meter.Started,Meter.Last);
+    }
     RefreshAppearance(); ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestTraining] target=%d hit=%d damage=%.2f total=%.2f"),TargetNumber,Hits.Count,Hits.LastDamage,Hits.TotalDamage);
-    return Damage;
+    return float(Resolved);
 }
 void ACelestTrainingTarget::RefreshAppearance()
 {
     if(!Label) return;
+    if(auto* Preview=Cast<ACelestDamagePreviewTarget>(this)){Preview->ConfigureAppearance();Changed.Broadcast();return;}
+    if(bDpsTarget)
+    {
+        const auto* PC=Cast<ACelestPlayerController>(UGameplayStatics::GetPlayerController(this,0));
+        const FText Text=FText::FromString(TEXT("DPS-TRAININGSZIEL · UNZERSTOERBAR\n")+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
+        if(!Label->Text.EqualTo(Text)){Label->SetText(Text);Changed.Broadcast();}
+        Label->SetTextRenderColor(FColor(235,220,160));return;
+    }
     const FString TestInfo=bProjectileMovementTest?FString::Printf(TEXT("\nProjektiltest: 2 m %s | %s"),bProjectileSideStep?TEXT("seitlich"):TEXT("rueckwaerts"),MovementTestStage==1?TEXT("bereit"):MovementTestStage==2?TEXT("weicht aus"):MovementTestStage==3?TEXT("wartet"):TEXT("setzt zurueck")):FString();
     Label->SetText(FText::FromString(FString::Printf(TEXT("%sTRAININGSZIEL %d - UNZERSTOERBAR\nTreffer: %d | Letzter Schaden: %.0f\nGesamtschaden: %.0f\nT: Einzel | G: Flaeche (3,5 m)%s"),bSelected?TEXT("> "):TEXT(""),TargetNumber,Hits.Count,Hits.LastDamage,Hits.TotalDamage,*TestInfo)));
     Label->SetTextRenderColor(bSelected?FColor(255,210,100):FColor(100,220,255));
@@ -88,6 +113,7 @@ void ACelestTrainingTarget::Tick(float Seconds)
     Super::Tick(Seconds);
     AdvanceMovementTest(Seconds);
     if(GetNetMode()==NM_DedicatedServer) return;
+    if(bDpsTarget)RefreshAppearance();
     if(bSelected)
     {
         const FBox Bounds=GetComponentsBoundingBox();
@@ -101,3 +127,15 @@ void ACelestTrainingTarget::Tick(float Seconds)
 }
 void ACelestTrainingTarget::BeginPlay()
 { Super::BeginPlay(); if(GetNetMode()==NM_DedicatedServer) SetActorTickEnabled(bProjectileMovementTest); }
+
+void ACelestPlayerController::ClientTrainingMeter_Implementation(ACelestTrainingTarget* Target,double Total,double Started,double Last)
+{
+    if(!IsValid(Target)||!FMath::IsFinite(Total)||Total<0||!FMath::IsFinite(Started)||!FMath::IsFinite(Last)||Last<Started)return;
+    for(auto It=TrainingMeters.CreateIterator();It;++It)if(!It.Key().IsValid())It.RemoveCurrent();
+    auto& Meter=TrainingMeters.FindOrAdd(Target);Meter.Total=Total;Meter.Started=Started;Meter.Last=Last;
+}
+FString ACelestPlayerController::TrainingMeterText(ACelestTrainingTarget* Target) const
+{
+    const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
+    const auto* Meter=TrainingMeters.Find(Target);return Meter?Meter->Text(Now):FCelestDpsMeter().Text(Now);
+}

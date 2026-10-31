@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "scope": "Server-authoritative common target effects for creatures and players; existing supported hits plus four reviewed single-target attacks. No new area delivery or PvP target selection.",
+  "rules": {
+    "differentSkills": "add fractions, clamp total reduction to 100%",
+    "sameSkill": "strongest active source per stat; same source/key refreshes duration",
+    "periodic": "one effect per skill/key/source/target; refresh preserves next tick; no critical hits or hit/block rerolls",
+    "controls": "stun/dazed/freeze/paralysis block movement and attacks; root blocks movement only; spell suppression blocks magical skills, not auto-attacks",
+    "lifecycle": "runtime only; cleared on death, creature reset and player logout; no database persistence"
+  },
+  "openDetails": [
+    "Eternal Ice water-hit bonus has no defined amount/window and stays absent.",
+    "Light Prison light-specific vulnerability requires damage-school tagging.",
+    "Taunt, flat threat changes, pulls, damage replay and passive conditional triggers remain separate special mechanics."
+  ],
+  "rows": [
+    {
+      "number": 9,
+      "name": "Ätherregen",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Beben",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Wasserfesseln",
+      "executableDebuffKinds": [
+        "root"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 19,
+      "name": "Brecher der Deckung",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 20,
+      "name": "Brecher des Lichts",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Eislanze",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 30,
+      "name": "Eisranken",
+      "executableDebuffKinds": [
+        "root",
+        "dot"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 31,
+      "name": "Elektrisches Feld",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Elementarenergie",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Passive or maintained buff requires its own trigger; existing poison-arrow trigger retained."
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Erdbeben",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Erlösendes Feld",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 46,
+      "name": "Ewiges Eis",
+      "executableDebuffKinds": [
+        "freeze",
+        "reduction"
+      ],
+      "rankCount": 15,
+      "remainingReasons": []
+    },
+    {
+      "number": 48,
+      "name": "Feuer der Verdammten",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 53,
+      "name": "Gebundener Schuss",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Gefrierbrand",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Passive or maintained buff requires its own trigger; existing poison-arrow trigger retained."
+      ]
+    },
+    {
+      "number": 55,
+      "name": "Brecher des Geistes",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 56,
+      "name": "Geladener Nebel",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 61,
+      "name": "Holzspalter",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 20,
+      "remainingReasons": []
+    },
+    {
+      "number": 62,
+      "name": "Infernal Zyklon",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 84,
+      "name": "Lähmung",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Passive or maintained buff requires its own trigger; existing poison-arrow trigger retained."
+      ]
+    },
+    {
+      "number": 86,
+      "name": "Präzisionsschuss",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 15,
+      "remainingReasons": []
+    },
+    {
+      "number": 89,
+      "name": "Schädelspalter",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 91,
+      "name": "Schattenfalle",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 94,
+      "name": "Schildstoß",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 95,
+      "name": "Schildsturm",
+      "executableDebuffKinds": [
+        "dazed"
+      ],
+      "rankCount": 20,
+      "remainingReasons": []
+    },
+    {
+      "number": 97,
+      "name": "Schockschuss",
+      "executableDebuffKinds": [
+        "stun"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 100,
+      "name": "Schwäche des Fleisches",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special resource/health cost is not implemented."
+      ]
+    },
+    {
+      "number": 103,
+      "name": "Seelenfessel",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special resource/health cost is not implemented."
+      ]
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 115,
+      "name": "Überschallklinge",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 118,
+      "name": "Vakuumimpuls",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 125,
+      "name": "Windfesseln",
+      "executableDebuffKinds": [
+        "stat"
+      ],
+      "rankCount": 15,
+      "remainingReasons": []
+    },
+    {
+      "number": 130,
+      "name": "Zielschuss",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 152,
+      "name": "Giftpfeil",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Passive or maintained buff requires its own trigger; existing poison-arrow trigger retained."
+      ]
+    },
+    {
+      "number": 157,
+      "name": "Pfeil der Vorfahren",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Passive or maintained buff requires its own trigger; existing poison-arrow trigger retained."
+      ]
+    },
+    {
+      "number": 184,
+      "name": "Hinterhältiger Pfeil",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 202,
+      "name": "Verbrennen",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 213,
+      "name": "Strafendes Licht",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Special delivery or effect semantics still require review; not silently enabled."
+      ]
+    },
+    {
+      "number": 218,
+      "name": "Licht kristallenes Gefängnis",
+      "executableDebuffKinds": [
+        "root"
+      ],
+      "rankCount": 3,
+      "remainingReasons": []
+    },
+    {
+      "number": 220,
+      "name": "Bannmagie",
+      "executableDebuffKinds": [
+        "spellSuppression"
+      ],
+      "rankCount": 10,
+      "remainingReasons": []
+    },
+    {
+      "number": 239,
+      "name": "Frostschauer",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    },
+    {
+      "number": 258,
+      "name": "Erdsäule",
+      "executableDebuffKinds": [],
+      "rankCount": 0,
+      "remainingReasons": [
+        "Area delivery remains a separate implementation step."
+      ]
+    }
+  ]
+}

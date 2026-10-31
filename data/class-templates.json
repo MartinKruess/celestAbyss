@@ -135,7 +135,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -568,7 +568,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -1000,7 +1000,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -1433,7 +1433,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -1863,7 +1863,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -2293,7 +2293,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -2723,7 +2723,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -3156,7 +3156,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -3589,7 +3589,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -4022,7 +4022,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -4452,7 +4452,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -4884,7 +4884,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {
@@ -5316,7 +5316,7 @@
           {
             "attribute": "vitality",
             "target": "healthRegen",
-            "amountPerPoint": 4,
+            "amountPerPoint": 0.9,
             "status": "confirmedFactor"
           },
           {

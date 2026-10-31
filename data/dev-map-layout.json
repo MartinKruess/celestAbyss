@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "map": "/Game/ThirdPerson/Lvl_ThirdPerson",
+  "coordinateNote": "Read from current editor geometry. Town is original floor X < 2000; monster arena is added floor X > 2000. Geometry remains user-authored.",
+  "cityBoundaryX": 2050,
+  "arenaMin": [
+    2050,
+    -1750
+  ],
+  "arenaMax": [
+    5650,
+    1750
+  ],
+  "spawnMin": [
+    2400,
+    -1400
+  ],
+  "spawnMax": [
+    4900,
+    1400
+  ],
+  "monsterPositions": [
+    [
+      3400,
+      900,
+      52
+    ],
+    [
+      4200,
+      650,
+      52
+    ],
+    [
+      3800,
+      -900,
+      52
+    ]
+  ],
+  "monsterLevel": 50,
+  "monsterTemplate": "world-gray-wolf",
+  "aggressiveIndex": 0,
+  "aggroRadiusCentimeters": 650,
+  "leashRadiusCentimeters": 3000,
+  "wanderRadiusCentimeters": 450,
+  "returnHealFractionPerSecond": 0.2,
+  "respawnSeconds": 15,
+  "storagePosition": [
+    1150,
+    1400,
+    50
+  ],
+  "skillNpcPosition": [
+    650,
+    1400,
+    50
+  ],
+  "merchantPosition": [
+    1100,
+    -1400,
+    50
+  ],
+  "dpsPosition": [
+    -1350,
+    500,
+    50
+  ],
+  "areaPositions": [
+    [
+      -1300,
+      -450,
+      50
+    ],
+    [
+      -1300,
+      -700,
+      50
+    ],
+    [
+      -1000,
+      -575,
+      50
+    ]
+  ],
+  "notes": [
+    "Cube locomotion and basic attacks are prototypes, no new character animation assets.",
+    "Movement uses a provisional base 300cm/s multiplied by creature movementSpeed; attack base is 1/s multiplied by attackSpeed.",
+    "XP/skill reward boxes remain in the center.",
+    "Returning ignores damage and clears debuffs, heals quickly, then resumes wandering.",
+    "No global creature balancing definitions are overwritten."
+  ]
+}

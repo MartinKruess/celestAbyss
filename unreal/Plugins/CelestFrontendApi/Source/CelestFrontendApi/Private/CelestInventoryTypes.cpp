@@ -6,6 +6,18 @@ namespace { bool ValidId(const FString& Id)
     for (TCHAR C : Id) if (!(C >= '0' && C <= '9') && !(C >= 'a' && C <= 'f')) return false;
     return true;
 } }
+bool FCelestInventoryState::Sell(const FString& Id,int32 Amount)
+{
+    if(!IsValid()||Amount<=0)return false;
+    const auto* Entry=Entries.FindByPredicate([&](const auto& E){return E.InstanceId==Id;});
+    const auto* Spec=Entry?Definition(Entry->DefinitionId):nullptr;
+    if(!Spec||!Spec->bSellable||Spec->bQuestItem||Spec->SellPrice<=0||Amount>Entry->Amount
+        ||Spec->SellPrice>(9007199254740991LL-Gold)/Amount)return false;
+    auto Copy=*this;const int64 Proceeds=Spec->SellPrice*Amount;
+    auto& Sold=*Copy.Entries.FindByPredicate([&](const auto& E){return E.InstanceId==Id;});Sold.Amount-=Amount;
+    if(Sold.Amount==0){Copy.Entries.RemoveAll([&](const auto& E){return E.InstanceId==Id;});for(auto& Binding:Copy.Toolbar)if(Binding==Id)Binding.Empty();}
+    Copy.Gold+=Proceeds;if(!Copy.IsValid())return false;*this=MoveTemp(Copy);return true;
+}
 bool FCelestInventoryState::IsValid() const
 {
     if (Entries.Num() > Capacity || StorageEntries.Num()>Capacity || Toolbar.Num() != 10

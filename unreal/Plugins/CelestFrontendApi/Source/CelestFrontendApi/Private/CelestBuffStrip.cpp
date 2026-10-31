@@ -48,10 +48,16 @@ void UCelestBuffStrip::Refresh()
     {
         for(const auto& B:State->ActiveBuffs)
             if(B.Number>0&&FMath::IsFinite(B.Until)&&B.Until>Now)Sorted.Add(B);
+        for(const auto& D:State->Debuffs)if(D.Number>0&&D.Until>Now)
+        {
+            auto* Existing=Sorted.FindByPredicate([&](const auto& B){return B.Number==-D.Number;});
+            if(Existing)Existing->Until=FMath::Max(Existing->Until,D.Until);
+            else {FCelestActiveBuff B;B.Number=-D.Number;B.Until=D.Until;Sorted.Add(B);}
+        }
         Sorted.Sort([](const auto& A,const auto& B){return A.Until==B.Until?A.Number<B.Number:A.Until<B.Until;});
         for(const auto& B:Sorted)
         {
-            if(B.Number<1||!FMath::IsFinite(B.Until)||B.Until<=Now||Wanted.Contains(B.Number))continue;
+            if(B.Number==0||!FMath::IsFinite(B.Until)||B.Until<=Now||Wanted.Contains(B.Number))continue;
             if(Wanted.Num()>=MaximumIcons)break;
             Wanted.Add(B.Number);
             WantedOrder.Add(B.Number);
@@ -59,17 +65,17 @@ void UCelestBuffStrip::Refresh()
             {
                 auto* Size=WidgetTree->ConstructWidget<USizeBox>();Size->SetWidthOverride(IconSize);Size->SetHeightOverride(IconSize);
                 auto* Frame=WidgetTree->ConstructWidget<UBorder>();Size->AddChild(Frame);Frame->SetPadding(FMargin(1));
-                Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")),0,CelestUi::Color(TEXT("D8B77D")),1));
+                Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")),0,CelestUi::Color(B.Number<0?TEXT("BE3D53"):TEXT("D8B77D")),1));
                 Frame->SetVisibility(ESlateVisibility::Visible);
-                auto* Icon=WidgetTree->ConstructWidget<UImage>();Icon->SetBrushFromTexture(CelestSkillIcon(B.Number));
+                auto* Icon=WidgetTree->ConstructWidget<UImage>();Icon->SetBrushFromTexture(CelestSkillIcon(FMath::Abs(B.Number)));
                 Icon->SetVisibility(ESlateVisibility::HitTestInvisible);Frame->AddChild(Icon);
                 auto* Tip=WidgetTree->ConstructWidget<UBorder>();Tip->SetPadding(FMargin(12,8));
                 Tip->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),4,CelestUi::Color(TEXT("344D60"))));
                 auto* Text=WidgetTree->ConstructWidget<UTextBlock>();Text->SetFont(CelestUi::CompactFont(13));Text->SetColorAndOpacity(CelestUi::Ink());Tip->AddChild(Text);
                 Frame->SetToolTip(Tip);Icons.Add(B.Number,Size);Tooltips.Add(B.Number,Text);
             }
-            const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;});
-            const FString Name=S&&!S->Name.IsEmpty()?S->Name:FString::Printf(TEXT("Buff %d"),B.Number);
+            const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==FMath::Abs(B.Number);});
+            const FString Name=S&&!S->Name.IsEmpty()?S->Name:(FString(B.Number<0?TEXT("Debuff "):TEXT("Buff "))+FString::FromInt(FMath::Abs(B.Number)));
             const FText Text=FText::FromString(Name+TEXT("\nVerbleibende Laufzeit: ")+FormatRemaining(B.Until-Now));
             if(!Tooltips[B.Number]->GetText().EqualTo(Text))Tooltips[B.Number]->SetText(Text);
         }

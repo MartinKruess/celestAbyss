@@ -1212,5 +1212,271 @@
     ],
     "decisionSource": "data/creatures/world-growth-segment-design.json",
     "health": "pending_separate_assignment"
-  }
+  },
+  "bindingStoneConcept": {
+    "status": "creatureSpecificCardsRetiredInFavorOfBindingStones",
+    "rarityTiers": "fourProvisionalNamesConfirmed",
+    "creatureToStoneMapping": "pending",
+    "consumptionAndDropRules": "pending",
+    "note": "Four provisional item names confirmed. Numeric rarity codes, universal species compatibility and tamability remain undefined; do not infer them from retired card rarity.",
+    "definitions": "data/binding-stones.json"
+  },
+  "retainedTamingCandidates": [
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b54",
+      "name_de": "Wolf",
+      "name_eng": "Wolf",
+      "legacyName": "Wolf",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b54",
+      "sourceCardDescription_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Wolf“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an ordinary blank card, you can use it to tame a Wolf.",
+      "previousCardRarity": {
+        "label": "common",
+        "numericValue": 1
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b55",
+      "name_de": "Falke",
+      "name_eng": "Falcon",
+      "legacyName": "Falcon",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b55",
+      "sourceCardDescription_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Falke“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an ordinary blank card, you can use it to tame a Falcon.",
+      "previousCardRarity": {
+        "label": "common",
+        "numericValue": 1
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b56",
+      "name_de": "Ebermensch",
+      "name_eng": "Boarman",
+      "legacyName": "Boarman",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b56",
+      "sourceCardDescription_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Ebermensch“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an ordinary blank card, you can use it to tame a Boarman.",
+      "previousCardRarity": {
+        "label": "common",
+        "numericValue": 1
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b57",
+      "name_de": "Imp",
+      "name_eng": "Imp",
+      "legacyName": "Imp",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b57",
+      "sourceCardDescription_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Imp“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an ordinary blank card, you can use it to tame a Imp.",
+      "previousCardRarity": {
+        "label": "common",
+        "numericValue": 1
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b58",
+      "name_de": "Schreckenswolf",
+      "name_eng": "Direwolf",
+      "legacyName": "Direwolf",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b58",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Schreckenswolf“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a direwolf.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b59",
+      "name_de": "Greif",
+      "name_eng": "Griffin",
+      "legacyName": "Griffin",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b59",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Greif“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Griffin.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5a",
+      "name_de": "Blaue Pixie",
+      "name_eng": "Blue Pixi",
+      "legacyName": "Blue Pixi",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5a",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Blaue Pixie“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Blue Pixi.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5b",
+      "name_de": "Rote Pixie",
+      "name_eng": "Red Pixi",
+      "legacyName": "Red Pixi",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5b",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Rote Pixie“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Red Pixi.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5c",
+      "name_de": "Skelettwache",
+      "name_eng": "Skeleton Guard",
+      "legacyName": "Skeleton Guard",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5c",
+      "sourceCardDescription_de": null,
+      "sourceCardDescription_eng": null,
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5d",
+      "name_de": "Salamander Ignis",
+      "name_eng": "Salamander Ignis",
+      "legacyName": "Salamander Ignes",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5d",
+      "sourceCardDescription_de": "Dies ist eine ungewöhnliche leere Karte. Du kannst sie verwenden, um einen Salamander Ignis zu zähmen.",
+      "sourceCardDescription_eng": "This is an unusual blank card. You can use it to tame a Salamander Ignis.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5e",
+      "name_de": "Salamander Glacialis",
+      "name_eng": "Salamander Glacialis",
+      "legacyName": "Salamander Glacialis",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5e",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Salamander Glacialis“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Salamander Glacialis.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b5f",
+      "name_de": "Joulpix",
+      "name_eng": "Joulpix",
+      "legacyName": "Joulpix",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b5f",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Joulpix“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Joulpix.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b60",
+      "name_de": "Ork",
+      "name_eng": "Orc",
+      "legacyName": "Orc",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b60",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Ork“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Orc.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b61",
+      "name_de": "Oger",
+      "name_eng": "Ogre",
+      "legacyName": "Ogre",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b61",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Oger“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Ogre.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b62",
+      "name_de": "Golem",
+      "name_eng": "Golem",
+      "legacyName": "Golem",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b62",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Golem“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Golem.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    },
+    {
+      "key": "legacy-6acc1c7d4826525c70d04b63",
+      "name_de": "Yeti",
+      "name_eng": "Yeti",
+      "legacyName": "Yeti",
+      "sourceRetiredItemId": "6acc1c7d4826525c70d04b63",
+      "sourceCardDescription_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Yeti“ zähmen kannst.",
+      "sourceCardDescription_eng": "This is an unusual blank card, you can use it to tame a Yeti.",
+      "previousCardRarity": {
+        "label": "Uncommon",
+        "numericValue": 2
+      },
+      "status": "retainedCreaturePlanningCandidateNotRuntimeTemplate",
+      "currentTamabilityAndRarity": "pending",
+      "note": "Preserves creature identity from the retired card; do not equate with an existing variant or create combat values automatically."
+    }
+  ]
 }

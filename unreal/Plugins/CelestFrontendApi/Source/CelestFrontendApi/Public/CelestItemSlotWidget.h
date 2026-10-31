@@ -38,12 +38,14 @@ protected:
     virtual bool NativeOnDrop(const FGeometry& Geometry, const FDragDropEvent& Event, UDragDropOperation* Operation) override;
 private:
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestHunterEffectsTest;
     friend class FCelestProjectileSkillTest;
+    friend class FCelestTargetingTest;
 #endif
     void Refresh();
     void RefreshSkillCooldown();
     bool HandleItemClick(bool bShift,bool bDoubleClick);
-    bool bItemDragStarted=false,bShiftItemPress=false;
+    bool bItemDragStarted=false,bShiftItemPress=false,bDragPreview=false;
     int32 Bar=-1, Index=0;
     FString InstanceId;
     int32 SkillNumber=0;

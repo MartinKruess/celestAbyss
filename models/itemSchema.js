@@ -16,6 +16,11 @@ const itemSchema = mongoose.Schema({
   description_de: { type: String },
   description_eng: { type: String },
   thumbnail: { type: String },
+  // Optional pixel rectangle for an icon stored in an unchanged source sheet.
+  thumbnailRegion: {
+    x: {type:Number,min:0}, y: {type:Number,min:0},
+    width: {type:Number,min:1}, height: {type:Number,min:1},
+  },
   type: { type: String },
   category: { type: String },
   rang: { type: Number, default: 0 },
@@ -24,7 +29,8 @@ const itemSchema = mongoose.Schema({
   sellable: { type: Boolean, default: true },
   tradable: { type: Boolean, default: true },
   sell: { type: Number, default: 0 },
-  price: { type: Number, default: 0, set: removeEmpty },
+  // An absent purchase price means no purchase offer; do not hydrate it as free.
+  price: { type: Number, set: value => Number(value) === 0 ? undefined : removeEmpty(value) },
   rare: { type: Number, default: 3 },
   attributes: {
     slots: { type: Number, set: removeEmpty },
@@ -68,10 +74,26 @@ const itemSchema = mongoose.Schema({
     chance: { type: Number, set: removeEmpty },
     value: { type: Number, set: removeEmpty },
     duration: { type: Number, set: removeEmpty },
+    resurrectionTarget: { type: String, enum: ['self','otherPlayer'] },
+    experienceRestorationFraction: { type: Number, min: 0, max: 1 },
+    restorationValuesStatus: { type: String, enum: ['pending','defined'] },
   },
   cd: { type: Number, set: removeEmpty },
   duration: { type: Number, set: removeEmpty },
   range: { type: Number, set: removeEmpty },
+  contentStatus: { type: String, enum: ['available','deferred'] },
+  bindingStone: {
+    key: { type: String },
+    rarityKey: { type: String, enum: ['common','uncommon','rare','unique'] },
+    mechanicsStatus: { type: String, enum: ['pending','defined'] },
+  },
+  crafting: {
+    professionKey: { type: String },
+    ingredientForProfession: { type: String },
+    unlockLevelStatus: { type: String, enum: ['pending','defined'] },
+    requiredProfessionLevel: { type: Number, min: 1, validate: Number.isInteger },
+    recipeStatus: { type: String, enum: ['pending','defined'] },
+  },
   isLegendary: { type: Boolean, default: false },
   armorDefinitionId: { type: String },
   equipmentSlot: { type: String, enum: ['chest','pants','helmet','gloves','boots','cloak'] },

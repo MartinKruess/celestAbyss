@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "CelestCombatRange.h"
+#include "CelestSkills.h"
 #include "CelestArrowProjectile.generated.h"
 
 namespace CelestArrow
@@ -21,6 +22,11 @@ class CELESTFRONTENDAPI_API ACelestArrowProjectile : public AActor
 {
     GENERATED_BODY()
 public:
+    FCelestArrowEffects Effects;
+    UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;
+    int32 SourceSkillNumber=0;
+    bool bBasicAttack=false,bTriggeredArrow=false;
+    UPROPERTY(Replicated) bool bVanishOnHit=false;
     ACelestArrowProjectile();
     virtual void BeginPlay() override;
     virtual void Tick(float Seconds) override;
@@ -30,6 +36,7 @@ public:
     bool GetReleasePlane(FVector& Origin,FVector& Normal)const;
 private:
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestHunterEffectsTest;
     friend class FCelestArrowTest;
     friend class FCelestArrowVisualTest;
 #endif
@@ -53,6 +60,7 @@ private:
     TWeakObjectPtr<AActor> TargetActor;
     FVector LocalAim=FVector::ZeroVector,Direction=FVector::ForwardVector;
     double DamageSnapshot=0,Travelled=0;
+    int32 AttackerLevelSnapshot=1;
     bool bLaunched=false;
     void Advance(double Seconds);
     void Impact(const FHitResult& Hit);

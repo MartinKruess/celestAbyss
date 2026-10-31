@@ -3,7 +3,7 @@
   "generatedAt": "2026-10-23T18:14:05.985Z",
   "database": "celestabyss_dev",
   "backup": "data/balancing/history/before-armor-item-import-1792779245175",
-  "definitionHash": "9338fafb247405df1ae1326dc09f468edae416b87975e9f60114ca44419f61ec",
+  "definitionHash": "7de25828290da111b8ce0654814aa0091181747b3529864450e04012e94197a7",
   "items": [
     {
       "definitionId": "armor-butcher-r1-chest",

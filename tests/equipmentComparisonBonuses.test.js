@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applyEquipmentBonus,applyItemComparisonBonuses} from '../services/equipmentComparisonBonuses.js';
+
+test('additional block is a direct chance bonus and never consumes block rating',()=>{
+  const attrs={},flat={};
+  for(const bonus of [{stat:'block',value:350,unit:'ratingPoints'},{stat:'additionalBlockChance',value:5,unit:'percentagePoints'},{stat:'additionalBlockChance',value:.05,unit:'fraction'}])
+    assert.equal(applyEquipmentBonus(bonus,attrs,flat).applied,true);
+  assert.equal(flat.block,350);assert.equal(flat.additionalBlockChance,.1);
+  assert.equal(applyEquipmentBonus({stat:'additionalBlockChance',value:5,unit:'ratingPoints'},attrs,flat).applied,false);
+});
 test('armor speed bonuses and penalties add while regeneration and attributes stay distinct',()=>{
   const attrs={},flat={};
   const pending=applyItemComparisonBonuses({comparisonBonuses:[{stat:'movementSpeed',value:5,unit:'percentagePoints'},{stat:'movementSpeed',value:-2,unit:'percentagePoints'},{stat:'manaRegen',value:7,unit:'perTick'},{stat:'healthRegen',value:4,unit:'perTick'},{stat:'strength',value:2,unit:'flat'}]},attrs,flat);

@@ -485,23 +485,11 @@
     "description_eng": "Increases Wisdom by +2.",
     "description_de": "Erhöht Willenskraft um 2."
   },
-  "Splinter Jade": {
-    "name_eng": "Splinter Jade",
-    "name_de": "Jadesplitter",
-    "description_eng": "Increases Faith by +2.",
-    "description_de": "Erhöht Faith um 2."
-  },
   "Splinter Achat": {
     "name_eng": "Splinter Agate",
     "name_de": "Achatsplitter",
     "description_eng": "Increases Luck by +2.",
     "description_de": "Erhöht Glück um 2."
-  },
-  "Splinter Onyx": {
-    "name_eng": "Splinter Onyx",
-    "name_de": "Onyxsplitter",
-    "description_eng": "Increases Victim by +2.",
-    "description_de": "Erhöht Victim um 2."
   },
   "Splinter Turmalin": {
     "name_eng": "Splinter Tourmaline",
@@ -514,12 +502,6 @@
     "name_de": "Opalsplitter",
     "description_de": "Erhöht Agilität um 2.",
     "description_eng": "Increases Agility by +2."
-  },
-  "Splinter Labradorit": {
-    "name_eng": "Splinter Labradorite",
-    "name_de": "Labradoritsplitter",
-    "description_eng": "Increases Ambush by +2.",
-    "description_de": "Erhöht Ambush um 2."
   },
   "Splinter Jaspis": {
     "name_eng": "Splinter Jasper",
@@ -545,23 +527,11 @@
     "description_eng": "Increases Wisdom by +4.",
     "description_de": "Erhöht Willenskraft um 4."
   },
-  "Fragment Jade": {
-    "name_eng": "Fragment Jade",
-    "name_de": "Jadefragment",
-    "description_eng": "Increases Faith by +4.",
-    "description_de": "Erhöht Faith um 4."
-  },
   "Fragment Achat": {
     "name_eng": "Fragment Agate",
     "name_de": "Achatfragment",
     "description_eng": "Increases Luck by +4.",
     "description_de": "Erhöht Glück um 4."
-  },
-  "Fragment Onyx": {
-    "name_eng": "Fragment Onyx",
-    "name_de": "Onyxfragment",
-    "description_eng": "Increases Victim by +4.",
-    "description_de": "Erhöht Victim um 4."
   },
   "Fragment Turmalin": {
     "name_eng": "Fragment Tourmaline",
@@ -574,12 +544,6 @@
     "name_de": "Opalfragment",
     "description_de": "Erhöht Agilität um 4.",
     "description_eng": "Increases Agility by +4."
-  },
-  "Fragment Labradorit": {
-    "name_eng": "Fragment Labradorite",
-    "name_de": "Labradoritfragment",
-    "description_eng": "Increases Ambush by +4.",
-    "description_de": "Erhöht Ambush um 4."
   },
   "Fragment Jaspis": {
     "name_eng": "Fragment Jasper",
@@ -605,23 +569,11 @@
     "description_eng": "Increases Wisdom by +8.",
     "description_de": "Erhöht Willenskraft um 8."
   },
-  "Refined Fragment Jade": {
-    "name_eng": "Refined Fragment Jade",
-    "name_de": "Veredeltes Jadefragment",
-    "description_eng": "Increases Faith by +8.",
-    "description_de": "Erhöht Faith um 8."
-  },
   "Refined Fragment Achat": {
     "name_eng": "Refined Fragment Agate",
     "name_de": "Veredeltes Achatfragment",
     "description_eng": "Increases Luck by +6.",
     "description_de": "Erhöht Glück um 6."
-  },
-  "Refined Fragment Onyx": {
-    "name_eng": "Refined Fragment Onyx",
-    "name_de": "Veredeltes Onyxfragment",
-    "description_eng": "Increases Victim by +8.",
-    "description_de": "Erhöht Victim um 8."
   },
   "Refined Fragment Turmalin": {
     "name_eng": "Refined Fragment Tourmaline",
@@ -634,12 +586,6 @@
     "name_de": "Veredeltes Opalfragment",
     "description_de": "Erhöht Agilität um 8.",
     "description_eng": "Increases Agility by +8."
-  },
-  "Refined Fragment Labradorit": {
-    "name_eng": "Refined Fragment Labradorite",
-    "name_de": "Veredeltes Labradoritfragment",
-    "description_eng": "Increases Ambush by +8.",
-    "description_de": "Erhöht Ambush um 8."
   },
   "Refined Fragment Jaspis": {
     "name_eng": "Refined Fragment Jasper",
@@ -665,23 +611,11 @@
     "description_eng": "Increases Wisdom by +10.",
     "description_de": "Erhöht Willenskraft um 10."
   },
-  "Ignoble Jade": {
-    "name_eng": "Ignoble Jade",
-    "name_de": "Unedle Jade",
-    "description_eng": "Increases Faith by +10.",
-    "description_de": "Erhöht Faith um 10."
-  },
   "Ignoble Achat": {
     "name_eng": "Ignoble Agate",
     "name_de": "Unedler Achat",
     "description_eng": "Increases Luck by +8.",
     "description_de": "Erhöht Glück um 8."
-  },
-  "Ignoble Onyx": {
-    "name_eng": "Ignoble Onyx",
-    "name_de": "Unedler Onyx",
-    "description_eng": "Increases Victim by +10.",
-    "description_de": "Erhöht Victim um 10."
   },
   "Ignoble Turmalin": {
     "name_eng": "Ignoble Tourmaline",
@@ -694,12 +628,6 @@
     "name_de": "Unedler Opal",
     "description_de": "Erhöht Agilität um 10.",
     "description_eng": "Increases Agility by +10."
-  },
-  "Ignoble Labradorit": {
-    "name_eng": "Ignoble Labradorite",
-    "name_de": "Unedler Labradorit",
-    "description_eng": "Increases Ambush by +10.",
-    "description_de": "Erhöht Ambush um 10."
   },
   "Ignoble Jaspis": {
     "name_eng": "Ignoble Jasper",
@@ -725,23 +653,11 @@
     "description_eng": "Increases Wisdom by +20.",
     "description_de": "Erhöht Willenskraft um 20."
   },
-  "Refined Jade": {
-    "name_eng": "Refined Jade",
-    "name_de": "Veredelte Jade",
-    "description_eng": "Increases Faith by +20.",
-    "description_de": "Erhöht Faith um 20."
-  },
   "Refined Achat": {
     "name_eng": "Refined Agate",
     "name_de": "Veredelter Achat",
     "description_eng": "Increases Luck by +10.",
     "description_de": "Erhöht Glück um 10."
-  },
-  "Refined Onyx": {
-    "name_eng": "Refined Onyx",
-    "name_de": "Veredelter Onyx",
-    "description_eng": "Increases Victim by +20.",
-    "description_de": "Erhöht Victim um 20."
   },
   "Refined Turmalin": {
     "name_eng": "Refined Tourmaline",
@@ -754,12 +670,6 @@
     "name_de": "Veredelter Opal",
     "description_de": "Erhöht Agilität um 20.",
     "description_eng": "Increases Agility by +20."
-  },
-  "Refined Labradorit": {
-    "name_eng": "Refined Labradorite",
-    "name_de": "Veredelter Labradorit",
-    "description_eng": "Increases Ambush by +20.",
-    "description_de": "Erhöht Ambush um 20."
   },
   "Refined Jaspis": {
     "name_eng": "Refined Jasper",
@@ -785,23 +695,11 @@
     "description_eng": "Increases Wisdom by +30.",
     "description_de": "Erhöht Willenskraft um 30."
   },
-  "Blessed Jade": {
-    "name_eng": "Blessed Jade",
-    "name_de": "Gesegnete Jade",
-    "description_eng": "Increases Faith by +30.",
-    "description_de": "Erhöht Faith um 30."
-  },
   "Blessed Achat": {
     "name_eng": "Blessed Agate",
     "name_de": "Gesegneter Achat",
     "description_eng": "Increases Luck by +15.",
     "description_de": "Erhöht Glück um 15."
-  },
-  "Blessed Onyx": {
-    "name_eng": "Blessed Onyx",
-    "name_de": "Gesegneter Onyx",
-    "description_eng": "Increases Victim by +30.",
-    "description_de": "Erhöht Victim um 30."
   },
   "Blessed Turmalin": {
     "name_eng": "Blessed Tourmaline",
@@ -814,12 +712,6 @@
     "name_de": "Gesegneter Opal",
     "description_de": "Erhöht Agilität um 30.",
     "description_eng": "Increases Agility by +30."
-  },
-  "Blessed Labradorit": {
-    "name_eng": "Blessed Labradorite",
-    "name_de": "Gesegneter Labradorit",
-    "description_eng": "Increases Ambush by +30.",
-    "description_de": "Erhöht Ambush um 30."
   },
   "Blessed Jaspis": {
     "name_eng": "Blessed Jasper",
@@ -845,23 +737,11 @@
     "description_eng": "The violet color of amethyst stands for spiritual wisdom. Increases wisdom by 5%.",
     "description_de": "Das Violett des Amethysts steht für geistige Weisheit. Erhöht Willenskraft um 5 %."
   },
-  "Jade": {
-    "name_eng": "Jade",
-    "name_de": "Jade",
-    "description_eng": "The delicate green color of jade stands for good nature and harmony. Increases faith by 5%.",
-    "description_de": "Das zarte Grün der Jade steht für Gutmütigkeit und Harmonie. Erhöht Faith um 5 %."
-  },
   "Achat": {
     "name_eng": "Agate",
     "name_de": "Achat",
     "description_eng": "Agate stands for happiness and balance. Increases luck by 5%.",
     "description_de": "Achat steht für Glück und Ausgeglichenheit. Erhöht Glück um 5 %."
-  },
-  "Onyx": {
-    "name_eng": "Onyx",
-    "name_de": "Onyx",
-    "description_eng": "The deep black color of onyx holds mysterious powers and has always been used to strengthen dark magic. Increases Victim by 5%.",
-    "description_de": "Das tiefe Schwarz des Onyx birgt geheimnisvolle Kräfte und wird seit jeher zur Stärkung dunkler Magie genutzt. Erhöht Victim um 5 %."
   },
   "Turmalin": {
     "name_eng": "Tourmaline",
@@ -875,89 +755,77 @@
     "description_eng": "The shimmering play of colors in opal represents elegance and agility. Increases agility by 5%.",
     "description_de": "Das schimmernde Farbenspiel des Opals steht für Eleganz und Beweglichkeit. Erhöht Agilität um 5 %."
   },
-  "Labradorit": {
-    "name_eng": "Labradorite",
-    "name_de": "Labradorit",
-    "description_eng": "Labradorite stands for seeing through illusions. Increases ambush by 5%.",
-    "description_de": "Labradorit steht für das Durchschauen von Illusionen. Erhöht Ambush um 5 %."
-  },
   "Jaspis": {
     "name_eng": "Jasper",
     "name_de": "Jaspis",
     "description_eng": "Orange red jasper stands for strength, endurance and power. Increases strength by 5%.",
     "description_de": "Orangeroter Jaspis steht für Stärke, Ausdauer und Kraft. Erhöht Stärke um 5 %."
   },
-  "Lifesaver Potion": {
-    "name_eng": "Lifesaver Potion",
-    "name_de": "Lebensrettertrank",
-    "description_eng": "Is increase your current health by 50",
-    "description_de": "Erhöht dein aktuelles Leben um 50."
-  },
   "Small Heal Potion": {
     "name_eng": "Small Heal Potion",
     "name_de": "Kleiner Heiltrank",
-    "description_eng": "Is increase your current health by 100",
-    "description_de": "Erhöht dein aktuelles Leben um 100."
+    "description_eng": "Restores 25 Health.",
+    "description_de": "Stellt 25 Leben wieder her."
   },
   "Medium Heal Potion": {
     "name_eng": "Medium Heal Potion",
     "name_de": "Mittlerer Heiltrank",
-    "description_eng": "Is increase your current health by 200",
-    "description_de": "Erhöht dein aktuelles Leben um 200."
+    "description_eng": "Restores 75 Health.",
+    "description_de": "Stellt 75 Leben wieder her."
   },
   "Big Heal Potion": {
     "name_eng": "Big Heal Potion",
     "name_de": "Großer Heiltrank",
-    "description_eng": "Is increase your current health by 500",
-    "description_de": "Erhöht dein aktuelles Leben um 500."
+    "description_eng": "Restores 250 Health.",
+    "description_de": "Stellt 250 Leben wieder her."
   },
   "Small Brew of the Shamane": {
-    "name_eng": "Small Shaman's Brew",
-    "name_de": "Kleines Schamanengebräu",
-    "description_eng": "Is increase your current health by 8%",
-    "description_de": "Erhöht dein aktuelles Leben um 8 %."
+    "name_eng": "Small Alchemist's Brew",
+    "name_de": "Kleines Gebräu des Alchemisten",
+    "description_eng": "Restores 250 Health and 125 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined.",
+    "description_de": "Stellt 250 Leben und 125 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen."
   },
   "Medium Brew of the Shamane": {
-    "name_eng": "Medium Brew of the Shamane",
-    "name_de": "Mittleres Schamanengebräu",
-    "description_eng": "Is increase your current health by 12%",
-    "description_de": "Erhöht dein aktuelles Leben um 12 %."
+    "name_eng": "Medium Alchemist's Brew",
+    "name_de": "Mittleres Gebräu des Alchemisten",
+    "description_eng": "Restores 500 Health and 250 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined.",
+    "description_de": "Stellt 500 Leben und 250 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen."
   },
   "Big Brew of the Shamane": {
-    "name_eng": "Big Brew of the Shamane",
-    "name_de": "Großes Schamanengebräu",
-    "description_eng": "Is increase your current health by 15%",
-    "description_de": "Erhöht dein aktuelles Leben um 15 %."
+    "name_eng": "Large Alchemist's Brew",
+    "name_de": "Großes Gebräu des Alchemisten",
+    "description_eng": "Restores 800 Health and 800 Mana. Intended for future crafting through the Alchemist profession; the profession unlock level and recipe are not yet defined.",
+    "description_de": "Stellt 800 Leben und 800 Mana wieder her. Für die spätere Herstellung über den Alchemisten-Job vorgesehen; Freischaltlevel und Rezept sind noch offen."
   },
   "Small Mana Potion": {
     "name_eng": "Small Mana Potion",
     "name_de": "Kleiner Manatrank",
-    "description_eng": "Is increase your current mana by 100",
-    "description_de": "Erhöht dein aktuelles Mana um 100."
+    "description_eng": "Restores 20 Mana.",
+    "description_de": "Stellt 20 Mana wieder her."
   },
   "Medium Mana Potion": {
     "name_eng": "Medium Mana Potion",
     "name_de": "Mittlerer Manatrank",
-    "description_eng": "Is increase your current mana by 200",
-    "description_de": "Erhöht dein aktuelles Mana um 200."
+    "description_eng": "Restores 50 Mana.",
+    "description_de": "Stellt 50 Mana wieder her."
   },
   "Big Mana Potion": {
     "name_eng": "Big Mana Potion",
     "name_de": "Großer Manatrank",
-    "description_eng": "Is increase your current mana by 500",
-    "description_de": "Erhöht dein aktuelles Mana um 500."
+    "description_eng": "Restores 100 Mana.",
+    "description_de": "Stellt 100 Mana wieder her."
   },
   "Rebirth scroll": {
     "name_eng": "Rebirth scroll",
     "name_de": "Schriftrolle der Wiedergeburt",
-    "description_eng": "Read the Scroll to res a Teammate with some lifepoints.",
-    "description_de": "Lies die Schriftrolle, um ein Gruppenmitglied mit etwas Leben wiederzubeleben."
+    "description_eng": "Resurrects another player without returning any lost experience. The exact amounts of Health and Mana restored are not yet defined.",
+    "description_de": "Belebt einen anderen Spieler wieder, ohne verlorene Erfahrungspunkte zurückzugeben. Die genaue Wiederherstellung von Leben und Mana ist noch offen."
   },
   "Regenium Flower": {
     "name_eng": "Regenium Flower",
     "name_de": "Regeniumblüte",
-    "description_eng": "This magical blossom will help you restore your powers.",
-    "description_de": "Diese magische Blüte hilft dir, deine Kräfte wiederherzustellen."
+    "description_eng": "An alchemy ingredient for future crafting of Alchemist's Brews. Recipes and required quantities are not yet defined. It has no healing or Mana potion effect of its own.",
+    "description_de": "Eine Alchemie-Zutat für die spätere Herstellung der Gebräue des Alchemisten. Rezepte und benötigte Mengen sind noch offen. Keine eigene Heil- oder Manatrankwirkung."
   },
   "Resin": {
     "name_eng": "Resin",
@@ -1079,18 +947,6 @@
     "description_eng": "A metal originating from the depths of the underworld. Darksteel could be used for gloomy yet powerful weapons and armor associated with dark forces.",
     "description_de": "Ein Metall aus den Tiefen der Unterwelt. Dunkelstahl könnte für düstere, aber mächtige Waffen und Rüstungen verwendet werden, die mit dunklen Kräften verbunden sind."
   },
-  "Oak Wood": {
-    "name_eng": "Oak Wood",
-    "name_de": "Eichenholz"
-  },
-  "Darkwood": {
-    "name_eng": "Darkwood",
-    "name_de": "Dunkelholz"
-  },
-  "Weidenbaum": {
-    "name_eng": "Willow Tree",
-    "name_de": "Weidenbaum"
-  },
   "Healing Herb": {
     "name_eng": "Healing Herb",
     "name_de": "Heilkraut",
@@ -1142,101 +998,7 @@
   "Phoenix Feath": {
     "name_eng": "Phoenix Feather",
     "name_de": "Phönixfeder",
-    "description_eng": "Feathers shed by the legendary phoenix, they carry the essence of rebirth and flame, often used in spells of resurrection and immortality.",
-    "description_de": "Von dem legendären Phönix abgestreifte Federn tragen die Essenz von Wiedergeburt und Flamme in sich. Sie werden häufig für Zauber der Auferstehung und Unsterblichkeit verwendet."
-  },
-  "Wolf": {
-    "name_eng": "Wolf",
-    "name_de": "Wolf",
-    "description_eng": "This is an ordinary blank card, you can use it to tame a Wolf.",
-    "description_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Wolf“ zähmen kannst."
-  },
-  "Falcon": {
-    "name_eng": "Falcon",
-    "name_de": "Falke",
-    "description_eng": "This is an ordinary blank card, you can use it to tame a Falcon.",
-    "description_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Falke“ zähmen kannst."
-  },
-  "Boarman": {
-    "name_eng": "Boarman",
-    "name_de": "Ebermensch",
-    "description_eng": "This is an ordinary blank card, you can use it to tame a Boarman.",
-    "description_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Ebermensch“ zähmen kannst."
-  },
-  "Imp": {
-    "name_eng": "Imp",
-    "name_de": "Imp",
-    "description_eng": "This is an ordinary blank card, you can use it to tame a Imp.",
-    "description_de": "Eine gewöhnliche leere Karte, mit der du die Kreatur „Imp“ zähmen kannst."
-  },
-  "Direwolf": {
-    "name_eng": "Direwolf",
-    "name_de": "Schreckenswolf",
-    "description_eng": "This is an unusual blank card, you can use it to tame a direwolf.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Schreckenswolf“ zähmen kannst."
-  },
-  "Griffin": {
-    "name_eng": "Griffin",
-    "name_de": "Greif",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Griffin.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Greif“ zähmen kannst."
-  },
-  "Blue Pixi": {
-    "name_eng": "Blue Pixi",
-    "name_de": "Blaue Pixie",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Blue Pixi.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Blaue Pixie“ zähmen kannst."
-  },
-  "Red Pixi": {
-    "name_eng": "Red Pixi",
-    "name_de": "Rote Pixie",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Red Pixi.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Rote Pixie“ zähmen kannst."
-  },
-  "Skeleton Guard": {
-    "name_eng": "Skeleton Guard",
-    "name_de": "Skelettwache"
-  },
-  "Salamander Ignes": {
-    "name_eng": "Salamander Ignis",
-    "name_de": "Salamander Ignis",
-    "description_de": "Dies ist eine ungewöhnliche leere Karte. Du kannst sie verwenden, um einen Salamander Ignis zu zähmen.",
-    "description_eng": "This is an unusual blank card. You can use it to tame a Salamander Ignis."
-  },
-  "Salamander Glacialis": {
-    "name_eng": "Salamander Glacialis",
-    "name_de": "Salamander Glacialis",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Salamander Glacialis.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Salamander Glacialis“ zähmen kannst."
-  },
-  "Joulpix": {
-    "name_eng": "Joulpix",
-    "name_de": "Joulpix",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Joulpix.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Joulpix“ zähmen kannst."
-  },
-  "Orc": {
-    "name_eng": "Orc",
-    "name_de": "Ork",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Orc.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Ork“ zähmen kannst."
-  },
-  "Ogre": {
-    "name_eng": "Ogre",
-    "name_de": "Oger",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Ogre.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Oger“ zähmen kannst."
-  },
-  "Golem": {
-    "name_eng": "Golem",
-    "name_de": "Golem",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Golem.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Golem“ zähmen kannst."
-  },
-  "Yeti": {
-    "name_eng": "Yeti",
-    "name_de": "Yeti",
-    "description_eng": "This is an unusual blank card, you can use it to tame a Yeti.",
-    "description_de": "Eine ungewöhnliche leere Karte, mit der du die Kreatur „Yeti“ zähmen kannst."
+    "description_eng": "A rare feather found on certain enemies that allows self-resurrection. The eligible enemies, drop chance, and exact resurrection restoration values are not yet defined.",
+    "description_de": "Eine seltene Feder, die bei bestimmten Gegnern gefunden werden kann und die Selbstwiederbelebung ermöglicht. Gegnerzuordnung, Dropchance und genaue Wiederbelebungswerte sind noch offen."
   }
 }

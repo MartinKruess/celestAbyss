@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {ItemModel} from '../models/itemSchema.js';
 import {ArmorSetModel} from '../models/armorSetSchema.js';
+import {armorEnglishFields} from '../services/armorLocalization.js';
+import {equipmentNpcSaleFields} from '../services/equipmentSalePrices.js';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const classKeys={Butcher:'butcher',Gladiator:'gladiator',Tank:'knight',Villain:'villian',Bloodmage:'ritualist',Healer:'healer',Lightmage:'luminet','Kräuterkundler':'herbalist',Archer:'hunter',Shamane:'shaman',Druid:'druid','Seelenjäger':'summoner',Adventure:'adventurer'};
 let stage='local validation';
@@ -16,12 +18,13 @@ try{
   armorDefinitionId:part.id,name:`${part.name} (${part.className.split(' / ')[0]}, R${part.rank})`,name_de:part.name,
   description:part.description_de??`Rüstungsteil für ${part.className}, Rang ${part.rank}.`,
   description_de:part.description_de??`Rüstungsteil für ${part.className}, Rang ${part.rank}.`,
+  ...armorEnglishFields(part),
   category:'armor',type:part.slot,equipmentSlot:part.slot,rang:part.rank,
   allowedClassKeys:[classKeys[part.sourceClass]],armorNameStatus:part.nameStatus,
   armorDefenseStatus:part.slot==='cloak'?'pending':'assigned',
   ...(part.setId?{armorSetId:part.setId}:{}),armorBonusSlots:part.bonusSlots,armorBonusSlotLimit:part.bonusSlotLimit,
   attributes:part.slot==='cloak'?{}:{pdeff:part.raw.physicalDefense,mdeff:part.raw.magicalDefense},
-  stacksize:1,sellable:false,tradable:false,
+  stacksize:1,tradable:false,...equipmentNpcSaleFields({category:'armor',rang:part.rank,equipmentSlot:part.slot}),
  }));
  assert.equal(new Set(records.map(r=>r.name)).size,442);
  for(const record of records){assert.ok(record.allowedClassKeys[0]);await new ItemModel(record).validate();}

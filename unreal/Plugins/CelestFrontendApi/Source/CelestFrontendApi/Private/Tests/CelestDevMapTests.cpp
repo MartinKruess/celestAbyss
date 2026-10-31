@@ -1,0 +1,64 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestDpsMeter.h"
+#include "CelestDevMonster.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
+#include "CelestCombatHit.h"
+#include "Components/BoxComponent.h"
+#include "Engine/World.h"
+#include "Engine/DamageEvents.h"
+#include "TimerManager.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestDevMapTest,"Celest.DevMap.CombatFixtures",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestDevMapTest::RunTest(const FString&)
+{
+    FCelestDpsMeter One,Two;One.Add(10,100);One.Add(11,60);Two.Add(11,700);
+    TestEqual(TEXT("Direct and periodic hits sum into own meter"),One.Total,160.);
+    TestEqual(TEXT("Other player's damage remains separate"),Two.Total,700.);
+    TestEqual(TEXT("DPS excludes idle time since the last hit"),One.Dps(12),160.);
+    One.Add(12,80);TestEqual(TEXT("DPS uses damage divided by first-to-last-hit duration"),One.Dps(12),120.);
+    TestFalse(TEXT("Exactly three seconds without damage ends the series"),One.Active(15));
+    TestEqual(TEXT("Ended series retains its total"),One.Total,240.);
+    TestEqual(TEXT("Ended series retains its DPS"),One.Dps(15),120.);
+    TestEqual(TEXT("Walking to the target or waiting minutes never changes the display"),One.Text(10000),One.Text(12));
+    TestEqual(TEXT("Ended series duration stays frozen"),One.Duration(10000),2.);
+    One.Add(15,40);TestEqual(TEXT("First hit after the timeout starts from zero"),One.Total,40.);TestEqual(TEXT("New series has a new start"),One.Started,15.);
+    One.Add(15.1,-1);TestEqual(TEXT("Invalid damage never replaces the result"),One.Total,40.);
+    One.Add(17,60);TestEqual(TEXT("Hit within three seconds extends the current series"),One.Total,100.);
+    One.Add(20,7);TestEqual(TEXT("Hit exactly at the three-second boundary starts a new series"),One.Total,7.);
+    auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
+    auto* FloorActor=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(FloorActor);FloorActor->SetRootComponent(Floor);Floor->InitBoxExtent({6000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();FloorActor->SetActorLocation({3000,0,-10});
+    auto* C=W->SpawnActor<ACelestCharacter>(FVector(3500,200,96),FRotator::ZeroRotator);
+    auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);
+    S->bCharacterLoaded=true;S->Progress.Level=43;S->Health=CelestStats::ClampVital(10000,10000);S->Character.ClassKey=TEXT("hunter");
+    FCelestStatValue Accuracy;Accuracy.Key=TEXT("accuracy");Accuracy.Value=350;S->Stats.Values.Add(Accuracy);
+    auto* Neutral=W->SpawnActor<ACelestDevMonster>(FVector(3500,0,52),FRotator::ZeroRotator);Neutral->Configure(false,3);
+    TestEqual(TEXT("Monster is level fifty"),Neutral->Level,50);TestEqual(TEXT("Wolf growth provides 2778 HP"),Neutral->Health,2778.);
+    Neutral->StepAi();TestEqual(TEXT("Neutral monster ignores a nearby player"),Neutral->Behavior,ECelestDevMonsterState::Idle);
+    FDamageEvent Hit;C->SetActorLocation({2000,200,96});
+    TestEqual(TEXT("Safe town cannot be used to shoot monsters without retaliation"),Neutral->TakeDamage(100,Hit,PC,C),0.f);TestEqual(TEXT("Town attacks leave health unchanged"),Neutral->Health,2778.);
+    C->SetActorLocation({3500,200,96});Neutral->TakeDamage(100,Hit,PC,C);
+    TestEqual(TEXT("Damaging a neutral monster starts combat"),Neutral->Behavior,ECelestDevMonsterState::Chasing);
+    TestEqual(TEXT("Combat records the current monster position as leash origin"),Neutral->EngagementOrigin,Neutral->GetActorLocation());
+    C->SetActorLocation({3500,500,96});const FVector Before=Neutral->GetActorLocation();Neutral->StepAi();
+    TestTrue(TEXT("Chasing moves toward the player on the floor"),Neutral->GetActorLocation().Y>Before.Y);
+    for(int32 I=0;I<8;++I){W->TimeSeconds+=.1;Neutral->StepAi();}
+    C->SetActorLocation({2000,500,96});Neutral->StepAi();
+    TestEqual(TEXT("Entering town ends combat even inside thirty metres"),Neutral->Behavior,ECelestDevMonsterState::Returning);
+    const double ReturningHealth=Neutral->Health;TestEqual(TEXT("Returning monster ignores further hits"),Neutral->TakeDamage(100,Hit,PC,C),0.f);
+    Neutral->StepAi();TestTrue(TEXT("Returning heals quickly"),Neutral->Health>=ReturningHealth);
+    C->SetActorLocation({4000,400,96});
+    if(!W->GetPlayerControllerIterator())W->AddController(PC);
+    auto* Aggressive=W->SpawnActor<ACelestDevMonster>(FVector(4200,400,52),FRotator::ZeroRotator);Aggressive->Configure(true,4);Aggressive->StepAi();
+    TestEqual(TEXT("Red monster acquires a nearby visible living player"),Aggressive->Behavior,ECelestDevMonsterState::Chasing);
+    C->SetActorLocation({7500,400,96});Aggressive->StepAi();
+    TestEqual(TEXT("Thirty-metre leash returns monster outside town too"),Aggressive->Behavior,ECelestDevMonsterState::Returning);
+    auto* Dead=W->SpawnActor<ACelestDevMonster>(FVector(4300,-800,52),FRotator::ZeroRotator);Dead->Configure(false,5);auto Lethal=CelestCombat::HitEvent({1e6,0},43);Dead->TakeDamage(1e6,Lethal,nullptr,nullptr);
+    TestTrue(TEXT("Test monster can be killed"),Dead->bDead);Dead->RespawnCreature();
+    TestFalse(TEXT("Respawn restores living state"),Dead->bDead);TestEqual(TEXT("Respawn restores full wolf health"),Dead->Health,2778.);TestEqual(TEXT("Respawn clears combat target"),Dead->Behavior,ECelestDevMonsterState::Idle);
+    TestEqual(TEXT("Respawn returns to the configured spawn point"),Dead->GetActorLocation(),FVector(4300,-800,52));
+    W->DestroyWorld(false);return true;
+}
+#endif

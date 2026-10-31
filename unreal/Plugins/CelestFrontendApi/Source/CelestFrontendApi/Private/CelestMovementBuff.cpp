@@ -6,6 +6,8 @@
 #include "TimerManager.h"
 #include "CelestMovementBuffVisual.h"
 #include "CelestBodyBuffVisual.h"
+#include "CelestAncestorVisual.h"
+#include "CelestCreature.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
@@ -65,10 +67,10 @@ double ACelestPlayerState::BuffSkillDamageBonus(int32 Number,bool bPhysical) con
     return Amount;
 }
 
-void ACelestCharacter::StartMovementBuffCast(const FCelestSkillSummary& Skill)
+void ACelestCharacter::StartMovementBuffCast(const FCelestSkillSummary& Skill,ACelestCreature* Target)
 {
     auto* S=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
-    if(!S||!Skill.MovementBuffRanks.IsValidIndex(Skill.LearnedLevel-1))return;
+    if(!S||!S->CanUseSkill(Skill)||!Skill.MovementBuffRanks.IsValidIndex(Skill.LearnedLevel-1))return;
     auto Notice=[&](const TCHAR* M){if(PC)PC->ClientInventoryNotice(M);};
     if(S->SkillCooldownRemaining(Skill.Number,GetWorld()->GetTimeSeconds())>0){Notice(TEXT("Skill ist noch in der Abklingzeit."));return;}
     if(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()){Notice(TEXT("Zum Wirken bitte stehen bleiben."));return;}
@@ -85,10 +87,11 @@ void ACelestCharacter::CompleteMovementBuffCast()
     auto* S=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());const int32 Number=CastingSkill;
     const auto* Skill=S?S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}):nullptr;
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||!Skill||!Skill->bLearnedLevelKnown
-        ||Skill->LearnedLevel!=CastingBuffLevel||!Skill->MovementBuffRanks.IsValidIndex(CastingBuffLevel-1)
+        ||!S->CanUseSkill(*Skill)||Skill->LearnedLevel!=CastingBuffLevel||!Skill->MovementBuffRanks.IsValidIndex(CastingBuffLevel-1)
         ||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()
         ||S->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0){CancelSkillCast();return;}
     const auto R=Skill->MovementBuffRanks[CastingBuffLevel-1];
+    if(!R.ArrowEffects.IsValid()){CancelSkillCast();return;}
     const bool bMovementVisual=CelestMovementVisual::Applies(*Skill,R);
     const auto BodyStyle=CelestBodyVisual::Select(*Skill,R);
     for(double V:{R.MovementPoints,R.MovementFraction,R.Mana,R.CastSeconds,R.CooldownSeconds,R.DurationSeconds})
@@ -98,12 +101,20 @@ void ACelestCharacter::CompleteMovementBuffCast()
     {if(PC)PC->ClientInventoryNotice(TEXT("Buff abgebrochen: nicht genug Mana."));CancelSkillCast();return;}
     if(!S->SpendMana(R.Mana)){CancelSkillCast();return;}
     S->ActivateMovementBuff(Number,CastingBuffLevel,R.DurationSeconds);
+    if(R.ArrowEffects.AncestorCount>0)
+    {
+        AncestorTarget.Reset();
+        if(IsValid(AncestorVisual))AncestorVisual->Destroy();
+        FActorSpawnParameters P;P.Owner=this;P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        AncestorVisual=GetWorld()->SpawnActor<ACelestAncestorVisual>(GetActorLocation(),GetActorRotation(),P);
+        if(AncestorVisual)AncestorVisual->Start(this,R.DurationSeconds);
+    }
     if(bMovementVisual)MulticastMovementBuffActivated();
     else if(BodyStyle!=ECelestBodyBuffStyle::None)MulticastBodyBuffActivated(uint8(BodyStyle));
     const double Now=GetWorld()->GetTimeSeconds();
     S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
     FCelestSkillCooldown C;C.Number=Number;C.Duration=R.CooldownSeconds;C.Until=Now+R.CooldownSeconds;S->SkillCooldowns.Add(C);
-    CastingSkill=0;CastingBuffLevel=0;GetWorldTimerManager().ClearTimer(SkillCastTimer);
+    CastingSkill=0;CastingBuffLevel=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
     S->StatsChanged.Broadcast();S->ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestBuff] nr=%d rank=%d mana=%g duration=%g"),Number,Skill->LearnedLevel,R.Mana,R.DurationSeconds);
 }

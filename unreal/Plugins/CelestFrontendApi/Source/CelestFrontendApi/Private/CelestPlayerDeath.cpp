@@ -9,7 +9,7 @@ void ACelestPlayerState::EnterDeath()
 {
     if(!HasAuthority()||!bCharacterLoaded||bDead||Health.Current>0)return;
     // Fence before callbacks, saving or recalculation. Rejoining never calls this.
-    bDead=true;Progress.bDead=true;Health.Current=0;
+    bDead=true;Progress.bDead=true;Health.Current=0;ClearDebuffs();
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
     int64 Needed=Profile.ExperienceToNext.FindRef(Progress.Level);
     if(Needed<=0&&Progress.Level==Profile.MaximumLevel)Needed=Profile.ExperienceToNext.FindRef(Progress.Level-1);

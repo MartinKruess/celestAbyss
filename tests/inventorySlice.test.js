@@ -4,18 +4,32 @@ import {normalizeInventoryState, emptyInventoryState} from '../services/inventor
 import {normalizePlayState} from '../services/play.js';
 import {runtimeItems} from '../services/runtimeItems.js';
 import fs from 'node:fs';
+import {ItemModel} from '../models/itemSchema.js';
 
 const item=(slot, amount=1, instanceId='a'.repeat(32))=>({instanceId, definitionId:'small-heal-potion',slot,amount});
+
+test('items without purchase offers never gain free offers from defaults or legacy zero strings',()=>{
+  for(const raw of [{},{price:''},{price:0},{price:'0'}]){
+    const item=new ItemModel({name:'non-purchasable-probe',sell:12,sellable:true,tradable:true,...raw});
+    const stored=item.toObject();
+    assert.equal(Object.hasOwn(stored,'price'),false);
+    const loaded=new ItemModel(stored);
+    assert.equal(loaded.price,undefined);assert.equal(loaded.sell,12);
+    assert.equal(loaded.sellable,true);assert.equal(loaded.tradable,true);
+  }
+  assert.equal(new ItemModel({name:'purchase-offer-probe',price:'34'}).price,34);
+});
 test('regular potion definitions preserve verified source restrictions',()=>{
   const heal=runtimeItems.get('small-heal-potion'), mana=runtimeItems.get('small-mana-potion');
-  assert.equal(heal.stackLimit,500); assert.equal(heal.health,100); assert.equal(heal.minimumLevel,20); assert.equal(heal.cooldownSeconds,60);
-  assert.equal(mana.stackLimit,500); assert.equal(mana.mana,100);
+  assert.equal(heal.stackLimit,500); assert.equal(heal.health,25); assert.equal(heal.minimumLevel,1); assert.equal(heal.cooldownSeconds,60);
+  assert.equal(mana.stackLimit,500); assert.equal(mana.mana,20); assert.equal(mana.minimumLevel,1); assert.equal(mana.cooldownSeconds,60);
 });
-test('test variants only lower the confirmed level requirement, preserving real potion effects and stacking',()=>{
+test('test variants preserve real potion effects and stacking without raising level requirements',()=>{
   for (const name of ['small-heal-potion','small-mana-potion']) {
     const normal=runtimeItems.get(name), dev=runtimeItems.get(`test-${name}`);
     for (const field of ['sourceItemId','health','mana','cooldownSeconds','stackLimit']) assert.equal(dev[field],normal[field]);
-    assert.equal(dev.minimumLevel,1);assert.equal(normal.minimumLevel,20);
+    assert.equal(dev.minimumLevel,1);assert.ok(dev.minimumLevel<=normal.minimumLevel);
+    assert.equal(normal.minimumLevel,1);
   }
 });
 test('confirmed level SP table totals exactly 2000 and includes the level-40 reward',()=>{

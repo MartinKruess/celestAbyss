@@ -10,6 +10,7 @@ import { buildSkillTooltip } from './skillTooltip.js';
 import { buildPassiveStatColumns } from './passiveStats.js';
 import { buildProjectileRanks } from './projectileSkills.js';
 import { buildMovementBuffRanks, buffUnavailableReason } from './buffSkills.js';
+import { buildHealingRanks } from './healingSkills.js';
 const text = (value, max) => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, max);
 const integer = (n, min = 0) => Number.isSafeInteger(n) && n >= min;
 // Same legacy class/advancement names used by the existing skill-level resolver.
@@ -37,6 +38,8 @@ export function buildCharacterSkills(definitions, classKey, learned = [], race =
       ...buildSkillTooltip(s,classKey,skillNames), maximumLevel: max,
       passiveStats: buildPassiveStatColumns(s,classKey),
       projectileRanks: buildProjectileRanks(s,classKey),
+      healingRanks: buildHealingRanks(s,classKey),
+      magicalAction:s.damageType==='magical'||s.dmgType==='spell',
       movementBuffRanks: buildMovementBuffRanks(s,classKey),
       buffUnavailableReason: buffUnavailableReason(s),
       minimumCharacterLevel: minimum ?? -1, firstPointCost: cost ?? -1,
