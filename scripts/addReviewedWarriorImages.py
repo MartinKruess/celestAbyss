@@ -6,6 +6,8 @@ from pathlib import Path
 from PIL import Image
 
 root=Path(__file__).resolve().parents[1]
+if (root/'SkillImages/registry.json').exists():
+    raise SystemExit('Historical migration disabled: update SkillImages/registry.json instead of generated compatibility lists.')
 images=root/'SkillImages'
 source_dir=Path('C:/Users/Nitram-PC/Downloads/skills/new')
 inventory_path=images/'Unzugeordnet/inventory.json'

@@ -1,5 +1,20 @@
 # Projektspezifische Skills
 
+## Skillbilder: verbindlicher Bestand
+
+Für die Frage „Welche Skillbilder sind vorhanden/fehlen?“ zählt ausschließlich
+der tatsächliche Ordner `/Game/UI/Icons/Skills/Assigned` im eigentlichen
+Unreal-Spielprojekt mit der passenden Laufzeitzuordnung nach Skillnummer.
+Quell-PNGs, Entwürfe, Alternativen und vorbereitete Importe außerhalb dieses
+Ordners nicht als installiert zählen. Vor jeder Bestandsauskunft
+`python scripts/skillImageRegistry.py --refresh-sources` ausführen und die einzige
+Bestandsliste `SkillImages/Listen/skillbilder.txt` verwenden. Die früheren vier
+Teillisten sind durch Verweise ersetzt. `SkillImages/registry.json` ist die interne
+Import- und Entscheidungsverwaltung; andere JSON-Ansichten sind generiert.
+Nicht installierte Bilder zunächst auf vorhandene Quellen/Entscheidungen prüfen,
+bevor vom Nutzer ein neues Bild oder erneuter Upload verlangt wird. Die persönliche
+Download-Sortierung einschließlich `linked` nicht verändern.
+
 ## Animationen
 
 Bei Arbeiten an Charakteranimationen, Posen, Bewegungsbahnen, Retargeting oder der Abstimmung von Animation und Zaubereffekt zuerst [den Animations-Skill](.agents/skills/character-animation/SKILL.md) lesen und anwenden.

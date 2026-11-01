@@ -1,22 +1,5 @@
-SKILLBILD ABDECKUNG
+Diese frühere Teilliste wurde ersetzt.
 
-Prüfung: 2026-11-01T11:14:20.137388+00:00
-Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt: 101; davon installiert/dateiseitig geprüft: 97; Installation offen: 4. Ohne Zuordnung im neuen Bildindex: 155.
-Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
-Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
-
-KATEGORIE | GESAMT | BELEGT | FEHLEND
-Passive | 70 | 21 | 49
-Aktive inklusive Heals und Bewegung | 130 | 59 | 71
-Buffs | 15 | 11 | 4
-Selbstbuffs | 41 | 10 | 31
-
-FEHLEND bezeichnet nur die fehlende Auswahl im neuen Bildindex, NICHT sicher fehlende Bilddateien.
-Vorhandene ältere Zuordnungen und vom Nutzer bestätigte Bilder sind in der Prüfliste ausdrücklich gekennzeichnet.
-
-BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):
-{'selected': 101, 'alternative': 16, 'unassigned': 21, 'rework': 5, 'provisional': 1}
-4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.
-15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.
-93 weitere PNG-Dateien außerhalb des bewerteten Pools: 75 identische Inventarkopien, 18 Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.
+Einzige Bestandsliste: SkillImages/Listen/skillbilder.txt
+Maßgeblich: der tatsächliche Unreal-Ordner /Game/UI/Icons/Skills/Assigned.
+Quell- und Entscheidungsdetails bleiben intern im Register erhalten.

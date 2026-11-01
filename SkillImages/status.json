@@ -1,0 +1,3590 @@
+{
+  "generatedFrom": "SkillImages/registry.json",
+  "counts": {
+    "installed": 101,
+    "unresolved": 110,
+    "known": 45
+  },
+  "skills": [
+    {
+      "number": 1,
+      "name": "Erleuchtung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/001-erleuchtung/001-erleuchtung__bild-012.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Überleben",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 3,
+      "name": "Abräumer",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 4,
+      "name": "Abschöpfen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 5,
+      "name": "Adaption",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/005-adaption/005-adaption__bild-158.png"
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Adrenalin",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 7,
+      "name": "Armbrusttraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/007-armbrusttraining/007-armbrusttraining__bild-121.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Astralkörper",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/008-astralkoerper/008-astralkoerper__bild-059.png"
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Ätherregen",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/009-aetherregen/009-aetherregen__bild-095.png"
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Auf der Jagd",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 11,
+      "name": "Aufgeladener Schlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/011-aufgeladener-schlag/011-aufgeladener-schlag__bild-002.png"
+        ],
+        [
+          "Kandidat 36",
+          "SkillImages/Unzugeordnet/set2__03.png"
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Aufladung",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 13,
+      "name": "Ausbruch der Wut",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/013-ausbruch-der-wut/013-ausbruch-der-wut__bild-023.png"
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Ausweichrolle",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/014-ausweichrolle/014-ausweichrolle__bild-022.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/014-ausweichrolle__bild-064.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/014-ausweichrolle__bild-070.png"
+        ],
+        [
+          "Kandidat 11",
+          "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
+        ],
+        [
+          "Kandidat 57",
+          "SkillImages/Unzugeordnet/set5-ersatz__06.png"
+        ],
+        [
+          "Kandidat 63",
+          "SkillImages/Unzugeordnet/set5__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Beben",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Wasserfesseln",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/016-wasserfesseln/016-wasserfesseln__bild-060.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Blutklinge",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/017-blutklinge/017-blutklinge__bild-084.png"
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Bogenschießtraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/018-bogenschiesstraining/018-bogenschiesstraining__bild-123.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Brecher der Deckung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/019-brecher-der-deckung/019-brecher-der-deckung__bild-108.png"
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Brecher des Lichts",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 21,
+      "name": "Dash",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 11",
+          "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
+        ],
+        [
+          "Kandidat 30",
+          "SkillImages/Unzugeordnet/set10__03.png"
+        ],
+        [
+          "Kandidat 57",
+          "SkillImages/Unzugeordnet/set5-ersatz__06.png"
+        ],
+        [
+          "Kandidat 63",
+          "SkillImages/Unzugeordnet/set5__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Dolchtraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/022-dolchtraining/022-dolchtraining__bild-122.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Donnernde Lanze",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 24,
+      "name": "Doppelschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/024-doppelschuss/024-doppelschuss__bild-094.png"
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Doppelsprung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/025-doppelsprung/025-doppelsprung__bild-017.png"
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Dual Axttraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/026-dual-axttraining/026-dual-axttraining__bild-061.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Dunkler Schlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 28,
+      "name": "Eiserner Schild",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": []
+    },
+    {
+      "number": 29,
+      "name": "Eislanze",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/029-eislanze/029-eislanze__bild-096.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/029-eislanze__bild-035.png"
+        ],
+        [
+          "Kandidat 69",
+          "SkillImages/Unzugeordnet/set6-ersatz__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Eisranken",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/030-eisranken/030-eisranken__bild-086.png"
+        ]
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Elektrisches Feld",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/031-elektrisches-feld/031-elektrisches-feld__bild-124.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/031-elektrisches-feld__bild-062.png"
+        ]
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Elementarenergie",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/032-elementarenergie/032-elementarenergie__bild-066.png"
+        ]
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Energie Umwandler",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 34,
+      "name": "Energieausbruch",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 51",
+          "SkillImages/Unzugeordnet/set4__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Energieentladung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/035-energieentladung/035-energieentladung__bild-087.png"
+        ]
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Energieschlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/036-energieschlag/036-energieschlag__bild-008.png"
+        ]
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Entzugspfeil",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 38,
+      "name": "Erdbeben",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png"
+        ]
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Erdbrecher",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
+        ],
+        [
+          "Kandidat 36",
+          "SkillImages/Unzugeordnet/set2__03.png"
+        ]
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Erlösendes Feld",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/040-erloesendes-feld/040-erloesendes-feld__bild-010.png"
+        ]
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Erste Hilfe",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 42,
+      "name": "Erwachen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": []
+    },
+    {
+      "number": 43,
+      "name": "Erweiterung der Sinne",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
+        ]
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Erweiterung des Geistes",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
+        ]
+      ]
+    },
+    {
+      "number": 45,
+      "name": "Erweiterung des Körpers",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/045-erweiterung-des-koerpers/045-erweiterung-des-koerpers__bild-027.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
+        ]
+      ]
+    },
+    {
+      "number": 46,
+      "name": "Ewiges Eis",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 69",
+          "SkillImages/Unzugeordnet/set6-ersatz__06.png"
+        ],
+        [
+          "Kandidat 75",
+          "SkillImages/Unzugeordnet/set6__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 47,
+      "name": "Explosionspfeil",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/047-explosionspfeil/047-explosionspfeil__bild-013.png"
+        ]
+      ]
+    },
+    {
+      "number": 48,
+      "name": "Feuer der Verdammten",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 49,
+      "name": "Feuerball",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/049-feuerball__bild-088.png"
+        ]
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Feuerlanze",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 51,
+      "name": "Feuerpfeil",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 52,
+      "name": "Glück des Narrens",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/052-glueck-des-narrens/052-glueck-des-narrens__bild-109.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png"
+        ]
+      ]
+    },
+    {
+      "number": 53,
+      "name": "Gebundener Schuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/053-gebundener-schuss/053-gebundener-schuss__bild-089.png"
+        ]
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Gefrierbrand",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 55,
+      "name": "Brecher des Geistes",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/055-brecher-des-geistes/055-brecher-des-geistes__bild-107.png"
+        ]
+      ]
+    },
+    {
+      "number": 56,
+      "name": "Geladener Nebel",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
+        ]
+      ]
+    },
+    {
+      "number": 57,
+      "name": "Gezielter Blitz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/057-gezielter-blitz/057-gezielter-blitz__bild-110.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/057-gezielter-blitz__bild-050.png"
+        ]
+      ]
+    },
+    {
+      "number": 58,
+      "name": "Kuss der Aurora",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/058-kuss-der-aurora/058-kuss-der-aurora__bild-135.png"
+        ]
+      ]
+    },
+    {
+      "number": 59,
+      "name": "Göttlicher Schutz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/059-goettlicher-schutz/059-goettlicher-schutz__bild-079.png"
+        ]
+      ]
+    },
+    {
+      "number": 60,
+      "name": "Hoffnungsschimmer",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": []
+    },
+    {
+      "number": 61,
+      "name": "Holzspalter",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 62,
+      "name": "Infernal Zyklon",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
+        ]
+      ]
+    },
+    {
+      "number": 63,
+      "name": "Kettenschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/063-kettenschuss/063-kettenschuss__bild-005.png"
+        ]
+      ]
+    },
+    {
+      "number": 64,
+      "name": "Heilung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/064-heilung/064-heilung__bild-074.png"
+        ]
+      ]
+    },
+    {
+      "number": 65,
+      "name": "Klingentornado",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 66,
+      "name": "Kopfschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 67,
+      "name": "Körperbeherrschung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 68,
+      "name": "Kristallisierte Wasserspähre",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
+        ],
+        [
+          "Kandidat 75",
+          "SkillImages/Unzugeordnet/set6__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 69,
+      "name": "Kugelblitz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/069-kugelblitz/069-kugelblitz__bild-026.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
+        ]
+      ]
+    },
+    {
+      "number": 70,
+      "name": "Kunai Todesstoß",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/070-kunai-todesstoss/070-kunai-todesstoss__bild-156.png"
+        ]
+      ]
+    },
+    {
+      "number": 71,
+      "name": "Lebensessenz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 72,
+      "name": "Lebenssauger",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/072-lebenssauger/072-lebenssauger__bild-134.png"
+        ]
+      ]
+    },
+    {
+      "number": 73,
+      "name": "Lucky Strike",
+      "category": "Passive",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 74,
+      "name": "Festigung des Glaubens",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 75,
+      "name": "Verstärkung des Körpers",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png"
+        ]
+      ]
+    },
+    {
+      "number": 76,
+      "name": "Infernaler Kreuzschlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 77,
+      "name": "Mächtiger Hieb",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 97",
+          "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
+        ],
+        [
+          "Kandidat 98",
+          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
+        ],
+        [
+          "Kandidat 99",
+          "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 78,
+      "name": "Göttliche Heilung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/078-goettliche-heilung/078-goettliche-heilung__bild-136.png"
+        ]
+      ]
+    },
+    {
+      "number": 79,
+      "name": "Mentale Erweiterung",
+      "category": "Selbstbuffs",
+      "assigned": false,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/079-mentale-erweiterung/079-mentale-erweiterung__bild-154.png"
+        ]
+      ]
+    },
+    {
+      "number": 80,
+      "name": "Beweglichkeit",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/080-beweglichkeit/080-beweglichkeit__bild-155.png"
+        ]
+      ]
+    },
+    {
+      "number": 81,
+      "name": "Naturgewalt",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": [
+        [
+          "Kandidat 45",
+          "SkillImages/Unzugeordnet/set3__06.png"
+        ],
+        [
+          "Kandidat 47",
+          "SkillImages/Unzugeordnet/set4__02.png"
+        ]
+      ]
+    },
+    {
+      "number": 82,
+      "name": "Schutz Aura",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 51",
+          "SkillImages/Unzugeordnet/set4__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 83,
+      "name": "Opfergabe",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 84,
+      "name": "Lähmung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 85,
+      "name": "Pforte der Verbannung",
+      "category": "Aktive",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 86,
+      "name": "Präzisionsschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 87,
+      "name": "Rotier Schlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/087-rotier-schlag__bild-078.png"
+        ],
+        [
+          "Kandidat 33",
+          "SkillImages/Unzugeordnet/set10__06.png"
+        ],
+        [
+          "Kandidat 97",
+          "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
+        ],
+        [
+          "Kandidat 98",
+          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
+        ],
+        [
+          "Kandidat 99",
+          "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 88,
+      "name": "Salve",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/088-salve/088-salve__bild-140.png"
+        ]
+      ]
+    },
+    {
+      "number": 89,
+      "name": "Schädelspalter",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 90,
+      "name": "Schattendolch",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/090-schattendolch/090-schattendolch__bild-112.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/090-schattendolch__bild-076.png"
+        ]
+      ]
+    },
+    {
+      "number": 91,
+      "name": "Schattenfalle",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/091-schattenfalle/091-schattenfalle__bild-020.png"
+        ]
+      ]
+    },
+    {
+      "number": 92,
+      "name": "Schattenschlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/092-schattenschlag/092-schattenschlag__bild-111.png"
+        ]
+      ]
+    },
+    {
+      "number": 93,
+      "name": "Schildangriffstraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/093-schildangriffstraining/093-schildangriffstraining__bild-116.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
+        ],
+        [
+          "Kandidat 118",
+          "SkillImages/Unzugeordnet/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild__02.png"
+        ]
+      ]
+    },
+    {
+      "number": 94,
+      "name": "Schildstoß",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/094-schildstoss/094-schildstoss__bild-038.png"
+        ]
+      ]
+    },
+    {
+      "number": 95,
+      "name": "Schildsturm",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 96,
+      "name": "Schmetterschlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/096-schmetterschlag/096-schmetterschlag__bild-163.png"
+        ]
+      ]
+    },
+    {
+      "number": 97,
+      "name": "Schockschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png"
+        ]
+      ]
+    },
+    {
+      "number": 98,
+      "name": "Schockwelle der Regeneration",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 99,
+      "name": "Schrei der Unterwelt",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 100,
+      "name": "Schwäche des Fleisches",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 101,
+      "name": "Schwerter des Lichtes",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 102,
+      "name": "Schwerttraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/102-schwerttraining/102-schwerttraining__bild-115.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/schwerttraining-102.png"
+        ],
+        [
+          "Kandidat 118",
+          "SkillImages/Unzugeordnet/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild__02.png"
+        ]
+      ]
+    },
+    {
+      "number": 103,
+      "name": "Seelenfessel",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
+        ],
+        [
+          "Kandidat 80",
+          "SkillImages/Unzugeordnet/set7__05.png"
+        ]
+      ]
+    },
+    {
+      "number": 104,
+      "name": "Seelenqual",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
+        ],
+        [
+          "Kandidat 80",
+          "SkillImages/Unzugeordnet/set7__05.png"
+        ]
+      ]
+    },
+    {
+      "number": 105,
+      "name": "Seelenernte",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 80",
+          "SkillImages/Unzugeordnet/set7__05.png"
+        ]
+      ]
+    },
+    {
+      "number": 106,
+      "name": "Sprungschlag",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 107,
+      "name": "Stählerne Rüstung",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 167",
+          "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png"
+        ]
+      ]
+    },
+    {
+      "number": 108,
+      "name": "Strahlendes Aurafeld",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 109,
+      "name": "Sturm der Wut",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png"
+        ],
+        [
+          "Kandidat 33",
+          "SkillImages/Unzugeordnet/set10__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 110,
+      "name": "Sturm des Feuers",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 111,
+      "name": "Sturmklinge",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 113,
+      "name": "Tödlicher Tanz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/113-toedlicher-tanz/113-toedlicher-tanz__bild-040.png"
+        ]
+      ]
+    },
+    {
+      "number": 114,
+      "name": "Überlebenswille",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/114-ueberlebenswille/114-ueberlebenswille__bild-153.png"
+        ]
+      ]
+    },
+    {
+      "number": 115,
+      "name": "Überschallklinge",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/115-ueberschallklinge/115-ueberschallklinge__bild-150.png"
+        ],
+        [
+          "Kandidat 46",
+          "SkillImages/Unzugeordnet/set4__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 116,
+      "name": "Unerschöpfliche Hoffnung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 117,
+      "name": "Urteil des Himmels",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 118,
+      "name": "Vakuumimpuls",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
+        ]
+      ]
+    },
+    {
+      "number": 119,
+      "name": "Verbessertes Nachladen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 120,
+      "name": "Reaper",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": [
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/120-reaper__bild-049.png"
+        ]
+      ]
+    },
+    {
+      "number": 121,
+      "name": "Verstärkter Pfeil",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/121-verstaerkter-pfeil/121-verstaerkter-pfeil__bild-077.png"
+        ]
+      ]
+    },
+    {
+      "number": 122,
+      "name": "Voll Durchziehen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 123,
+      "name": "Wiederaufladung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 124,
+      "name": "Wiederherstellung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/124-wiederherstellung/124-wiederherstellung__bild-039.png"
+        ],
+        [
+          "Kandidat 45",
+          "SkillImages/Unzugeordnet/set3__06.png"
+        ],
+        [
+          "Kandidat 47",
+          "SkillImages/Unzugeordnet/set4__02.png"
+        ]
+      ]
+    },
+    {
+      "number": 125,
+      "name": "Windfesseln",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/125-windfesseln/125-windfesseln__bild-103.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png"
+        ]
+      ]
+    },
+    {
+      "number": 126,
+      "name": "Wirbelnde Klinge",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/126-wirbelnde-klinge/126-wirbelnde-klinge__bild-025.png"
+        ],
+        [
+          "Kandidat 33",
+          "SkillImages/Unzugeordnet/set10__06.png"
+        ],
+        [
+          "Kandidat 46",
+          "SkillImages/Unzugeordnet/set4__01.png"
+        ],
+        [
+          "Kandidat 57",
+          "SkillImages/Unzugeordnet/set5-ersatz__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 127,
+      "name": "Wutexplosion",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 128,
+      "name": "Wutklinge",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/128-wutklinge/128-wutklinge__bild-161.png"
+        ],
+        [
+          "Kandidat 34",
+          "SkillImages/Unzugeordnet/set2__01.png"
+        ],
+        [
+          "Kandidat 97",
+          "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
+        ],
+        [
+          "Kandidat 98",
+          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
+        ],
+        [
+          "Kandidat 99",
+          "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 129,
+      "name": "Ewige Verderbnis",
+      "category": "Passive",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 131,
+      "name": "Zweihändiges Axttraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/131-zweihaendiges-axttraining/131-zweihaendiges-axttraining__bild-120.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png"
+        ]
+      ]
+    },
+    {
+      "number": 132,
+      "name": "Zweihändiges Streitkolbentraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 133,
+      "name": "Tamen",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
+        ]
+      ]
+    },
+    {
+      "number": 134,
+      "name": "Bindung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
+        ]
+      ]
+    },
+    {
+      "number": 135,
+      "name": "Kontrolle",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
+        ]
+      ]
+    },
+    {
+      "number": 136,
+      "name": "Beschwören",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png"
+        ],
+        [
+          "Kandidat 37",
+          "SkillImages/Unzugeordnet/set2__04.png"
+        ],
+        [
+          "Kandidat 131",
+          "SkillImages/Unzugeordnet/Spektrale Wolfsbeschwörung – Eis und Gold__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 137,
+      "name": "Zurückrufen",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png"
+        ],
+        [
+          "Kandidat 131",
+          "SkillImages/Unzugeordnet/Spektrale Wolfsbeschwörung – Eis und Gold__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 138,
+      "name": "Zucht",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/138-zucht/138-zucht__bild-024.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png"
+        ]
+      ]
+    },
+    {
+      "number": 139,
+      "name": "Ausdauertraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
+        ]
+      ]
+    },
+    {
+      "number": 140,
+      "name": "Standhaft",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 141,
+      "name": "Eiserner Wille",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 142,
+      "name": "Ausweichtraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 143,
+      "name": "Immunität",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 144,
+      "name": "Rüstungstraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/144-ruestungstraining/144-ruestungstraining__bild-117.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png"
+        ]
+      ]
+    },
+    {
+      "number": 145,
+      "name": "Durchhalten",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 146,
+      "name": "List des Schurken",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png"
+        ]
+      ]
+    },
+    {
+      "number": 147,
+      "name": "Erweckung der Leidenschaft",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 148,
+      "name": "Scharfer Instinkt",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 149,
+      "name": "Macht der Wildnis",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 150,
+      "name": "Macht des Begleiters",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png"
+        ]
+      ]
+    },
+    {
+      "number": 151,
+      "name": "Für die Ehre",
+      "category": "Selbstbuffs",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 152,
+      "name": "Giftpfeil",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 153,
+      "name": "Treffsicherheit",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 154,
+      "name": "Auge des Falken",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 155,
+      "name": "Sechster Sinn",
+      "category": "Selbstbuffs",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 156,
+      "name": "Waldläufer",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 157,
+      "name": "Pfeil der Vorfahren",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png"
+        ]
+      ]
+    },
+    {
+      "number": 158,
+      "name": "Provozieren",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": []
+    },
+    {
+      "number": 159,
+      "name": "Kritische Schläge",
+      "category": "Selbstbuffs",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 160,
+      "name": "Stolz des Kriegers",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 161,
+      "name": "Energie der Wut",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png"
+        ]
+      ]
+    },
+    {
+      "number": 162,
+      "name": "Innere Kraft",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 163,
+      "name": "Volles Potential",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 164,
+      "name": "Natürlicher Schutz",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 165,
+      "name": "Aura Unterdrückung",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 166,
+      "name": "Alles im Fluss",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png"
+        ]
+      ]
+    },
+    {
+      "number": 167,
+      "name": "Entgiftung",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 169,
+      "name": "Innere Unruhe",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 171,
+      "name": "Aktive Deckung",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/171-aktive-deckung__bild-052.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/171-aktive-deckung__bild-058.png"
+        ]
+      ]
+    },
+    {
+      "number": 172,
+      "name": "Kampfinstinkt",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 173,
+      "name": "Geist des Kriegers",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 174,
+      "name": "Blutrausch",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 175,
+      "name": "Bis in den Tot",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 176,
+      "name": "Ewiger Sieger",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 177,
+      "name": "Ungebrochen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 178,
+      "name": "Geist des Feuers",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 179,
+      "name": "Dunkle Macht",
+      "category": "Buffs",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 180,
+      "name": "Seelenplage",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 181,
+      "name": "Arkane Aufladung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png"
+        ]
+      ]
+    },
+    {
+      "number": 182,
+      "name": "Macht der Seelen",
+      "category": "Passive",
+      "assigned": false,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 183,
+      "name": "Gute Reflexe",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png"
+        ]
+      ]
+    },
+    {
+      "number": 184,
+      "name": "Hinterhältiger Pfeil",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png"
+        ]
+      ]
+    },
+    {
+      "number": 185,
+      "name": "Seelenschuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 186,
+      "name": "Seelensammler",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 187,
+      "name": "Hartes Training",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png"
+        ]
+      ]
+    },
+    {
+      "number": 188,
+      "name": "Dunkler Schleier",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/188-dunkler-schleier/188-dunkler-schleier__bild-113.png"
+        ]
+      ]
+    },
+    {
+      "number": 189,
+      "name": "Herz des Verräters",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 190,
+      "name": "Keine Gnade",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 191,
+      "name": "Flinke Füße",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png"
+        ],
+        [
+          "Kandidat 11",
+          "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 192,
+      "name": "Macht des Felsens",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/192-macht-des-felsens/192-macht-des-felsens__bild-144.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png"
+        ],
+        [
+          "Kandidat 36",
+          "SkillImages/Unzugeordnet/set2__03.png"
+        ]
+      ]
+    },
+    {
+      "number": 193,
+      "name": "Macht des Wassers",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/193-macht-des-wassers/193-macht-des-wassers__bild-147.png"
+        ]
+      ]
+    },
+    {
+      "number": 194,
+      "name": "Herr der Elemente",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/194-herr-der-elemente/194-herr-der-elemente__bild-015.png"
+        ]
+      ]
+    },
+    {
+      "number": 195,
+      "name": "Lichtwaffe",
+      "category": "Buffs",
+      "assigned": false,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png"
+        ]
+      ]
+    },
+    {
+      "number": 196,
+      "name": "Strahlende Rüstung",
+      "category": "Buffs",
+      "assigned": false,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png"
+        ]
+      ]
+    },
+    {
+      "number": 197,
+      "name": "Aurora-Segen",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png"
+        ]
+      ]
+    },
+    {
+      "number": 201,
+      "name": "Waffentraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
+        ],
+        [
+          "Kandidat 118",
+          "SkillImages/Unzugeordnet/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild__02.png"
+        ]
+      ]
+    },
+    {
+      "number": 202,
+      "name": "Verbrennen",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 203,
+      "name": "Kanalisierung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/203-kanalisierung/203-kanalisierung__bild-132.png"
+        ]
+      ]
+    },
+    {
+      "number": 204,
+      "name": "Katalysator Rein",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 205,
+      "name": "Katalysator Unrein",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 206,
+      "name": "Lunare Inkanation",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 207,
+      "name": "Himmlische Aufopferung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 208,
+      "name": "Das ewige Wissen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 209,
+      "name": "Verloren in der Dunkelheit",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 211,
+      "name": "Aurora Wellen",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 212,
+      "name": "Himmelsbrecher",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/212-himmelsbrecher/212-himmelsbrecher__bild-159.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png"
+        ]
+      ]
+    },
+    {
+      "number": 213,
+      "name": "Strafendes Licht",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 214,
+      "name": "Ausbrennen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 215,
+      "name": "Heiliges Kreuz",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 216,
+      "name": "Heilige Vernichtung",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 217,
+      "name": "Göttliche Nova",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 218,
+      "name": "Licht kristallenes Gefängnis",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 75",
+          "SkillImages/Unzugeordnet/set6__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 219,
+      "name": "Manaexplosion",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 220,
+      "name": "Bannmagie",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
+        ]
+      ]
+    },
+    {
+      "number": 221,
+      "name": "Windschlitzer",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
+        ],
+        [
+          "Kandidat 46",
+          "SkillImages/Unzugeordnet/set4__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 222,
+      "name": "Vergessener Zauber",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 223,
+      "name": "Geschwindigkeit der Dox",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 30",
+          "SkillImages/Unzugeordnet/set10__03.png"
+        ]
+      ]
+    },
+    {
+      "number": 224,
+      "name": "Macht des Feuers",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/224-macht-des-feuers/224-macht-des-feuers__bild-146.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet04/macht-des-feuers-224.png"
+        ]
+      ]
+    },
+    {
+      "number": 225,
+      "name": "Macht des Geistes",
+      "category": "Buffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/225-macht-des-geistes/225-macht-des-geistes__bild-145.png"
+        ]
+      ]
+    },
+    {
+      "number": 226,
+      "name": "Seelenbegleiter",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/226-seelenbegleiter/226-seelenbegleiter__bild-130.png"
+        ]
+      ]
+    },
+    {
+      "number": 227,
+      "name": "Dämonische Schockwelle",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 228,
+      "name": "Geheiligte Barriere",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/228-geheiligte-barriere/228-geheiligte-barriere__bild-044.png"
+        ],
+        [
+          "Kandidat 51",
+          "SkillImages/Unzugeordnet/set4__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 229,
+      "name": "Spektralketten",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 80",
+          "SkillImages/Unzugeordnet/set7__05.png"
+        ]
+      ]
+    },
+    {
+      "number": 230,
+      "name": "Blutiger Durchbruch",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 231,
+      "name": "Luminus",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/231-luminus/231-luminus__bild-133.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png"
+        ]
+      ]
+    },
+    {
+      "number": 232,
+      "name": "Dunkler Impuls",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 233,
+      "name": "Kriegerischer Ansturm",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 234,
+      "name": "Zorn des Henkers",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
+        ]
+      ]
+    },
+    {
+      "number": 235,
+      "name": "Meteoritenschauer",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/235-meteoritenschauer/235-meteoritenschauer__bild-104.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-031.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-100.png"
+        ]
+      ]
+    },
+    {
+      "number": 236,
+      "name": "Teufelspakt",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 237,
+      "name": "Morrak´s Meister",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "existing-confirmed-by-user",
+      "previews": [
+        [
+          "Kandidat 37",
+          "SkillImages/Unzugeordnet/set2__04.png"
+        ],
+        [
+          "Kandidat 128",
+          "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png"
+        ]
+      ]
+    },
+    {
+      "number": 238,
+      "name": "Attentäter",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/238-attentaeter/238-attentaeter__bild-151.png"
+        ],
+        [
+          "Kandidat 30",
+          "SkillImages/Unzugeordnet/set10__03.png"
+        ]
+      ]
+    },
+    {
+      "number": 239,
+      "name": "Frostschauer",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Kandidat 69",
+          "SkillImages/Unzugeordnet/set6-ersatz__06.png"
+        ]
+      ]
+    },
+    {
+      "number": 240,
+      "name": "Permafrost",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 241,
+      "name": "Zahl der Opfer",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/241-zahl-der-opfer/241-zahl-der-opfer__bild-152.png"
+        ]
+      ]
+    },
+    {
+      "number": 242,
+      "name": "Assimilation",
+      "category": "Selbstbuffs",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 243,
+      "name": "Technische Perfektion",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 244,
+      "name": "Naturgeist",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/244-naturgeist/244-naturgeist__bild-129.png"
+        ]
+      ]
+    },
+    {
+      "number": 245,
+      "name": "Breitschwert-Training",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "legacy-assignment-present",
+      "previews": [
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
+        ]
+      ]
+    },
+    {
+      "number": 246,
+      "name": "Wilde Bindung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 247,
+      "name": "Beharrlichkeit",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 248,
+      "name": "Kreuzhieb",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 249,
+      "name": "Rudelangriff",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "unresolved",
+      "previews": [
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/249-rudelangriff__bild-042.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png"
+        ]
+      ]
+    },
+    {
+      "number": 250,
+      "name": "Lebenstransfer",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/250-lebenstransfer/250-lebenstransfer__bild-127.png"
+        ]
+      ]
+    },
+    {
+      "number": 251,
+      "name": "Blutender Schnitt",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/251-blutender-schnitt/251-blutender-schnitt__bild-119.png"
+        ]
+      ]
+    },
+    {
+      "number": 252,
+      "name": "Streitkolbentraining",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 253,
+      "name": "Gunst der Sylphen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "known",
+      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "evidence": "possibly-existing-by-user",
+      "previews": []
+    },
+    {
+      "number": 254,
+      "name": "Weisheit des Salamanders",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 255,
+      "name": "Felszähne",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/255-felszaehne/255-felszaehne__bild-105.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Unzugeordnet/255-felszaehne__bild-041.png"
+        ]
+      ]
+    },
+    {
+      "number": 256,
+      "name": "Felsensalve",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/256-felsensalve/256-felsensalve__bild-139.png"
+        ],
+        [
+          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png"
+        ]
+      ]
+    },
+    {
+      "number": 257,
+      "name": "Feurige Leidenschaft",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 258,
+      "name": "Erdsäule",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/258-erdsaeule/258-erdsaeule__bild-138.png"
+        ]
+      ]
+    },
+    {
+      "number": 259,
+      "name": "Weisheit des Erdweisen",
+      "category": "Passive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 260,
+      "name": "Läuterung",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png"
+        ]
+      ]
+    },
+    {
+      "number": 261,
+      "name": "Dornige Rose",
+      "category": "Passive",
+      "assigned": true,
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/261-dornige-rose/261-dornige-rose__bild-157.png"
+        ]
+      ]
+    },
+    {
+      "number": 262,
+      "name": "Durchdringender Schuss",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    },
+    {
+      "number": 263,
+      "name": "Stoßgebet",
+      "category": "Aktive",
+      "assigned": true,
+      "status": "unresolved",
+      "statusLabel": "Zuordnung ungeklärt",
+      "evidence": "unresolved",
+      "previews": []
+    }
+  ]
+}

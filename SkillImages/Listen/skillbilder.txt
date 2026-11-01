@@ -1,0 +1,287 @@
+SKILLBILDER IM UNREAL-SPIELPROJEKT
+
+Prüfung: 2026-11-01T11:29:31.212490+00:00
+Projekt: E:\CelestAbyss_UE\CelestAbyss
+Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
+Katalog: 256 unterschiedliche Skills.
+Im Ordner mit geprüfter Laufzeitzuordnung: 101.
+Ohne eigenes Bild in diesem Ordner: 155.
+Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
+Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
+
+KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
+Passive | 70 | 21 | 49
+Aktive inklusive Heals und Bewegung | 130 | 59 | 71
+Buffs | 15 | 11 | 4
+Selbstbuffs | 41 | 10 | 31
+
+PASSIVE – NICHT IM ASSIGNED-ORDNER: 49
+
+002 | Überleben | Klasse zugeordnet
+004 | Abschöpfen | Klasse zugeordnet
+006 | Adrenalin | Klasse zugeordnet
+010 | Auf der Jagd | Klasse zugeordnet
+028 | Eiserner Schild | Klasse zugeordnet
+033 | Energie Umwandler | Klasse zugeordnet
+042 | Erwachen | Klasse zugeordnet
+043 | Erweiterung der Sinne | Klasse zugeordnet
+044 | Erweiterung des Geistes | Klasse zugeordnet
+054 | Gefrierbrand | Klasse zugeordnet
+060 | Hoffnungsschimmer | Klasse zugeordnet
+067 | Körperbeherrschung | Klasse zugeordnet
+073 | Lucky Strike | keine Klassenzuordnung
+081 | Naturgewalt | Klasse zugeordnet
+083 | Opfergabe | Klasse zugeordnet
+084 | Lähmung | Klasse zugeordnet
+116 | Unerschöpfliche Hoffnung | Klasse zugeordnet
+119 | Verbessertes Nachladen | Klasse zugeordnet
+120 | Reaper | Klasse zugeordnet
+122 | Voll Durchziehen | Klasse zugeordnet
+123 | Wiederaufladung | Klasse zugeordnet
+129 | Ewige Verderbnis | keine Klassenzuordnung
+132 | Zweihändiges Streitkolbentraining | Klasse zugeordnet
+134 | Bindung | Klasse zugeordnet
+135 | Kontrolle | Klasse zugeordnet
+139 | Ausdauertraining | Klasse zugeordnet
+140 | Standhaft | Klasse zugeordnet
+141 | Eiserner Wille | Klasse zugeordnet
+142 | Ausweichtraining | Klasse zugeordnet
+143 | Immunität | Klasse zugeordnet
+145 | Durchhalten | Klasse zugeordnet
+176 | Ewiger Sieger | Klasse zugeordnet
+177 | Ungebrochen | Klasse zugeordnet
+182 | Macht der Seelen | keine Klassenzuordnung
+201 | Waffentraining | Klasse zugeordnet
+208 | Das ewige Wissen | Klasse zugeordnet
+209 | Verloren in der Dunkelheit | Klasse zugeordnet
+214 | Ausbrennen | Klasse zugeordnet
+222 | Vergessener Zauber | Klasse zugeordnet
+237 | Morrak´s Meister | Klasse zugeordnet
+243 | Technische Perfektion | Klasse zugeordnet
+245 | Breitschwert-Training | Klasse zugeordnet
+246 | Wilde Bindung | Klasse zugeordnet
+247 | Beharrlichkeit | Klasse zugeordnet
+252 | Streitkolbentraining | Klasse zugeordnet
+253 | Gunst der Sylphen | Klasse zugeordnet
+254 | Weisheit des Salamanders | Klasse zugeordnet
+257 | Feurige Leidenschaft | Klasse zugeordnet
+259 | Weisheit des Erdweisen | Klasse zugeordnet
+
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 71
+
+003 | Abräumer | Klasse zugeordnet
+015 | Beben | Klasse zugeordnet
+020 | Brecher des Lichts | Klasse zugeordnet
+021 | Dash | Klasse zugeordnet
+023 | Donnernde Lanze | Klasse zugeordnet
+027 | Dunkler Schlag | Klasse zugeordnet
+037 | Entzugspfeil | Klasse zugeordnet
+041 | Erste Hilfe | Klasse zugeordnet
+046 | Ewiges Eis | Klasse zugeordnet
+048 | Feuer der Verdammten | Klasse zugeordnet
+050 | Feuerlanze | Klasse zugeordnet
+051 | Feuerpfeil | Klasse zugeordnet
+056 | Geladener Nebel | Klasse zugeordnet
+061 | Holzspalter | Klasse zugeordnet
+062 | Infernal Zyklon | Klasse zugeordnet
+065 | Klingentornado | Klasse zugeordnet
+066 | Kopfschuss | Klasse zugeordnet
+068 | Kristallisierte Wasserspähre | Klasse zugeordnet
+071 | Lebensessenz | Klasse zugeordnet
+076 | Infernaler Kreuzschlag | Klasse zugeordnet
+077 | Mächtiger Hieb | Klasse zugeordnet
+085 | Pforte der Verbannung | keine Klassenzuordnung
+086 | Präzisionsschuss | Klasse zugeordnet
+087 | Rotier Schlag | Klasse zugeordnet
+089 | Schädelspalter | Klasse zugeordnet
+095 | Schildsturm | Klasse zugeordnet
+098 | Schockwelle der Regeneration | Klasse zugeordnet
+099 | Schrei der Unterwelt | Klasse zugeordnet
+100 | Schwäche des Fleisches | Klasse zugeordnet
+101 | Schwerter des Lichtes | Klasse zugeordnet
+103 | Seelenfessel | Klasse zugeordnet
+104 | Seelenqual | Klasse zugeordnet
+105 | Seelenernte | Klasse zugeordnet
+106 | Sprungschlag | Klasse zugeordnet
+108 | Strahlendes Aurafeld | Klasse zugeordnet
+109 | Sturm der Wut | Klasse zugeordnet
+110 | Sturm des Feuers | Klasse zugeordnet
+111 | Sturmklinge | Klasse zugeordnet
+112 | Tobender Sturm | Klasse zugeordnet
+117 | Urteil des Himmels | Klasse zugeordnet
+118 | Vakuumimpuls | Klasse zugeordnet
+127 | Wutexplosion | Klasse zugeordnet
+133 | Tamen | Klasse zugeordnet
+180 | Seelenplage | Klasse zugeordnet
+185 | Seelenschuss | Klasse zugeordnet
+186 | Seelensammler | Klasse zugeordnet
+202 | Verbrennen | Klasse zugeordnet
+204 | Katalysator Rein | Klasse zugeordnet
+205 | Katalysator Unrein | Klasse zugeordnet
+206 | Lunare Inkanation | Klasse zugeordnet
+207 | Himmlische Aufopferung | Klasse zugeordnet
+211 | Aurora Wellen | Klasse zugeordnet
+213 | Strafendes Licht | Klasse zugeordnet
+215 | Heiliges Kreuz | Klasse zugeordnet
+216 | Heilige Vernichtung | Klasse zugeordnet
+217 | Göttliche Nova | Klasse zugeordnet
+218 | Licht kristallenes Gefängnis | Klasse zugeordnet
+219 | Manaexplosion | Klasse zugeordnet
+220 | Bannmagie | Klasse zugeordnet
+221 | Windschlitzer | Klasse zugeordnet
+227 | Dämonische Schockwelle | Klasse zugeordnet
+229 | Spektralketten | Klasse zugeordnet
+230 | Blutiger Durchbruch | Klasse zugeordnet
+232 | Dunkler Impuls | Klasse zugeordnet
+233 | Kriegerischer Ansturm | Klasse zugeordnet
+234 | Zorn des Henkers | Klasse zugeordnet
+239 | Frostschauer | Klasse zugeordnet
+248 | Kreuzhieb | Klasse zugeordnet
+249 | Rudelangriff | Klasse zugeordnet
+262 | Durchdringender Schuss | Klasse zugeordnet
+263 | Stoßgebet | Klasse zugeordnet
+
+BUFFS – NICHT IM ASSIGNED-ORDNER: 4
+
+107 | Stählerne Rüstung | Klasse zugeordnet
+147 | Erweckung der Leidenschaft | Klasse zugeordnet
+179 | Dunkle Macht | keine Klassenzuordnung
+223 | Geschwindigkeit der Dox | Klasse zugeordnet
+
+SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 31
+
+012 | Aufladung | Klasse zugeordnet
+034 | Energieausbruch | Klasse zugeordnet
+074 | Festigung des Glaubens | Klasse zugeordnet
+082 | Schutz Aura | Klasse zugeordnet
+148 | Scharfer Instinkt | Klasse zugeordnet
+149 | Macht der Wildnis | Klasse zugeordnet
+151 | Für die Ehre | keine Klassenzuordnung
+152 | Giftpfeil | Klasse zugeordnet
+153 | Treffsicherheit | Klasse zugeordnet
+154 | Auge des Falken | Klasse zugeordnet
+155 | Sechster Sinn | keine Klassenzuordnung
+156 | Waldläufer | Klasse zugeordnet
+158 | Provozieren | Klasse zugeordnet
+159 | Kritische Schläge | keine Klassenzuordnung
+160 | Stolz des Kriegers | Klasse zugeordnet
+162 | Innere Kraft | Klasse zugeordnet
+163 | Volles Potential | Klasse zugeordnet
+164 | Natürlicher Schutz | Klasse zugeordnet
+165 | Aura Unterdrückung | Klasse zugeordnet
+167 | Entgiftung | Klasse zugeordnet
+169 | Innere Unruhe | Klasse zugeordnet
+172 | Kampfinstinkt | Klasse zugeordnet
+173 | Geist des Kriegers | Klasse zugeordnet
+174 | Blutrausch | Klasse zugeordnet
+175 | Bis in den Tot | Klasse zugeordnet
+178 | Geist des Feuers | Klasse zugeordnet
+189 | Herz des Verräters | Klasse zugeordnet
+190 | Keine Gnade | Klasse zugeordnet
+236 | Teufelspakt | Klasse zugeordnet
+240 | Permafrost | Klasse zugeordnet
+242 | Assimilation | Klasse zugeordnet
+
+VOLLSTÄNDIGER INSTALLIERTER BESTAND
+ASSET | SKILL
+T_Skill_001 | Erleuchtung
+T_Skill_005 | Adaption
+T_Skill_007 | Armbrusttraining
+T_Skill_008 | Astralkörper
+T_Skill_009 | Ätherregen
+T_Skill_011 | Aufgeladener Schlag
+T_Skill_013 | Ausbruch der Wut
+T_Skill_014 | Ausweichrolle
+T_Skill_016 | Wasserfesseln
+T_Skill_017 | Blutklinge
+T_Skill_018 | Bogenschießtraining
+T_Skill_019 | Brecher der Deckung
+T_Skill_022 | Dolchtraining
+T_Skill_024 | Doppelschuss
+T_Skill_025 | Doppelsprung
+T_Skill_026 | Dual Axttraining
+T_Skill_029 | Eislanze
+T_Skill_030 | Eisranken
+T_Skill_031 | Elektrisches Feld
+T_Skill_032 | Elementarenergie
+T_Skill_035 | Energieentladung
+T_Skill_036 | Energieschlag
+T_Skill_038 | Erdbeben
+T_Skill_039 | Erdbrecher
+T_Skill_040 | Erlösendes Feld
+T_Skill_045 | Erweiterung des Körpers
+T_Skill_047 | Explosionspfeil
+T_Skill_049 | Feuerball
+T_Skill_052 | Glück des Narrens
+T_Skill_053 | Gebundener Schuss
+T_Skill_055 | Brecher des Geistes
+T_Skill_057 | Gezielter Blitz
+T_Skill_058 | Kuss der Aurora
+T_Skill_059 | Göttlicher Schutz
+T_Skill_063 | Kettenschuss
+T_Skill_064 | Heilung
+T_Skill_069 | Kugelblitz
+T_Skill_070 | Kunai Todesstoß
+T_Skill_072 | Lebenssauger
+T_Skill_075 | Verstärkung des Körpers
+T_Skill_078 | Göttliche Heilung
+T_Skill_079 | Mentale Erweiterung
+T_Skill_080 | Beweglichkeit
+T_Skill_088 | Salve
+T_Skill_090 | Schattendolch
+T_Skill_091 | Schattenfalle
+T_Skill_092 | Schattenschlag
+T_Skill_093 | Schildangriffstraining
+T_Skill_094 | Schildstoß
+T_Skill_096 | Schmetterschlag
+T_Skill_097 | Schockschuss
+T_Skill_102 | Schwerttraining
+T_Skill_113 | Tödlicher Tanz
+T_Skill_114 | Überlebenswille
+T_Skill_115 | Überschallklinge
+T_Skill_121 | Verstärkter Pfeil
+T_Skill_124 | Wiederherstellung
+T_Skill_125 | Windfesseln
+T_Skill_126 | Wirbelnde Klinge
+T_Skill_128 | Wutklinge
+T_Skill_131 | Zweihändiges Axttraining
+T_Skill_136 | Beschwören
+T_Skill_137 | Zurückrufen
+T_Skill_138 | Zucht
+T_Skill_144 | Rüstungstraining
+T_Skill_146 | List des Schurken
+T_Skill_150 | Macht des Begleiters
+T_Skill_157 | Pfeil der Vorfahren
+T_Skill_161 | Energie der Wut
+T_Skill_166 | Alles im Fluss
+T_Skill_171 | Aktive Deckung
+T_Skill_181 | Arkane Aufladung
+T_Skill_183 | Gute Reflexe
+T_Skill_184 | Hinterhältiger Pfeil
+T_Skill_187 | Hartes Training
+T_Skill_188 | Dunkler Schleier
+T_Skill_191 | Flinke Füße
+T_Skill_192 | Macht des Felsens
+T_Skill_193 | Macht des Wassers
+T_Skill_194 | Herr der Elemente
+T_Skill_195 | Lichtwaffe
+T_Skill_196 | Strahlende Rüstung
+T_Skill_197 | Aurora-Segen
+T_Skill_203 | Kanalisierung
+T_Skill_212 | Himmelsbrecher
+T_Skill_224 | Macht des Feuers
+T_Skill_225 | Macht des Geistes
+T_Skill_226 | Seelenbegleiter
+T_Skill_228 | Geheiligte Barriere
+T_Skill_231 | Luminus
+T_Skill_235 | Meteoritenschauer
+T_Skill_238 | Attentäter
+T_Skill_241 | Zahl der Opfer
+T_Skill_244 | Naturgeist
+T_Skill_250 | Lebenstransfer
+T_Skill_251 | Blutender Schnitt
+T_Skill_255 | Felszähne
+T_Skill_256 | Felsensalve
+T_Skill_258 | Erdsäule
+T_Skill_260 | Läuterung
+T_Skill_261 | Dornige Rose

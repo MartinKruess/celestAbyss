@@ -27,7 +27,7 @@ def write(path, value):
 
 def main():
     catalog = read(ROOT / 'data/skills.json')
-    old_index = read(IMAGES / 'skill-image-index.json')
+    registry = read(IMAGES / 'registry.json')
     decisions = read(IMAGES / 'assignment-decisions.json')['decisions']
     inventory = read(IMAGES / 'Unzugeordnet/inventory.json')['images']
     installation = read(IMAGES / 'unreal-installation.json')
@@ -67,7 +67,6 @@ def main():
         if nr in manifest and manifest[nr]['sha256'].lower() == r['sha256'].lower():
             installed_selected.add(nr)
     pending_installation = sorted(selected_ids - installed_selected)
-    previous = {s['nr']: s for s in old_index['skills']}
     corrections_path = IMAGES / 'image-availability-corrections.json'
     corrections = read(corrections_path) if corrections_path.exists() else {}
     user_existing = {s['number'] for s in corrections.get('confirmedExistingByUser', [])}
@@ -85,7 +84,7 @@ def main():
                           status='selected' if chosen else 'rework-reference' if drafts else 'missing',
                           selectedImage=link(chosen[0]) if chosen else None, draftImages=[link(d) for d in drafts],
                           uncertainCandidateNumbers=[d['reviewNumber'] for d in decisions if nr in d.get('candidateSkillNumbers', [])],
-                          legacyDrafts=previous.get(nr, {}).get('legacyDrafts', [])))
+                          legacyDrafts=registry['skills'][str(nr)]['legacyImages']))
         index[-1]['availabilityReview'] = ('selected' if chosen else 'existing-confirmed-by-user' if nr in user_existing
                                            else 'legacy-assignment-present' if index[-1]['legacyDrafts']
                                            else 'possibly-existing-by-user' if nr in user_possible else 'unresolved')
@@ -103,7 +102,7 @@ def main():
                    legacyDraftSkillCount=sum(bool(s['legacyDrafts']) for s in index), categories=counts)
     stamp = datetime.now(timezone.utc).isoformat()
     inspection = 'Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.'
-    write(IMAGES / 'skill-image-index.json', dict(scope=old_index['scope'], checkedAt=stamp, inspection=inspection, summary=summary, skills=index))
+    write(IMAGES / 'skill-image-index.json', dict(scope='Generated from SkillImages/registry.json; not an independent source.', checkedAt=stamp, inspection=inspection, summary=summary, skills=index))
     tracked = {(IMAGES / r.get('folder', 'Unzugeordnet') / r['file']).resolve() for r in records.values()}
     extra = [p.relative_to(ROOT).as_posix() for p in sorted(IMAGES.rglob('*.png')) if p.resolve() not in tracked]
     reviewed_hashes = {r['sha256'].lower() for r in inventory}
@@ -118,13 +117,13 @@ def main():
     intro = ['SKILLBILD ABDECKUNG', '', f'Prüfung: {stamp}', f'Gesamter Katalog: {len(index)} eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.',
              f'Fest ausgewählt: {len(selected_ids)}; davon installiert/dateiseitig geprüft: {len(installed_selected)}; Installation offen: {len(pending_installation)}. Ohne Zuordnung im neuen Bildindex: {len(index)-len(selected_ids)}.',
              'Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: '+installation.get('nativeTestLog', 'unreal-installation.json')+'; Installationsnachweise und Asset-Hashes stimmen überein.',
-             'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | BELEGT | FEHLEND']
+             'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | AUSGEWÄHLT | AUSWAHL UNGEKLÄRT']
     intro += [f'{c["category"]} | {c["total"]} | {c["selected"]} | {c["missing"]}' for c in counts]
-    intro += ['', 'FEHLEND bezeichnet nur die fehlende Auswahl im neuen Bildindex, NICHT sicher fehlende Bilddateien.',
+    intro += ['', 'Auswahl ungeklärt bedeutet NICHT sicher fehlende Bilddateien. Verbindliche Übersicht: SkillImages/status.html.',
               'Vorhandene ältere Zuordnungen und vom Nutzer bestätigte Bilder sind in der Prüfliste ausdrücklich gekennzeichnet.']
     intro += ['', 'BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):', str(summary['imageCounts']),
-              '4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.',
-              '15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.',
+              f'{summary["skillsWithOnlyReworkReferences"]} Skills ohne Auswahl haben benannte Vorlagen/vorläufige Zuordnungen; weitere Kandidaten sind nicht freigegeben.',
+              f'{summary["imageCounts"].get("alternative",0)} Alternativen werden zusätzlich erhalten; sie erhöhen nicht die Zahl belegter Skills.',
               f'{len(extra)} weitere PNG-Dateien außerhalb des bewerteten Pools: {len(extra)-len(source_only)} identische Inventarkopien, {len(source_only)} Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.']
     (reports / 'abdeckung.txt').write_text('\n'.join(intro)+'\n', encoding='utf-8')
     missing = intro[:8] + ['', 'PRÜFLISTE: AUSWAHL IM NEUEN BILDINDEX NICHT VOLLSTÄNDIG AUFGELÖST',
@@ -153,6 +152,34 @@ def main():
             ids = [d['skillNumber']] if d.get('skillNumber') else d.get('candidateSkillNumbers', [])
             pending += [f'{d["reviewNumber"]:03d} | '+(' / '.join(f'{n:03d} {names[n]}' for n in ids) or 'kein Spieler-Skill festgelegt'), '    '+d['reason']]
     (reports / 'offene-bilder-und-vorlagen.txt').write_text('\n'.join(pending)+'\n', encoding='utf-8')
+    # The user's authoritative coverage is the actual Assigned folder and runtime
+    # mapping, not the number of source selections elsewhere in the repository.
+    live_lines = ['SKILLBILDER IM UNREAL-SPIELPROJEKT', '',
+                  f'Prüfung: {stamp}', f'Projekt: {project}',
+                  'Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned',
+                  f'Katalog: {len(catalog)} unterschiedliche Skills.',
+                  f'Im Ordner mit geprüfter Laufzeitzuordnung: {len(mapping)}.',
+                  f'Ohne eigenes Bild in diesem Ordner: {len(catalog)-len(mapping)}.',
+                  'Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.',
+                  'Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.',
+                  '', 'KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER']
+    for label, types in groups:
+        subset=[s for s in catalog if s['type'] in types]
+        installed=sum(s['nr'] in mapping for s in subset)
+        live_lines.append(f'{label} | {len(subset)} | {installed} | {len(subset)-installed}')
+    for label, types in groups:
+        missing=[s for s in catalog if s['type'] in types and s['nr'] not in mapping]
+        live_lines += ['', f'{label.upper()} – NICHT IM ASSIGNED-ORDNER: {len(missing)}', '']
+        for s in missing:
+            note='keine Klassenzuordnung' if not s.get('charClass') else 'Klasse zugeordnet'
+            if s['nr'] in pending_installation: note+='; Bild bereits ausgewählt, Import offen'
+            live_lines.append(f'{s["nr"]:03d} | {s["skillName_de"]} | {note}')
+    live_lines += ['', 'VOLLSTÄNDIGER INSTALLIERTER BESTAND', 'ASSET | SKILL']
+    names={s['nr']:s['skillName_de'] for s in catalog}
+    for nr in sorted(mapping): live_lines.append(f'T_Skill_{nr:03d} | {names[nr]}')
+    (reports/'skillbilder.txt').write_text('\n'.join(live_lines)+'\n',encoding='utf-8')
+    for old in ['abdeckung.txt','fehlende-skillbilder.txt','zugeordnete-skills.txt','offene-bilder-und-vorlagen.txt']:
+        (reports/old).write_text('Diese frühere Teilliste wurde ersetzt.\n\nEinzige Bestandsliste: SkillImages/Listen/skillbilder.txt\nMaßgeblich: der tatsächliche Unreal-Ordner /Game/UI/Icons/Skills/Assigned.\nQuell- und Entscheidungsdetails bleiben intern im Register erhalten.\n',encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     print(f'PNG outside reviewed pool: {len(extra)}')
 

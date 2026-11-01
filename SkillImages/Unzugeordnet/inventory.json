@@ -5691,8 +5691,9 @@
   "reviewNotes": [
     "User wants both images from the shield comparison retained for a future cleaner generated version. Spoken numbers 58/62 do not match the described pair; likely 52/58. None of 52,58,62 deleted."
   ],
-  "selectionStage": "101 confirmed selections; 97 installed; 097, 136, 137 and 181 pending installation while editor remains open.",
+  "selectionStage": "Selections, alternatives and candidates are recorded here; authoritative installed coverage is measured from the actual Unreal Assigned folder.",
   "stylePreference": "User prefers restrained, natural scenes. Effect magnitude should fit the action: small wound healing should look like closing a wound, not a grand spell. Avoid staged leaves and excessive glow.",
   "defenseBreakerVisualDirection": "Brecher der Deckung (19): physical defense being breached, e.g. opponent shield or guard. Brecher des Geistes (55): magical defense or magic shield breaking. No rock wall. These are icon concepts, not new gameplay mechanics.",
-  "pendingDesignDiscussion": "User wants to discuss merging Beschwören and Zurückrufen later. Keep skills 136/137 unchanged; combined image 131 is a concept, not an implemented merge."
+  "pendingDesignDiscussion": "User wants to discuss merging Beschwören and Zurückrufen later. Keep skills 136/137 unchanged; combined image 131 is a concept, not an implemented merge.",
+  "generatedFrom": "SkillImages/registry.json; do not edit"
 }
