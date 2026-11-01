@@ -1,4 +1,4 @@
-# Testbogen für Skillanimationen
+﻿# Testbogen für Skillanimationen
 
 Arbeitsentwurf, kein fertiges Ausrüstungsmodell. Jäger/Archer erhalten ein lokales Sichtmodell mit vier Zuständen: Idle am Rücken, Ready gesenkt in der Hand, Prepare und Fight als erste Halteposen. Der vollständige Schusszyklus ist noch nicht ausgearbeitet.
 
@@ -30,3 +30,5 @@ Drei neue, getrennte Entwürfe: `/Game/Combat/Animations/Bow/Drafts/A_BowReady_D
 Build erfolgreich. `unreal/TestHunterBowStates.ps1` prüft PrototypeBow, Hunter.Effects, SmoothFacing, Stealth (einschließlich aller Klassenkataloge) und Breathing.Profiles; im Spielprojekt zusätzlich Breathing.Rig, alle bestanden. Installation mit Sicherung und Hashabgleich: `unreal/InstallHunterBowStates.ps1`. Normaler Dedicated-Beitritt mit Jürgen, geladenen Werten, 32 Skills und HUD erneut geprüft; Rückenposition und Wechsel zur gesenkten Handpose bei Zielauswahl live gesehen. Vollständige Übergangsabnahme mit Nutzer bleibt offen.
 
 Live zusätzlich geprüft: Ziel per Tab gewählt, gesenkte Handhaltung nach Überblendung sichtbar; Angriff ausgelöst, Ziel mit Escape gelöst und verzögerte Rückkehr auf den Rücken sichtbar. Fight-Release wurde dabei nicht frameweise abgenommen.
+
+Nutzerfeedback: erster Zustandsablauf gefällt, Feinarbeit bleibt offen. Rückenbogen stand mit seiner Ebene senkrecht vom Rücken ab; am 01.11. auf flache Rückenebene gedreht (lokal Yaw 90°, Pitch 25°). Bogen und Sehne bleiben als vollständiger Actor zusammen. Gleiche Orientierung in der Vier-Posen-Vorschau. Build und native Bogen-/Hunter-/Breathing-/Replikationsprüfungen bestanden.

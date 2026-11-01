@@ -21,7 +21,7 @@ for index,state in enumerate(['Idle','Ready','Prepare','Fight']):
  anim=r.idle if state=='Idle' else unreal.load_asset('/Game/Combat/Animations/Bow/Drafts/A_Bow'+state+'_Draft')
  c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE);c.set_animation(anim);c.set_update_animation_in_editor(True);c.play(False);c.set_play_rate(0.);c.set_position(0.,False)
  sample=unreal.AnimPoseExtensions.get_anim_pose_at_time(anim,0.,unreal.AnimPoseEvaluationOptions());hand=unreal.AnimPoseExtensions.get_bone_pose(sample,'hand_l',unreal.AnimPoseSpaces.WORLD)
- if state=='Idle':q=r.qmul(r.axisq(r.forward,math.radians(25)),base_bow_q);p=r.add(offset,r.add(r.mul(r.forward,-24),r.mul(r.up,135)))
+ if state=='Idle':q=r.qmul(base_bow_q,tuple(unreal.Rotator(pitch=25,yaw=90,roll=0).quaternion().to_tuple()));p=r.add(offset,r.add(r.mul(r.forward,-24),r.mul(r.up,135)))
  else:q=r.qmul(tuple(hand.rotation.to_tuple()),bow_relative);p=r.add(offset,r.add(tuple(hand.translation.to_tuple()),r.rotate(tuple(hand.rotation.to_tuple()),(7,0,0))))
  bow=spawn(unreal.CelestPrototypeBow,p);bow.set_actor_label('Bow weapon - '+state);bow.set_actor_rotation(unreal.Quat(*q).rotator(),False);bow.set_draw_amount(1. if state=='Fight' else 0.)
 mid=r.add(r.mul(r.right,270),r.mul(r.up,100))

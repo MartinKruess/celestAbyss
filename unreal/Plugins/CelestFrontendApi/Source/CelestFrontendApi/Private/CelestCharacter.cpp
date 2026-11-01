@@ -56,7 +56,7 @@ namespace
                 Component->SetWorldLocationAndRotation(Character->GetActorLocation()+Character->GetActorQuat().RotateVector(Offset),Character->GetActorRotation()+Rotation);
                 Component->AttachToComponent(Mesh,FAttachmentTransformRules::KeepWorldTransform,TEXT("spine_03"));return Component;
             };
-            auto* Back=Anchor(TEXT("Bow_BackAnchor"),FVector(-24,0,40),FRotator(0,0,25));
+            auto* Back=Anchor(TEXT("Bow_BackAnchor"),FVector(-24,0,40),FRotator(25,90,0));
             Anchor(TEXT("Quiver_BackAnchor"),FVector(-26,12,48),FRotator(0,0,-15));
             const bool Stowed=Character->BowPresentation==0;
             USceneComponent* Parent=Stowed?Back:Mesh;const FName Socket=Stowed?NAME_None:FName(TEXT("hand_l"));
