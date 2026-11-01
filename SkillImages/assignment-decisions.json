@@ -1236,6 +1236,13 @@
       "skillNumber": 50,
       "reason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen.",
       "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 217,
+      "category": "selected",
+      "skillNumber": 230,
+      "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade.",
+      "candidateSkillNumbers": []
     }
   ]
 }

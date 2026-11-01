@@ -1,19 +1,19 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T14:26:45.573486+00:00
+Prüfung: 2026-11-01T14:30:51.573991+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 208.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 150.
+Asset-Dateien insgesamt im Ordner: 209.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 151.
 Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 58.
-Ohne eigenes Bild in diesem Ordner: 105.
+Ohne eigenes Bild in diesem Ordner: 104.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 49 | 21
-Aktive inklusive Heals und Bewegung | 130 | 76 | 54
+Aktive inklusive Heals und Bewegung | 130 | 77 | 53
 Buffs | 14 | 12 | 2
 Selbstbuffs | 41 | 13 | 28
 
@@ -41,7 +41,7 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
 247 | Beharrlichkeit | Klasse zugeordnet
 252 | Streitkolbentraining | Klasse zugeordnet
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 54
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 53
 
 003 | Abräumer | Klasse zugeordnet
 020 | Brecher des Lichts | Klasse zugeordnet
@@ -90,7 +90,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 54
 219 | Manaexplosion | Klasse zugeordnet
 227 | Dämonische Schockwelle | Klasse zugeordnet
 229 | Spektralketten | Klasse zugeordnet
-230 | Blutiger Durchbruch | Klasse zugeordnet
 232 | Dunkler Impuls | Klasse zugeordnet
 233 | Kriegerischer Ansturm | Klasse zugeordnet
 239 | Frostschauer | Klasse zugeordnet
@@ -264,6 +263,7 @@ T_Skill_224 | Macht des Feuers
 T_Skill_225 | Macht des Geistes
 T_Skill_226 | Seelenbegleiter
 T_Skill_228 | Geheiligte Barriere
+T_Skill_230 | Blutiger Durchbruch
 T_Skill_231 | Luminus
 T_Skill_234_Old | Zorn des Henkers | später überarbeiten
 T_Skill_235 | Meteoritenschauer

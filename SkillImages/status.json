@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 150,
-    "open": 105
+    "installed": 151,
+    "open": 104
   },
   "skills": [
     {
@@ -3144,10 +3144,15 @@
       "name": "Blutiger Durchbruch",
       "category": "Aktive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "existing-confirmed-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/durchburch.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {

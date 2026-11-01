@@ -1171,7 +1171,7 @@
       "explicitlyMissing": false
     },
     "230": {
-      "selectedImageId": null,
+      "selectedImageId": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3247,7 +3247,8 @@
     "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/durchburch.png"
+        "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+        "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png"
       ]
     }
   },
@@ -4486,6 +4487,13 @@
       "category": "selected",
       "skillNumber": 50,
       "reason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 217,
+      "category": "selected",
+      "skillNumber": 230,
+      "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10800,6 +10808,22 @@
         "reviewDecision": "selected",
         "skillName": "Feuerlanze",
         "assignmentReason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen."
+      },
+      {
+        "reviewNumber": 217,
+        "file": "230-blutiger-durchbruch__bild-217.png",
+        "folder": "Skills/230-blutiger-durchbruch",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+        "sha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
+        "sourceSha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 230,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Blutiger Durchbruch",
+        "assignmentReason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade."
       }
     ],
     "reviewNotes": [
@@ -10994,7 +11018,6 @@
     "Stolz des Kriegers 160 / Geist des Kriegers 173: alter SpellSet07-Vorschlag krieger-mit-attributsymbolen.png gefunden; exakten Skill noch bestätigen.",
     "Geist des Feuers 178: Nutzer erinnert bestehendes Bild; konkrete Datei noch nicht identifiziert. Kein Auftrag zur Neuerstellung.",
     "Energieausbruch 034: Nutzer lehnt Kandidat 051 ab; endgültig nur für Schutz Aura 082 ausgewählt.",
-    "Blutiger Durchbruch 230: Nutzer bestätigt vorhandenes Bild, lehnt aber Zuordnung der gefundenen Datei Blutiger Sturmangriff auf dem Schlachtfeld ausdrücklich ab; Original weiter suchen.",
     "Feuerlanze 050 nach konkretem Dateiabgleich bestätigt und zugeordnet.",
     "Sturmklinge 111, Lunare Inkanation 206 und vermutlich Heiliges Kreuz 215: konkrete frühere Bildauswahl weiter abgleichen; nicht automatisch aus Motiven zuordnen.",
     "Tobender Sturm 112: Nutzer erinnert älteres unschönes Bild; alter Windtornado als Vorschlag in SpellSet02 vorhanden, Auswahl noch nicht bestätigt.",

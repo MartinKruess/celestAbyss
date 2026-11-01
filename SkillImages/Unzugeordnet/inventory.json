@@ -6309,6 +6309,22 @@
       "reviewDecision": "selected",
       "skillName": "Feuerlanze",
       "assignmentReason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen."
+    },
+    {
+      "reviewNumber": 217,
+      "file": "230-blutiger-durchbruch__bild-217.png",
+      "folder": "Skills/230-blutiger-durchbruch",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+      "sha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
+      "sourceSha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 230,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Blutiger Durchbruch",
+      "assignmentReason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade."
     }
   ],
   "reviewNotes": [

@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T14:26:45.573486+00:00",
+  "checkedAt": "2026-11-01T14:30:51.573991+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
-    "selectedSkills": 150,
-    "missingSelectedImage": 105,
-    "coveragePercent": 58.82,
+    "selectedSkills": 151,
+    "missingSelectedImage": 104,
+    "coveragePercent": 59.22,
     "skillsWithOnlyReworkReferences": 0,
     "imageCounts": {
-      "selected": 150,
+      "selected": 151,
       "reserve": 23,
       "unassigned": 8,
       "rework": 2,
       "alternative": 2
     },
-    "unrealMappedSkills": 150,
+    "unrealMappedSkills": 151,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -29,8 +29,8 @@
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 76,
-        "missing": 54
+        "selected": 77,
+        "missing": 53
       },
       {
         "category": "Buffs",
@@ -4465,13 +4465,17 @@
         "Gladiator",
         "Berserker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 217,
+        "path": "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png",
+        "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 231,

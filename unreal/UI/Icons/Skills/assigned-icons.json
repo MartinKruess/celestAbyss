@@ -1153,6 +1153,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_228.T_Skill_228"
     },
     {
+      "number": 230,
+      "name": "Blutiger Durchbruch",
+      "reviewNumber": 217,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+      "sha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
+      "assetName": "T_Skill_230",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_230.T_Skill_230"
+    },
+    {
       "number": 231,
       "name": "Luminus",
       "reviewNumber": 133,
