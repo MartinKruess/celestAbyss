@@ -1,63 +1,64 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:53:19.911685+00:00
+Prüfung: 2026-11-01T09:58:33.685830+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Fehlend: 159.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Ohne Zuordnung im neuen Bildindex: 159.
 Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
 
-FEHLENDE BILDER NACH KATEGORIE
+PRÜFLISTE: AUSWAHL IM NEUEN BILDINDEX NICHT VOLLSTÄNDIG AUFGELÖST
+Kein Nachweis fehlender Bilddateien. Ältere Zuordnungen und Nutzerbestätigungen beachten.
 
 PASSIVE: 50
 
 002 | Überleben | passive | kein zugeordneter Bildentwurf
 004 | Abschöpfen | passive | kein zugeordneter Bildentwurf
 006 | Adrenalin | passive | kein zugeordneter Bildentwurf
-010 | Auf der Jagd | passive | kein zugeordneter Bildentwurf
-028 | Eiserner Schild | passive | kein zugeordneter Bildentwurf
+010 | Auf der Jagd | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
+028 | Eiserner Schild | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen
 033 | Energie Umwandler | passive | kein zugeordneter Bildentwurf
-042 | Erwachen | passive | kein zugeordneter Bildentwurf
-043 | Erweiterung der Sinne | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-044 | Erweiterung des Geistes | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+042 | Erwachen | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen
+043 | Erweiterung der Sinne | passive | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png
+044 | Erweiterung des Geistes | passive | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png
 054 | Gefrierbrand | passive | kein zugeordneter Bildentwurf
-060 | Hoffnungsschimmer | passive | kein zugeordneter Bildentwurf
-067 | Körperbeherrschung | passive | kein zugeordneter Bildentwurf
+060 | Hoffnungsschimmer | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen
+067 | Körperbeherrschung | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 073 | Lucky Strike | passive | kein zugeordneter Bildentwurf
-081 | Naturgewalt | passive | ungeklärte Kandidaten: 45, 47
+081 | Naturgewalt | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen; ungeklärte Kandidaten: 45, 47
 083 | Opfergabe | passive | kein zugeordneter Bildentwurf
 084 | Lähmung | passive | kein zugeordneter Bildentwurf
 116 | Unerschöpfliche Hoffnung | passive | kein zugeordneter Bildentwurf
 119 | Verbessertes Nachladen | passive | kein zugeordneter Bildentwurf
-120 | Reaper | passive | Vorlagen/vorläufig: 49
+120 | Reaper | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen; Vorlagen/vorläufig: 49
 122 | Voll Durchziehen | passive | kein zugeordneter Bildentwurf
 123 | Wiederaufladung | passive | kein zugeordneter Bildentwurf
 129 | Ewige Verderbnis | passive | kein zugeordneter Bildentwurf
 132 | Zweihändiges Streitkolbentraining | passive | kein zugeordneter Bildentwurf
-134 | Bindung | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-135 | Kontrolle | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-139 | Ausdauertraining | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-140 | Standhaft | passive | kein zugeordneter Bildentwurf
+134 | Bindung | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet10/bindung-134.png
+135 | Kontrolle | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png
+139 | Ausdauertraining | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png
+140 | Standhaft | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 141 | Eiserner Wille | passive | kein zugeordneter Bildentwurf
 142 | Ausweichtraining | passive | kein zugeordneter Bildentwurf
 143 | Immunität | passive | kein zugeordneter Bildentwurf
 145 | Durchhalten | passive | kein zugeordneter Bildentwurf
-176 | Ewiger Sieger | passive | kein zugeordneter Bildentwurf
+176 | Ewiger Sieger | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 177 | Ungebrochen | passive | kein zugeordneter Bildentwurf
 181 | Arkane Aufladung | passive | kein zugeordneter Bildentwurf
 182 | Macht der Seelen | passive | kein zugeordneter Bildentwurf
-201 | Waffentraining | passive | ungeklärte Kandidaten: 118; alter SpellSet-Entwurf vorhanden; nicht freigegeben
+201 | Waffentraining | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen; ungeklärte Kandidaten: 118; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png
 208 | Das ewige Wissen | passive | kein zugeordneter Bildentwurf
 209 | Verloren in der Dunkelheit | passive | kein zugeordneter Bildentwurf
 214 | Ausbrennen | passive | kein zugeordneter Bildentwurf
 222 | Vergessener Zauber | passive | kein zugeordneter Bildentwurf
-237 | Morrak´s Meister | passive | ungeklärte Kandidaten: 37, 128
+237 | Morrak´s Meister | passive | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen; ungeklärte Kandidaten: 37, 128
 243 | Technische Perfektion | passive | kein zugeordneter Bildentwurf
-245 | Breitschwert-Training | passive | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-246 | Wilde Bindung | passive | kein zugeordneter Bildentwurf
+245 | Breitschwert-Training | passive | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png
+246 | Wilde Bindung | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 247 | Beharrlichkeit | passive | kein zugeordneter Bildentwurf
 252 | Streitkolbentraining | passive | kein zugeordneter Bildentwurf
-253 | Gunst der Sylphen | passive | kein zugeordneter Bildentwurf
+253 | Gunst der Sylphen | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 254 | Weisheit des Salamanders | passive | kein zugeordneter Bildentwurf
 257 | Feurige Leidenschaft | passive | kein zugeordneter Bildentwurf
 259 | Weisheit des Erdweisen | passive | kein zugeordneter Bildentwurf
@@ -65,7 +66,7 @@ PASSIVE: 50
 AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 
 003 | Abräumer | skill | kein zugeordneter Bildentwurf
-015 | Beben | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+015 | Beben | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet03/beben-015.png
 020 | Brecher des Lichts | skill | kein zugeordneter Bildentwurf
 021 | Dash | movement | ungeklärte Kandidaten: 11, 30, 57, 63
 023 | Donnernde Lanze | skill | kein zugeordneter Bildentwurf
@@ -76,12 +77,12 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 048 | Feuer der Verdammten | skill | kein zugeordneter Bildentwurf
 050 | Feuerlanze | skill | kein zugeordneter Bildentwurf
 051 | Feuerpfeil | skill | kein zugeordneter Bildentwurf
-056 | Geladener Nebel | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+056 | Geladener Nebel | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png
 061 | Holzspalter | skill | kein zugeordneter Bildentwurf
-062 | Infernal Zyklon | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+062 | Infernal Zyklon | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png
 065 | Klingentornado | skill | kein zugeordneter Bildentwurf
 066 | Kopfschuss | skill | kein zugeordneter Bildentwurf
-068 | Kristallisierte Wasserspähre | skill | ungeklärte Kandidaten: 75; alter SpellSet-Entwurf vorhanden; nicht freigegeben
+068 | Kristallisierte Wasserspähre | skill | ungeklärte Kandidaten: 75; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png
 071 | Lebensessenz | skill | kein zugeordneter Bildentwurf
 076 | Infernaler Kreuzschlag | skill | kein zugeordneter Bildentwurf
 077 | Mächtiger Hieb | skill | ungeklärte Kandidaten: 97, 98, 99
@@ -95,8 +96,8 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 099 | Schrei der Unterwelt | skill | kein zugeordneter Bildentwurf
 100 | Schwäche des Fleisches | skill | kein zugeordneter Bildentwurf
 101 | Schwerter des Lichtes | skill | kein zugeordneter Bildentwurf
-103 | Seelenfessel | skill | ungeklärte Kandidaten: 80; alter SpellSet-Entwurf vorhanden; nicht freigegeben
-104 | Seelenqual | skill | ungeklärte Kandidaten: 80; alter SpellSet-Entwurf vorhanden; nicht freigegeben
+103 | Seelenfessel | skill | ungeklärte Kandidaten: 80; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png
+104 | Seelenqual | skill | ungeklärte Kandidaten: 80; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png
 105 | Seelenernte | skill | ungeklärte Kandidaten: 80
 106 | Sprungschlag | skill | kein zugeordneter Bildentwurf
 108 | Strahlendes Aurafeld | skill | kein zugeordneter Bildentwurf
@@ -105,9 +106,9 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 111 | Sturmklinge | skill | kein zugeordneter Bildentwurf
 112 | Tobender Sturm | skill | kein zugeordneter Bildentwurf
 117 | Urteil des Himmels | skill | kein zugeordneter Bildentwurf
-118 | Vakuumimpuls | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+118 | Vakuumimpuls | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png
 127 | Wutexplosion | skill | kein zugeordneter Bildentwurf
-133 | Tamen | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+133 | Tamen | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet02/tamen-133.png
 136 | Beschwören | skill | ungeklärte Kandidaten: 37, 131
 137 | Zurückrufen | skill | ungeklärte Kandidaten: 131
 180 | Seelenplage | skill | kein zugeordneter Bildentwurf
@@ -125,14 +126,14 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 217 | Göttliche Nova | skill | kein zugeordneter Bildentwurf
 218 | Licht kristallenes Gefängnis | skill | ungeklärte Kandidaten: 75
 219 | Manaexplosion | skill | kein zugeordneter Bildentwurf
-220 | Bannmagie | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
-221 | Windschlitzer | skill | ungeklärte Kandidaten: 46; alter SpellSet-Entwurf vorhanden; nicht freigegeben
+220 | Bannmagie | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png
+221 | Windschlitzer | skill | ungeklärte Kandidaten: 46; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png
 227 | Dämonische Schockwelle | skill | kein zugeordneter Bildentwurf
 229 | Spektralketten | skill | ungeklärte Kandidaten: 80
 230 | Blutiger Durchbruch | skill | kein zugeordneter Bildentwurf
 232 | Dunkler Impuls | skill | kein zugeordneter Bildentwurf
 233 | Kriegerischer Ansturm | skill | kein zugeordneter Bildentwurf
-234 | Zorn des Henkers | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
+234 | Zorn des Henkers | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png
 239 | Frostschauer | skill | ungeklärte Kandidaten: 69
 248 | Kreuzhieb | skill | kein zugeordneter Bildentwurf
 249 | Rudelangriff | skill | Vorlagen/vorläufig: 42, 114
@@ -160,7 +161,7 @@ SELBSTBUFFS: 31
 154 | Auge des Falken | selfBuff | kein zugeordneter Bildentwurf
 155 | Sechster Sinn | selfBuff | kein zugeordneter Bildentwurf
 156 | Waldläufer | selfBuff | kein zugeordneter Bildentwurf
-158 | Provozieren | selfBuff | kein zugeordneter Bildentwurf
+158 | Provozieren | selfBuff | Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen
 159 | Kritische Schläge | selfBuff | kein zugeordneter Bildentwurf
 160 | Stolz des Kriegers | selfBuff | kein zugeordneter Bildentwurf
 162 | Innere Kraft | selfBuff | kein zugeordneter Bildentwurf

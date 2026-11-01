@@ -59,6 +59,10 @@ def main():
         assert mapping[nr] == source_exports[nr]['assetPath']
         assert sha(assets[nr]) == asset_hashes[assets[nr].name], f'Installed asset changed: {nr}'
     previous = {s['nr']: s for s in old_index['skills']}
+    corrections_path = IMAGES / 'image-availability-corrections.json'
+    corrections = read(corrections_path) if corrections_path.exists() else {}
+    user_existing = {s['number'] for s in corrections.get('confirmedExistingByUser', [])}
+    user_possible = {s['number'] for s in corrections.get('possiblyExistingByUser', [])}
     index = []
     for s in sorted(catalog, key=lambda x: x['nr']):
         nr = s['nr']
@@ -73,6 +77,9 @@ def main():
                           selectedImage=link(chosen[0]) if chosen else None, draftImages=[link(d) for d in drafts],
                           uncertainCandidateNumbers=[d['reviewNumber'] for d in decisions if nr in d.get('candidateSkillNumbers', [])],
                           legacyDrafts=previous.get(nr, {}).get('legacyDrafts', [])))
+        index[-1]['availabilityReview'] = ('selected' if chosen else 'existing-confirmed-by-user' if nr in user_existing
+                                           else 'legacy-assignment-present' if index[-1]['legacyDrafts']
+                                           else 'possibly-existing-by-user' if nr in user_possible else 'unresolved')
     groups = [('Passive', ['passive']), ('Aktive inklusive Heals und Bewegung', ['skill', 'movement']), ('Buffs', ['buff']), ('Selbstbuffs', ['selfBuff'])]
     counts = []
     for label, types in groups:
@@ -98,24 +105,29 @@ def main():
           assets=[dict(nr=n, path=str(p), sha256=sha(p)) for n,p in sorted(assets.items())]))
     reports = IMAGES / 'Listen'
     intro = ['SKILLBILD ABDECKUNG', '', f'Prüfung: {stamp}', f'Gesamter Katalog: {len(index)} eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.',
-             f'Fest ausgewählt und im Spielprojekt dateiseitig geprüft: {len(selected_ids)}. Fehlend: {len(index)-len(selected_ids)}.',
+             f'Fest ausgewählt und im Spielprojekt dateiseitig geprüft: {len(selected_ids)}. Ohne Zuordnung im neuen Bildindex: {len(index)-len(selected_ids)}.',
              'Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: '+installation.get('nativeTestLog', 'unreal-installation.json')+'; Installationsnachweise und Asset-Hashes stimmen überein.',
              'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | BELEGT | FEHLEND']
     intro += [f'{c["category"]} | {c["total"]} | {c["selected"]} | {c["missing"]}' for c in counts]
+    intro += ['', 'FEHLEND bezeichnet nur die fehlende Auswahl im neuen Bildindex, NICHT sicher fehlende Bilddateien.',
+              'Vorhandene ältere Zuordnungen und vom Nutzer bestätigte Bilder sind in der Prüfliste ausdrücklich gekennzeichnet.']
     intro += ['', 'BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):', str(summary['imageCounts']),
               '4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.',
               '15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.',
               f'{len(extra)} weitere PNG-Dateien außerhalb des bewerteten Pools: {len(extra)-len(source_only)} identische Inventarkopien, {len(source_only)} Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.']
     (reports / 'abdeckung.txt').write_text('\n'.join(intro)+'\n', encoding='utf-8')
-    missing = intro[:8] + ['', 'FEHLENDE BILDER NACH KATEGORIE']
+    missing = intro[:8] + ['', 'PRÜFLISTE: AUSWAHL IM NEUEN BILDINDEX NICHT VOLLSTÄNDIG AUFGELÖST',
+                            'Kein Nachweis fehlender Bilddateien. Ältere Zuordnungen und Nutzerbestätigungen beachten.']
     for label, types in groups:
         subset = [s for s in index if s['type'] in types and not s['selectedImage']]
         missing += ['', f'{label.upper()}: {len(subset)}', '']
         for s in subset:
             details = []
+            if s['nr'] in user_existing: details.append('Nutzer bestätigt: Bild bereits vorhanden; Quelle/Laufzeitzuordnung abgleichen')
+            elif s['nr'] in user_possible: details.append('Nutzer vermutet vorhandenes Bild; Abgleich offen')
             if s['draftImages']: details.append('Vorlagen/vorläufig: '+', '.join(str(d['reviewNumber']) for d in s['draftImages']))
             if s['uncertainCandidateNumbers']: details.append('ungeklärte Kandidaten: '+', '.join(map(str, s['uncertainCandidateNumbers'])))
-            if s['legacyDrafts']: details.append('alter SpellSet-Entwurf vorhanden; nicht freigegeben')
+            if s['legacyDrafts']: details.append('ältere SpellSet-Zuordnung vorhanden: '+', '.join(s['legacyDrafts']))
             missing.append(f'{s["nr"]:03d} | {s["name"]} | {s["type"]} | '+('; '.join(details) or 'kein zugeordneter Bildentwurf'))
     (reports / 'fehlende-skillbilder.txt').write_text('\n'.join(missing)+'\n', encoding='utf-8')
     assigned = intro[:7] + ['', 'Skillnr | Skill | Bildnr | Datei']
