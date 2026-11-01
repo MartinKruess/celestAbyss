@@ -100,6 +100,9 @@ public:
     UFUNCTION(NetMulticast,Reliable) void MulticastSkillWindup(FVector Aim,float CastSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastShieldSkill(FVector Aim,uint8 Phase,float PlayRate);
     UFUNCTION(NetMulticast,Reliable) void MulticastArrowFacing(FVector Aim);
+    // Local turn target comes from the existing multicast; no additional replicated data.
+    bool bArrowFacingActive=false;
+    double ArrowFacingYaw=0;
     UFUNCTION(NetMulticast,Reliable) void MulticastMeleeWindup(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds);
     // Animation family may bind here without owning gameplay hit timing or damage.
     UFUNCTION(BlueprintImplementableEvent,Category="Celest|Animation") void MeleeAutoAttackSwing(bool bOffHand,float HitDelay,float CycleSeconds);

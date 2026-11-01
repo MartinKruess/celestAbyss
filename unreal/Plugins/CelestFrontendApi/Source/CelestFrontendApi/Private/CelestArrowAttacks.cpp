@@ -4,6 +4,7 @@
 #include "CelestCreature.h"
 #include "CelestArrowProjectile.h"
 #include "CelestArrowSkillVisual.h"
+#include "CelestArrowFacing.h"
 #include "CelestAttackSpeed.h"
 #include "CelestCombatDamage.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -11,7 +12,11 @@
 #include "TimerManager.h"
 
 void ACelestCharacter::MulticastArrowFacing_Implementation(FVector Aim)
-{FRotator Facing=(Aim-GetActorLocation()).Rotation();Facing.Pitch=0;Facing.Roll=0;SetActorRotation(Facing);}
+{
+    const FVector Direction=Aim-GetActorLocation();
+    if(Direction.ContainsNaN()||Direction.IsNearlyZero()||Direction.SizeSquared2D()<1.)return;
+    ArrowFacingYaw=Direction.Rotation().Yaw;bArrowFacingActive=true;
+}
 void ACelestCharacter::MulticastArrowCharge_Implementation(uint8 Style,bool bStart)
 {
     if(GetNetMode()==NM_DedicatedServer)return;

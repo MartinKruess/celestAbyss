@@ -1,4 +1,11 @@
 
+
+## Weiche Jäger-Drehung beim Zielwechsel – 1. November 2026
+
+Der Nutzer bestätigt die Ahnenpfeile einschließlich Darstellung als bereits abgenommen. Offen war das abrupte Umsetzen bei einem Zielwechsel. Der neue Teststand überblendet die horizontale Ausrichtung des Pfeilschützen auf dem kürzesten Winkelweg mit bildratenunabhängigem Ease-out (12/s; nach 0,3 Sekunden etwa 97 Prozent der Drehung). Die Ahnen behalten ihre freigegebenen Posen, Materialien, Abstände und Größe und folgen der drehenden Formation. Bewegung oder Fall beendet die automatische Drehung. Kein neuer Animationsclip, keine neue replizierte Eigenschaft, keine zusätzliche Wartezeit für Pfeile und keine Änderung von Schaden, Ressourcen oder Cooldowns.
+
+Fünf native Gruppen bestehen im Host und im installierten Spielprojekt: SmoothFacing, Hunter.Effects, Arrow.Execution, BoundShot und Stealth. Die neue Regression prüft unter anderem den kurzen Weg über ±180 Grad, Bildratenunabhängigkeit, erneuten Zielwechsel, tatsächliche Charakterdrehung und stetige Ahnenposition. Installationssicherung und Hashes: `tmp/arrow-facing-installed.json`; Protokoll im Spielprojekt: `tmp/arrow-facing-installed-tests.log`. Normaler Charakterbeitritt mit Jürgen (Hunter, Level 66) zum Dedicated erfolgreich: Werte bereit, 32 Skills geladen und HUD sichtbar. Gestalterische Abnahme des Zielwechsels mit aktiven Ahnen steht noch aus.
+
 ## Trefferpassiven: installiert und geprüft – 31. Oktober 2026
 
 Elementarenergie 32, Gefrierbrand 54 und Lähmung 84 sind am serverseitigen Trefferablauf angeschlossen und mit Sicherung im Spielprojekt installiert. 60 gezielte Backendtests und 16 native Testgruppen bestanden; alle 16 Gruppen auch im installierten Spielprojekt. Persönliche Spielabnahme bleibt offen. Elementarenergie zählt eigene Angriffsaktionen und wirkt nach dem Treffer; Lähmung betrifft tatsächlich getroffene Elektroziele, ohne Überspringen; Gefrierbrand addiert die Einfrierchance, gibt den Eisbonus und bindet seine beiden festen DoT-Ticks an das tatsächliche Einfrieren. Bosse erhalten weder Einfrieren/Paralyse noch den daran gebundenen Gefrierbrand-DoT. Installation: tmp/target-passives-installed.json.

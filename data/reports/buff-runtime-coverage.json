@@ -1,7 +1,7 @@
 {
   "scope": "Caster-only common stat and skill-damage buffs; no group distribution.",
-  "supported": 52,
-  "total": 58,
+  "supported": 51,
+  "total": 55,
   "classesTested": 56,
   "skills": [
     {
@@ -185,20 +185,8 @@
       "reason": ""
     },
     {
-      "number": 168,
-      "name": "Widerliches Gebräu",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
-    },
-    {
       "number": 169,
       "name": "Innere Unruhe",
-      "status": "playable-on-caster",
-      "reason": ""
-    },
-    {
-      "number": 170,
-      "name": "Energie des Lebens",
       "status": "playable-on-caster",
       "reason": ""
     },
@@ -237,12 +225,6 @@
       "name": "Geist des Feuers",
       "status": "playable-on-caster",
       "reason": ""
-    },
-    {
-      "number": 179,
-      "name": "Dunkle Macht",
-      "status": "separate-mechanic-or-undefined",
-      "reason": "Aktivierungskosten, Castzeit oder Wirkung noch nicht vollständig definiert."
     },
     {
       "number": 183,

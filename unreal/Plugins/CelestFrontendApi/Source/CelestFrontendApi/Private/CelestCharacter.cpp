@@ -6,6 +6,7 @@
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
 #include "CelestArrowProjectile.h"
+#include "CelestArrowFacing.h"
 #include "CelestCombatRange.h"
 #include "CelestMagicFlight.h"
 #include "CelestAttackSpeed.h"
@@ -216,7 +217,18 @@ void ACelestCharacter::Tick(float Seconds)
     UpdateStealthVisibility();
     if(HasAuthority())TickDash();
     ApplyDeathState();
-    if(State->bDead)return;
+    if(State->bDead){bArrowFacingActive=false;return;}
+    if(bArrowFacingActive)
+    {
+        if(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())bArrowFacingActive=false;
+        else
+        {
+            FRotator Facing=GetActorRotation();
+            Facing.Yaw=CelestArrowFacing::Step(Facing.Yaw,ArrowFacingYaw,Seconds);
+            Facing.Pitch=Facing.Roll=0;SetActorRotation(Facing);
+            if(FMath::Abs(FMath::FindDeltaAngleDegrees(Facing.Yaw,ArrowFacingYaw))<.1)bArrowFacingActive=false;
+        }
+    }
     if(SelfBuffMontage&&(State->Health.Current<=0||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))
     {
         if(auto* Instance=GetMesh()->GetAnimInstance())Instance->Montage_Stop(.06f,SelfBuffMontage);
