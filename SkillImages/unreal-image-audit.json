@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-01T09:42:54.061833+00:00",
+  "checkedAt": "2026-11-01T09:53:19.911685+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-  "mappedIcons": 95,
-  "existingMappedAssets": 95,
+  "mappedIcons": 97,
+  "existingMappedAssets": 97,
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "selectedSourceHashesMatch": true,
   "installedAssetHashesMatch": true,
@@ -25,8 +25,8 @@
     {
       "category": "Buffs",
       "total": 15,
-      "selected": 9,
-      "missing": 6
+      "selected": 11,
+      "missing": 4
     },
     {
       "category": "Selbstbuffs",
@@ -348,6 +348,11 @@
       "sha256": "73130366ab64ed070c8f34b64667194cf26170b0faaad2acb0000cc24be64f4e"
     },
     {
+      "nr": 75,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_075.uasset",
+      "sha256": "969906bb4d0dcbb0ce90dc9448f8ad94bf8d020b004e7d6e282965a4742c59d0"
+    },
+    {
       "nr": 78,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_078.uasset",
       "sha256": "a5ca71217cc1d7c6accc7fc916860438adaf009ce3d4bbcc66c52006188caf11"
@@ -461,6 +466,11 @@
       "nr": 146,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_146.uasset",
       "sha256": "8bb4393d8f164785e46ce35abfaf10d44130e4b8e9dfcc3f0bcb72b9ab220eee"
+    },
+    {
+      "nr": 150,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_150.uasset",
+      "sha256": "f7fae9b2ddf6d661f06c4d6272a7567c947ebfd06305ff90f6585d633b4727c6"
     },
     {
       "nr": 157,

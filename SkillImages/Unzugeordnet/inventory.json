@@ -5489,12 +5489,78 @@
       "originalCandidateFile": "confirmed-197.png",
       "skillName": "Aurora-Segen",
       "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 169,
+      "file": "150-macht-des-begleiters__bild-169.png",
+      "folder": "Skills/150-macht-des-begleiters",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\31.10\\macht des Begleiters.png",
+      "sha256": "2810797a16c6500773417230a8cd280ccd4e3f0f33bb735cd05e23f7e9bd85de",
+      "sourceSha256": "2810797a16c6500773417230a8cd280ccd4e3f0f33bb735cd05e23f7e9bd85de",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 150,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt.",
+      "reviewDecision": "selected",
+      "originalCandidateFile": "confirmed-150.png",
+      "skillName": "Macht des Begleiters",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 170,
+      "file": "075-verstaerkung-des-koerpers__bild-170.png",
+      "folder": "Skills/075-verstaerkung-des-koerpers",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\31.10\\Verstärkung des Körpers.png",
+      "sha256": "ec21e4650f5ffba620be235032d50264c43c4105f93aabddf30500ebc12fdf04",
+      "sourceSha256": "ec21e4650f5ffba620be235032d50264c43c4105f93aabddf30500ebc12fdf04",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 75,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt.",
+      "reviewDecision": "selected",
+      "originalCandidateFile": "confirmed-075.png",
+      "skillName": "Verstärkung des Körpers",
+      "styleAssessment": "accepted"
     }
   ],
   "reviewNotes": [
     "User wants both images from the shield comparison retained for a future cleaner generated version. Spoken numbers 58/62 do not match the described pair; likely 52/58. None of 52,58,62 deleted."
   ],
-  "selectionStage": "95 confirmed selections installed and natively validated; references and unresolved candidates remain separate.",
+  "selectionStage": "97 confirmed selections installed and natively validated; references and unresolved candidates remain separate.",
   "stylePreference": "User prefers restrained, natural scenes. Effect magnitude should fit the action: small wound healing should look like closing a wound, not a grand spell. Avoid staged leaves and excessive glow.",
   "defenseBreakerVisualDirection": "Brecher der Deckung (19): physical defense being breached, e.g. opponent shield or guard. Brecher des Geistes (55): magical defense or magic shield breaking. No rock wall. These are icon concepts, not new gameplay mechanics.",
   "pendingDesignDiscussion": "User wants to discuss merging Beschwören and Zurückrufen later. Keep skills 136/137 unchanged; combined image 131 is a concept, not an implemented merge."

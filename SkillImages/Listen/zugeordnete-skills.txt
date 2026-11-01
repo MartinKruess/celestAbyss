@@ -1,8 +1,8 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:42:54.061833+00:00
+Prüfung: 2026-11-01T09:53:19.911685+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 95. Fehlend: 161.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Fehlend: 159.
 Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
@@ -46,6 +46,7 @@ Skillnr | Skill | Bildnr | Datei
 069 | Kugelblitz | 026 | SkillImages/Skills/069-kugelblitz/069-kugelblitz__bild-026.png
 070 | Kunai Todesstoß | 156 | SkillImages/Skills/070-kunai-todesstoss/070-kunai-todesstoss__bild-156.png
 072 | Lebenssauger | 134 | SkillImages/Skills/072-lebenssauger/072-lebenssauger__bild-134.png
+075 | Verstärkung des Körpers | 170 | SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png
 078 | Göttliche Heilung | 136 | SkillImages/Skills/078-goettliche-heilung/078-goettliche-heilung__bild-136.png
 079 | Mentale Erweiterung | 154 | SkillImages/Skills/079-mentale-erweiterung/079-mentale-erweiterung__bild-154.png
 080 | Beweglichkeit | 155 | SkillImages/Skills/080-beweglichkeit/080-beweglichkeit__bild-155.png
@@ -69,6 +70,7 @@ Skillnr | Skill | Bildnr | Datei
 138 | Zucht | 024 | SkillImages/Skills/138-zucht/138-zucht__bild-024.png
 144 | Rüstungstraining | 117 | SkillImages/Skills/144-ruestungstraining/144-ruestungstraining__bild-117.png
 146 | List des Schurken | 148 | SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png
+150 | Macht des Begleiters | 169 | SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png
 157 | Pfeil der Vorfahren | 125 | SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png
 161 | Energie der Wut | 160 | SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png
 166 | Alles im Fluss | 166 | SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png

@@ -935,6 +935,18 @@
       "skillNumber": 197,
       "candidateSkillNumbers": [],
       "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 169,
+      "category": "selected",
+      "skillNumber": 150,
+      "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+    },
+    {
+      "reviewNumber": 170,
+      "category": "selected",
+      "skillNumber": 75,
+      "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
     }
   ]
 }

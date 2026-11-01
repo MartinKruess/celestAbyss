@@ -1,21 +1,21 @@
 {
   "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
-  "checkedAt": "2026-11-01T09:42:54.061833+00:00",
+  "checkedAt": "2026-11-01T09:53:19.911685+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 95,
-    "missingSelectedImage": 161,
-    "coveragePercent": 37.11,
+    "selectedSkills": 97,
+    "missingSelectedImage": 159,
+    "coveragePercent": 37.89,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
-      "selected": 95,
+      "selected": 97,
       "alternative": 15,
       "unassigned": 22,
       "rework": 5,
       "provisional": 1
     },
-    "unrealMappedSkills": 95,
+    "unrealMappedSkills": 97,
     "gameImported": true,
     "legacyDraftSkillCount": 42,
     "categories": [
@@ -34,8 +34,8 @@
       {
         "category": "Buffs",
         "total": 15,
-        "selected": 9,
-        "missing": 6
+        "selected": 11,
+        "missing": 4
       },
       {
         "category": "Selbstbuffs",
@@ -1423,8 +1423,12 @@
         "Berserker",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 170,
+        "path": "SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png",
+        "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []
@@ -2864,8 +2868,12 @@
         "Archer",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 169,
+        "path": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
+        "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []

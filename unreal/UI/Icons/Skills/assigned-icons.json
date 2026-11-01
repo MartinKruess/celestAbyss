@@ -352,6 +352,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_072.T_Skill_072"
     },
     {
+      "number": 75,
+      "name": "Verstärkung des Körpers",
+      "reviewNumber": 170,
+      "source": "SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png",
+      "sha256": "ec21e4650f5ffba620be235032d50264c43c4105f93aabddf30500ebc12fdf04",
+      "assetName": "T_Skill_075",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_075.T_Skill_075"
+    },
+    {
       "number": 78,
       "name": "Göttliche Heilung",
       "reviewNumber": 136,
@@ -557,6 +566,15 @@
       "sha256": "8fb865ae37e0363e87bea95d0ec13f7afdbee3a2411edd6ca96ee059c899ab33",
       "assetName": "T_Skill_146",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_146.T_Skill_146"
+    },
+    {
+      "number": 150,
+      "name": "Macht des Begleiters",
+      "reviewNumber": 169,
+      "source": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
+      "sha256": "2810797a16c6500773417230a8cd280ccd4e3f0f33bb735cd05e23f7e9bd85de",
+      "assetName": "T_Skill_150",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_150.T_Skill_150"
     },
     {
       "number": 157,
