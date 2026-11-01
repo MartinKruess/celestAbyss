@@ -100,6 +100,11 @@ public:
     UFUNCTION(NetMulticast,Reliable) void MulticastSkillWindup(FVector Aim,float CastSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastShieldSkill(FVector Aim,uint8 Phase,float PlayRate);
     UFUNCTION(NetMulticast,Reliable) void MulticastArrowFacing(FVector Aim);
+    // Observer-facing weapon/upper-body state only; no execution data.
+    UPROPERTY(Replicated) uint8 BowPresentation=0; // idle, ready, prepare, fight
+    UFUNCTION(Server,Reliable) void ServerSetBowReady(bool Selected);
+    bool bBowTargetSelected=false;
+    double BowReadyUntil=0,BowShotUntil=0,BowObservedHealth=-1;
     // Local turn target comes from the existing multicast; no additional replicated data.
     bool bArrowFacingActive=false;
     double ArrowFacingYaw=0;

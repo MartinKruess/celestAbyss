@@ -6,6 +6,10 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "CelestCharacter.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimationPoseData.h"
+#include "UObject/StrongObjectPtr.h"
 
 namespace CelestBreathing
 {
@@ -89,21 +93,33 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     FAnimNode_LinkedInputPose* Input=nullptr;
     double Clock=0;
     float Amount=0, ActivityAlpha=1;
+    uint8 BowState=0;
+    float BowDelta=0,BowWeight=0;
+    TStrongObjectPtr<UAnimSequence> BowPoses[3];
+    TArray<FQuat> BowRotations;
 
     virtual void PreUpdate(UAnimInstance* Instance,float DeltaSeconds) override
     {
         FAnimInstanceProxy::PreUpdate(Instance,DeltaSeconds);
         Input=Instance->GetLinkedInputPoseNode();
         Clock+=FMath::Max(0.f,DeltaSeconds);
+        BowDelta=FMath::Max(0.f,DeltaSeconds);BowState=0;
         float Remaining=1, Effort=0;
         // Snapshot UObject/montage data on the game thread. Evaluation uses only values.
         if(const auto* Component=Instance->GetSkelMeshComponent())
         {
+            if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))BowState=C->BowPresentation;
+            if(BowState>0&&!BowPoses[0].IsValid())
+            {
+                const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowReady_Draft"),TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowPrepare_Draft"),TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowFight_Draft")};
+                for(int32 I=0;I<3;++I)BowPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
+            }
             if(const auto* Main=Component->GetAnimInstance())
             {
                 for(const auto* Montage:Main->MontageInstances)
                 {
                     if(!Montage || !Montage->Montage || Montage->GetWeight()<=0) continue;
+                    BowState=0; // Authored skill/roll montages retain their complete movement.
                     for(const auto& Track:Montage->Montage->SlotAnimTracks)
                     {
                         const auto* Segment=Track.AnimTrack.GetSegmentAtTime(Montage->GetPosition());
@@ -132,11 +148,31 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             ActivityAlpha=FMath::FInterpTo(ActivityAlpha,Moving?0.f:1.f,DeltaSeconds,8.f);
         }
         Amount=(Remaining*CelestBreathing::QuietAmount(Clock)+Effort)*ActivityAlpha;
+        BowWeight=FMath::FInterpTo(BowWeight,BowState>0?1.f:0.f,DeltaSeconds,12.f);
     }
     virtual bool Evaluate(FPoseContext& Output) override
     {
         if(!Input) return false;
         Input->Evaluate_AnyThread(Output);
+        const int32 State=FMath::Clamp(int32(BowState),1,3)-1;
+        if(BowWeight>.001&&BowPoses[State].IsValid())
+        {
+            FPoseContext Bow(Output);Bow.ResetToRefPose();FAnimationPoseData Data(Bow);
+            BowPoses[State]->GetAnimationPose(Data,FAnimExtractContext(0.,false));
+            if(BowRotations.Num()!=Output.Pose.GetNumBones())BowRotations.Init(FQuat::Identity,Output.Pose.GetNumBones());
+            const auto& Bones=Output.Pose.GetBoneContainer();
+            for(int32 I=0;I<Output.Pose.GetNumBones();++I)
+            {
+                const FCompactPoseBoneIndex Index(I);
+                const FString Name=Bones.GetReferenceSkeleton().GetBoneName(Bones.GetBoneIndicesArray()[I]).ToString();
+                if(!(Name.StartsWith(TEXT("upperarm_"))||Name.StartsWith(TEXT("lowerarm_"))||Name.StartsWith(TEXT("hand_"))||Name.StartsWith(TEXT("clavicle_"))||Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"))))continue;
+                const FQuat Target=FQuat::Slerp(Output.Pose[Index].GetRotation(),Bow.Pose[Index].GetRotation(),BowWeight).GetNormalized();
+                if(BowRotations[I]==FQuat::Identity)BowRotations[I]=Output.Pose[Index].GetRotation();
+                BowRotations[I]=FQuat::Slerp(BowRotations[I],Target,1.-FMath::Exp(-12.*BowDelta)).GetNormalized();
+                Output.Pose[Index].SetRotation(BowRotations[I]);
+            }
+        }
+        else BowRotations.Reset();
         CelestBreathing::Apply(Output.Pose,Amount);
         return true;
     }

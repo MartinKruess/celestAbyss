@@ -26,11 +26,17 @@ bool FCelestPrototypeBowTest::RunTest(const FString&)
     PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->bCharacterLoaded=true;S->Character.ClassKey=TEXT("hunter");S->Health=CelestStats::ClampVital(100,100);
     auto* Quinn=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
     TestNotNull(TEXT("Existing character mesh available"),Quinn);C->GetMesh()->SetSkeletalMeshAsset(Quinn);
-    C->Tick(1.f/60.f);TArray<AActor*> Attached;C->GetAttachedActors(Attached);
+    C->ServerSetBowReady_Implementation(true);C->Tick(1.f/60.f);TArray<AActor*> Attached;C->GetAttachedActors(Attached);
     auto* Held=Attached.FindByPredicate([](const auto* A){return A->ActorHasTag(TEXT("HunterTestBow"));});
     TestTrue(TEXT("Hunter receives the test bow"),Held!=nullptr);
     if(Held)TestEqual(TEXT("Bow follows the left hand"),(*Held)->GetRootComponent()->GetAttachSocketName(),FName(TEXT("hand_l")));
     C->Tick(1.f/60.f);Attached.Reset();C->GetAttachedActors(Attached);TestEqual(TEXT("No duplicate bow on later ticks"),Attached.Num(),1);
+    C->ServerSetBowReady_Implementation(false);W->TimeSeconds=10;C->Tick(1.f/60.f);
+    TestEqual(TEXT("Bow returns to idle after five seconds"),C->BowPresentation,uint8(0));
+    Attached.Reset();C->GetAttachedActors(Attached);
+    if(!Attached.IsEmpty())TestEqual(TEXT("Idle bow docks on its back anchor"),Attached[0]->GetRootComponent()->GetAttachParent()->GetFName(),FName(TEXT("Bow_BackAnchor")));
+    const double BeforeHealth=S->Health.Current;S->Health.Current-=1;C->Tick(1.f/60.f);
+    TestEqual(TEXT("Taking damage draws the bow to ready"),C->BowPresentation,uint8(1));S->Health.Current=BeforeHealth;
     S->Character.ClassKey=TEXT("ritualist");C->Tick(1.f/60.f);Attached.Reset();C->GetAttachedActors(Attached);TestEqual(TEXT("Other classes do not receive a bow"),Attached.Num(),0);
     W->DestroyWorld(false);return true;
 }

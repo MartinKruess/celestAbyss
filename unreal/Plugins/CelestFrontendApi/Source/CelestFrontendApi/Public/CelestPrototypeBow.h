@@ -15,6 +15,7 @@ public:
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Bow",meta=(ClampMin="0",ClampMax="1")) float DrawAmount=0;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Bow") FLinearColor StringTint=FLinearColor(.025,.018,.012);
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Bow",meta=(ClampMin="0",ClampMax="20")) float StringGlow=0;
+    FTransform HandDock=FTransform::Identity;
     UFUNCTION(BlueprintCallable,Category="Bow") void SetDrawAmount(float Amount);
     UFUNCTION(BlueprintCallable,Category="Bow") void SetStringAppearance(FLinearColor Tint,float Glow);
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Bow|Anchors") TObjectPtr<USceneComponent> GripLeft;

@@ -16,6 +16,12 @@ void ACelestCharacter::MulticastArrowFacing_Implementation(FVector Aim)
     const FVector Direction=Aim-GetActorLocation();
     if(Direction.ContainsNaN()||Direction.IsNearlyZero()||Direction.SizeSquared2D()<1.)return;
     ArrowFacingYaw=Direction.Rotation().Yaw;bArrowFacingActive=true;
+    if(HasAuthority())BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;
+}
+void ACelestCharacter::ServerSetBowReady_Implementation(bool Selected)
+{
+    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&S->bCharacterLoaded&&S->Character.ClassKey==TEXT("hunter"))
+    {if(bBowTargetSelected!=Selected||Selected)BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;bBowTargetSelected=Selected;}
 }
 void ACelestCharacter::MulticastArrowCharge_Implementation(uint8 Style,bool bStart)
 {
@@ -34,7 +40,8 @@ ACelestArrowProjectile* ACelestCharacter::SpawnArrow(ACelestCreature* Target,dou
     const FVector Origin=GetActorLocation()+FVector(0,0,25)+Forward*45;
     FActorSpawnParameters P;P.Owner=this;P.Instigator=this;P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     auto* Arrow=GetWorld()->SpawnActor<ACelestArrowProjectile>(Origin,(Target->GetActorLocation()-Origin).Rotation(),P);
-    if(Arrow){ArrowShotSequence=(ArrowShotSequence+1)%1000000;Arrow->Launch(Target,Damage,ArrowShotSequence,bFire,Style);}
+    if(Arrow){ArrowShotSequence=(ArrowShotSequence+1)%1000000;Arrow->Launch(Target,Damage,ArrowShotSequence,bFire,Style);
+        BowShotUntil=GetWorld()->GetTimeSeconds()+.25;BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;BowPresentation=3;ForceNetUpdate();}
     return Arrow;
 }
 bool ACelestCharacter::TryArrowAutoAttack(ACelestCreature* Target,bool bSilent)

@@ -478,6 +478,7 @@ void ACelestPlayerController::SetTrainingTarget(ACelestCreature* Selected)
     if(TrainingTarget.IsValid()) TrainingTarget->SetSelected(false);
     if(TrainingTarget.Get()!=Selected)if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->ServerUpdateAutoAttackTarget(Selected);
     TrainingTarget=Selected;
+    if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->ServerSetBowReady(Selected&&!Selected->bDead);
     if(Selected) Selected->SetSelected(true);
     if(TargetHUD) TargetHUD->BindTarget(Selected);
     UE_LOG(LogTemp,Display,TEXT("[CelestTarget] selected=%d"),Selected?Selected->TargetNumber:0);

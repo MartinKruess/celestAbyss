@@ -44,9 +44,28 @@ namespace
             {
                 Bow->Tags.Add(TEXT("HunterTestBow"));
                 Bow->AttachToComponent(Mesh,FAttachmentTransformRules::KeepWorldTransform,TEXT("hand_l"));
+                Bow->HandDock=Bow->GetRootComponent()->GetRelativeTransform();
             }
         }
-        if(Bow)Bow->SetActorHiddenInGame(!Mesh->IsVisible());
+        if(Bow)
+        {
+            auto Anchor=[&](const TCHAR* Name,FVector Offset,FRotator Rotation)
+            {
+                for(auto* Component:Character->GetComponents())if(Component&&Component->GetFName()==FName(Name))return Cast<USceneComponent>(Component);
+                auto* Component=NewObject<USceneComponent>(Character,FName(Name));Character->AddInstanceComponent(Component);Component->RegisterComponent();
+                Component->SetWorldLocationAndRotation(Character->GetActorLocation()+Character->GetActorQuat().RotateVector(Offset),Character->GetActorRotation()+Rotation);
+                Component->AttachToComponent(Mesh,FAttachmentTransformRules::KeepWorldTransform,TEXT("spine_03"));return Component;
+            };
+            auto* Back=Anchor(TEXT("Bow_BackAnchor"),FVector(-24,0,40),FRotator(0,0,25));
+            Anchor(TEXT("Quiver_BackAnchor"),FVector(-26,12,48),FRotator(0,0,-15));
+            const bool Stowed=Character->BowPresentation==0;
+            USceneComponent* Parent=Stowed?Back:Mesh;const FName Socket=Stowed?NAME_None:FName(TEXT("hand_l"));
+            if(Bow->GetRootComponent()->GetAttachParent()!=Parent||Bow->GetRootComponent()->GetAttachSocketName()!=Socket)
+            {Bow->AttachToComponent(Parent,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);Bow->SetActorRelativeTransform(Stowed?FTransform::Identity:Bow->HandDock);}
+            const float Draw=Character->BowPresentation==3?1.f:0.f;
+            if(!FMath::IsNearlyEqual(Bow->DrawAmount,Draw))Bow->SetDrawAmount(Draw);
+            Bow->SetActorHiddenInGame(!Mesh->IsVisible());
+        }
     }
 }
 
@@ -228,7 +247,7 @@ void ACelestCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestCharacter,bWantsToRun);
   DOREPLIFETIME_CONDITION(ACelestCharacter,bCombatActionActive,COND_OwnerOnly);
   DOREPLIFETIME_CONDITION(ACelestCharacter,bAutoAttackActive,COND_OwnerOnly);
-  DOREPLIFETIME_CONDITION(ACelestCharacter,CastingSkill,COND_OwnerOnly); }
+  DOREPLIFETIME_CONDITION(ACelestCharacter,CastingSkill,COND_OwnerOnly); DOREPLIFETIME(ACelestCharacter,BowPresentation); }
 void ACelestCharacter::SetRunning(bool Requested)
 {
     if(!IsLocallyControlled()) return;
@@ -245,6 +264,19 @@ void ACelestCharacter::Tick(float Seconds)
     Super::Tick(Seconds);
     EnforceDebuffControls();
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
+    if(HasAuthority())
+    {
+        uint8 Next=0;const double Now=GetWorld()->GetTimeSeconds();
+        if(State->Character.ClassKey==TEXT("hunter")&&!State->bDead&&State->Health.Current>0)
+        {
+            if(BowObservedHealth>=0&&State->Health.Current<BowObservedHealth)BowReadyUntil=Now+5.;
+            const bool Busy=AutoAttack.bEnabled||CastingSkill!=0||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
+            if(Busy)BowReadyUntil=Now+5.;
+            Next=Now<BowShotUntil?3:Busy?2:(bBowTargetSelected||Now<BowReadyUntil)?1:0;
+        }
+        BowObservedHealth=State->Health.Current;
+        if(BowPresentation!=Next){BowPresentation=Next;ForceNetUpdate();}
+    }
     UpdateStealthVisibility();
     UpdateHunterTestBow(this,State);
     if(HasAuthority())TickDash();
