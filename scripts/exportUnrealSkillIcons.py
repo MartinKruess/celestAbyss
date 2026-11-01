@@ -31,6 +31,7 @@ for decision in registry['reviewedDecisions']:
     if decision['category']=='selected':continue
     record=records[decision['reviewNumber']]
     key=record['sha256'].lower()
+    if registry['images'].get(key,{}).get('excludedFromUnreal'):continue
     if key in selected_hashes:continue
     reference_sources.setdefault(key,dict(source=(Path('SkillImages')/record.get('folder','Unzugeordnet')/record['file']).as_posix(),
           number=decision.get('skillNumber') or 0,category=decision['category'],reviewNumber=decision['reviewNumber']))
@@ -38,6 +39,9 @@ for number,skill in registry['skills'].items():
     for source in skill['legacyImages']:
         key=hashlib.sha256((root/source).read_bytes()).hexdigest()
         if key not in selected_hashes:reference_sources.setdefault(key,dict(source=source,number=int(number),category='legacy',reviewNumber=0))
+for key,reason in registry.get('reserveImages',{}).items():
+    if key in selected_hashes or registry['images'][key].get('excludedFromUnreal'):continue
+    reference_sources.setdefault(key,dict(source=registry['images'][key]['path'],number=0,category='legacy' if registry['images'][key].get('legacyReserve') else 'reserve',reviewNumber=0))
 for key,entry in sorted(reference_sources.items()):
     suffix='_Old' if entry['category']=='legacy' else '_V'
     name=f'T_SkillRef_{entry["number"]:03d}_{key[:12]}{suffix}'

@@ -9,9 +9,7 @@
   "skills": {
     "1": {
       "selectedImageId": "2e606ea6c41eaf2567c59a050a5f8abfffc5b55dd37e37c1295e3f39d66f3e98",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "2": {
@@ -41,9 +39,7 @@
     },
     "7": {
       "selectedImageId": "b360e1f0b3e167027e9626055f4bdaf784b9ed7e2d7fbcdcb5e80b2d3978f775",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "8": {
@@ -91,9 +87,7 @@
     },
     "16": {
       "selectedImageId": "3ac635dbe76071379be97126dd2d660f3501c055b189fd121cd284c5736f4438",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "17": {
@@ -103,9 +97,7 @@
     },
     "18": {
       "selectedImageId": "a56535ba0de227b81a9f28c8b8a53496a50eba4a0eb5d5a2c61c736d74b3e6c1",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "19": {
@@ -119,15 +111,14 @@
       "explicitlyMissing": false
     },
     "21": {
-      "selectedImageId": null,
+      "selectedImageId": "ea0af50d4e8ca42c215e247e71dcfa93ba2c086f9e7d641175ca7ade16ad5607",
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": false
     },
     "22": {
       "selectedImageId": "9cda0055ad0d6e88ac7de307d2e2a9f9e54e263cb2767a7c814dc377f4998bc7",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "23": {
@@ -147,9 +138,7 @@
     },
     "26": {
       "selectedImageId": "0cc85c84a8c4d2f6fc46d50eb750d5f2cdec19e2e9434064e1806e932df1c012",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "27": {
@@ -174,9 +163,7 @@
     },
     "31": {
       "selectedImageId": "956f7ac2bb8a6faf7d7229bc787dd396313116919f171b07258975579e412a96",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "32": {
@@ -210,18 +197,16 @@
       "explicitlyMissing": false
     },
     "38": {
-      "selectedImageId": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
-      ],
-      "explicitlyMissing": false
+      "selectedImageId": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
+      "legacyImages": [],
+      "explicitlyMissing": false,
+      "needsVisualUpdate": false
     },
     "39": {
-      "selectedImageId": "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
-      ],
-      "explicitlyMissing": false
+      "selectedImageId": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
+      "legacyImages": [],
+      "explicitlyMissing": false,
+      "needsVisualUpdate": false
     },
     "40": {
       "selectedImageId": "229fa16a2a7474012f1d3877ba521d223a25d70e5a5b17c59997e504a2ccbd56",
@@ -256,9 +241,7 @@
     },
     "45": {
       "selectedImageId": "3295c6c87d40df7f3d01858c3b7433789f2b7d877c23d17103ff843dec362b3b",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "46": {
@@ -277,11 +260,10 @@
       "explicitlyMissing": false
     },
     "49": {
-      "selectedImageId": "4c7f17ce6514ab6a147eddfd1d21d5647c72e1ce56a86e0418853710dc37bfc1",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
-      ],
-      "explicitlyMissing": false
+      "selectedImageId": "4c26bbe2e6b7f768d272786871eedd0175e570a43dbdd2a6988cc14b110fd30f",
+      "legacyImages": [],
+      "explicitlyMissing": false,
+      "needsVisualUpdate": false
     },
     "50": {
       "selectedImageId": null,
@@ -389,9 +371,7 @@
     },
     "69": {
       "selectedImageId": "b52bc2d6f37cacaa32076369de025fb2a1a04bdaf84e9c8b83db67bb5d4769e6",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "70": {
@@ -480,9 +460,10 @@
       "explicitlyMissing": false
     },
     "87": {
-      "selectedImageId": null,
+      "selectedImageId": "b1587930a5879d76719c7eb02ec38c019f4a4776e165eae61dc264d34746eefb",
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": false
     },
     "88": {
       "selectedImageId": "482dfa0ab61591c64ad00c7071432c60fa147a84186abbb2d95ab73b7a6c74df",
@@ -511,9 +492,7 @@
     },
     "93": {
       "selectedImageId": "c6b0d0fb941ddc4840165a401bd25b65de29614d5403b2a79554573ca036eca5",
-      "legacyImages": [
-        "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
-      ],
+      "legacyImages": [],
       "explicitlyMissing": false
     },
     "94": {
@@ -1713,7 +1692,9 @@
       "path": "SkillImages/Unzugeordnet/set6-ersatz__06.png",
       "locations": [
         "SkillImages/Unzugeordnet/set6-ersatz__06.png"
-      ]
+      ],
+      "excludedFromUnreal": true,
+      "exclusionReason": "Nutzer verlangt Kandidat 069 vollständig aus Unreal; Original bleibt entsprechend abschließender Vorgabe erhalten."
     },
     "7cec44b3a5edea0d40a18699da4dfd044f97b7079c90bca5d8a9dd464617fcfb": {
       "path": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-070.png",
@@ -2412,13 +2393,15 @@
       "path": "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "8af507a154cae4fe22f5e103b26f307a6a58aee9353573875cb4e9320c0a2ee5": {
       "path": "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/beben-015.png",
@@ -2431,43 +2414,50 @@
       "path": "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "e4a097b94833027758a740467a318b4000ed3fa246fd9603c7ef41dd071ea542": {
       "path": "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "3ce0d2375b862e8e71f30ee4f65b804f6efdf36653eee06c8fcb5a25d630cc23": {
       "path": "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "fcf1708a7782cac4f0fe66ccb3292f2f6c032ccf13a92786d7b9776826f0c7cf": {
       "path": "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "445824c770c95ce646a39ec898003a584d17dd7a07292624f5a7545cabdbff3a": {
       "path": "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "8d199dd1290c403fab4d4bcf96be68e1f198442af458ac723813bc615f9f834e": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "26b152ba0f9a4b5bb46f1aa510dd538f3d417a1f55b1cc830a208d6fbb6c2ca4": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "9f4c031ff302da2ba022d19e2e83534232314429695ba2f7e1862287443d3cb3": {
       "path": "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png",
@@ -2487,13 +2477,15 @@
       "path": "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "8cf90635fe3b0d3e8d423e86075c6a97463507689172b50fc8e07838120ab4ec": {
       "path": "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "99ff9800b1f19db6d85587d85cd02df09d85caa8f1d018ac03cc3ddd2ca77d8d": {
       "path": "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png",
@@ -2520,13 +2512,15 @@
       "path": "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "b294fa9022159ca6776467a3847584c86645a0322b860b72f77fea4723d38efd": {
       "path": "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png",
       "locations": [
         "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
-      ]
+      ],
+      "legacyReserve": true
     },
     "66e1770eace9bd69d78a0219f781b26f98e0bf4545c986a339dbb1ee767a7ab2": {
       "path": "unreal/UI/Icons/Skills/SpellSet08/schwerttraining-102.png",
@@ -3120,9 +3114,10 @@
     },
     {
       "reviewNumber": 4,
-      "category": "alternative",
-      "skillNumber": 52,
-      "reason": "New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 5,
@@ -3144,9 +3139,10 @@
     },
     {
       "reviewNumber": 9,
-      "category": "selected",
-      "skillNumber": 39,
-      "reason": "User proposed 009 as Erdbrecher. Character impact breaks the ground; new ground-only image assigned separately to Erdbeben."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 10,
@@ -3158,7 +3154,6 @@
       "reviewNumber": 11,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        14,
         21,
         191
       ],
@@ -3250,14 +3245,11 @@
     },
     {
       "reviewNumber": 33,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        87,
-        109,
-        126
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "rework",
-      "reason": "Kreisförmiger Nahkampfangriff passt zu mehreren Skills; zu viel Staub und Energieringe."
+      "reason": "Nutzer wählt Kandidat 033 für Rotier Schlag 087.",
+      "skillNumber": 87
     },
     {
       "reviewNumber": 34,
@@ -3270,16 +3262,15 @@
     },
     {
       "reviewNumber": 35,
-      "category": "alternative",
-      "skillNumber": 29,
-      "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 36,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        11,
-        39,
         192
       ],
       "styleAssessment": "style_review",
@@ -3364,9 +3355,10 @@
     },
     {
       "reviewNumber": 48,
-      "category": "selected",
-      "skillNumber": 49,
-      "reason": "User explicitly selected 048 as Feuerball. Multiple-meteor image is 031, not 048."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 49,
@@ -3376,9 +3368,10 @@
     },
     {
       "reviewNumber": 50,
-      "category": "alternative",
-      "skillNumber": 57,
-      "reason": "New Gezielter Blitz image selected; retain old ground-strike image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 51,
@@ -3399,14 +3392,11 @@
     },
     {
       "reviewNumber": 57,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        14,
-        21,
-        126
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Geduckte Bewegung mit Dolchen; Ausweichrolle, Dash oder Klingenangriff offen."
+      "reason": "Nutzer wählt Kandidat 057 ausdrücklich für Dash 021.",
+      "skillNumber": 21
     },
     {
       "reviewNumber": 58,
@@ -3434,15 +3424,15 @@
     },
     {
       "reviewNumber": 62,
-      "category": "alternative",
-      "skillNumber": 31,
-      "reason": "New clean electric-field dome selected; retain previous lightning-field variant as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 63,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        14,
         21
       ],
       "styleAssessment": "compatible",
@@ -3450,9 +3440,10 @@
     },
     {
       "reviewNumber": 64,
-      "category": "alternative",
-      "skillNumber": 14,
-      "reason": "Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 66,
@@ -3462,20 +3453,18 @@
     },
     {
       "reviewNumber": 69,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        29,
-        46,
-        239
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Mehrere Eisspitzen: einzelne Eislanze, Ewiges Eis oder Frostschauer offen; Nutzer möchte Stilbewertung besprechen."
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 70,
-      "category": "alternative",
-      "skillNumber": 14,
-      "reason": "Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 74,
@@ -3487,18 +3476,18 @@
       "reviewNumber": 75,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        46,
-        68,
-        218
+        218,
+        240
       ],
       "styleAssessment": "style_review",
-      "reason": "Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig."
+      "reason": "Nutzer schlägt das Eiskreuz für Permafrost 240 vor; noch keine endgültige Auswahl. Aus Ewiges Eis und kristallisierter Wassersphäre entfernt."
     },
     {
       "reviewNumber": 76,
-      "category": "alternative",
-      "skillNumber": 90,
-      "reason": "New Schattendolch image selected; retain earlier provisional image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 77,
@@ -3550,9 +3539,10 @@
     },
     {
       "reviewNumber": 88,
-      "category": "rework",
+      "category": "selected",
       "skillNumber": 49,
-      "reason": "Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen."
+      "reason": "Vom Nutzer delegierter Stilentscheid: Bild 088 zeigt eine klar lesbare zusammenhängende Feuerkugel, weniger zerklüftet als 048. Keine Figur erforderlich.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 89,
@@ -3625,9 +3615,10 @@
     },
     {
       "reviewNumber": 102,
-      "category": "alternative",
+      "category": "selected",
       "skillNumber": 38,
-      "reason": "Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected."
+      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 103,
@@ -3650,8 +3641,9 @@
     {
       "reviewNumber": 106,
       "category": "selected",
-      "skillNumber": 38,
-      "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+      "skillNumber": 39,
+      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisheriges Erdbeben-Bild 106 wird Erdbrecher 039; Beben 015 bleibt separat zu prüfen.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 107,
@@ -3724,7 +3716,6 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         201,
-        93,
         102
       ],
       "styleAssessment": "compatible",
@@ -4320,14 +4311,14 @@
         "method": "Original single image copied unchanged",
         "sha256": "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370",
         "status": "unassigned",
-        "skillNumber": 52,
+        "skillNumber": null,
         "reviewNumber": 4,
-        "reviewDecision": "alternative",
+        "reviewDecision": "reserve",
         "reviewNote": "User selected this variant; not a final skill assignment",
         "originalCandidateFile": "Celest_Abyss_052_Glueck_des_Narrens__01.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "assignmentReason": "New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative.",
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Glück des Narrens",
         "styleAssessment": "review-or-rework"
@@ -4480,15 +4471,15 @@
         ],
         "method": "Original single image copied unchanged",
         "sha256": "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50",
-        "status": "selected",
-        "skillNumber": 39,
+        "status": "unassigned",
+        "skillNumber": null,
         "reviewNumber": 9,
-        "reviewDecision": "selected",
+        "reviewDecision": "reserve",
         "reviewNote": "User selected 009 over 001; style refinement may still be needed",
         "originalCandidateFile": "ChatGPT-Bild 28. Okt. 2026, 10_36_25-2__01.png",
         "folder": "Skills/039-erdbrecher",
-        "classification": "selected",
-        "assignmentReason": "User proposed 009 as Erdbrecher. Character impact breaks the ground; new ground-only image assigned separately to Erdbeben.",
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "styleAssessment": "accepted",
         "skillName": "Erdbrecher"
@@ -4556,7 +4547,6 @@
         "reviewDecision": "unassigned",
         "assignmentReason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.",
         "candidateSkillNumbers": [
-          14,
           21,
           191
         ],
@@ -5256,20 +5246,17 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "b1587930a5879d76719c7eb02ec38c019f4a4776e165eae61dc264d34746eefb",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 87,
         "reviewNumber": 33,
         "originalCandidateFile": "set10__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "reviewDecision": "unassigned",
-        "assignmentReason": "Kreisförmiger Nahkampfangriff passt zu mehreren Skills; zu viel Staub und Energieringe.",
-        "candidateSkillNumbers": [
-          87,
-          109,
-          126
-        ],
-        "styleAssessment": "rework"
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Nutzer wählt Kandidat 033 für Rotier Schlag 087.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "rework",
+        "skillName": "Rotier Schlag"
       },
       {
         "file": "set2__01.png",
@@ -5327,14 +5314,14 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "e55fac84bdcaae6c823df7dc51e547ed690eb3cb894614c247c7e4fd4c35a084",
         "status": "unassigned",
-        "skillNumber": 29,
+        "skillNumber": null,
         "reviewNumber": 35,
-        "reviewDecision": "alternative",
+        "reviewDecision": "reserve",
         "reviewNote": "Retain; user likes clean ice lance motif; discuss style assessment",
         "originalCandidateFile": "set2__02.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "assignmentReason": "New replacement selected; old image retained only as an alternative, not deleted.",
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Eislanze",
         "styleAssessment": "review-or-rework"
@@ -5369,8 +5356,6 @@
         "reviewDecision": "unassigned",
         "assignmentReason": "Steinfaust/Arm: aufgeladener Treffer, Erdbrecher oder Macht des Felsens nicht eindeutig.",
         "candidateSkillNumbers": [
-          11,
-          39,
           192
         ],
         "styleAssessment": "style_review"
@@ -5771,14 +5756,14 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "4c7f17ce6514ab6a147eddfd1d21d5647c72e1ce56a86e0418853710dc37bfc1",
-        "status": "selected",
-        "skillNumber": 49,
+        "status": "unassigned",
+        "skillNumber": null,
         "reviewNumber": 48,
         "originalCandidateFile": "set4__03.png",
         "folder": "Skills/049-feuerball",
-        "classification": "selected",
-        "reviewDecision": "selected",
-        "assignmentReason": "User explicitly selected 048 as Feuerball. Multiple-meteor image is 031, not 048.",
+        "classification": "reserve",
+        "reviewDecision": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Feuerball",
         "styleAssessment": "accepted"
@@ -5838,14 +5823,14 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "e86dcc8b7a51c2d9f224290800609c707ce436d1db2a2763dfbdf9fb194a4dea",
         "status": "unassigned",
-        "skillNumber": 57,
+        "skillNumber": null,
         "reviewNumber": 50,
-        "reviewDecision": "alternative",
+        "reviewDecision": "reserve",
         "reviewNote": "Retain; compare with 91 for targeted lightning",
         "originalCandidateFile": "set4__05.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "assignmentReason": "New Gezielter Blitz image selected; retain old ground-strike image as alternative.",
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Gezielter Blitz",
         "styleAssessment": "review-or-rework"
@@ -6048,20 +6033,17 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "ea0af50d4e8ca42c215e247e71dcfa93ba2c086f9e7d641175ca7ade16ad5607",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 21,
         "reviewNumber": 57,
         "originalCandidateFile": "set5-ersatz__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "reviewDecision": "unassigned",
-        "assignmentReason": "Geduckte Bewegung mit Dolchen; Ausweichrolle, Dash oder Klingenangriff offen.",
-        "candidateSkillNumbers": [
-          14,
-          21,
-          126
-        ],
-        "styleAssessment": "compatible"
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Nutzer wählt Kandidat 057 ausdrücklich für Dash 021.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "compatible",
+        "skillName": "Dash"
       },
       {
         "file": "171-aktive-deckung__bild-058.png",
@@ -6217,14 +6199,14 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "1ba40ae6dca7794299b1ecce2b7d04fe7808eb88c888d1d4b79bd088a123eb6a",
         "status": "unassigned",
-        "skillNumber": 31,
+        "skillNumber": null,
         "reviewNumber": 62,
-        "reviewDecision": "alternative",
+        "reviewDecision": "reserve",
         "reviewNote": "Retain preferred electric-field variant; discuss style",
         "originalCandidateFile": "set5__05.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "assignmentReason": "New clean electric-field dome selected; retain previous lightning-field variant as alternative.",
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Elektrisches Feld",
         "styleAssessment": "review-or-rework"
@@ -6259,7 +6241,6 @@
         "reviewDecision": "unassigned",
         "assignmentReason": "Niedrige Bewegung mit Bodenkontakt; Rolle oder Dash nicht eindeutig.",
         "candidateSkillNumbers": [
-          14,
           21
         ],
         "styleAssessment": "compatible"
@@ -6286,13 +6267,13 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "504b92af91ae26657df2a565c4c106d954578337fccfd9a6e558d663e3768a0d",
         "status": "unassigned",
-        "skillNumber": 14,
+        "skillNumber": null,
         "reviewNumber": 64,
         "originalCandidateFile": "set6-ersatz__01.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "reviewDecision": "alternative",
-        "assignmentReason": "Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante.",
+        "classification": "reserve",
+        "reviewDecision": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Ausweichrolle",
         "styleAssessment": "review-or-rework"
@@ -6436,17 +6417,13 @@
         "status": "unassigned",
         "skillNumber": null,
         "reviewNumber": 69,
-        "reviewDecision": "unassigned",
+        "reviewDecision": "reserve",
         "reviewNote": "Retain; discuss why style was questioned",
         "originalCandidateFile": "set6-ersatz__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "assignmentReason": "Mehrere Eisspitzen: einzelne Eislanze, Ewiges Eis oder Frostschauer offen; Nutzer möchte Stilbewertung besprechen.",
-        "candidateSkillNumbers": [
-          29,
-          46,
-          239
-        ],
+        "classification": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+        "candidateSkillNumbers": [],
         "styleAssessment": "style_review"
       },
       {
@@ -6471,13 +6448,13 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "7cec44b3a5edea0d40a18699da4dfd044f97b7079c90bca5d8a9dd464617fcfb",
         "status": "unassigned",
-        "skillNumber": 14,
+        "skillNumber": null,
         "reviewNumber": 70,
         "originalCandidateFile": "set6__01.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "reviewDecision": "alternative",
-        "assignmentReason": "Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen.",
+        "classification": "reserve",
+        "reviewDecision": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "skillName": "Ausweichrolle",
         "styleAssessment": "review-or-rework"
@@ -6629,9 +6606,8 @@
         "classification": "unassigned",
         "assignmentReason": "Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig.",
         "candidateSkillNumbers": [
-          46,
-          68,
-          218
+          218,
+          240
         ],
         "styleAssessment": "style_review"
       },
@@ -6657,13 +6633,13 @@
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "16d65aca8f8746b45261a674842b984604f46c0434b1fb6870952c4b634daf76",
         "status": "unassigned",
-        "skillNumber": 90,
+        "skillNumber": null,
         "reviewNumber": 76,
         "originalCandidateFile": "set7__01.png",
         "folder": "Unzugeordnet",
-        "classification": "alternative",
-        "reviewDecision": "alternative",
-        "assignmentReason": "New Schattendolch image selected; retain earlier provisional image as alternative.",
+        "classification": "reserve",
+        "reviewDecision": "reserve",
+        "assignmentReason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
         "candidateSkillNumbers": [],
         "styleAssessment": "review-or-rework",
         "skillName": "Schattendolch"
@@ -7039,14 +7015,14 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "4c26bbe2e6b7f768d272786871eedd0175e570a43dbdd2a6988cc14b110fd30f",
-        "status": "unassigned",
+        "status": "selected",
         "skillNumber": 49,
         "reviewNumber": 88,
         "originalCandidateFile": "set9__01.png",
         "folder": "Unzugeordnet",
-        "classification": "rework",
-        "reviewDecision": "rework",
-        "assignmentReason": "Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen.",
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Vom Nutzer delegierter Stilentscheid: Bild 088 zeigt eine klar lesbare zusammenhängende Feuerkugel, weniger zerklüftet als 048. Keine Figur erforderlich.",
         "candidateSkillNumbers": [],
         "skillName": "Feuerball",
         "styleAssessment": "review-or-rework"
@@ -7504,12 +7480,12 @@
         ],
         "method": "Lossless source copy or panel crop with square padding; no resampling",
         "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
-        "status": "unassigned",
+        "status": "selected",
         "skillNumber": 38,
         "originalCandidateFile": "Drei Elemente_ Meteore, Wind und Erdbeben__03.png",
-        "classification": "alternative",
-        "reviewDecision": "alternative",
-        "assignmentReason": "Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected.",
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038.",
         "candidateSkillNumbers": [],
         "styleAssessment": "review-or-rework",
         "skillName": "Erdbeben"
@@ -7637,13 +7613,13 @@
         "method": "Original single image copied unchanged",
         "sha256": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
         "status": "selected",
-        "skillNumber": 38,
+        "skillNumber": 39,
         "originalCandidateFile": "erdbrecher__01.png",
         "classification": "selected",
         "reviewDecision": "selected",
-        "assignmentReason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher.",
+        "assignmentReason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisheriges Erdbeben-Bild 106 wird Erdbrecher 039; Beben 015 bleibt separat zu prüfen.",
         "candidateSkillNumbers": [],
-        "skillName": "Erdbeben",
+        "skillName": "Erdbrecher",
         "styleAssessment": "accepted"
       },
       {
@@ -8040,7 +8016,6 @@
         "assignmentReason": "Additional combined sword-and-shield motif; no exact skill named. Keep open rather than duplicate a selected training skill.",
         "candidateSkillNumbers": [
           201,
-          93,
           102
         ],
         "styleAssessment": "compatible"
@@ -10268,5 +10243,42 @@
         "name": "Gunst der Sylphen"
       }
     ]
-  }
+  },
+  "reserveImages": {
+    "62b4ab578b6dc8c81bba639047792e0e3252f8004eaa947096164c329ddd3aa7": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "8af507a154cae4fe22f5e103b26f307a6a58aee9353573875cb4e9320c0a2ee5": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "58b59ce2219e6ab2116b9bba7fe445e02756b52295a0708b0d4fc1a175f057f5": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "e4a097b94833027758a740467a318b4000ed3fa246fd9603c7ef41dd071ea542": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "3ce0d2375b862e8e71f30ee4f65b804f6efdf36653eee06c8fcb5a25d630cc23": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "fcf1708a7782cac4f0fe66ccb3292f2f6c032ccf13a92786d7b9776826f0c7cf": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "445824c770c95ce646a39ec898003a584d17dd7a07292624f5a7545cabdbff3a": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "8d199dd1290c403fab4d4bcf96be68e1f198442af458ac723813bc615f9f834e": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "26b152ba0f9a4b5bb46f1aa510dd538f3d417a1f55b1cc830a208d6fbb6c2ca4": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "7bc822460b0b6ef9c30c92cccdb96bf815e146e4a985928bfba9b221fe4cecd9": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "8cf90635fe3b0d3e8d423e86075c6a97463507689172b50fc8e07838120ab4ec": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "21b98825015a31db2ed473cdd4251962d4f2a7996c4f1a8b9cb2c560259483f1": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "b294fa9022159ca6776467a3847584c86645a0322b860b72f77fea4723d38efd": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "504b92af91ae26657df2a565c4c106d954578337fccfd9a6e558d663e3768a0d": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "7cec44b3a5edea0d40a18699da4dfd044f97b7079c90bca5d8a9dd464617fcfb": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "e55fac84bdcaae6c823df7dc51e547ed690eb3cb894614c247c7e4fd4c35a084": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "1ba40ae6dca7794299b1ecce2b7d04fe7808eb88c888d1d4b79bd088a123eb6a": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "e86dcc8b7a51c2d9f224290800609c707ce436d1db2a2763dfbdf9fb194a4dea": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "16d65aca8f8746b45261a674842b984604f46c0434b1fb6870952c4b634daf76": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "ae07a763993bf349236568dc6f60d0666abf824eebb8ec0838f8439087a2e8fb": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "4c7f17ce6514ab6a147eddfd1d21d5647c72e1ce56a86e0418853710dc37bfc1": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+    "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten."
+  },
+  "reviewBatches": [
+    "2026-11-01-first-visual-review"
+  ],
+  "pendingReviewNotes": [
+    "Beben 015 vorerst unverändert; aktuelles Bild 175 und gespeicherter Waffen-Bodenschlag wurden gemeinsam gezeigt. Bild 009 bleibt Reserve.",
+    "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",
+    "Naturgewalt 081 unverändert; Nutzer möchte dazu später Stellung nehmen.",
+    "Permafrost 240 / Eiskreuz 075 nur Vorschlag, nicht endgültig ausgewählt.",
+    "Elektrisches Feld 031 behält Bild 124: lesbare räumliche Kuppel, weniger überzeichnet als alte Version. Kugelblitz 069 behält 026.",
+    "Schattendolch: zusätzliche Variante 076 in Reserve, fest ausgewähltes Bild 112 erhalten."
+  ]
 }

@@ -1,19 +1,19 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T11:46:31.050378+00:00
+Prüfung: 2026-11-01T12:16:51.345541+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 186.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 119.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 67.
-Ohne eigenes Bild in diesem Ordner: 137.
+Asset-Dateien insgesamt im Ordner: 185.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 121.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 64.
+Ohne eigenes Bild in diesem Ordner: 135.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 28 | 42
-Aktive inklusive Heals und Bewegung | 130 | 70 | 60
+Aktive inklusive Heals und Bewegung | 130 | 72 | 58
 Buffs | 15 | 11 | 4
 Selbstbuffs | 41 | 10 | 31
 
@@ -62,11 +62,10 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 42
 257 | Feurige Leidenschaft | Klasse zugeordnet
 259 | Weisheit des Erdweisen | Klasse zugeordnet
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 60
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 58
 
 003 | Abräumer | Klasse zugeordnet
 020 | Brecher des Lichts | Klasse zugeordnet
-021 | Dash | Klasse zugeordnet
 023 | Donnernde Lanze | Klasse zugeordnet
 027 | Dunkler Schlag | Klasse zugeordnet
 037 | Entzugspfeil | Klasse zugeordnet
@@ -83,7 +82,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 60
 077 | Mächtiger Hieb | Klasse zugeordnet
 085 | Pforte der Verbannung | keine Klassenzuordnung
 086 | Präzisionsschuss | Klasse zugeordnet
-087 | Rotier Schlag | Klasse zugeordnet
 089 | Schädelspalter | Klasse zugeordnet
 095 | Schildsturm | Klasse zugeordnet
 098 | Schockwelle der Regeneration | Klasse zugeordnet
@@ -181,6 +179,7 @@ T_Skill_016 | Wasserfesseln
 T_Skill_017 | Blutklinge
 T_Skill_018 | Bogenschießtraining
 T_Skill_019 | Brecher der Deckung
+T_Skill_021 | Dash
 T_Skill_022 | Dolchtraining
 T_Skill_024 | Doppelschuss
 T_Skill_025 | Doppelsprung
@@ -217,6 +216,7 @@ T_Skill_075 | Verstärkung des Körpers
 T_Skill_078 | Göttliche Heilung
 T_Skill_079 | Mentale Erweiterung
 T_Skill_080 | Beweglichkeit
+T_Skill_087 | Rotier Schlag
 T_Skill_088 | Salve
 T_Skill_090 | Schattendolch
 T_Skill_091 | Schattenfalle
@@ -294,45 +294,42 @@ T_SkillRef_255_04d9f6bc3c49_V | alternative | Felszähne
 T_SkillRef_000_0656d3fcd4ee_V | unassigned | Zuordnung offen
 T_SkillRef_000_110019e9e8ef_V | unassigned | Zuordnung offen
 T_SkillRef_000_13b570ea83c2_V | unassigned | Zuordnung offen
-T_SkillRef_090_16d65aca8f87_V | alternative | Schattendolch
+T_SkillRef_000_16d65aca8f87_V | reserve | Zuordnung offen
 T_SkillRef_000_18cb1904462f_V | unassigned | Zuordnung offen
-T_SkillRef_031_1ba40ae6dca7_V | alternative | Elektrisches Feld
+T_SkillRef_000_1ba40ae6dca7_V | reserve | Zuordnung offen
 T_SkillRef_212_1ed312f744cb_Old | legacy | Himmelsbrecher
-T_SkillRef_069_21b98825015a_Old | legacy | Kugelblitz
-T_SkillRef_039_26b152ba0f9a_Old | legacy | Erdbrecher
+T_SkillRef_000_21b98825015a_Old | legacy | Zuordnung offen
+T_SkillRef_000_26b152ba0f9a_Old | legacy | Zuordnung offen
 T_SkillRef_131_2d2f83e44838_Old | legacy | Zweihändiges Axttraining
-T_SkillRef_038_33ce88c2b465_V | alternative | Erdbeben
 T_SkillRef_000_3bef5ef53689_V | unassigned | Zuordnung offen
 T_SkillRef_000_3c5072ad7ea0_V | unassigned | Zuordnung offen
-T_SkillRef_022_3ce0d2375b86_Old | legacy | Dolchtraining
+T_SkillRef_000_3ce0d2375b86_Old | legacy | Zuordnung offen
 T_SkillRef_138_3f8a664237bc_Old | legacy | Zucht
-T_SkillRef_031_445824c770c9_Old | legacy | Elektrisches Feld
+T_SkillRef_000_445824c770c9_Old | legacy | Zuordnung offen
 T_SkillRef_235_48ce4e776dd8_V | alternative | Meteoritenschauer
 T_SkillRef_171_4b151953fbcb_V | alternative | Aktive Deckung
-T_SkillRef_049_4c26bbe2e6b7_V | rework | Feuerball
+T_SkillRef_000_4c7f17ce6514_V | reserve | Zuordnung offen
 T_SkillRef_256_4f38bfcd5cbd_Old | legacy | Felsensalve
-T_SkillRef_014_504b92af91ae_V | alternative | Ausweichrolle
-T_SkillRef_016_58b59ce2219e_Old | legacy | Wasserfesseln
-T_SkillRef_001_62b4ab578b6d_Old | legacy | Erleuchtung
+T_SkillRef_000_504b92af91ae_V | reserve | Zuordnung offen
+T_SkillRef_000_58b59ce2219e_Old | legacy | Zuordnung offen
+T_SkillRef_000_62b4ab578b6d_Old | legacy | Zuordnung offen
 T_SkillRef_000_66b5be103aa7_V | unassigned | Zuordnung offen
 T_SkillRef_102_66e1770eace9_Old | legacy | Schwerttraining
 T_SkillRef_235_691d71b0f0ce_Old | legacy | Meteoritenschauer
 T_SkillRef_000_6998ad6cea93_V | unassigned | Zuordnung offen
-T_SkillRef_045_7bc822460b0b_Old | legacy | Erweiterung des Körpers
-T_SkillRef_014_7cec44b3a5ed_V | alternative | Ausweichrolle
+T_SkillRef_000_7bc822460b0b_Old | legacy | Zuordnung offen
+T_SkillRef_000_7cec44b3a5ed_V | reserve | Zuordnung offen
 T_SkillRef_000_7d1e073d8443_V | unassigned | Zuordnung offen
 T_SkillRef_231_812e1b4fd4b1_Old | legacy | Luminus
 T_SkillRef_150_8240614dc8c3_V | alternative | Macht des Begleiters
-T_SkillRef_007_8af507a154ca_Old | legacy | Armbrusttraining
-T_SkillRef_049_8cf90635fe3b_Old | legacy | Feuerball
-T_SkillRef_038_8d199dd1290c_Old | legacy | Erdbeben
+T_SkillRef_000_8af507a154ca_Old | legacy | Zuordnung offen
+T_SkillRef_000_8cf90635fe3b_Old | legacy | Zuordnung offen
+T_SkillRef_000_8d199dd1290c_Old | legacy | Zuordnung offen
 T_SkillRef_125_9cde5c2a3b0a_V | alternative | Windfesseln
-T_SkillRef_052_9fc9ceffae61_V | alternative | Glück des Narrens
+T_SkillRef_000_9fc9ceffae61_V | reserve | Zuordnung offen
 T_SkillRef_109_9fdb700ae50f_V | rework | Sturm der Wut
 T_SkillRef_120_a13324fee404_V | provisional | Reaper
-T_SkillRef_000_ae07a763993b_V | unassigned | Zuordnung offen
-T_SkillRef_000_b1587930a587_V | unassigned | Zuordnung offen
-T_SkillRef_093_b294fa902215_Old | legacy | Schildangriffstraining
+T_SkillRef_000_b294fa902215_Old | legacy | Zuordnung offen
 T_SkillRef_000_b3e5dfd9aeb7_V | unassigned | Zuordnung offen
 T_SkillRef_000_b50bacc0513f_V | unassigned | Zuordnung offen
 T_SkillRef_224_b70a2e60e639_Old | legacy | Macht des Feuers
@@ -345,14 +342,14 @@ T_SkillRef_000_d9d0539dc9a4_V | unassigned | Zuordnung offen
 T_SkillRef_171_dae5c49d959d_V | alternative | Aktive Deckung
 T_SkillRef_087_dbc3b0ed4691_V | rework | Rotier Schlag
 T_SkillRef_000_e42745a99c7b_V | unassigned | Zuordnung offen
-T_SkillRef_018_e4a097b94833_Old | legacy | Bogenschießtraining
-T_SkillRef_029_e55fac84bdca_V | alternative | Eislanze
+T_SkillRef_000_e4a097b94833_Old | legacy | Zuordnung offen
+T_SkillRef_000_e55fac84bdca_V | reserve | Zuordnung offen
 T_SkillRef_125_e7a97cbd087e_Old | legacy | Windfesseln
-T_SkillRef_057_e86dcc8b7a51_V | alternative | Gezielter Blitz
+T_SkillRef_000_e86dcc8b7a51_V | reserve | Zuordnung offen
 T_SkillRef_000_e8e8c229ea4f_V | unassigned | Zuordnung offen
-T_SkillRef_000_ea0af50d4e8c_V | unassigned | Zuordnung offen
 T_SkillRef_000_f225370f1040_V | unassigned | Zuordnung offen
+T_SkillRef_000_f2f3f7e29f44_V | reserve | Zuordnung offen
 T_SkillRef_249_f4d81064f32b_V | rework | Rudelangriff
 T_SkillRef_144_f94088c63505_Old | legacy | Rüstungstraining
-T_SkillRef_026_fcf1708a7782_Old | legacy | Dual Axttraining
+T_SkillRef_000_fcf1708a7782_Old | legacy | Zuordnung offen
 T_SkillRef_125_ff5637f05155_V | alternative | Windfesseln

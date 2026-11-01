@@ -3,10 +3,10 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installiert: 119
+Installiert: 121
 Import offen: 0
-Bild vorhanden / Auswahl abgleichen: 27
-Zuordnung ungeklärt: 110
+Bild vorhanden / Auswahl abgleichen: 24
+Zuordnung ungeklärt: 111
 Ausdrücklich als fehlend bestätigt: 0
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
@@ -30,7 +30,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 018 | Bogenschießtraining | Passive | Installiert | zugeordnet
 019 | Brecher der Deckung | Aktive | Installiert | zugeordnet
 020 | Brecher des Lichts | Aktive | Zuordnung ungeklärt | zugeordnet
-021 | Dash | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+021 | Dash | Aktive | Installiert | zugeordnet
 022 | Dolchtraining | Passive | Installiert | zugeordnet
 023 | Donnernde Lanze | Aktive | Zuordnung ungeklärt | zugeordnet
 024 | Doppelschuss | Aktive | Installiert | zugeordnet
@@ -55,7 +55,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 043 | Erweiterung der Sinne | Passive | Installiert | zugeordnet
 044 | Erweiterung des Geistes | Passive | Installiert | zugeordnet
 045 | Erweiterung des Körpers | Passive | Installiert | zugeordnet
-046 | Ewiges Eis | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+046 | Ewiges Eis | Aktive | Zuordnung ungeklärt | zugeordnet
 047 | Explosionspfeil | Aktive | Installiert | zugeordnet
 048 | Feuer der Verdammten | Aktive | Zuordnung ungeklärt | zugeordnet
 049 | Feuerball | Aktive | Installiert | zugeordnet
@@ -96,7 +96,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 084 | Lähmung | Passive | Zuordnung ungeklärt | zugeordnet
 085 | Pforte der Verbannung | Aktive | Zuordnung ungeklärt | keine Klassenzuordnung
 086 | Präzisionsschuss | Aktive | Zuordnung ungeklärt | zugeordnet
-087 | Rotier Schlag | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+087 | Rotier Schlag | Aktive | Installiert | zugeordnet
 088 | Salve | Aktive | Installiert | zugeordnet
 089 | Schädelspalter | Aktive | Zuordnung ungeklärt | zugeordnet
 090 | Schattendolch | Aktive | Installiert | zugeordnet
@@ -241,8 +241,8 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 236 | Teufelspakt | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
 237 | Morrak´s Meister | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 238 | Attentäter | Selbstbuffs | Installiert | zugeordnet
-239 | Frostschauer | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-240 | Permafrost | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
+239 | Frostschauer | Aktive | Zuordnung ungeklärt | zugeordnet
+240 | Permafrost | Selbstbuffs | Bild vorhanden / Auswahl abgleichen | zugeordnet
 241 | Zahl der Opfer | Passive | Installiert | zugeordnet
 242 | Assimilation | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
 243 | Technische Perfektion | Passive | Zuordnung ungeklärt | zugeordnet

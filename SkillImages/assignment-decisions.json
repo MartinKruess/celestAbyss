@@ -9,9 +9,10 @@
     },
     {
       "reviewNumber": 4,
-      "category": "alternative",
-      "skillNumber": 52,
-      "reason": "New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 5,
@@ -33,9 +34,10 @@
     },
     {
       "reviewNumber": 9,
-      "category": "selected",
-      "skillNumber": 39,
-      "reason": "User proposed 009 as Erdbrecher. Character impact breaks the ground; new ground-only image assigned separately to Erdbeben."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 10,
@@ -47,7 +49,6 @@
       "reviewNumber": 11,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        14,
         21,
         191
       ],
@@ -139,14 +140,11 @@
     },
     {
       "reviewNumber": 33,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        87,
-        109,
-        126
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "rework",
-      "reason": "Kreisförmiger Nahkampfangriff passt zu mehreren Skills; zu viel Staub und Energieringe."
+      "reason": "Nutzer wählt Kandidat 033 für Rotier Schlag 087.",
+      "skillNumber": 87
     },
     {
       "reviewNumber": 34,
@@ -159,16 +157,15 @@
     },
     {
       "reviewNumber": 35,
-      "category": "alternative",
-      "skillNumber": 29,
-      "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 36,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        11,
-        39,
         192
       ],
       "styleAssessment": "style_review",
@@ -253,9 +250,10 @@
     },
     {
       "reviewNumber": 48,
-      "category": "selected",
-      "skillNumber": 49,
-      "reason": "User explicitly selected 048 as Feuerball. Multiple-meteor image is 031, not 048."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 49,
@@ -265,9 +263,10 @@
     },
     {
       "reviewNumber": 50,
-      "category": "alternative",
-      "skillNumber": 57,
-      "reason": "New Gezielter Blitz image selected; retain old ground-strike image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 51,
@@ -288,14 +287,11 @@
     },
     {
       "reviewNumber": 57,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        14,
-        21,
-        126
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Geduckte Bewegung mit Dolchen; Ausweichrolle, Dash oder Klingenangriff offen."
+      "reason": "Nutzer wählt Kandidat 057 ausdrücklich für Dash 021.",
+      "skillNumber": 21
     },
     {
       "reviewNumber": 58,
@@ -323,15 +319,15 @@
     },
     {
       "reviewNumber": 62,
-      "category": "alternative",
-      "skillNumber": 31,
-      "reason": "New clean electric-field dome selected; retain previous lightning-field variant as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 63,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        14,
         21
       ],
       "styleAssessment": "compatible",
@@ -339,9 +335,10 @@
     },
     {
       "reviewNumber": 64,
-      "category": "alternative",
-      "skillNumber": 14,
-      "reason": "Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 66,
@@ -351,20 +348,18 @@
     },
     {
       "reviewNumber": 69,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        29,
-        46,
-        239
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Mehrere Eisspitzen: einzelne Eislanze, Ewiges Eis oder Frostschauer offen; Nutzer möchte Stilbewertung besprechen."
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 70,
-      "category": "alternative",
-      "skillNumber": 14,
-      "reason": "Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 74,
@@ -376,18 +371,18 @@
       "reviewNumber": 75,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        46,
-        68,
-        218
+        218,
+        240
       ],
       "styleAssessment": "style_review",
-      "reason": "Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig."
+      "reason": "Nutzer schlägt das Eiskreuz für Permafrost 240 vor; noch keine endgültige Auswahl. Aus Ewiges Eis und kristallisierter Wassersphäre entfernt."
     },
     {
       "reviewNumber": 76,
-      "category": "alternative",
-      "skillNumber": 90,
-      "reason": "New Schattendolch image selected; retain earlier provisional image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 77,
@@ -439,9 +434,10 @@
     },
     {
       "reviewNumber": 88,
-      "category": "rework",
+      "category": "selected",
       "skillNumber": 49,
-      "reason": "Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen."
+      "reason": "Vom Nutzer delegierter Stilentscheid: Bild 088 zeigt eine klar lesbare zusammenhängende Feuerkugel, weniger zerklüftet als 048. Keine Figur erforderlich.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 89,
@@ -514,9 +510,10 @@
     },
     {
       "reviewNumber": 102,
-      "category": "alternative",
+      "category": "selected",
       "skillNumber": 38,
-      "reason": "Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected."
+      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 103,
@@ -539,8 +536,9 @@
     {
       "reviewNumber": 106,
       "category": "selected",
-      "skillNumber": 38,
-      "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+      "skillNumber": 39,
+      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisheriges Erdbeben-Bild 106 wird Erdbrecher 039; Beben 015 bleibt separat zu prüfen.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 107,
@@ -613,7 +611,6 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         201,
-        93,
         102
       ],
       "styleAssessment": "compatible",

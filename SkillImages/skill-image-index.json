@@ -1,24 +1,25 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T11:46:31.050378+00:00",
+  "checkedAt": "2026-11-01T12:16:51.345541+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 119,
-    "missingSelectedImage": 137,
-    "coveragePercent": 46.48,
-    "skillsWithOnlyReworkReferences": 4,
+    "selectedSkills": 121,
+    "missingSelectedImage": 135,
+    "coveragePercent": 47.27,
+    "skillsWithOnlyReworkReferences": 3,
     "imageCounts": {
-      "selected": 119,
-      "alternative": 16,
-      "unassigned": 21,
-      "rework": 5,
+      "selected": 121,
+      "reserve": 10,
+      "alternative": 8,
+      "unassigned": 18,
+      "rework": 4,
       "provisional": 1
     },
-    "unrealMappedSkills": 119,
+    "unrealMappedSkills": 121,
     "gameImported": true,
     "pendingInstallation": [],
-    "legacyDraftSkillCount": 42,
+    "legacyDraftSkillCount": 29,
     "categories": [
       {
         "category": "Passive",
@@ -29,8 +30,8 @@
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 70,
-        "missing": 60
+        "selected": 72,
+        "missing": 58
       },
       {
         "category": "Buffs",
@@ -71,9 +72,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -195,9 +194,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -274,9 +271,7 @@
         "reason": "Aufgeladene Faust, klare Schlaghandlung; glaubwürdige Körper- und Materialdarstellung."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        36
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -332,23 +327,8 @@
         "path": "SkillImages/Skills/014-ausweichrolle/014-ausweichrolle__bild-022.png",
         "reason": "Geduckte Ausweichrolle unter Geschossen; Handlung und Körperhaltung klar erkennbar."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 64,
-          "path": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-064.png",
-          "reason": "Alternative für Ausweichrolle; 022 ist ausgewählt. Keine zweite Skillzuordnung nur wegen der Variante."
-        },
-        {
-          "reviewNumber": 70,
-          "path": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-070.png",
-          "reason": "Weitere Variante der Ausweichrolle; 022 ist ausgewählt. Noch nicht löschen."
-        }
-      ],
-      "uncertainCandidateNumbers": [
-        11,
-        57,
-        63
-      ],
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -391,9 +371,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -433,9 +411,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -484,18 +460,21 @@
         "Soulseeker",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 57,
+        "path": "SkillImages/Unzugeordnet/set5-ersatz__06.png",
+        "reason": "Nutzer wählt Kandidat 057 ausdrücklich für Dash 021."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         11,
         30,
-        57,
         63
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 22,
@@ -513,9 +492,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -592,9 +569,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -650,16 +625,8 @@
         "path": "SkillImages/Skills/029-eislanze/029-eislanze__bild-096.png",
         "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 35,
-          "path": "SkillImages/Unzugeordnet/029-eislanze__bild-035.png",
-          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
-        }
-      ],
-      "uncertainCandidateNumbers": [
-        69
-      ],
+      "draftImages": [],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -700,17 +667,9 @@
         "path": "SkillImages/Skills/031-elektrisches-feld/031-elektrisches-feld__bild-124.png",
         "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 62,
-          "path": "SkillImages/Unzugeordnet/031-elektrisches-feld__bild-062.png",
-          "reason": "New clean electric-field dome selected; retain previous lightning-field variant as alternative."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -840,21 +799,13 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 106,
-        "path": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
-        "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+        "reviewNumber": 102,
+        "path": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
+        "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 102,
-          "path": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
-          "reason": "Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -868,17 +819,13 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 9,
-        "path": "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png",
-        "reason": "User proposed 009 as Erdbrecher. Character impact breaks the ground; new ground-only image assigned separately to Erdbeben."
+        "reviewNumber": 106,
+        "path": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
+        "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisheriges Erdbeben-Bild 106 wird Erdbrecher 039; Beben 015 bleibt separat zu prüfen."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        36
-      ],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
-      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -1014,9 +961,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -1031,10 +976,7 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        69,
-        75
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -1085,21 +1027,13 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 48,
-        "path": "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png",
-        "reason": "User explicitly selected 048 as Feuerball. Multiple-meteor image is 031, not 048."
+        "reviewNumber": 88,
+        "path": "SkillImages/Unzugeordnet/049-feuerball__bild-088.png",
+        "reason": "Vom Nutzer delegierter Stilentscheid: Bild 088 zeigt eine klar lesbare zusammenhängende Feuerkugel, weniger zerklüftet als 048. Keine Figur erforderlich."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 88,
-          "path": "SkillImages/Unzugeordnet/049-feuerball__bild-088.png",
-          "reason": "Feuerball-Alternative; dichtes Licht- und Funkenmuster. Mit 048 vergleichen, noch nichts löschen."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -1151,13 +1085,7 @@
         "path": "SkillImages/Skills/052-glueck-des-narrens/052-glueck-des-narrens__bild-109.png",
         "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 4,
-          "path": "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png",
-          "reason": "New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -1255,13 +1183,7 @@
         "path": "SkillImages/Skills/057-gezielter-blitz/057-gezielter-blitz__bild-110.png",
         "reason": "New targeted lightning: one clear primary strike on one target with realistic material treatment."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 50,
-          "path": "SkillImages/Unzugeordnet/057-gezielter-blitz__bild-050.png",
-          "reason": "New Gezielter Blitz image selected; retain old ground-strike image as alternative."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -1469,9 +1391,7 @@
         "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        75
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
       ],
@@ -1494,9 +1414,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -1813,8 +1731,12 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "rework-reference",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 33,
+        "path": "SkillImages/Unzugeordnet/set10__06.png",
+        "reason": "Nutzer wählt Kandidat 033 für Rotier Schlag 087."
+      },
       "draftImages": [
         {
           "reviewNumber": 78,
@@ -1823,14 +1745,13 @@
         }
       ],
       "uncertainCandidateNumbers": [
-        33,
         97,
         98,
         99
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 88,
@@ -1882,13 +1803,7 @@
         "path": "SkillImages/Skills/090-schattendolch/090-schattendolch__bild-112.png",
         "reason": "Visible forward-lunging dagger attack emerging from shadow; fits Schattendolch, which ends stealth."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 76,
-          "path": "SkillImages/Unzugeordnet/090-schattendolch__bild-076.png",
-          "reason": "New Schattendolch image selected; retain earlier provisional image as alternative."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -1949,12 +1864,8 @@
         "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        118
-      ],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
-      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -2262,9 +2173,7 @@
           "reason": "Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection."
         }
       ],
-      "uncertainCandidateNumbers": [
-        33
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -2599,9 +2508,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [
-        33,
-        46,
-        57
+        46
       ],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -4761,9 +4668,7 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        69
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -4779,7 +4684,9 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [],
+      "uncertainCandidateNumbers": [
+        75
+      ],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"

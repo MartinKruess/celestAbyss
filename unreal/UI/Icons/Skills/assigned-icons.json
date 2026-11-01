@@ -118,6 +118,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_019.T_Skill_019"
     },
     {
+      "number": 21,
+      "name": "Dash",
+      "reviewNumber": 57,
+      "source": "SkillImages/Unzugeordnet/set5-ersatz__06.png",
+      "sha256": "ea0af50d4e8ca42c215e247e71dcfa93ba2c086f9e7d641175ca7ade16ad5607",
+      "assetName": "T_Skill_021",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_021.T_Skill_021"
+    },
+    {
       "number": 22,
       "name": "Dolchtraining",
       "reviewNumber": 122,
@@ -210,18 +219,18 @@
     {
       "number": 38,
       "name": "Erdbeben",
-      "reviewNumber": 106,
-      "source": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
-      "sha256": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
+      "reviewNumber": 102,
+      "source": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
+      "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
       "assetName": "T_Skill_038",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_038.T_Skill_038"
     },
     {
       "number": 39,
       "name": "Erdbrecher",
-      "reviewNumber": 9,
-      "source": "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png",
-      "sha256": "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50",
+      "reviewNumber": 106,
+      "source": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
+      "sha256": "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480",
       "assetName": "T_Skill_039",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_039.T_Skill_039"
     },
@@ -273,9 +282,9 @@
     {
       "number": 49,
       "name": "Feuerball",
-      "reviewNumber": 48,
-      "source": "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png",
-      "sha256": "4c7f17ce6514ab6a147eddfd1d21d5647c72e1ce56a86e0418853710dc37bfc1",
+      "reviewNumber": 88,
+      "source": "SkillImages/Unzugeordnet/049-feuerball__bild-088.png",
+      "sha256": "4c26bbe2e6b7f768d272786871eedd0175e570a43dbdd2a6988cc14b110fd30f",
       "assetName": "T_Skill_049",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_049.T_Skill_049"
     },
@@ -440,6 +449,15 @@
       "sha256": "35ff4dff94e6d6fb8e6952f887cdb138ea7a93aa3b4746c2ea0cad0aa8d133cf",
       "assetName": "T_Skill_080",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080"
+    },
+    {
+      "number": 87,
+      "name": "Rotier Schlag",
+      "reviewNumber": 33,
+      "source": "SkillImages/Unzugeordnet/set10__06.png",
+      "sha256": "b1587930a5879d76719c7eb02ec38c019f4a4776e165eae61dc264d34746eefb",
+      "assetName": "T_Skill_087",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_087.T_Skill_087"
     },
     {
       "number": 88,
@@ -1120,12 +1138,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/090-schattendolch__bild-076.png",
-      "number": 90,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 76,
       "sha256": "16d65aca8f8746b45261a674842b984604f46c0434b1fb6870952c4b634daf76",
-      "assetName": "T_SkillRef_090_16d65aca8f87_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_090_16d65aca8f87_V.T_SkillRef_090_16d65aca8f87_V"
+      "assetName": "T_SkillRef_000_16d65aca8f87_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_16d65aca8f87_V.T_SkillRef_000_16d65aca8f87_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png",
@@ -1138,12 +1156,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/031-elektrisches-feld__bild-062.png",
-      "number": 31,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 62,
       "sha256": "1ba40ae6dca7794299b1ecce2b7d04fe7808eb88c888d1d4b79bd088a123eb6a",
-      "assetName": "T_SkillRef_031_1ba40ae6dca7_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_031_1ba40ae6dca7_V.T_SkillRef_031_1ba40ae6dca7_V"
+      "assetName": "T_SkillRef_000_1ba40ae6dca7_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_1ba40ae6dca7_V.T_SkillRef_000_1ba40ae6dca7_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png",
@@ -1156,21 +1174,21 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png",
-      "number": 69,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "21b98825015a31db2ed473cdd4251962d4f2a7996c4f1a8b9cb2c560259483f1",
-      "assetName": "T_SkillRef_069_21b98825015a_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_069_21b98825015a_Old.T_SkillRef_069_21b98825015a_Old"
+      "assetName": "T_SkillRef_000_21b98825015a_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_21b98825015a_Old.T_SkillRef_000_21b98825015a_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png",
-      "number": 39,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "26b152ba0f9a4b5bb46f1aa510dd538f3d417a1f55b1cc830a208d6fbb6c2ca4",
-      "assetName": "T_SkillRef_039_26b152ba0f9a_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_039_26b152ba0f9a_Old.T_SkillRef_039_26b152ba0f9a_Old"
+      "assetName": "T_SkillRef_000_26b152ba0f9a_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_26b152ba0f9a_Old.T_SkillRef_000_26b152ba0f9a_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png",
@@ -1180,15 +1198,6 @@
       "sha256": "2d2f83e44838472beb3e3059472f2cf7b8f289a560696396b6ccee103f0a6c1f",
       "assetName": "T_SkillRef_131_2d2f83e44838_Old",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_131_2d2f83e44838_Old.T_SkillRef_131_2d2f83e44838_Old"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
-      "number": 38,
-      "category": "alternative",
-      "reviewNumber": 102,
-      "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
-      "assetName": "T_SkillRef_038_33ce88c2b465_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_038_33ce88c2b465_V.T_SkillRef_038_33ce88c2b465_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png",
@@ -1210,12 +1219,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png",
-      "number": 22,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "3ce0d2375b862e8e71f30ee4f65b804f6efdf36653eee06c8fcb5a25d630cc23",
-      "assetName": "T_SkillRef_022_3ce0d2375b86_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_022_3ce0d2375b86_Old.T_SkillRef_022_3ce0d2375b86_Old"
+      "assetName": "T_SkillRef_000_3ce0d2375b86_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_3ce0d2375b86_Old.T_SkillRef_000_3ce0d2375b86_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png",
@@ -1228,12 +1237,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png",
-      "number": 31,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "445824c770c95ce646a39ec898003a584d17dd7a07292624f5a7545cabdbff3a",
-      "assetName": "T_SkillRef_031_445824c770c9_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_031_445824c770c9_Old.T_SkillRef_031_445824c770c9_Old"
+      "assetName": "T_SkillRef_000_445824c770c9_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_445824c770c9_Old.T_SkillRef_000_445824c770c9_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-031.png",
@@ -1254,13 +1263,13 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_171_4b151953fbcb_V.T_SkillRef_171_4b151953fbcb_V"
     },
     {
-      "source": "SkillImages/Unzugeordnet/049-feuerball__bild-088.png",
-      "number": 49,
-      "category": "rework",
-      "reviewNumber": 88,
-      "sha256": "4c26bbe2e6b7f768d272786871eedd0175e570a43dbdd2a6988cc14b110fd30f",
-      "assetName": "T_SkillRef_049_4c26bbe2e6b7_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_049_4c26bbe2e6b7_V.T_SkillRef_049_4c26bbe2e6b7_V"
+      "source": "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 48,
+      "sha256": "4c7f17ce6514ab6a147eddfd1d21d5647c72e1ce56a86e0418853710dc37bfc1",
+      "assetName": "T_SkillRef_000_4c7f17ce6514_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_4c7f17ce6514_V.T_SkillRef_000_4c7f17ce6514_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png",
@@ -1273,30 +1282,30 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-064.png",
-      "number": 14,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 64,
       "sha256": "504b92af91ae26657df2a565c4c106d954578337fccfd9a6e558d663e3768a0d",
-      "assetName": "T_SkillRef_014_504b92af91ae_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_014_504b92af91ae_V.T_SkillRef_014_504b92af91ae_V"
+      "assetName": "T_SkillRef_000_504b92af91ae_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_504b92af91ae_V.T_SkillRef_000_504b92af91ae_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png",
-      "number": 16,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "58b59ce2219e6ab2116b9bba7fe445e02756b52295a0708b0d4fc1a175f057f5",
-      "assetName": "T_SkillRef_016_58b59ce2219e_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_016_58b59ce2219e_Old.T_SkillRef_016_58b59ce2219e_Old"
+      "assetName": "T_SkillRef_000_58b59ce2219e_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_58b59ce2219e_Old.T_SkillRef_000_58b59ce2219e_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png",
-      "number": 1,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "62b4ab578b6dc8c81bba639047792e0e3252f8004eaa947096164c329ddd3aa7",
-      "assetName": "T_SkillRef_001_62b4ab578b6d_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_001_62b4ab578b6d_Old.T_SkillRef_001_62b4ab578b6d_Old"
+      "assetName": "T_SkillRef_000_62b4ab578b6d_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_62b4ab578b6d_Old.T_SkillRef_000_62b4ab578b6d_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/set10__03.png",
@@ -1336,21 +1345,21 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png",
-      "number": 45,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "7bc822460b0b6ef9c30c92cccdb96bf815e146e4a985928bfba9b221fe4cecd9",
-      "assetName": "T_SkillRef_045_7bc822460b0b_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_045_7bc822460b0b_Old.T_SkillRef_045_7bc822460b0b_Old"
+      "assetName": "T_SkillRef_000_7bc822460b0b_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_7bc822460b0b_Old.T_SkillRef_000_7bc822460b0b_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-070.png",
-      "number": 14,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 70,
       "sha256": "7cec44b3a5edea0d40a18699da4dfd044f97b7079c90bca5d8a9dd464617fcfb",
-      "assetName": "T_SkillRef_014_7cec44b3a5ed_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_014_7cec44b3a5ed_V.T_SkillRef_014_7cec44b3a5ed_V"
+      "assetName": "T_SkillRef_000_7cec44b3a5ed_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_7cec44b3a5ed_V.T_SkillRef_000_7cec44b3a5ed_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set4__06.png",
@@ -1381,30 +1390,30 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png",
-      "number": 7,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "8af507a154cae4fe22f5e103b26f307a6a58aee9353573875cb4e9320c0a2ee5",
-      "assetName": "T_SkillRef_007_8af507a154ca_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_007_8af507a154ca_Old.T_SkillRef_007_8af507a154ca_Old"
+      "assetName": "T_SkillRef_000_8af507a154ca_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_8af507a154ca_Old.T_SkillRef_000_8af507a154ca_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png",
-      "number": 49,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "8cf90635fe3b0d3e8d423e86075c6a97463507689172b50fc8e07838120ab4ec",
-      "assetName": "T_SkillRef_049_8cf90635fe3b_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_049_8cf90635fe3b_Old.T_SkillRef_049_8cf90635fe3b_Old"
+      "assetName": "T_SkillRef_000_8cf90635fe3b_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_8cf90635fe3b_Old.T_SkillRef_000_8cf90635fe3b_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png",
-      "number": 38,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "8d199dd1290c403fab4d4bcf96be68e1f198442af458ac723813bc615f9f834e",
-      "assetName": "T_SkillRef_038_8d199dd1290c_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_038_8d199dd1290c_Old.T_SkillRef_038_8d199dd1290c_Old"
+      "assetName": "T_SkillRef_000_8d199dd1290c_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_8d199dd1290c_Old.T_SkillRef_000_8d199dd1290c_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png",
@@ -1417,12 +1426,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png",
-      "number": 52,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 4,
       "sha256": "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370",
-      "assetName": "T_SkillRef_052_9fc9ceffae61_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_052_9fc9ceffae61_V.T_SkillRef_052_9fc9ceffae61_V"
+      "assetName": "T_SkillRef_000_9fc9ceffae61_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_9fc9ceffae61_V.T_SkillRef_000_9fc9ceffae61_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
@@ -1443,31 +1452,13 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_120_a13324fee404_V.T_SkillRef_120_a13324fee404_V"
     },
     {
-      "source": "SkillImages/Unzugeordnet/set6-ersatz__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 69,
-      "sha256": "ae07a763993bf349236568dc6f60d0666abf824eebb8ec0838f8439087a2e8fb",
-      "assetName": "T_SkillRef_000_ae07a763993b_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_ae07a763993b_V.T_SkillRef_000_ae07a763993b_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/set10__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 33,
-      "sha256": "b1587930a5879d76719c7eb02ec38c019f4a4776e165eae61dc264d34746eefb",
-      "assetName": "T_SkillRef_000_b1587930a587_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b1587930a587_V.T_SkillRef_000_b1587930a587_V"
-    },
-    {
       "source": "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png",
-      "number": 93,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "b294fa9022159ca6776467a3847584c86645a0322b860b72f77fea4723d38efd",
-      "assetName": "T_SkillRef_093_b294fa902215_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_093_b294fa902215_Old.T_SkillRef_093_b294fa902215_Old"
+      "assetName": "T_SkillRef_000_b294fa902215_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b294fa902215_Old.T_SkillRef_000_b294fa902215_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild__02.png",
@@ -1579,21 +1570,21 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png",
-      "number": 18,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "e4a097b94833027758a740467a318b4000ed3fa246fd9603c7ef41dd071ea542",
-      "assetName": "T_SkillRef_018_e4a097b94833_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_018_e4a097b94833_Old.T_SkillRef_018_e4a097b94833_Old"
+      "assetName": "T_SkillRef_000_e4a097b94833_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_e4a097b94833_Old.T_SkillRef_000_e4a097b94833_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/029-eislanze__bild-035.png",
-      "number": 29,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 35,
       "sha256": "e55fac84bdcaae6c823df7dc51e547ed690eb3cb894614c247c7e4fd4c35a084",
-      "assetName": "T_SkillRef_029_e55fac84bdca_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_029_e55fac84bdca_V.T_SkillRef_029_e55fac84bdca_V"
+      "assetName": "T_SkillRef_000_e55fac84bdca_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_e55fac84bdca_V.T_SkillRef_000_e55fac84bdca_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png",
@@ -1606,12 +1597,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/057-gezielter-blitz__bild-050.png",
-      "number": 57,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 50,
       "sha256": "e86dcc8b7a51c2d9f224290800609c707ce436d1db2a2763dfbdf9fb194a4dea",
-      "assetName": "T_SkillRef_057_e86dcc8b7a51_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_057_e86dcc8b7a51_V.T_SkillRef_057_e86dcc8b7a51_V"
+      "assetName": "T_SkillRef_000_e86dcc8b7a51_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_e86dcc8b7a51_V.T_SkillRef_000_e86dcc8b7a51_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png",
@@ -1623,15 +1614,6 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_e8e8c229ea4f_V.T_SkillRef_000_e8e8c229ea4f_V"
     },
     {
-      "source": "SkillImages/Unzugeordnet/set5-ersatz__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 57,
-      "sha256": "ea0af50d4e8ca42c215e247e71dcfa93ba2c086f9e7d641175ca7ade16ad5607",
-      "assetName": "T_SkillRef_000_ea0af50d4e8c_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_ea0af50d4e8c_V.T_SkillRef_000_ea0af50d4e8c_V"
-    },
-    {
       "source": "SkillImages/Unzugeordnet/Krieger rotiert__01.png",
       "number": 0,
       "category": "unassigned",
@@ -1639,6 +1621,15 @@
       "sha256": "f225370f10409d99487aa20ac4b9dd20b96776fe865f151910a26ac0a0d14726",
       "assetName": "T_SkillRef_000_f225370f1040_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f225370f1040_V.T_SkillRef_000_f225370f1040_V"
+    },
+    {
+      "source": "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 9,
+      "sha256": "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50",
+      "assetName": "T_SkillRef_000_f2f3f7e29f44_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f2f3f7e29f44_V.T_SkillRef_000_f2f3f7e29f44_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
@@ -1660,12 +1651,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png",
-      "number": 26,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "fcf1708a7782cac4f0fe66ccb3292f2f6c032ccf13a92786d7b9776826f0c7cf",
-      "assetName": "T_SkillRef_026_fcf1708a7782_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_026_fcf1708a7782_Old.T_SkillRef_026_fcf1708a7782_Old"
+      "assetName": "T_SkillRef_000_fcf1708a7782_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_fcf1708a7782_Old.T_SkillRef_000_fcf1708a7782_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png",
