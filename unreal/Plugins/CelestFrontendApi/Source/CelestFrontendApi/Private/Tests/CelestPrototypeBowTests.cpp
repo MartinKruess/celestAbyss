@@ -1,6 +1,11 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestPrototypeBow.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestPrototypeBowTest,"Celest.Weapon.PrototypeBow",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
@@ -17,6 +22,16 @@ bool FCelestPrototypeBowTest::RunTest(const FString&)
         TestTrue(TEXT("Arrow rest stays above the holding hand"),B->ArrowRest->GetRelativeLocation().Z>0);
     }
     B->SetDrawAmount(2);TestEqual(TEXT("Draw is bounded"),B->DrawAmount,1.f);
+    auto* C=W->SpawnActor<ACelestCharacter>();auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();
+    PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->bCharacterLoaded=true;S->Character.ClassKey=TEXT("hunter");S->Health=CelestStats::ClampVital(100,100);
+    auto* Quinn=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
+    TestNotNull(TEXT("Existing character mesh available"),Quinn);C->GetMesh()->SetSkeletalMeshAsset(Quinn);
+    C->Tick(1.f/60.f);TArray<AActor*> Attached;C->GetAttachedActors(Attached);
+    auto* Held=Attached.FindByPredicate([](const auto* A){return A->ActorHasTag(TEXT("HunterTestBow"));});
+    TestTrue(TEXT("Hunter receives the test bow"),Held!=nullptr);
+    if(Held)TestEqual(TEXT("Bow follows the left hand"),(*Held)->GetRootComponent()->GetAttachSocketName(),FName(TEXT("hand_l")));
+    C->Tick(1.f/60.f);Attached.Reset();C->GetAttachedActors(Attached);TestEqual(TEXT("No duplicate bow on later ticks"),Attached.Num(),1);
+    S->Character.ClassKey=TEXT("ritualist");C->Tick(1.f/60.f);Attached.Reset();C->GetAttachedActors(Attached);TestEqual(TEXT("Other classes do not receive a bow"),Attached.Num(),0);
     W->DestroyWorld(false);return true;
 }
 #endif

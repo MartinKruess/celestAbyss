@@ -7,6 +7,7 @@
 #include "CelestMagicProjectile.h"
 #include "CelestArrowProjectile.h"
 #include "CelestArrowFacing.h"
+#include "CelestPrototypeBow.h"
 #include "CelestCombatRange.h"
 #include "CelestMagicFlight.h"
 #include "CelestAttackSpeed.h"
@@ -22,6 +23,32 @@
 #include "UObject/ConstructorHelpers.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Net/UnrealNetwork.h"
+
+namespace
+{
+    void UpdateHunterTestBow(ACelestCharacter* Character,const ACelestPlayerState* State)
+    {
+        if(Character->GetNetMode()==NM_DedicatedServer)return;
+        TArray<AActor*> Attached;Character->GetAttachedActors(Attached);
+        ACelestPrototypeBow* Bow=nullptr;
+        for(auto* A:Attached)if(A->ActorHasTag(TEXT("HunterTestBow")))Bow=Cast<ACelestPrototypeBow>(A);
+        const bool Hunter=State->Character.ClassKey==TEXT("hunter")||State->Character.ClassKey==TEXT("archer");
+        auto* Mesh=Character->GetMesh();
+        if(!Hunter){if(Bow)Bow->Destroy();return;}
+        if(!Bow&&Mesh->GetSkeletalMeshAsset()&&Mesh->DoesSocketExist(TEXT("hand_l")))
+        {
+            FActorSpawnParameters Params;Params.Owner=Character;Params.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+            const FTransform Hand=Mesh->GetSocketTransform(TEXT("hand_l"));
+            Bow=Character->GetWorld()->SpawnActor<ACelestPrototypeBow>(Hand.TransformPosition(FVector(7,0,0)),Character->GetActorRotation(),Params);
+            if(Bow)
+            {
+                Bow->Tags.Add(TEXT("HunterTestBow"));
+                Bow->AttachToComponent(Mesh,FAttachmentTransformRules::KeepWorldTransform,TEXT("hand_l"));
+            }
+        }
+        if(Bow)Bow->SetActorHiddenInGame(!Mesh->IsVisible());
+    }
+}
 
 ACelestCharacter::ACelestCharacter()
 {
@@ -55,7 +82,11 @@ void ACelestCharacter::BeginPlay()
     }
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
-{ CancelMeleeAutoAttack();GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason); }
+{
+    TArray<AActor*> Attached;GetAttachedActors(Attached);
+    for(auto* A:Attached)if(A->ActorHasTag(TEXT("HunterTestBow")))A->Destroy();
+    CancelMeleeAutoAttack();GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason);
+}
 void ACelestCharacter::HideCharge() { ChargeOrb->SetVisibility(false,true); }
 void ACelestCharacter::CastUnarmedMagic(ACelestCreature* Target)
 { if(IsLocallyControlled()) ServerCastUnarmedMagic(Target); }
@@ -215,6 +246,7 @@ void ACelestCharacter::Tick(float Seconds)
     EnforceDebuffControls();
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
     UpdateStealthVisibility();
+    UpdateHunterTestBow(this,State);
     if(HasAuthority())TickDash();
     ApplyDeathState();
     if(State->bDead){bArrowFacingActive=false;return;}
