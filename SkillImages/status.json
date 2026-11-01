@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 147,
-    "open": 108
+    "installed": 150,
+    "open": 105
   },
   "skills": [
     {
@@ -732,10 +732,15 @@
       "name": "Feuerlanze",
       "category": "Aktive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -1123,17 +1128,17 @@
       "name": "Mächtiger Hieb",
       "category": "Aktive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
+        ],
         [
           "Kandidat 97",
           "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
-        ],
-        [
-          "Kandidat 98",
-          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
         ],
         [
           "Kandidat 99",
@@ -1300,10 +1305,6 @@
         [
           "Kandidat 97",
           "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
-        ],
-        [
-          "Kandidat 98",
-          "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
         ],
         [
           "Kandidat 99",
@@ -1570,13 +1571,8 @@
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
-      "previews": [
-        [
-          "Kandidat 80",
-          "SkillImages/Unzugeordnet/set7__05.png"
-        ]
-      ],
-      "selectionNote": ""
+      "previews": [],
+      "selectionNote": "Skelettbild 080 abgelehnt: zeigt eher Zerstörung durch Ketten als das Ernten einer Seele. Neues passendes Motiv empfohlen."
     },
     {
       "number": 106,
@@ -1650,7 +1646,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -1661,7 +1657,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -2842,7 +2838,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -2940,7 +2936,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -3150,7 +3146,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -3402,7 +3398,7 @@
       "assigned": true,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
     },
@@ -3411,20 +3407,20 @@
       "name": "Rudelangriff",
       "category": "Aktive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
         [
-          "Vorlage / Alternative",
-          "SkillImages/Unzugeordnet/249-rudelangriff__bild-042.png"
+          "Ausgewählt",
+          "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png"
         ],
         [
           "Vorlage / Alternative",
-          "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png"
+          "SkillImages/Unzugeordnet/249-rudelangriff__bild-042.png"
         ]
       ],
-      "selectionNote": ""
+      "selectionNote": "Nutzer wählt die Ruinenvariante; drei sichtbare Wölfe und viele Partikel bleiben ein möglicher späterer Motivkorrekturpunkt (Skill verwendet bis zu zwei Begleiter)."
     },
     {
       "number": 250,

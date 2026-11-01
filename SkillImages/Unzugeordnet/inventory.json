@@ -2553,7 +2553,6 @@
       "classification": "unassigned",
       "assignmentReason": "User wants to reconsider as soul restraint/harvest or spectral chains. Exact skill and style remain open. Do not discard or automatically assign.",
       "candidateSkillNumbers": [
-        105,
         229
       ],
       "styleAssessment": "reference"
@@ -3118,17 +3117,15 @@
       ],
       "method": "Lossless source copy or panel crop with square padding; no resampling",
       "sha256": "18cb1904462f04814225495bb2c032754ca05c7fc35b9982f5a09f42211bc246",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 77,
       "originalCandidateFile": "Epischer Schwertstreich im Dunkeln-1__01.png",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.",
-      "candidateSkillNumbers": [
-        87,
-        77
-      ],
-      "styleAssessment": "compatible"
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "skillName": "Mächtiger Hieb"
     },
     {
       "reviewNumber": 99,
@@ -3650,12 +3647,12 @@
       ],
       "method": "Original single image copied unchanged",
       "sha256": "f4d81064f32ba95f50908d4557d844a8da320f2a542a1e45566d6d6a4fb609d8",
-      "status": "unassigned",
+      "status": "selected",
       "skillNumber": 249,
       "originalCandidateFile": "Wolfsrudel im Schlachtensturm__01.png",
-      "classification": "rework",
-      "reviewDecision": "rework",
-      "assignmentReason": "Character attacks with wolves, a better pack-attack reference than ghost wolves. Three wolves instead of up to two companions and dense debris need review; not selected as finished.",
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
       "candidateSkillNumbers": [],
       "skillName": "Rudelangriff",
       "styleAssessment": "review-or-rework"
@@ -6296,6 +6293,22 @@
       "reviewDecision": "selected",
       "skillName": "Entgiftung",
       "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
+    },
+    {
+      "reviewNumber": 216,
+      "file": "050-feuerlanze__bild-216.png",
+      "folder": "Skills/050-feuerlanze",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png",
+      "sha256": "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7",
+      "sourceSha256": "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 50,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Feuerlanze",
+      "assignmentReason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen."
     }
   ],
   "reviewNotes": [

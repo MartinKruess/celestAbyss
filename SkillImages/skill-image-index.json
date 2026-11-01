@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T14:16:13.666677+00:00",
+  "checkedAt": "2026-11-01T14:26:45.573486+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
-    "selectedSkills": 147,
-    "missingSelectedImage": 108,
-    "coveragePercent": 57.65,
-    "skillsWithOnlyReworkReferences": 1,
+    "selectedSkills": 150,
+    "missingSelectedImage": 105,
+    "coveragePercent": 58.82,
+    "skillsWithOnlyReworkReferences": 0,
     "imageCounts": {
-      "selected": 147,
+      "selected": 150,
       "reserve": 23,
-      "unassigned": 9,
-      "rework": 3,
+      "unassigned": 8,
+      "rework": 2,
       "alternative": 2
     },
-    "unrealMappedSkills": 147,
+    "unrealMappedSkills": 150,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -29,8 +29,8 @@
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 73,
-        "missing": 57
+        "selected": 76,
+        "missing": 54
       },
       {
         "category": "Buffs",
@@ -1053,13 +1053,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 216,
+        "path": "SkillImages/Skills/050-feuerlanze/050-feuerlanze__bild-216.png",
+        "reason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 51,
@@ -1580,17 +1584,20 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 98,
+        "path": "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png",
+        "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         97,
-        98,
         99
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 78,
@@ -1782,7 +1789,6 @@
       ],
       "uncertainCandidateNumbers": [
         97,
-        98,
         99
       ],
       "legacyDrafts": [],
@@ -2128,9 +2134,7 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        80
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -2241,7 +2245,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "possibly-existing-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -2257,7 +2261,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "existing-confirmed-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -4050,7 +4054,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "possibly-existing-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -4188,7 +4192,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "possibly-existing-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -4466,7 +4470,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "existing-confirmed-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -4796,7 +4800,7 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
+      "availabilityReview": "possibly-existing-by-user",
       "installationStatus": "no-current-selection"
     },
     {
@@ -4806,24 +4810,23 @@
       "classes": [
         "Abenteuer"
       ],
-      "status": "rework-reference",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 114,
+        "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
+        "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb."
+      },
       "draftImages": [
         {
           "reviewNumber": 42,
           "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-042.png",
           "reason": "Two charging wolves make a readable pack attack motif. User proposes Rudelangriff. Keep as named reference: spirit-like wolf rendering should be adapted to the intended player-and-companion action and main style."
-        },
-        {
-          "reviewNumber": 114,
-          "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
-          "reason": "Character attacks with wolves, a better pack-attack reference than ghost wolves. Three wolves instead of up to two companions and dense debris need review; not selected as finished."
         }
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 250,

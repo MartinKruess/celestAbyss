@@ -396,7 +396,6 @@
       "reviewNumber": 80,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        105,
         229
       ],
       "styleAssessment": "reference",
@@ -463,13 +462,11 @@
     },
     {
       "reviewNumber": 98,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        87,
-        77
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
+      "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
+      "skillNumber": 77
     },
     {
       "reviewNumber": 99,
@@ -571,9 +568,10 @@
     },
     {
       "reviewNumber": 114,
-      "category": "rework",
+      "category": "selected",
       "skillNumber": 249,
-      "reason": "Character attacks with wolves, a better pack-attack reference than ghost wolves. Three wolves instead of up to two companions and dense debris need review; not selected as finished."
+      "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 115,
@@ -1230,6 +1228,13 @@
       "category": "selected",
       "skillNumber": 167,
       "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 216,
+      "category": "selected",
+      "skillNumber": 50,
+      "reason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen.",
       "candidateSkillNumbers": []
     }
   ]

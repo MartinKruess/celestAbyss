@@ -36,6 +36,18 @@
     {
       "number": 237,
       "name": "Morrak´s Meister"
+    },
+    {
+      "number": 50,
+      "name": "Feuerlanze"
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm"
+    },
+    {
+      "number": 230,
+      "name": "Blutiger Durchbruch"
     }
   ],
   "possiblyExistingByUser": [
@@ -70,6 +82,23 @@
     {
       "number": 253,
       "name": "Gunst der Sylphen"
+    },
+    {
+      "number": 111,
+      "name": "Sturmklinge"
+    },
+    {
+      "number": 206,
+      "name": "Lunare Inkanation"
+    },
+    {
+      "number": 215,
+      "name": "Heiliges Kreuz"
+    },
+    {
+      "number": 248,
+      "name": "Kreuzhieb",
+      "note": "Möglicherweise mit Kreuzi gemeint; exakten Skill noch abgleichen."
     }
   ]
 }

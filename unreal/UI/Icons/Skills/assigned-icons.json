@@ -316,6 +316,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_049.T_Skill_049"
     },
     {
+      "number": 50,
+      "name": "Feuerlanze",
+      "reviewNumber": 216,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png",
+      "sha256": "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7",
+      "assetName": "T_Skill_050",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_050.T_Skill_050"
+    },
+    {
       "number": 52,
       "name": "Glück des Narrens",
       "reviewNumber": 109,
@@ -476,6 +485,15 @@
       "sha256": "ec21e4650f5ffba620be235032d50264c43c4105f93aabddf30500ebc12fdf04",
       "assetName": "T_Skill_075",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_075.T_Skill_075"
+    },
+    {
+      "number": 77,
+      "name": "Mächtiger Hieb",
+      "reviewNumber": 98,
+      "source": "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png",
+      "sha256": "18cb1904462f04814225495bb2c032754ca05c7fc35b9982f5a09f42211bc246",
+      "assetName": "T_Skill_077",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_077.T_Skill_077"
     },
     {
       "number": 78,
@@ -1225,6 +1243,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_245_Old.T_Skill_245_Old"
     },
     {
+      "number": 249,
+      "name": "Rudelangriff",
+      "reviewNumber": 114,
+      "source": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
+      "sha256": "f4d81064f32ba95f50908d4557d844a8da320f2a542a1e45566d6d6a4fb609d8",
+      "assetName": "T_Skill_249",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_249.T_Skill_249"
+    },
+    {
       "number": 250,
       "name": "Lebenstransfer",
       "reviewNumber": 127,
@@ -1351,15 +1378,6 @@
       "sha256": "16d65aca8f8746b45261a674842b984604f46c0434b1fb6870952c4b634daf76",
       "assetName": "T_SkillRef_000_16d65aca8f87_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_16d65aca8f87_V.T_SkillRef_000_16d65aca8f87_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 98,
-      "sha256": "18cb1904462f04814225495bb2c032754ca05c7fc35b9982f5a09f42211bc246",
-      "assetName": "T_SkillRef_000_18cb1904462f_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_18cb1904462f_V.T_SkillRef_000_18cb1904462f_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/031-elektrisches-feld__bild-062.png",
@@ -1828,15 +1846,6 @@
       "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
       "assetName": "T_SkillRef_000_f3a2c38b3f35_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f3a2c38b3f35_V.T_SkillRef_000_f3a2c38b3f35_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
-      "number": 249,
-      "category": "rework",
-      "reviewNumber": 114,
-      "sha256": "f4d81064f32ba95f50908d4557d844a8da320f2a542a1e45566d6d6a4fb609d8",
-      "assetName": "T_SkillRef_249_f4d81064f32b_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_249_f4d81064f32b_V.T_SkillRef_249_f4d81064f32b_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png",

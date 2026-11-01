@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 147
+Installierte Bilder: 150
 Importe offen: 0
-Offene Skills ohne Bilder: 108
+Offene Skills ohne Bilder: 105
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -57,7 +57,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 047 | Explosionspfeil | Aktive | Installierte Bilder | zugeordnet
 048 | Feuer der Verdammten | Aktive | Offene Skills ohne Bilder | zugeordnet
 049 | Feuerball | Aktive | Installierte Bilder | zugeordnet
-050 | Feuerlanze | Aktive | Offene Skills ohne Bilder | zugeordnet
+050 | Feuerlanze | Aktive | Installierte Bilder | zugeordnet
 051 | Feuerpfeil | Aktive | Offene Skills ohne Bilder | zugeordnet
 052 | Glück des Narrens | Passive | Installierte Bilder | zugeordnet
 053 | Gebundener Schuss | Aktive | Installierte Bilder | zugeordnet
@@ -84,7 +84,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 074 | Festigung des Glaubens | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 075 | Verstärkung des Körpers | Buffs | Installierte Bilder | zugeordnet
 076 | Infernaler Kreuzschlag | Aktive | Offene Skills ohne Bilder | zugeordnet
-077 | Mächtiger Hieb | Aktive | Offene Skills ohne Bilder | zugeordnet
+077 | Mächtiger Hieb | Aktive | Installierte Bilder | zugeordnet
 078 | Göttliche Heilung | Aktive | Installierte Bilder | zugeordnet
 079 | Mentale Erweiterung | Selbstbuffs | Installierte Bilder | keine Klassenzuordnung
 080 | Beweglichkeit | Selbstbuffs | Installierte Bilder | zugeordnet
@@ -248,7 +248,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 246 | Wilde Bindung | Passive | Offene Skills ohne Bilder | zugeordnet
 247 | Beharrlichkeit | Passive | Offene Skills ohne Bilder | zugeordnet
 248 | Kreuzhieb | Aktive | Offene Skills ohne Bilder | zugeordnet
-249 | Rudelangriff | Aktive | Offene Skills ohne Bilder | zugeordnet
+249 | Rudelangriff | Aktive | Installierte Bilder | zugeordnet
 250 | Lebenstransfer | Aktive | Installierte Bilder | zugeordnet
 251 | Blutender Schnitt | Aktive | Installierte Bilder | zugeordnet
 252 | Streitkolbentraining | Passive | Offene Skills ohne Bilder | zugeordnet

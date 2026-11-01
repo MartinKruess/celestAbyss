@@ -1,19 +1,19 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T14:16:13.666677+00:00
+Prüfung: 2026-11-01T14:26:45.573486+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 207.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 147.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
-Ohne eigenes Bild in diesem Ordner: 108.
+Asset-Dateien insgesamt im Ordner: 208.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 150.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 58.
+Ohne eigenes Bild in diesem Ordner: 105.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 49 | 21
-Aktive inklusive Heals und Bewegung | 130 | 73 | 57
+Aktive inklusive Heals und Bewegung | 130 | 76 | 54
 Buffs | 14 | 12 | 2
 Selbstbuffs | 41 | 13 | 28
 
@@ -41,7 +41,7 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
 247 | Beharrlichkeit | Klasse zugeordnet
 252 | Streitkolbentraining | Klasse zugeordnet
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 57
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 54
 
 003 | Abräumer | Klasse zugeordnet
 020 | Brecher des Lichts | Klasse zugeordnet
@@ -51,14 +51,12 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 57
 041 | Erste Hilfe | Klasse zugeordnet
 046 | Ewiges Eis | Klasse zugeordnet
 048 | Feuer der Verdammten | Klasse zugeordnet
-050 | Feuerlanze | Klasse zugeordnet
 051 | Feuerpfeil | Klasse zugeordnet
 061 | Holzspalter | Klasse zugeordnet
 065 | Klingentornado | Klasse zugeordnet
 066 | Kopfschuss | Klasse zugeordnet
 071 | Lebensessenz | Klasse zugeordnet
 076 | Infernaler Kreuzschlag | Klasse zugeordnet
-077 | Mächtiger Hieb | Klasse zugeordnet
 085 | Pforte der Verbannung | keine Klassenzuordnung
 086 | Präzisionsschuss | Klasse zugeordnet
 089 | Schädelspalter | Klasse zugeordnet
@@ -97,7 +95,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 57
 233 | Kriegerischer Ansturm | Klasse zugeordnet
 239 | Frostschauer | Klasse zugeordnet
 248 | Kreuzhieb | Klasse zugeordnet
-249 | Rudelangriff | Klasse zugeordnet
 262 | Durchdringender Schuss | Klasse zugeordnet
 263 | Stoßgebet | Klasse zugeordnet
 
@@ -174,6 +171,7 @@ T_Skill_044_Old | Erweiterung des Geistes | später überarbeiten
 T_Skill_045 | Erweiterung des Körpers
 T_Skill_047 | Explosionspfeil
 T_Skill_049 | Feuerball
+T_Skill_050 | Feuerlanze
 T_Skill_052 | Glück des Narrens
 T_Skill_053 | Gebundener Schuss
 T_Skill_054 | Gefrierbrand
@@ -192,6 +190,7 @@ T_Skill_069 | Kugelblitz
 T_Skill_070 | Kunai Todesstoß
 T_Skill_072 | Lebenssauger
 T_Skill_075 | Verstärkung des Körpers
+T_Skill_077 | Mächtiger Hieb
 T_Skill_078 | Göttliche Heilung
 T_Skill_079 | Mentale Erweiterung
 T_Skill_080 | Beweglichkeit
@@ -275,6 +274,7 @@ T_Skill_241 | Zahl der Opfer
 T_Skill_243 | Technische Perfektion
 T_Skill_244 | Naturgeist
 T_Skill_245_Old | Breitschwert-Training | später überarbeiten
+T_Skill_249 | Rudelangriff
 T_Skill_250 | Lebenstransfer
 T_Skill_251 | Blutender Schnitt
 T_Skill_253 | Gunst der Sylphen
@@ -291,7 +291,6 @@ WEITERE BEHALTENE BILDER IM SELBEN ORDNER – KEINE ZUSÄTZLICHE SKILLABDECKUNG
 T_SkillRef_000_03b10fa648eb_Old | legacy | Zuordnung offen
 T_SkillRef_000_04d9f6bc3c49_V | reserve | Zuordnung offen
 T_SkillRef_000_16d65aca8f87_V | reserve | Zuordnung offen
-T_SkillRef_000_18cb1904462f_V | unassigned | Zuordnung offen
 T_SkillRef_000_1ba40ae6dca7_V | reserve | Zuordnung offen
 T_SkillRef_000_1ed312f744cb_Old | legacy | Zuordnung offen
 T_SkillRef_000_21b98825015a_Old | legacy | Zuordnung offen
@@ -344,7 +343,6 @@ T_SkillRef_000_e8e8c229ea4f_V | unassigned | Zuordnung offen
 T_SkillRef_000_f225370f1040_V | unassigned | Zuordnung offen
 T_SkillRef_000_f2f3f7e29f44_V | reserve | Zuordnung offen
 T_SkillRef_000_f3a2c38b3f35_V | reserve | Zuordnung offen
-T_SkillRef_249_f4d81064f32b_V | rework | Rudelangriff
 T_SkillRef_000_f94088c63505_Old | legacy | Zuordnung offen
 T_SkillRef_000_fcf1708a7782_Old | legacy | Zuordnung offen
 T_SkillRef_000_ff5637f05155_V | reserve | Zuordnung offen
