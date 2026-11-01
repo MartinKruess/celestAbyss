@@ -1,6 +1,6 @@
 {
   "source": "data/skills.json",
-  "catalogCount": 256,
+  "catalogCount": 255,
   "grouping": "Union of base and advancement class; shared skill counted once",
   "defensive": "Additional non-exclusive active protection/avoidance tag",
   "starterIncluded": "Six creature skills 133-138 counted according to actual class assignment",
@@ -310,7 +310,7 @@
       "skillNumbers": [
         2,
         7,
-        21,
+        14,
         24,
         43,
         47,
@@ -702,7 +702,11 @@
         "Archer",
         "Hunter",
         "Gladiator",
-        "Berserker"
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
       ],
       "category": "passive",
       "activeDefensive": false
@@ -806,7 +810,9 @@
       "classes": [
         "Hunter",
         "Archer",
-        "Abenteuer"
+        "Abenteuer",
+        "Summoner",
+        "Soulseeker"
       ],
       "category": "utility",
       "activeDefensive": true
@@ -882,8 +888,6 @@
       "id": "6acc1c7e4826525c70d04b78",
       "name": "Dash",
       "classes": [
-        "Summoner",
-        "Soulseeker",
         "Abenteuer"
       ],
       "category": "utility",
@@ -2509,7 +2513,7 @@
     {
       "nr": 148,
       "id": "6acc1c7e4826525c70d04bf7",
-      "name": "Scharfer Instinkte",
+      "name": "Scharfer Instinkt",
       "classes": [
         "Summoner",
         "Soulseeker",
@@ -2826,14 +2830,6 @@
       "activeDefensive": false
     },
     {
-      "nr": 179,
-      "id": "6acc1c7e4826525c70d04c16",
-      "name": "Dunkle Macht",
-      "classes": [],
-      "category": "group",
-      "activeDefensive": false
-    },
-    {
       "nr": 180,
       "id": "6acc1c7e4826525c70d04c17",
       "name": "Seelenplage",
@@ -3023,22 +3019,6 @@
       ],
       "category": "group",
       "activeDefensive": false
-    },
-    {
-      "nr": 198,
-      "id": "6acc1c7e4826525c70d04c29",
-      "name": "Segen der Mentalität",
-      "classes": [],
-      "category": "group",
-      "activeDefensive": false
-    },
-    {
-      "nr": 199,
-      "id": "6acc1c7e4826525c70d04c2a",
-      "name": "Segen der Verteidigung",
-      "classes": [],
-      "category": "group",
-      "activeDefensive": true
     },
     {
       "nr": 201,
@@ -3744,6 +3724,5 @@
       "category": "offensive",
       "activeDefensive": false
     }
-  ],
-  "sourceCatalogHash": "8248f86b8abd478d497a82aef24d9b3e912fec8ec9e60ec5dbed09eec8741fb7"
+  ]
 }

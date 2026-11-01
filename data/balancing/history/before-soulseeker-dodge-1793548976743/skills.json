@@ -1,0 +1,381 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b71",
+    "skillName_eng": "Dodge Roll",
+    "__v": 0,
+    "category": "active",
+    "cd": 4,
+    "charClass": [
+      "Hunter",
+      "Archer",
+      "Abenteuer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner maximalen Ausdauer und hat 4 Sekunden Cooldown, auf Skilllevel 2 sind es 10 Prozent und 2 Sekunden. Die Rolle dauert vorläufig 1 Sekunde und kostet kein Mana.",
+    "description_eng": "Dodge with a roll. At skill level 1 it costs 15 percent of maximum stamina with a 4 second cooldown; at level 2 it costs 10 percent with a 2 second cooldown. The provisional roll duration is 1 second. It costs no mana.",
+    "dmgType": "Movement",
+    "maxSkillLv": 2,
+    "maxUpgradeLv": 10,
+    "nr": 14,
+    "skillName_de": "Ausweichrolle",
+    "skillpoints": 1,
+    "cooldownScaling": {
+      "type": "table",
+      "values": [
+        4,
+        2
+      ]
+    },
+    "dur": 1,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      },
+      {
+        "resource": "stamina",
+        "reference": "maxStamina",
+        "unit": "fraction",
+        "scaling": {
+          "type": "table",
+          "base": 0.15,
+          "values": [
+            0.15,
+            0.1
+          ]
+        }
+      }
+    ],
+    "castTimeSeconds": 0,
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 4,
+              "perLevel": -2
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "1",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "max": 1,
+            "rule": {
+              "kind": "linear",
+              "base": 0.15,
+              "perLevel": -0.04999999999999999
+            }
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "effectKind": "movement",
+    "target": "self",
+    "type": "movement",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 130,
+      "rankCosts": [
+        130,
+        170
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04b78",
+    "skillName_eng": "Dashing",
+    "__v": 0,
+    "category": "active",
+    "cd": 6,
+    "charClass": [
+      "Summoner",
+      "Soulseeker",
+      "Abenteuer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Rutsche schnell in eine Richtung. Mit höheren Skillstufen sinken Ausdauerkosten, Cooldown und Bewegungsdauer, während die Reichweite steigt. Auf Level 1 bewegst du dich 1 Meter in 1 Sekunde bei 6 Sekunden Cooldown und 50 Prozent Ausdauerkosten. Auf Level 10 sind es 2 Meter in 0,5 Sekunden bei 3 Sekunden Cooldown und 20 Prozent Ausdauerkosten. Dash kostet kein Mana.",
+    "description_eng": "Slide quickly in a direction. Higher skill levels reduce stamina cost, cooldown and movement duration while increasing distance. At level 1, move 1 meter in 1 second with a 6 second cooldown and 50 percent stamina cost. At level 10, move 2 meters in 0.5 seconds with a 3 second cooldown and 20 percent stamina cost. Dash costs no mana.",
+    "dmgType": "Movement",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 21,
+    "skillName_de": "Dash",
+    "skillpoints": 1,
+    "activation": "manual",
+    "cooldownScaling": {
+      "type": "table",
+      "values": [
+        6,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "dur": 1,
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        1,
+        1,
+        1,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "movement": {
+      "type": "directionalSlide",
+      "distanceMeters": 1,
+      "distanceScaling": {
+        "type": "table",
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1.5,
+          1.5,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      },
+      {
+        "resource": "stamina",
+        "reference": "maxStamina",
+        "unit": "fraction",
+        "scaling": {
+          "type": "table",
+          "base": 0.5,
+          "values": [
+            0.5,
+            0.45,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.2
+          ]
+        }
+      }
+    ],
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "thresholds",
+              "base": 6,
+              "changes": [
+                {
+                  "level": 2,
+                  "value": 5
+                },
+                {
+                  "level": 3,
+                  "value": 4
+                },
+                {
+                  "level": 6,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 1,
+            "steps": [
+              0,
+              0,
+              -0.25,
+              0
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "movement",
+            "distanceScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 1,
+            "changes": [
+              {
+                "level": 5,
+                "value": 1.5
+              },
+              {
+                "level": 7,
+                "value": 2
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "1",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "max": 1,
+            "rule": {
+              "kind": "thresholds",
+              "base": 0.5,
+              "changes": [
+                {
+                  "level": 2,
+                  "value": 0.45
+                },
+                {
+                  "level": 3,
+                  "value": 0.4
+                },
+                {
+                  "level": 10,
+                  "value": 0.2
+                }
+              ]
+            }
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "effectKind": "movement",
+    "target": "self",
+    "type": "movement",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

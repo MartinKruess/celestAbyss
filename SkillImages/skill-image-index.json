@@ -1,6 +1,6 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T14:30:51.573991+00:00",
+  "checkedAt": "2026-11-01T16:06:04.555924+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
@@ -326,7 +326,9 @@
       "classes": [
         "Hunter",
         "Archer",
-        "Abenteuer"
+        "Abenteuer",
+        "Summoner",
+        "Soulseeker"
       ],
       "status": "selected",
       "selectedImage": {
@@ -461,8 +463,6 @@
       "name": "Dash",
       "type": "movement",
       "classes": [
-        "Summoner",
-        "Soulseeker",
         "Abenteuer"
       ],
       "status": "selected",

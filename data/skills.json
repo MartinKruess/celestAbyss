@@ -1922,7 +1922,9 @@
     "charClass": [
       "Hunter",
       "Archer",
-      "Abenteuer"
+      "Abenteuer",
+      "Summoner",
+      "Soulseeker"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
@@ -3097,8 +3099,6 @@
     "category": "active",
     "cd": 6,
     "charClass": [
-      "Summoner",
-      "Soulseeker",
       "Abenteuer"
     ],
     "currentSkillLv": 0,

@@ -1,0 +1,13 @@
+{
+  "status": "appliedAndVerified",
+  "backup": "data/balancing/history/before-soulseeker-dodge-1793548976743",
+  "replacedSkill": 21,
+  "replacementSkill": 14,
+  "aliases": [
+    "Summoner",
+    "Soulseeker"
+  ],
+  "existingLearnedDashReferences": 0,
+  "otherDefinitionsUnchanged": true,
+  "generalDashImplemented": false
+}
