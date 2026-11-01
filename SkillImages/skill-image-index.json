@@ -1,20 +1,20 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:11:08.093031+00:00",
+  "checkedAt": "2026-11-01T13:25:09.109969+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 125,
-    "missingSelectedImage": 131,
-    "coveragePercent": 48.83,
+    "selectedSkills": 133,
+    "missingSelectedImage": 123,
+    "coveragePercent": 51.95,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 125,
+      "selected": 133,
       "reserve": 22,
       "unassigned": 12,
       "rework": 3
     },
-    "unrealMappedSkills": 125,
+    "unrealMappedSkills": 133,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -22,8 +22,8 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 30,
-        "missing": 40
+        "selected": 38,
+        "missing": 32
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
@@ -120,13 +120,17 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 200,
+        "path": "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 5,
@@ -1684,13 +1688,17 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 199,
+        "path": "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 85,
@@ -2894,13 +2902,17 @@
         "Gladiator",
         "Berserker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 195,
+        "path": "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 141,
@@ -4044,13 +4056,17 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 196,
+        "path": "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 211,
@@ -4256,13 +4272,17 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 197,
+        "path": "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 223,
@@ -4642,13 +4662,17 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 201,
+        "path": "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 244,
@@ -4896,13 +4920,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 198,
+        "path": "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 258,
@@ -4932,13 +4960,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 194,
+        "path": "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png",
+        "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 260,

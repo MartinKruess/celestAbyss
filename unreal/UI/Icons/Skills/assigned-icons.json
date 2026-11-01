@@ -10,6 +10,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_001.T_Skill_001"
     },
     {
+      "number": 4,
+      "name": "Abschöpfen",
+      "reviewNumber": 200,
+      "source": "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png",
+      "sha256": "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea",
+      "assetName": "T_Skill_004",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_004.T_Skill_004"
+    },
+    {
       "number": 5,
       "name": "Adaption",
       "reviewNumber": 158,
@@ -451,6 +460,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080"
     },
     {
+      "number": 84,
+      "name": "Lähmung",
+      "reviewNumber": 199,
+      "source": "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png",
+      "sha256": "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0",
+      "assetName": "T_Skill_084",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_084.T_Skill_084"
+    },
+    {
       "number": 87,
       "name": "Rotier Schlag",
       "reviewNumber": 33,
@@ -739,6 +757,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_139_Old.T_Skill_139_Old"
     },
     {
+      "number": 140,
+      "name": "Standhaft",
+      "reviewNumber": 195,
+      "source": "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png",
+      "sha256": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
+      "assetName": "T_Skill_140",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_140.T_Skill_140"
+    },
+    {
       "number": 144,
       "name": "Rüstungstraining",
       "reviewNumber": 117,
@@ -928,6 +955,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_203.T_Skill_203"
     },
     {
+      "number": 209,
+      "name": "Verloren in der Dunkelheit",
+      "reviewNumber": 196,
+      "source": "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png",
+      "sha256": "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e",
+      "assetName": "T_Skill_209",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_209.T_Skill_209"
+    },
+    {
       "number": 212,
       "name": "Himmelsbrecher",
       "reviewNumber": 159,
@@ -953,6 +989,15 @@
       "sha256": "ffabc4f59503ead4596c01f2a625983d379b490840c30f8431606db251ee6a4a",
       "assetName": "T_Skill_221_Old",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_221_Old.T_Skill_221_Old"
+    },
+    {
+      "number": 222,
+      "name": "Vergessener Zauber",
+      "reviewNumber": 197,
+      "source": "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png",
+      "sha256": "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863",
+      "assetName": "T_Skill_222",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_222.T_Skill_222"
     },
     {
       "number": 224,
@@ -1045,6 +1090,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_241.T_Skill_241"
     },
     {
+      "number": 243,
+      "name": "Technische Perfektion",
+      "reviewNumber": 201,
+      "source": "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png",
+      "sha256": "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9",
+      "assetName": "T_Skill_243",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_243.T_Skill_243"
+    },
+    {
       "number": 244,
       "name": "Naturgeist",
       "reviewNumber": 129,
@@ -1099,6 +1153,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_256.T_Skill_256"
     },
     {
+      "number": 257,
+      "name": "Feurige Leidenschaft",
+      "reviewNumber": 198,
+      "source": "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png",
+      "sha256": "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320",
+      "assetName": "T_Skill_257",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_257.T_Skill_257"
+    },
+    {
       "number": 258,
       "name": "Erdsäule",
       "reviewNumber": 138,
@@ -1106,6 +1169,15 @@
       "sha256": "819cdabdc2bd85c6cfaa052f721e79eeb72dbdde66b906851a072bede837efa5",
       "assetName": "T_Skill_258",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_258.T_Skill_258"
+    },
+    {
+      "number": 259,
+      "name": "Weisheit des Erdweisen",
+      "reviewNumber": 194,
+      "source": "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png",
+      "sha256": "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10",
+      "assetName": "T_Skill_259",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_259.T_Skill_259"
     },
     {
       "number": 260,

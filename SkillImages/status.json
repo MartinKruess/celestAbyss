@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 125,
-    "open": 131
+    "installed": 133,
+    "open": 123
   },
   "skills": [
     {
@@ -48,10 +48,15 @@
       "name": "Abschöpfen",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -1217,11 +1222,16 @@
       "name": "Lähmung",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
-      "selectionNote": ""
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png"
+        ]
+      ],
+      "selectionNote": "Motiv später prüfen: elektrische Wirkung passt, gesprengte Kette kann jedoch Befreiung statt Lähmung vermitteln."
     },
     {
       "number": 85,
@@ -2011,10 +2021,15 @@
       "name": "Standhaft",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "possibly-existing-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -2820,10 +2835,15 @@
       "name": "Verloren in der Dunkelheit",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -2972,10 +2992,15 @@
       "name": "Vergessener Zauber",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -3272,10 +3297,15 @@
       "name": "Technische Perfektion",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -3465,10 +3495,15 @@
       "name": "Feurige Leidenschaft",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -3492,10 +3527,15 @@
       "name": "Weisheit des Erdweisen",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {

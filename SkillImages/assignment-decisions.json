@@ -1082,6 +1082,62 @@
       "skillNumber": 107,
       "reason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt.",
       "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 194,
+      "category": "selected",
+      "skillNumber": 259,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 195,
+      "category": "selected",
+      "skillNumber": 140,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 196,
+      "category": "selected",
+      "skillNumber": 209,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 197,
+      "category": "selected",
+      "skillNumber": 222,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 198,
+      "category": "selected",
+      "skillNumber": 257,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 199,
+      "category": "selected",
+      "skillNumber": 84,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 200,
+      "category": "selected",
+      "skillNumber": 4,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 201,
+      "category": "selected",
+      "skillNumber": 243,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
     }
   ]
 }

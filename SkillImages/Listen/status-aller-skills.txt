@@ -3,15 +3,15 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 125
+Installierte Bilder: 133
 Importe offen: 0
-Offene Skills ohne Bilder: 131
+Offene Skills ohne Bilder: 123
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
 002 | Überleben | Passive | Offene Skills ohne Bilder | zugeordnet
 003 | Abräumer | Aktive | Offene Skills ohne Bilder | zugeordnet
-004 | Abschöpfen | Passive | Offene Skills ohne Bilder | zugeordnet
+004 | Abschöpfen | Passive | Installierte Bilder | zugeordnet
 005 | Adaption | Passive | Installierte Bilder | zugeordnet
 006 | Adrenalin | Passive | Offene Skills ohne Bilder | zugeordnet
 007 | Armbrusttraining | Passive | Installierte Bilder | zugeordnet
@@ -91,7 +91,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 081 | Naturgewalt | Passive | Offene Skills ohne Bilder | zugeordnet
 082 | Schutz Aura | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 083 | Opfergabe | Passive | Offene Skills ohne Bilder | zugeordnet
-084 | Lähmung | Passive | Offene Skills ohne Bilder | zugeordnet
+084 | Lähmung | Passive | Installierte Bilder | zugeordnet
 085 | Pforte der Verbannung | Aktive | Offene Skills ohne Bilder | keine Klassenzuordnung
 086 | Präzisionsschuss | Aktive | Offene Skills ohne Bilder | zugeordnet
 087 | Rotier Schlag | Aktive | Installierte Bilder | zugeordnet
@@ -146,7 +146,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 137 | Zurückrufen | Aktive | Installierte Bilder | zugeordnet
 138 | Zucht | Passive | Installierte Bilder | zugeordnet
 139 | Ausdauertraining | Passive | Installierte Bilder | zugeordnet
-140 | Standhaft | Passive | Offene Skills ohne Bilder | zugeordnet
+140 | Standhaft | Passive | Installierte Bilder | zugeordnet
 141 | Eiserner Wille | Passive | Offene Skills ohne Bilder | zugeordnet
 142 | Ausweichtraining | Passive | Offene Skills ohne Bilder | zugeordnet
 143 | Immunität | Passive | Offene Skills ohne Bilder | zugeordnet
@@ -210,7 +210,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 206 | Lunare Inkanation | Aktive | Offene Skills ohne Bilder | zugeordnet
 207 | Himmlische Aufopferung | Aktive | Offene Skills ohne Bilder | zugeordnet
 208 | Das ewige Wissen | Passive | Offene Skills ohne Bilder | zugeordnet
-209 | Verloren in der Dunkelheit | Passive | Offene Skills ohne Bilder | zugeordnet
+209 | Verloren in der Dunkelheit | Passive | Installierte Bilder | zugeordnet
 211 | Aurora Wellen | Aktive | Offene Skills ohne Bilder | zugeordnet
 212 | Himmelsbrecher | Aktive | Installierte Bilder | zugeordnet
 213 | Strafendes Licht | Aktive | Offene Skills ohne Bilder | zugeordnet
@@ -222,7 +222,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 219 | Manaexplosion | Aktive | Offene Skills ohne Bilder | zugeordnet
 220 | Bannmagie | Aktive | Installierte Bilder | zugeordnet
 221 | Windschlitzer | Aktive | Installierte Bilder | zugeordnet
-222 | Vergessener Zauber | Passive | Offene Skills ohne Bilder | zugeordnet
+222 | Vergessener Zauber | Passive | Installierte Bilder | zugeordnet
 223 | Geschwindigkeit der Dox | Buffs | Offene Skills ohne Bilder | zugeordnet
 224 | Macht des Feuers | Buffs | Installierte Bilder | zugeordnet
 225 | Macht des Geistes | Buffs | Installierte Bilder | zugeordnet
@@ -243,7 +243,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 240 | Permafrost | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 241 | Zahl der Opfer | Passive | Installierte Bilder | zugeordnet
 242 | Assimilation | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
-243 | Technische Perfektion | Passive | Offene Skills ohne Bilder | zugeordnet
+243 | Technische Perfektion | Passive | Installierte Bilder | zugeordnet
 244 | Naturgeist | Aktive | Installierte Bilder | zugeordnet
 245 | Breitschwert-Training | Passive | Installierte Bilder | zugeordnet
 246 | Wilde Bindung | Passive | Offene Skills ohne Bilder | zugeordnet
@@ -257,9 +257,9 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 254 | Weisheit des Salamanders | Passive | Offene Skills ohne Bilder | zugeordnet
 255 | Felszähne | Aktive | Installierte Bilder | zugeordnet
 256 | Felsensalve | Aktive | Installierte Bilder | zugeordnet
-257 | Feurige Leidenschaft | Passive | Offene Skills ohne Bilder | zugeordnet
+257 | Feurige Leidenschaft | Passive | Installierte Bilder | zugeordnet
 258 | Erdsäule | Aktive | Installierte Bilder | zugeordnet
-259 | Weisheit des Erdweisen | Passive | Offene Skills ohne Bilder | zugeordnet
+259 | Weisheit des Erdweisen | Passive | Installierte Bilder | zugeordnet
 260 | Läuterung | Passive | Installierte Bilder | zugeordnet
 261 | Dornige Rose | Passive | Installierte Bilder | zugeordnet
 262 | Durchdringender Schuss | Aktive | Offene Skills ohne Bilder | zugeordnet

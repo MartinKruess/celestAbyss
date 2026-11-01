@@ -29,3 +29,5 @@ Vorhandene ältere Bilder zählen zum Bestand. Diese Skillbilder später visuell
 - 105 – Seelenernte: neues Bild empfohlen; Skelettbild stilistisch und inhaltlich weniger passend.
 - 238 – Attentäter: beide Bilder unverändert; später mit Reflexe und Beweglichkeit vergleichen.
 - Altes Luminus-Lichtzeichen: Reserve für mögliche spätere Verwendung bei Heiliges Kreuz, Heilige Vernichtung oder Wiederbelebung; noch keine Zuordnung.
+
+- 084 – Lähmung: neues Bild vorerst übernommen; gesprengte Kette kann Befreiung statt gegnerische Lähmung vermitteln. Motiv später prüfen.

@@ -23,7 +23,7 @@
       "explicitlyMissing": false
     },
     "4": {
-      "selectedImageId": null,
+      "selectedImageId": "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -445,9 +445,10 @@
       "explicitlyMissing": false
     },
     "84": {
-      "selectedImageId": null,
+      "selectedImageId": "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0",
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Motiv später prüfen: elektrische Wirkung passt, gesprengte Kette kann jedoch Befreiung statt Lähmung vermitteln."
     },
     "85": {
       "selectedImageId": null,
@@ -748,7 +749,7 @@
       "needsVisualUpdate": true
     },
     "140": {
-      "selectedImageId": null,
+      "selectedImageId": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1070,7 +1071,7 @@
       "explicitlyMissing": false
     },
     "209": {
-      "selectedImageId": null,
+      "selectedImageId": "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1134,7 +1135,7 @@
       "needsVisualUpdate": true
     },
     "222": {
-      "selectedImageId": null,
+      "selectedImageId": "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1242,7 +1243,7 @@
       "explicitlyMissing": false
     },
     "243": {
-      "selectedImageId": null,
+      "selectedImageId": "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1315,7 +1316,7 @@
       "explicitlyMissing": false
     },
     "257": {
-      "selectedImageId": null,
+      "selectedImageId": "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1325,7 +1326,7 @@
       "explicitlyMissing": false
     },
     "259": {
-      "selectedImageId": null,
+      "selectedImageId": "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3103,6 +3104,68 @@
       "locations": [
         "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png"
       ]
+    },
+    "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10": {
+      "path": "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Weisheit des Erdweisen.png",
+        "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png"
+      ]
+    },
+    "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782": {
+      "path": "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/standhaft.png",
+        "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png"
+      ]
+    },
+    "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e": {
+      "path": "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/verloren in der Dunkelheit.png",
+        "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png"
+      ]
+    },
+    "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863": {
+      "path": "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Vergessener Zauber.png",
+        "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png"
+      ]
+    },
+    "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320": {
+      "path": "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/feurige leidenschaft.png",
+        "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png"
+      ]
+    },
+    "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0": {
+      "path": "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Lähmung.png",
+        "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png"
+      ]
+    },
+    "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea": {
+      "path": "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/abschöpfen.png",
+        "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png"
+      ]
+    },
+    "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9": {
+      "path": "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/technische Perfektion.png",
+        "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png"
+      ]
+    },
+    "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png"
+      ]
     }
   },
   "reviewedDecisions": [
@@ -4186,6 +4249,62 @@
       "category": "selected",
       "skillNumber": 107,
       "reason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 194,
+      "category": "selected",
+      "skillNumber": 259,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 195,
+      "category": "selected",
+      "skillNumber": 140,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 196,
+      "category": "selected",
+      "skillNumber": 209,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 197,
+      "category": "selected",
+      "skillNumber": 222,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 198,
+      "category": "selected",
+      "skillNumber": 257,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 199,
+      "category": "selected",
+      "skillNumber": 84,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 200,
+      "category": "selected",
+      "skillNumber": 4,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 201,
+      "category": "selected",
+      "skillNumber": 243,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10140,6 +10259,134 @@
         "reviewDecision": "selected",
         "skillName": "Stählerne Rüstung",
         "assignmentReason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt."
+      },
+      {
+        "reviewNumber": 194,
+        "file": "259-weisheit-des-erdweisen__bild-194.png",
+        "folder": "Skills/259-weisheit-des-erdweisen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Weisheit des Erdweisen.png",
+        "sha256": "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10",
+        "sourceSha256": "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 259,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Weisheit des Erdweisen",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 195,
+        "file": "140-standhaft__bild-195.png",
+        "folder": "Skills/140-standhaft",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/standhaft.png",
+        "sha256": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
+        "sourceSha256": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 140,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Standhaft",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 196,
+        "file": "209-verloren-in-der-dunkelheit__bild-196.png",
+        "folder": "Skills/209-verloren-in-der-dunkelheit",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/verloren in der Dunkelheit.png",
+        "sha256": "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e",
+        "sourceSha256": "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 209,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Verloren in der Dunkelheit",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 197,
+        "file": "222-vergessener-zauber__bild-197.png",
+        "folder": "Skills/222-vergessener-zauber",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Vergessener Zauber.png",
+        "sha256": "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863",
+        "sourceSha256": "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 222,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Vergessener Zauber",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 198,
+        "file": "257-feurige-leidenschaft__bild-198.png",
+        "folder": "Skills/257-feurige-leidenschaft",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/feurige leidenschaft.png",
+        "sha256": "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320",
+        "sourceSha256": "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 257,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Feurige Leidenschaft",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 199,
+        "file": "084-laehmung__bild-199.png",
+        "folder": "Skills/084-laehmung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Lähmung.png",
+        "sha256": "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0",
+        "sourceSha256": "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 84,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Lähmung",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 200,
+        "file": "004-abschoepfen__bild-200.png",
+        "folder": "Skills/004-abschoepfen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/abschöpfen.png",
+        "sha256": "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea",
+        "sourceSha256": "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 4,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Abschöpfen",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 201,
+        "file": "243-technische-perfektion__bild-201.png",
+        "folder": "Skills/243-technische-perfektion",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/technische Perfektion.png",
+        "sha256": "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9",
+        "sourceSha256": "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 243,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Technische Perfektion",
+        "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
       }
     ],
     "reviewNotes": [
@@ -10277,7 +10524,8 @@
   "reviewBatches": [
     "2026-11-01-first-visual-review",
     "2026-11-01-second-visual-review",
-    "2026-11-01-swap-beben-erdbeben"
+    "2026-11-01-swap-beben-erdbeben",
+    "2026-11-01-eight-passive-images"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",
