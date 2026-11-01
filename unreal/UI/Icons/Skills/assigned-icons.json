@@ -451,6 +451,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_096.T_Skill_096"
     },
     {
+      "number": 97,
+      "name": "Schockschuss",
+      "reviewNumber": 143,
+      "source": "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png",
+      "sha256": "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00",
+      "assetName": "T_Skill_097",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_097.T_Skill_097"
+    },
+    {
       "number": 102,
       "name": "Schwerttraining",
       "reviewNumber": 115,
@@ -541,6 +550,24 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_131.T_Skill_131"
     },
     {
+      "number": 136,
+      "name": "Beschwören",
+      "reviewNumber": 172,
+      "source": "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png",
+      "sha256": "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51",
+      "assetName": "T_Skill_136",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_136.T_Skill_136"
+    },
+    {
+      "number": 137,
+      "name": "Zurückrufen",
+      "reviewNumber": 171,
+      "source": "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png",
+      "sha256": "a8153e29bcec4bd39e054c483c9ea294e9087e994c7d96f810b185d058c86d51",
+      "assetName": "T_Skill_137",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_137.T_Skill_137"
+    },
+    {
       "number": 138,
       "name": "Zucht",
       "reviewNumber": 24,
@@ -611,6 +638,15 @@
       "sha256": "a0fef5fd50cf7bd9afb82366ee3cc795a281b8e6d086bb71bcc7df21ea784c1b",
       "assetName": "T_Skill_171",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_171.T_Skill_171"
+    },
+    {
+      "number": 181,
+      "name": "Arkane Aufladung",
+      "reviewNumber": 173,
+      "source": "SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png",
+      "sha256": "b3afa29877a4551f51da10e22e162d6e638641a895ce3c440055f8b73be8437c",
+      "assetName": "T_Skill_181",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_181.T_Skill_181"
     },
     {
       "number": 183,

@@ -1,8 +1,8 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:58:33.685830+00:00
+Prüfung: 2026-11-01T11:14:20.137388+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Ohne Zuordnung im neuen Bildindex: 159.
+Fest ausgewählt: 101; davon installiert/dateiseitig geprüft: 97; Installation offen: 4. Ohne Zuordnung im neuen Bildindex: 155.
 Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
@@ -10,7 +10,7 @@ Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buf
 PRÜFLISTE: AUSWAHL IM NEUEN BILDINDEX NICHT VOLLSTÄNDIG AUFGELÖST
 Kein Nachweis fehlender Bilddateien. Ältere Zuordnungen und Nutzerbestätigungen beachten.
 
-PASSIVE: 50
+PASSIVE: 49
 
 002 | Überleben | passive | kein zugeordneter Bildentwurf
 004 | Abschöpfen | passive | kein zugeordneter Bildentwurf
@@ -45,7 +45,6 @@ PASSIVE: 50
 145 | Durchhalten | passive | kein zugeordneter Bildentwurf
 176 | Ewiger Sieger | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen
 177 | Ungebrochen | passive | kein zugeordneter Bildentwurf
-181 | Arkane Aufladung | passive | kein zugeordneter Bildentwurf
 182 | Macht der Seelen | passive | kein zugeordneter Bildentwurf
 201 | Waffentraining | passive | Nutzer vermutet vorhandenes Bild; Abgleich offen; ungeklärte Kandidaten: 118; ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png
 208 | Das ewige Wissen | passive | kein zugeordneter Bildentwurf
@@ -63,7 +62,7 @@ PASSIVE: 50
 257 | Feurige Leidenschaft | passive | kein zugeordneter Bildentwurf
 259 | Weisheit des Erdweisen | passive | kein zugeordneter Bildentwurf
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 71
 
 003 | Abräumer | skill | kein zugeordneter Bildentwurf
 015 | Beben | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet03/beben-015.png
@@ -91,7 +90,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 087 | Rotier Schlag | skill | Vorlagen/vorläufig: 78; ungeklärte Kandidaten: 33, 97, 98, 99
 089 | Schädelspalter | skill | kein zugeordneter Bildentwurf
 095 | Schildsturm | skill | kein zugeordneter Bildentwurf
-097 | Schockschuss | skill | ungeklärte Kandidaten: 143
 098 | Schockwelle der Regeneration | skill | kein zugeordneter Bildentwurf
 099 | Schrei der Unterwelt | skill | kein zugeordneter Bildentwurf
 100 | Schwäche des Fleisches | skill | kein zugeordneter Bildentwurf
@@ -109,8 +107,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 118 | Vakuumimpuls | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png
 127 | Wutexplosion | skill | kein zugeordneter Bildentwurf
 133 | Tamen | skill | ältere SpellSet-Zuordnung vorhanden: unreal/UI/Icons/Skills/SpellSet02/tamen-133.png
-136 | Beschwören | skill | ungeklärte Kandidaten: 37, 131
-137 | Zurückrufen | skill | ungeklärte Kandidaten: 131
 180 | Seelenplage | skill | kein zugeordneter Bildentwurf
 185 | Seelenschuss | skill | kein zugeordneter Bildentwurf
 186 | Seelensammler | skill | kein zugeordneter Bildentwurf

@@ -1,8 +1,8 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:58:33.685830+00:00
+Prüfung: 2026-11-01T11:14:20.137388+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Ohne Zuordnung im neuen Bildindex: 159.
+Fest ausgewählt: 101; davon installiert/dateiseitig geprüft: 97; Installation offen: 4. Ohne Zuordnung im neuen Bildindex: 155.
 Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
@@ -57,6 +57,7 @@ Skillnr | Skill | Bildnr | Datei
 093 | Schildangriffstraining | 116 | SkillImages/Skills/093-schildangriffstraining/093-schildangriffstraining__bild-116.png
 094 | Schildstoß | 038 | SkillImages/Skills/094-schildstoss/094-schildstoss__bild-038.png
 096 | Schmetterschlag | 163 | SkillImages/Skills/096-schmetterschlag/096-schmetterschlag__bild-163.png
+097 | Schockschuss | 143 | SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png
 102 | Schwerttraining | 115 | SkillImages/Skills/102-schwerttraining/102-schwerttraining__bild-115.png
 113 | Tödlicher Tanz | 040 | SkillImages/Skills/113-toedlicher-tanz/113-toedlicher-tanz__bild-040.png
 114 | Überlebenswille | 153 | SkillImages/Skills/114-ueberlebenswille/114-ueberlebenswille__bild-153.png
@@ -67,6 +68,8 @@ Skillnr | Skill | Bildnr | Datei
 126 | Wirbelnde Klinge | 025 | SkillImages/Skills/126-wirbelnde-klinge/126-wirbelnde-klinge__bild-025.png
 128 | Wutklinge | 161 | SkillImages/Skills/128-wutklinge/128-wutklinge__bild-161.png
 131 | Zweihändiges Axttraining | 120 | SkillImages/Skills/131-zweihaendiges-axttraining/131-zweihaendiges-axttraining__bild-120.png
+136 | Beschwören | 172 | SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png
+137 | Zurückrufen | 171 | SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png
 138 | Zucht | 024 | SkillImages/Skills/138-zucht/138-zucht__bild-024.png
 144 | Rüstungstraining | 117 | SkillImages/Skills/144-ruestungstraining/144-ruestungstraining__bild-117.png
 146 | List des Schurken | 148 | SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png
@@ -75,6 +78,7 @@ Skillnr | Skill | Bildnr | Datei
 161 | Energie der Wut | 160 | SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png
 166 | Alles im Fluss | 166 | SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png
 171 | Aktive Deckung | 126 | SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png
+181 | Arkane Aufladung | 173 | SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png
 183 | Gute Reflexe | 141 | SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png
 184 | Hinterhältiger Pfeil | 142 | SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png
 187 | Hartes Training | 149 | SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png

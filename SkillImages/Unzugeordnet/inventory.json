@@ -4631,8 +4631,8 @@
     },
     {
       "reviewNumber": 143,
-      "file": "Blitzpfeil über den Ruinen__01.png",
-      "folder": "Unzugeordnet",
+      "file": "097-schockschuss__bild-143.png",
+      "folder": "Skills/097-schockschuss",
       "source": "Quellen/Blitzpfeil über den Ruinen.png",
       "sourceSha256": "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00",
       "position": 1,
@@ -4652,16 +4652,15 @@
       ],
       "method": "Original single image copied unchanged",
       "sha256": "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 97,
       "originalCandidateFile": "Blitzpfeil über den Ruinen__01.png",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Electric arrow retained as possible Schockschuss 97. User has not named this extra image; no automatic assignment based solely on electricity.",
-      "candidateSkillNumbers": [
-        97
-      ],
-      "styleAssessment": "compatible"
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer bestätigt die erneut vorgelegte identische Datei ausdrücklich als Schockschuss 097.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "skillName": "Schockschuss"
     },
     {
       "reviewNumber": 144,
@@ -5555,12 +5554,144 @@
       "originalCandidateFile": "confirmed-075.png",
       "skillName": "Verstärkung des Körpers",
       "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 171,
+      "file": "137-zurueckrufen__bild-171.png",
+      "folder": "Skills/137-zurueckrufen",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\Zurückrufen.png",
+      "sha256": "a8153e29bcec4bd39e054c483c9ea294e9087e994c7d96f810b185d058c86d51",
+      "sourceSha256": "a8153e29bcec4bd39e054c483c9ea294e9087e994c7d96f810b185d058c86d51",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 137,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt.",
+      "reviewDecision": "selected",
+      "originalCandidateFile": "confirmed-137-171.png",
+      "skillName": "Zurückrufen",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 172,
+      "file": "136-beschwoeren__bild-172.png",
+      "folder": "Skills/136-beschwoeren",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\Beschwörung.png",
+      "sha256": "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51",
+      "sourceSha256": "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 136,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt.",
+      "reviewDecision": "selected",
+      "originalCandidateFile": "confirmed-136-172.png",
+      "skillName": "Beschwören",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 173,
+      "file": "181-arkane-aufladung__bild-173.png",
+      "folder": "Skills/181-arkane-aufladung",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\Arkane Aufladung.png",
+      "sha256": "b3afa29877a4551f51da10e22e162d6e638641a895ce3c440055f8b73be8437c",
+      "sourceSha256": "b3afa29877a4551f51da10e22e162d6e638641a895ce3c440055f8b73be8437c",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 181,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt.",
+      "reviewDecision": "selected",
+      "originalCandidateFile": "confirmed-181-173.png",
+      "skillName": "Arkane Aufladung",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 174,
+      "file": "150-macht-des-begleiters__bild-174.png",
+      "folder": "Unzugeordnet",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\Macht des Begleiters.png",
+      "sha256": "8240614dc8c3b45f544b5d65b5653a5897e4fb2cf3a44070aa695080dfea5fd1",
+      "sourceSha256": "8240614dc8c3b45f544b5d65b5653a5897e4fb2cf3a44070aa695080dfea5fd1",
+      "size": [
+        1254,
+        1254
+      ],
+      "position": 1,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "status": "unassigned",
+      "classification": "alternative",
+      "skillNumber": 150,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung.",
+      "reviewDecision": "alternative",
+      "originalCandidateFile": "confirmed-150-174.png",
+      "skillName": "Macht des Begleiters",
+      "styleAssessment": "review-or-rework"
     }
   ],
   "reviewNotes": [
     "User wants both images from the shield comparison retained for a future cleaner generated version. Spoken numbers 58/62 do not match the described pair; likely 52/58. None of 52,58,62 deleted."
   ],
-  "selectionStage": "97 confirmed selections installed and natively validated; references and unresolved candidates remain separate.",
+  "selectionStage": "101 confirmed selections; 97 installed; 097, 136, 137 and 181 pending installation while editor remains open.",
   "stylePreference": "User prefers restrained, natural scenes. Effect magnitude should fit the action: small wound healing should look like closing a wound, not a grand spell. Avoid staged leaves and excessive glow.",
   "defenseBreakerVisualDirection": "Brecher der Deckung (19): physical defense being breached, e.g. opponent shield or guard. Brecher des Geistes (55): magical defense or magic shield breaking. No rock wall. These are icon concepts, not new gameplay mechanics.",
   "pendingDesignDiscussion": "User wants to discuss merging Beschwören and Zurückrufen later. Keep skills 136/137 unchanged; combined image 131 is a concept, not an implemented merge."

@@ -43,21 +43,30 @@ def main():
     mapping_file = project / mapping_rel
     mapping = {int(n): p for n, p in re.findall(r'case (\d+): return TEXT\("([^"]+)"\);', mapping_file.read_text())}
     repo_mapping = ROOT / 'unreal' / mapping_rel
-    assert mapping_file.read_bytes() == repo_mapping.read_bytes(), 'Installed mapping differs from repository'
+    prepared_mapping = {int(n): p for n, p in re.findall(r'case (\d+): return TEXT\("([^"]+)"\);', repo_mapping.read_text())}
     assets = {int(p.stem.removeprefix('T_Skill_')): p for p in (project / 'Content/UI/Icons/Skills/Assigned').glob('T_Skill_*.uasset')}
     selected = [d for d in decisions if d['category'] == 'selected']
     selected_ids = {d['skillNumber'] for d in selected}
     assert len(selected_ids) == len(selected)
-    assert set(mapping) == selected_ids == set(assets), 'Selected/mapped/installed skill sets differ'
+    assert set(mapping) == set(assets), 'Installed mapping and asset sets differ'
+    assert set(prepared_mapping) == selected_ids, 'Prepared mapping and selections differ'
     manifest = {e['number']: e for e in installation['icons']}
     source_exports = {e['number']: e for e in read(ROOT / 'unreal/UI/Icons/Skills/assigned-icons.json')['icons']}
     asset_hashes = {Path(e['path']).name: e['sha256'].lower() for e in installation['files']}
+    assert set(manifest) == set(mapping), 'Installation evidence and installed mapping differ'
+    for nr in mapping:
+        assert mapping[nr] == manifest[nr]['assetPath']
+        assert sha(assets[nr]) == asset_hashes[assets[nr].name], f'Installed asset changed: {nr}'
+    installed_selected = set()
+    assert set(source_exports) == selected_ids
     for d in selected:
         nr = d['skillNumber']
         r = records[d['reviewNumber']]
-        assert manifest[nr]['sha256'].lower() == r['sha256'].lower() == source_exports[nr]['sha256'].lower()
-        assert mapping[nr] == source_exports[nr]['assetPath']
-        assert sha(assets[nr]) == asset_hashes[assets[nr].name], f'Installed asset changed: {nr}'
+        assert r['sha256'].lower() == source_exports[nr]['sha256'].lower()
+        assert prepared_mapping[nr] == source_exports[nr]['assetPath']
+        if nr in manifest and manifest[nr]['sha256'].lower() == r['sha256'].lower():
+            installed_selected.add(nr)
+    pending_installation = sorted(selected_ids - installed_selected)
     previous = {s['nr']: s for s in old_index['skills']}
     corrections_path = IMAGES / 'image-availability-corrections.json'
     corrections = read(corrections_path) if corrections_path.exists() else {}
@@ -80,6 +89,7 @@ def main():
         index[-1]['availabilityReview'] = ('selected' if chosen else 'existing-confirmed-by-user' if nr in user_existing
                                            else 'legacy-assignment-present' if index[-1]['legacyDrafts']
                                            else 'possibly-existing-by-user' if nr in user_possible else 'unresolved')
+        index[-1]['installationStatus'] = 'installed' if nr in installed_selected else 'pending' if chosen else 'no-current-selection'
     groups = [('Passive', ['passive']), ('Aktive inklusive Heals und Bewegung', ['skill', 'movement']), ('Buffs', ['buff']), ('Selbstbuffs', ['selfBuff'])]
     counts = []
     for label, types in groups:
@@ -88,7 +98,8 @@ def main():
         counts.append(dict(category=label, total=len(subset), selected=covered, missing=len(subset)-covered))
     summary = dict(totalSkills=len(index), selectedSkills=len(selected_ids), missingSelectedImage=len(index)-len(selected_ids),
                    coveragePercent=round(100*len(selected_ids)/len(index), 2), skillsWithOnlyReworkReferences=sum(s['status']=='rework-reference' for s in index),
-                   imageCounts=dict(Counter(d['category'] for d in decisions)), unrealMappedSkills=len(mapping), gameImported=True,
+                   imageCounts=dict(Counter(d['category'] for d in decisions)), unrealMappedSkills=len(installed_selected), gameImported=not pending_installation,
+                   pendingInstallation=pending_installation,
                    legacyDraftSkillCount=sum(bool(s['legacyDrafts']) for s in index), categories=counts)
     stamp = datetime.now(timezone.utc).isoformat()
     inspection = 'Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.'
@@ -98,14 +109,14 @@ def main():
     reviewed_hashes = {r['sha256'].lower() for r in inventory}
     source_only = [p for p in extra if sha(ROOT / p) not in reviewed_hashes]
     write(IMAGES / 'unreal-image-audit.json', dict(checkedAt=stamp, projectRoot=str(project), mappingFile=str(mapping_file), mappedIcons=len(mapping),
-          existingMappedAssets=len(assets), inspection=inspection, selectedSourceHashesMatch=True, installedAssetHashesMatch=True,
+          existingMappedAssets=len(assets), pendingInstallation=pending_installation, inspection=inspection, selectedSourceHashesMatch=True, installedAssetHashesMatch=True,
           nativeValidation=installation['nativeValidation'], nativeValidationScope='Existing installation evidence; not rerun in this audit',
           categories=counts, pngFilesOutsideReviewedPool=extra, duplicatesOfInventory=len(extra)-len(source_only),
           sourceSheetsAndOverviewWithoutIndividualDecision=source_only,
           assets=[dict(nr=n, path=str(p), sha256=sha(p)) for n,p in sorted(assets.items())]))
     reports = IMAGES / 'Listen'
     intro = ['SKILLBILD ABDECKUNG', '', f'Prüfung: {stamp}', f'Gesamter Katalog: {len(index)} eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.',
-             f'Fest ausgewählt und im Spielprojekt dateiseitig geprüft: {len(selected_ids)}. Ohne Zuordnung im neuen Bildindex: {len(index)-len(selected_ids)}.',
+             f'Fest ausgewählt: {len(selected_ids)}; davon installiert/dateiseitig geprüft: {len(installed_selected)}; Installation offen: {len(pending_installation)}. Ohne Zuordnung im neuen Bildindex: {len(index)-len(selected_ids)}.',
              'Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: '+installation.get('nativeTestLog', 'unreal-installation.json')+'; Installationsnachweise und Asset-Hashes stimmen überein.',
              'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | BELEGT | FEHLEND']
     intro += [f'{c["category"]} | {c["total"]} | {c["selected"]} | {c["missing"]}' for c in counts]

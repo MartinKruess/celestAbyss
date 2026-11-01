@@ -772,12 +772,11 @@
     },
     {
       "reviewNumber": 143,
-      "category": "unassigned",
-      "reason": "Electric arrow retained as possible Schockschuss 97. User has not named this extra image; no automatic assignment based solely on electricity.",
-      "candidateSkillNumbers": [
-        97
-      ],
-      "styleAssessment": "compatible"
+      "category": "selected",
+      "reason": "Nutzer bestätigt die erneut vorgelegte identische Datei ausdrücklich als Schockschuss 097.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "skillNumber": 97
     },
     {
       "reviewNumber": 144,
@@ -947,6 +946,30 @@
       "category": "selected",
       "skillNumber": 75,
       "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+    },
+    {
+      "reviewNumber": 171,
+      "category": "selected",
+      "skillNumber": 137,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 172,
+      "category": "selected",
+      "skillNumber": 136,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 173,
+      "category": "selected",
+      "skillNumber": 181,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 174,
+      "category": "alternative",
+      "skillNumber": 150,
+      "reason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung."
     }
   ]
 }

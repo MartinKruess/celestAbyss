@@ -1,6 +1,6 @@
 OFFENE BILDER UND VORLAGEN
 
-Prüfung: 2026-11-01T09:58:33.685830+00:00
+Prüfung: 2026-11-01T11:14:20.137388+00:00
 Bildzahlen und Skillzahlen getrennt; keine neue Freigabe abgeleitet.
 
 VORLÄUFIG ZUGEORDNET: 1 Bilder
@@ -21,7 +21,7 @@ STILPRÜFUNG/ÜBERARBEITUNG: 5 Bilder
 162 | 109 Sturm der Wut
     Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection.
 
-ALTERNATIVEN: 15 Bilder
+ALTERNATIVEN: 16 Bilder
 
 004 | 052 Glück des Narrens
     New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative.
@@ -53,8 +53,10 @@ ALTERNATIVEN: 15 Bilder
     Triptych alternative; dedicated new single image selected instead.
 102 | 038 Erdbeben
     Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected.
+174 | 150 Macht des Begleiters
+    Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung.
 
-ZUORDNUNG OFFEN: 22 Bilder
+ZUORDNUNG OFFEN: 21 Bilder
 
 011 | 014 Ausweichrolle / 021 Dash / 191 Flinke Füße
     Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.
@@ -98,5 +100,3 @@ ZUORDNUNG OFFEN: 22 Bilder
     User identified Morrak. Catalogue 237 is Morraks Meister, a passive improvement; the separate quest-bound base summon has no catalogue entry. Preserve new summoning reference without assigning it as the passive or inventing a new skill.
 131 | 136 Beschwören / 137 Zurückrufen
     Combined summoning/recall image retained intact. User explicitly wants to discuss merging the two abilities later. No shared runtime icon or gameplay merge applied yet.
-143 | 097 Schockschuss
-    Electric arrow retained as possible Schockschuss 97. User has not named this extra image; no automatic assignment based solely on electricity.

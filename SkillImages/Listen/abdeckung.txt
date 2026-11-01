@@ -1,14 +1,14 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:58:33.685830+00:00
+Prüfung: 2026-11-01T11:14:20.137388+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 97. Ohne Zuordnung im neuen Bildindex: 159.
+Fest ausgewählt: 101; davon installiert/dateiseitig geprüft: 97; Installation offen: 4. Ohne Zuordnung im neuen Bildindex: 155.
 Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
 KATEGORIE | GESAMT | BELEGT | FEHLEND
-Passive | 70 | 20 | 50
-Aktive inklusive Heals und Bewegung | 130 | 56 | 74
+Passive | 70 | 21 | 49
+Aktive inklusive Heals und Bewegung | 130 | 59 | 71
 Buffs | 15 | 11 | 4
 Selbstbuffs | 41 | 10 | 31
 
@@ -16,7 +16,7 @@ FEHLEND bezeichnet nur die fehlende Auswahl im neuen Bildindex, NICHT sicher feh
 Vorhandene ältere Zuordnungen und vom Nutzer bestätigte Bilder sind in der Prüfliste ausdrücklich gekennzeichnet.
 
 BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):
-{'selected': 97, 'alternative': 15, 'unassigned': 22, 'rework': 5, 'provisional': 1}
+{'selected': 101, 'alternative': 16, 'unassigned': 21, 'rework': 5, 'provisional': 1}
 4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.
 15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.
 93 weitere PNG-Dateien außerhalb des bewerteten Pools: 75 identische Inventarkopien, 18 Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.

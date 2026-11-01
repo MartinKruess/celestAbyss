@@ -1,35 +1,41 @@
 {
   "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
-  "checkedAt": "2026-11-01T09:58:33.685830+00:00",
+  "checkedAt": "2026-11-01T11:14:20.137388+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 97,
-    "missingSelectedImage": 159,
-    "coveragePercent": 37.89,
+    "selectedSkills": 101,
+    "missingSelectedImage": 155,
+    "coveragePercent": 39.45,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
-      "selected": 97,
-      "alternative": 15,
-      "unassigned": 22,
+      "selected": 101,
+      "alternative": 16,
+      "unassigned": 21,
       "rework": 5,
       "provisional": 1
     },
     "unrealMappedSkills": 97,
-    "gameImported": true,
+    "gameImported": false,
+    "pendingInstallation": [
+      97,
+      136,
+      137,
+      181
+    ],
     "legacyDraftSkillCount": 42,
     "categories": [
       {
         "category": "Passive",
         "total": 70,
-        "selected": 20,
-        "missing": 50
+        "selected": 21,
+        "missing": 49
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 56,
-        "missing": 74
+        "selected": 59,
+        "missing": 71
       },
       {
         "category": "Buffs",
@@ -73,7 +79,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/erleuchtung-001.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 2,
@@ -94,7 +101,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 3,
@@ -109,7 +117,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 4,
@@ -124,7 +133,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 5,
@@ -153,7 +163,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 6,
@@ -170,7 +181,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 7,
@@ -191,7 +203,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 8,
@@ -210,7 +223,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 9,
@@ -231,7 +245,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 10,
@@ -246,7 +261,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 11,
@@ -267,7 +283,8 @@
         36
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 12,
@@ -282,7 +299,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 13,
@@ -301,7 +319,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 14,
@@ -336,7 +355,8 @@
         63
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 15,
@@ -353,7 +373,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 16,
@@ -374,7 +395,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/wasserfesseln-016.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 17,
@@ -393,7 +415,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 18,
@@ -414,7 +437,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/bogenschiesstraining-018.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 19,
@@ -433,7 +457,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 20,
@@ -448,7 +473,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 21,
@@ -469,7 +495,8 @@
         63
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 22,
@@ -490,7 +517,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/dolchtraining-022.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 23,
@@ -505,7 +533,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 24,
@@ -524,7 +553,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 25,
@@ -544,7 +574,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 26,
@@ -565,7 +596,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 27,
@@ -580,7 +612,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 28,
@@ -595,7 +628,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 29,
@@ -628,7 +662,8 @@
         69
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 30,
@@ -649,7 +684,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 31,
@@ -676,7 +712,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 32,
@@ -695,7 +732,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 33,
@@ -710,7 +748,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 34,
@@ -727,7 +766,8 @@
         51
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 35,
@@ -746,7 +786,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 36,
@@ -769,7 +810,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 37,
@@ -784,7 +826,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 38,
@@ -813,7 +856,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/erdbeben-038.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 39,
@@ -836,7 +880,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/erdbrecher-039.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 40,
@@ -855,7 +900,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 41,
@@ -871,7 +917,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 42,
@@ -886,7 +933,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 43,
@@ -907,7 +955,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 44,
@@ -934,7 +983,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 45,
@@ -960,7 +1010,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-koerpers-045.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 46,
@@ -978,7 +1029,8 @@
         75
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 47,
@@ -997,7 +1049,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 48,
@@ -1012,7 +1065,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 49,
@@ -1039,7 +1093,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/feuerball-049.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 50,
@@ -1054,7 +1109,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 51,
@@ -1071,7 +1127,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 52,
@@ -1096,7 +1153,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 53,
@@ -1115,7 +1173,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 54,
@@ -1130,7 +1189,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 55,
@@ -1149,7 +1209,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 56,
@@ -1166,7 +1227,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 57,
@@ -1191,7 +1253,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 58,
@@ -1210,7 +1273,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 59,
@@ -1229,7 +1293,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 60,
@@ -1246,7 +1311,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 61,
@@ -1261,7 +1327,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 62,
@@ -1278,7 +1345,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 63,
@@ -1299,7 +1367,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 64,
@@ -1318,7 +1387,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 65,
@@ -1333,7 +1403,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 66,
@@ -1348,7 +1419,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 67,
@@ -1364,7 +1436,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 68,
@@ -1383,7 +1456,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 69,
@@ -1404,7 +1478,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 70,
@@ -1423,7 +1498,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 71,
@@ -1438,7 +1514,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 72,
@@ -1457,7 +1534,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 73,
@@ -1469,7 +1547,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 74,
@@ -1484,7 +1563,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 75,
@@ -1506,7 +1586,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 76,
@@ -1521,7 +1602,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 77,
@@ -1544,7 +1626,8 @@
         99
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 78,
@@ -1563,7 +1646,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 79,
@@ -1579,7 +1663,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 80,
@@ -1600,7 +1685,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 81,
@@ -1618,7 +1704,8 @@
         47
       ],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 82,
@@ -1635,7 +1722,8 @@
         51
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 83,
@@ -1650,7 +1738,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 84,
@@ -1665,7 +1754,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 85,
@@ -1677,7 +1767,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 86,
@@ -1692,7 +1783,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 87,
@@ -1718,7 +1810,8 @@
         99
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 88,
@@ -1737,7 +1830,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 89,
@@ -1752,7 +1846,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 90,
@@ -1777,7 +1872,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 91,
@@ -1796,7 +1892,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 92,
@@ -1815,7 +1912,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 93,
@@ -1838,7 +1936,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 94,
@@ -1857,7 +1956,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 95,
@@ -1872,7 +1972,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 96,
@@ -1893,7 +1994,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 97,
@@ -1903,14 +2005,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 143,
+        "path": "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png",
+        "reason": "Nutzer bestätigt die erneut vorgelegte identische Datei ausdrücklich als Schockschuss 097."
+      },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        143
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "selected",
+      "installationStatus": "pending"
     },
     {
       "nr": 98,
@@ -1925,7 +2030,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 99,
@@ -1940,7 +2046,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 100,
@@ -1955,7 +2062,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 101,
@@ -1972,7 +2080,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 102,
@@ -1995,7 +2104,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/schwerttraining-102.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 103,
@@ -2014,7 +2124,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 104,
@@ -2033,7 +2144,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 105,
@@ -2050,7 +2162,8 @@
         80
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 106,
@@ -2068,7 +2181,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 107,
@@ -2085,7 +2199,8 @@
         167
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 108,
@@ -2100,7 +2215,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 109,
@@ -2123,7 +2239,8 @@
         33
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 110,
@@ -2138,7 +2255,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 111,
@@ -2153,7 +2271,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 112,
@@ -2168,7 +2287,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 113,
@@ -2187,7 +2307,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 114,
@@ -2209,7 +2330,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 115,
@@ -2230,7 +2352,8 @@
         46
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 116,
@@ -2245,7 +2368,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 117,
@@ -2260,7 +2384,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 118,
@@ -2277,7 +2402,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 119,
@@ -2292,7 +2418,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 120,
@@ -2313,7 +2440,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 121,
@@ -2332,7 +2460,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 122,
@@ -2347,7 +2476,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 123,
@@ -2362,7 +2492,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 124,
@@ -2384,7 +2515,8 @@
         47
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 125,
@@ -2416,7 +2548,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 126,
@@ -2440,7 +2573,8 @@
         57
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 127,
@@ -2455,7 +2589,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 128,
@@ -2479,7 +2614,8 @@
         99
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 129,
@@ -2491,7 +2627,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 131,
@@ -2512,7 +2649,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 132,
@@ -2527,7 +2665,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 133,
@@ -2567,7 +2706,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 134,
@@ -2607,7 +2747,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 135,
@@ -2647,7 +2788,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 136,
@@ -2680,15 +2822,20 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 172,
+        "path": "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         37,
         131
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "selected",
+      "installationStatus": "pending"
     },
     {
       "nr": 137,
@@ -2721,14 +2868,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 171,
+        "path": "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         131
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "selected",
+      "installationStatus": "pending"
     },
     {
       "nr": 138,
@@ -2772,7 +2924,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 139,
@@ -2812,7 +2965,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 140,
@@ -2831,7 +2985,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 141,
@@ -2846,7 +3001,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 142,
@@ -2863,7 +3019,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 143,
@@ -2878,7 +3035,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 144,
@@ -2922,7 +3080,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 145,
@@ -2938,7 +3097,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 146,
@@ -2957,7 +3117,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 147,
@@ -2973,7 +3134,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 148,
@@ -2989,7 +3151,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 149,
@@ -3005,7 +3168,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 150,
@@ -3022,10 +3186,17 @@
         "path": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
         "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
       },
-      "draftImages": [],
+      "draftImages": [
+        {
+          "reviewNumber": 174,
+          "path": "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png",
+          "reason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung."
+        }
+      ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 151,
@@ -3037,7 +3208,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 152,
@@ -3052,7 +3224,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 153,
@@ -3067,7 +3240,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 154,
@@ -3082,7 +3256,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 155,
@@ -3094,7 +3269,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 156,
@@ -3109,7 +3285,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 157,
@@ -3128,7 +3305,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 158,
@@ -3145,7 +3323,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 159,
@@ -3157,7 +3336,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 160,
@@ -3174,7 +3354,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 161,
@@ -3193,7 +3374,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 162,
@@ -3208,7 +3390,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 163,
@@ -3223,7 +3406,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 164,
@@ -3238,7 +3422,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 165,
@@ -3255,7 +3440,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 166,
@@ -3274,7 +3460,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 167,
@@ -3289,7 +3476,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 169,
@@ -3304,7 +3492,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 171,
@@ -3334,7 +3523,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 172,
@@ -3349,7 +3539,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 173,
@@ -3364,7 +3555,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 174,
@@ -3379,7 +3571,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 175,
@@ -3394,7 +3587,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 176,
@@ -3409,7 +3603,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 177,
@@ -3424,7 +3619,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 178,
@@ -3439,7 +3635,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 179,
@@ -3451,7 +3648,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 180,
@@ -3466,7 +3664,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 181,
@@ -3476,12 +3675,17 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 173,
+        "path": "SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "selected",
+      "installationStatus": "pending"
     },
     {
       "nr": 182,
@@ -3493,7 +3697,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 183,
@@ -3512,7 +3717,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 184,
@@ -3531,7 +3737,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 185,
@@ -3546,7 +3753,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 186,
@@ -3561,7 +3769,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 187,
@@ -3580,7 +3789,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 188,
@@ -3599,7 +3809,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 189,
@@ -3614,7 +3825,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 190,
@@ -3629,7 +3841,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 191,
@@ -3652,7 +3865,8 @@
         11
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 192,
@@ -3675,7 +3889,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 193,
@@ -3694,7 +3909,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 194,
@@ -3713,7 +3929,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 195,
@@ -3729,7 +3946,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 196,
@@ -3745,7 +3963,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 197,
@@ -3764,7 +3983,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 201,
@@ -3806,7 +4026,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 202,
@@ -3821,7 +4042,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 203,
@@ -3840,7 +4062,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 204,
@@ -3855,7 +4078,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 205,
@@ -3870,7 +4094,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 206,
@@ -3885,7 +4110,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 207,
@@ -3900,7 +4126,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 208,
@@ -3917,7 +4144,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 209,
@@ -3932,7 +4160,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 211,
@@ -3947,7 +4176,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 212,
@@ -3968,7 +4198,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 213,
@@ -3983,7 +4214,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 214,
@@ -3998,7 +4230,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 215,
@@ -4013,7 +4246,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 216,
@@ -4028,7 +4262,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 217,
@@ -4045,7 +4280,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 218,
@@ -4062,7 +4298,8 @@
         75
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 219,
@@ -4077,7 +4314,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 220,
@@ -4094,7 +4332,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 221,
@@ -4115,7 +4354,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 222,
@@ -4130,7 +4370,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 223,
@@ -4147,7 +4388,8 @@
         30
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 224,
@@ -4168,7 +4410,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/macht-des-feuers-224.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 225,
@@ -4187,7 +4430,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 226,
@@ -4206,7 +4450,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 227,
@@ -4221,7 +4466,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 228,
@@ -4242,7 +4488,8 @@
         51
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 229,
@@ -4259,7 +4506,8 @@
         80
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 230,
@@ -4274,7 +4522,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 231,
@@ -4295,7 +4544,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 232,
@@ -4310,7 +4560,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 233,
@@ -4325,7 +4576,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 234,
@@ -4342,7 +4594,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 235,
@@ -4374,7 +4627,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 236,
@@ -4389,7 +4643,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 237,
@@ -4407,7 +4662,8 @@
         128
       ],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user"
+      "availabilityReview": "existing-confirmed-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 238,
@@ -4428,7 +4684,8 @@
         30
       ],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 239,
@@ -4445,7 +4702,8 @@
         69
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 240,
@@ -4460,7 +4718,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 241,
@@ -4479,7 +4738,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 242,
@@ -4494,7 +4754,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 243,
@@ -4509,7 +4770,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 244,
@@ -4528,7 +4790,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 245,
@@ -4544,7 +4807,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
       ],
-      "availabilityReview": "legacy-assignment-present"
+      "availabilityReview": "legacy-assignment-present",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 246,
@@ -4558,7 +4822,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 247,
@@ -4572,7 +4837,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 248,
@@ -4586,7 +4852,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 249,
@@ -4611,7 +4878,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 250,
@@ -4629,7 +4897,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 251,
@@ -4647,7 +4916,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 252,
@@ -4662,7 +4932,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 253,
@@ -4677,7 +4948,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user"
+      "availabilityReview": "possibly-existing-by-user",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 254,
@@ -4692,7 +4964,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 255,
@@ -4717,7 +4990,8 @@
       ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 256,
@@ -4738,7 +5012,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png"
       ],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 257,
@@ -4753,7 +5028,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 258,
@@ -4772,7 +5048,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 259,
@@ -4787,7 +5064,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 260,
@@ -4806,7 +5084,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 261,
@@ -4825,7 +5104,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "selected"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 262,
@@ -4840,7 +5120,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     },
     {
       "nr": 263,
@@ -4855,7 +5136,8 @@
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved"
+      "availabilityReview": "unresolved",
+      "installationStatus": "no-current-selection"
     }
   ]
 }
