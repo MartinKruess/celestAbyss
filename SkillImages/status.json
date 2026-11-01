@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 144,
-    "open": 112
+    "installed": 147,
+    "open": 109
   },
   "skills": [
     {
@@ -509,12 +509,7 @@
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
-      "previews": [
-        [
-          "Kandidat 51",
-          "SkillImages/Unzugeordnet/set4__06.png"
-        ]
-      ],
+      "previews": [],
       "selectionNote": ""
     },
     {
@@ -1220,12 +1215,12 @@
       "name": "Schutz Aura",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
         [
-          "Kandidat 51",
+          "Ausgewählt",
           "SkillImages/Unzugeordnet/set4__06.png"
         ]
       ],
@@ -2402,10 +2397,15 @@
       "name": "Entgiftung",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -2985,12 +2985,7 @@
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
-      "previews": [
-        [
-          "Kandidat 75",
-          "SkillImages/Unzugeordnet/set6__06.png"
-        ]
-      ],
+      "previews": [],
       "selectionNote": ""
     },
     {
@@ -3303,12 +3298,12 @@
       "name": "Permafrost",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
         [
-          "Kandidat 75",
+          "Ausgewählt",
           "SkillImages/Unzugeordnet/set6__06.png"
         ]
       ],

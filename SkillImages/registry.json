@@ -435,7 +435,7 @@
       "explicitlyMissing": false
     },
     "82": {
-      "selectedImageId": null,
+      "selectedImageId": "7d1e073d8443a87e05e5523c2bad5a5565854dd09e17938467e17b391dbf5621",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -884,7 +884,7 @@
       "explicitlyMissing": false
     },
     "167": {
-      "selectedImageId": null,
+      "selectedImageId": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1228,7 +1228,7 @@
       "explicitlyMissing": false
     },
     "240": {
-      "selectedImageId": null,
+      "selectedImageId": "13b570ea83c2d78ce3825f9c68c5bb30509baacdeaa979eef3dfb1375d35d58a",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -2083,6 +2083,7 @@
       "locations": [
         "C:/Users/Nitram-PC/Downloads/skills/linked/Läuterung.png",
         "SkillImages/Quellen/Sanfte Heilmagie im Ruinenlicht.png",
+        "SkillImages/Skills/167-entgiftung/167-entgiftung__bild-215.png",
         "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png"
       ]
     },
@@ -3509,13 +3510,11 @@
     },
     {
       "reviewNumber": 51,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        34,
-        82
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären."
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 82
     },
     {
       "reviewNumber": 52,
@@ -3609,13 +3608,11 @@
     },
     {
       "reviewNumber": 75,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        218,
-        240
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Nutzer schlägt das Eiskreuz für Permafrost 240 vor; noch keine endgültige Auswahl. Aus Ewiges Eis und kristallisierter Wassersphäre entfernt."
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 240
     },
     {
       "reviewNumber": 76,
@@ -4473,6 +4470,13 @@
       "category": "selected",
       "skillNumber": 60,
       "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 215,
+      "category": "selected",
+      "skillNumber": 167,
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
       "candidateSkillNumbers": []
     }
   ],
@@ -6118,19 +6122,17 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "7d1e073d8443a87e05e5523c2bad5a5565854dd09e17938467e17b391dbf5621",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 82,
         "reviewNumber": 51,
         "originalCandidateFile": "set4__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "reviewDecision": "unassigned",
-        "assignmentReason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären.",
-        "candidateSkillNumbers": [
-          34,
-          82
-        ],
-        "styleAssessment": "style_review"
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "style_review",
+        "skillName": "Schutz Aura"
       },
       {
         "file": "171-aktive-deckung__bild-052.png",
@@ -6857,20 +6859,18 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "13b570ea83c2d78ce3825f9c68c5bb30509baacdeaa979eef3dfb1375d35d58a",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 240,
         "reviewNumber": 75,
-        "reviewDecision": "unassigned",
+        "reviewDecision": "selected",
         "reviewNote": "Retain pending discussion; scarce usable ice candidate",
         "originalCandidateFile": "set6__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "assignmentReason": "Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig.",
-        "candidateSkillNumbers": [
-          218,
-          240
-        ],
-        "styleAssessment": "style_review"
+        "classification": "selected",
+        "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "style_review",
+        "skillName": "Permafrost"
       },
       {
         "file": "090-schattendolch__bild-076.png",
@@ -10762,6 +10762,22 @@
         "reviewDecision": "selected",
         "skillName": "Hoffnungsschimmer",
         "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
+      {
+        "reviewNumber": 215,
+        "file": "167-entgiftung__bild-215.png",
+        "folder": "Skills/167-entgiftung",
+        "source": "D:/Projects/celestAbyss/SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
+        "sha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+        "sourceSha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 167,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Entgiftung",
+        "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
       }
     ],
     "reviewNotes": [
@@ -10905,7 +10921,8 @@
     "2026-11-01-five-more-passive-images",
     "2026-11-01-immunity-curse-replacement",
     "2026-11-01-shield-frostburn-hunting",
-    "2026-11-01-four-passives-hope-dodge"
+    "2026-11-01-four-passives-hope-dodge",
+    "2026-11-01-selfbuff-permafrost-protection-detox"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",
@@ -10920,6 +10937,10 @@
     "Luminus 231 behält Bild 133. Altes Lichtzeichen in Reserve; mögliche spätere Verwendung für Heiliges Kreuz 215, Heilige Vernichtung 216 oder Wiederbelebung nur besprechen, noch keine Zuordnung.",
     "Attentäter 238: Bilder 151 und Kandidat 030 unverändert lassen. Später mit Reflexe und Beweglichkeit vergleichen.",
     "Kandidat 131 ausdrücklich aus Projektquellen und Unreal entfernt; Downloads des Nutzers unverändert.",
-    "Beben 015 und Erdbeben 038 auf Nutzerwunsch getauscht: Beben erhält Bild 102; Erdbeben das mächtigere ältere Bild 175. Erdbrecher 039 bleibt Bild 106."
+    "Beben 015 und Erdbeben 038 auf Nutzerwunsch getauscht: Beben erhält Bild 102; Erdbeben das mächtigere ältere Bild 175. Erdbrecher 039 bleibt Bild 106.",
+    "Provozieren 158: alter SpellSet04-Vorschlag roter-krieger.png gefunden; keine bestätigte Auswahl, Nutzer zum Motivabgleich gefragt.",
+    "Stolz des Kriegers 160 / Geist des Kriegers 173: alter SpellSet07-Vorschlag krieger-mit-attributsymbolen.png gefunden; exakten Skill noch bestätigen.",
+    "Geist des Feuers 178: Nutzer erinnert bestehendes Bild; konkrete Datei noch nicht identifiziert. Kein Auftrag zur Neuerstellung.",
+    "Energieausbruch 034: Nutzer lehnt Kandidat 051 ab; endgültig nur für Schutz Aura 082 ausgewählt."
   ]
 }

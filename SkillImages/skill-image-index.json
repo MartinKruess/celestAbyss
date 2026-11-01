@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:57:49.454730+00:00",
+  "checkedAt": "2026-11-01T14:05:31.764874+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 144,
-    "missingSelectedImage": 112,
-    "coveragePercent": 56.25,
+    "selectedSkills": 147,
+    "missingSelectedImage": 109,
+    "coveragePercent": 57.42,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 144,
+      "selected": 147,
       "reserve": 23,
-      "unassigned": 11,
+      "unassigned": 9,
       "rework": 3,
       "alternative": 2
     },
-    "unrealMappedSkills": 144,
+    "unrealMappedSkills": 147,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -41,8 +41,8 @@
       {
         "category": "Selbstbuffs",
         "total": 41,
-        "selected": 10,
-        "missing": 31
+        "selected": 13,
+        "missing": 28
       }
     ]
   },
@@ -728,9 +728,7 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        51
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -1680,15 +1678,17 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 51,
+        "path": "SkillImages/Unzugeordnet/set4__06.png",
+        "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
+      },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        51
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 83,
@@ -3437,13 +3437,17 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 215,
+        "path": "SkillImages/Skills/167-entgiftung/167-entgiftung__bild-215.png",
+        "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 169,
@@ -4245,9 +4249,7 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        75
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "unresolved",
       "installationStatus": "no-current-selection"
@@ -4656,15 +4658,17 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 75,
+        "path": "SkillImages/Unzugeordnet/set6__06.png",
+        "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
+      },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        75
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 241,

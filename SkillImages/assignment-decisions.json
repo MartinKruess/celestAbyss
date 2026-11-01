@@ -263,13 +263,11 @@
     },
     {
       "reviewNumber": 51,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        34,
-        82
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären."
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 82
     },
     {
       "reviewNumber": 52,
@@ -363,13 +361,11 @@
     },
     {
       "reviewNumber": 75,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        218,
-        240
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Nutzer schlägt das Eiskreuz für Permafrost 240 vor; noch keine endgültige Auswahl. Aus Ewiges Eis und kristallisierter Wassersphäre entfernt."
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 240
     },
     {
       "reviewNumber": 76,
@@ -1227,6 +1223,13 @@
       "category": "selected",
       "skillNumber": 60,
       "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 215,
+      "category": "selected",
+      "skillNumber": 167,
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
       "candidateSkillNumbers": []
     }
   ]

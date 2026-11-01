@@ -1,13 +1,13 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T13:57:49.454730+00:00
+Prüfung: 2026-11-01T14:05:31.764874+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 206.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 144.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 62.
-Ohne eigenes Bild in diesem Ordner: 112.
+Asset-Dateien insgesamt im Ordner: 207.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 147.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
+Ohne eigenes Bild in diesem Ordner: 109.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
@@ -15,7 +15,7 @@ KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 49 | 21
 Aktive inklusive Heals und Bewegung | 130 | 73 | 57
 Buffs | 15 | 12 | 3
-Selbstbuffs | 41 | 10 | 31
+Selbstbuffs | 41 | 13 | 28
 
 PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
 
@@ -107,12 +107,11 @@ BUFFS – NICHT IM ASSIGNED-ORDNER: 3
 179 | Dunkle Macht | keine Klassenzuordnung
 223 | Geschwindigkeit der Dox | Klasse zugeordnet
 
-SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 31
+SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 28
 
 012 | Aufladung | Klasse zugeordnet
 034 | Energieausbruch | Klasse zugeordnet
 074 | Festigung des Glaubens | Klasse zugeordnet
-082 | Schutz Aura | Klasse zugeordnet
 148 | Scharfer Instinkt | Klasse zugeordnet
 149 | Macht der Wildnis | Klasse zugeordnet
 151 | Für die Ehre | keine Klassenzuordnung
@@ -128,7 +127,6 @@ SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 31
 163 | Volles Potential | Klasse zugeordnet
 164 | Natürlicher Schutz | Klasse zugeordnet
 165 | Aura Unterdrückung | Klasse zugeordnet
-167 | Entgiftung | Klasse zugeordnet
 169 | Innere Unruhe | Klasse zugeordnet
 172 | Kampfinstinkt | Klasse zugeordnet
 173 | Geist des Kriegers | Klasse zugeordnet
@@ -138,7 +136,6 @@ SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 31
 189 | Herz des Verräters | Klasse zugeordnet
 190 | Keine Gnade | Klasse zugeordnet
 236 | Teufelspakt | Klasse zugeordnet
-240 | Permafrost | Klasse zugeordnet
 242 | Assimilation | Klasse zugeordnet
 
 VOLLSTÄNDIGER INSTALLIERTER BESTAND
@@ -199,6 +196,7 @@ T_Skill_075 | Verstärkung des Körpers
 T_Skill_078 | Göttliche Heilung
 T_Skill_079 | Mentale Erweiterung
 T_Skill_080 | Beweglichkeit
+T_Skill_082 | Schutz Aura
 T_Skill_083 | Opfergabe
 T_Skill_084 | Lähmung
 T_Skill_087 | Rotier Schlag
@@ -243,6 +241,7 @@ T_Skill_150 | Macht des Begleiters
 T_Skill_157 | Pfeil der Vorfahren
 T_Skill_161 | Energie der Wut
 T_Skill_166 | Alles im Fluss
+T_Skill_167 | Entgiftung
 T_Skill_171 | Aktive Deckung
 T_Skill_181 | Arkane Aufladung
 T_Skill_183 | Gute Reflexe
@@ -272,6 +271,7 @@ T_Skill_234_Old | Zorn des Henkers | später überarbeiten
 T_Skill_235 | Meteoritenschauer
 T_Skill_237 | Morrak´s Meister
 T_Skill_238 | Attentäter
+T_Skill_240 | Permafrost
 T_Skill_241 | Zahl der Opfer
 T_Skill_243 | Technische Perfektion
 T_Skill_244 | Naturgeist
@@ -291,7 +291,6 @@ T_Skill_261 | Dornige Rose
 WEITERE BEHALTENE BILDER IM SELBEN ORDNER – KEINE ZUSÄTZLICHE SKILLABDECKUNG
 T_SkillRef_000_03b10fa648eb_Old | legacy | Zuordnung offen
 T_SkillRef_000_04d9f6bc3c49_V | reserve | Zuordnung offen
-T_SkillRef_000_13b570ea83c2_V | unassigned | Zuordnung offen
 T_SkillRef_000_16d65aca8f87_V | reserve | Zuordnung offen
 T_SkillRef_000_18cb1904462f_V | unassigned | Zuordnung offen
 T_SkillRef_000_1ba40ae6dca7_V | reserve | Zuordnung offen
@@ -318,7 +317,6 @@ T_SkillRef_000_691d71b0f0ce_Old | legacy | Zuordnung offen
 T_SkillRef_000_6998ad6cea93_V | reserve | Zuordnung offen
 T_SkillRef_000_7bc822460b0b_Old | legacy | Zuordnung offen
 T_SkillRef_000_7cec44b3a5ed_V | reserve | Zuordnung offen
-T_SkillRef_000_7d1e073d8443_V | unassigned | Zuordnung offen
 T_SkillRef_000_812e1b4fd4b1_Old | legacy | Zuordnung offen
 T_SkillRef_000_8240614dc8c3_V | reserve | Zuordnung offen
 T_SkillRef_000_8af507a154ca_Old | legacy | Zuordnung offen

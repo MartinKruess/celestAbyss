@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 144
+Installierte Bilder: 147
 Importe offen: 0
-Offene Skills ohne Bilder: 112
+Offene Skills ohne Bilder: 109
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -89,7 +89,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 079 | Mentale Erweiterung | Selbstbuffs | Installierte Bilder | keine Klassenzuordnung
 080 | Beweglichkeit | Selbstbuffs | Installierte Bilder | zugeordnet
 081 | Naturgewalt | Passive | Offene Skills ohne Bilder | zugeordnet
-082 | Schutz Aura | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
+082 | Schutz Aura | Selbstbuffs | Installierte Bilder | zugeordnet
 083 | Opfergabe | Passive | Installierte Bilder | zugeordnet
 084 | Lähmung | Passive | Installierte Bilder | zugeordnet
 085 | Pforte der Verbannung | Aktive | Offene Skills ohne Bilder | keine Klassenzuordnung
@@ -173,7 +173,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 164 | Natürlicher Schutz | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 165 | Aura Unterdrückung | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 166 | Alles im Fluss | Buffs | Installierte Bilder | zugeordnet
-167 | Entgiftung | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
+167 | Entgiftung | Selbstbuffs | Installierte Bilder | zugeordnet
 169 | Innere Unruhe | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 171 | Aktive Deckung | Selbstbuffs | Installierte Bilder | zugeordnet
 172 | Kampfinstinkt | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
@@ -240,7 +240,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 237 | Morrak´s Meister | Passive | Installierte Bilder | zugeordnet
 238 | Attentäter | Selbstbuffs | Installierte Bilder | zugeordnet
 239 | Frostschauer | Aktive | Offene Skills ohne Bilder | zugeordnet
-240 | Permafrost | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
+240 | Permafrost | Selbstbuffs | Installierte Bilder | zugeordnet
 241 | Zahl der Opfer | Passive | Installierte Bilder | zugeordnet
 242 | Assimilation | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 243 | Technische Perfektion | Passive | Installierte Bilder | zugeordnet

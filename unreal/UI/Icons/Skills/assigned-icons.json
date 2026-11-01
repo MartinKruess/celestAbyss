@@ -505,6 +505,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080"
     },
     {
+      "number": 82,
+      "name": "Schutz Aura",
+      "reviewNumber": 51,
+      "source": "SkillImages/Unzugeordnet/set4__06.png",
+      "sha256": "7d1e073d8443a87e05e5523c2bad5a5565854dd09e17938467e17b391dbf5621",
+      "assetName": "T_Skill_082",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_082.T_Skill_082"
+    },
+    {
       "number": 83,
       "name": "Opfergabe",
       "reviewNumber": 212,
@@ -901,6 +910,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_166.T_Skill_166"
     },
     {
+      "number": 167,
+      "name": "Entgiftung",
+      "reviewNumber": 215,
+      "source": "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
+      "sha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+      "assetName": "T_Skill_167",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_167.T_Skill_167"
+    },
+    {
       "number": 171,
       "name": "Aktive Deckung",
       "reviewNumber": 126,
@@ -1162,6 +1180,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_238.T_Skill_238"
     },
     {
+      "number": 240,
+      "name": "Permafrost",
+      "reviewNumber": 75,
+      "source": "SkillImages/Unzugeordnet/set6__06.png",
+      "sha256": "13b570ea83c2d78ce3825f9c68c5bb30509baacdeaa979eef3dfb1375d35d58a",
+      "assetName": "T_Skill_240",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_240.T_Skill_240"
+    },
+    {
       "number": 241,
       "name": "Zahl der Opfer",
       "reviewNumber": 152,
@@ -1315,15 +1342,6 @@
       "sha256": "04d9f6bc3c4933211fc8617bd4463c9130e984276a515bd4042823802f991683",
       "assetName": "T_SkillRef_000_04d9f6bc3c49_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_04d9f6bc3c49_V.T_SkillRef_000_04d9f6bc3c49_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/set6__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 75,
-      "sha256": "13b570ea83c2d78ce3825f9c68c5bb30509baacdeaa979eef3dfb1375d35d58a",
-      "assetName": "T_SkillRef_000_13b570ea83c2_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_13b570ea83c2_V.T_SkillRef_000_13b570ea83c2_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/090-schattendolch__bild-076.png",
@@ -1558,15 +1576,6 @@
       "sha256": "7cec44b3a5edea0d40a18699da4dfd044f97b7079c90bca5d8a9dd464617fcfb",
       "assetName": "T_SkillRef_000_7cec44b3a5ed_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_7cec44b3a5ed_V.T_SkillRef_000_7cec44b3a5ed_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/set4__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 51,
-      "sha256": "7d1e073d8443a87e05e5523c2bad5a5565854dd09e17938467e17b391dbf5621",
-      "assetName": "T_SkillRef_000_7d1e073d8443_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_7d1e073d8443_V.T_SkillRef_000_7d1e073d8443_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png",

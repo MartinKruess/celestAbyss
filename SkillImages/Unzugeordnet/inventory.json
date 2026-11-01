@@ -1640,19 +1640,17 @@
       ],
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "7d1e073d8443a87e05e5523c2bad5a5565854dd09e17938467e17b391dbf5621",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 82,
       "reviewNumber": 51,
       "originalCandidateFile": "set4__06.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären.",
-      "candidateSkillNumbers": [
-        34,
-        82
-      ],
-      "styleAssessment": "style_review"
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "skillName": "Schutz Aura"
     },
     {
       "file": "171-aktive-deckung__bild-052.png",
@@ -2379,20 +2377,18 @@
       ],
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "13b570ea83c2d78ce3825f9c68c5bb30509baacdeaa979eef3dfb1375d35d58a",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 240,
       "reviewNumber": 75,
-      "reviewDecision": "unassigned",
+      "reviewDecision": "selected",
       "reviewNote": "Retain pending discussion; scarce usable ice candidate",
       "originalCandidateFile": "set6__06.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "assignmentReason": "Eiskristall/Stern ohne erkennbares Ziel: Ewiges Eis, Wassersphäre oder Gefängnis nicht eindeutig.",
-      "candidateSkillNumbers": [
-        218,
-        240
-      ],
-      "styleAssessment": "style_review"
+      "classification": "selected",
+      "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "skillName": "Permafrost"
     },
     {
       "file": "090-schattendolch__bild-076.png",
@@ -6284,6 +6280,22 @@
       "reviewDecision": "selected",
       "skillName": "Hoffnungsschimmer",
       "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+    },
+    {
+      "reviewNumber": 215,
+      "file": "167-entgiftung__bild-215.png",
+      "folder": "Skills/167-entgiftung",
+      "source": "D:/Projects/celestAbyss/SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
+      "sha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+      "sourceSha256": "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 167,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Entgiftung",
+      "assignmentReason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen."
     }
   ],
   "reviewNotes": [
