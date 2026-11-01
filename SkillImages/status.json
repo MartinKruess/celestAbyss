@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 138,
-    "open": 118
+    "installed": 140,
+    "open": 116
   },
   "skills": [
     {
@@ -139,10 +139,15 @@
       "name": "Auf der Jagd",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "possibly-existing-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -309,10 +314,6 @@
           "SkillImages/Unzugeordnet/set5-ersatz__06.png"
         ],
         [
-          "Kandidat 11",
-          "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
-        ],
-        [
           "Kandidat 30",
           "SkillImages/Unzugeordnet/set10__03.png"
         ],
@@ -414,10 +415,15 @@
       "name": "Eiserner Schild",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "existing-confirmed-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -791,10 +797,14 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png"
+          "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png"
         ]
       ],
-      "selectionNote": "Vorerst übernommen, später überarbeiten: schmerzhafte Kälte erkennbar; viele Eisspitzen und helle Effekte wirken unruhig und wie eine Eiskreatur."
+      "selectionNote": ""
     },
     {
       "number": 55,
@@ -3482,7 +3492,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png"
+          "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png"
         ]
       ],
       "selectionNote": ""

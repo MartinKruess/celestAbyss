@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 138
+Installierte Bilder: 140
 Importe offen: 0
-Offene Skills ohne Bilder: 118
+Offene Skills ohne Bilder: 116
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -17,7 +17,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 007 | Armbrusttraining | Passive | Installierte Bilder | zugeordnet
 008 | Astralkörper | Aktive | Installierte Bilder | zugeordnet
 009 | Ätherregen | Aktive | Installierte Bilder | zugeordnet
-010 | Auf der Jagd | Passive | Offene Skills ohne Bilder | zugeordnet
+010 | Auf der Jagd | Passive | Installierte Bilder | zugeordnet
 011 | Aufgeladener Schlag | Aktive | Installierte Bilder | zugeordnet
 012 | Aufladung | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
 013 | Ausbruch der Wut | Aktive | Installierte Bilder | zugeordnet
@@ -35,7 +35,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 025 | Doppelsprung | Aktive | Installierte Bilder | zugeordnet
 026 | Dual Axttraining | Passive | Installierte Bilder | zugeordnet
 027 | Dunkler Schlag | Aktive | Offene Skills ohne Bilder | zugeordnet
-028 | Eiserner Schild | Passive | Offene Skills ohne Bilder | zugeordnet
+028 | Eiserner Schild | Passive | Installierte Bilder | zugeordnet
 029 | Eislanze | Aktive | Installierte Bilder | zugeordnet
 030 | Eisranken | Aktive | Installierte Bilder | zugeordnet
 031 | Elektrisches Feld | Aktive | Installierte Bilder | zugeordnet

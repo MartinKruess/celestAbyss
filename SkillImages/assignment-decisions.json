@@ -48,12 +48,11 @@
     },
     {
       "reviewNumber": 11,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        21
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar."
+      "reason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität.",
+      "skillNumber": 10
     },
     {
       "reviewNumber": 12,
@@ -1169,7 +1168,7 @@
     },
     {
       "reviewNumber": 206,
-      "category": "selected",
+      "category": "alternative",
       "skillNumber": 54,
       "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
       "candidateSkillNumbers": []
@@ -1186,6 +1185,20 @@
       "category": "selected",
       "skillNumber": 143,
       "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 209,
+      "category": "selected",
+      "skillNumber": 28,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 210,
+      "category": "selected",
+      "skillNumber": 54,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
       "candidateSkillNumbers": []
     }
   ]

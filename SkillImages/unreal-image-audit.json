@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-01T13:37:33.319764+00:00",
+  "checkedAt": "2026-11-01T13:51:07.892029+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-  "mappedIcons": 138,
-  "existingMappedAssets": 138,
+  "mappedIcons": 140,
+  "existingMappedAssets": 140,
   "pendingInstallation": [],
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "selectedSourceHashesMatch": true,
@@ -14,8 +14,8 @@
     {
       "category": "Passive",
       "total": 70,
-      "selected": 43,
-      "missing": 27
+      "selected": 45,
+      "missing": 25
     },
     {
       "category": "Aktive inklusive Heals und Bewegung",
@@ -183,6 +183,11 @@
       "sha256": "f9db7bcc13e5a7f4bc4a4f66c78f9d5e978aa2d5e1349e61b510d6c0a6ec0c58"
     },
     {
+      "nr": 10,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_010.uasset",
+      "sha256": "bd44e4099198abc1f58de0536a7815a9cc4718a99c70745c9889094912051282"
+    },
+    {
       "nr": 11,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_011.uasset",
       "sha256": "e5a3b30fec5f20c3a579ea859881de183c433d290130d55f818715f1b9f3d99e"
@@ -246,6 +251,11 @@
       "nr": 26,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_026.uasset",
       "sha256": "82eb09b58b60b1f863a34f58169797da52688c8668f2f459f176bb19297c5ec9"
+    },
+    {
+      "nr": 28,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_028.uasset",
+      "sha256": "0cb9b61fd4b535cc8896d6cbdc62ee235223754ad5d14b6b517412a6c366fddd"
     },
     {
       "nr": 29,
@@ -330,7 +340,7 @@
     {
       "nr": 54,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_054.uasset",
-      "sha256": "9e402d4437f45adf45d1f0741ba25736eb163919f531f66d0e8bdd2f7e11953f"
+      "sha256": "d114894f4e3c5aa8222a087516cbccd6c916c93e50a487b6f44202c0dcabf19b"
     },
     {
       "nr": 55,

@@ -1,6 +1,7 @@
 {
-  "totalAssets": 200,
-  "installedAtUtc": "2026-11-01T13:37:12.4077214Z",
+  "installedAtUtc": "2026-11-01T13:50:46.2636302Z",
+  "nativeValidation": "passed",
+  "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "files": [
     {
       "sha256": "51DB916A8D57054156B50767C721E12435DC68936DE4BE673A9E20A86910FCA8",
@@ -25,6 +26,10 @@
     {
       "sha256": "F9DB7BCC13E5A7F4BC4A4F66C78F9D5E978AA2D5E1349E61B510D6C0A6EC0C58",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_009.uasset"
+    },
+    {
+      "sha256": "BD44E4099198ABC1F58DE0536A7815A9CC4718A99C70745C9889094912051282",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_010.uasset"
     },
     {
       "sha256": "E5A3B30FEC5F20C3A579EA859881DE183C433D290130D55F818715F1B9F3D99E",
@@ -77,6 +82,10 @@
     {
       "sha256": "82EB09B58B60B1F863A34F58169797DA52688C8668F2F459F176BB19297C5EC9",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_026.uasset"
+    },
+    {
+      "sha256": "0CB9B61FD4B535CC8896D6CBDC62EE235223754AD5D14B6B517412A6C366FDDD",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_028.uasset"
     },
     {
       "sha256": "A3234AD2C3C84492B6151AD2C405C4DFAD300EB56447A3389C900EDA3945ED30",
@@ -143,7 +152,7 @@
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_053.uasset"
     },
     {
-      "sha256": "9E402D4437F45ADF45D1F0741BA25736EB163919F531F66D0E8BDD2F7E11953F",
+      "sha256": "D114894F4E3C5AA8222A087516CBCCD6C916C93E50A487B6F44202C0DCABF19B",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_054.uasset"
     },
     {
@@ -719,10 +728,6 @@
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b70a2e60e639_Old.uasset"
     },
     {
-      "sha256": "FC48F111CAE3D342045AC03144616DDE10651317C789C3D5FFAADD68E96E7F00",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_bcd526783490_V.uasset"
-    },
-    {
       "sha256": "BA9493EEAC39C7BB3D94EEA7E44F682E9994F536F5670CC8D9711CC03FE51132",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_c4478f057ca7_V.uasset"
     },
@@ -737,6 +742,10 @@
     {
       "sha256": "3D477F06F6673A7242CBF8AC18B4AE2F1424272CE8B31C6ACD04B7C5E8F55860",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_249_ce203446c157_V.uasset"
+    },
+    {
+      "sha256": "21F994D8526D9143A1221ACDC6E768FB846F4D25292F01EB31FA8B26F628722C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_054_d78ba1c2891d_V.uasset"
     },
     {
       "sha256": "AC4A9A8FD4D63529C71C60BCAD5BF5BA96725D5B28D844DC26D63F58F262F38A",
@@ -807,11 +816,11 @@
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIcons.h"
     },
     {
-      "sha256": "80B835975D1868E5FC95A7BA4661B97D4E9FB66D46C2E03F5E2FFD444D8EEE05",
+      "sha256": "B650D4107EF46F74B7F9E753E7A7FAAE2E7861DD740F4842309D739590298376",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl"
     },
     {
-      "sha256": "64BD2928EB03069E799AA409C533457785E6A2E3B17FCBD55182A97B738F8B54",
+      "sha256": "4279C1252CB86848927E892600FAB708077579A18DF36085758170DC3DBA5161",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIconReferences.inl"
     },
     {
@@ -827,11 +836,11 @@
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\Tests\\CelestSkillIconTests.cpp"
     },
     {
-      "sha256": "5CA17789355BCCA4FC098E1C48B8978CDEA6B75A798A225280F34F0F4884044F",
+      "sha256": "F3E6FC7EF9A81CAC75E9E616F366CEDF08CDBC0346B6DC747DF669A89A91A4EA",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.dll"
     },
     {
-      "sha256": "1708FF1A291C3581DDE314582D159A76CB2EA77A3F94D9754DFE1BC73FCCEBC4",
+      "sha256": "54E2B89D83B193E6AA8CF06B36A04AC73E2DC92B1708C9F9CC3A8F59323DA795",
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.pdb"
     },
     {
@@ -893,6 +902,15 @@
       "sha256": "ea3b70aed069e26155a80596cc751b4856ba4b9d47a09e41286b4468207f00e2",
       "assetName": "T_Skill_009",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_009.T_Skill_009"
+    },
+    {
+      "number": 10,
+      "name": "Auf der Jagd",
+      "reviewNumber": 11,
+      "source": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
+      "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
+      "assetName": "T_Skill_010",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_010.T_Skill_010"
     },
     {
       "number": 11,
@@ -1010,6 +1028,15 @@
       "sha256": "0cc85c84a8c4d2f6fc46d50eb750d5f2cdec19e2e9434064e1806e932df1c012",
       "assetName": "T_Skill_026",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_026.T_Skill_026"
+    },
+    {
+      "number": 28,
+      "name": "Eiserner Schild",
+      "reviewNumber": 209,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+      "sha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+      "assetName": "T_Skill_028",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_028.T_Skill_028"
     },
     {
       "number": 29,
@@ -1158,9 +1185,9 @@
     {
       "number": 54,
       "name": "Gefrierbrand",
-      "reviewNumber": 206,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
-      "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "reviewNumber": 210,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+      "sha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
       "assetName": "T_Skill_054",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_054.T_Skill_054"
     },
@@ -2014,7 +2041,7 @@
       "number": 254,
       "name": "Weisheit des Salamanders",
       "reviewNumber": 205,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
       "sha256": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
       "assetName": "T_Skill_254",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_254.T_Skill_254"
@@ -2083,7 +2110,7 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_261.T_Skill_261"
     }
   ],
-  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\SkillIconInstallBackup\\20261101-143710-832",
+  "totalAssets": 202,
   "references": [
     {
       "source": "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png",
@@ -2455,15 +2482,6 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b70a2e60e639_Old.T_SkillRef_000_b70a2e60e639_Old"
     },
     {
-      "source": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 11,
-      "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
-      "assetName": "T_SkillRef_000_bcd526783490_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_bcd526783490_V.T_SkillRef_000_bcd526783490_V"
-    },
-    {
       "source": "SkillImages/Unzugeordnet/set2__03.png",
       "number": 0,
       "category": "reserve",
@@ -2498,6 +2516,15 @@
       "sha256": "ce203446c1571faaa8e9f092cb9836f1007828b6f6de629e4bdbc365f3b9756e",
       "assetName": "T_SkillRef_249_ce203446c157_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_249_ce203446c157_V.T_SkillRef_249_ce203446c157_V"
+    },
+    {
+      "source": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
+      "number": 54,
+      "category": "alternative",
+      "reviewNumber": 206,
+      "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "assetName": "T_SkillRef_054_d78ba1c2891d_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_054_d78ba1c2891d_V.T_SkillRef_054_d78ba1c2891d_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set3__06.png",
@@ -2644,9 +2671,8 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_ff5637f05155_V.T_SkillRef_000_ff5637f05155_V"
     }
   ],
-  "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
-  "count": 138,
-  "nativeValidation": "passed",
+  "count": 140,
+  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\SkillIconInstallBackup\\20261101-145044-594",
   "nativeTest": "Celest.SkillIcons.AssignedAssets",
   "nativeTestLog": "tmp/skill-icons-installed-tests.log",
   "visiblePIEVerified": false

@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:37:33.319764+00:00",
+  "checkedAt": "2026-11-01T13:51:07.892029+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 138,
-    "missingSelectedImage": 118,
-    "coveragePercent": 53.91,
+    "selectedSkills": 140,
+    "missingSelectedImage": 116,
+    "coveragePercent": 54.69,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 138,
+      "selected": 140,
       "reserve": 23,
-      "unassigned": 12,
+      "unassigned": 11,
       "rework": 3,
-      "alternative": 1
+      "alternative": 2
     },
-    "unrealMappedSkills": 138,
+    "unrealMappedSkills": 140,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -23,8 +23,8 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 43,
-        "missing": 27
+        "selected": 45,
+        "missing": 25
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
@@ -251,13 +251,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 11,
+        "path": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
+        "reason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 11,
@@ -469,7 +473,6 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [
-        11,
         30,
         63
       ],
@@ -598,13 +601,17 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 209,
+        "path": "SkillImages/Skills/028-eiserner-schild/028-eiserner-schild__bild-209.png",
+        "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 29,
@@ -1124,11 +1131,17 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 206,
-        "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
-        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+        "reviewNumber": 210,
+        "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-210.png",
+        "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
       },
-      "draftImages": [],
+      "draftImages": [
+        {
+          "reviewNumber": 206,
+          "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
+          "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+        }
+      ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",

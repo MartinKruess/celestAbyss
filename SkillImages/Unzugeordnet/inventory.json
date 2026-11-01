@@ -336,18 +336,17 @@
       ],
       "method": "Original single image copied unchanged",
       "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 10,
       "reviewNumber": 11,
       "originalCandidateFile": "ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.",
-      "candidateSkillNumbers": [
-        21
-      ],
-      "styleAssessment": "compatible"
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "skillName": "Auf der Jagd"
     },
     {
       "file": "001-erleuchtung__bild-012.png",
@@ -6150,11 +6149,11 @@
       "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
       "sourceSha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
       "position": 1,
-      "status": "selected",
+      "status": "unassigned",
       "skillNumber": 54,
       "candidateSkillNumbers": [],
-      "classification": "selected",
-      "reviewDecision": "selected",
+      "classification": "alternative",
+      "reviewDecision": "alternative",
       "skillName": "Gefrierbrand",
       "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
     },
@@ -6189,6 +6188,38 @@
       "reviewDecision": "selected",
       "skillName": "Immunität",
       "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
+    },
+    {
+      "reviewNumber": 209,
+      "file": "028-eiserner-schild__bild-209.png",
+      "folder": "Skills/028-eiserner-schild",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+      "sha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+      "sourceSha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 28,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Eiserner Schild",
+      "assignmentReason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
+    },
+    {
+      "reviewNumber": 210,
+      "file": "054-gefrierbrand__bild-210.png",
+      "folder": "Skills/054-gefrierbrand",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+      "sha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
+      "sourceSha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 54,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Gefrierbrand",
+      "assignmentReason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
     }
   ],
   "reviewNotes": [

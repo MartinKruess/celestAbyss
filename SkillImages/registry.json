@@ -53,7 +53,7 @@
       "explicitlyMissing": false
     },
     "10": {
-      "selectedImageId": null,
+      "selectedImageId": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -145,7 +145,7 @@
       "explicitlyMissing": false
     },
     "28": {
-      "selectedImageId": null,
+      "selectedImageId": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -286,10 +286,9 @@
       "explicitlyMissing": false
     },
     "54": {
-      "selectedImageId": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "selectedImageId": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
       "legacyImages": [],
-      "explicitlyMissing": false,
-      "selectionNote": "Vorerst übernommen, später überarbeiten: schmerzhafte Kälte erkennbar; viele Eisspitzen und helle Effekte wirken unruhig und wie eine Eiskreatur."
+      "explicitlyMissing": false
     },
     "55": {
       "selectedImageId": "044a22e72536fa8fdfc95e4bb115ede8e8c1220ac6c081cfebe0abc94524f6dc",
@@ -3101,9 +3100,8 @@
       ]
     },
     "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
+      "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
         "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png"
       ]
     },
@@ -3164,9 +3162,9 @@
       ]
     },
     "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
         "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png"
       ]
     },
@@ -3187,7 +3185,7 @@
     "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3": {
       "path": "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/gunst der Sylphen.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/gunst der Sylphen.png",
         "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png"
       ]
     },
@@ -3201,8 +3199,46 @@
     "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d": {
       "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/imunität-II.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/imunität-II.png",
         "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png"
+      ]
+    },
+    "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png"
+      ]
+    },
+    "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png"
+      ]
+    },
+    "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+        "SkillImages/Skills/028-eiserner-schild/028-eiserner-schild__bild-209.png"
+      ]
+    },
+    "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+        "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-210.png"
+      ]
+    },
+    "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png"
+      ]
+    },
+    "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png"
       ]
     }
   },
@@ -3254,12 +3290,11 @@
     },
     {
       "reviewNumber": 11,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        21
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar."
+      "reason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität.",
+      "skillNumber": 10
     },
     {
       "reviewNumber": 12,
@@ -4375,7 +4410,7 @@
     },
     {
       "reviewNumber": 206,
-      "category": "selected",
+      "category": "alternative",
       "skillNumber": 54,
       "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
       "candidateSkillNumbers": []
@@ -4392,6 +4427,20 @@
       "category": "selected",
       "skillNumber": 143,
       "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 209,
+      "category": "selected",
+      "skillNumber": 28,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 210,
+      "category": "selected",
+      "skillNumber": 54,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
       "candidateSkillNumbers": []
     }
   ],
@@ -4733,18 +4782,17 @@
         ],
         "method": "Original single image copied unchanged",
         "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 10,
         "reviewNumber": 11,
         "originalCandidateFile": "ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "reviewDecision": "unassigned",
-        "assignmentReason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.",
-        "candidateSkillNumbers": [
-          21
-        ],
-        "styleAssessment": "compatible"
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "compatible",
+        "skillName": "Auf der Jagd"
       },
       {
         "file": "001-erleuchtung__bild-012.png",
@@ -10547,11 +10595,11 @@
         "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
         "sourceSha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
         "position": 1,
-        "status": "selected",
+        "status": "unassigned",
         "skillNumber": 54,
         "candidateSkillNumbers": [],
-        "classification": "selected",
-        "reviewDecision": "selected",
+        "classification": "alternative",
+        "reviewDecision": "alternative",
         "skillName": "Gefrierbrand",
         "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
       },
@@ -10586,6 +10634,38 @@
         "reviewDecision": "selected",
         "skillName": "Immunität",
         "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
+      },
+      {
+        "reviewNumber": 209,
+        "file": "028-eiserner-schild__bild-209.png",
+        "folder": "Skills/028-eiserner-schild",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+        "sha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+        "sourceSha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 28,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Eiserner Schild",
+        "assignmentReason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
+      },
+      {
+        "reviewNumber": 210,
+        "file": "054-gefrierbrand__bild-210.png",
+        "folder": "Skills/054-gefrierbrand",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+        "sha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
+        "sourceSha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 54,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Gefrierbrand",
+        "assignmentReason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
       }
     ],
     "reviewNotes": [
@@ -10727,7 +10807,8 @@
     "2026-11-01-swap-beben-erdbeben",
     "2026-11-01-eight-passive-images",
     "2026-11-01-five-more-passive-images",
-    "2026-11-01-immunity-curse-replacement"
+    "2026-11-01-immunity-curse-replacement",
+    "2026-11-01-shield-frostburn-hunting"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",

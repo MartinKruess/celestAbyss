@@ -55,6 +55,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_009.T_Skill_009"
     },
     {
+      "number": 10,
+      "name": "Auf der Jagd",
+      "reviewNumber": 11,
+      "source": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
+      "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
+      "assetName": "T_Skill_010",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_010.T_Skill_010"
+    },
+    {
       "number": 11,
       "name": "Aufgeladener Schlag",
       "reviewNumber": 2,
@@ -170,6 +179,15 @@
       "sha256": "0cc85c84a8c4d2f6fc46d50eb750d5f2cdec19e2e9434064e1806e932df1c012",
       "assetName": "T_Skill_026",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_026.T_Skill_026"
+    },
+    {
+      "number": 28,
+      "name": "Eiserner Schild",
+      "reviewNumber": 209,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+      "sha256": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
+      "assetName": "T_Skill_028",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_028.T_Skill_028"
     },
     {
       "number": 29,
@@ -318,9 +336,9 @@
     {
       "number": 54,
       "name": "Gefrierbrand",
-      "reviewNumber": 206,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
-      "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "reviewNumber": 210,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+      "sha256": "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36",
       "assetName": "T_Skill_054",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_054.T_Skill_054"
     },
@@ -1174,7 +1192,7 @@
       "number": 254,
       "name": "Weisheit des Salamanders",
       "reviewNumber": 205,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
       "sha256": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
       "assetName": "T_Skill_254",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_254.T_Skill_254"
@@ -1614,15 +1632,6 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b70a2e60e639_Old.T_SkillRef_000_b70a2e60e639_Old"
     },
     {
-      "source": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 11,
-      "sha256": "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4",
-      "assetName": "T_SkillRef_000_bcd526783490_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_bcd526783490_V.T_SkillRef_000_bcd526783490_V"
-    },
-    {
       "source": "SkillImages/Unzugeordnet/set2__03.png",
       "number": 0,
       "category": "reserve",
@@ -1657,6 +1666,15 @@
       "sha256": "ce203446c1571faaa8e9f092cb9836f1007828b6f6de629e4bdbc365f3b9756e",
       "assetName": "T_SkillRef_249_ce203446c157_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_249_ce203446c157_V.T_SkillRef_249_ce203446c157_V"
+    },
+    {
+      "source": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
+      "number": 54,
+      "category": "alternative",
+      "reviewNumber": 206,
+      "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "assetName": "T_SkillRef_054_d78ba1c2891d_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_054_d78ba1c2891d_V.T_SkillRef_054_d78ba1c2891d_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set3__06.png",

@@ -32,4 +32,3 @@ Vorhandene ältere Bilder zählen zum Bestand. Diese Skillbilder später visuell
 
 - 084 – Lähmung: neues Bild vorerst übernommen; gesprengte Kette kann Befreiung statt gegnerische Lähmung vermitteln. Motiv später prüfen.
 
-- 054 – Gefrierbrand: vorerst zugeordnet; später ruhigere Darstellung schmerzhafter Kälte statt Eiskreatur prüfen.
