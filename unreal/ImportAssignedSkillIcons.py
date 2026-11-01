@@ -5,7 +5,8 @@ from pathlib import Path
 import unreal
 
 root=Path(__file__).resolve().parents[1]
-entries=json.loads((root/'unreal/UI/Icons/Skills/assigned-icons.json').read_text(encoding='utf-8'))['icons']
+manifest=json.loads((root/'unreal/UI/Icons/Skills/assigned-icons.json').read_text(encoding='utf-8'))
+entries=manifest['icons']+manifest.get('references',[])
 tools=unreal.AssetToolsHelpers.get_asset_tools()
 results=[]
 for entry in entries:
@@ -40,4 +41,4 @@ for entry in entries:
     results.append(dict(number=entry['number'],assetPath=texture.get_path_name(),sha256=entry['sha256']))
 report=Path(unreal.Paths.project_saved_dir())/'skill-icons-import.json'
 report.write_text(json.dumps(dict(count=len(results),icons=results),indent=2)+'\n',encoding='utf-8')
-unreal.log(f'[CelestSkillIcons] Imported and verified {len(results)} selected icons; report: {report}')
+unreal.log(f'[CelestSkillIcons] Imported and verified {len(results)} retained images including selections and references; report: {report}')

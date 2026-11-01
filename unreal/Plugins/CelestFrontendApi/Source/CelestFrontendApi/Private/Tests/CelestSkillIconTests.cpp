@@ -17,6 +17,14 @@ bool FCelestSkillIconTest::RunTest(const FString&)
         TestTrue(TEXT("UI texture group"),Icon->LODGroup==TEXTUREGROUP_UI);
     }
     TestTrue(TEXT("Selected mapping is populated"),Count>0);
+    const TCHAR* References[]={
+#include "CelestSkillIconReferences.inl"
+    };
+    for(const TCHAR* Path:References)
+    {
+        auto* Texture=LoadObject<UTexture2D>(nullptr,Path,nullptr,LOAD_NoWarn);
+        TestNotNull(FString::Printf(TEXT("Retained reference loads: %s"),Path),Texture);
+    }
     TestNull(TEXT("Unknown skill has no assigned texture path"),CelestAssignedSkillIconPath(999999));
     return true;
 }

@@ -44,7 +44,7 @@ def main():
     mapping = {int(n): p for n, p in re.findall(r'case (\d+): return TEXT\("([^"]+)"\);', mapping_file.read_text())}
     repo_mapping = ROOT / 'unreal' / mapping_rel
     prepared_mapping = {int(n): p for n, p in re.findall(r'case (\d+): return TEXT\("([^"]+)"\);', repo_mapping.read_text())}
-    assets = {int(p.stem.removeprefix('T_Skill_')): p for p in (project / 'Content/UI/Icons/Skills/Assigned').glob('T_Skill_*.uasset')}
+    assets = {e['number']:project/'Content/UI/Icons/Skills/Assigned'/(e['assetName']+'.uasset') for e in installation['icons']}
     selected = [d for d in decisions if d['category'] == 'selected']
     selected_ids = {d['skillNumber'] for d in selected}
     assert len(selected_ids) == len(selected)
@@ -57,6 +57,12 @@ def main():
     for nr in mapping:
         assert mapping[nr] == manifest[nr]['assetPath']
         assert sha(assets[nr]) == asset_hashes[assets[nr].name], f'Installed asset changed: {nr}'
+    installed_references=installation.get('references',[])
+    for entry in installed_references:
+        path=project/'Content/UI/Icons/Skills/Assigned'/(entry['assetName']+'.uasset')
+        assert path.exists() and sha(path)==asset_hashes[path.name], f'Reference missing or changed: {path}'
+    folder_assets=list((project/'Content/UI/Icons/Skills/Assigned').glob('*.uasset'))
+    assert len(folder_assets)==len(mapping)+len(installed_references), 'Unregistered assets in the authoritative folder'
     installed_selected = set()
     assert set(source_exports) == selected_ids
     for d in selected:
@@ -64,7 +70,7 @@ def main():
         r = records[d['reviewNumber']]
         assert r['sha256'].lower() == source_exports[nr]['sha256'].lower()
         assert prepared_mapping[nr] == source_exports[nr]['assetPath']
-        if nr in manifest and manifest[nr]['sha256'].lower() == r['sha256'].lower():
+        if nr in manifest and manifest[nr]['sha256'].lower() == r['sha256'].lower() and mapping[nr] == source_exports[nr]['assetPath']:
             installed_selected.add(nr)
     pending_installation = sorted(selected_ids - installed_selected)
     corrections_path = IMAGES / 'image-availability-corrections.json'
@@ -158,7 +164,9 @@ def main():
                   f'Prüfung: {stamp}', f'Projekt: {project}',
                   'Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned',
                   f'Katalog: {len(catalog)} unterschiedliche Skills.',
-                  f'Im Ordner mit geprüfter Laufzeitzuordnung: {len(mapping)}.',
+                  f'Asset-Dateien insgesamt im Ordner: {len(folder_assets)}.',
+                  f'Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: {len(mapping)}.',
+                  f'Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: {len(installed_references)}.',
                   f'Ohne eigenes Bild in diesem Ordner: {len(catalog)-len(mapping)}.',
                   'Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.',
                   'Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.',
@@ -176,7 +184,12 @@ def main():
             live_lines.append(f'{s["nr"]:03d} | {s["skillName_de"]} | {note}')
     live_lines += ['', 'VOLLSTÄNDIGER INSTALLIERTER BESTAND', 'ASSET | SKILL']
     names={s['nr']:s['skillName_de'] for s in catalog}
-    for nr in sorted(mapping): live_lines.append(f'T_Skill_{nr:03d} | {names[nr]}')
+    for nr in sorted(mapping):
+        note=' | später überarbeiten' if registry['skills'][str(nr)].get('needsVisualUpdate') else ''
+        live_lines.append(f'{manifest[nr]["assetName"]} | {names[nr]}{note}')
+    live_lines += ['', 'WEITERE BEHALTENE BILDER IM SELBEN ORDNER – KEINE ZUSÄTZLICHE SKILLABDECKUNG']
+    for entry in installed_references:
+        live_lines.append(f'{entry["assetName"]} | {entry.get("category","reference")} | '+(names.get(entry['number'],'Zuordnung offen')))
     (reports/'skillbilder.txt').write_text('\n'.join(live_lines)+'\n',encoding='utf-8')
     for old in ['abdeckung.txt','fehlende-skillbilder.txt','zugeordnete-skills.txt','offene-bilder-und-vorlagen.txt']:
         (reports/old).write_text('Diese frühere Teilliste wurde ersetzt.\n\nEinzige Bestandsliste: SkillImages/Listen/skillbilder.txt\nMaßgeblich: der tatsächliche Unreal-Ordner /Game/UI/Icons/Skills/Assigned.\nQuell- und Entscheidungsdetails bleiben intern im Register erhalten.\n',encoding='utf-8')

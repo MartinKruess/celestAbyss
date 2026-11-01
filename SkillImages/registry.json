@@ -82,11 +82,12 @@
       "explicitlyMissing": false
     },
     "15": {
-      "selectedImageId": null,
+      "selectedImageId": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "16": {
       "selectedImageId": "3ac635dbe76071379be97126dd2d660f3501c055b189fd121cd284c5736f4438",
@@ -238,18 +239,20 @@
       "explicitlyMissing": false
     },
     "43": {
-      "selectedImageId": null,
+      "selectedImageId": "9f4c031ff302da2ba022d19e2e83534232314429695ba2f7e1862287443d3cb3",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "44": {
-      "selectedImageId": null,
+      "selectedImageId": "2900382fe9dc6d65038d5007940c122091018698442853d7a70f24f80c8e08b9",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "45": {
       "selectedImageId": "3295c6c87d40df7f3d01858c3b7433789f2b7d877c23d17103ff843dec362b3b",
@@ -311,11 +314,12 @@
       "explicitlyMissing": false
     },
     "56": {
-      "selectedImageId": null,
+      "selectedImageId": "99ff9800b1f19db6d85587d85cd02df09d85caa8f1d018ac03cc3ddd2ca77d8d",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "57": {
       "selectedImageId": "392013fe907041510fa78ba46a29c08bdbf7022c0624fb18445c873abf8334a4",
@@ -343,11 +347,12 @@
       "explicitlyMissing": false
     },
     "62": {
-      "selectedImageId": null,
+      "selectedImageId": "a32f37745ea7915a9660ed7dca0069c07db6c9abae50002150c8017077653696",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "63": {
       "selectedImageId": "513a5034aa5b0423148ccc3dde156f3ca5a8503f79c2a56c03b28c12178809a2",
@@ -375,11 +380,12 @@
       "explicitlyMissing": false
     },
     "68": {
-      "selectedImageId": null,
+      "selectedImageId": "aebab804374bd333ba8a231c07743a777863c6f369ea67bc4fb3678dd7f39932",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "69": {
       "selectedImageId": "b52bc2d6f37cacaa32076369de025fb2a1a04bdaf84e9c8b83db67bb5d4769e6",
@@ -558,18 +564,20 @@
       "explicitlyMissing": false
     },
     "103": {
-      "selectedImageId": null,
+      "selectedImageId": "3e1d8d1f4f66aa1164d6287ec6feec607c0a09831efb1bdf07f9920a75c33bca",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "104": {
-      "selectedImageId": null,
+      "selectedImageId": "d59e69fa35f1919fcb2d0c7e1a07ab8e2842dc925221668ab96bce674aee5dd8",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "105": {
       "selectedImageId": null,
@@ -637,11 +645,12 @@
       "explicitlyMissing": false
     },
     "118": {
-      "selectedImageId": null,
+      "selectedImageId": "2f0fc5aa97b7ee024743133392e3064cb62b3a7427d60ecb5d2d2d95ff60c4b1",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "119": {
       "selectedImageId": null,
@@ -713,25 +722,28 @@
       "explicitlyMissing": false
     },
     "133": {
-      "selectedImageId": null,
+      "selectedImageId": "6974be3e1538f3c731f2612289d72af060de69214c60e41b2b9228dfe6fdb374",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "134": {
-      "selectedImageId": null,
+      "selectedImageId": "55c0c1604f74c12db46d99faccbe7cb0e9b30b42fcbd9188cb02c622b7675905",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "135": {
-      "selectedImageId": null,
+      "selectedImageId": "ea681dbee733c818fc99a6e043f98eb5a76779ebbba15d41278325eb1760d7ce",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "136": {
       "selectedImageId": "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51",
@@ -751,11 +763,12 @@
       "explicitlyMissing": false
     },
     "139": {
-      "selectedImageId": null,
+      "selectedImageId": "77b3af2f47fb0da18e41656e0fa954ab6474e855789eadb41ee04e6ba10c9683",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "140": {
       "selectedImageId": null,
@@ -1042,11 +1055,12 @@
       "explicitlyMissing": false
     },
     "201": {
-      "selectedImageId": null,
+      "selectedImageId": "8a18b37fff74944d742c89c9aba2cc47a904e4c227ef92f6747e9dc5b6715964",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "202": {
       "selectedImageId": null,
@@ -1136,18 +1150,20 @@
       "explicitlyMissing": false
     },
     "220": {
-      "selectedImageId": null,
+      "selectedImageId": "8cdde26bd7f5a1f487e4e8cf6d955ca7954b4eaad24194f14762f222d026688c",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "221": {
-      "selectedImageId": null,
+      "selectedImageId": "ffabc4f59503ead4596c01f2a625983d379b490840c30f8431606db251ee6a4a",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "222": {
       "selectedImageId": null,
@@ -1214,11 +1230,12 @@
       "explicitlyMissing": false
     },
     "234": {
-      "selectedImageId": null,
+      "selectedImageId": "b036bcdbe9d1652c349f726806014de5d45c94c4003ee83411f433d0fd5d9d55",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "235": {
       "selectedImageId": "5d71eaa79bcf067e0feb9e90cec647c6c5c66c00f1fefa87089f8508da6867d5",
@@ -1273,11 +1290,12 @@
       "explicitlyMissing": false
     },
     "245": {
-      "selectedImageId": null,
+      "selectedImageId": "8870ffe9261554478a090e2177bb187acd7002bf2c323c0934114315fcd45c55",
       "legacyImages": [
         "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
       ],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "needsVisualUpdate": true
     },
     "246": {
       "selectedImageId": null,
@@ -2100,7 +2118,7 @@
     "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0": {
       "path": "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Läuterung.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Läuterung.png",
         "SkillImages/Quellen/Sanfte Heilmagie im Ruinenlicht.png",
         "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png"
       ]
@@ -2148,7 +2166,7 @@
     "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00": {
       "path": "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Schockschuss.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Schockschuss.png",
         "SkillImages/Quellen/Blitzpfeil über den Ruinen.png",
         "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png"
       ]
@@ -2351,7 +2369,7 @@
     "2810797a16c6500773417230a8cd280ccd4e3f0f33bb735cd05e23f7e9bd85de": {
       "path": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/macht des Begleiters.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des Begleiters.png",
         "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png"
       ]
     },
@@ -2365,14 +2383,14 @@
     "a8153e29bcec4bd39e054c483c9ea294e9087e994c7d96f810b185d058c86d51": {
       "path": "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Zurückrufen.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Zurückrufen.png",
         "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png"
       ]
     },
     "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51": {
       "path": "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Beschwörung.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Beschwörung.png",
         "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png"
       ]
     },
@@ -2386,7 +2404,7 @@
     "8240614dc8c3b45f544b5d65b5653a5897e4fb2cf3a44070aa695080dfea5fd1": {
       "path": "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Macht des Begleiters.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Macht des Begleiters-II.png",
         "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png"
       ]
     },
@@ -2405,6 +2423,7 @@
     "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/beben-015.png",
       "locations": [
+        "SkillImages/Skills/015-beben/015-beben__bild-175.png",
         "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
       ]
     },
@@ -2453,12 +2472,14 @@
     "9f4c031ff302da2ba022d19e2e83534232314429695ba2f7e1862287443d3cb3": {
       "path": "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png",
       "locations": [
+        "SkillImages/Skills/043-erweiterung-der-sinne/043-erweiterung-der-sinne__bild-176.png",
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
       ]
     },
     "2900382fe9dc6d65038d5007940c122091018698442853d7a70f24f80c8e08b9": {
       "path": "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png",
       "locations": [
+        "SkillImages/Skills/044-erweiterung-des-geistes/044-erweiterung-des-geistes__bild-177.png",
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
       ]
     },
@@ -2477,18 +2498,21 @@
     "99ff9800b1f19db6d85587d85cd02df09d85caa8f1d018ac03cc3ddd2ca77d8d": {
       "path": "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png",
       "locations": [
+        "SkillImages/Skills/056-geladener-nebel/056-geladener-nebel__bild-178.png",
         "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
       ]
     },
     "a32f37745ea7915a9660ed7dca0069c07db6c9abae50002150c8017077653696": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png",
       "locations": [
+        "SkillImages/Skills/062-infernal-zyklon/062-infernal-zyklon__bild-179.png",
         "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
       ]
     },
     "aebab804374bd333ba8a231c07743a777863c6f369ea67bc4fb3678dd7f39932": {
       "path": "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png",
       "locations": [
+        "SkillImages/Skills/068-kristallisierte-wasserspaehre/068-kristallisierte-wasserspaehre__bild-180.png",
         "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
       ]
     },
@@ -2513,18 +2537,21 @@
     "3e1d8d1f4f66aa1164d6287ec6feec607c0a09831efb1bdf07f9920a75c33bca": {
       "path": "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png",
       "locations": [
+        "SkillImages/Skills/103-seelenfessel/103-seelenfessel__bild-181.png",
         "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
       ]
     },
     "d59e69fa35f1919fcb2d0c7e1a07ab8e2842dc925221668ab96bce674aee5dd8": {
       "path": "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png",
       "locations": [
+        "SkillImages/Skills/104-seelenqual/104-seelenqual__bild-182.png",
         "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
       ]
     },
     "2f0fc5aa97b7ee024743133392e3064cb62b3a7427d60ecb5d2d2d95ff60c4b1": {
       "path": "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png",
       "locations": [
+        "SkillImages/Skills/118-vakuumimpuls/118-vakuumimpuls__bild-183.png",
         "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
       ]
     },
@@ -2543,18 +2570,21 @@
     "6974be3e1538f3c731f2612289d72af060de69214c60e41b2b9228dfe6fdb374": {
       "path": "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png",
       "locations": [
+        "SkillImages/Skills/133-tamen/133-tamen__bild-184.png",
         "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
       ]
     },
     "55c0c1604f74c12db46d99faccbe7cb0e9b30b42fcbd9188cb02c622b7675905": {
       "path": "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png",
       "locations": [
+        "SkillImages/Skills/134-bindung/134-bindung__bild-185.png",
         "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
       ]
     },
     "ea681dbee733c818fc99a6e043f98eb5a76779ebbba15d41278325eb1760d7ce": {
       "path": "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png",
       "locations": [
+        "SkillImages/Skills/135-kontrolle/135-kontrolle__bild-186.png",
         "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
       ]
     },
@@ -2567,6 +2597,7 @@
     "77b3af2f47fb0da18e41656e0fa954ab6474e855789eadb41ee04e6ba10c9683": {
       "path": "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png",
       "locations": [
+        "SkillImages/Skills/139-ausdauertraining/139-ausdauertraining__bild-187.png",
         "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
       ]
     },
@@ -2585,6 +2616,7 @@
     "8a18b37fff74944d742c89c9aba2cc47a904e4c227ef92f6747e9dc5b6715964": {
       "path": "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png",
       "locations": [
+        "SkillImages/Skills/201-waffentraining/201-waffentraining__bild-188.png",
         "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
       ]
     },
@@ -2597,12 +2629,14 @@
     "8cdde26bd7f5a1f487e4e8cf6d955ca7954b4eaad24194f14762f222d026688c": {
       "path": "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png",
       "locations": [
+        "SkillImages/Skills/220-bannmagie/220-bannmagie__bild-189.png",
         "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
       ]
     },
     "ffabc4f59503ead4596c01f2a625983d379b490840c30f8431606db251ee6a4a": {
       "path": "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png",
       "locations": [
+        "SkillImages/Skills/221-windschlitzer/221-windschlitzer__bild-190.png",
         "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
       ]
     },
@@ -2621,6 +2655,7 @@
     "b036bcdbe9d1652c349f726806014de5d45c94c4003ee83411f433d0fd5d9d55": {
       "path": "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png",
       "locations": [
+        "SkillImages/Skills/234-zorn-des-henkers/234-zorn-des-henkers__bild-191.png",
         "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
       ]
     },
@@ -2633,6 +2668,7 @@
     "8870ffe9261554478a090e2177bb187acd7002bf2c323c0934114315fcd45c55": {
       "path": "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png",
       "locations": [
+        "SkillImages/Skills/245-breitschwert-training/245-breitschwert-training__bild-192.png",
         "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
       ]
     },
@@ -2645,7 +2681,6 @@
     "8ec1ca974f2fbeabf68a4bdc22c26739a3c36355e42de98d9ca30c4123164752": {
       "path": "SkillImages/Quellen/beben-ätherregen.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/beben-ätherregen.png",
         "SkillImages/Quellen/beben-ätherregen.png"
       ]
     },
@@ -2665,7 +2700,6 @@
     "db2f1ab4415ccfd636ecfe0e6765aa14e32a6231a10bcd049b06d46490f6edc0": {
       "path": "SkillImages/Quellen/Doppelschuss.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ätherregen-alt.png",
         "SkillImages/Quellen/Doppelschuss.png"
       ]
     },
@@ -4047,6 +4081,132 @@
       "category": "alternative",
       "skillNumber": 150,
       "reason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung."
+    },
+    {
+      "reviewNumber": 175,
+      "category": "selected",
+      "skillNumber": 15,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 176,
+      "category": "selected",
+      "skillNumber": 43,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 177,
+      "category": "selected",
+      "skillNumber": 44,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 178,
+      "category": "selected",
+      "skillNumber": 56,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 179,
+      "category": "selected",
+      "skillNumber": 62,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 180,
+      "category": "selected",
+      "skillNumber": 68,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 181,
+      "category": "selected",
+      "skillNumber": 103,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 182,
+      "category": "selected",
+      "skillNumber": 104,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 183,
+      "category": "selected",
+      "skillNumber": 118,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 184,
+      "category": "selected",
+      "skillNumber": 133,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 185,
+      "category": "selected",
+      "skillNumber": 134,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 186,
+      "category": "selected",
+      "skillNumber": 135,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 187,
+      "category": "selected",
+      "skillNumber": 139,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 188,
+      "category": "selected",
+      "skillNumber": 201,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 189,
+      "category": "selected",
+      "skillNumber": 220,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 190,
+      "category": "selected",
+      "skillNumber": 221,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 191,
+      "category": "selected",
+      "skillNumber": 234,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 192,
+      "category": "selected",
+      "skillNumber": 245,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
     }
   ],
   "reviewedInventory": {
@@ -9737,6 +9897,294 @@
         "originalCandidateFile": "confirmed-150-174.png",
         "skillName": "Macht des Begleiters",
         "styleAssessment": "review-or-rework"
+      },
+      {
+        "reviewNumber": 175,
+        "file": "015-beben__bild-175.png",
+        "folder": "Skills/015-beben",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet03/beben-015.png",
+        "sha256": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
+        "sourceSha256": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 15,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Beben",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 176,
+        "file": "043-erweiterung-der-sinne__bild-176.png",
+        "folder": "Skills/043-erweiterung-der-sinne",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png",
+        "sha256": "9f4c031ff302da2ba022d19e2e83534232314429695ba2f7e1862287443d3cb3",
+        "sourceSha256": "9f4c031ff302da2ba022d19e2e83534232314429695ba2f7e1862287443d3cb3",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 43,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Erweiterung der Sinne",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 177,
+        "file": "044-erweiterung-des-geistes__bild-177.png",
+        "folder": "Skills/044-erweiterung-des-geistes",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png",
+        "sha256": "2900382fe9dc6d65038d5007940c122091018698442853d7a70f24f80c8e08b9",
+        "sourceSha256": "2900382fe9dc6d65038d5007940c122091018698442853d7a70f24f80c8e08b9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 44,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Erweiterung des Geistes",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 178,
+        "file": "056-geladener-nebel__bild-178.png",
+        "folder": "Skills/056-geladener-nebel",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png",
+        "sha256": "99ff9800b1f19db6d85587d85cd02df09d85caa8f1d018ac03cc3ddd2ca77d8d",
+        "sourceSha256": "99ff9800b1f19db6d85587d85cd02df09d85caa8f1d018ac03cc3ddd2ca77d8d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 56,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Geladener Nebel",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 179,
+        "file": "062-infernal-zyklon__bild-179.png",
+        "folder": "Skills/062-infernal-zyklon",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png",
+        "sha256": "a32f37745ea7915a9660ed7dca0069c07db6c9abae50002150c8017077653696",
+        "sourceSha256": "a32f37745ea7915a9660ed7dca0069c07db6c9abae50002150c8017077653696",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 62,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Infernal Zyklon",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 180,
+        "file": "068-kristallisierte-wasserspaehre__bild-180.png",
+        "folder": "Skills/068-kristallisierte-wasserspaehre",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png",
+        "sha256": "aebab804374bd333ba8a231c07743a777863c6f369ea67bc4fb3678dd7f39932",
+        "sourceSha256": "aebab804374bd333ba8a231c07743a777863c6f369ea67bc4fb3678dd7f39932",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 68,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Kristallisierte Wasserspähre",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 181,
+        "file": "103-seelenfessel__bild-181.png",
+        "folder": "Skills/103-seelenfessel",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png",
+        "sha256": "3e1d8d1f4f66aa1164d6287ec6feec607c0a09831efb1bdf07f9920a75c33bca",
+        "sourceSha256": "3e1d8d1f4f66aa1164d6287ec6feec607c0a09831efb1bdf07f9920a75c33bca",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 103,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Seelenfessel",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 182,
+        "file": "104-seelenqual__bild-182.png",
+        "folder": "Skills/104-seelenqual",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png",
+        "sha256": "d59e69fa35f1919fcb2d0c7e1a07ab8e2842dc925221668ab96bce674aee5dd8",
+        "sourceSha256": "d59e69fa35f1919fcb2d0c7e1a07ab8e2842dc925221668ab96bce674aee5dd8",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 104,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Seelenqual",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 183,
+        "file": "118-vakuumimpuls__bild-183.png",
+        "folder": "Skills/118-vakuumimpuls",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png",
+        "sha256": "2f0fc5aa97b7ee024743133392e3064cb62b3a7427d60ecb5d2d2d95ff60c4b1",
+        "sourceSha256": "2f0fc5aa97b7ee024743133392e3064cb62b3a7427d60ecb5d2d2d95ff60c4b1",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 118,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Vakuumimpuls",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 184,
+        "file": "133-tamen__bild-184.png",
+        "folder": "Skills/133-tamen",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet02/tamen-133.png",
+        "sha256": "6974be3e1538f3c731f2612289d72af060de69214c60e41b2b9228dfe6fdb374",
+        "sourceSha256": "6974be3e1538f3c731f2612289d72af060de69214c60e41b2b9228dfe6fdb374",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 133,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Tamen",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 185,
+        "file": "134-bindung__bild-185.png",
+        "folder": "Skills/134-bindung",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet10/bindung-134.png",
+        "sha256": "55c0c1604f74c12db46d99faccbe7cb0e9b30b42fcbd9188cb02c622b7675905",
+        "sourceSha256": "55c0c1604f74c12db46d99faccbe7cb0e9b30b42fcbd9188cb02c622b7675905",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 134,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Bindung",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 186,
+        "file": "135-kontrolle__bild-186.png",
+        "folder": "Skills/135-kontrolle",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png",
+        "sha256": "ea681dbee733c818fc99a6e043f98eb5a76779ebbba15d41278325eb1760d7ce",
+        "sourceSha256": "ea681dbee733c818fc99a6e043f98eb5a76779ebbba15d41278325eb1760d7ce",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 135,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Kontrolle",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 187,
+        "file": "139-ausdauertraining__bild-187.png",
+        "folder": "Skills/139-ausdauertraining",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png",
+        "sha256": "77b3af2f47fb0da18e41656e0fa954ab6474e855789eadb41ee04e6ba10c9683",
+        "sourceSha256": "77b3af2f47fb0da18e41656e0fa954ab6474e855789eadb41ee04e6ba10c9683",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 139,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ausdauertraining",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 188,
+        "file": "201-waffentraining__bild-188.png",
+        "folder": "Skills/201-waffentraining",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png",
+        "sha256": "8a18b37fff74944d742c89c9aba2cc47a904e4c227ef92f6747e9dc5b6715964",
+        "sourceSha256": "8a18b37fff74944d742c89c9aba2cc47a904e4c227ef92f6747e9dc5b6715964",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 201,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Waffentraining",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 189,
+        "file": "220-bannmagie__bild-189.png",
+        "folder": "Skills/220-bannmagie",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png",
+        "sha256": "8cdde26bd7f5a1f487e4e8cf6d955ca7954b4eaad24194f14762f222d026688c",
+        "sourceSha256": "8cdde26bd7f5a1f487e4e8cf6d955ca7954b4eaad24194f14762f222d026688c",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 220,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Bannmagie",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 190,
+        "file": "221-windschlitzer__bild-190.png",
+        "folder": "Skills/221-windschlitzer",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png",
+        "sha256": "ffabc4f59503ead4596c01f2a625983d379b490840c30f8431606db251ee6a4a",
+        "sourceSha256": "ffabc4f59503ead4596c01f2a625983d379b490840c30f8431606db251ee6a4a",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 221,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Windschlitzer",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 191,
+        "file": "234-zorn-des-henkers__bild-191.png",
+        "folder": "Skills/234-zorn-des-henkers",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png",
+        "sha256": "b036bcdbe9d1652c349f726806014de5d45c94c4003ee83411f433d0fd5d9d55",
+        "sourceSha256": "b036bcdbe9d1652c349f726806014de5d45c94c4003ee83411f433d0fd5d9d55",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 234,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Zorn des Henkers",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
+      {
+        "reviewNumber": 192,
+        "file": "245-breitschwert-training__bild-192.png",
+        "folder": "Skills/245-breitschwert-training",
+        "source": "D:/Projects/celestAbyss/unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png",
+        "sha256": "8870ffe9261554478a090e2177bb187acd7002bf2c323c0934114315fcd45c55",
+        "sourceSha256": "8870ffe9261554478a090e2177bb187acd7002bf2c323c0934114315fcd45c55",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 245,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Breitschwert-Training",
+        "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       }
     ],
     "reviewNotes": [

@@ -6,7 +6,13 @@ Für die Frage „Welche Skillbilder sind vorhanden/fehlen?“ zählt ausschlie�
 der tatsächliche Ordner `/Game/UI/Icons/Skills/Assigned` im eigentlichen
 Unreal-Spielprojekt mit der passenden Laufzeitzuordnung nach Skillnummer.
 Quell-PNGs, Entwürfe, Alternativen und vorbereitete Importe außerhalb dieses
-Ordners nicht als installiert zählen. Vor jeder Bestandsauskunft
+Ordners nicht als installiert zählen. Alle behaltenen Skill-Einzelbilder gehören
+in diesen einen Unreal-Ordner, auch ältere Bilder. Ausgewählte Bilder heißen
+`T_Skill_###`; ältere aktuelle Bilder erhalten zusätzlich `_Old`. Behaltene
+Varianten/ungeklärte Bilder heißen `T_SkillRef_..._V`, ältere Referenzen
+`T_SkillRef_..._Old` und erhöhen nicht die Anzahl belegter Skillnummern. Ältere,
+bereits eindeutig zugeordnete Bilder zählen als vorhanden; Überarbeitungsbedarf
+separat in `SkillImages/ueberarbeitung.md` führen. Vor jeder Bestandsauskunft
 `python scripts/skillImageRegistry.py --refresh-sources` ausführen und die einzige
 Bestandsliste `SkillImages/Listen/skillbilder.txt` verwenden. Die früheren vier
 Teillisten sind durch Verweise ersetzt. `SkillImages/registry.json` ist die interne
@@ -14,6 +20,13 @@ Import- und Entscheidungsverwaltung; andere JSON-Ansichten sind generiert.
 Nicht installierte Bilder zunächst auf vorhandene Quellen/Entscheidungen prüfen,
 bevor vom Nutzer ein neues Bild oder erneuter Upload verlangt wird. Die persönliche
 Download-Sortierung einschließlich `linked` nicht verändern.
+
+Für spätere Animationsarbeiten dasselbe Bestandsprinzip anwenden: ein verbindlicher
+Asset-Bestand, explizite Skillzuordnung, vorhandene ältere Fassungen zählen als
+vorhanden, Überarbeitung getrennt dokumentieren. Vorhanden, zugeordnet und im Spiel
+eingebunden getrennt prüfen; getroffene Entscheidungen nicht allein wegen eines
+fehlenden Listenvermerks erneut zur Ausarbeitung stellen. Das beauftragt keine
+Änderung bestehender Animationsassets; bei konkreten Arbeiten den Animations-Skill lesen.
 
 ## Animationen
 

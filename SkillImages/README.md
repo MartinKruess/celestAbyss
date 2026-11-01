@@ -38,9 +38,16 @@ Klassenzuordnung, Bildvorschauen und Installationsstand.
   nur gelesen; weder verschoben noch umbenannt oder gelöscht.
 - Gleiche Bildinhalte werden über SHA256 als ein Bild mit mehreren Fundorten
   erfasst. Ein neuer Dateiname erzeugt keine neue Bildentscheidung.
-- Unreal `/Game/UI/Icons/Skills/Assigned`: Aus dem Register erzeugte, tatsächlich
-  importierte Texturen. `T_Skill_###` bezeichnet die **Skillnummer**, nicht die
-  Bildnummer. Dieser Ordner enthält keine vollständige Sammlung aller Entwürfe.
+- Unreal `/Game/UI/Icons/Skills/Assigned`: Gemeinsamer Ist-Bestand aller behaltenen
+  Skill-Einzelbilder, einschließlich älterer Fassungen, Alternativen und ungeklärter
+  Kandidaten. `T_Skill_###` bezeichnet die **Skillnummer**, nicht die Bildnummer,
+  und ist die aktuelle Auswahl. Suffix `_Old` kennzeichnet überarbeitungsbedürftige
+  ältere Bilder, auch wenn sie aktuell verwendet werden. `T_SkillRef_###_..._V`
+  kennzeichnet weitere Varianten und Kandidaten; ältere Referenzen enden auf `_Old`;
+  Nummer 000 bedeutet ungeklärte Skillzuordnung. Sie sind vorhanden, erhöhen aber
+  nicht die Abdeckung durch eindeutig zugeordnete Skills. Ganze Quell-Sammelbögen,
+  Animationsreferenzen und bereits verworfene Bilder sind keine Skill-Einzelbilder.
+  Überarbeitungsbedarf steht separat in `ueberarbeitung.md`.
 
 Die getrennten Original- und Unreal-Dateien sind technisch erforderlich. Sie
 sind keine unabhängigen Sammlungen mit eigenen Entscheidungen.

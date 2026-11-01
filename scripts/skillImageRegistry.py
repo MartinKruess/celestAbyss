@@ -8,6 +8,7 @@ import sys
 import shutil
 import re
 import unicodedata
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -181,7 +182,14 @@ def report(value, catalog):
         for r in value['reviewedInventory']['images']:
             if r['reviewNumber'] in candidate_numbers and r['status'] != 'deleted':
                 previews.append(('Kandidat '+str(r['reviewNumber']), (Path('SkillImages') / r.get('folder','Unzugeordnet') / r['file']).as_posix()))
-        previews = list(dict.fromkeys(previews))
+        # One underlying picture must not appear twice under different roles.
+        unique=[]; seen=set()
+        for label,raw in previews:
+            p=Path(raw); p=p if p.is_absolute() else ROOT/p
+            key=digest(p)
+            if key not in seen:
+                unique.append((label,raw)); seen.add(key)
+        previews=unique
         rows.append(dict(number=nr, name=s['skillName_de'], category=names[s['type']], assigned=bool(s.get('charClass')),
                          status=status, statusLabel=labels[status], evidence=current['availabilityReview'], previews=previews))
     write(IMAGES / 'status.json', dict(generatedFrom='SkillImages/registry.json', counts=dict(counts), skills=rows))
@@ -191,13 +199,27 @@ def report(value, catalog):
     lines += [f'{s["number"]:03d} | {s["name"]} | {s["category"]} | {s["statusLabel"]} | '+('zugeordnet' if s['assigned'] else 'keine Klassenzuordnung') for s in rows]
     (IMAGES / 'Listen/status-aller-skills.txt').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     e=html.escape
+    preview_paths=set()
+    for s in rows:
+        for _,raw in s['previews']:
+            p=Path(raw); preview_paths.add(str(p if p.is_absolute() else ROOT/p))
+    runtime=Path(os.environ.get('CELEST_IMAGE_PYTHON',str(Path(os.environ.get('USERPROFILE',str(Path.home())))/'.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')))
+    thumbnail_result=subprocess.run([str(runtime),str(Path(__file__).with_name('skillImageThumbnails.py'))],
+                                    input=json.dumps(sorted(preview_paths)),text=True,encoding='utf-8',capture_output=True,check=True)
+    thumbnails=json.loads(thumbnail_result.stdout)
     cards=[]
     for s in rows:
-        pictures=[]
+        pictures=[]; references=[]; candidate_count=0; variant_count=0
         for label,raw in s['previews']:
             p=Path(raw); p=p if p.is_absolute() else ROOT/p
-            pictures.append(f'<figure><a href="{e(p.as_uri())}"><img loading="lazy" src="{e(p.as_uri())}"></a><figcaption>{e(label)}</figcaption></figure>')
-        cards.append(f'<article data-category="{e(s["category"])}" data-status="{s["status"]}" data-search="{e(str(s["number"])+" "+s["name"].lower())}"><h2>{s["number"]:03d} · {e(s["name"])}</h2><p>{e(s["category"])} · {e(s["statusLabel"])}</p><p>{"Klasse zugeordnet" if s["assigned"] else "Keine Klassenzuordnung"}</p><div class="pictures">'+''.join(pictures)+('</div><p>Bild vorhanden laut Nutzer; konkrete Datei noch abgleichen.</p>' if s['evidence']=='existing-confirmed-by-user' else '</div>')+'</article>')
+            figure=f'<figure><a href="{e(p.as_uri())}"><img alt="{e(s["name"]+": "+label)}" loading="lazy" src="{thumbnails[str(p)]}"></a><figcaption>{e(label)}</figcaption></figure>'
+            if label=='Ausgewählt':pictures.append(figure)
+            else:
+                references.append(figure)
+                if label.startswith('Kandidat'):candidate_count+=1
+                else:variant_count+=1
+        details=(f'<details><summary>{variant_count} Varianten/Vorlagen · {candidate_count} ungeklärte Kandidaten</summary><p>Kandidaten sind keine bestätigten Bildzuordnungen zu diesem Skill.</p><div class="pictures">'+''.join(references)+'</div></details>') if references else ''
+        cards.append(f'<article data-category="{e(s["category"])}" data-status="{s["status"]}" data-search="{e(str(s["number"])+" "+s["name"].lower())}"><h2>{s["number"]:03d} · {e(s["name"])}</h2><p>{e(s["category"])} · {e(s["statusLabel"])}</p><p>{"Klasse zugeordnet" if s["assigned"] else "Keine Klassenzuordnung"}</p><p>{"1 fest zugeordnetes Bild" if pictures else "Kein fest zugeordnetes Bild"}</p><div class="pictures">'+''.join(pictures)+'</div>'+details+('<p>Bild vorhanden laut Nutzer; konkrete Datei noch abgleichen.</p>' if s['evidence']=='existing-confirmed-by-user' and not pictures else '')+'</article>')
     summary=' · '.join(f'{labels[k]}: {counts[k]}' for k in labels)
     document='''<!doctype html><html lang="de"><meta charset="utf-8"><title>Skillbilder – verbindlicher Status</title><style>body{background:#171b24;color:#eee;font:16px system-ui;margin:28px}header{position:sticky;top:0;background:#171b24;padding:12px 0}input,select{padding:10px;margin:4px;background:#293142;color:white;border:1px solid #64748b}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}article{padding:18px;background:#242c3a;border-radius:8px}h2{font-size:20px}.pictures{display:flex;flex-wrap:wrap;gap:10px}figure{margin:0;width:145px}img{width:145px;height:145px;object-fit:contain}figcaption{font-size:12px;color:#cbd5e1}[hidden]{display:none}</style><header><h1>Skillbilder</h1><p>Ein Eintrag pro Skill. Vorhandene Bilder und Quellen bleiben erhalten. Ungeklärt bedeutet nicht fehlend.</p><p>SUMMARY</p><input id="search" placeholder="Skillname oder Nummer"><select id="category"><option value="">Alle Kategorien</option><option>Aktive</option><option>Buffs</option><option>Selbstbuffs</option><option>Passive</option></select><select id="status"><option value="">Alle Zustände</option>OPTIONS</select><span id="count"></span></header><main>CARDS</main><script>const search=document.getElementById('search'),category=document.getElementById('category'),statusFilter=document.getElementById('status');function filter(){let n=0;document.querySelectorAll('article').forEach(a=>{a.hidden=!(a.dataset.search.includes(search.value.toLowerCase())&&(!category.value||a.dataset.category===category.value)&&(!statusFilter.value||a.dataset.status===statusFilter.value));if(!a.hidden)n++});document.getElementById('count').textContent=n+' Skills'}document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',filter));filter()</script></html>'''
     document=document.replace('SUMMARY',e(summary)).replace('OPTIONS',''.join(f'<option value="{k}">{e(v)}</option>' for k,v in labels.items())).replace('CARDS',''.join(cards))

@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T11:29:31.212490+00:00",
+  "checkedAt": "2026-11-01T11:46:31.050378+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 101,
-    "missingSelectedImage": 155,
-    "coveragePercent": 39.45,
+    "selectedSkills": 119,
+    "missingSelectedImage": 137,
+    "coveragePercent": 46.48,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
-      "selected": 101,
+      "selected": 119,
       "alternative": 16,
       "unassigned": 21,
       "rework": 5,
       "provisional": 1
     },
-    "unrealMappedSkills": 101,
+    "unrealMappedSkills": 119,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 42,
@@ -23,14 +23,14 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 21,
-        "missing": 49
+        "selected": 28,
+        "missing": 42
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 59,
-        "missing": 71
+        "selected": 70,
+        "missing": 60
       },
       {
         "category": "Buffs",
@@ -361,15 +361,19 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 175,
+        "path": "SkillImages/Skills/015-beben/015-beben__bild-175.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 16,
@@ -943,15 +947,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 176,
+        "path": "SkillImages/Skills/043-erweiterung-der-sinne/043-erweiterung-der-sinne__bild-176.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 44,
@@ -971,15 +979,19 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 177,
+        "path": "SkillImages/Skills/044-erweiterung-des-geistes/044-erweiterung-des-geistes__bild-177.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 45,
@@ -1215,15 +1227,19 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 178,
+        "path": "SkillImages/Skills/056-geladener-nebel/056-geladener-nebel__bild-178.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 57,
@@ -1333,15 +1349,19 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 179,
+        "path": "SkillImages/Skills/062-infernal-zyklon/062-infernal-zyklon__bild-179.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 63,
@@ -1442,8 +1462,12 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 180,
+        "path": "SkillImages/Skills/068-kristallisierte-wasserspaehre/068-kristallisierte-wasserspaehre__bild-180.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         75
@@ -1451,8 +1475,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 69,
@@ -2110,8 +2134,12 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 181,
+        "path": "SkillImages/Skills/103-seelenfessel/103-seelenfessel__bild-181.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         80
@@ -2119,8 +2147,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 104,
@@ -2130,8 +2158,12 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 182,
+        "path": "SkillImages/Skills/104-seelenqual/104-seelenqual__bild-182.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         80
@@ -2139,8 +2171,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 105,
@@ -2390,15 +2422,19 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 183,
+        "path": "SkillImages/Skills/118-vakuumimpuls/118-vakuumimpuls__bild-183.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 119,
@@ -2694,15 +2730,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 184,
+        "path": "SkillImages/Skills/133-tamen/133-tamen__bild-184.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 134,
@@ -2735,15 +2775,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 185,
+        "path": "SkillImages/Skills/134-bindung/134-bindung__bild-185.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 135,
@@ -2776,15 +2820,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 186,
+        "path": "SkillImages/Skills/135-kontrolle/135-kontrolle__bild-186.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 136,
@@ -2953,15 +3001,19 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 187,
+        "path": "SkillImages/Skills/139-ausdauertraining/139-ausdauertraining__bild-187.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
       ],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 140,
@@ -4012,8 +4064,12 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 188,
+        "path": "SkillImages/Skills/201-waffentraining/201-waffentraining__bild-188.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         118
@@ -4021,8 +4077,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 202,
@@ -4320,15 +4376,19 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 189,
+        "path": "SkillImages/Skills/220-bannmagie/220-bannmagie__bild-189.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 221,
@@ -4340,8 +4400,12 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 190,
+        "path": "SkillImages/Skills/221-windschlitzer/221-windschlitzer__bild-190.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         46
@@ -4349,8 +4413,8 @@
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 222,
@@ -4582,15 +4646,19 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 191,
+        "path": "SkillImages/Skills/234-zorn-des-henkers/234-zorn-des-henkers__bild-191.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 235,
@@ -4795,15 +4863,19 @@
       "classes": [
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 192,
+        "path": "SkillImages/Skills/245-breitschwert-training/245-breitschwert-training__bild-192.png",
+        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
       ],
-      "availabilityReview": "legacy-assignment-present",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 246,

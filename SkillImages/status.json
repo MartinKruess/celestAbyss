@@ -1,9 +1,9 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 101,
+    "installed": 119,
     "unresolved": 110,
-    "known": 45
+    "known": 27
   },
   "skills": [
     {
@@ -223,12 +223,12 @@
       "name": "Beben",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
         ]
       ]
@@ -663,12 +663,12 @@
       "name": "Erweiterung der Sinne",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet09/erweiterung-der-sinne-043.png"
         ]
       ]
@@ -678,12 +678,12 @@
       "name": "Erweiterung des Geistes",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet09/erweiterung-des-geistes-044.png"
         ]
       ]
@@ -858,12 +858,12 @@
       "name": "Geladener Nebel",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet02/geladener-nebel-056.png"
         ]
       ]
@@ -942,12 +942,12 @@
       "name": "Infernal Zyklon",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet03/infernal-zyklon-062.png"
         ]
       ]
@@ -1017,12 +1017,12 @@
       "name": "Kristallisierte Wasserspähre",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet01/kristallisierte-wassersphaere-068.png"
         ],
         [
@@ -1528,12 +1528,12 @@
       "name": "Seelenfessel",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
         ],
         [
@@ -1547,12 +1547,12 @@
       "name": "Seelenqual",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
         ],
         [
@@ -1734,12 +1734,12 @@
       "name": "Vakuumimpuls",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet05/vakuumimpuls-118.png"
         ]
       ]
@@ -1966,12 +1966,12 @@
       "name": "Tamen",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet02/tamen-133.png"
         ]
       ]
@@ -1981,12 +1981,12 @@
       "name": "Bindung",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "existing-confirmed-by-user",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet10/bindung-134.png"
         ]
       ]
@@ -1996,12 +1996,12 @@
       "name": "Kontrolle",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "existing-confirmed-by-user",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet10/kontrolle-135.png"
         ]
       ]
@@ -2072,12 +2072,12 @@
       "name": "Ausdauertraining",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "existing-confirmed-by-user",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet09/ausdauertraining-139.png"
         ]
       ]
@@ -2770,12 +2770,12 @@
       "name": "Waffentraining",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
         ],
         [
@@ -2978,12 +2978,12 @@
       "name": "Bannmagie",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet03/bannmagie-220.png"
         ]
       ]
@@ -2993,12 +2993,12 @@
       "name": "Windschlitzer",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
         ],
         [
@@ -3179,12 +3179,12 @@
       "name": "Zorn des Henkers",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet05/zorn-des-henkers-234.png"
         ]
       ]
@@ -3344,12 +3344,12 @@
       "name": "Breitschwert-Training",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
-      "evidence": "legacy-assignment-present",
+      "status": "installed",
+      "statusLabel": "Installiert",
+      "evidence": "selected",
       "previews": [
         [
-          "Ältere Zuordnung – keine neue Stilfreigabe",
+          "Ausgewählt",
           "unreal/UI/Icons/Skills/SpellSet10/breitschwert-training-245.png"
         ]
       ]

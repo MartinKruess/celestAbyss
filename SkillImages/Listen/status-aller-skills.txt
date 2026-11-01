@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installiert: 101
+Installiert: 119
 Import offen: 0
-Bild vorhanden / Auswahl abgleichen: 45
+Bild vorhanden / Auswahl abgleichen: 27
 Zuordnung ungeklärt: 110
 Ausdrücklich als fehlend bestätigt: 0
 
@@ -24,7 +24,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 012 | Aufladung | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
 013 | Ausbruch der Wut | Aktive | Installiert | zugeordnet
 014 | Ausweichrolle | Aktive | Installiert | zugeordnet
-015 | Beben | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+015 | Beben | Aktive | Installiert | zugeordnet
 016 | Wasserfesseln | Aktive | Installiert | zugeordnet
 017 | Blutklinge | Aktive | Installiert | zugeordnet
 018 | Bogenschießtraining | Passive | Installiert | zugeordnet
@@ -52,8 +52,8 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 040 | Erlösendes Feld | Aktive | Installiert | zugeordnet
 041 | Erste Hilfe | Aktive | Zuordnung ungeklärt | zugeordnet
 042 | Erwachen | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-043 | Erweiterung der Sinne | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-044 | Erweiterung des Geistes | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+043 | Erweiterung der Sinne | Passive | Installiert | zugeordnet
+044 | Erweiterung des Geistes | Passive | Installiert | zugeordnet
 045 | Erweiterung des Körpers | Passive | Installiert | zugeordnet
 046 | Ewiges Eis | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 047 | Explosionspfeil | Aktive | Installiert | zugeordnet
@@ -65,19 +65,19 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 053 | Gebundener Schuss | Aktive | Installiert | zugeordnet
 054 | Gefrierbrand | Passive | Zuordnung ungeklärt | zugeordnet
 055 | Brecher des Geistes | Aktive | Installiert | zugeordnet
-056 | Geladener Nebel | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+056 | Geladener Nebel | Aktive | Installiert | zugeordnet
 057 | Gezielter Blitz | Aktive | Installiert | zugeordnet
 058 | Kuss der Aurora | Aktive | Installiert | zugeordnet
 059 | Göttlicher Schutz | Aktive | Installiert | zugeordnet
 060 | Hoffnungsschimmer | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 061 | Holzspalter | Aktive | Zuordnung ungeklärt | zugeordnet
-062 | Infernal Zyklon | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+062 | Infernal Zyklon | Aktive | Installiert | zugeordnet
 063 | Kettenschuss | Aktive | Installiert | zugeordnet
 064 | Heilung | Aktive | Installiert | zugeordnet
 065 | Klingentornado | Aktive | Zuordnung ungeklärt | zugeordnet
 066 | Kopfschuss | Aktive | Zuordnung ungeklärt | zugeordnet
 067 | Körperbeherrschung | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-068 | Kristallisierte Wasserspähre | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+068 | Kristallisierte Wasserspähre | Aktive | Installiert | zugeordnet
 069 | Kugelblitz | Aktive | Installiert | zugeordnet
 070 | Kunai Todesstoß | Aktive | Installiert | zugeordnet
 071 | Lebensessenz | Aktive | Zuordnung ungeklärt | zugeordnet
@@ -112,8 +112,8 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 100 | Schwäche des Fleisches | Aktive | Zuordnung ungeklärt | zugeordnet
 101 | Schwerter des Lichtes | Aktive | Zuordnung ungeklärt | zugeordnet
 102 | Schwerttraining | Passive | Installiert | zugeordnet
-103 | Seelenfessel | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-104 | Seelenqual | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+103 | Seelenfessel | Aktive | Installiert | zugeordnet
+104 | Seelenqual | Aktive | Installiert | zugeordnet
 105 | Seelenernte | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 106 | Sprungschlag | Aktive | Zuordnung ungeklärt | zugeordnet
 107 | Stählerne Rüstung | Buffs | Bild vorhanden / Auswahl abgleichen | zugeordnet
@@ -127,7 +127,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 115 | Überschallklinge | Aktive | Installiert | zugeordnet
 116 | Unerschöpfliche Hoffnung | Passive | Zuordnung ungeklärt | zugeordnet
 117 | Urteil des Himmels | Aktive | Zuordnung ungeklärt | zugeordnet
-118 | Vakuumimpuls | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+118 | Vakuumimpuls | Aktive | Installiert | zugeordnet
 119 | Verbessertes Nachladen | Passive | Zuordnung ungeklärt | zugeordnet
 120 | Reaper | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 121 | Verstärkter Pfeil | Aktive | Installiert | zugeordnet
@@ -141,13 +141,13 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 129 | Ewige Verderbnis | Passive | Zuordnung ungeklärt | keine Klassenzuordnung
 131 | Zweihändiges Axttraining | Passive | Installiert | zugeordnet
 132 | Zweihändiges Streitkolbentraining | Passive | Zuordnung ungeklärt | zugeordnet
-133 | Tamen | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-134 | Bindung | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-135 | Kontrolle | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+133 | Tamen | Aktive | Installiert | zugeordnet
+134 | Bindung | Passive | Installiert | zugeordnet
+135 | Kontrolle | Passive | Installiert | zugeordnet
 136 | Beschwören | Aktive | Installiert | zugeordnet
 137 | Zurückrufen | Aktive | Installiert | zugeordnet
 138 | Zucht | Passive | Installiert | zugeordnet
-139 | Ausdauertraining | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+139 | Ausdauertraining | Passive | Installiert | zugeordnet
 140 | Standhaft | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 141 | Eiserner Wille | Passive | Zuordnung ungeklärt | zugeordnet
 142 | Ausweichtraining | Passive | Zuordnung ungeklärt | zugeordnet
@@ -204,7 +204,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 195 | Lichtwaffe | Buffs | Installiert | keine Klassenzuordnung
 196 | Strahlende Rüstung | Buffs | Installiert | keine Klassenzuordnung
 197 | Aurora-Segen | Buffs | Installiert | zugeordnet
-201 | Waffentraining | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+201 | Waffentraining | Passive | Installiert | zugeordnet
 202 | Verbrennen | Aktive | Zuordnung ungeklärt | zugeordnet
 203 | Kanalisierung | Passive | Installiert | zugeordnet
 204 | Katalysator Rein | Aktive | Zuordnung ungeklärt | zugeordnet
@@ -222,8 +222,8 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 217 | Göttliche Nova | Aktive | Zuordnung ungeklärt | zugeordnet
 218 | Licht kristallenes Gefängnis | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 219 | Manaexplosion | Aktive | Zuordnung ungeklärt | zugeordnet
-220 | Bannmagie | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
-221 | Windschlitzer | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+220 | Bannmagie | Aktive | Installiert | zugeordnet
+221 | Windschlitzer | Aktive | Installiert | zugeordnet
 222 | Vergessener Zauber | Passive | Zuordnung ungeklärt | zugeordnet
 223 | Geschwindigkeit der Dox | Buffs | Bild vorhanden / Auswahl abgleichen | zugeordnet
 224 | Macht des Feuers | Buffs | Installiert | zugeordnet
@@ -236,7 +236,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 231 | Luminus | Aktive | Installiert | zugeordnet
 232 | Dunkler Impuls | Aktive | Zuordnung ungeklärt | zugeordnet
 233 | Kriegerischer Ansturm | Aktive | Zuordnung ungeklärt | zugeordnet
-234 | Zorn des Henkers | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+234 | Zorn des Henkers | Aktive | Installiert | zugeordnet
 235 | Meteoritenschauer | Aktive | Installiert | zugeordnet
 236 | Teufelspakt | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
 237 | Morrak´s Meister | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
@@ -247,7 +247,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 242 | Assimilation | Selbstbuffs | Zuordnung ungeklärt | zugeordnet
 243 | Technische Perfektion | Passive | Zuordnung ungeklärt | zugeordnet
 244 | Naturgeist | Aktive | Installiert | zugeordnet
-245 | Breitschwert-Training | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+245 | Breitschwert-Training | Passive | Installiert | zugeordnet
 246 | Wilde Bindung | Passive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 247 | Beharrlichkeit | Passive | Zuordnung ungeklärt | zugeordnet
 248 | Kreuzhieb | Aktive | Zuordnung ungeklärt | zugeordnet
