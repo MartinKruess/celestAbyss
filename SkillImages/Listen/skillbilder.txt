@@ -1,23 +1,23 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T13:25:09.109969+00:00
+Prüfung: 2026-11-01T13:33:47.273736+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 193.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 133.
+Asset-Dateien insgesamt im Ordner: 198.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 138.
 Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
-Ohne eigenes Bild in diesem Ordner: 123.
+Ohne eigenes Bild in diesem Ordner: 118.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
-Passive | 70 | 38 | 32
+Passive | 70 | 43 | 27
 Aktive inklusive Heals und Bewegung | 130 | 73 | 57
 Buffs | 15 | 12 | 3
 Selbstbuffs | 41 | 10 | 31
 
-PASSIVE – NICHT IM ASSIGNED-ORDNER: 32
+PASSIVE – NICHT IM ASSIGNED-ORDNER: 27
 
 002 | Überleben | Klasse zugeordnet
 006 | Adrenalin | Klasse zugeordnet
@@ -25,7 +25,6 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 32
 028 | Eiserner Schild | Klasse zugeordnet
 033 | Energie Umwandler | Klasse zugeordnet
 042 | Erwachen | Klasse zugeordnet
-054 | Gefrierbrand | Klasse zugeordnet
 060 | Hoffnungsschimmer | Klasse zugeordnet
 067 | Körperbeherrschung | Klasse zugeordnet
 073 | Lucky Strike | keine Klassenzuordnung
@@ -35,11 +34,9 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 32
 119 | Verbessertes Nachladen | Klasse zugeordnet
 122 | Voll Durchziehen | Klasse zugeordnet
 123 | Wiederaufladung | Klasse zugeordnet
-129 | Ewige Verderbnis | keine Klassenzuordnung
 132 | Zweihändiges Streitkolbentraining | Klasse zugeordnet
 141 | Eiserner Wille | Klasse zugeordnet
 142 | Ausweichtraining | Klasse zugeordnet
-143 | Immunität | Klasse zugeordnet
 145 | Durchhalten | Klasse zugeordnet
 176 | Ewiger Sieger | Klasse zugeordnet
 177 | Ungebrochen | Klasse zugeordnet
@@ -49,8 +46,6 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 32
 246 | Wilde Bindung | Klasse zugeordnet
 247 | Beharrlichkeit | Klasse zugeordnet
 252 | Streitkolbentraining | Klasse zugeordnet
-253 | Gunst der Sylphen | Klasse zugeordnet
-254 | Weisheit des Salamanders | Klasse zugeordnet
 
 AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 57
 
@@ -189,6 +184,7 @@ T_Skill_047 | Explosionspfeil
 T_Skill_049 | Feuerball
 T_Skill_052 | Glück des Narrens
 T_Skill_053 | Gebundener Schuss
+T_Skill_054 | Gefrierbrand
 T_Skill_055 | Brecher des Geistes
 T_Skill_056_Old | Geladener Nebel | später überarbeiten
 T_Skill_057 | Gezielter Blitz
@@ -230,6 +226,7 @@ T_Skill_124 | Wiederherstellung
 T_Skill_125 | Windfesseln
 T_Skill_126 | Wirbelnde Klinge
 T_Skill_128 | Wutklinge
+T_Skill_129 | Ewige Verderbnis
 T_Skill_131 | Zweihändiges Axttraining
 T_Skill_133_Old | Tamen | später überarbeiten
 T_Skill_134_Old | Bindung | später überarbeiten
@@ -239,6 +236,7 @@ T_Skill_137 | Zurückrufen
 T_Skill_138 | Zucht
 T_Skill_139_Old | Ausdauertraining | später überarbeiten
 T_Skill_140 | Standhaft
+T_Skill_143 | Immunität
 T_Skill_144 | Rüstungstraining
 T_Skill_146 | List des Schurken
 T_Skill_150 | Macht des Begleiters
@@ -280,6 +278,8 @@ T_Skill_244 | Naturgeist
 T_Skill_245_Old | Breitschwert-Training | später überarbeiten
 T_Skill_250 | Lebenstransfer
 T_Skill_251 | Blutender Schnitt
+T_Skill_253 | Gunst der Sylphen
+T_Skill_254 | Weisheit des Salamanders
 T_Skill_255 | Felszähne
 T_Skill_256 | Felsensalve
 T_Skill_257 | Feurige Leidenschaft

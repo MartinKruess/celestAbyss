@@ -316,6 +316,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_053.T_Skill_053"
     },
     {
+      "number": 54,
+      "name": "Gefrierbrand",
+      "reviewNumber": 206,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
+      "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+      "assetName": "T_Skill_054",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_054.T_Skill_054"
+    },
+    {
       "number": 55,
       "name": "Brecher des Geistes",
       "reviewNumber": 107,
@@ -685,6 +694,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_128.T_Skill_128"
     },
     {
+      "number": 129,
+      "name": "Ewige Verderbnis",
+      "reviewNumber": 202,
+      "source": "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png",
+      "sha256": "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9",
+      "assetName": "T_Skill_129",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_129.T_Skill_129"
+    },
+    {
       "number": 131,
       "name": "Zweihändiges Axttraining",
       "reviewNumber": 120,
@@ -764,6 +782,15 @@
       "sha256": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
       "assetName": "T_Skill_140",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_140.T_Skill_140"
+    },
+    {
+      "number": 143,
+      "name": "Immunität",
+      "reviewNumber": 203,
+      "source": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
+      "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+      "assetName": "T_Skill_143",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_143.T_Skill_143"
     },
     {
       "number": 144,
@@ -1133,6 +1160,24 @@
       "sha256": "c483e7448397c054485dad3830397753f8b4aebe1d3e270abdea1470b69a2c70",
       "assetName": "T_Skill_251",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_251.T_Skill_251"
+    },
+    {
+      "number": 253,
+      "name": "Gunst der Sylphen",
+      "reviewNumber": 204,
+      "source": "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png",
+      "sha256": "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3",
+      "assetName": "T_Skill_253",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_253.T_Skill_253"
+    },
+    {
+      "number": 254,
+      "name": "Weisheit des Salamanders",
+      "reviewNumber": 205,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+      "sha256": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
+      "assetName": "T_Skill_254",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_254.T_Skill_254"
     },
     {
       "number": 255,

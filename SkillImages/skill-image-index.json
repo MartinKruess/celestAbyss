@@ -1,20 +1,20 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:25:09.109969+00:00",
+  "checkedAt": "2026-11-01T13:33:47.273736+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 133,
-    "missingSelectedImage": 123,
-    "coveragePercent": 51.95,
+    "selectedSkills": 138,
+    "missingSelectedImage": 118,
+    "coveragePercent": 53.91,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 133,
+      "selected": 138,
       "reserve": 22,
       "unassigned": 12,
       "rework": 3
     },
-    "unrealMappedSkills": 133,
+    "unrealMappedSkills": 138,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -22,8 +22,8 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 38,
-        "missing": 32
+        "selected": 43,
+        "missing": 27
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
@@ -1121,13 +1121,17 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 206,
+        "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png",
+        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 55,
@@ -2537,13 +2541,17 @@
       "name": "Ewige Verderbnis",
       "type": "passive",
       "classes": [],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 202,
+        "path": "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png",
+        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 131,
@@ -2956,13 +2964,17 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 203,
+        "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
+        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 144,
@@ -4848,13 +4860,17 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 204,
+        "path": "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png",
+        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 254,
@@ -4864,13 +4880,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 205,
+        "path": "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png",
+        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 255,

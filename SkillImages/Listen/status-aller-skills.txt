@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 133
+Installierte Bilder: 138
 Importe offen: 0
-Offene Skills ohne Bilder: 123
+Offene Skills ohne Bilder: 118
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -61,7 +61,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 051 | Feuerpfeil | Aktive | Offene Skills ohne Bilder | zugeordnet
 052 | Glück des Narrens | Passive | Installierte Bilder | zugeordnet
 053 | Gebundener Schuss | Aktive | Installierte Bilder | zugeordnet
-054 | Gefrierbrand | Passive | Offene Skills ohne Bilder | zugeordnet
+054 | Gefrierbrand | Passive | Installierte Bilder | zugeordnet
 055 | Brecher des Geistes | Aktive | Installierte Bilder | zugeordnet
 056 | Geladener Nebel | Aktive | Installierte Bilder | zugeordnet
 057 | Gezielter Blitz | Aktive | Installierte Bilder | zugeordnet
@@ -136,7 +136,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 126 | Wirbelnde Klinge | Aktive | Installierte Bilder | zugeordnet
 127 | Wutexplosion | Aktive | Offene Skills ohne Bilder | zugeordnet
 128 | Wutklinge | Aktive | Installierte Bilder | zugeordnet
-129 | Ewige Verderbnis | Passive | Offene Skills ohne Bilder | keine Klassenzuordnung
+129 | Ewige Verderbnis | Passive | Installierte Bilder | keine Klassenzuordnung
 131 | Zweihändiges Axttraining | Passive | Installierte Bilder | zugeordnet
 132 | Zweihändiges Streitkolbentraining | Passive | Offene Skills ohne Bilder | zugeordnet
 133 | Tamen | Aktive | Installierte Bilder | zugeordnet
@@ -149,7 +149,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 140 | Standhaft | Passive | Installierte Bilder | zugeordnet
 141 | Eiserner Wille | Passive | Offene Skills ohne Bilder | zugeordnet
 142 | Ausweichtraining | Passive | Offene Skills ohne Bilder | zugeordnet
-143 | Immunität | Passive | Offene Skills ohne Bilder | zugeordnet
+143 | Immunität | Passive | Installierte Bilder | zugeordnet
 144 | Rüstungstraining | Passive | Installierte Bilder | zugeordnet
 145 | Durchhalten | Passive | Offene Skills ohne Bilder | zugeordnet
 146 | List des Schurken | Selbstbuffs | Installierte Bilder | zugeordnet
@@ -253,8 +253,8 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 250 | Lebenstransfer | Aktive | Installierte Bilder | zugeordnet
 251 | Blutender Schnitt | Aktive | Installierte Bilder | zugeordnet
 252 | Streitkolbentraining | Passive | Offene Skills ohne Bilder | zugeordnet
-253 | Gunst der Sylphen | Passive | Offene Skills ohne Bilder | zugeordnet
-254 | Weisheit des Salamanders | Passive | Offene Skills ohne Bilder | zugeordnet
+253 | Gunst der Sylphen | Passive | Installierte Bilder | zugeordnet
+254 | Weisheit des Salamanders | Passive | Installierte Bilder | zugeordnet
 255 | Felszähne | Aktive | Installierte Bilder | zugeordnet
 256 | Felsensalve | Aktive | Installierte Bilder | zugeordnet
 257 | Feurige Leidenschaft | Passive | Installierte Bilder | zugeordnet

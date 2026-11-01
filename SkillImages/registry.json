@@ -286,9 +286,10 @@
       "explicitlyMissing": false
     },
     "54": {
-      "selectedImageId": null,
+      "selectedImageId": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Vorerst übernommen, später überarbeiten: schmerzhafte Kälte erkennbar; viele Eisspitzen und helle Effekte wirken unruhig und wie eine Eiskreatur."
     },
     "55": {
       "selectedImageId": "044a22e72536fa8fdfc95e4bb115ede8e8c1220ac6c081cfebe0abc94524f6dc",
@@ -687,7 +688,7 @@
       "explicitlyMissing": false
     },
     "129": {
-      "selectedImageId": null,
+      "selectedImageId": "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -764,9 +765,10 @@
       "explicitlyMissing": false
     },
     "143": {
-      "selectedImageId": null,
+      "selectedImageId": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Motiv später prüfen: Bild vermittelt Giftabwehr; gespeicherte Passive wehrt neue Flüche ab und gewährt Magieabwehr, keine bestätigte Giftimmunität."
     },
     "144": {
       "selectedImageId": "8876e38070bd99d0806113e43946465788a331783a9f5be986951359630c7ada",
@@ -1296,12 +1298,12 @@
       "explicitlyMissing": false
     },
     "253": {
-      "selectedImageId": null,
+      "selectedImageId": "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "254": {
-      "selectedImageId": null,
+      "selectedImageId": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3102,41 +3104,42 @@
     "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
+        "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-206.png"
       ]
     },
     "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10": {
       "path": "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Weisheit des Erdweisen.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Weisheit des Erdweisen.png",
         "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png"
       ]
     },
     "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782": {
       "path": "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/standhaft.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/standhaft.png",
         "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png"
       ]
     },
     "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e": {
       "path": "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/verloren in der Dunkelheit.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/verloren in der Dunkelheit.png",
         "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png"
       ]
     },
     "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863": {
       "path": "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Vergessener Zauber.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Vergessener Zauber.png",
         "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png"
       ]
     },
     "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320": {
       "path": "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/feurige leidenschaft.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/feurige leidenschaft.png",
         "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png"
       ]
     },
@@ -3150,21 +3153,43 @@
     "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea": {
       "path": "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/abschöpfen.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/abschöpfen.png",
         "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png"
       ]
     },
     "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9": {
       "path": "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/technische Perfektion.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/technische Perfektion.png",
         "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png"
       ]
     },
     "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png"
+        "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+        "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png"
+      ]
+    },
+    "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9": {
+      "path": "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ewige verderbniss.png",
+        "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png"
+      ]
+    },
+    "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6": {
+      "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/imunität-stark.png",
+        "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png"
+      ]
+    },
+    "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3": {
+      "path": "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/gunst der Sylphen.png",
+        "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png"
       ]
     }
   },
@@ -4305,6 +4330,41 @@
       "category": "selected",
       "skillNumber": 243,
       "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 202,
+      "category": "selected",
+      "skillNumber": 129,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 203,
+      "category": "selected",
+      "skillNumber": 143,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 204,
+      "category": "selected",
+      "skillNumber": 253,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 205,
+      "category": "selected",
+      "skillNumber": 254,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 206,
+      "category": "selected",
+      "skillNumber": 54,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10387,6 +10447,86 @@
         "reviewDecision": "selected",
         "skillName": "Technische Perfektion",
         "assignmentReason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung."
+      },
+      {
+        "reviewNumber": 202,
+        "file": "129-ewige-verderbnis__bild-202.png",
+        "folder": "Skills/129-ewige-verderbnis",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ewige verderbniss.png",
+        "sha256": "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9",
+        "sourceSha256": "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 129,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ewige Verderbnis",
+        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
+      {
+        "reviewNumber": 203,
+        "file": "143-immunitaet__bild-203.png",
+        "folder": "Skills/143-immunitaet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/imunität-stark.png",
+        "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+        "sourceSha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 143,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Immunität",
+        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
+      {
+        "reviewNumber": 204,
+        "file": "253-gunst-der-sylphen__bild-204.png",
+        "folder": "Skills/253-gunst-der-sylphen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/gunst der Sylphen.png",
+        "sha256": "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3",
+        "sourceSha256": "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 253,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Gunst der Sylphen",
+        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
+      {
+        "reviewNumber": 205,
+        "file": "254-weisheit-des-salamanders__bild-205.png",
+        "folder": "Skills/254-weisheit-des-salamanders",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png",
+        "sha256": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
+        "sourceSha256": "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 254,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Weisheit des Salamanders",
+        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
+      {
+        "reviewNumber": 206,
+        "file": "054-gefrierbrand__bild-206.png",
+        "folder": "Skills/054-gefrierbrand",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png",
+        "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+        "sourceSha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 54,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Gefrierbrand",
+        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
       }
     ],
     "reviewNotes": [
@@ -10525,7 +10665,8 @@
     "2026-11-01-first-visual-review",
     "2026-11-01-second-visual-review",
     "2026-11-01-swap-beben-erdbeben",
-    "2026-11-01-eight-passive-images"
+    "2026-11-01-eight-passive-images",
+    "2026-11-01-five-more-passive-images"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",

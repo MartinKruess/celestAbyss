@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 133,
-    "open": 123
+    "installed": 138,
+    "open": 118
   },
   "skills": [
     {
@@ -785,11 +785,16 @@
       "name": "Gefrierbrand",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
-      "selectionNote": ""
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Gefrierbrand.png"
+        ]
+      ],
+      "selectionNote": "Vorerst übernommen, später überarbeiten: schmerzhafte Kälte erkennbar; viele Eisspitzen und helle Effekte wirken unruhig und wie eine Eiskreatur."
     },
     {
       "number": 55,
@@ -1871,10 +1876,15 @@
       "name": "Ewige Verderbnis",
       "category": "Passive",
       "assigned": false,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -2059,11 +2069,16 @@
       "name": "Immunität",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
-      "selectionNote": ""
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png"
+        ]
+      ],
+      "selectionNote": "Motiv später prüfen: Bild vermittelt Giftabwehr; gespeicherte Passive wehrt neue Flüche ab und gewährt Magieabwehr, keine bestätigte Giftimmunität."
     },
     {
       "number": 144,
@@ -3441,10 +3456,15 @@
       "name": "Gunst der Sylphen",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "possibly-existing-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -3452,10 +3472,15 @@
       "name": "Weisheit des Salamanders",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/weiheit des Salamanders.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
