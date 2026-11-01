@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-01T14:05:31.764874+00:00",
+  "checkedAt": "2026-11-01T14:16:13.666677+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
   "mappedIcons": 147,
@@ -25,9 +25,9 @@
     },
     {
       "category": "Buffs",
-      "total": 15,
+      "total": 14,
       "selected": 12,
-      "missing": 3
+      "missing": 2
     },
     {
       "category": "Selbstbuffs",

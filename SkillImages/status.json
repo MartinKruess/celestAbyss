@@ -2,7 +2,7 @@
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
     "installed": 147,
-    "open": 109
+    "open": 108
   },
   "skills": [
     {
@@ -2506,17 +2506,6 @@
       "name": "Geist des Feuers",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
-      "selectionNote": ""
-    },
-    {
-      "number": 179,
-      "name": "Dunkle Macht",
-      "category": "Buffs",
-      "assigned": false,
       "status": "open",
       "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",

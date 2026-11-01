@@ -27484,53 +27484,6 @@
     }
   },
   {
-    "_id": "6acc1c7e4826525c70d04c16",
-    "skillName_eng": "Dark Power",
-    "category": "active",
-    "cd": 60,
-    "charClass": [],
-    "currentSkillLv": 0,
-    "currentUpgradeLv": 0,
-    "description_de": "Unzugewiesener Reserve-Gruppenbuff mit zehn Definitionsstufen. Erhöht den magischen Angriff der betroffenen Gruppenmitglieder auf allen Stufen konstant um 20; keine Steigerung je Skillstufe hinterlegt. Dauer 600 Sekunden, Castzeit 0,2 Sekunden, Cooldown 60 Sekunden. Der Skill wird derzeit von keiner Klasse verwendet. Aktivierungskosten und eine spätere Überarbeitung für eine konkrete Klasse sind noch nicht festgelegt.",
-    "description_eng": "Unassigned reserve group buff with ten definition levels. Grants affected group members a constant 20 magical attack at every level; no per-level increase is stored. Duration 600 seconds, cast time 0.2 seconds, cooldown 60 seconds. Currently used by no class. Activation costs and future adaptation for a specific class remain undefined.",
-    "dmgType": "buff",
-    "dur": 600,
-    "matk": 20,
-    "maxSkillLv": 10,
-    "maxUpgradeLv": 10,
-    "nr": 179,
-    "skillName_de": "Dunkle Macht",
-    "skillpoints": 1,
-    "levelProgression": {
-      "version": 1,
-      "rules": [],
-      "extensionNeedsDefinition": []
-    },
-    "classificationVersion": 1,
-    "target": "group",
-    "type": "buff",
-    "castTimeSeconds": 0.2,
-    "castTimeStatus": "defined",
-    "skillPointCosts": {
-      "firstLevel": 10,
-      "rankCosts": [
-        10,
-        14,
-        19,
-        23,
-        28,
-        32,
-        37,
-        41,
-        46,
-        50
-      ],
-      "classRankCosts": {},
-      "furtherLevelsStatus": "defined",
-      "version": 2
-    }
-  },
-  {
     "_id": "6acc1c7e4826525c70d04c17",
     "skillName_eng": "Soul Plague",
     "category": "active",

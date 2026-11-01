@@ -1,20 +1,20 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T14:05:31.764874+00:00
+Prüfung: 2026-11-01T14:16:13.666677+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
-Katalog: 256 unterschiedliche Skills.
+Katalog: 255 unterschiedliche Skills.
 Asset-Dateien insgesamt im Ordner: 207.
 Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 147.
 Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
-Ohne eigenes Bild in diesem Ordner: 109.
+Ohne eigenes Bild in diesem Ordner: 108.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 49 | 21
 Aktive inklusive Heals und Bewegung | 130 | 73 | 57
-Buffs | 15 | 12 | 3
+Buffs | 14 | 12 | 2
 Selbstbuffs | 41 | 13 | 28
 
 PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
@@ -101,10 +101,9 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 57
 262 | Durchdringender Schuss | Klasse zugeordnet
 263 | Stoßgebet | Klasse zugeordnet
 
-BUFFS – NICHT IM ASSIGNED-ORDNER: 3
+BUFFS – NICHT IM ASSIGNED-ORDNER: 2
 
 147 | Erweckung der Leidenschaft | Klasse zugeordnet
-179 | Dunkle Macht | keine Klassenzuordnung
 223 | Geschwindigkeit der Dox | Klasse zugeordnet
 
 SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 28

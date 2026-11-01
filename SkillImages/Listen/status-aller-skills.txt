@@ -5,7 +5,7 @@ Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch ni
 
 Installierte Bilder: 147
 Importe offen: 0
-Offene Skills ohne Bilder: 109
+Offene Skills ohne Bilder: 108
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -183,7 +183,6 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 176 | Ewiger Sieger | Passive | Offene Skills ohne Bilder | zugeordnet
 177 | Ungebrochen | Passive | Offene Skills ohne Bilder | zugeordnet
 178 | Geist des Feuers | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
-179 | Dunkle Macht | Buffs | Offene Skills ohne Bilder | keine Klassenzuordnung
 180 | Seelenplage | Aktive | Offene Skills ohne Bilder | zugeordnet
 181 | Arkane Aufladung | Passive | Installierte Bilder | zugeordnet
 182 | Macht der Seelen | Passive | Offene Skills ohne Bilder | keine Klassenzuordnung

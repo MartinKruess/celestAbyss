@@ -1,12 +1,12 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T14:05:31.764874+00:00",
+  "checkedAt": "2026-11-01T14:16:13.666677+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
-    "totalSkills": 256,
+    "totalSkills": 255,
     "selectedSkills": 147,
-    "missingSelectedImage": 109,
-    "coveragePercent": 57.42,
+    "missingSelectedImage": 108,
+    "coveragePercent": 57.65,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
       "selected": 147,
@@ -34,9 +34,9 @@
       },
       {
         "category": "Buffs",
-        "total": 15,
+        "total": 14,
         "selected": 12,
-        "missing": 3
+        "missing": 2
       },
       {
         "category": "Selbstbuffs",
@@ -3589,19 +3589,6 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [],
-      "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
-    },
-    {
-      "nr": 179,
-      "name": "Dunkle Macht",
-      "type": "buff",
-      "classes": [],
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],

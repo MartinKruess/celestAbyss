@@ -933,11 +933,6 @@
       "legacyImages": [],
       "explicitlyMissing": false
     },
-    "179": {
-      "selectedImageId": null,
-      "legacyImages": [],
-      "explicitlyMissing": false
-    },
     "180": {
       "selectedImageId": null,
       "legacyImages": [],
@@ -10942,5 +10937,12 @@
     "Stolz des Kriegers 160 / Geist des Kriegers 173: alter SpellSet07-Vorschlag krieger-mit-attributsymbolen.png gefunden; exakten Skill noch bestätigen.",
     "Geist des Feuers 178: Nutzer erinnert bestehendes Bild; konkrete Datei noch nicht identifiziert. Kein Auftrag zur Neuerstellung.",
     "Energieausbruch 034: Nutzer lehnt Kandidat 051 ab; endgültig nur für Schutz Aura 082 ausgewählt."
+  ],
+  "removedSkills": [
+    {
+      "number": 179,
+      "name": "Dunkle Macht",
+      "reason": "Nutzer verlangt Löschung, falls keinem Spieler zugeordnet; Klassenliste leer und keine Charakterreferenzen in Entwicklungsdatenbank."
+    }
   ]
 }
