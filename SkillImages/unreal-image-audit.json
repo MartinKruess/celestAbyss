@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-01T12:16:51.345541+00:00",
+  "checkedAt": "2026-11-01T12:22:07.054209+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-  "mappedIcons": 121,
-  "existingMappedAssets": 121,
+  "mappedIcons": 123,
+  "existingMappedAssets": 123,
   "pendingInstallation": [],
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "selectedSourceHashesMatch": true,
@@ -20,14 +20,14 @@
     {
       "category": "Aktive inklusive Heals und Bewegung",
       "total": 130,
-      "selected": 72,
-      "missing": 58
+      "selected": 73,
+      "missing": 57
     },
     {
       "category": "Buffs",
       "total": 15,
-      "selected": 11,
-      "missing": 4
+      "selected": 12,
+      "missing": 3
     },
     {
       "category": "Selbstbuffs",
@@ -123,7 +123,6 @@
     "SkillImages/Quellen/set7.png",
     "SkillImages/Quellen/set8.png",
     "SkillImages/Quellen/set9.png",
-    "SkillImages/Quellen/Spektrale Wolfsbeschwörung – Eis und Gold.png",
     "SkillImages/Quellen/verräter-schurke.png",
     "SkillImages/Quellen/windfessel_neu.png",
     "SkillImages/Quellen/Wolfsrudel im Schlachtensturm.png",
@@ -131,7 +130,7 @@
     "SkillImages/Quellen/überschallschlag.png",
     "SkillImages/quellen-uebersicht.png"
   ],
-  "duplicatesOfInventory": 75,
+  "duplicatesOfInventory": 74,
   "sourceSheetsAndOverviewWithoutIndividualDecision": [
     "SkillImages/Quellen/Drei Elemente_ Meteore, Wind und Erdbeben.png",
     "SkillImages/Quellen/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
@@ -462,6 +461,16 @@
       "nr": 104,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_104_Old.uasset",
       "sha256": "e65c6c53b479dc1a511bc6968e6f389e6ea61e54b2a80384070fe93c62e70c7f"
+    },
+    {
+      "nr": 107,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_107.uasset",
+      "sha256": "5bc09012e943043867d560e444327e5aebb7d69d015de91f49882877bce14524"
+    },
+    {
+      "nr": 109,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_109.uasset",
+      "sha256": "f2cb1bf96afd4f5162b3a0e64c72f6f83352e9287ed826104e03453f5ed0b9ae"
     },
     {
       "nr": 113,

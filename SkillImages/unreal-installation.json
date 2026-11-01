@@ -1,22 +1,804 @@
 {
+  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\SkillIconInstallBackup\\20261101-132145-060",
+  "totalAssets": 185,
+  "files": [
+    {
+      "sha256": "51DB916A8D57054156B50767C721E12435DC68936DE4BE673A9E20A86910FCA8",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_001.uasset"
+    },
+    {
+      "sha256": "5CA0E6DC96E651BAAE094F855C7AACC5A9020385CF79887E4556654AFF8BC134",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_005.uasset"
+    },
+    {
+      "sha256": "4F79296AC50289632083968F845CF349DD1AD6C77D864AC3127A1A4AC6AA01C8",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_007.uasset"
+    },
+    {
+      "sha256": "7B39703B5D316A6BF1F9F4360BE228B6882E24B998EEC558F531FBD229AF7F05",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_008.uasset"
+    },
+    {
+      "sha256": "F9DB7BCC13E5A7F4BC4A4F66C78F9D5E978AA2D5E1349E61B510D6C0A6EC0C58",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_009.uasset"
+    },
+    {
+      "sha256": "E5A3B30FEC5F20C3A579EA859881DE183C433D290130D55F818715F1B9F3D99E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_011.uasset"
+    },
+    {
+      "sha256": "6A2974AD5E2F4591574CDE547F684DAADA4E08A2ACD6112770B1584971A944B3",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_013.uasset"
+    },
+    {
+      "sha256": "855D67FA1156AA2262379AA9A8E568C928611078D8D7506FD35BA1192B448843",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_014.uasset"
+    },
+    {
+      "sha256": "54162C29DA0C098D5BF9ACB44E9D339C1F8EB83E425E2413E1B25F3563F967F8",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_015_Old.uasset"
+    },
+    {
+      "sha256": "DEF8D8CA8CF6F1820F9AE92DDF3DFEA8D5BA3BA136E2AF4539F180EE7658B2CB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_016.uasset"
+    },
+    {
+      "sha256": "6BEAE7810BBB96B7A7477D39F28BDBEB63C3D72DE7E73A8B49C5CBA0D37F777B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_017.uasset"
+    },
+    {
+      "sha256": "6BF1F420E4714FDB1AB3CA358C169C34B753701567CDE4ECAB3C8C35F78AA5EA",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_018.uasset"
+    },
+    {
+      "sha256": "0B586C3EFB02FB57993063DD89996657870B14F617C4F07112C71149E792E936",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_019.uasset"
+    },
+    {
+      "sha256": "A1EE286FAF4698D892D0DF44F6B2058F8B32AC1D106FD8BC510F7A82409C845D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_021.uasset"
+    },
+    {
+      "sha256": "BA417393F8885D5D67E3C579CBCCCCC436DC0ADE668B276A527285037699DC04",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_022.uasset"
+    },
+    {
+      "sha256": "A88E05779587A6E5A263A334AF003E1D10F57F6122046705052D6D2562A8D2CF",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_024.uasset"
+    },
+    {
+      "sha256": "9D18FC7BECD4329736086948A4E52B8237ACB6D0041092E6B20B3B66E5E95A02",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_025.uasset"
+    },
+    {
+      "sha256": "82EB09B58B60B1F863A34F58169797DA52688C8668F2F459F176BB19297C5EC9",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_026.uasset"
+    },
+    {
+      "sha256": "A3234AD2C3C84492B6151AD2C405C4DFAD300EB56447A3389C900EDA3945ED30",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_029.uasset"
+    },
+    {
+      "sha256": "DDBF773F655AC6A15F659D3CD302F00F213BE3C7FC336786B68410FA489770C1",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_030.uasset"
+    },
+    {
+      "sha256": "206E11381F26C46DC7DC0DD5E09595E28A5B2F59A2BAD26917C8C85F5D08F23F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_031.uasset"
+    },
+    {
+      "sha256": "ED127780E037EBAEC43015E75B7FA163DAB0264480F294A1ADE4A90A81074A69",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_032.uasset"
+    },
+    {
+      "sha256": "AE61486F57FBB00CB6EC69596D29E1F924163FEF14DCCB3F79FE5BFA95067AE5",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_035.uasset"
+    },
+    {
+      "sha256": "CEB4000A020927C731DE42A91030A7B3E166D1521C076BC16F5726FA778B621B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_036.uasset"
+    },
+    {
+      "sha256": "0AE06C6BA7F64D5A246FD3BE3DC1EBC24E1EFC6F071588A9B0D6AE9FBBCECD45",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_038.uasset"
+    },
+    {
+      "sha256": "D4601C11B97E24D3B7E4B70CD550A6C9EAD4735692F0C4BD8E7E4D338A07414F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_039.uasset"
+    },
+    {
+      "sha256": "5E42CEAE82916614DAB2CF2912188A681A0534114A127534CF54A8706BB90A00",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_040.uasset"
+    },
+    {
+      "sha256": "D7E707589F5C701731B03C310D1371DDF55A834FFE204773532CCCC25F9484AB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_043_Old.uasset"
+    },
+    {
+      "sha256": "5BA8855E6D01A6FF34B2315BA7204ACB179839A13A183849C0CC22E8A020710F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_044_Old.uasset"
+    },
+    {
+      "sha256": "42AE3153BFA17D99C7C2CE1DD441C018704B592095B1FA032AC592DA0C024671",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_045.uasset"
+    },
+    {
+      "sha256": "536C69A0BDA4BFAA23CBC72BFCBE67E8DF1ADAD6F3FEE4444F0C02AF6A35E610",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_047.uasset"
+    },
+    {
+      "sha256": "0AD17C2D83D6B1A787035D2AC24A04D930D33C3147617138E8693627AA6B117D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_049.uasset"
+    },
+    {
+      "sha256": "A9BD2685DFD44D0ED69DED1D23E9FDBDD18D91D47EE89B16DE29D2A2F8C8E7A5",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_052.uasset"
+    },
+    {
+      "sha256": "5132E4A56D5BDF6D6F4774F1C99C80962E8F5D07CDA94A74CB6230B8AC834B86",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_053.uasset"
+    },
+    {
+      "sha256": "DE68F1048F9EF8E2C88D046E3C21F030C1B0A20DC0F585FF3D804BAA05409F30",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_055.uasset"
+    },
+    {
+      "sha256": "395A1B881275C806089499C17FFB8D9793AEE4D8B1B26BC80589A19A82A8A6A7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_056_Old.uasset"
+    },
+    {
+      "sha256": "1E3216552B5DA660F17BD434F702B62BBFABDE0A519F9BC103615D64CC594628",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_057.uasset"
+    },
+    {
+      "sha256": "2286051EFFD37B26D31B8C6BC3DE8DB95EEE8AF25C04E3BC0DAD7137FD00804F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_058.uasset"
+    },
+    {
+      "sha256": "549EE5E499D8CE97E2C24CF77CFDDC5BCE63EDF7D5559FD17678263715623C03",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_059.uasset"
+    },
+    {
+      "sha256": "D044544E5FCD242A00407DCCA5A685226673EFCD605E8C12E65EC4605F7FB29C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_062_Old.uasset"
+    },
+    {
+      "sha256": "914FAD01C56526667527B1045471D2B3CA2080E736ADBBD2D43134A5CFFC288A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_063.uasset"
+    },
+    {
+      "sha256": "423EFC6EC87D18B0B60B363AF3D450D5EBC30A3ED447576C7FA09EC43B2236F6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_064.uasset"
+    },
+    {
+      "sha256": "85FB8841953A830CF3413B03145BC460B84D715E558D252CF6120B30DFCA2DA9",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_068_Old.uasset"
+    },
+    {
+      "sha256": "0417C0135F36093F3B545982483FD9FBF9B93B9BD5FD6FC6AAD3D26F5EB3AAB1",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_069.uasset"
+    },
+    {
+      "sha256": "6CAB9CFEE5769B848CB99397EBDEE8182BE3BC6D589FD83855B36A5D5669FDFA",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_070.uasset"
+    },
+    {
+      "sha256": "73130366AB64ED070C8F34B64667194CF26170B0FAAAD2ACB0000CC24BE64F4E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_072.uasset"
+    },
+    {
+      "sha256": "969906BB4D0DCBB0CE90DC9448F8AD94BF8D020B004E7D6E282965A4742C59D0",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_075.uasset"
+    },
+    {
+      "sha256": "A5CA71217CC1D7C6ACCC7FC916860438ADAF009CE3D4BBCC66C52006188CAF11",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_078.uasset"
+    },
+    {
+      "sha256": "B0B235CAE9ABC01238DFA9AF2D071EBAC49C85407E0BA9A5EBDB546C1568294C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_079.uasset"
+    },
+    {
+      "sha256": "1F48F9229FD2D8C1CFD69C090D4FB36592D41BA9CEBB6AB1993A58B6D168A357",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_080.uasset"
+    },
+    {
+      "sha256": "C7EC7DB602FFCCED9913EF72D8D1E58E0E57C86FD085A0D4ECB2E9604127D372",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_087.uasset"
+    },
+    {
+      "sha256": "A33B07FB647DBFD4EAA9A8F36434D708172C907C2C6935420C45BA7ABD2D2D7A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_088.uasset"
+    },
+    {
+      "sha256": "59329649C653EBEB2A91DC687FE2F132732C7AAF9AF1A7F5D359235803C1E6BE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_090.uasset"
+    },
+    {
+      "sha256": "468D311B393635C65C8C205273902354882F736553818582B0038EFE6233345B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_091.uasset"
+    },
+    {
+      "sha256": "BEEB35E7F7F81329FDC2E7290A41B21F8DBB7C7F67A44DB03EE3E5DA70C6A179",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_092.uasset"
+    },
+    {
+      "sha256": "BA3EDA94413CCDDCE04B4763256B0B148A6441B6705CC7697F6D03E599994275",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_093.uasset"
+    },
+    {
+      "sha256": "E7F0280E562E78B89C48DD8DC192F0D03F2F9DF4707A9A20669D302E23C3C475",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_094.uasset"
+    },
+    {
+      "sha256": "0A9E2E2985B6D4953A055CDDC9FA128C34794A1CB3E40B32EC79E5BED30A0E59",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_096.uasset"
+    },
+    {
+      "sha256": "DBFE58E5759BBC723C824F074949944774408FAFFCDA13C45A64F64CC5E99F71",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_097.uasset"
+    },
+    {
+      "sha256": "E028177D69EDBB7F16CEAA608746C99BD037C9F7FA0B43BACB9224B4620825BE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_102.uasset"
+    },
+    {
+      "sha256": "BF902CE06F2E5B6273703158EE4917B109FEF3AE923D6341B7934A45D04A3091",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_103_Old.uasset"
+    },
+    {
+      "sha256": "E65C6C53B479DC1A511BC6968E6F389E6EA61E54B2A80384070FE93C62E70C7F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_104_Old.uasset"
+    },
+    {
+      "sha256": "5BC09012E943043867D560E444327E5AEBB7D69D015DE91F49882877BCE14524",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_107.uasset"
+    },
+    {
+      "sha256": "F2CB1BF96AFD4F5162B3A0E64C72F6F83352E9287ED826104E03453F5ED0B9AE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_109.uasset"
+    },
+    {
+      "sha256": "352A07803CB92AFC71A922D99862DC16892529B61A207E8A956EBBE05D558091",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_113.uasset"
+    },
+    {
+      "sha256": "48D75F78F03AB8289F485494F35FDA99FA158BD95E8565FDBD3B3F672C8C0A71",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_114.uasset"
+    },
+    {
+      "sha256": "081C38B3AE6A6346A4E9C06F0521DDD6D51792A5FBEF2857C53CDE05AABA064E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_115.uasset"
+    },
+    {
+      "sha256": "1E8914A9C28E15BF3B0D605A0C54C1564A445E5B4C4CD6D83F1624FB6734F60C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_118_Old.uasset"
+    },
+    {
+      "sha256": "C636510F440DA871D65DCAC1A34BABE8E7983BB6450F7CBE643C39C56CF5E693",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_121.uasset"
+    },
+    {
+      "sha256": "EAF0E538FCC20D4B01B2B1AE3003259E2A69814C0D9C4A12FFCEC0FE88189336",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_124.uasset"
+    },
+    {
+      "sha256": "C7C59FE7549FFF5A9008B2ECFC2F3CE3F40300F345805ADDB91AF50B83F5AE5F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_125.uasset"
+    },
+    {
+      "sha256": "949B65C4697A3A912C0F55A08A1B8F0513E7B99E19992468DC46FE68600EFB10",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_126.uasset"
+    },
+    {
+      "sha256": "7525D908C77AEC5E66225791BA69B3162A2C06170AE986798A203B25385E35A9",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_128.uasset"
+    },
+    {
+      "sha256": "63C4BEC3A0388D06324753E922B18A199245D0D03CD67E09C53E89AA27FDC0C6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_131.uasset"
+    },
+    {
+      "sha256": "FCF37BF8C8987C93D2D7788862B0EDE26BA368579191D9303FA41CDC0D70B9CB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_133_Old.uasset"
+    },
+    {
+      "sha256": "0C85C703E51E0103184B6EFA4D822AA397DEB362859F8D5811C9B829F952D9CC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_134_Old.uasset"
+    },
+    {
+      "sha256": "81C83384A65A16090DD92EDE12DCA2A01A06F4C7E799ADF619BF02E001668E78",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_135_Old.uasset"
+    },
+    {
+      "sha256": "A7B23A27259E24467887BD678650AD7ECE1AA0B8D2D081A72F6BEFEC080E695C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_136.uasset"
+    },
+    {
+      "sha256": "599F3E3EA0548441D78C0D6B13BC5EE2C74DA3A19107DFB7049C13B715221DF7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_137.uasset"
+    },
+    {
+      "sha256": "729772F0AF6AA288CC552CA71BF05365C5F5BE5A14A031F4CC855811AF27DD66",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_138.uasset"
+    },
+    {
+      "sha256": "766E0E0DD585044553E7F7399CFBFC2C4452E45A434BF979C68D4E1671469BC3",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_139_Old.uasset"
+    },
+    {
+      "sha256": "EB54FB08CDDB771A625AB82BCF27B075F29AEF29132B30E5B0C8727CC0232393",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_144.uasset"
+    },
+    {
+      "sha256": "8BB4393D8F164785E46CE35ABFAF10D44130E4B8E9DFCC3F0BCB72B9AB220EEE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_146.uasset"
+    },
+    {
+      "sha256": "F7FAE9B2DDF6D661F06C4D6272A7567C947EBFD06305FF90F6585D633B4727C6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_150.uasset"
+    },
+    {
+      "sha256": "65194774E3E4EA0F13D425B6ACE1519E4D5E3E355ADAE927C2DB4AE07A944F9C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_157.uasset"
+    },
+    {
+      "sha256": "863725B8FE2F6695E49A80C84BBA706231A6B8AA778CFF8C6BF00B60045BF65E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_161.uasset"
+    },
+    {
+      "sha256": "89D0D1E0199B91217A171B7B1C63E009BFDC1AE544D62D4E6A827313E51C1413",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_166.uasset"
+    },
+    {
+      "sha256": "A72BB2C09FFFBB9A7DB690620FB5FCD4594B645A7D23EB6AA8B312D7F8E276BC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_171.uasset"
+    },
+    {
+      "sha256": "EC627D0590C6AC8DC9E508B26304BCF88D0A941A7CDC57218A64542AAD27CDBC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_181.uasset"
+    },
+    {
+      "sha256": "9E196AA1EA43097FA120709DBA1D93F2939EC1E452961DEB64B3224D3DF229C1",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_183.uasset"
+    },
+    {
+      "sha256": "4154684CCCBD76D5EEFB91209073EACBDAFAE0EE9CA5F354E36CDCADEB0D4FD7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_184.uasset"
+    },
+    {
+      "sha256": "AB0B724D540DE13B6897F00703BF6C20AEF8C64353F888FFBD04E446573C00E7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_187.uasset"
+    },
+    {
+      "sha256": "69A79CD4CF518B9AAC8D6A1EB7853356984D0C33327CB8369821B3DF167C2301",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_188.uasset"
+    },
+    {
+      "sha256": "5F21DE052DDF9757F7F4C75E4CCDB61E7C4BB1C03B8BA047FC253BA4EFB1BD2B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_191.uasset"
+    },
+    {
+      "sha256": "B94F52711EEFE1688FEEE99F666D211A42B64F488D7E6820F87E9858E1211960",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_192.uasset"
+    },
+    {
+      "sha256": "AF1C00616DD6F20D07B91AA7F442C341827CED14DB4C21E1C0FD12151C3CEBC5",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_193.uasset"
+    },
+    {
+      "sha256": "7AE90227F49C5450B68C73A2648A1D0FEF032B3F7340CEEABD24EFE1F0A073BB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_194.uasset"
+    },
+    {
+      "sha256": "F9D0CEE156817E31EF712E49D9E9438C222929408C38B969022C66FEC5FD571B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_195.uasset"
+    },
+    {
+      "sha256": "68B30646EB8611F20AA173388A2B34C45E9320A1251515D84A9994E6F5DB088B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_196.uasset"
+    },
+    {
+      "sha256": "4DDAABCD9E986CD7CFF717A92C8B8FC5D79BDD067758BD8070B0F938727B27F9",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_197.uasset"
+    },
+    {
+      "sha256": "3EA7950EEAB7AD556189E367EB872179358113A20C78B3F495E33841212B69EB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_201_Old.uasset"
+    },
+    {
+      "sha256": "47E5F4B74D00E3774C2F3E2E5DDCE38C46CD76D35A0BBE0D412FC8BBD59B2952",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_203.uasset"
+    },
+    {
+      "sha256": "4AA33F9DE80EBED9086C22C80D9F4A8E88D57A19EE95EDE6BD265C5FBC5AA4F3",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_212.uasset"
+    },
+    {
+      "sha256": "26BAECC3300399320292A89CEB6331DFACA83116CC6153B15B9FAB8A775828A1",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_220_Old.uasset"
+    },
+    {
+      "sha256": "C039562208A128F494CEA7EF48C6F114E75F80FF2A551BBC07A9A2FA468D2E00",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_221_Old.uasset"
+    },
+    {
+      "sha256": "C2F8FA81D5FF18368C57E614D9ACA90926E54DE206DD777AD9AD196AB4B609AA",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_224.uasset"
+    },
+    {
+      "sha256": "50F32EBA127E26D9DC50E78721B6D66968215F4AEF1AFD295C40307805AD6F48",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_225.uasset"
+    },
+    {
+      "sha256": "EA8361229F5D3D4055C43A16B4DD4182BAEC1FA0F80053F4983644AE40ED0220",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_226.uasset"
+    },
+    {
+      "sha256": "1CAEB2F12C1ED1317A7194AC1BCBF22FB739A37D83D3A671A2CEB9970944C5AF",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_228.uasset"
+    },
+    {
+      "sha256": "D9F0695A7A0482DB1D6681E783C6552E899FA1B4D72C187C0DFC4FC14B4A67EB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_231.uasset"
+    },
+    {
+      "sha256": "9C51D3849D7F605BC878A8AEF098DA7A6FFF50B47CB5A1B8830F888C1068C576",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_234_Old.uasset"
+    },
+    {
+      "sha256": "1A78E5F338FF8018C5A38718237EB042D55B3982FE461BDAA4152A7A7BBB5265",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_235.uasset"
+    },
+    {
+      "sha256": "EED6505B8769E617EA118A52E69EAAA6B812706822FA2C9D74AAEDA5F0C7E4F0",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_238.uasset"
+    },
+    {
+      "sha256": "6D75F87918062610482490C97FCCA599645C2027B6966281CA304208421DAC8D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_241.uasset"
+    },
+    {
+      "sha256": "5E32EF342093E530CFEC65C294DD5B1E33B843916EB6A1A8FECCA3F6F875438F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_244.uasset"
+    },
+    {
+      "sha256": "84980E9DDE15533E8E1423BFF525C7ACA49C069FDC3B803C3728EAF065F04004",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_245_Old.uasset"
+    },
+    {
+      "sha256": "9F14DDBFBBDB9EDEC2BA419AED1CDB76B01D7E87C16E4E02384AB99B4AA35922",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_250.uasset"
+    },
+    {
+      "sha256": "04EFF21F7BF81239810563838739B051A92C32D83A0FDA4E0E6CE42F9F12E542",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_251.uasset"
+    },
+    {
+      "sha256": "17CB1FDD428197A36F6D129B86223F08B090A8A6FFCC25F5912A37EDF8DB7D50",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_255.uasset"
+    },
+    {
+      "sha256": "EA8A5CEC0CA883749C6025E7BE5C9EA08B357FB7CA45CB503F0333CC7A61E96F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_256.uasset"
+    },
+    {
+      "sha256": "FC4367CFF9E1664B0290A35592A13B23565D3B0AC8485ADE1E14A67D910D4DB6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_258.uasset"
+    },
+    {
+      "sha256": "AA3425ABBBA3DD2ADBA420BC17F95133F8F66697F6BF47572A4549913F67339A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_260.uasset"
+    },
+    {
+      "sha256": "513625005446E294255E6FF4E78B857029E62D53E58B451836A2B1744A075CCA",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_261.uasset"
+    },
+    {
+      "sha256": "052FD6B90D7BFF482287885127720C38BA984D3D9DF8CE958A2B75F2DCBFA3BC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_03b10fa648eb_Old.uasset"
+    },
+    {
+      "sha256": "710BCFE3961AEE4B6C0C2B77C5D4DD17F0797D569B550EED6634783BE32EB0F0",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_04d9f6bc3c49_V.uasset"
+    },
+    {
+      "sha256": "6BEF593164EC625D8D135BBF195231A375201BA707586A4335BBAC0E011DA771",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_0656d3fcd4ee_V.uasset"
+    },
+    {
+      "sha256": "AA43A701827FAFC031596A1989896470C1A224C61A27CB48D93C71375D583AD9",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_13b570ea83c2_V.uasset"
+    },
+    {
+      "sha256": "71D4CE39236209C3CF0A81741B1959970B5059E74181E58204E8EAADCEEE846F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_16d65aca8f87_V.uasset"
+    },
+    {
+      "sha256": "3CDB8B987817ED9B66994CD8ED8B39B84A9400DDE0E9DE696382BB248A0DAA43",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_18cb1904462f_V.uasset"
+    },
+    {
+      "sha256": "9490D28B69F59F949CA172E62C4612650AA055B74BBEF9D1E00B15FFEAA077F8",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_1ba40ae6dca7_V.uasset"
+    },
+    {
+      "sha256": "C3E9D94513CA8198546DDFC1A13448EB26A216BB9AC44EB5B8E8E0BA8AD8ACD8",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_1ed312f744cb_Old.uasset"
+    },
+    {
+      "sha256": "AEE192C769F4AB1DBAA3CB978F592DFFB7B6BC46215645EBAD9529E380911992",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_21b98825015a_Old.uasset"
+    },
+    {
+      "sha256": "FFA1B104D1C46236D1FE8C425F22370481517DA94EAA4196A9155350DCB787DC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_26b152ba0f9a_Old.uasset"
+    },
+    {
+      "sha256": "21ACD2927610F663D6F1732CBC455FD9AABF588E7FCC7D51DAFED3415D9AF7C7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_2d2f83e44838_Old.uasset"
+    },
+    {
+      "sha256": "2CD917E94F0FDECB051AEB518A32697A1D3420284D97FF957BBA8380CAA9E25D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3bef5ef53689_V.uasset"
+    },
+    {
+      "sha256": "1A5AB7C5CB066DBD001C9FA4C8C007278C25636BFCC3C82532A88A3F809CC6EB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3c5072ad7ea0_V.uasset"
+    },
+    {
+      "sha256": "200DCF0ECA106656CC29D2AC0ADFDD726C74726B93A079E9D704C108C768CC17",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3ce0d2375b86_Old.uasset"
+    },
+    {
+      "sha256": "70248C087C2967E791E89CA22B3777FC6AFDA672A8241AECDFC10FDB061DBC6B",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3f8a664237bc_Old.uasset"
+    },
+    {
+      "sha256": "2CCF83A38A5C94FE8063CB09397EAAFE5341BB92E5CD446D262A4933118DAFEB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_445824c770c9_Old.uasset"
+    },
+    {
+      "sha256": "2A9943DDDA414E6E25D1094414887E5DE7DDED6A301D6C433B6BCE33A578D466",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_48ce4e776dd8_V.uasset"
+    },
+    {
+      "sha256": "526C0FF8753F4F7FD95B509ABE6C0288971E7C3CA13315268591E61C66BE8F10",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_4b151953fbcb_V.uasset"
+    },
+    {
+      "sha256": "F70031BB2C8B4F16D07A0BEF2B58AF599DB46DADC43727CC50A182719AE87BDB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_4c7f17ce6514_V.uasset"
+    },
+    {
+      "sha256": "BC734762EC9FA0497C877123C580D74FE0E4C386B488C91AE453EC01266CE3ED",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_4f38bfcd5cbd_Old.uasset"
+    },
+    {
+      "sha256": "C3C0166555C8C3987F27A1A9E044986D857CAD077C20A7969FAB28207055174F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_504b92af91ae_V.uasset"
+    },
+    {
+      "sha256": "82A9330105BFA082CA16D01EF0C0494ECABA37DFE765E4EC60297678ADEAFD38",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_58b59ce2219e_Old.uasset"
+    },
+    {
+      "sha256": "DE56375F8FD788AACC666F07202C334C82E8BB5CFB70E4E5BA79939B2EC54EBC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_62b4ab578b6d_Old.uasset"
+    },
+    {
+      "sha256": "37DF8BBD120067CA3B1EFB8E59152D09C00106FC078C2238DA9C09CE3FEFFFAB",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_66b5be103aa7_V.uasset"
+    },
+    {
+      "sha256": "894E9F6A40226AADEA4479F4E155ACF5128D8B9EA536020476ECF04E04AAB080",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_102_66e1770eace9_Old.uasset"
+    },
+    {
+      "sha256": "F5A4CBC5574708810651830159346D48E46E1898115529B6405FE05475797D43",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_691d71b0f0ce_Old.uasset"
+    },
+    {
+      "sha256": "C81FF79C90E42ADB2866C984C2F869589AA3EEC11E0268D041FEDBAFE93F8930",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_6998ad6cea93_V.uasset"
+    },
+    {
+      "sha256": "A3BFA0202D95E10AAC87FB10504B1AE984CC076B19A8ED9E62F40FA94BCAA773",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7bc822460b0b_Old.uasset"
+    },
+    {
+      "sha256": "3DC04FA0D035D07C65E842368EEFA5A5734F98F74A82CB4A28C28BD26F9D7443",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7cec44b3a5ed_V.uasset"
+    },
+    {
+      "sha256": "0CB269A720253F2F5D6EF2680B22E9E53A15EE38A7D216AF7551D79992546B02",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7d1e073d8443_V.uasset"
+    },
+    {
+      "sha256": "2AD43D98781045D7842F253C551BCCFCC3DACDDFC3388BD9423B5B2B1AD3C837",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_812e1b4fd4b1_Old.uasset"
+    },
+    {
+      "sha256": "59D4BB3A54CB2E358B04800D919D46DA845F408D6EF98BC7F3ED8BECB25F53E3",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8240614dc8c3_V.uasset"
+    },
+    {
+      "sha256": "B7558CF5518FF5473429707087D29D5B1CCE2B073A1C8744A1E90100E7C5F1D0",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8af507a154ca_Old.uasset"
+    },
+    {
+      "sha256": "92762BE85581F09D346E62FBD008F2B9E592E05BCFECD379239BFC6F346C67CC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8cf90635fe3b_Old.uasset"
+    },
+    {
+      "sha256": "6192BD1442EFBC41C22A8F9850DEDDBFD2487980D52752E49408B442863B7678",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8d199dd1290c_Old.uasset"
+    },
+    {
+      "sha256": "D555A09878782C7413272EF878E4A5FE3CC9048E49C44356F638955B5F4946B7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_9cde5c2a3b0a_V.uasset"
+    },
+    {
+      "sha256": "E1FF3B55A3BB4304E83D7EB8E02623D6C877951C7CE0EA1E0A47784D364E06B6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_9fc9ceffae61_V.uasset"
+    },
+    {
+      "sha256": "FD97E1502CAC0A7E34CE452E06049708EFAD9287B11C8AD3222FDDCB70E3D390",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_120_a13324fee404_V.uasset"
+    },
+    {
+      "sha256": "CA40B7A129B7A739306166192E40ECC0A0E2CC8A4728E9C2C4B2DF87ED6E7B79",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b294fa902215_Old.uasset"
+    },
+    {
+      "sha256": "DD029E906CD8CBB799BC578ADD32037E7BD822DCEBF6649522505C12867DE4D0",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b3e5dfd9aeb7_V.uasset"
+    },
+    {
+      "sha256": "13196B348708E3071AC91BF249719B81FA96D449A6896B86D5981C3C06216C85",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b50bacc0513f_V.uasset"
+    },
+    {
+      "sha256": "FB783D78251E36B174E4FFDE446CCAE3A5D28D92EA796FCF69460243F2E9B357",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b70a2e60e639_Old.uasset"
+    },
+    {
+      "sha256": "FC48F111CAE3D342045AC03144616DDE10651317C789C3D5FFAADD68E96E7F00",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_bcd526783490_V.uasset"
+    },
+    {
+      "sha256": "BA9493EEAC39C7BB3D94EEA7E44F682E9994F536F5670CC8D9711CC03FE51132",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_c4478f057ca7_V.uasset"
+    },
+    {
+      "sha256": "A7097C9497C07E5A17BF49F29C469B47517C7277DD5E16A0325EE8BA8E45F71A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_cb9357d1abeb_V.uasset"
+    },
+    {
+      "sha256": "596626BA7A377DFAA8737A5E81C0A0E8ECC8E0C33273396C9D1D474D3EE2B933",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_cd5eff4f14a0_V.uasset"
+    },
+    {
+      "sha256": "3D477F06F6673A7242CBF8AC18B4AE2F1424272CE8B31C6ACD04B7C5E8F55860",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_249_ce203446c157_V.uasset"
+    },
+    {
+      "sha256": "AC4A9A8FD4D63529C71C60BCAD5BF5BA96725D5B28D844DC26D63F58F262F38A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_d9d0539dc9a4_V.uasset"
+    },
+    {
+      "sha256": "4441EE3EA33F05DAAC24C3FF8ECDF05141CB0A3EC21B40118A1E15828ED1244D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_dae5c49d959d_V.uasset"
+    },
+    {
+      "sha256": "00D2AF0060D7AC163B39B762CA3A79F884E2E7511FFFB23AC7A33A2FEE944BA6",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_087_dbc3b0ed4691_V.uasset"
+    },
+    {
+      "sha256": "77A5C619F1088463E75F4D04E79DDF56EE424F11FBBF6053E21FE694902E3302",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e42745a99c7b_V.uasset"
+    },
+    {
+      "sha256": "0FCA12DA4458E7627013768A80657EC18EFDB9C405B8781D7DFD517F0AC8E03A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e4a097b94833_Old.uasset"
+    },
+    {
+      "sha256": "85D8C76E6F88C1D9EBEF22F6CA3E608F9C74828E678526A50D805B02CCCB7B52",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e55fac84bdca_V.uasset"
+    },
+    {
+      "sha256": "F3B7CE82D0E516C790DE2F61D1D3E9CDEE891E8D5CF2049B15A0E32DE601F59A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e7a97cbd087e_Old.uasset"
+    },
+    {
+      "sha256": "F550F8790FB4A0C394AC3D5C30BDDD3AAB2653514D2DE3A12AEF1CFDFAB36893",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e86dcc8b7a51_V.uasset"
+    },
+    {
+      "sha256": "89CC963AF394BD74664C674FA15A48713ADDE2850FA8FC27841E4CCD110B3387",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e8e8c229ea4f_V.uasset"
+    },
+    {
+      "sha256": "2EACA3FD41283319D235B2CCCD804C876BF5D4C73262FAFE568DB2BC7CA3D501",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_f225370f1040_V.uasset"
+    },
+    {
+      "sha256": "0022FEDDEBC3DAF2A1F9C385364A3EEB06C5D11C63A676936A128643134B1D2C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_f2f3f7e29f44_V.uasset"
+    },
+    {
+      "sha256": "4011118CA9086621AC12A73FB14DFEBB7509DB1A61C87CD3496F7E1BB34C09A4",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_249_f4d81064f32b_V.uasset"
+    },
+    {
+      "sha256": "6BD57F7F86B933C54664610D2A31835CF5870A66959C968CBF455B5B65CF3828",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_f94088c63505_Old.uasset"
+    },
+    {
+      "sha256": "8DB7241A9083BFB483E8D986EF55FB3DDF37EC06378C610665275A7648E43C50",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_fcf1708a7782_Old.uasset"
+    },
+    {
+      "sha256": "C6A44F0F63EDFF3F458DD7D66DF51A7FCE47D0414AD3A88BAA873AADA26869B1",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_ff5637f05155_V.uasset"
+    },
+    {
+      "sha256": "ADCC0F1731E5FCDDBFC5D82E79C2776BD20CF57B7B3284A7E740AC565FDF1514",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIcons.h"
+    },
+    {
+      "sha256": "5EB19FFABF08D6C8BA27AA7249099C4E56EB7FA8CB2E08790EBF292B7DE2CB60",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl"
+    },
+    {
+      "sha256": "93A056F618FCB3A4AE7187B15AE53329D6F55F1069C722F9335D9CFF325577BF",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIconReferences.inl"
+    },
+    {
+      "sha256": "BCFE042BC17AD1AC5722DD1FE0FD296B10AEB424A26E1A013218A530B6F73F7A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillNodeWidget.cpp"
+    },
+    {
+      "sha256": "791FB20BB9E9C2414F0273E60EF31E93E58A73D0466B030FBD4543658DA5FD89",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestItemSlotWidget.cpp"
+    },
+    {
+      "sha256": "B66A6EECA3499F11E89089E9B01D88D3A4BB7B248CE7A07F2EBBD8C41564249E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\Tests\\CelestSkillIconTests.cpp"
+    },
+    {
+      "sha256": "D4DF05950B0D9DA25F3E2DE2F2884605CBEC865298A3E5D163A7F8712A1DE93A",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.dll"
+    },
+    {
+      "sha256": "C4F7804A435076FDF84B61624944AC229550B41C07190BD8733E11CD2C64584F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.pdb"
+    },
+    {
+      "sha256": "5B3084BF2DB54B6C70E01F3B69BB6003B96A77D9E9EA7D1B660C02088FAC2B7D",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor.modules"
+    }
+  ],
+  "nativeValidation": "passed",
+  "count": 123,
   "references": [
     {
       "source": "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png",
-      "number": 192,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "03b10fa648eb8aba7bcd3f6ae01bed04c4510c1ecbf04941595381eb467deee0",
-      "assetName": "T_SkillRef_192_03b10fa648eb_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_192_03b10fa648eb_Old.T_SkillRef_192_03b10fa648eb_Old"
+      "assetName": "T_SkillRef_000_03b10fa648eb_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_03b10fa648eb_Old.T_SkillRef_000_03b10fa648eb_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/255-felszaehne__bild-041.png",
-      "number": 255,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 41,
       "sha256": "04d9f6bc3c4933211fc8617bd4463c9130e984276a515bd4042823802f991683",
-      "assetName": "T_SkillRef_255_04d9f6bc3c49_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_255_04d9f6bc3c49_V.T_SkillRef_255_04d9f6bc3c49_V"
+      "assetName": "T_SkillRef_000_04d9f6bc3c49_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_04d9f6bc3c49_V.T_SkillRef_000_04d9f6bc3c49_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set2__04.png",
@@ -26,15 +808,6 @@
       "sha256": "0656d3fcd4ee609353332e83abe48d282458d2f0909c16495bc3106269734eb5",
       "assetName": "T_SkillRef_000_0656d3fcd4ee_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_0656d3fcd4ee_V.T_SkillRef_000_0656d3fcd4ee_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/Spektrale Wolfsbeschwörung – Eis und Gold__01.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 131,
-      "sha256": "110019e9e8ef533b39e451ef3f615eab7d080f96742c9bf0c6602dfb8075139a",
-      "assetName": "T_SkillRef_000_110019e9e8ef_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_110019e9e8ef_V.T_SkillRef_000_110019e9e8ef_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set6__06.png",
@@ -74,12 +847,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png",
-      "number": 212,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "1ed312f744cb44242a51cc87303d899dbec1f2ff9cf3e0fbaaf0c57a094379f5",
-      "assetName": "T_SkillRef_212_1ed312f744cb_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_212_1ed312f744cb_Old.T_SkillRef_212_1ed312f744cb_Old"
+      "assetName": "T_SkillRef_000_1ed312f744cb_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_1ed312f744cb_Old.T_SkillRef_000_1ed312f744cb_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet01/kugelblitz-069.png",
@@ -101,12 +874,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png",
-      "number": 131,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "2d2f83e44838472beb3e3059472f2cf7b8f289a560696396b6ccee103f0a6c1f",
-      "assetName": "T_SkillRef_131_2d2f83e44838_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_131_2d2f83e44838_Old.T_SkillRef_131_2d2f83e44838_Old"
+      "assetName": "T_SkillRef_000_2d2f83e44838_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_2d2f83e44838_Old.T_SkillRef_000_2d2f83e44838_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png",
@@ -120,7 +893,7 @@
     {
       "source": "SkillImages/Unzugeordnet/set4__01.png",
       "number": 0,
-      "category": "unassigned",
+      "category": "reserve",
       "reviewNumber": 46,
       "sha256": "3c5072ad7ea0ffcaa155fdaaef7085939990c0721ff1f38f3aec8c307b196560",
       "assetName": "T_SkillRef_000_3c5072ad7ea0_V",
@@ -137,12 +910,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png",
-      "number": 138,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "3f8a664237bceedba3a66a685c8b15a8238fd791610017d8b5d7b90ddb1abd31",
-      "assetName": "T_SkillRef_138_3f8a664237bc_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_138_3f8a664237bc_Old.T_SkillRef_138_3f8a664237bc_Old"
+      "assetName": "T_SkillRef_000_3f8a664237bc_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_3f8a664237bc_Old.T_SkillRef_000_3f8a664237bc_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png",
@@ -155,21 +928,21 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-031.png",
-      "number": 235,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 31,
       "sha256": "48ce4e776dd8703346f1a19ec4279a3267192d4a5291405e5f92bd1e90db123a",
-      "assetName": "T_SkillRef_235_48ce4e776dd8_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_235_48ce4e776dd8_V.T_SkillRef_235_48ce4e776dd8_V"
+      "assetName": "T_SkillRef_000_48ce4e776dd8_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_48ce4e776dd8_V.T_SkillRef_000_48ce4e776dd8_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-058.png",
-      "number": 171,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 58,
       "sha256": "4b151953fbcb1d50976e4c5c4faaa33d22b4e061ea5d79e07d4d8ad50d5467d6",
-      "assetName": "T_SkillRef_171_4b151953fbcb_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_171_4b151953fbcb_V.T_SkillRef_171_4b151953fbcb_V"
+      "assetName": "T_SkillRef_000_4b151953fbcb_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_4b151953fbcb_V.T_SkillRef_000_4b151953fbcb_V"
     },
     {
       "source": "SkillImages/Skills/049-feuerball/049-feuerball__bild-048.png",
@@ -182,12 +955,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png",
-      "number": 256,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "4f38bfcd5cbd3e52d87b80b9f281749458bb43c734b96ecb95818fb6fb1fee8f",
-      "assetName": "T_SkillRef_256_4f38bfcd5cbd_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_256_4f38bfcd5cbd_Old.T_SkillRef_256_4f38bfcd5cbd_Old"
+      "assetName": "T_SkillRef_000_4f38bfcd5cbd_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_4f38bfcd5cbd_Old.T_SkillRef_000_4f38bfcd5cbd_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/014-ausweichrolle__bild-064.png",
@@ -236,17 +1009,17 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png",
-      "number": 235,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "691d71b0f0cee2b4252d11ad11fc3315e941568104d60bc648afe25696ece10f",
-      "assetName": "T_SkillRef_235_691d71b0f0ce_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_235_691d71b0f0ce_Old.T_SkillRef_235_691d71b0f0ce_Old"
+      "assetName": "T_SkillRef_000_691d71b0f0ce_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_691d71b0f0ce_Old.T_SkillRef_000_691d71b0f0ce_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/set2__01.png",
       "number": 0,
-      "category": "unassigned",
+      "category": "reserve",
       "reviewNumber": 34,
       "sha256": "6998ad6cea9303b6d6eb4ef82610c7c4aeae319bea7fe62d9df459890ebf3d27",
       "assetName": "T_SkillRef_000_6998ad6cea93_V",
@@ -281,21 +1054,21 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png",
-      "number": 231,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "812e1b4fd4b120e68bcb0f1ba8941370da1288a5e376c623513f1304fae1334b",
-      "assetName": "T_SkillRef_231_812e1b4fd4b1_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_231_812e1b4fd4b1_Old.T_SkillRef_231_812e1b4fd4b1_Old"
+      "assetName": "T_SkillRef_000_812e1b4fd4b1_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_812e1b4fd4b1_Old.T_SkillRef_000_812e1b4fd4b1_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png",
-      "number": 150,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 174,
       "sha256": "8240614dc8c3b45f544b5d65b5653a5897e4fb2cf3a44070aa695080dfea5fd1",
-      "assetName": "T_SkillRef_150_8240614dc8c3_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_150_8240614dc8c3_V.T_SkillRef_150_8240614dc8c3_V"
+      "assetName": "T_SkillRef_000_8240614dc8c3_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_8240614dc8c3_V.T_SkillRef_000_8240614dc8c3_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/armbrusttraining-007.png",
@@ -326,12 +1099,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png",
-      "number": 125,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 101,
       "sha256": "9cde5c2a3b0a0abd2fb12d9b3fcd241e57f95bc825078e64f425332377c8ef14",
-      "assetName": "T_SkillRef_125_9cde5c2a3b0a_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_125_9cde5c2a3b0a_V.T_SkillRef_125_9cde5c2a3b0a_V"
+      "assetName": "T_SkillRef_000_9cde5c2a3b0a_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_9cde5c2a3b0a_V.T_SkillRef_000_9cde5c2a3b0a_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png",
@@ -341,15 +1114,6 @@
       "sha256": "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370",
       "assetName": "T_SkillRef_000_9fc9ceffae61_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_9fc9ceffae61_V.T_SkillRef_000_9fc9ceffae61_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
-      "number": 109,
-      "category": "rework",
-      "reviewNumber": 162,
-      "sha256": "9fdb700ae50f0d496aaf0818b7bb3e79cb43ce23fab0a91f2e45d16be0358335",
-      "assetName": "T_SkillRef_109_9fdb700ae50f_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_109_9fdb700ae50f_V.T_SkillRef_109_9fdb700ae50f_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
@@ -389,12 +1153,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet04/macht-des-feuers-224.png",
-      "number": 224,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "b70a2e60e639f208aa8855d113a799bd875857b7f37a527e942cf98cb60dedf7",
-      "assetName": "T_SkillRef_224_b70a2e60e639_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_224_b70a2e60e639_Old.T_SkillRef_224_b70a2e60e639_Old"
+      "assetName": "T_SkillRef_000_b70a2e60e639_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b70a2e60e639_Old.T_SkillRef_000_b70a2e60e639_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
@@ -408,7 +1172,7 @@
     {
       "source": "SkillImages/Unzugeordnet/set2__03.png",
       "number": 0,
-      "category": "unassigned",
+      "category": "reserve",
       "reviewNumber": 36,
       "sha256": "c4478f057ca7813211112f71698f39c9244d0478ff97015546fcd176ca35e2fb",
       "assetName": "T_SkillRef_000_c4478f057ca7_V",
@@ -416,12 +1180,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-100.png",
-      "number": 235,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 100,
       "sha256": "cb9357d1abeb3b003f2cfbe8afc56a27c661a43825cffa536ea115ab94581b33",
-      "assetName": "T_SkillRef_235_cb9357d1abeb_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_235_cb9357d1abeb_V.T_SkillRef_235_cb9357d1abeb_V"
+      "assetName": "T_SkillRef_000_cb9357d1abeb_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_cb9357d1abeb_V.T_SkillRef_000_cb9357d1abeb_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/set5__06.png",
@@ -452,12 +1216,12 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-052.png",
-      "number": 171,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 52,
       "sha256": "dae5c49d959d7a9bdc8a5e5db390ddcf5167c4d3a802cdd2643ee4e542e66d69",
-      "assetName": "T_SkillRef_171_dae5c49d959d_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_171_dae5c49d959d_V.T_SkillRef_171_dae5c49d959d_V"
+      "assetName": "T_SkillRef_000_dae5c49d959d_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_dae5c49d959d_V.T_SkillRef_000_dae5c49d959d_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/087-rotier-schlag__bild-078.png",
@@ -497,12 +1261,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png",
-      "number": 125,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "e7a97cbd087e1d55ff3125a6d22f2f291c850ef9c7f11e5380f206bbdb34a897",
-      "assetName": "T_SkillRef_125_e7a97cbd087e_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_125_e7a97cbd087e_Old.T_SkillRef_125_e7a97cbd087e_Old"
+      "assetName": "T_SkillRef_000_e7a97cbd087e_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_e7a97cbd087e_Old.T_SkillRef_000_e7a97cbd087e_Old"
     },
     {
       "source": "SkillImages/Unzugeordnet/057-gezielter-blitz__bild-050.png",
@@ -551,12 +1315,12 @@
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png",
-      "number": 144,
+      "number": 0,
       "category": "legacy",
       "reviewNumber": 0,
       "sha256": "f94088c635057483ff512a150d21ed3fd605b55049fe82186ee0473d9aa6c958",
-      "assetName": "T_SkillRef_144_f94088c63505_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_144_f94088c63505_Old.T_SkillRef_144_f94088c63505_Old"
+      "assetName": "T_SkillRef_000_f94088c63505_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f94088c63505_Old.T_SkillRef_000_f94088c63505_Old"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/dual-axtraining-026.png",
@@ -569,797 +1333,16 @@
     },
     {
       "source": "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png",
-      "number": 125,
-      "category": "alternative",
+      "number": 0,
+      "category": "reserve",
       "reviewNumber": 7,
       "sha256": "ff5637f051552957b80fb860a512508c08592ae43042625c8242ed00b1c25966",
-      "assetName": "T_SkillRef_125_ff5637f05155_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_125_ff5637f05155_V.T_SkillRef_125_ff5637f05155_V"
+      "assetName": "T_SkillRef_000_ff5637f05155_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_ff5637f05155_V.T_SkillRef_000_ff5637f05155_V"
     }
   ],
-  "installedAtUtc": "2026-11-01T12:15:42.1156919Z",
-  "totalAssets": 185,
-  "nativeValidation": "passed",
-  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\SkillIconInstallBackup\\20261101-131540-074",
+  "installedAtUtc": "2026-11-01T12:21:47.04734Z",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
-  "files": [
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_001.uasset",
-      "sha256": "51DB916A8D57054156B50767C721E12435DC68936DE4BE673A9E20A86910FCA8"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_005.uasset",
-      "sha256": "5CA0E6DC96E651BAAE094F855C7AACC5A9020385CF79887E4556654AFF8BC134"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_007.uasset",
-      "sha256": "4F79296AC50289632083968F845CF349DD1AD6C77D864AC3127A1A4AC6AA01C8"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_008.uasset",
-      "sha256": "7B39703B5D316A6BF1F9F4360BE228B6882E24B998EEC558F531FBD229AF7F05"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_009.uasset",
-      "sha256": "F9DB7BCC13E5A7F4BC4A4F66C78F9D5E978AA2D5E1349E61B510D6C0A6EC0C58"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_011.uasset",
-      "sha256": "E5A3B30FEC5F20C3A579EA859881DE183C433D290130D55F818715F1B9F3D99E"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_013.uasset",
-      "sha256": "6A2974AD5E2F4591574CDE547F684DAADA4E08A2ACD6112770B1584971A944B3"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_014.uasset",
-      "sha256": "855D67FA1156AA2262379AA9A8E568C928611078D8D7506FD35BA1192B448843"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_015_Old.uasset",
-      "sha256": "54162C29DA0C098D5BF9ACB44E9D339C1F8EB83E425E2413E1B25F3563F967F8"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_016.uasset",
-      "sha256": "DEF8D8CA8CF6F1820F9AE92DDF3DFEA8D5BA3BA136E2AF4539F180EE7658B2CB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_017.uasset",
-      "sha256": "6BEAE7810BBB96B7A7477D39F28BDBEB63C3D72DE7E73A8B49C5CBA0D37F777B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_018.uasset",
-      "sha256": "6BF1F420E4714FDB1AB3CA358C169C34B753701567CDE4ECAB3C8C35F78AA5EA"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_019.uasset",
-      "sha256": "0B586C3EFB02FB57993063DD89996657870B14F617C4F07112C71149E792E936"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_021.uasset",
-      "sha256": "A1EE286FAF4698D892D0DF44F6B2058F8B32AC1D106FD8BC510F7A82409C845D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_022.uasset",
-      "sha256": "BA417393F8885D5D67E3C579CBCCCCC436DC0ADE668B276A527285037699DC04"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_024.uasset",
-      "sha256": "A88E05779587A6E5A263A334AF003E1D10F57F6122046705052D6D2562A8D2CF"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_025.uasset",
-      "sha256": "9D18FC7BECD4329736086948A4E52B8237ACB6D0041092E6B20B3B66E5E95A02"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_026.uasset",
-      "sha256": "82EB09B58B60B1F863A34F58169797DA52688C8668F2F459F176BB19297C5EC9"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_029.uasset",
-      "sha256": "A3234AD2C3C84492B6151AD2C405C4DFAD300EB56447A3389C900EDA3945ED30"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_030.uasset",
-      "sha256": "DDBF773F655AC6A15F659D3CD302F00F213BE3C7FC336786B68410FA489770C1"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_031.uasset",
-      "sha256": "206E11381F26C46DC7DC0DD5E09595E28A5B2F59A2BAD26917C8C85F5D08F23F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_032.uasset",
-      "sha256": "ED127780E037EBAEC43015E75B7FA163DAB0264480F294A1ADE4A90A81074A69"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_035.uasset",
-      "sha256": "AE61486F57FBB00CB6EC69596D29E1F924163FEF14DCCB3F79FE5BFA95067AE5"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_036.uasset",
-      "sha256": "CEB4000A020927C731DE42A91030A7B3E166D1521C076BC16F5726FA778B621B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_038.uasset",
-      "sha256": "0AE06C6BA7F64D5A246FD3BE3DC1EBC24E1EFC6F071588A9B0D6AE9FBBCECD45"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_039.uasset",
-      "sha256": "D4601C11B97E24D3B7E4B70CD550A6C9EAD4735692F0C4BD8E7E4D338A07414F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_040.uasset",
-      "sha256": "5E42CEAE82916614DAB2CF2912188A681A0534114A127534CF54A8706BB90A00"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_043_Old.uasset",
-      "sha256": "D7E707589F5C701731B03C310D1371DDF55A834FFE204773532CCCC25F9484AB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_044_Old.uasset",
-      "sha256": "5BA8855E6D01A6FF34B2315BA7204ACB179839A13A183849C0CC22E8A020710F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_045.uasset",
-      "sha256": "42AE3153BFA17D99C7C2CE1DD441C018704B592095B1FA032AC592DA0C024671"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_047.uasset",
-      "sha256": "536C69A0BDA4BFAA23CBC72BFCBE67E8DF1ADAD6F3FEE4444F0C02AF6A35E610"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_049.uasset",
-      "sha256": "0AD17C2D83D6B1A787035D2AC24A04D930D33C3147617138E8693627AA6B117D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_052.uasset",
-      "sha256": "A9BD2685DFD44D0ED69DED1D23E9FDBDD18D91D47EE89B16DE29D2A2F8C8E7A5"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_053.uasset",
-      "sha256": "5132E4A56D5BDF6D6F4774F1C99C80962E8F5D07CDA94A74CB6230B8AC834B86"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_055.uasset",
-      "sha256": "DE68F1048F9EF8E2C88D046E3C21F030C1B0A20DC0F585FF3D804BAA05409F30"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_056_Old.uasset",
-      "sha256": "395A1B881275C806089499C17FFB8D9793AEE4D8B1B26BC80589A19A82A8A6A7"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_057.uasset",
-      "sha256": "1E3216552B5DA660F17BD434F702B62BBFABDE0A519F9BC103615D64CC594628"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_058.uasset",
-      "sha256": "2286051EFFD37B26D31B8C6BC3DE8DB95EEE8AF25C04E3BC0DAD7137FD00804F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_059.uasset",
-      "sha256": "549EE5E499D8CE97E2C24CF77CFDDC5BCE63EDF7D5559FD17678263715623C03"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_062_Old.uasset",
-      "sha256": "D044544E5FCD242A00407DCCA5A685226673EFCD605E8C12E65EC4605F7FB29C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_063.uasset",
-      "sha256": "914FAD01C56526667527B1045471D2B3CA2080E736ADBBD2D43134A5CFFC288A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_064.uasset",
-      "sha256": "423EFC6EC87D18B0B60B363AF3D450D5EBC30A3ED447576C7FA09EC43B2236F6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_068_Old.uasset",
-      "sha256": "85FB8841953A830CF3413B03145BC460B84D715E558D252CF6120B30DFCA2DA9"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_069.uasset",
-      "sha256": "0417C0135F36093F3B545982483FD9FBF9B93B9BD5FD6FC6AAD3D26F5EB3AAB1"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_070.uasset",
-      "sha256": "6CAB9CFEE5769B848CB99397EBDEE8182BE3BC6D589FD83855B36A5D5669FDFA"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_072.uasset",
-      "sha256": "73130366AB64ED070C8F34B64667194CF26170B0FAAAD2ACB0000CC24BE64F4E"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_075.uasset",
-      "sha256": "969906BB4D0DCBB0CE90DC9448F8AD94BF8D020B004E7D6E282965A4742C59D0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_078.uasset",
-      "sha256": "A5CA71217CC1D7C6ACCC7FC916860438ADAF009CE3D4BBCC66C52006188CAF11"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_079.uasset",
-      "sha256": "B0B235CAE9ABC01238DFA9AF2D071EBAC49C85407E0BA9A5EBDB546C1568294C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_080.uasset",
-      "sha256": "1F48F9229FD2D8C1CFD69C090D4FB36592D41BA9CEBB6AB1993A58B6D168A357"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_087.uasset",
-      "sha256": "C7EC7DB602FFCCED9913EF72D8D1E58E0E57C86FD085A0D4ECB2E9604127D372"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_088.uasset",
-      "sha256": "A33B07FB647DBFD4EAA9A8F36434D708172C907C2C6935420C45BA7ABD2D2D7A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_090.uasset",
-      "sha256": "59329649C653EBEB2A91DC687FE2F132732C7AAF9AF1A7F5D359235803C1E6BE"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_091.uasset",
-      "sha256": "468D311B393635C65C8C205273902354882F736553818582B0038EFE6233345B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_092.uasset",
-      "sha256": "BEEB35E7F7F81329FDC2E7290A41B21F8DBB7C7F67A44DB03EE3E5DA70C6A179"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_093.uasset",
-      "sha256": "BA3EDA94413CCDDCE04B4763256B0B148A6441B6705CC7697F6D03E599994275"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_094.uasset",
-      "sha256": "E7F0280E562E78B89C48DD8DC192F0D03F2F9DF4707A9A20669D302E23C3C475"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_096.uasset",
-      "sha256": "0A9E2E2985B6D4953A055CDDC9FA128C34794A1CB3E40B32EC79E5BED30A0E59"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_097.uasset",
-      "sha256": "DBFE58E5759BBC723C824F074949944774408FAFFCDA13C45A64F64CC5E99F71"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_102.uasset",
-      "sha256": "E028177D69EDBB7F16CEAA608746C99BD037C9F7FA0B43BACB9224B4620825BE"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_103_Old.uasset",
-      "sha256": "BF902CE06F2E5B6273703158EE4917B109FEF3AE923D6341B7934A45D04A3091"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_104_Old.uasset",
-      "sha256": "E65C6C53B479DC1A511BC6968E6F389E6EA61E54B2A80384070FE93C62E70C7F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_113.uasset",
-      "sha256": "352A07803CB92AFC71A922D99862DC16892529B61A207E8A956EBBE05D558091"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_114.uasset",
-      "sha256": "48D75F78F03AB8289F485494F35FDA99FA158BD95E8565FDBD3B3F672C8C0A71"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_115.uasset",
-      "sha256": "081C38B3AE6A6346A4E9C06F0521DDD6D51792A5FBEF2857C53CDE05AABA064E"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_118_Old.uasset",
-      "sha256": "1E8914A9C28E15BF3B0D605A0C54C1564A445E5B4C4CD6D83F1624FB6734F60C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_121.uasset",
-      "sha256": "C636510F440DA871D65DCAC1A34BABE8E7983BB6450F7CBE643C39C56CF5E693"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_124.uasset",
-      "sha256": "EAF0E538FCC20D4B01B2B1AE3003259E2A69814C0D9C4A12FFCEC0FE88189336"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_125.uasset",
-      "sha256": "C7C59FE7549FFF5A9008B2ECFC2F3CE3F40300F345805ADDB91AF50B83F5AE5F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_126.uasset",
-      "sha256": "949B65C4697A3A912C0F55A08A1B8F0513E7B99E19992468DC46FE68600EFB10"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_128.uasset",
-      "sha256": "7525D908C77AEC5E66225791BA69B3162A2C06170AE986798A203B25385E35A9"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_131.uasset",
-      "sha256": "63C4BEC3A0388D06324753E922B18A199245D0D03CD67E09C53E89AA27FDC0C6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_133_Old.uasset",
-      "sha256": "FCF37BF8C8987C93D2D7788862B0EDE26BA368579191D9303FA41CDC0D70B9CB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_134_Old.uasset",
-      "sha256": "0C85C703E51E0103184B6EFA4D822AA397DEB362859F8D5811C9B829F952D9CC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_135_Old.uasset",
-      "sha256": "81C83384A65A16090DD92EDE12DCA2A01A06F4C7E799ADF619BF02E001668E78"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_136.uasset",
-      "sha256": "A7B23A27259E24467887BD678650AD7ECE1AA0B8D2D081A72F6BEFEC080E695C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_137.uasset",
-      "sha256": "599F3E3EA0548441D78C0D6B13BC5EE2C74DA3A19107DFB7049C13B715221DF7"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_138.uasset",
-      "sha256": "729772F0AF6AA288CC552CA71BF05365C5F5BE5A14A031F4CC855811AF27DD66"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_139_Old.uasset",
-      "sha256": "766E0E0DD585044553E7F7399CFBFC2C4452E45A434BF979C68D4E1671469BC3"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_144.uasset",
-      "sha256": "EB54FB08CDDB771A625AB82BCF27B075F29AEF29132B30E5B0C8727CC0232393"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_146.uasset",
-      "sha256": "8BB4393D8F164785E46CE35ABFAF10D44130E4B8E9DFCC3F0BCB72B9AB220EEE"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_150.uasset",
-      "sha256": "F7FAE9B2DDF6D661F06C4D6272A7567C947EBFD06305FF90F6585D633B4727C6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_157.uasset",
-      "sha256": "65194774E3E4EA0F13D425B6ACE1519E4D5E3E355ADAE927C2DB4AE07A944F9C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_161.uasset",
-      "sha256": "863725B8FE2F6695E49A80C84BBA706231A6B8AA778CFF8C6BF00B60045BF65E"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_166.uasset",
-      "sha256": "89D0D1E0199B91217A171B7B1C63E009BFDC1AE544D62D4E6A827313E51C1413"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_171.uasset",
-      "sha256": "A72BB2C09FFFBB9A7DB690620FB5FCD4594B645A7D23EB6AA8B312D7F8E276BC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_181.uasset",
-      "sha256": "EC627D0590C6AC8DC9E508B26304BCF88D0A941A7CDC57218A64542AAD27CDBC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_183.uasset",
-      "sha256": "9E196AA1EA43097FA120709DBA1D93F2939EC1E452961DEB64B3224D3DF229C1"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_184.uasset",
-      "sha256": "4154684CCCBD76D5EEFB91209073EACBDAFAE0EE9CA5F354E36CDCADEB0D4FD7"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_187.uasset",
-      "sha256": "AB0B724D540DE13B6897F00703BF6C20AEF8C64353F888FFBD04E446573C00E7"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_188.uasset",
-      "sha256": "69A79CD4CF518B9AAC8D6A1EB7853356984D0C33327CB8369821B3DF167C2301"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_191.uasset",
-      "sha256": "5F21DE052DDF9757F7F4C75E4CCDB61E7C4BB1C03B8BA047FC253BA4EFB1BD2B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_192.uasset",
-      "sha256": "B94F52711EEFE1688FEEE99F666D211A42B64F488D7E6820F87E9858E1211960"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_193.uasset",
-      "sha256": "AF1C00616DD6F20D07B91AA7F442C341827CED14DB4C21E1C0FD12151C3CEBC5"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_194.uasset",
-      "sha256": "7AE90227F49C5450B68C73A2648A1D0FEF032B3F7340CEEABD24EFE1F0A073BB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_195.uasset",
-      "sha256": "F9D0CEE156817E31EF712E49D9E9438C222929408C38B969022C66FEC5FD571B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_196.uasset",
-      "sha256": "68B30646EB8611F20AA173388A2B34C45E9320A1251515D84A9994E6F5DB088B"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_197.uasset",
-      "sha256": "4DDAABCD9E986CD7CFF717A92C8B8FC5D79BDD067758BD8070B0F938727B27F9"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_201_Old.uasset",
-      "sha256": "3EA7950EEAB7AD556189E367EB872179358113A20C78B3F495E33841212B69EB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_203.uasset",
-      "sha256": "47E5F4B74D00E3774C2F3E2E5DDCE38C46CD76D35A0BBE0D412FC8BBD59B2952"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_212.uasset",
-      "sha256": "4AA33F9DE80EBED9086C22C80D9F4A8E88D57A19EE95EDE6BD265C5FBC5AA4F3"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_220_Old.uasset",
-      "sha256": "26BAECC3300399320292A89CEB6331DFACA83116CC6153B15B9FAB8A775828A1"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_221_Old.uasset",
-      "sha256": "C039562208A128F494CEA7EF48C6F114E75F80FF2A551BBC07A9A2FA468D2E00"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_224.uasset",
-      "sha256": "C2F8FA81D5FF18368C57E614D9ACA90926E54DE206DD777AD9AD196AB4B609AA"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_225.uasset",
-      "sha256": "50F32EBA127E26D9DC50E78721B6D66968215F4AEF1AFD295C40307805AD6F48"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_226.uasset",
-      "sha256": "EA8361229F5D3D4055C43A16B4DD4182BAEC1FA0F80053F4983644AE40ED0220"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_228.uasset",
-      "sha256": "1CAEB2F12C1ED1317A7194AC1BCBF22FB739A37D83D3A671A2CEB9970944C5AF"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_231.uasset",
-      "sha256": "D9F0695A7A0482DB1D6681E783C6552E899FA1B4D72C187C0DFC4FC14B4A67EB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_234_Old.uasset",
-      "sha256": "9C51D3849D7F605BC878A8AEF098DA7A6FFF50B47CB5A1B8830F888C1068C576"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_235.uasset",
-      "sha256": "1A78E5F338FF8018C5A38718237EB042D55B3982FE461BDAA4152A7A7BBB5265"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_238.uasset",
-      "sha256": "EED6505B8769E617EA118A52E69EAAA6B812706822FA2C9D74AAEDA5F0C7E4F0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_241.uasset",
-      "sha256": "6D75F87918062610482490C97FCCA599645C2027B6966281CA304208421DAC8D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_244.uasset",
-      "sha256": "5E32EF342093E530CFEC65C294DD5B1E33B843916EB6A1A8FECCA3F6F875438F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_245_Old.uasset",
-      "sha256": "84980E9DDE15533E8E1423BFF525C7ACA49C069FDC3B803C3728EAF065F04004"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_250.uasset",
-      "sha256": "9F14DDBFBBDB9EDEC2BA419AED1CDB76B01D7E87C16E4E02384AB99B4AA35922"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_251.uasset",
-      "sha256": "04EFF21F7BF81239810563838739B051A92C32D83A0FDA4E0E6CE42F9F12E542"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_255.uasset",
-      "sha256": "17CB1FDD428197A36F6D129B86223F08B090A8A6FFCC25F5912A37EDF8DB7D50"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_256.uasset",
-      "sha256": "EA8A5CEC0CA883749C6025E7BE5C9EA08B357FB7CA45CB503F0333CC7A61E96F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_258.uasset",
-      "sha256": "FC4367CFF9E1664B0290A35592A13B23565D3B0AC8485ADE1E14A67D910D4DB6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_260.uasset",
-      "sha256": "AA3425ABBBA3DD2ADBA420BC17F95133F8F66697F6BF47572A4549913F67339A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_261.uasset",
-      "sha256": "513625005446E294255E6FF4E78B857029E62D53E58B451836A2B1744A075CCA"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_192_03b10fa648eb_Old.uasset",
-      "sha256": "9B3F6CC344936098F3075116D0799C529EDC89DB85321CC7645033403E33CB55"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_255_04d9f6bc3c49_V.uasset",
-      "sha256": "2B4F03F5FCE5F5F4B743B5EC38A29FEEE2B3FBCC441737D189484290AF2D350F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_0656d3fcd4ee_V.uasset",
-      "sha256": "6BEF593164EC625D8D135BBF195231A375201BA707586A4335BBAC0E011DA771"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_110019e9e8ef_V.uasset",
-      "sha256": "5408C4EA57399EF807044FA3E939AC6519A53D871174F3F015D5AE1C53926924"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_13b570ea83c2_V.uasset",
-      "sha256": "AA43A701827FAFC031596A1989896470C1A224C61A27CB48D93C71375D583AD9"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_16d65aca8f87_V.uasset",
-      "sha256": "71D4CE39236209C3CF0A81741B1959970B5059E74181E58204E8EAADCEEE846F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_18cb1904462f_V.uasset",
-      "sha256": "3CDB8B987817ED9B66994CD8ED8B39B84A9400DDE0E9DE696382BB248A0DAA43"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_1ba40ae6dca7_V.uasset",
-      "sha256": "9490D28B69F59F949CA172E62C4612650AA055B74BBEF9D1E00B15FFEAA077F8"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_212_1ed312f744cb_Old.uasset",
-      "sha256": "0939F766CD2CE7BC56E20296A630FDC4CD94CD1E2CB79A37BB72DACC84C96327"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_21b98825015a_Old.uasset",
-      "sha256": "AEE192C769F4AB1DBAA3CB978F592DFFB7B6BC46215645EBAD9529E380911992"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_26b152ba0f9a_Old.uasset",
-      "sha256": "FFA1B104D1C46236D1FE8C425F22370481517DA94EAA4196A9155350DCB787DC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_131_2d2f83e44838_Old.uasset",
-      "sha256": "54A8E8A3CBCA8D642A9D0DAC75CC15D62D3A4577B26FA51C51D16F363E92DAE6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3bef5ef53689_V.uasset",
-      "sha256": "2CD917E94F0FDECB051AEB518A32697A1D3420284D97FF957BBA8380CAA9E25D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3c5072ad7ea0_V.uasset",
-      "sha256": "1A5AB7C5CB066DBD001C9FA4C8C007278C25636BFCC3C82532A88A3F809CC6EB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_3ce0d2375b86_Old.uasset",
-      "sha256": "200DCF0ECA106656CC29D2AC0ADFDD726C74726B93A079E9D704C108C768CC17"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_138_3f8a664237bc_Old.uasset",
-      "sha256": "22982707F8517AE9EC003F6BC734A14797B00B93998766F57C29B7154EA05D00"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_445824c770c9_Old.uasset",
-      "sha256": "2CCF83A38A5C94FE8063CB09397EAAFE5341BB92E5CD446D262A4933118DAFEB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_235_48ce4e776dd8_V.uasset",
-      "sha256": "46192AFABD433DF78CFCA7E19ECFFA300169496BA04CF505A4077DE63527786A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_171_4b151953fbcb_V.uasset",
-      "sha256": "734437141A666AA14A2A9B03D4202AEC35AAF472742DD9E93676AB645CD41B09"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_4c7f17ce6514_V.uasset",
-      "sha256": "F70031BB2C8B4F16D07A0BEF2B58AF599DB46DADC43727CC50A182719AE87BDB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_256_4f38bfcd5cbd_Old.uasset",
-      "sha256": "36DF705D01C56D7EBF35472B94896919C6806D283B5BC5C4727101B7E0B0ABD0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_504b92af91ae_V.uasset",
-      "sha256": "C3C0166555C8C3987F27A1A9E044986D857CAD077C20A7969FAB28207055174F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_58b59ce2219e_Old.uasset",
-      "sha256": "82A9330105BFA082CA16D01EF0C0494ECABA37DFE765E4EC60297678ADEAFD38"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_62b4ab578b6d_Old.uasset",
-      "sha256": "DE56375F8FD788AACC666F07202C334C82E8BB5CFB70E4E5BA79939B2EC54EBC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_66b5be103aa7_V.uasset",
-      "sha256": "37DF8BBD120067CA3B1EFB8E59152D09C00106FC078C2238DA9C09CE3FEFFFAB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_102_66e1770eace9_Old.uasset",
-      "sha256": "894E9F6A40226AADEA4479F4E155ACF5128D8B9EA536020476ECF04E04AAB080"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_235_691d71b0f0ce_Old.uasset",
-      "sha256": "CCE2E0F7108C4468457778A2009F8EF2F12217C8F9433973EF3BE69C9B19921F"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_6998ad6cea93_V.uasset",
-      "sha256": "C81FF79C90E42ADB2866C984C2F869589AA3EEC11E0268D041FEDBAFE93F8930"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7bc822460b0b_Old.uasset",
-      "sha256": "A3BFA0202D95E10AAC87FB10504B1AE984CC076B19A8ED9E62F40FA94BCAA773"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7cec44b3a5ed_V.uasset",
-      "sha256": "3DC04FA0D035D07C65E842368EEFA5A5734F98F74A82CB4A28C28BD26F9D7443"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_7d1e073d8443_V.uasset",
-      "sha256": "0CB269A720253F2F5D6EF2680B22E9E53A15EE38A7D216AF7551D79992546B02"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_231_812e1b4fd4b1_Old.uasset",
-      "sha256": "9612CEFF1FD42786450A00743AF9D593B66D446BC14F984A577E7BEF2F4D624D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_150_8240614dc8c3_V.uasset",
-      "sha256": "F7C3ADC80817DBE7249430F08F938BAE9FAA64F7AE459D315CE5877A9DF4786D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8af507a154ca_Old.uasset",
-      "sha256": "B7558CF5518FF5473429707087D29D5B1CCE2B073A1C8744A1E90100E7C5F1D0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8cf90635fe3b_Old.uasset",
-      "sha256": "92762BE85581F09D346E62FBD008F2B9E592E05BCFECD379239BFC6F346C67CC"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_8d199dd1290c_Old.uasset",
-      "sha256": "6192BD1442EFBC41C22A8F9850DEDDBFD2487980D52752E49408B442863B7678"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_125_9cde5c2a3b0a_V.uasset",
-      "sha256": "B111792D4FA4E50DE6E15370534F35DE7105C97CB4BACA5F88AA5AB1FE140361"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_9fc9ceffae61_V.uasset",
-      "sha256": "E1FF3B55A3BB4304E83D7EB8E02623D6C877951C7CE0EA1E0A47784D364E06B6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_109_9fdb700ae50f_V.uasset",
-      "sha256": "ECB605AA95E8FC88229E9E553A3C416D02632338F08218A1EF427840ADE01AAB"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_120_a13324fee404_V.uasset",
-      "sha256": "FD97E1502CAC0A7E34CE452E06049708EFAD9287B11C8AD3222FDDCB70E3D390"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b294fa902215_Old.uasset",
-      "sha256": "CA40B7A129B7A739306166192E40ECC0A0E2CC8A4728E9C2C4B2DF87ED6E7B79"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b3e5dfd9aeb7_V.uasset",
-      "sha256": "DD029E906CD8CBB799BC578ADD32037E7BD822DCEBF6649522505C12867DE4D0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_b50bacc0513f_V.uasset",
-      "sha256": "13196B348708E3071AC91BF249719B81FA96D449A6896B86D5981C3C06216C85"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_224_b70a2e60e639_Old.uasset",
-      "sha256": "E146EDBB335EE5ECF478283C4959A48B88D9DA69FEE12F1F93F257A1509DAF66"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_bcd526783490_V.uasset",
-      "sha256": "FC48F111CAE3D342045AC03144616DDE10651317C789C3D5FFAADD68E96E7F00"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_c4478f057ca7_V.uasset",
-      "sha256": "BA9493EEAC39C7BB3D94EEA7E44F682E9994F536F5670CC8D9711CC03FE51132"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_235_cb9357d1abeb_V.uasset",
-      "sha256": "8B3C2DCE9BBEA979ED252ECB70AA9CC8195B23D3ED22B90DFD0A0F0967948A9D"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_cd5eff4f14a0_V.uasset",
-      "sha256": "596626BA7A377DFAA8737A5E81C0A0E8ECC8E0C33273396C9D1D474D3EE2B933"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_249_ce203446c157_V.uasset",
-      "sha256": "3D477F06F6673A7242CBF8AC18B4AE2F1424272CE8B31C6ACD04B7C5E8F55860"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_d9d0539dc9a4_V.uasset",
-      "sha256": "AC4A9A8FD4D63529C71C60BCAD5BF5BA96725D5B28D844DC26D63F58F262F38A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_171_dae5c49d959d_V.uasset",
-      "sha256": "A5479FF8B466A0D325BE4D0E558EE06722580F3582EE44D3E64BDD5D5369BC41"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_087_dbc3b0ed4691_V.uasset",
-      "sha256": "00D2AF0060D7AC163B39B762CA3A79F884E2E7511FFFB23AC7A33A2FEE944BA6"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e42745a99c7b_V.uasset",
-      "sha256": "77A5C619F1088463E75F4D04E79DDF56EE424F11FBBF6053E21FE694902E3302"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e4a097b94833_Old.uasset",
-      "sha256": "0FCA12DA4458E7627013768A80657EC18EFDB9C405B8781D7DFD517F0AC8E03A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e55fac84bdca_V.uasset",
-      "sha256": "85D8C76E6F88C1D9EBEF22F6CA3E608F9C74828E678526A50D805B02CCCB7B52"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_125_e7a97cbd087e_Old.uasset",
-      "sha256": "B9B9C0EEF0D6EED7B67545169688A4FE4BAFF02A7F6E5812701A3820E4A978B5"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e86dcc8b7a51_V.uasset",
-      "sha256": "F550F8790FB4A0C394AC3D5C30BDDD3AAB2653514D2DE3A12AEF1CFDFAB36893"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_e8e8c229ea4f_V.uasset",
-      "sha256": "89CC963AF394BD74664C674FA15A48713ADDE2850FA8FC27841E4CCD110B3387"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_f225370f1040_V.uasset",
-      "sha256": "2EACA3FD41283319D235B2CCCD804C876BF5D4C73262FAFE568DB2BC7CA3D501"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_f2f3f7e29f44_V.uasset",
-      "sha256": "0022FEDDEBC3DAF2A1F9C385364A3EEB06C5D11C63A676936A128643134B1D2C"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_249_f4d81064f32b_V.uasset",
-      "sha256": "4011118CA9086621AC12A73FB14DFEBB7509DB1A61C87CD3496F7E1BB34C09A4"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_144_f94088c63505_Old.uasset",
-      "sha256": "5DB93F0E30B91A34580C5D0FF0286CF70601A2D7C1E7A657DCD695A7FA72D4DD"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_000_fcf1708a7782_Old.uasset",
-      "sha256": "8DB7241A9083BFB483E8D986EF55FB3DDF37EC06378C610665275A7648E43C50"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_SkillRef_125_ff5637f05155_V.uasset",
-      "sha256": "C088B66C061A399EC5EE4E62F512E20FCA51E1096C6DA4E17BC5AF79F50B33F7"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIcons.h",
-      "sha256": "ADCC0F1731E5FCDDBFC5D82E79C2776BD20CF57B7B3284A7E740AC565FDF1514"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-      "sha256": "37C1704B1FA83BFC5FA90EB05CF88CBEAFA52BC77F25A0FD3574D7CDED6D1E64"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIconReferences.inl",
-      "sha256": "B964F0C9FA64B004321324B09F68BDC1A56D6D5FF9882CD89A5E999EC58590C4"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillNodeWidget.cpp",
-      "sha256": "BCFE042BC17AD1AC5722DD1FE0FD296B10AEB424A26E1A013218A530B6F73F7A"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestItemSlotWidget.cpp",
-      "sha256": "791FB20BB9E9C2414F0273E60EF31E93E58A73D0466B030FBD4543658DA5FD89"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\Tests\\CelestSkillIconTests.cpp",
-      "sha256": "B66A6EECA3499F11E89089E9B01D88D3A4BB7B248CE7A07F2EBBD8C41564249E"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.dll",
-      "sha256": "7BDCEC9498ABD38E98F373CC6157BAD40F5728D929F547B6785CB586AF0B54B8"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.pdb",
-      "sha256": "3C8681485DE027E293F5E566C895630EBD4C6BCA4D2687A53CF718C9D1C2B7B0"
-    },
-    {
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor.modules",
-      "sha256": "5B3084BF2DB54B6C70E01F3B69BB6003B96A77D9E9EA7D1B660C02088FAC2B7D"
-    }
-  ],
   "icons": [
     {
       "number": 1,
@@ -1920,6 +1903,24 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_104_Old.T_Skill_104_Old"
     },
     {
+      "number": 107,
+      "name": "Stählerne Rüstung",
+      "reviewNumber": 193,
+      "source": "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png",
+      "sha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "assetName": "T_Skill_107",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_107.T_Skill_107"
+    },
+    {
+      "number": 109,
+      "name": "Sturm der Wut",
+      "reviewNumber": 162,
+      "source": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
+      "sha256": "9fdb700ae50f0d496aaf0818b7bb3e79cb43ce23fab0a91f2e45d16be0358335",
+      "assetName": "T_Skill_109",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_109.T_Skill_109"
+    },
+    {
       "number": 113,
       "name": "Tödlicher Tanz",
       "reviewNumber": 40,
@@ -2451,7 +2452,6 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_261.T_Skill_261"
     }
   ],
-  "count": 121,
   "nativeTest": "Celest.SkillIcons.AssignedAssets",
   "nativeTestLog": "tmp/skill-icons-installed-tests.log",
   "visiblePIEVerified": false

@@ -61,6 +61,8 @@ case 97: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_097.T_Skill_097");
 case 102: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_102.T_Skill_102");
 case 103: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_103_Old.T_Skill_103_Old");
 case 104: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_104_Old.T_Skill_104_Old");
+case 107: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_107.T_Skill_107");
+case 109: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_109.T_Skill_109");
 case 113: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_113.T_Skill_113");
 case 114: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_114.T_Skill_114");
 case 115: return TEXT("/Game/UI/Icons/Skills/Assigned/T_Skill_115.T_Skill_115");

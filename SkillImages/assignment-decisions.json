@@ -22,9 +22,10 @@
     },
     {
       "reviewNumber": 7,
-      "category": "alternative",
-      "skillNumber": 125,
-      "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 8,
@@ -49,8 +50,7 @@
       "reviewNumber": 11,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        21,
-        191
+        21
       ],
       "styleAssessment": "compatible",
       "reason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar."
@@ -134,9 +134,10 @@
     },
     {
       "reviewNumber": 31,
-      "category": "alternative",
-      "skillNumber": 235,
-      "reason": "New replacement selected; old image retained only as an alternative, not deleted."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 33,
@@ -148,12 +149,11 @@
     },
     {
       "reviewNumber": 34,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        128
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "User tentatively proposes Wutklinge (128); keep proposal open, no final selection yet."
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 35,
@@ -164,18 +164,16 @@
     },
     {
       "reviewNumber": 36,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        192
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Steinfaust/Arm: aufgeladener Treffer, Erdbrecher oder Macht des Felsens nicht eindeutig."
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 37,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        136,
         237
       ],
       "styleAssessment": "reference",
@@ -201,9 +199,10 @@
     },
     {
       "reviewNumber": 41,
-      "category": "alternative",
-      "skillNumber": 255,
-      "reason": "New Felszähne image selected; retain old stone-spike image as alternative."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 42,
@@ -221,29 +220,24 @@
       "reviewNumber": 45,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        81,
-        124
+        81
       ],
       "styleAssessment": "compatible",
       "reason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht."
     },
     {
       "reviewNumber": 46,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        115,
-        126,
-        221
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review",
-      "reason": "Wind-/Energiebewegung mit Figur; Windschlitzer oder Klingenangriff nicht eindeutig."
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 47,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        81,
-        124
+        81
       ],
       "styleAssessment": "compatible",
       "reason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht."
@@ -273,17 +267,17 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         34,
-        82,
-        228
+        82
       ],
       "styleAssessment": "style_review",
       "reason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären."
     },
     {
       "reviewNumber": 52,
-      "category": "alternative",
-      "skillNumber": 171,
-      "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 57,
@@ -295,9 +289,10 @@
     },
     {
       "reviewNumber": 58,
-      "category": "alternative",
-      "skillNumber": 171,
-      "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 59,
@@ -406,8 +401,6 @@
       "reviewNumber": 80,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        103,
-        104,
         105,
         229
       ],
@@ -468,8 +461,7 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible",
       "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
@@ -479,8 +471,7 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible",
       "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
@@ -490,23 +481,24 @@
       "category": "unassigned",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible",
       "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
     },
     {
       "reviewNumber": 100,
-      "category": "alternative",
-      "skillNumber": 235,
-      "reason": "Triptych alternative; dedicated new single image selected instead."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 101,
-      "category": "alternative",
-      "skillNumber": 125,
-      "reason": "Triptych alternative; dedicated new single image selected instead."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 102,
@@ -610,7 +602,6 @@
       "reviewNumber": 118,
       "category": "unassigned",
       "candidateSkillNumbers": [
-        201,
         102
       ],
       "styleAssessment": "compatible",
@@ -690,16 +681,6 @@
       "category": "selected",
       "skillNumber": 226,
       "reason": "User identified Seelenbegleiter. Spectral wolf with the master provides a distinct soul-companion motif."
-    },
-    {
-      "reviewNumber": 131,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        136,
-        137
-      ],
-      "styleAssessment": "compatible",
-      "reason": "Combined summoning/recall image retained intact. User explicitly wants to discuss merging the two abilities later. No shared runtime icon or gameplay merge applied yet."
     },
     {
       "reviewNumber": 132,
@@ -885,9 +866,10 @@
     },
     {
       "reviewNumber": 162,
-      "category": "rework",
+      "category": "selected",
       "skillNumber": 109,
-      "reason": "Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection."
+      "reason": "Nutzer wählt das verbliebene Bild für Sturm der Wut trotz noch überfüllter Darstellung.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 163,
@@ -964,9 +946,10 @@
     },
     {
       "reviewNumber": 174,
-      "category": "alternative",
-      "skillNumber": 150,
-      "reason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung."
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 175,
@@ -1092,6 +1075,13 @@
       "category": "selected",
       "skillNumber": 245,
       "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 193,
+      "category": "selected",
+      "skillNumber": 107,
+      "reason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt.",
       "candidateSkillNumbers": []
     }
   ]

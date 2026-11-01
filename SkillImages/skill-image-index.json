@@ -1,25 +1,24 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T12:16:51.345541+00:00",
+  "checkedAt": "2026-11-01T12:22:07.054209+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 121,
-    "missingSelectedImage": 135,
-    "coveragePercent": 47.27,
-    "skillsWithOnlyReworkReferences": 3,
+    "selectedSkills": 123,
+    "missingSelectedImage": 133,
+    "coveragePercent": 48.05,
+    "skillsWithOnlyReworkReferences": 2,
     "imageCounts": {
-      "selected": 121,
-      "reserve": 10,
-      "alternative": 8,
-      "unassigned": 18,
-      "rework": 4,
+      "selected": 123,
+      "reserve": 21,
+      "unassigned": 14,
+      "rework": 3,
       "provisional": 1
     },
-    "unrealMappedSkills": 121,
+    "unrealMappedSkills": 123,
     "gameImported": true,
     "pendingInstallation": [],
-    "legacyDraftSkillCount": 29,
+    "legacyDraftSkillCount": 17,
     "categories": [
       {
         "category": "Passive",
@@ -30,14 +29,14 @@
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 72,
-        "missing": 58
+        "selected": 73,
+        "missing": 57
       },
       {
         "category": "Buffs",
         "total": 15,
-        "selected": 11,
-        "missing": 4
+        "selected": 12,
+        "missing": 3
       },
       {
         "category": "Selbstbuffs",
@@ -2052,9 +2051,7 @@
         "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        80
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet04/seelenfessel-103.png"
       ],
@@ -2076,9 +2073,7 @@
         "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        80
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [
         "unreal/UI/Icons/Skills/SpellSet01/seelenqual-104.png"
       ],
@@ -2130,15 +2125,19 @@
         "Templar",
         "Knight"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 193,
+        "path": "SkillImages/Skills/107-staehlerne-ruestung/107-staehlerne-ruestung__bild-193.png",
+        "reason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         167
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 108,
@@ -2164,19 +2163,17 @@
         "Gladiator",
         "Berserker"
       ],
-      "status": "rework-reference",
-      "selectedImage": null,
-      "draftImages": [
-        {
-          "reviewNumber": 162,
-          "path": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
-          "reason": "Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection."
-        }
-      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 162,
+        "path": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
+        "reason": "Nutzer wählt das verbliebene Bild für Sturm der Wut trotz noch überfüllter Darstellung."
+      },
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 110,
@@ -2284,9 +2281,7 @@
         "reason": "User confirmed the blue crescent slash as Überschallklinge. Narrow blue-white cutting arc conveys a fast physical strike. No gameplay change."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        46
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2450,10 +2445,7 @@
         "reason": "User reiterated Wiederherstellung for 039. Gentle healing flow provides a distinct regenerative motif compared with direct wound healing 074."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        45,
-        47
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2472,22 +2464,9 @@
         "path": "SkillImages/Skills/125-windfesseln/125-windfesseln__bild-103.png",
         "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 7,
-          "path": "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png",
-          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
-        },
-        {
-          "reviewNumber": 101,
-          "path": "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png",
-          "reason": "Triptych alternative; dedicated new single image selected instead."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet02/windfesseln-125.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -2507,9 +2486,7 @@
         "reason": "User explicitly identified 025 as Wirbelnde Klinge; circling dual blades and stable close-combat action match."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        46
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2545,12 +2522,7 @@
         "reason": "User approved Wutklinge: clear weapon swing and red energy."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        34,
-        97,
-        98,
-        99
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2584,9 +2556,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -2779,10 +2749,7 @@
         "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        37,
-        131
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2825,9 +2792,7 @@
         "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        131
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -2871,9 +2836,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -3031,9 +2994,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet09/ruestungstraining-144.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -3140,13 +3101,7 @@
         "path": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
         "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 174,
-          "path": "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png",
-          "reason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -3463,18 +3418,7 @@
         "path": "SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png",
         "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 52,
-          "path": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-052.png",
-          "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
-        },
-        {
-          "reviewNumber": 58,
-          "path": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-058.png",
-          "reason": "New Aktive Deckung selected; retain older shield poses as alternatives."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -3815,9 +3759,7 @@
         "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        11
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -3837,12 +3779,8 @@
         "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        36
-      ],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet04/macht-des-felsens-192.png"
-      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -3978,12 +3916,8 @@
         "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        118
-      ],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet09/waffentraining-201.png"
-      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4153,9 +4087,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet05/himmelsbrecher-212.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4314,12 +4246,8 @@
         "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        46
-      ],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet01/windschlitzer-221.png"
-      ],
+      "uncertainCandidateNumbers": [],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4373,9 +4301,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet04/macht-des-feuers-224.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4450,9 +4376,7 @@
         "reason": "User proposes blue magical damage-reducing barrier. Catalogue confirms Geheiligte Barriere reduces magical damage; image selected for that skill."
       },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        51
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
@@ -4507,9 +4431,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet01/luminus-231.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4581,22 +4503,9 @@
         "path": "SkillImages/Skills/235-meteoritenschauer/235-meteoritenschauer__bild-104.png",
         "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 31,
-          "path": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-031.png",
-          "reason": "New replacement selected; old image retained only as an alternative, not deleted."
-        },
-        {
-          "reviewNumber": 100,
-          "path": "SkillImages/Unzugeordnet/235-meteoritenschauer__bild-100.png",
-          "reason": "Triptych alternative; dedicated new single image selected instead."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -4955,13 +4864,7 @@
         "path": "SkillImages/Skills/255-felszaehne/255-felszaehne__bild-105.png",
         "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
       },
-      "draftImages": [
-        {
-          "reviewNumber": 41,
-          "path": "SkillImages/Unzugeordnet/255-felszaehne__bild-041.png",
-          "reason": "New Felszähne image selected; retain old stone-spike image as alternative."
-        }
-      ],
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",
@@ -4983,9 +4886,7 @@
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet03/felsensalve-256.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },

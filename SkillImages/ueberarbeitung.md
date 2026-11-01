@@ -20,3 +20,12 @@ Vorhandene ältere Bilder zählen zum Bestand. Diese Skillbilder später visuell
 - 221 – Windschlitzer
 - 234 – Zorn des Henkers
 - 245 – Breitschwert-Training
+
+## Sichtprüfung – weitere Hinweise
+
+- 107 – Stählerne Rüstung: Rüstungsbild unter Vorbehalt ausgewählt; spätere Eignungsprüfung.
+- 109 – Sturm der Wut: ausgewähltes Bild akzeptiert; überfüllte Darstellung später gegebenenfalls beruhigen.
+- 201 – Waffentraining: Schwert und Axt vorerst behalten; künftig weitere Waffen zeigen.
+- 105 – Seelenernte: neues Bild empfohlen; Skelettbild stilistisch und inhaltlich weniger passend.
+- 238 – Attentäter: beide Bilder unverändert; später mit Reflexe und Beweglichkeit vergleichen.
+- Altes Luminus-Lichtzeichen: Reserve für mögliche spätere Verwendung bei Heiliges Kreuz, Heilige Vernichtung oder Wiederbelebung; noch keine Zuordnung.

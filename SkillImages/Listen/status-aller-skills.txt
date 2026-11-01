@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installiert: 121
+Installiert: 123
 Import offen: 0
-Bild vorhanden / Auswahl abgleichen: 24
+Bild vorhanden / Auswahl abgleichen: 22
 Zuordnung ungeklärt: 111
 Ausdrücklich als fehlend bestätigt: 0
 
@@ -116,9 +116,9 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 104 | Seelenqual | Aktive | Installiert | zugeordnet
 105 | Seelenernte | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
 106 | Sprungschlag | Aktive | Zuordnung ungeklärt | zugeordnet
-107 | Stählerne Rüstung | Buffs | Bild vorhanden / Auswahl abgleichen | zugeordnet
+107 | Stählerne Rüstung | Buffs | Installiert | zugeordnet
 108 | Strahlendes Aurafeld | Aktive | Zuordnung ungeklärt | zugeordnet
-109 | Sturm der Wut | Aktive | Bild vorhanden / Auswahl abgleichen | zugeordnet
+109 | Sturm der Wut | Aktive | Installiert | zugeordnet
 110 | Sturm des Feuers | Aktive | Zuordnung ungeklärt | zugeordnet
 111 | Sturmklinge | Aktive | Zuordnung ungeklärt | zugeordnet
 112 | Tobender Sturm | Aktive | Zuordnung ungeklärt | zugeordnet

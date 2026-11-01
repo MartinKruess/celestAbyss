@@ -204,13 +204,13 @@
       "method": "Original single image copied unchanged",
       "sha256": "ff5637f051552957b80fb860a512508c08592ae43042625c8242ed00b1c25966",
       "status": "unassigned",
-      "skillNumber": 125,
+      "skillNumber": null,
       "reviewNumber": 7,
       "originalCandidateFile": "Celest_Abyss_125_Windfesseln__01.png",
       "folder": "Unzugeordnet",
-      "classification": "alternative",
-      "reviewDecision": "alternative",
-      "assignmentReason": "New replacement selected; old image retained only as an alternative, not deleted.",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Windfesseln",
       "styleAssessment": "review-or-rework"
@@ -345,8 +345,7 @@
       "reviewDecision": "unassigned",
       "assignmentReason": "Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.",
       "candidateSkillNumbers": [
-        21,
-        191
+        21
       ],
       "styleAssessment": "compatible"
     },
@@ -984,14 +983,14 @@
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "48ce4e776dd8703346f1a19ec4279a3267192d4a5291405e5f92bd1e90db123a",
       "status": "unassigned",
-      "skillNumber": 235,
+      "skillNumber": null,
       "reviewNumber": 31,
-      "reviewDecision": "alternative",
+      "reviewDecision": "reserve",
       "reviewNote": "Retain pending review; user flags excessive particle texture",
       "originalCandidateFile": "set10__04.png",
       "folder": "Unzugeordnet",
-      "classification": "alternative",
-      "assignmentReason": "New replacement selected; old image retained only as an alternative, not deleted.",
+      "classification": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Meteoritenschauer",
       "styleAssessment": "review-or-rework"
@@ -1082,12 +1081,10 @@
       "reviewNumber": 34,
       "originalCandidateFile": "set2__01.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "User tentatively proposes Wutklinge (128); keep proposal open, no final selection yet.",
-      "candidateSkillNumbers": [
-        128
-      ],
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review"
     },
     {
@@ -1150,12 +1147,10 @@
       "reviewNumber": 36,
       "originalCandidateFile": "set2__03.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Steinfaust/Arm: aufgeladener Treffer, Erdbrecher oder Macht des Felsens nicht eindeutig.",
-      "candidateSkillNumbers": [
-        192
-      ],
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review"
     },
     {
@@ -1189,7 +1184,6 @@
       "classification": "unassigned",
       "assignmentReason": "Vom Nutzer unbedingt als Morrak-Referenz behalten. Morrak-Beschwörung nicht als eigener Katalogskill erfasst; 237 ist eine Passive und wird nicht automatisch belegt.",
       "candidateSkillNumbers": [
-        136,
         237
       ],
       "styleAssessment": "reference"
@@ -1316,13 +1310,13 @@
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "04d9f6bc3c4933211fc8617bd4463c9130e984276a515bd4042823802f991683",
       "status": "unassigned",
-      "skillNumber": 255,
+      "skillNumber": null,
       "reviewNumber": 41,
       "originalCandidateFile": "set3__02.png",
       "folder": "Unzugeordnet",
-      "classification": "alternative",
-      "reviewDecision": "alternative",
-      "assignmentReason": "New Felszähne image selected; retain old stone-spike image as alternative.",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Felszähne",
       "styleAssessment": "review-or-rework"
@@ -1457,8 +1451,7 @@
       "reviewDecision": "unassigned",
       "assignmentReason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.",
       "candidateSkillNumbers": [
-        81,
-        124
+        81
       ],
       "styleAssessment": "compatible"
     },
@@ -1488,14 +1481,10 @@
       "reviewNumber": 46,
       "originalCandidateFile": "set4__01.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Wind-/Energiebewegung mit Figur; Windschlitzer oder Klingenangriff nicht eindeutig.",
-      "candidateSkillNumbers": [
-        115,
-        126,
-        221
-      ],
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": [],
       "styleAssessment": "style_review"
     },
     {
@@ -1528,8 +1517,7 @@
       "reviewDecision": "unassigned",
       "assignmentReason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.",
       "candidateSkillNumbers": [
-        81,
-        124
+        81
       ],
       "styleAssessment": "compatible"
     },
@@ -1664,8 +1652,7 @@
       "assignmentReason": "Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären.",
       "candidateSkillNumbers": [
         34,
-        82,
-        228
+        82
       ],
       "styleAssessment": "style_review"
     },
@@ -1691,13 +1678,13 @@
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "dae5c49d959d7a9bdc8a5e5db390ddcf5167c4d3a802cdd2643ee4e542e66d69",
       "status": "unassigned",
-      "skillNumber": 171,
+      "skillNumber": null,
       "reviewNumber": 52,
       "originalCandidateFile": "set5-ersatz__01.png",
       "folder": "Unzugeordnet",
-      "classification": "alternative",
-      "reviewDecision": "alternative",
-      "assignmentReason": "New Aktive Deckung selected; retain older shield poses as alternatives.",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Aktive Deckung",
       "styleAssessment": "review-or-rework"
@@ -1865,13 +1852,13 @@
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "4b151953fbcb1d50976e4c5c4faaa33d22b4e061ea5d79e07d4d8ad50d5467d6",
       "status": "unassigned",
-      "skillNumber": 171,
+      "skillNumber": null,
       "reviewNumber": 58,
-      "reviewDecision": "alternative",
+      "reviewDecision": "reserve",
       "originalCandidateFile": "set5__01.png",
       "folder": "Unzugeordnet",
-      "classification": "alternative",
-      "assignmentReason": "New Aktive Deckung selected; retain older shield poses as alternatives.",
+      "classification": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Aktive Deckung",
       "styleAssessment": "review-or-rework"
@@ -2572,8 +2559,6 @@
       "classification": "unassigned",
       "assignmentReason": "User wants to reconsider as soul restraint/harvest or spectral chains. Exact skill and style remain open. Do not discard or automatically assign.",
       "candidateSkillNumbers": [
-        103,
-        104,
         105,
         229
       ],
@@ -3112,8 +3097,7 @@
       "assignmentReason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible"
     },
@@ -3148,8 +3132,7 @@
       "assignmentReason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible"
     },
@@ -3184,8 +3167,7 @@
       "assignmentReason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning.",
       "candidateSkillNumbers": [
         87,
-        77,
-        128
+        77
       ],
       "styleAssessment": "compatible"
     },
@@ -3213,11 +3195,11 @@
       "method": "Lossless source copy or panel crop with square padding; no resampling",
       "sha256": "cb9357d1abeb3b003f2cfbe8afc56a27c661a43825cffa536ea115ab94581b33",
       "status": "unassigned",
-      "skillNumber": 235,
+      "skillNumber": null,
       "originalCandidateFile": "Drei Elemente_ Meteore, Wind und Erdbeben__01.png",
-      "classification": "alternative",
-      "reviewDecision": "alternative",
-      "assignmentReason": "Triptych alternative; dedicated new single image selected instead.",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Meteoritenschauer",
       "styleAssessment": "review-or-rework"
@@ -3246,11 +3228,11 @@
       "method": "Lossless source copy or panel crop with square padding; no resampling",
       "sha256": "9cde5c2a3b0a0abd2fb12d9b3fcd241e57f95bc825078e64f425332377c8ef14",
       "status": "unassigned",
-      "skillNumber": 125,
+      "skillNumber": null,
       "originalCandidateFile": "Drei Elemente_ Meteore, Wind und Erdbeben__02.png",
-      "classification": "alternative",
-      "reviewDecision": "alternative",
-      "assignmentReason": "Triptych alternative; dedicated new single image selected instead.",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
       "candidateSkillNumbers": [],
       "skillName": "Windfesseln",
       "styleAssessment": "review-or-rework"
@@ -3813,7 +3795,6 @@
       "reviewDecision": "unassigned",
       "assignmentReason": "Additional combined sword-and-shield motif; no exact skill named. Keep open rather than duplicate a selected training skill.",
       "candidateSkillNumbers": [
-        201,
         102
       ],
       "styleAssessment": "compatible"
@@ -4238,16 +4219,13 @@
       ],
       "method": "Original single image copied unchanged",
       "sha256": "110019e9e8ef533b39e451ef3f615eab7d080f96742c9bf0c6602dfb8075139a",
-      "status": "unassigned",
+      "status": "deleted",
       "skillNumber": null,
       "originalCandidateFile": "Spektrale Wolfsbeschwörung – Eis und Gold__01.png",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
-      "assignmentReason": "Combined summoning/recall image retained intact. User explicitly wants to discuss merging the two abilities later. No shared runtime icon or gameplay merge applied yet.",
-      "candidateSkillNumbers": [
-        136,
-        137
-      ],
+      "classification": "deleted",
+      "reviewDecision": "deleted",
+      "assignmentReason": "Nutzer verlangt vollständige Löschung von Kandidat 131 aus der Projektsammlung und Unreal.",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible"
     },
     {
@@ -5263,12 +5241,12 @@
       ],
       "method": "Original single image copied unchanged",
       "sha256": "9fdb700ae50f0d496aaf0818b7bb3e79cb43ce23fab0a91f2e45d16be0358335",
-      "status": "unassigned",
+      "status": "selected",
       "skillNumber": 109,
       "originalCandidateFile": "warrior-20261029-109__162.png",
-      "classification": "rework",
-      "reviewDecision": "rework",
-      "assignmentReason": "Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection.",
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer wählt das verbliebene Bild für Sturm der Wut trotz noch überfüllter Darstellung.",
       "candidateSkillNumbers": [],
       "skillName": "Sturm der Wut",
       "styleAssessment": "review-or-rework"
@@ -5662,11 +5640,11 @@
       ],
       "method": "User-confirmed original copied unchanged",
       "status": "unassigned",
-      "classification": "alternative",
-      "skillNumber": 150,
+      "classification": "reserve",
+      "skillNumber": null,
       "candidateSkillNumbers": [],
-      "assignmentReason": "Älteres Bild von Macht des Begleiters behalten; Nutzer möchte mögliche weitere Verwendung besprechen. Kein Ersatz des ausgewählten Bildes und keine automatische andere Skillzuordnung.",
-      "reviewDecision": "alternative",
+      "assignmentReason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "reviewDecision": "reserve",
       "originalCandidateFile": "confirmed-150-174.png",
       "skillName": "Macht des Begleiters",
       "styleAssessment": "review-or-rework"
@@ -5958,6 +5936,22 @@
       "reviewDecision": "selected",
       "skillName": "Breitschwert-Training",
       "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+    },
+    {
+      "reviewNumber": 193,
+      "file": "107-staehlerne-ruestung__bild-193.png",
+      "folder": "Skills/107-staehlerne-ruestung",
+      "source": "D:/Projects/celestAbyss/SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png",
+      "sha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "sourceSha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 107,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Stählerne Rüstung",
+      "assignmentReason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt."
     }
   ],
   "reviewNotes": [
