@@ -1,8 +1,8 @@
 {
-  "exportedAt": "2026-11-01T02:37:34.936Z",
+  "exportedAt": "2026-11-01T09:31:44.537Z",
   "database": "celestabyss_dev",
-  "count": 261,
-  "sha256": "e40178d92d07bc9fbaa4ceb75ebe7d3a9fd77db82a9ac66db133045d68072230",
+  "count": 256,
+  "sha256": "8248f86b8abd478d497a82aef24d9b3e912fec8ec9e60ec5dbed09eec8741fb7",
   "skillIDs": "Preserved for stable references",
   "scope": "Skill definitions only; not a backup of accounts, characters or other collections",
   "unresolvedSourceEntries": 13

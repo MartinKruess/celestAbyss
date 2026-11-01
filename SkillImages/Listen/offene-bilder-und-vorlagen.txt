@@ -1,6 +1,6 @@
 OFFENE BILDER UND VORLAGEN
 
-Prüfung: 2026-11-01T09:25:44.830063+00:00
+Prüfung: 2026-11-01T09:31:52.743261+00:00
 Bildzahlen und Skillzahlen getrennt; keine neue Freigabe abgeleitet.
 
 VORLÄUFIG ZUGEORDNET: 1 Bilder
@@ -68,12 +68,12 @@ ZUORDNUNG OFFEN: 22 Bilder
     Steinfaust/Arm: aufgeladener Treffer, Erdbrecher oder Macht des Felsens nicht eindeutig.
 037 | 136 Beschwören / 237 Morrak´s Meister
     Vom Nutzer unbedingt als Morrak-Referenz behalten. Morrak-Beschwörung nicht als eigener Katalogskill erfasst; 237 ist eine Passive und wird nicht automatisch belegt.
-045 | 081 Naturgewalt / 124 Wiederherstellung / 170 Energie des Lebens
-    Hand und keimendes Pflänzchen: Wachstum/Regeneration, genaue Fähigkeit offen.
+045 | 081 Naturgewalt / 124 Wiederherstellung
+    Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.
 046 | 115 Überschallklinge / 126 Wirbelnde Klinge / 221 Windschlitzer
     Wind-/Energiebewegung mit Figur; Windschlitzer oder Klingenangriff nicht eindeutig.
-047 | 081 Naturgewalt / 124 Wiederherstellung / 170 Energie des Lebens
-    Keimling mit Wachstumsaura; Naturgewalt, Wiederherstellung oder Lebensenergie nicht eindeutig.
+047 | 081 Naturgewalt / 124 Wiederherstellung
+    Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.
 051 | 034 Energieausbruch / 082 Schutz Aura / 228 Geheiligte Barriere
     Goldene Barriere gegen Geschosse; exakten Selbst-/Gruppenschutz klären.
 057 | 014 Ausweichrolle / 021 Dash / 126 Wirbelnde Klinge

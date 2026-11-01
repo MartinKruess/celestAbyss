@@ -1,6 +1,6 @@
 {
   "source": "data/skills.json",
-  "catalogCount": 261,
+  "catalogCount": 256,
   "grouping": "Union of base and advancement class; shared skill counted once",
   "defensive": "Additional non-exclusive active protection/avoidance tag",
   "starterIncluded": "Six creature skills 133-138 counted according to actual class assignment",
@@ -2128,14 +2128,6 @@
       "activeDefensive": false
     },
     {
-      "nr": 130,
-      "id": "6acc1c7e4826525c70d04be5",
-      "name": "Zielschuss",
-      "classes": [],
-      "category": "offensive",
-      "activeDefensive": false
-    },
-    {
       "nr": 131,
       "id": "6acc1c7e4826525c70d04be6",
       "name": "Zweihändiges Axttraining",
@@ -2735,14 +2727,6 @@
       "activeDefensive": true
     },
     {
-      "nr": 168,
-      "id": "6acc1c7e4826525c70d04c0b",
-      "name": "Widerliches Gebräu",
-      "classes": [],
-      "category": "self",
-      "activeDefensive": false
-    },
-    {
       "nr": 169,
       "id": "6acc1c7e4826525c70d04c0c",
       "name": "Innere Unruhe",
@@ -2752,14 +2736,6 @@
       ],
       "category": "self",
       "activeDefensive": false
-    },
-    {
-      "nr": 170,
-      "id": "6acc1c7e4826525c70d04c0d",
-      "name": "Energie des Lebens",
-      "classes": [],
-      "category": "self",
-      "activeDefensive": true
     },
     {
       "nr": 171,
@@ -3065,14 +3041,6 @@
       "activeDefensive": true
     },
     {
-      "nr": 200,
-      "id": "6acc1c7e4826525c70d04c2b",
-      "name": "Mana Umwandlung",
-      "classes": [],
-      "category": "utility",
-      "activeDefensive": false
-    },
-    {
       "nr": 201,
       "id": "6acc1c7e4826525c70d04c2c",
       "name": "Waffentraining",
@@ -3194,14 +3162,6 @@
         "Ritualist"
       ],
       "category": "passive",
-      "activeDefensive": false
-    },
-    {
-      "nr": 210,
-      "id": "6acc1c7e4826525c70d04c35",
-      "name": "Lichtblitz",
-      "classes": [],
-      "category": "offensive",
       "activeDefensive": false
     },
     {
@@ -3785,5 +3745,5 @@
       "activeDefensive": false
     }
   ],
-  "sourceCatalogHash": "54804af033b6c0b73670aa61df032912a1a41d8bf52ba9d502afe1cd49018d99"
+  "sourceCatalogHash": "8248f86b8abd478d497a82aef24d9b3e912fec8ec9e60ec5dbed09eec8741fb7"
 }

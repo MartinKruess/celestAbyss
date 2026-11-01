@@ -1,8 +1,8 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:25:44.830063+00:00
-Gesamter Katalog: 261 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 171.
+Prüfung: 2026-11-01T09:31:52.743261+00:00
+Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 166.
 Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
@@ -62,7 +62,7 @@ PASSIVE: 50
 257 | Feurige Leidenschaft | passive | kein zugeordneter Bildentwurf
 259 | Weisheit des Erdweisen | passive | kein zugeordneter Bildentwurf
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 77
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 
 003 | Abräumer | skill | kein zugeordneter Bildentwurf
 015 | Beben | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
@@ -107,20 +107,17 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 77
 117 | Urteil des Himmels | skill | kein zugeordneter Bildentwurf
 118 | Vakuumimpuls | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
 127 | Wutexplosion | skill | kein zugeordneter Bildentwurf
-130 | Zielschuss | skill | kein zugeordneter Bildentwurf
 133 | Tamen | skill | alter SpellSet-Entwurf vorhanden; nicht freigegeben
 136 | Beschwören | skill | ungeklärte Kandidaten: 37, 131
 137 | Zurückrufen | skill | ungeklärte Kandidaten: 131
 180 | Seelenplage | skill | kein zugeordneter Bildentwurf
 185 | Seelenschuss | skill | kein zugeordneter Bildentwurf
 186 | Seelensammler | skill | kein zugeordneter Bildentwurf
-200 | Mana Umwandlung | skill | kein zugeordneter Bildentwurf
 202 | Verbrennen | skill | kein zugeordneter Bildentwurf
 204 | Katalysator Rein | skill | kein zugeordneter Bildentwurf
 205 | Katalysator Unrein | skill | kein zugeordneter Bildentwurf
 206 | Lunare Inkanation | skill | kein zugeordneter Bildentwurf
 207 | Himmlische Aufopferung | skill | kein zugeordneter Bildentwurf
-210 | Lichtblitz | skill | kein zugeordneter Bildentwurf
 211 | Aurora Wellen | skill | kein zugeordneter Bildentwurf
 213 | Strafendes Licht | skill | kein zugeordneter Bildentwurf
 215 | Heiliges Kreuz | skill | kein zugeordneter Bildentwurf
@@ -156,7 +153,7 @@ BUFFS: 11
 197 | Aurora-Segen | buff | kein zugeordneter Bildentwurf
 223 | Geschwindigkeit der Dox | buff | ungeklärte Kandidaten: 30
 
-SELBSTBUFFS: 33
+SELBSTBUFFS: 31
 
 012 | Aufladung | selfBuff | kein zugeordneter Bildentwurf
 034 | Energieausbruch | selfBuff | ungeklärte Kandidaten: 51
@@ -178,9 +175,7 @@ SELBSTBUFFS: 33
 164 | Natürlicher Schutz | selfBuff | kein zugeordneter Bildentwurf
 165 | Aura Unterdrückung | selfBuff | kein zugeordneter Bildentwurf
 167 | Entgiftung | selfBuff | kein zugeordneter Bildentwurf
-168 | Widerliches Gebräu | selfBuff | kein zugeordneter Bildentwurf
 169 | Innere Unruhe | selfBuff | kein zugeordneter Bildentwurf
-170 | Energie des Lebens | selfBuff | ungeklärte Kandidaten: 45, 47
 172 | Kampfinstinkt | selfBuff | kein zugeordneter Bildentwurf
 173 | Geist des Kriegers | selfBuff | kein zugeordneter Bildentwurf
 174 | Blutrausch | selfBuff | kein zugeordneter Bildentwurf

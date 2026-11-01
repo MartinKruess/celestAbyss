@@ -1,8 +1,8 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:25:44.830063+00:00
-Gesamter Katalog: 261 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 171.
+Prüfung: 2026-11-01T09:31:52.743261+00:00
+Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 166.
 Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-01T09:25:44.830063+00:00",
+  "checkedAt": "2026-11-01T09:31:52.743261+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
   "mappedIcons": 90,
@@ -18,9 +18,9 @@
     },
     {
       "category": "Aktive inklusive Heals und Bewegung",
-      "total": 133,
+      "total": 130,
       "selected": 56,
-      "missing": 77
+      "missing": 74
     },
     {
       "category": "Buffs",
@@ -30,9 +30,9 @@
     },
     {
       "category": "Selbstbuffs",
-      "total": 43,
+      "total": 41,
       "selected": 10,
-      "missing": 33
+      "missing": 31
     }
   ],
   "pngFilesOutsideReviewedPool": [

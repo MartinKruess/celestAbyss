@@ -1461,11 +1461,10 @@
       "folder": "Unzugeordnet",
       "classification": "unassigned",
       "reviewDecision": "unassigned",
-      "assignmentReason": "Hand und keimendes Pflänzchen: Wachstum/Regeneration, genaue Fähigkeit offen.",
+      "assignmentReason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.",
       "candidateSkillNumbers": [
         81,
-        124,
-        170
+        124
       ],
       "styleAssessment": "compatible"
     },
@@ -1533,11 +1532,10 @@
       "folder": "Unzugeordnet",
       "classification": "unassigned",
       "reviewDecision": "unassigned",
-      "assignmentReason": "Keimling mit Wachstumsaura; Naturgewalt, Wiederherstellung oder Lebensenergie nicht eindeutig.",
+      "assignmentReason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.",
       "candidateSkillNumbers": [
         81,
-        124,
-        170
+        124
       ],
       "styleAssessment": "compatible"
     },

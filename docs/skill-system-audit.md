@@ -1,3 +1,5 @@
+Aktualisierung: Zielschuss 130, Widerliches Gebräu 168, Energie des Lebens 170, Mana Umwandlung 200 und Lichtblitz 210 wurden auf Nutzerwunsch endgültig aus Datenbank und aktuellem Katalog gelöscht. Aktuell 256 Definitionen, davon 245 zugeordnet und 11 ohne Klassenzuordnung. Frühere Prüfnachweise im Dokument beschreiben den damaligen Stand.
+
 # Bestandsaufnahme Skills und begonnene Spielsysteme
 
 ## Dunkler Schleier, Schattenschlag und Schattendolch
@@ -419,7 +421,7 @@ getestet; Werte, Kosten, Dauer und Darstellungsentwürfe können vorher entstehe
 Rolle, Dash und Doppelsprung bleiben vorgemerkt, weil der Nutzer Änderungen plant.
 Diese Planung startet keinen dieser zurückgestellten Bereiche.
 
-Alle 16 Reserve-Skills bleiben außerhalb der aktuellen Abarbeitung. Definitionen
+Alle 11 Reserve-Skills bleiben außerhalb der aktuellen Abarbeitung. Definitionen
 und zugehörige Bilder bleiben erhalten. Ob und welche später gelöscht werden,
 wird gesondert mit Begründung entschieden; jetzt keine Löschung.
 

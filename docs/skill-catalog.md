@@ -2,7 +2,7 @@
 
 Die lesbare **[Gesamtliste aller Skills](balancing/all-skills.md)** enthält sämtliche aktuellen Definitionen, Beschreibungen, Stufenwerte und vollständigen Datensätze. Sie wird mit `node scripts/buildAllSkillsReview.js` aus dem aktuellen Katalog erstellt.
 
-`data/skills.json` ist der vollständige Export der 261 aktuellen Skilldefinitionen aus der Entwicklungsdatenbank. Enthalten sind Namen, beide Beschreibungssprachen, Klassen, Werte, Levelskalierungen, Kosten, Effektdefinitionen und originale MongoDB-IDs. Das Manifest enthält Exportzeit und SHA-256. Es ist ein Katalog der Skilldefinitionen, kein Backup von Spielern oder Charakteren.
+`data/skills.json` ist der vollständige Export der 256 aktuellen Skilldefinitionen aus der Entwicklungsdatenbank. Enthalten sind Namen, beide Beschreibungssprachen, Klassen, Werte, Levelskalierungen, Kosten, Effektdefinitionen und originale MongoDB-IDs. Das Manifest enthält Exportzeit und SHA-256. Es ist ein Katalog der Skilldefinitionen, kein Backup von Spielern oder Charakteren.
 
 `scripts/skilldata.js` stellt daraus eine kompatible Ansicht für den bestehenden Import bereit. Der Seed übernimmt die vollständigen Katalogeinträge, einschließlich IDs; ältere Beschreibungsoverrides verändern exportierte Einträge nicht. Reihenfolge erzeugt keine neuen Skillnummern.
 

@@ -148,7 +148,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  function totalMultiplier(s){let m=key==='ritualist'?1.01:1;
  if(key==='healer'&&[29,68,239].includes(s.nr))m*=1.02;
  if([31,57,69,112].includes(s.nr)&&active(56))m*=1.02;
- if([8,9,101,117,210,211,213,215,216,217,218,231].includes(s.nr)&&key==='luminet'&&active(218))m*=1.03;
+ if([8,9,101,117,211,213,215,216,217,218,231].includes(s.nr)&&key==='luminet'&&active(218))m*=1.03;
  return m*modifiers(s).damageMultiplier;}
  function attackOptions(s){const r=stats(),mod=modifiers(s),o={totalMultiplier:totalMultiplier(s),physicalMultiplier:mod.physicalDamageMultiplier??1,magicalMultiplier:mod.magicalDamageMultiplier??1,extraFlatDamage:mod.extraFlatDamage??0};
  o.extraFlatDamage+=scopedBonus(s);

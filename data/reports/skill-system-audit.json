@@ -2,13 +2,13 @@
   "date": "2026-10-31",
   "scope": "Local canonical data and exported numeric execution paths; a path does not prove full skill semantics, visuals or server-release acceptance.",
   "summary": {
-    "definitions": 261,
+    "definitions": 256,
     "assigned": 245,
-    "reserve": 16,
+    "reserve": 11,
     "types": {
       "passive": 70,
-      "skill": 130,
-      "selfBuff": 43,
+      "skill": 127,
+      "selfBuff": 41,
       "movement": 3,
       "buff": 15
     },
@@ -21,9 +21,9 @@
     },
     "classMapped": 245,
     "activeAssigned": 178,
-    "activeWithAnyPath": 113,
-    "activeWithoutPath": 65,
-    "attack": 58,
+    "activeWithAnyPath": 136,
+    "activeWithoutPath": 42,
+    "attack": 81,
     "buffSelf": 47,
     "healSelf": 7,
     "passiveWithStats": 43,
@@ -38,44 +38,44 @@
       "total": 32,
       "active": 19,
       "passive": 13,
-      "attack": 3,
+      "attack": 7,
       "buff": 5,
       "healing": 0,
       "passiveStats": 9,
-      "withoutActivePath": 11
+      "withoutActivePath": 7
     },
     {
       "class": "herbalist",
       "total": 32,
       "active": 19,
       "passive": 13,
-      "attack": 6,
+      "attack": 9,
       "buff": 5,
       "healing": 1,
       "passiveStats": 7,
-      "withoutActivePath": 7
+      "withoutActivePath": 4
     },
     {
       "class": "adventurer",
       "total": 32,
       "active": 18,
       "passive": 14,
-      "attack": 2,
+      "attack": 3,
       "buff": 4,
       "healing": 1,
       "passiveStats": 8,
-      "withoutActivePath": 10
+      "withoutActivePath": 9
     },
     {
       "class": "butcher",
       "total": 32,
       "active": 20,
       "passive": 12,
-      "attack": 10,
+      "attack": 12,
       "buff": 5,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 5
+      "withoutActivePath": 3
     },
     {
       "class": "villian",
@@ -104,66 +104,66 @@
       "total": 32,
       "active": 17,
       "passive": 15,
-      "attack": 3,
+      "attack": 8,
       "buff": 2,
       "healing": 0,
       "passiveStats": 6,
-      "withoutActivePath": 12
+      "withoutActivePath": 7
     },
     {
       "class": "druid",
       "total": 32,
       "active": 18,
       "passive": 14,
-      "attack": 6,
+      "attack": 8,
       "buff": 3,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 9
+      "withoutActivePath": 7
     },
     {
       "class": "healer",
       "total": 32,
       "active": 20,
       "passive": 12,
-      "attack": 4,
+      "attack": 6,
       "buff": 3,
       "healing": 5,
       "passiveStats": 8,
-      "withoutActivePath": 8
+      "withoutActivePath": 6
     },
     {
       "class": "shaman",
       "total": 32,
       "active": 18,
       "passive": 14,
-      "attack": 4,
+      "attack": 9,
       "buff": 4,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 10
+      "withoutActivePath": 5
     },
     {
       "class": "luminet",
       "total": 32,
       "active": 20,
       "passive": 12,
-      "attack": 5,
+      "attack": 8,
       "buff": 2,
       "healing": 1,
       "passiveStats": 8,
-      "withoutActivePath": 12
+      "withoutActivePath": 9
     },
     {
       "class": "knight",
       "total": 32,
       "active": 17,
       "passive": 15,
-      "attack": 6,
+      "attack": 7,
       "buff": 6,
       "healing": 0,
       "passiveStats": 10,
-      "withoutActivePath": 5
+      "withoutActivePath": 4
     },
     {
       "class": "hunter",
@@ -327,7 +327,9 @@
       "classes": [
         "luminet"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
@@ -337,7 +339,10 @@
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 9,
@@ -348,25 +353,17 @@
         "druid",
         "luminet"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "effects.1.damageBasisStatus",
-          "value": "pending"
-        },
-        {
-          "path": "effects.1.primaryTargetSelectionStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 10,
@@ -806,21 +803,17 @@
       "classes": [
         "herbalist"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 32,
@@ -963,17 +956,18 @@
         "butcher",
         "shaman"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 39,
@@ -1004,14 +998,20 @@
       "classes": [
         "knight"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "activationThreat"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [
         "areaSettings"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 41,
@@ -1177,15 +1177,13 @@
       "classes": [
         "ritualist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackArea.centerTracking",
-          "value": "pending"
         },
         {
           "path": "effects.0.damageBasisStatus",
@@ -1201,7 +1199,10 @@
       "specialFields": [
         "soulGenerationSettings"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 49,
@@ -1358,7 +1359,9 @@
       "classes": [
         "herbalist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "attackArea.timingStatus",
@@ -1368,7 +1371,10 @@
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 57,
@@ -1475,12 +1481,17 @@
       "classes": [
         "shaman"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 63,
@@ -2353,7 +2364,9 @@
       "classes": [
         "ritualist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "attackExecution.hitTimingStatus",
@@ -2369,7 +2382,10 @@
       "specialFields": [
         "activationRequirements"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 100,
@@ -2488,7 +2504,9 @@
         "adventurer",
         "shaman"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
@@ -2506,7 +2524,10 @@
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 107,
@@ -2556,7 +2577,9 @@
       "classes": [
         "gladiator"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
@@ -2576,7 +2599,10 @@
       "specialFields": [
         "activationRequirements"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 110,
@@ -2586,17 +2612,17 @@
       "classes": [
         "ritualist"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.centerTracking",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 111,
@@ -2635,12 +2661,17 @@
       "classes": [
         "herbalist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 113,
@@ -2763,7 +2794,9 @@
       "classes": [
         "druid"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "effects.0.actionRestrictionsStatus",
@@ -2779,7 +2812,10 @@
       "specialFields": [
         "areaSettings"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 119,
@@ -2941,7 +2977,9 @@
       "classes": [
         "gladiator"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "attackArea.timingStatus",
@@ -2957,7 +2995,10 @@
       "specialFields": [
         "activationRequirements"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 128,
@@ -2989,25 +3030,6 @@
       "classes": [],
       "runtime": [],
       "markers": [],
-      "missing": [
-        "laterRankLearningLevels"
-      ],
-      "errors": [],
-      "specialFields": []
-    },
-    {
-      "number": 130,
-      "name": "Zielschuss",
-      "type": "skill",
-      "assigned": false,
-      "classes": [],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackExecution.timingStatus",
-          "value": "pending"
-        }
-      ],
       "missing": [
         "laterRankLearningLevels"
       ],
@@ -3829,20 +3851,6 @@
       ]
     },
     {
-      "number": 168,
-      "name": "Widerliches Gebräu",
-      "type": "selfBuff",
-      "assigned": false,
-      "classes": [],
-      "runtime": [],
-      "markers": [],
-      "missing": [
-        "laterRankLearningLevels"
-      ],
-      "errors": [],
-      "specialFields": []
-    },
-    {
       "number": 169,
       "name": "Innere Unruhe",
       "type": "selfBuff",
@@ -3861,20 +3869,6 @@
       "visualFamilies": [
         "noAssignedVisual"
       ]
-    },
-    {
-      "number": 170,
-      "name": "Energie des Lebens",
-      "type": "selfBuff",
-      "assigned": false,
-      "classes": [],
-      "runtime": [],
-      "markers": [],
-      "missing": [
-        "laterRankLearningLevels"
-      ],
-      "errors": [],
-      "specialFields": []
     },
     {
       "number": 171,
@@ -4068,21 +4062,22 @@
       "classes": [
         "ritualist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 181,
@@ -4416,20 +4411,6 @@
       ]
     },
     {
-      "number": 200,
-      "name": "Mana Umwandlung",
-      "type": "skill",
-      "assigned": false,
-      "classes": [],
-      "runtime": [],
-      "markers": [],
-      "missing": [
-        "laterRankLearningLevels"
-      ],
-      "errors": [],
-      "specialFields": []
-    },
-    {
       "number": 201,
       "name": "Waffentraining",
       "type": "passive",
@@ -4607,20 +4588,6 @@
       "prerequisitePolicyVersion": 2
     },
     {
-      "number": 210,
-      "name": "Lichtblitz",
-      "type": "skill",
-      "assigned": false,
-      "classes": [],
-      "runtime": [],
-      "markers": [],
-      "missing": [
-        "laterRankLearningLevels"
-      ],
-      "errors": [],
-      "specialFields": []
-    },
-    {
       "number": 211,
       "name": "Aurora Wellen",
       "type": "skill",
@@ -4759,15 +4726,13 @@
         "healer",
         "luminet"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackArea.centerTracking",
-          "value": "pending"
         },
         {
           "path": "visualSphereProfile.contractionTimingStatus",
@@ -4777,7 +4742,10 @@
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 218,
@@ -4975,12 +4943,17 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 228,
@@ -5025,25 +4998,22 @@
       "classes": [
         "gladiator"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        },
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackExecution.hitTimingStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 231,
@@ -5133,12 +5103,17 @@
       "classes": [
         "ritualist"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 236,
@@ -5222,13 +5197,10 @@
       "classes": [
         "healer"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.centerTracking",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [
@@ -5236,7 +5208,10 @@
         "tetherSettings",
         "triggerCondition"
       ],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 240,
@@ -5608,7 +5583,9 @@
       "classes": [
         "shaman"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
@@ -5617,16 +5594,15 @@
         {
           "path": "attackExecution.hitTimingStatus",
           "value": "pending"
-        },
-        {
-          "path": "attackExecution.secondarySplinters.geometryStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 257,
@@ -5659,25 +5635,22 @@
       "classes": [
         "shaman"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack"
+      ],
       "markers": [
         {
           "path": "attackExecution.knockbackResistanceStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackExecution.terrainPlatform.geometryStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.geometryStatus",
           "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
     },
     {
       "number": 259,

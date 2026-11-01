@@ -1,12 +1,12 @@
 {
   "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
-  "checkedAt": "2026-11-01T09:25:44.830063+00:00",
+  "checkedAt": "2026-11-01T09:31:52.743261+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.",
   "summary": {
-    "totalSkills": 261,
+    "totalSkills": 256,
     "selectedSkills": 90,
-    "missingSelectedImage": 171,
-    "coveragePercent": 34.48,
+    "missingSelectedImage": 166,
+    "coveragePercent": 35.16,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
       "selected": 90,
@@ -27,9 +27,9 @@
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
-        "total": 133,
+        "total": 130,
         "selected": 56,
-        "missing": 77
+        "missing": 74
       },
       {
         "category": "Buffs",
@@ -39,9 +39,9 @@
       },
       {
         "category": "Selbstbuffs",
-        "total": 43,
+        "total": 41,
         "selected": 10,
-        "missing": 33
+        "missing": 31
       }
     ]
   },
@@ -2359,17 +2359,6 @@
       "legacyDrafts": []
     },
     {
-      "nr": 130,
-      "name": "Zielschuss",
-      "type": "skill",
-      "classes": [],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [],
-      "legacyDrafts": []
-    },
-    {
       "nr": 131,
       "name": "Zweihändiges Axttraining",
       "type": "passive",
@@ -3123,17 +3112,6 @@
       "legacyDrafts": []
     },
     {
-      "nr": 168,
-      "name": "Widerliches Gebräu",
-      "type": "selfBuff",
-      "classes": [],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [],
-      "legacyDrafts": []
-    },
-    {
       "nr": 169,
       "name": "Innere Unruhe",
       "type": "selfBuff",
@@ -3145,20 +3123,6 @@
       "selectedImage": null,
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": []
-    },
-    {
-      "nr": 170,
-      "name": "Energie des Lebens",
-      "type": "selfBuff",
-      "classes": [],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [
-        45,
-        47
-      ],
       "legacyDrafts": []
     },
     {
@@ -3579,17 +3543,6 @@
       "legacyDrafts": []
     },
     {
-      "nr": 200,
-      "name": "Mana Umwandlung",
-      "type": "skill",
-      "classes": [],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [],
-      "legacyDrafts": []
-    },
-    {
       "nr": 201,
       "name": "Waffentraining",
       "type": "passive",
@@ -3742,17 +3695,6 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
-      "draftImages": [],
-      "uncertainCandidateNumbers": [],
-      "legacyDrafts": []
-    },
-    {
-      "nr": 210,
-      "name": "Lichtblitz",
-      "type": "skill",
-      "classes": [],
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],

@@ -128,7 +128,6 @@ const summaries = {
   166:'Stärkt vorübergehend Intelligenz und Willenskraft deiner Gruppe.',
   167:'Verringert während der Wirkung die Wahrscheinlichkeit, neu vergiftet zu werden. Bereits laufende Vergiftungen werden nicht entfernt.',
   169:'Würfelt beim Aktivieren einmal zusätzlichen magischen Skillschaden aus. Derselbe Bonus gilt während der gesamten Buffdauer für deine Skilltreffer und Schadensticks. Autoangriffe und Begleiter sind ausgeschlossen.',
-  170:'Erhöht vorübergehend dein maximales Leben und deine Vitalität.',
   171:'Erhöht kurzzeitig deine physische und magische Verteidigung.',
   172:'Dein Kampfinstinkt stärkt dich vorübergehend.',
   173:'Der Geist des Kriegers stärkt dich vorübergehend.',

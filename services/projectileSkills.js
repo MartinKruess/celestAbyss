@@ -18,7 +18,7 @@ export function basicAttackExecution(skill) {
 // First executable targeted spells. Keep numeric combat data separate from tooltips.
 export function buildProjectileRanks(skill,classKey) {
   const batchArea=batchAreaNumbers.includes(skill.nr)&&batchAreaClasses[skill.nr].includes(classKey.toLowerCase());
-  const physicalProjectile=['summoner','soulseeker'].includes(classKey.toLowerCase())&&[66,130,184,262].includes(skill.nr);
+  const physicalProjectile=['summoner','soulseeker'].includes(classKey.toLowerCase())&&[66,184,262].includes(skill.nr);
   const area=(classKey==='butcher'&&[3,35,38,39,87,96,98].includes(skill.nr))||(classKey==='gladiator'&&skill.nr===96)||(classKey==='shaman'&&[15,38,255].includes(skill.nr))||(classKey==='villian'&&[65,126].includes(skill.nr))||(classKey==='adventurer'&&skill.nr===126);
   const breakthrough=classKey==='gladiator'&&skill.nr===230;
   const dance=classKey==='villian'&&skill.nr===113;
