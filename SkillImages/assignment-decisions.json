@@ -1200,6 +1200,34 @@
       "skillNumber": 54,
       "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
       "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 211,
+      "category": "selected",
+      "skillNumber": 142,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 212,
+      "category": "selected",
+      "skillNumber": 83,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 213,
+      "category": "selected",
+      "skillNumber": 67,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 214,
+      "category": "selected",
+      "skillNumber": 60,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
     }
   ]
 }

@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 140
+Installierte Bilder: 144
 Importe offen: 0
-Offene Skills ohne Bilder: 116
+Offene Skills ohne Bilder: 112
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -67,14 +67,14 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 057 | Gezielter Blitz | Aktive | Installierte Bilder | zugeordnet
 058 | Kuss der Aurora | Aktive | Installierte Bilder | zugeordnet
 059 | Göttlicher Schutz | Aktive | Installierte Bilder | zugeordnet
-060 | Hoffnungsschimmer | Passive | Offene Skills ohne Bilder | zugeordnet
+060 | Hoffnungsschimmer | Passive | Installierte Bilder | zugeordnet
 061 | Holzspalter | Aktive | Offene Skills ohne Bilder | zugeordnet
 062 | Infernal Zyklon | Aktive | Installierte Bilder | zugeordnet
 063 | Kettenschuss | Aktive | Installierte Bilder | zugeordnet
 064 | Heilung | Aktive | Installierte Bilder | zugeordnet
 065 | Klingentornado | Aktive | Offene Skills ohne Bilder | zugeordnet
 066 | Kopfschuss | Aktive | Offene Skills ohne Bilder | zugeordnet
-067 | Körperbeherrschung | Passive | Offene Skills ohne Bilder | zugeordnet
+067 | Körperbeherrschung | Passive | Installierte Bilder | zugeordnet
 068 | Kristallisierte Wasserspähre | Aktive | Installierte Bilder | zugeordnet
 069 | Kugelblitz | Aktive | Installierte Bilder | zugeordnet
 070 | Kunai Todesstoß | Aktive | Installierte Bilder | zugeordnet
@@ -90,7 +90,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 080 | Beweglichkeit | Selbstbuffs | Installierte Bilder | zugeordnet
 081 | Naturgewalt | Passive | Offene Skills ohne Bilder | zugeordnet
 082 | Schutz Aura | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
-083 | Opfergabe | Passive | Offene Skills ohne Bilder | zugeordnet
+083 | Opfergabe | Passive | Installierte Bilder | zugeordnet
 084 | Lähmung | Passive | Installierte Bilder | zugeordnet
 085 | Pforte der Verbannung | Aktive | Offene Skills ohne Bilder | keine Klassenzuordnung
 086 | Präzisionsschuss | Aktive | Offene Skills ohne Bilder | zugeordnet
@@ -148,7 +148,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 139 | Ausdauertraining | Passive | Installierte Bilder | zugeordnet
 140 | Standhaft | Passive | Installierte Bilder | zugeordnet
 141 | Eiserner Wille | Passive | Offene Skills ohne Bilder | zugeordnet
-142 | Ausweichtraining | Passive | Offene Skills ohne Bilder | zugeordnet
+142 | Ausweichtraining | Passive | Installierte Bilder | zugeordnet
 143 | Immunität | Passive | Installierte Bilder | zugeordnet
 144 | Rüstungstraining | Passive | Installierte Bilder | zugeordnet
 145 | Durchhalten | Passive | Offene Skills ohne Bilder | zugeordnet

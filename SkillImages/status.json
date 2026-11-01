@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 140,
-    "open": 116
+    "installed": 144,
+    "open": 112
   },
   "skills": [
     {
@@ -891,10 +891,15 @@
       "name": "Hoffnungsschimmer",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "existing-confirmed-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -983,10 +988,15 @@
       "name": "Körperbeherrschung",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "possibly-existing-by-user",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -1226,10 +1236,15 @@
       "name": "Opfergabe",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -2068,10 +2083,15 @@
       "name": "Ausweichtraining",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {

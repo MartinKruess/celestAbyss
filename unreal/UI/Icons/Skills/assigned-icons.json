@@ -388,6 +388,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_059.T_Skill_059"
     },
     {
+      "number": 60,
+      "name": "Hoffnungsschimmer",
+      "reviewNumber": 214,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+      "sha256": "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9",
+      "assetName": "T_Skill_060",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_060.T_Skill_060"
+    },
+    {
       "number": 62,
       "name": "Infernal Zyklon",
       "reviewNumber": 179,
@@ -413,6 +422,15 @@
       "sha256": "b09c9d0373d6cb8570080f7d830e22708efbc27dad010101b4447a1b9c7267b2",
       "assetName": "T_Skill_064",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_064.T_Skill_064"
+    },
+    {
+      "number": 67,
+      "name": "Körperbeherrschung",
+      "reviewNumber": 213,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+      "sha256": "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c",
+      "assetName": "T_Skill_067",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_067.T_Skill_067"
     },
     {
       "number": 68,
@@ -485,6 +503,15 @@
       "sha256": "35ff4dff94e6d6fb8e6952f887cdb138ea7a93aa3b4746c2ea0cad0aa8d133cf",
       "assetName": "T_Skill_080",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080"
+    },
+    {
+      "number": 83,
+      "name": "Opfergabe",
+      "reviewNumber": 212,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+      "sha256": "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab",
+      "assetName": "T_Skill_083",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_083.T_Skill_083"
     },
     {
       "number": 84,
@@ -800,6 +827,15 @@
       "sha256": "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782",
       "assetName": "T_Skill_140",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_140.T_Skill_140"
+    },
+    {
+      "number": 142,
+      "name": "Ausweichtraining",
+      "reviewNumber": 211,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+      "sha256": "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b",
+      "assetName": "T_Skill_142",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_142.T_Skill_142"
     },
     {
       "number": 143,

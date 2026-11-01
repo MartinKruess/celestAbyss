@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:51:07.892029+00:00",
+  "checkedAt": "2026-11-01T13:57:49.454730+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 140,
-    "missingSelectedImage": 116,
-    "coveragePercent": 54.69,
+    "selectedSkills": 144,
+    "missingSelectedImage": 112,
+    "coveragePercent": 56.25,
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 140,
+      "selected": 144,
       "reserve": 23,
       "unassigned": 11,
       "rework": 3,
       "alternative": 2
     },
-    "unrealMappedSkills": 140,
+    "unrealMappedSkills": 144,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -23,8 +23,8 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 45,
-        "missing": 25
+        "selected": 49,
+        "missing": 21
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
@@ -1259,13 +1259,17 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 214,
+        "path": "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png",
+        "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 61,
@@ -1388,13 +1392,17 @@
         "Shadowwarrior",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 213,
+        "path": "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png",
+        "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 68,
@@ -1690,13 +1698,17 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 212,
+        "path": "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png",
+        "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 84,
@@ -2962,13 +2974,17 @@
         "Summoner",
         "Soulseeker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 211,
+        "path": "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png",
+        "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 143,

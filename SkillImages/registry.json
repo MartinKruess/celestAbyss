@@ -319,7 +319,7 @@
       "explicitlyMissing": false
     },
     "60": {
-      "selectedImageId": null,
+      "selectedImageId": "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -357,7 +357,7 @@
       "explicitlyMissing": false
     },
     "67": {
-      "selectedImageId": null,
+      "selectedImageId": "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -440,7 +440,7 @@
       "explicitlyMissing": false
     },
     "83": {
-      "selectedImageId": null,
+      "selectedImageId": "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -759,7 +759,7 @@
       "explicitlyMissing": false
     },
     "142": {
-      "selectedImageId": null,
+      "selectedImageId": "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3206,13 +3206,15 @@
     "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+        "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png"
       ]
     },
     "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+        "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png"
       ]
     },
     "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a": {
@@ -3232,13 +3234,15 @@
     "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+        "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png"
       ]
     },
     "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+        "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png"
       ]
     }
   },
@@ -4441,6 +4445,34 @@
       "category": "selected",
       "skillNumber": 54,
       "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 211,
+      "category": "selected",
+      "skillNumber": 142,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 212,
+      "category": "selected",
+      "skillNumber": 83,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 213,
+      "category": "selected",
+      "skillNumber": 67,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 214,
+      "category": "selected",
+      "skillNumber": 60,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10666,6 +10698,70 @@
         "reviewDecision": "selected",
         "skillName": "Gefrierbrand",
         "assignmentReason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand."
+      },
+      {
+        "reviewNumber": 211,
+        "file": "142-ausweichtraining__bild-211.png",
+        "folder": "Skills/142-ausweichtraining",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+        "sha256": "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b",
+        "sourceSha256": "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 142,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ausweichtraining",
+        "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
+      {
+        "reviewNumber": 212,
+        "file": "083-opfergabe__bild-212.png",
+        "folder": "Skills/083-opfergabe",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+        "sha256": "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab",
+        "sourceSha256": "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 83,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Opfergabe",
+        "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
+      {
+        "reviewNumber": 213,
+        "file": "067-koerperbeherrschung__bild-213.png",
+        "folder": "Skills/067-koerperbeherrschung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+        "sha256": "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c",
+        "sourceSha256": "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 67,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Körperbeherrschung",
+        "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
+      },
+      {
+        "reviewNumber": 214,
+        "file": "060-hoffnungsschimmer__bild-214.png",
+        "folder": "Skills/060-hoffnungsschimmer",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+        "sha256": "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9",
+        "sourceSha256": "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 60,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Hoffnungsschimmer",
+        "assignmentReason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung."
       }
     ],
     "reviewNotes": [
@@ -10808,7 +10904,8 @@
     "2026-11-01-eight-passive-images",
     "2026-11-01-five-more-passive-images",
     "2026-11-01-immunity-curse-replacement",
-    "2026-11-01-shield-frostburn-hunting"
+    "2026-11-01-shield-frostburn-hunting",
+    "2026-11-01-four-passives-hope-dodge"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",

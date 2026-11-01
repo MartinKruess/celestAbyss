@@ -1,40 +1,36 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T13:51:07.892029+00:00
+Prüfung: 2026-11-01T13:57:49.454730+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 202.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 140.
+Asset-Dateien insgesamt im Ordner: 206.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 144.
 Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 62.
-Ohne eigenes Bild in diesem Ordner: 116.
+Ohne eigenes Bild in diesem Ordner: 112.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
-Passive | 70 | 45 | 25
+Passive | 70 | 49 | 21
 Aktive inklusive Heals und Bewegung | 130 | 73 | 57
 Buffs | 15 | 12 | 3
 Selbstbuffs | 41 | 10 | 31
 
-PASSIVE – NICHT IM ASSIGNED-ORDNER: 25
+PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
 
 002 | Überleben | Klasse zugeordnet
 006 | Adrenalin | Klasse zugeordnet
 033 | Energie Umwandler | Klasse zugeordnet
 042 | Erwachen | Klasse zugeordnet
-060 | Hoffnungsschimmer | Klasse zugeordnet
-067 | Körperbeherrschung | Klasse zugeordnet
 073 | Lucky Strike | keine Klassenzuordnung
 081 | Naturgewalt | Klasse zugeordnet
-083 | Opfergabe | Klasse zugeordnet
 116 | Unerschöpfliche Hoffnung | Klasse zugeordnet
 119 | Verbessertes Nachladen | Klasse zugeordnet
 122 | Voll Durchziehen | Klasse zugeordnet
 123 | Wiederaufladung | Klasse zugeordnet
 132 | Zweihändiges Streitkolbentraining | Klasse zugeordnet
 141 | Eiserner Wille | Klasse zugeordnet
-142 | Ausweichtraining | Klasse zugeordnet
 145 | Durchhalten | Klasse zugeordnet
 176 | Ewiger Sieger | Klasse zugeordnet
 177 | Ungebrochen | Klasse zugeordnet
@@ -190,9 +186,11 @@ T_Skill_056_Old | Geladener Nebel | später überarbeiten
 T_Skill_057 | Gezielter Blitz
 T_Skill_058 | Kuss der Aurora
 T_Skill_059 | Göttlicher Schutz
+T_Skill_060 | Hoffnungsschimmer
 T_Skill_062_Old | Infernal Zyklon | später überarbeiten
 T_Skill_063 | Kettenschuss
 T_Skill_064 | Heilung
+T_Skill_067 | Körperbeherrschung
 T_Skill_068_Old | Kristallisierte Wasserspähre | später überarbeiten
 T_Skill_069 | Kugelblitz
 T_Skill_070 | Kunai Todesstoß
@@ -201,6 +199,7 @@ T_Skill_075 | Verstärkung des Körpers
 T_Skill_078 | Göttliche Heilung
 T_Skill_079 | Mentale Erweiterung
 T_Skill_080 | Beweglichkeit
+T_Skill_083 | Opfergabe
 T_Skill_084 | Lähmung
 T_Skill_087 | Rotier Schlag
 T_Skill_088 | Salve
@@ -236,6 +235,7 @@ T_Skill_137 | Zurückrufen
 T_Skill_138 | Zucht
 T_Skill_139_Old | Ausdauertraining | später überarbeiten
 T_Skill_140 | Standhaft
+T_Skill_142 | Ausweichtraining
 T_Skill_143 | Immunität
 T_Skill_144 | Rüstungstraining
 T_Skill_146 | List des Schurken
