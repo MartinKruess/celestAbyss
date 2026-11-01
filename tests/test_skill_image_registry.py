@@ -36,7 +36,7 @@ class RegistryTests(unittest.TestCase):
                 self.assertEqual(value['images'][key]['path'], 'SkillImages/selected.png')
                 self.assertTrue(any('linked/other-name.png' in p for p in value['images'][key]['locations']))
 
-    def test_unresolved_does_not_become_missing_and_pending_does_not_become_installed(self):
+    def test_open_skills_are_combined_and_pending_is_not_installed(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]/'tmp') as tmp:
             self.assertTrue(Path(tmp).resolve().is_relative_to(Path(__file__).resolve().parents[1]/'tmp'))
             root=Path(tmp); images=root/'SkillImages'; (images/'Listen').mkdir(parents=True)
@@ -54,7 +54,7 @@ class RegistryTests(unittest.TestCase):
             with patch.multiple(module,ROOT=root,IMAGES=images), patch.object(module.subprocess,'run',return_value=rendered):
                 module.report(value,skills)
             statuses={s['number']:s['status'] for s in json.loads((images/'status.json').read_text())['skills']}
-            self.assertEqual(statuses,{1:'unresolved',2:'known',3:'pending',4:'missing'})
+            self.assertEqual(statuses,{1:'open',2:'open',3:'pending',4:'open'})
 
     def test_migration_cannot_overwrite_established_decisions(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]/'tmp') as tmp:

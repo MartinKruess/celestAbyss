@@ -2,8 +2,7 @@
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
     "installed": 123,
-    "unresolved": 111,
-    "known": 22
+    "open": 133
   },
   "skills": [
     {
@@ -12,7 +11,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -27,8 +26,8 @@
       "name": "Überleben",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -38,8 +37,8 @@
       "name": "Abräumer",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -49,8 +48,8 @@
       "name": "Abschöpfen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -61,7 +60,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -76,8 +75,8 @@
       "name": "Adrenalin",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -88,7 +87,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -104,7 +103,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -120,7 +119,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -135,8 +134,8 @@
       "name": "Auf der Jagd",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -147,7 +146,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -162,8 +161,8 @@
       "name": "Aufladung",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -174,7 +173,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -190,7 +189,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -206,7 +205,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -222,7 +221,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -238,7 +237,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -254,7 +253,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -270,7 +269,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -285,8 +284,8 @@
       "name": "Brecher des Lichts",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -297,7 +296,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -325,7 +324,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -340,8 +339,8 @@
       "name": "Donnernde Lanze",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -352,7 +351,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -368,7 +367,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -384,7 +383,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -399,8 +398,8 @@
       "name": "Dunkler Schlag",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -410,8 +409,8 @@
       "name": "Eiserner Schild",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
@@ -422,7 +421,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -438,7 +437,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -454,7 +453,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -470,7 +469,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -485,8 +484,8 @@
       "name": "Energie Umwandler",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -496,8 +495,8 @@
       "name": "Energieausbruch",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -513,7 +512,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -529,7 +528,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -544,8 +543,8 @@
       "name": "Entzugspfeil",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -556,7 +555,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -572,7 +571,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -588,7 +587,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -603,8 +602,8 @@
       "name": "Erste Hilfe",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -614,8 +613,8 @@
       "name": "Erwachen",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
@@ -626,7 +625,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -642,7 +641,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -658,7 +657,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -673,8 +672,8 @@
       "name": "Ewiges Eis",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -685,7 +684,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -700,8 +699,8 @@
       "name": "Feuer der Verdammten",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -712,7 +711,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -727,8 +726,8 @@
       "name": "Feuerlanze",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -738,8 +737,8 @@
       "name": "Feuerpfeil",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -750,7 +749,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -766,7 +765,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -781,8 +780,8 @@
       "name": "Gefrierbrand",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -793,7 +792,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -809,7 +808,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -825,7 +824,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -841,7 +840,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -857,7 +856,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -872,8 +871,8 @@
       "name": "Hoffnungsschimmer",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
@@ -883,8 +882,8 @@
       "name": "Holzspalter",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -895,7 +894,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -911,7 +910,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -927,7 +926,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -942,8 +941,8 @@
       "name": "Klingentornado",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -953,8 +952,8 @@
       "name": "Kopfschuss",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -964,8 +963,8 @@
       "name": "Körperbeherrschung",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -976,7 +975,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -992,7 +991,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1008,7 +1007,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1023,8 +1022,8 @@
       "name": "Lebensessenz",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1035,7 +1034,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1050,8 +1049,8 @@
       "name": "Lucky Strike",
       "category": "Passive",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1061,8 +1060,8 @@
       "name": "Festigung des Glaubens",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1073,7 +1072,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1088,8 +1087,8 @@
       "name": "Infernaler Kreuzschlag",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1099,8 +1098,8 @@
       "name": "Mächtiger Hieb",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -1124,7 +1123,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1140,7 +1139,7 @@
       "category": "Selbstbuffs",
       "assigned": false,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1156,7 +1155,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1171,8 +1170,8 @@
       "name": "Naturgewalt",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [
         [
@@ -1191,8 +1190,8 @@
       "name": "Schutz Aura",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -1207,8 +1206,8 @@
       "name": "Opfergabe",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1218,8 +1217,8 @@
       "name": "Lähmung",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1229,8 +1228,8 @@
       "name": "Pforte der Verbannung",
       "category": "Aktive",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1240,8 +1239,8 @@
       "name": "Präzisionsschuss",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1252,7 +1251,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1284,7 +1283,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1299,8 +1298,8 @@
       "name": "Schädelspalter",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1311,7 +1310,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1327,7 +1326,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1343,7 +1342,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1359,7 +1358,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1375,7 +1374,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1390,8 +1389,8 @@
       "name": "Schildsturm",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1402,7 +1401,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1418,7 +1417,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1433,8 +1432,8 @@
       "name": "Schockwelle der Regeneration",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1444,8 +1443,8 @@
       "name": "Schrei der Unterwelt",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1455,8 +1454,8 @@
       "name": "Schwäche des Fleisches",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1466,8 +1465,8 @@
       "name": "Schwerter des Lichtes",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1478,7 +1477,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1502,7 +1501,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1518,7 +1517,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1533,8 +1532,8 @@
       "name": "Seelenernte",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -1549,8 +1548,8 @@
       "name": "Sprungschlag",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1561,7 +1560,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1576,8 +1575,8 @@
       "name": "Strahlendes Aurafeld",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1588,7 +1587,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1603,8 +1602,8 @@
       "name": "Sturm des Feuers",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1614,8 +1613,8 @@
       "name": "Sturmklinge",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1625,8 +1624,8 @@
       "name": "Tobender Sturm",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1637,7 +1636,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1653,7 +1652,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1669,7 +1668,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1684,8 +1683,8 @@
       "name": "Unerschöpfliche Hoffnung",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1695,8 +1694,8 @@
       "name": "Urteil des Himmels",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1707,7 +1706,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1722,8 +1721,8 @@
       "name": "Verbessertes Nachladen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1733,8 +1732,8 @@
       "name": "Reaper",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [
         [
@@ -1750,7 +1749,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1765,8 +1764,8 @@
       "name": "Voll Durchziehen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1776,8 +1775,8 @@
       "name": "Wiederaufladung",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1788,7 +1787,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1804,7 +1803,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1820,7 +1819,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1835,8 +1834,8 @@
       "name": "Wutexplosion",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1847,7 +1846,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1862,8 +1861,8 @@
       "name": "Ewige Verderbnis",
       "category": "Passive",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1874,7 +1873,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1889,8 +1888,8 @@
       "name": "Zweihändiges Streitkolbentraining",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -1901,7 +1900,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1917,7 +1916,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1933,7 +1932,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1949,7 +1948,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1965,7 +1964,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1981,7 +1980,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -1997,7 +1996,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2012,8 +2011,8 @@
       "name": "Standhaft",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -2023,8 +2022,8 @@
       "name": "Eiserner Wille",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2034,8 +2033,8 @@
       "name": "Ausweichtraining",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2045,8 +2044,8 @@
       "name": "Immunität",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2057,7 +2056,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2072,8 +2071,8 @@
       "name": "Durchhalten",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2084,7 +2083,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2099,8 +2098,8 @@
       "name": "Erweckung der Leidenschaft",
       "category": "Buffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2110,8 +2109,8 @@
       "name": "Scharfer Instinkt",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2121,8 +2120,8 @@
       "name": "Macht der Wildnis",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2133,7 +2132,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2148,8 +2147,8 @@
       "name": "Für die Ehre",
       "category": "Selbstbuffs",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2159,8 +2158,8 @@
       "name": "Giftpfeil",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2170,8 +2169,8 @@
       "name": "Treffsicherheit",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2181,8 +2180,8 @@
       "name": "Auge des Falken",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2192,8 +2191,8 @@
       "name": "Sechster Sinn",
       "category": "Selbstbuffs",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2203,8 +2202,8 @@
       "name": "Waldläufer",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2215,7 +2214,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2230,8 +2229,8 @@
       "name": "Provozieren",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [],
       "selectionNote": ""
@@ -2241,8 +2240,8 @@
       "name": "Kritische Schläge",
       "category": "Selbstbuffs",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2252,8 +2251,8 @@
       "name": "Stolz des Kriegers",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2264,7 +2263,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2279,8 +2278,8 @@
       "name": "Innere Kraft",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2290,8 +2289,8 @@
       "name": "Volles Potential",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2301,8 +2300,8 @@
       "name": "Natürlicher Schutz",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2312,8 +2311,8 @@
       "name": "Aura Unterdrückung",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2324,7 +2323,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2339,8 +2338,8 @@
       "name": "Entgiftung",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2350,8 +2349,8 @@
       "name": "Innere Unruhe",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2362,7 +2361,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2377,8 +2376,8 @@
       "name": "Kampfinstinkt",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2388,8 +2387,8 @@
       "name": "Geist des Kriegers",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2399,8 +2398,8 @@
       "name": "Blutrausch",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2410,8 +2409,8 @@
       "name": "Bis in den Tot",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2421,8 +2420,8 @@
       "name": "Ewiger Sieger",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -2432,8 +2431,8 @@
       "name": "Ungebrochen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2443,8 +2442,8 @@
       "name": "Geist des Feuers",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2454,8 +2453,8 @@
       "name": "Dunkle Macht",
       "category": "Buffs",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2465,8 +2464,8 @@
       "name": "Seelenplage",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2477,7 +2476,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2492,8 +2491,8 @@
       "name": "Macht der Seelen",
       "category": "Passive",
       "assigned": false,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2504,7 +2503,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2520,7 +2519,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2535,8 +2534,8 @@
       "name": "Seelenschuss",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2546,8 +2545,8 @@
       "name": "Seelensammler",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2558,7 +2557,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2574,7 +2573,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2589,8 +2588,8 @@
       "name": "Herz des Verräters",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2600,8 +2599,8 @@
       "name": "Keine Gnade",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2612,7 +2611,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2628,7 +2627,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2644,7 +2643,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2660,7 +2659,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2676,7 +2675,7 @@
       "category": "Buffs",
       "assigned": false,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2692,7 +2691,7 @@
       "category": "Buffs",
       "assigned": false,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2708,7 +2707,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2724,7 +2723,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2739,8 +2738,8 @@
       "name": "Verbrennen",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2751,7 +2750,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2766,8 +2765,8 @@
       "name": "Katalysator Rein",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2777,8 +2776,8 @@
       "name": "Katalysator Unrein",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2788,8 +2787,8 @@
       "name": "Lunare Inkanation",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2799,8 +2798,8 @@
       "name": "Himmlische Aufopferung",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2810,8 +2809,8 @@
       "name": "Das ewige Wissen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2821,8 +2820,8 @@
       "name": "Verloren in der Dunkelheit",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2832,8 +2831,8 @@
       "name": "Aurora Wellen",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2844,7 +2843,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2859,8 +2858,8 @@
       "name": "Strafendes Licht",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2870,8 +2869,8 @@
       "name": "Ausbrennen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2881,8 +2880,8 @@
       "name": "Heiliges Kreuz",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2892,8 +2891,8 @@
       "name": "Heilige Vernichtung",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2903,8 +2902,8 @@
       "name": "Göttliche Nova",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2914,8 +2913,8 @@
       "name": "Licht kristallenes Gefängnis",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -2930,8 +2929,8 @@
       "name": "Manaexplosion",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2942,7 +2941,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2958,7 +2957,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -2973,8 +2972,8 @@
       "name": "Vergessener Zauber",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -2984,8 +2983,8 @@
       "name": "Geschwindigkeit der Dox",
       "category": "Buffs",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -3001,7 +3000,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3017,7 +3016,7 @@
       "category": "Buffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3033,7 +3032,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3048,8 +3047,8 @@
       "name": "Dämonische Schockwelle",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3060,7 +3059,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3075,8 +3074,8 @@
       "name": "Spektralketten",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -3091,8 +3090,8 @@
       "name": "Blutiger Durchbruch",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3103,7 +3102,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3118,8 +3117,8 @@
       "name": "Dunkler Impuls",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3129,8 +3128,8 @@
       "name": "Kriegerischer Ansturm",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3141,7 +3140,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3157,7 +3156,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3172,8 +3171,8 @@
       "name": "Teufelspakt",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3183,8 +3182,8 @@
       "name": "Morrak´s Meister",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "existing-confirmed-by-user",
       "previews": [
         [
@@ -3204,7 +3203,7 @@
       "category": "Selbstbuffs",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3223,8 +3222,8 @@
       "name": "Frostschauer",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3234,8 +3233,8 @@
       "name": "Permafrost",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -3251,7 +3250,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3266,8 +3265,8 @@
       "name": "Assimilation",
       "category": "Selbstbuffs",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3277,8 +3276,8 @@
       "name": "Technische Perfektion",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3289,7 +3288,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3305,7 +3304,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3320,8 +3319,8 @@
       "name": "Wilde Bindung",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -3331,8 +3330,8 @@
       "name": "Beharrlichkeit",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3342,8 +3341,8 @@
       "name": "Kreuzhieb",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3353,8 +3352,8 @@
       "name": "Rudelangriff",
       "category": "Aktive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [
         [
@@ -3374,7 +3373,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3390,7 +3389,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3405,8 +3404,8 @@
       "name": "Streitkolbentraining",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3416,8 +3415,8 @@
       "name": "Gunst der Sylphen",
       "category": "Passive",
       "assigned": true,
-      "status": "known",
-      "statusLabel": "Bild vorhanden / Auswahl abgleichen",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "possibly-existing-by-user",
       "previews": [],
       "selectionNote": ""
@@ -3427,8 +3426,8 @@
       "name": "Weisheit des Salamanders",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3439,7 +3438,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3455,7 +3454,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3470,8 +3469,8 @@
       "name": "Feurige Leidenschaft",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3482,7 +3481,7 @@
       "category": "Aktive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3497,8 +3496,8 @@
       "name": "Weisheit des Erdweisen",
       "category": "Passive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3509,7 +3508,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3525,7 +3524,7 @@
       "category": "Passive",
       "assigned": true,
       "status": "installed",
-      "statusLabel": "Installiert",
+      "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
@@ -3540,8 +3539,8 @@
       "name": "Durchdringender Schuss",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
@@ -3551,8 +3550,8 @@
       "name": "Stoßgebet",
       "category": "Aktive",
       "assigned": true,
-      "status": "unresolved",
-      "statusLabel": "Zuordnung ungeklärt",
+      "status": "open",
+      "statusLabel": "Offene Skills ohne Bilder",
       "evidence": "unresolved",
       "previews": [],
       "selectionNote": ""
