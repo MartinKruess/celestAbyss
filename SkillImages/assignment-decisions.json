@@ -1148,9 +1148,9 @@
     },
     {
       "reviewNumber": 203,
-      "category": "selected",
-      "skillNumber": 143,
-      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten.",
       "candidateSkillNumbers": []
     },
     {
@@ -1172,6 +1172,20 @@
       "category": "selected",
       "skillNumber": 54,
       "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 207,
+      "category": "alternative",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 208,
+      "category": "selected",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
       "candidateSkillNumbers": []
     }
   ]

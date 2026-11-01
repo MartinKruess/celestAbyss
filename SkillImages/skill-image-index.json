@@ -1,6 +1,6 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T13:33:47.273736+00:00",
+  "checkedAt": "2026-11-01T13:37:33.319764+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
@@ -10,9 +10,10 @@
     "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
       "selected": 138,
-      "reserve": 22,
+      "reserve": 23,
       "unassigned": 12,
-      "rework": 3
+      "rework": 3,
+      "alternative": 1
     },
     "unrealMappedSkills": 138,
     "gameImported": true,
@@ -2966,11 +2967,17 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 203,
-        "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
-        "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+        "reviewNumber": 208,
+        "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png",
+        "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
       },
-      "draftImages": [],
+      "draftImages": [
+        {
+          "reviewNumber": 207,
+          "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png",
+          "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
+        }
+      ],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
       "availabilityReview": "selected",

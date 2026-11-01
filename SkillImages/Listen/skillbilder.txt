@@ -1,12 +1,12 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T13:33:47.273736+00:00
+Prüfung: 2026-11-01T13:37:33.319764+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 198.
+Asset-Dateien insgesamt im Ordner: 200.
 Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 138.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 62.
 Ohne eigenes Bild in diesem Ordner: 118.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
@@ -313,6 +313,7 @@ T_SkillRef_000_58b59ce2219e_Old | legacy | Zuordnung offen
 T_SkillRef_000_62b4ab578b6d_Old | legacy | Zuordnung offen
 T_SkillRef_000_66b5be103aa7_V | unassigned | Zuordnung offen
 T_SkillRef_102_66e1770eace9_Old | legacy | Schwerttraining
+T_SkillRef_143_673ba5d1846b_V | alternative | Immunität
 T_SkillRef_000_691d71b0f0ce_Old | legacy | Zuordnung offen
 T_SkillRef_000_6998ad6cea93_V | reserve | Zuordnung offen
 T_SkillRef_000_7bc822460b0b_Old | legacy | Zuordnung offen
@@ -345,6 +346,7 @@ T_SkillRef_000_e86dcc8b7a51_V | reserve | Zuordnung offen
 T_SkillRef_000_e8e8c229ea4f_V | unassigned | Zuordnung offen
 T_SkillRef_000_f225370f1040_V | unassigned | Zuordnung offen
 T_SkillRef_000_f2f3f7e29f44_V | reserve | Zuordnung offen
+T_SkillRef_000_f3a2c38b3f35_V | reserve | Zuordnung offen
 T_SkillRef_249_f4d81064f32b_V | rework | Rudelangriff
 T_SkillRef_000_f94088c63505_Old | legacy | Zuordnung offen
 T_SkillRef_000_fcf1708a7782_Old | legacy | Zuordnung offen

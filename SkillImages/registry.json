@@ -765,10 +765,9 @@
       "explicitlyMissing": false
     },
     "143": {
-      "selectedImageId": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+      "selectedImageId": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
       "legacyImages": [],
-      "explicitlyMissing": false,
-      "selectionNote": "Motiv später prüfen: Bild vermittelt Giftabwehr; gespeicherte Passive wehrt neue Flüche ab und gewährt Magieabwehr, keine bestätigte Giftimmunität."
+      "explicitlyMissing": false
     },
     "144": {
       "selectedImageId": "8876e38070bd99d0806113e43946465788a331783a9f5be986951359630c7ada",
@@ -3191,6 +3190,20 @@
         "C:/Users/Nitram-PC/Downloads/skills/gunst der Sylphen.png",
         "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png"
       ]
+    },
+    "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0": {
+      "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/imunität.png",
+        "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png"
+      ]
+    },
+    "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d": {
+      "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/imunität-II.png",
+        "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png"
+      ]
     }
   },
   "reviewedDecisions": [
@@ -4341,9 +4354,9 @@
     },
     {
       "reviewNumber": 203,
-      "category": "selected",
-      "skillNumber": 143,
-      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten.",
       "candidateSkillNumbers": []
     },
     {
@@ -4365,6 +4378,20 @@
       "category": "selected",
       "skillNumber": 54,
       "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 207,
+      "category": "alternative",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 208,
+      "category": "selected",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10472,13 +10499,13 @@
         "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
         "sourceSha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
         "position": 1,
-        "status": "selected",
-        "skillNumber": 143,
+        "status": "unassigned",
+        "skillNumber": null,
         "candidateSkillNumbers": [],
-        "classification": "selected",
-        "reviewDecision": "selected",
+        "classification": "reserve",
+        "reviewDecision": "reserve",
         "skillName": "Immunität",
-        "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+        "assignmentReason": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten."
       },
       {
         "reviewNumber": 204,
@@ -10527,6 +10554,38 @@
         "reviewDecision": "selected",
         "skillName": "Gefrierbrand",
         "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      },
+      {
+        "reviewNumber": 207,
+        "file": "143-immunitaet__bild-207.png",
+        "folder": "Skills/143-immunitaet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/imunität.png",
+        "sha256": "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0",
+        "sourceSha256": "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0",
+        "position": 1,
+        "status": "unassigned",
+        "skillNumber": 143,
+        "candidateSkillNumbers": [],
+        "classification": "alternative",
+        "reviewDecision": "alternative",
+        "skillName": "Immunität",
+        "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
+      },
+      {
+        "reviewNumber": 208,
+        "file": "143-immunitaet__bild-208.png",
+        "folder": "Skills/143-immunitaet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/imunität-II.png",
+        "sha256": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
+        "sourceSha256": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 143,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Immunität",
+        "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
       }
     ],
     "reviewNotes": [
@@ -10659,14 +10718,16 @@
     "691d71b0f0cee2b4252d11ad11fc3315e941568104d60bc648afe25696ece10f": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
     "04d9f6bc3c4933211fc8617bd4463c9130e984276a515bd4042823802f991683": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
     "4f38bfcd5cbd3e52d87b80b9f281749458bb43c734b96ecb95818fb6fb1fee8f": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
-    "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a": "Nutzer wählt für Morrak-Meister ausschließlich den violetten Kopf; anderes Bild als Reserve behalten."
+    "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a": "Nutzer wählt für Morrak-Meister ausschließlich den violetten Kopf; anderes Bild als Reserve behalten.",
+    "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten."
   },
   "reviewBatches": [
     "2026-11-01-first-visual-review",
     "2026-11-01-second-visual-review",
     "2026-11-01-swap-beben-erdbeben",
     "2026-11-01-eight-passive-images",
-    "2026-11-01-five-more-passive-images"
+    "2026-11-01-five-more-passive-images",
+    "2026-11-01-immunity-curse-replacement"
   ],
   "pendingReviewNotes": [
     "Energieausbruch 034 und Schutz Aura 082 / Kandidat 051 später besprechen; keine neue Zuordnung.",

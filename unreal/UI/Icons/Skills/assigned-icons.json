@@ -786,9 +786,9 @@
     {
       "number": 143,
       "name": "Immunität",
-      "reviewNumber": 203,
-      "source": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
-      "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+      "reviewNumber": 208,
+      "source": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png",
+      "sha256": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
       "assetName": "T_Skill_143",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_143.T_Skill_143"
     },
@@ -1461,6 +1461,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_102_66e1770eace9_Old.T_SkillRef_102_66e1770eace9_Old"
     },
     {
+      "source": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png",
+      "number": 143,
+      "category": "alternative",
+      "reviewNumber": 207,
+      "sha256": "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0",
+      "assetName": "T_SkillRef_143_673ba5d1846b_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_143_673ba5d1846b_V.T_SkillRef_143_673ba5d1846b_V"
+    },
+    {
       "source": "unreal/UI/Icons/Skills/SpellSet05/meteoritenschauer-235.png",
       "number": 0,
       "category": "legacy",
@@ -1747,6 +1756,15 @@
       "sha256": "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50",
       "assetName": "T_SkillRef_000_f2f3f7e29f44_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f2f3f7e29f44_V.T_SkillRef_000_f2f3f7e29f44_V"
+    },
+    {
+      "source": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 203,
+      "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
+      "assetName": "T_SkillRef_000_f3a2c38b3f35_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_f3a2c38b3f35_V.T_SkillRef_000_f3a2c38b3f35_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",

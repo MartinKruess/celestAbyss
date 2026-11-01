@@ -6102,13 +6102,13 @@
       "sha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
       "sourceSha256": "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6",
       "position": 1,
-      "status": "selected",
-      "skillNumber": 143,
+      "status": "unassigned",
+      "skillNumber": null,
       "candidateSkillNumbers": [],
-      "classification": "selected",
-      "reviewDecision": "selected",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
       "skillName": "Immunität",
-      "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+      "assignmentReason": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten."
     },
     {
       "reviewNumber": 204,
@@ -6157,6 +6157,38 @@
       "reviewDecision": "selected",
       "skillName": "Gefrierbrand",
       "assignmentReason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie."
+    },
+    {
+      "reviewNumber": 207,
+      "file": "143-immunitaet__bild-207.png",
+      "folder": "Skills/143-immunitaet",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/imunität.png",
+      "sha256": "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0",
+      "sourceSha256": "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0",
+      "position": 1,
+      "status": "unassigned",
+      "skillNumber": 143,
+      "candidateSkillNumbers": [],
+      "classification": "alternative",
+      "reviewDecision": "alternative",
+      "skillName": "Immunität",
+      "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
+    },
+    {
+      "reviewNumber": 208,
+      "file": "143-immunitaet__bild-208.png",
+      "folder": "Skills/143-immunitaet",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/imunität-II.png",
+      "sha256": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
+      "sourceSha256": "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 143,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Immunität",
+      "assignmentReason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten."
     }
   ],
   "reviewNotes": [

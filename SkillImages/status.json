@@ -2075,10 +2075,14 @@
       "previews": [
         [
           "Ausgewählt",
-          "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png"
+          "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png"
+        ],
+        [
+          "Vorlage / Alternative",
+          "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png"
         ]
       ],
-      "selectionNote": "Motiv später prüfen: Bild vermittelt Giftabwehr; gespeicherte Passive wehrt neue Flüche ab und gewährt Magieabwehr, keine bestätigte Giftimmunität."
+      "selectionNote": ""
     },
     {
       "number": 144,
