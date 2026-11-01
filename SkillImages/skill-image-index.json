@@ -1,6 +1,6 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T12:22:07.054209+00:00",
+  "checkedAt": "2026-11-01T12:24:55.159193+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
@@ -342,15 +342,13 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 175,
-        "path": "SkillImages/Skills/015-beben/015-beben__bild-175.png",
-        "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+        "reviewNumber": 102,
+        "path": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
+        "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben."
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [
-        "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
-      ],
+      "legacyDrafts": [],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },
@@ -798,13 +796,15 @@
       ],
       "status": "selected",
       "selectedImage": {
-        "reviewNumber": 102,
-        "path": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
-        "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038."
+        "reviewNumber": 175,
+        "path": "SkillImages/Skills/015-beben/015-beben__bild-175.png",
+        "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben."
       },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
-      "legacyDrafts": [],
+      "legacyDrafts": [
+        "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
+      ],
       "availabilityReview": "selected",
       "installationStatus": "installed"
     },

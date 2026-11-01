@@ -2,7 +2,7 @@
 
 Vorhandene ältere Bilder zählen zum Bestand. Diese Skillbilder später visuell aktualisieren; bis dahin bleibt ihre Zuordnung erhalten.
 
-- 015 – Beben
+- 038 – Erdbeben
 - 043 – Erweiterung der Sinne
 - 044 – Erweiterung des Geistes
 - 056 – Geladener Nebel

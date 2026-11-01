@@ -503,8 +503,8 @@
     {
       "reviewNumber": 102,
       "category": "selected",
-      "skillNumber": 38,
-      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038.",
+      "skillNumber": 15,
+      "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben.",
       "candidateSkillNumbers": []
     },
     {
@@ -954,8 +954,8 @@
     {
       "reviewNumber": 175,
       "category": "selected",
-      "skillNumber": 15,
-      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "skillNumber": 38,
+      "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben.",
       "candidateSkillNumbers": []
     },
     {

@@ -3261,14 +3261,14 @@
       "method": "Lossless source copy or panel crop with square padding; no resampling",
       "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
       "status": "selected",
-      "skillNumber": 38,
+      "skillNumber": 15,
       "originalCandidateFile": "Drei Elemente_ Meteore, Wind und Erdbeben__03.png",
       "classification": "selected",
       "reviewDecision": "selected",
-      "assignmentReason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisherige Erdbeben-Alternative 102 wird die Auswahl für Erdbeben 038.",
+      "assignmentReason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben.",
       "candidateSkillNumbers": [],
       "styleAssessment": "review-or-rework",
-      "skillName": "Erdbeben"
+      "skillName": "Beben"
     },
     {
       "reviewNumber": 103,
@@ -5658,12 +5658,12 @@
       "sourceSha256": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
       "position": 1,
       "status": "selected",
-      "skillNumber": 15,
+      "skillNumber": 38,
       "candidateSkillNumbers": [],
       "classification": "selected",
       "reviewDecision": "selected",
-      "skillName": "Beben",
-      "assignmentReason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren."
+      "skillName": "Erdbeben",
+      "assignmentReason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben."
     },
     {
       "reviewNumber": 176,

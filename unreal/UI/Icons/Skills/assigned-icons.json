@@ -75,11 +75,11 @@
     {
       "number": 15,
       "name": "Beben",
-      "reviewNumber": 175,
-      "source": "unreal/UI/Icons/Skills/SpellSet03/beben-015.png",
-      "sha256": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
-      "assetName": "T_Skill_015_Old",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_015_Old.T_Skill_015_Old"
+      "reviewNumber": 102,
+      "source": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
+      "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
+      "assetName": "T_Skill_015",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_015.T_Skill_015"
     },
     {
       "number": 16,
@@ -219,11 +219,11 @@
     {
       "number": 38,
       "name": "Erdbeben",
-      "reviewNumber": 102,
-      "source": "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png",
-      "sha256": "33ce88c2b46569667e2ad8534e51621437760a99d0687a6fd660b8fe3aed351d",
-      "assetName": "T_Skill_038",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_038.T_Skill_038"
+      "reviewNumber": 175,
+      "source": "unreal/UI/Icons/Skills/SpellSet03/beben-015.png",
+      "sha256": "de80b666f8c55df5719a3c74fccfd07183a25c9fac8920e5b3871209e920656b",
+      "assetName": "T_Skill_038_Old",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_038_Old.T_Skill_038_Old"
     },
     {
       "number": 39,

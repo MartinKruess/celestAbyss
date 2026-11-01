@@ -211,7 +211,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
+          "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png"
         ]
       ],
       "selectionNote": ""
@@ -561,7 +561,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "SkillImages/Unzugeordnet/038-erdbeben__bild-102.png"
+          "unreal/UI/Icons/Skills/SpellSet03/beben-015.png"
         ]
       ],
       "selectionNote": ""

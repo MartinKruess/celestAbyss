@@ -1,6 +1,6 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T12:22:07.054209+00:00
+Prüfung: 2026-11-01T12:24:55.159193+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
@@ -172,7 +172,7 @@ T_Skill_009 | Ätherregen
 T_Skill_011 | Aufgeladener Schlag
 T_Skill_013 | Ausbruch der Wut
 T_Skill_014 | Ausweichrolle
-T_Skill_015_Old | Beben | später überarbeiten
+T_Skill_015 | Beben
 T_Skill_016 | Wasserfesseln
 T_Skill_017 | Blutklinge
 T_Skill_018 | Bogenschießtraining
@@ -188,7 +188,7 @@ T_Skill_031 | Elektrisches Feld
 T_Skill_032 | Elementarenergie
 T_Skill_035 | Energieentladung
 T_Skill_036 | Energieschlag
-T_Skill_038 | Erdbeben
+T_Skill_038_Old | Erdbeben | später überarbeiten
 T_Skill_039 | Erdbrecher
 T_Skill_040 | Erlösendes Feld
 T_Skill_043_Old | Erweiterung der Sinne | später überarbeiten

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-01T12:22:07.054209+00:00",
+  "checkedAt": "2026-11-01T12:24:55.159193+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
   "mappedIcons": 123,
@@ -194,8 +194,8 @@
     },
     {
       "nr": 15,
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_015_Old.uasset",
-      "sha256": "54162c29da0c098d5bf9acb44e9d339c1f8eb83e425e2413e1b25f3563f967f8"
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_015.uasset",
+      "sha256": "0632a920011ca84178f37bb256aceae90bdada306a1599525b636351d2bc7aa6"
     },
     {
       "nr": 16,
@@ -274,8 +274,8 @@
     },
     {
       "nr": 38,
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_038.uasset",
-      "sha256": "0ae06c6ba7f64d5a246fd3be3dc1ebc24e1efc6f071588a9b0d6ae9fbbcecd45"
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_038_Old.uasset",
+      "sha256": "b693fa6b0d5e58128538552c090d9c1fbae9b9f5eae01bb989efed82f317b4bf"
     },
     {
       "nr": 39,
