@@ -577,6 +577,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_161.T_Skill_161"
     },
     {
+      "number": 166,
+      "name": "Alles im Fluss",
+      "reviewNumber": 166,
+      "source": "SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png",
+      "sha256": "766a7e6379078bf2ebcf9e9f7cebe94f7c202738a32ad64762f8e207dbb4048e",
+      "assetName": "T_Skill_166",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_166.T_Skill_166"
+    },
+    {
       "number": 171,
       "name": "Aktive Deckung",
       "reviewNumber": 126,
@@ -622,6 +631,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_188.T_Skill_188"
     },
     {
+      "number": 191,
+      "name": "Flinke Füße",
+      "reviewNumber": 164,
+      "source": "SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png",
+      "sha256": "5ca83450ca9d1323c4c2e6a1d273ac5a298c6d1830c259ed2411e7541ed7e898",
+      "assetName": "T_Skill_191",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_191.T_Skill_191"
+    },
+    {
       "number": 192,
       "name": "Macht des Felsens",
       "reviewNumber": 144,
@@ -647,6 +665,33 @@
       "sha256": "e8e3fcf051395eeceb0b05c8a09a9b3f9aeaffc65aa57ec2bbb1fa50a517fe2c",
       "assetName": "T_Skill_194",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_194.T_Skill_194"
+    },
+    {
+      "number": 195,
+      "name": "Lichtwaffe",
+      "reviewNumber": 165,
+      "source": "SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png",
+      "sha256": "4dfc177b82d35517490a99b15211d0eda7dea575414e1e16764f5af93635f223",
+      "assetName": "T_Skill_195",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_195.T_Skill_195"
+    },
+    {
+      "number": 196,
+      "name": "Strahlende Rüstung",
+      "reviewNumber": 167,
+      "source": "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png",
+      "sha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "assetName": "T_Skill_196",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_196.T_Skill_196"
+    },
+    {
+      "number": 197,
+      "name": "Aurora-Segen",
+      "reviewNumber": 168,
+      "source": "SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png",
+      "sha256": "700977de9086a9fe079dcf7197f033aaf61e5cb3885eccc9503bd4190a7f9260",
+      "assetName": "T_Skill_197",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_197.T_Skill_197"
     },
     {
       "number": 203,

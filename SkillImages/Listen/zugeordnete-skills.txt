@@ -1,9 +1,9 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:31:52.743261+00:00
+Prüfung: 2026-11-01T09:42:54.061833+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 166.
-Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 95. Fehlend: 161.
+Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
 Skillnr | Skill | Bildnr | Datei
@@ -71,14 +71,19 @@ Skillnr | Skill | Bildnr | Datei
 146 | List des Schurken | 148 | SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png
 157 | Pfeil der Vorfahren | 125 | SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png
 161 | Energie der Wut | 160 | SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png
+166 | Alles im Fluss | 166 | SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png
 171 | Aktive Deckung | 126 | SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png
 183 | Gute Reflexe | 141 | SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png
 184 | Hinterhältiger Pfeil | 142 | SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png
 187 | Hartes Training | 149 | SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png
 188 | Dunkler Schleier | 113 | SkillImages/Skills/188-dunkler-schleier/188-dunkler-schleier__bild-113.png
+191 | Flinke Füße | 164 | SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png
 192 | Macht des Felsens | 144 | SkillImages/Skills/192-macht-des-felsens/192-macht-des-felsens__bild-144.png
 193 | Macht des Wassers | 147 | SkillImages/Skills/193-macht-des-wassers/193-macht-des-wassers__bild-147.png
 194 | Herr der Elemente | 015 | SkillImages/Skills/194-herr-der-elemente/194-herr-der-elemente__bild-015.png
+195 | Lichtwaffe | 165 | SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png
+196 | Strahlende Rüstung | 167 | SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png
+197 | Aurora-Segen | 168 | SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png
 203 | Kanalisierung | 132 | SkillImages/Skills/203-kanalisierung/203-kanalisierung__bild-132.png
 212 | Himmelsbrecher | 159 | SkillImages/Skills/212-himmelsbrecher/212-himmelsbrecher__bild-159.png
 224 | Macht des Feuers | 146 | SkillImages/Skills/224-macht-des-feuers/224-macht-des-feuers__bild-146.png

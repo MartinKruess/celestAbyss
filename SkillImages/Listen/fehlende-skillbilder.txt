@@ -1,9 +1,9 @@
 SKILLBILD ABDECKUNG
 
-Prüfung: 2026-11-01T09:31:52.743261+00:00
+Prüfung: 2026-11-01T09:42:54.061833+00:00
 Gesamter Katalog: 256 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
-Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 166.
-Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 95. Fehlend: 161.
+Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: tmp/skill-icons-installed-tests.log; Installationsnachweise und Asset-Hashes stimmen überein.
 Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
 
@@ -139,18 +139,13 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG: 74
 262 | Durchdringender Schuss | skill | kein zugeordneter Bildentwurf
 263 | Stoßgebet | skill | kein zugeordneter Bildentwurf
 
-BUFFS: 11
+BUFFS: 6
 
 075 | Verstärkung des Körpers | buff | kein zugeordneter Bildentwurf
-107 | Stählerne Rüstung | buff | kein zugeordneter Bildentwurf
+107 | Stählerne Rüstung | buff | ungeklärte Kandidaten: 167
 147 | Erweckung der Leidenschaft | buff | kein zugeordneter Bildentwurf
 150 | Macht des Begleiters | buff | kein zugeordneter Bildentwurf
-166 | Alles im Fluss | buff | kein zugeordneter Bildentwurf
 179 | Dunkle Macht | buff | kein zugeordneter Bildentwurf
-191 | Flinke Füße | buff | ungeklärte Kandidaten: 11
-195 | Lichtwaffe | buff | kein zugeordneter Bildentwurf
-196 | Strahlende Rüstung | buff | kein zugeordneter Bildentwurf
-197 | Aurora-Segen | buff | kein zugeordneter Bildentwurf
 223 | Geschwindigkeit der Dox | buff | ungeklärte Kandidaten: 30
 
 SELBSTBUFFS: 31

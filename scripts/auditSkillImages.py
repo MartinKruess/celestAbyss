@@ -84,7 +84,7 @@ def main():
                    imageCounts=dict(Counter(d['category'] for d in decisions)), unrealMappedSkills=len(mapping), gameImported=True,
                    legacyDraftSkillCount=sum(bool(s['legacyDrafts']) for s in index), categories=counts)
     stamp = datetime.now(timezone.utc).isoformat()
-    inspection = 'Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.'
+    inspection = 'Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.'
     write(IMAGES / 'skill-image-index.json', dict(scope=old_index['scope'], checkedAt=stamp, inspection=inspection, summary=summary, skills=index))
     tracked = {(IMAGES / r.get('folder', 'Unzugeordnet') / r['file']).resolve() for r in records.values()}
     extra = [p.relative_to(ROOT).as_posix() for p in sorted(IMAGES.rglob('*.png')) if p.resolve() not in tracked]
@@ -99,7 +99,7 @@ def main():
     reports = IMAGES / 'Listen'
     intro = ['SKILLBILD ABDECKUNG', '', f'Prüfung: {stamp}', f'Gesamter Katalog: {len(index)} eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.',
              f'Fest ausgewählt und im Spielprojekt dateiseitig geprüft: {len(selected_ids)}. Fehlend: {len(index)-len(selected_ids)}.',
-             'Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.',
+             'Dateiprüfung ohne Sichtprüfung. Separater nativer Prüfnachweis: '+installation.get('nativeTestLog', 'unreal-installation.json')+'; Installationsnachweise und Asset-Hashes stimmen überein.',
              'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | BELEGT | FEHLEND']
     intro += [f'{c["category"]} | {c["total"]} | {c["selected"]} | {c["missing"]}' for c in counts]
     intro += ['', 'BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):', str(summary['imageCounts']),

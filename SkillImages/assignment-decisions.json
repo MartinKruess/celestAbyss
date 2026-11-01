@@ -898,6 +898,43 @@
       "category": "selected",
       "skillNumber": 96,
       "reason": "User identified and approved Schmetterschlag: twin axes impact the ground with radiating cracks."
+    },
+    {
+      "reviewNumber": 164,
+      "category": "selected",
+      "skillNumber": 191,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 165,
+      "category": "selected",
+      "skillNumber": 195,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 166,
+      "category": "selected",
+      "skillNumber": 166,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 167,
+      "category": "selected",
+      "skillNumber": 196,
+      "candidateSkillNumbers": [
+        107
+      ],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt. Zusätzliche Verwendung für Stählerne Rüstung 107 vorgeschlagen, noch nicht endgültig bestätigt."
+    },
+    {
+      "reviewNumber": 168,
+      "category": "selected",
+      "skillNumber": 197,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
     }
   ]
 }

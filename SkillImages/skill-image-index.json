@@ -1,21 +1,21 @@
 {
   "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
-  "checkedAt": "2026-11-01T09:31:52.743261+00:00",
-  "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.",
+  "checkedAt": "2026-11-01T09:42:54.061833+00:00",
+  "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 90,
-    "missingSelectedImage": 166,
-    "coveragePercent": 35.16,
+    "selectedSkills": 95,
+    "missingSelectedImage": 161,
+    "coveragePercent": 37.11,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
-      "selected": 90,
+      "selected": 95,
       "alternative": 15,
       "unassigned": 22,
       "rework": 5,
       "provisional": 1
     },
-    "unrealMappedSkills": 90,
+    "unrealMappedSkills": 95,
     "gameImported": true,
     "legacyDraftSkillCount": 42,
     "categories": [
@@ -34,8 +34,8 @@
       {
         "category": "Buffs",
         "total": 15,
-        "selected": 4,
-        "missing": 11
+        "selected": 9,
+        "missing": 6
       },
       {
         "category": "Selbstbuffs",
@@ -1971,7 +1971,9 @@
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
-      "uncertainCandidateNumbers": [],
+      "uncertainCandidateNumbers": [
+        167
+      ],
       "legacyDrafts": []
     },
     {
@@ -3091,8 +3093,12 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 166,
+        "path": "SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []
@@ -3440,8 +3446,12 @@
         "Summoner",
         "Soulseeker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 164,
+        "path": "SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         11
@@ -3511,8 +3521,12 @@
       "name": "Lichtwaffe",
       "type": "buff",
       "classes": [],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 165,
+        "path": "SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []
@@ -3522,8 +3536,12 @@
       "name": "Strahlende Rüstung",
       "type": "buff",
       "classes": [],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 167,
+        "path": "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt. Zusätzliche Verwendung für Stählerne Rüstung 107 vorgeschlagen, noch nicht endgültig bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []
@@ -3536,8 +3554,12 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 168,
+        "path": "SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png",
+        "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": []

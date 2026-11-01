@@ -5322,12 +5322,179 @@
       "candidateSkillNumbers": [],
       "skillName": "Schmetterschlag",
       "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 164,
+      "file": "191-flinke-fuesse__bild-164.png",
+      "folder": "Skills/191-flinke-fuesse",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Flinke füße.png",
+      "sha256": "5ca83450ca9d1323c4c2e6a1d273ac5a298c6d1830c259ed2411e7541ed7e898",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 191,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt.",
+      "reviewDecision": "selected",
+      "position": 1,
+      "sourceSha256": "5ca83450ca9d1323c4c2e6a1d273ac5a298c6d1830c259ed2411e7541ed7e898",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "originalCandidateFile": "confirmed-191.png",
+      "skillName": "Flinke Füße",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 165,
+      "file": "195-lichtwaffe__bild-165.png",
+      "folder": "Skills/195-lichtwaffe",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\Lichtwaffe.png",
+      "sha256": "4dfc177b82d35517490a99b15211d0eda7dea575414e1e16764f5af93635f223",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 195,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt.",
+      "reviewDecision": "selected",
+      "position": 1,
+      "sourceSha256": "4dfc177b82d35517490a99b15211d0eda7dea575414e1e16764f5af93635f223",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "originalCandidateFile": "confirmed-195.png",
+      "skillName": "Lichtwaffe",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 166,
+      "file": "166-alles-im-fluss__bild-166.png",
+      "folder": "Skills/166-alles-im-fluss",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\alles im fluss.png",
+      "sha256": "766a7e6379078bf2ebcf9e9f7cebe94f7c202738a32ad64762f8e207dbb4048e",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 166,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt.",
+      "reviewDecision": "selected",
+      "position": 1,
+      "sourceSha256": "766a7e6379078bf2ebcf9e9f7cebe94f7c202738a32ad64762f8e207dbb4048e",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "originalCandidateFile": "confirmed-166.png",
+      "skillName": "Alles im Fluss",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 167,
+      "file": "196-strahlende-ruestung__bild-167.png",
+      "folder": "Skills/196-strahlende-ruestung",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\strahlende rüstung.png",
+      "sha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 196,
+      "candidateSkillNumbers": [
+        107
+      ],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt. Zusätzliche Verwendung für Stählerne Rüstung 107 vorgeschlagen, noch nicht endgültig bestätigt.",
+      "reviewDecision": "selected",
+      "position": 1,
+      "sourceSha256": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "originalCandidateFile": "confirmed-196.png",
+      "skillName": "Strahlende Rüstung",
+      "styleAssessment": "accepted"
+    },
+    {
+      "reviewNumber": 168,
+      "file": "197-aurora-segen__bild-168.png",
+      "folder": "Skills/197-aurora-segen",
+      "source": "C:\\Users\\Nitram-PC\\Downloads\\skills\\new\\auroras segen2.png",
+      "sha256": "700977de9086a9fe079dcf7197f033aaf61e5cb3885eccc9503bd4190a7f9260",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "selected",
+      "classification": "selected",
+      "skillNumber": 197,
+      "candidateSkillNumbers": [],
+      "assignmentReason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt.",
+      "reviewDecision": "selected",
+      "position": 1,
+      "sourceSha256": "700977de9086a9fe079dcf7197f033aaf61e5cb3885eccc9503bd4190a7f9260",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "method": "User-confirmed original copied unchanged",
+      "originalCandidateFile": "confirmed-197.png",
+      "skillName": "Aurora-Segen",
+      "styleAssessment": "accepted"
     }
   ],
   "reviewNotes": [
     "User wants both images from the shield comparison retained for a future cleaner generated version. Spoken numbers 58/62 do not match the described pair; likely 52/58. None of 52,58,62 deleted."
   ],
-  "selectionStage": "Current style selections, named rework references, and unresolved candidates; not imported into the game.",
+  "selectionStage": "95 confirmed selections installed and natively validated; references and unresolved candidates remain separate.",
   "stylePreference": "User prefers restrained, natural scenes. Effect magnitude should fit the action: small wound healing should look like closing a wound, not a grand spell. Avoid staged leaves and excessive glow.",
   "defenseBreakerVisualDirection": "Brecher der Deckung (19): physical defense being breached, e.g. opponent shield or guard. Brecher des Geistes (55): magical defense or magic shield breaking. No rock wall. These are icon concepts, not new gameplay mechanics.",
   "pendingDesignDiscussion": "User wants to discuss merging Beschwören and Zurückrufen later. Keep skills 136/137 unchanged; combined image 131 is a concept, not an implemented merge."
