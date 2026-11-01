@@ -1,10 +1,12 @@
 {
   "scope": "Reviewed new-style sources only. Legacy drafts are not counted as selected.",
+  "checkedAt": "2026-11-01T09:25:44.830063+00:00",
+  "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.",
   "summary": {
     "totalSkills": 261,
     "selectedSkills": 90,
-    "coveragePercent": 34.48,
     "missingSelectedImage": 171,
+    "coveragePercent": 34.48,
     "skillsWithOnlyReworkReferences": 4,
     "imageCounts": {
       "selected": 90,
@@ -13,9 +15,35 @@
       "rework": 5,
       "provisional": 1
     },
+    "unrealMappedSkills": 90,
+    "gameImported": true,
     "legacyDraftSkillCount": 42,
-    "unrealMappedSkills": 85,
-    "gameImported": false
+    "categories": [
+      {
+        "category": "Passive",
+        "total": 70,
+        "selected": 20,
+        "missing": 50
+      },
+      {
+        "category": "Aktive inklusive Heals und Bewegung",
+        "total": 133,
+        "selected": 56,
+        "missing": 77
+      },
+      {
+        "category": "Buffs",
+        "total": 15,
+        "selected": 4,
+        "missing": 11
+      },
+      {
+        "category": "Selbstbuffs",
+        "total": 43,
+        "selected": 10,
+        "missing": 33
+      }
+    ]
   },
   "skills": [
     {

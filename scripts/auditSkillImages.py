@@ -1,0 +1,138 @@
+"""Reconcile the entire catalog, reviewed sources and installed Unreal files, read-only.
+
+Only generated audit reports are written; image decisions and assets are unchanged.
+"""
+import hashlib
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGES = ROOT / 'SkillImages'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest().lower()
+
+
+def write(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def main():
+    catalog = read(ROOT / 'data/skills.json')
+    old_index = read(IMAGES / 'skill-image-index.json')
+    decisions = read(IMAGES / 'assignment-decisions.json')['decisions']
+    inventory = read(IMAGES / 'Unzugeordnet/inventory.json')['images']
+    installation = read(IMAGES / 'unreal-installation.json')
+    project = Path(installation['projectRoot'])
+    records = {r['reviewNumber']: r for r in inventory if r['status'] != 'deleted'}
+    assert len({s['nr'] for s in catalog}) == len(catalog)
+    assert len({d['reviewNumber'] for d in decisions}) == len(decisions)
+    assert set(records) == {d['reviewNumber'] for d in decisions}
+    assert {d['skillNumber'] for d in decisions if d.get('skillNumber') is not None} <= {s['nr'] for s in catalog}
+    for r in records.values():
+        assert sha(IMAGES / r.get('folder', 'Unzugeordnet') / r['file']) == r['sha256'].lower()
+    mapping_rel = Path('Plugins/CelestFrontendApi/Source/CelestFrontendApi/Private/CelestAssignedSkillIcons.inl')
+    mapping_file = project / mapping_rel
+    mapping = {int(n): p for n, p in re.findall(r'case (\d+): return TEXT\("([^"]+)"\);', mapping_file.read_text())}
+    repo_mapping = ROOT / 'unreal' / mapping_rel
+    assert mapping_file.read_bytes() == repo_mapping.read_bytes(), 'Installed mapping differs from repository'
+    assets = {int(p.stem.removeprefix('T_Skill_')): p for p in (project / 'Content/UI/Icons/Skills/Assigned').glob('T_Skill_*.uasset')}
+    selected = [d for d in decisions if d['category'] == 'selected']
+    selected_ids = {d['skillNumber'] for d in selected}
+    assert len(selected_ids) == len(selected)
+    assert set(mapping) == selected_ids == set(assets), 'Selected/mapped/installed skill sets differ'
+    manifest = {e['number']: e for e in installation['icons']}
+    source_exports = {e['number']: e for e in read(ROOT / 'unreal/UI/Icons/Skills/assigned-icons.json')['icons']}
+    asset_hashes = {Path(e['path']).name: e['sha256'].lower() for e in installation['files']}
+    for d in selected:
+        nr = d['skillNumber']
+        r = records[d['reviewNumber']]
+        assert manifest[nr]['sha256'].lower() == r['sha256'].lower() == source_exports[nr]['sha256'].lower()
+        assert mapping[nr] == source_exports[nr]['assetPath']
+        assert sha(assets[nr]) == asset_hashes[assets[nr].name], f'Installed asset changed: {nr}'
+    previous = {s['nr']: s for s in old_index['skills']}
+    index = []
+    for s in sorted(catalog, key=lambda x: x['nr']):
+        nr = s['nr']
+        assigned = [d for d in decisions if d.get('skillNumber') == nr]
+        def link(d):
+            r = records[d['reviewNumber']]
+            return dict(reviewNumber=d['reviewNumber'], path=(Path('SkillImages') / r.get('folder', 'Unzugeordnet') / r['file']).as_posix(), reason=d['reason'])
+        chosen = [d for d in assigned if d['category'] == 'selected']
+        drafts = [d for d in assigned if d['category'] in ('provisional', 'rework', 'alternative')]
+        index.append(dict(nr=nr, name=s['skillName_de'], type=s['type'], classes=s.get('charClass', []),
+                          status='selected' if chosen else 'rework-reference' if drafts else 'missing',
+                          selectedImage=link(chosen[0]) if chosen else None, draftImages=[link(d) for d in drafts],
+                          uncertainCandidateNumbers=[d['reviewNumber'] for d in decisions if nr in d.get('candidateSkillNumbers', [])],
+                          legacyDrafts=previous.get(nr, {}).get('legacyDrafts', [])))
+    groups = [('Passive', ['passive']), ('Aktive inklusive Heals und Bewegung', ['skill', 'movement']), ('Buffs', ['buff']), ('Selbstbuffs', ['selfBuff'])]
+    counts = []
+    for label, types in groups:
+        subset = [s for s in index if s['type'] in types]
+        covered = sum(s['selectedImage'] is not None for s in subset)
+        counts.append(dict(category=label, total=len(subset), selected=covered, missing=len(subset)-covered))
+    summary = dict(totalSkills=len(index), selectedSkills=len(selected_ids), missingSelectedImage=len(index)-len(selected_ids),
+                   coveragePercent=round(100*len(selected_ids)/len(index), 2), skillsWithOnlyReworkReferences=sum(s['status']=='rework-reference' for s in index),
+                   imageCounts=dict(Counter(d['category'] for d in decisions)), unrealMappedSkills=len(mapping), gameImported=True,
+                   legacyDraftSkillCount=sum(bool(s['legacyDrafts']) for s in index), categories=counts)
+    stamp = datetime.now(timezone.utc).isoformat()
+    inspection = 'Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.'
+    write(IMAGES / 'skill-image-index.json', dict(scope=old_index['scope'], checkedAt=stamp, inspection=inspection, summary=summary, skills=index))
+    tracked = {(IMAGES / r.get('folder', 'Unzugeordnet') / r['file']).resolve() for r in records.values()}
+    extra = [p.relative_to(ROOT).as_posix() for p in sorted(IMAGES.rglob('*.png')) if p.resolve() not in tracked]
+    reviewed_hashes = {r['sha256'].lower() for r in inventory}
+    source_only = [p for p in extra if sha(ROOT / p) not in reviewed_hashes]
+    write(IMAGES / 'unreal-image-audit.json', dict(checkedAt=stamp, projectRoot=str(project), mappingFile=str(mapping_file), mappedIcons=len(mapping),
+          existingMappedAssets=len(assets), inspection=inspection, selectedSourceHashesMatch=True, installedAssetHashesMatch=True,
+          nativeValidation=installation['nativeValidation'], nativeValidationScope='Existing installation evidence; not rerun in this audit',
+          categories=counts, pngFilesOutsideReviewedPool=extra, duplicatesOfInventory=len(extra)-len(source_only),
+          sourceSheetsAndOverviewWithoutIndividualDecision=source_only,
+          assets=[dict(nr=n, path=str(p), sha256=sha(p)) for n,p in sorted(assets.items())]))
+    reports = IMAGES / 'Listen'
+    intro = ['SKILLBILD ABDECKUNG', '', f'Prüfung: {stamp}', f'Gesamter Katalog: {len(index)} eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.',
+             f'Fest ausgewählt und im Spielprojekt dateiseitig geprüft: {len(selected_ids)}. Fehlend: {len(index)-len(selected_ids)}.',
+             'Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.',
+             'Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.', '', 'KATEGORIE | GESAMT | BELEGT | FEHLEND']
+    intro += [f'{c["category"]} | {c["total"]} | {c["selected"]} | {c["missing"]}' for c in counts]
+    intro += ['', 'BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):', str(summary['imageCounts']),
+              '4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.',
+              '15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.',
+              f'{len(extra)} weitere PNG-Dateien außerhalb des bewerteten Pools: {len(extra)-len(source_only)} identische Inventarkopien, {len(source_only)} Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.']
+    (reports / 'abdeckung.txt').write_text('\n'.join(intro)+'\n', encoding='utf-8')
+    missing = intro[:8] + ['', 'FEHLENDE BILDER NACH KATEGORIE']
+    for label, types in groups:
+        subset = [s for s in index if s['type'] in types and not s['selectedImage']]
+        missing += ['', f'{label.upper()}: {len(subset)}', '']
+        for s in subset:
+            details = []
+            if s['draftImages']: details.append('Vorlagen/vorläufig: '+', '.join(str(d['reviewNumber']) for d in s['draftImages']))
+            if s['uncertainCandidateNumbers']: details.append('ungeklärte Kandidaten: '+', '.join(map(str, s['uncertainCandidateNumbers'])))
+            if s['legacyDrafts']: details.append('alter SpellSet-Entwurf vorhanden; nicht freigegeben')
+            missing.append(f'{s["nr"]:03d} | {s["name"]} | {s["type"]} | '+('; '.join(details) or 'kein zugeordneter Bildentwurf'))
+    (reports / 'fehlende-skillbilder.txt').write_text('\n'.join(missing)+'\n', encoding='utf-8')
+    assigned = intro[:7] + ['', 'Skillnr | Skill | Bildnr | Datei']
+    assigned += [f'{s["nr"]:03d} | {s["name"]} | {s["selectedImage"]["reviewNumber"]:03d} | {s["selectedImage"]["path"]}' for s in index if s['selectedImage']]
+    (reports / 'zugeordnete-skills.txt').write_text('\n'.join(assigned)+'\n', encoding='utf-8')
+    names = {s['nr']: s['skillName_de'] for s in catalog}
+    pending = ['OFFENE BILDER UND VORLAGEN', '', f'Prüfung: {stamp}', 'Bildzahlen und Skillzahlen getrennt; keine neue Freigabe abgeleitet.']
+    for category, label in [('provisional','VORLÄUFIG ZUGEORDNET'), ('rework','STILPRÜFUNG/ÜBERARBEITUNG'), ('alternative','ALTERNATIVEN'), ('unassigned','ZUORDNUNG OFFEN')]:
+        subset = [d for d in decisions if d['category']==category]
+        pending += ['', f'{label}: {len(subset)} Bilder', '']
+        for d in subset:
+            ids = [d['skillNumber']] if d.get('skillNumber') else d.get('candidateSkillNumbers', [])
+            pending += [f'{d["reviewNumber"]:03d} | '+(' / '.join(f'{n:03d} {names[n]}' for n in ids) or 'kein Spieler-Skill festgelegt'), '    '+d['reason']]
+    (reports / 'offene-bilder-und-vorlagen.txt').write_text('\n'.join(pending)+'\n', encoding='utf-8')
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(f'PNG outside reviewed pool: {len(extra)}')
+
+
+if __name__ == '__main__':
+    main()

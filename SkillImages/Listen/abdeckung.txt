@@ -1,18 +1,19 @@
 SKILLBILD ABDECKUNG
 
-Katalog: 261 Skills
-Fest ausgewählt: 90 (34.48 %)
-Ohne ausgewähltes Bild: 171
-Davon mit benannter neuer Vorlage: 4
+Prüfung: 2026-11-01T09:25:44.830063+00:00
+Gesamter Katalog: 261 eindeutige Skillnummern, klassenübergreifend nur einmal gezählt.
+Fest ausgewählt und im Spielprojekt dateiseitig geprüft: 90. Fehlend: 171.
+Keine neue Sichtprüfung oder nativer Testlauf. Vorhandene Installationsnachweise und Asset-Hashes stimmen überein.
+Aktive enthalten Heals und alle 3 Bewegungsskills. Keine Überschneidung mit Buffs/Selbstbuffs.
 
-Bilder: 90 ausgewählt, 1 vorläufig zugeordnet, 5 zur Stilprüfung/Überarbeitung, 15 Alternativen, 22 ungeklärt.
-Pro Skill wird höchstens ein ausgewähltes Bild gezählt. Unsichere Kandidaten, Alternativen, alte Entwürfe und Bossreserven erhöhen die Abdeckung nicht.
+KATEGORIE | GESAMT | BELEGT | FEHLEND
+Passive | 70 | 20 | 50
+Aktive inklusive Heals und Bewegung | 133 | 56 | 77
+Buffs | 15 | 4 | 11
+Selbstbuffs | 43 | 10 | 33
 
-TYP | GESAMT | BELEGT | FEHLEND
-skill | 130 | 54 | 76
-selfBuff | 43 | 10 | 33
-buff | 15 | 4 | 11
-passive | 70 | 20 | 50
-movement | 3 | 2 | 1
-
-85 ausgewählte Icons im eigentlichen Unreal-Projekt installiert und nativ geladen. Skill Tree und Aktionsleiste verwenden dieselbe Zuordnung nach Skillnummer. Noch kein sichtbarer PIE-Durchgang.
+BILDPOOL (Bildzahlen, keine zusätzlichen abgedeckten Skills):
+{'selected': 90, 'alternative': 15, 'unassigned': 22, 'rework': 5, 'provisional': 1}
+4 fehlende Skills haben benannte Vorlagen/vorläufige Zuordnung; weitere Kandidaten sind nicht freigegeben.
+15 Alternativen und eine Feuerball-Überarbeitung betreffen bereits belegte Skills.
+93 weitere PNG-Dateien außerhalb des bewerteten Pools: 75 identische Inventarkopien, 18 Quellen/Sammelbilder/Übersicht ohne eigene Einzelbildentscheidung (im JSON aufgeführt). Nicht als Freigaben gezählt.

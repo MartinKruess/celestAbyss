@@ -1,497 +1,606 @@
 {
+  "checkedAt": "2026-11-01T09:25:44.830063+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
   "mappedIcons": 90,
   "existingMappedAssets": 90,
-  "inspection": "Read-only inspection of installed project files and runtime C++ mapping; no live editor rendering performed.",
-  "requestedSkills": [
+  "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified; no new live editor rendering or native test run.",
+  "selectedSourceHashesMatch": true,
+  "installedAssetHashesMatch": true,
+  "nativeValidation": "passed",
+  "nativeValidationScope": "Existing installation evidence; not rerun in this audit",
+  "categories": [
     {
-      "nr": 34,
-      "mapped": false,
-      "namedAssetExists": false
+      "category": "Passive",
+      "total": 70,
+      "selected": 20,
+      "missing": 50
     },
     {
-      "nr": 158,
-      "mapped": false,
-      "namedAssetExists": false
+      "category": "Aktive inklusive Heals und Bewegung",
+      "total": 133,
+      "selected": 56,
+      "missing": 77
     },
     {
-      "nr": 166,
-      "mapped": false,
-      "namedAssetExists": false
+      "category": "Buffs",
+      "total": 15,
+      "selected": 4,
+      "missing": 11
     },
     {
-      "nr": 191,
-      "mapped": false,
-      "namedAssetExists": false
-    },
-    {
-      "nr": 195,
-      "mapped": false,
-      "namedAssetExists": false
-    },
-    {
-      "nr": 196,
-      "mapped": false,
-      "namedAssetExists": false
-    },
-    {
-      "nr": 197,
-      "mapped": false,
-      "namedAssetExists": false
+      "category": "Selbstbuffs",
+      "total": 43,
+      "selected": 10,
+      "missing": 33
     }
   ],
-  "runtimeFallback": "T_SkillPhysical for odd skill numbers; T_SkillMagical for even skill numbers",
+  "pngFilesOutsideReviewedPool": [
+    "SkillImages/Quellen/Aetherregen zwischen Schatten und Licht.png",
+    "SkillImages/Quellen/aktive deckung.png",
+    "SkillImages/Quellen/Astrale Meditation mit leuchtendem Geist.png",
+    "SkillImages/Quellen/attentäter.png",
+    "SkillImages/Quellen/Barbarischer Axehieb mit glühenden Erdspalten.png",
+    "SkillImages/Quellen/beben-ätherregen.png",
+    "SkillImages/Quellen/Berserker im roten Energiewirbel.png",
+    "SkillImages/Quellen/Berserker im roten Wirbelsturm.png",
+    "SkillImages/Quellen/Blitzpfeil über den Ruinen.png",
+    "SkillImages/Quellen/Blutfeuer des Berserkers.png",
+    "SkillImages/Quellen/blutigerschnitt.png",
+    "SkillImages/Quellen/Blutroter Krieger im letzten Gefecht.png",
+    "SkillImages/Quellen/Celest_Abyss_011_Aufgeladener_Schlag.png",
+    "SkillImages/Quellen/Celest_Abyss_025_Doppelsprung.png",
+    "SkillImages/Quellen/Celest_Abyss_052_Glueck_des_Narrens.png",
+    "SkillImages/Quellen/Celest_Abyss_063_Kettenschuss.png",
+    "SkillImages/Quellen/Celest_Abyss_091_Schattenfalle.png",
+    "SkillImages/Quellen/Celest_Abyss_125_Windfesseln.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_25-1.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_25-2.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_26-3.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_28-5.png",
+    "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_30-6.png",
+    "SkillImages/Quellen/ChatGPT-Bild 29. Okt. 2026, 17_28_41.png",
+    "SkillImages/Quellen/Doppelschuss.png",
+    "SkillImages/Quellen/Dornige Rosen im magischen Zwielicht.png",
+    "SkillImages/Quellen/Dramatischer Kunai-Treffer im Dunkeln.png",
+    "SkillImages/Quellen/Drei Elemente_ Meteore, Wind und Erdbeben.png",
+    "SkillImages/Quellen/Dreifacher Pfeilhagel im Burgruinengefecht.png",
+    "SkillImages/Quellen/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
+    "SkillImages/Quellen/Dunkle Magie im Ruinenkampf.png",
+    "SkillImages/Quellen/Ehrfurcht vor dem Waldgeist.png",
+    "SkillImages/Quellen/Eislanze.png",
+    "SkillImages/Quellen/elektrischesfeld.png",
+    "SkillImages/Quellen/Elementare Waffen-Ikonen im Fantasy-Stil.png",
+    "SkillImages/Quellen/Elementarmeister des vierfachen Zaubers.png",
+    "SkillImages/Quellen/Epischer Schwertstreich im Dunkeln-1.png",
+    "SkillImages/Quellen/erdbrecher.png",
+    "SkillImages/Quellen/ersatz.png",
+    "SkillImages/Quellen/felszähne.png",
+    "SkillImages/Quellen/gezielterblitz.png",
+    "SkillImages/Quellen/Goldene Heilung im Zauberwald.png",
+    "SkillImages/Quellen/Goldener Segen im Ruinenlicht.png",
+    "SkillImages/Quellen/hartes training.png",
+    "SkillImages/Quellen/Höllenbestie und dunkler Magier bei Blutmond.png",
+    "SkillImages/Quellen/Krieger der fünf Kampfstile.png",
+    "SkillImages/Quellen/Krieger rotiert.png",
+    "SkillImages/Quellen/Legendärer Schwerthieb.png",
+    "SkillImages/Quellen/macht des felsens.png",
+    "SkillImages/Quellen/macht des feuers.png",
+    "SkillImages/Quellen/macht des geistes.png",
+    "SkillImages/Quellen/macht des wassers.png",
+    "SkillImages/Quellen/Magier über den schwebenden Ruinen.png",
+    "SkillImages/Quellen/Magische Heilung zwischen Mensch und Wolf.png",
+    "SkillImages/Quellen/Magischer Lichtvogel im Ruinenkampf.png",
+    "SkillImages/Quellen/Magischer Pfeil im Ruinenkampf.png",
+    "SkillImages/Quellen/Magischer Steinhagel in den Burgruinen.png",
+    "SkillImages/Quellen/mentalbrecher.png",
+    "SkillImages/Quellen/Meteoritensturm_neu.png",
+    "SkillImages/Quellen/Mystische Verbundenheit im Zauberwald.png",
+    "SkillImages/Quellen/Mystischer Magier im Energieportal.png",
+    "SkillImages/Quellen/Nekromantische Seelen im violetten Wirbel.png",
+    "SkillImages/Quellen/pfeil der urahnnen.png",
+    "SkillImages/Quellen/reflexe.png",
+    "SkillImages/Quellen/rüstungsbrecher.png",
+    "SkillImages/Quellen/Sanfte Heilmagie im Ruinenlicht.png",
+    "SkillImages/Quellen/Schattenhüter im violetten Nebel.png",
+    "SkillImages/Quellen/Schattenklinge im violetten Nebel.png",
+    "SkillImages/Quellen/Schattenläufer im roten Sturm.png",
+    "SkillImages/Quellen/Schattenrolle im Funkensturm.png",
+    "SkillImages/Quellen/Schattenstreich im Ruinennebel.png",
+    "SkillImages/Quellen/Schicksalswürfel im goldenen Wirbel.png",
+    "SkillImages/Quellen/Schwert- und Schildmeisterschaft.png",
+    "SkillImages/Quellen/set1.png",
+    "SkillImages/Quellen/set10.png",
+    "SkillImages/Quellen/set2.png",
+    "SkillImages/Quellen/set3.png",
+    "SkillImages/Quellen/set4.png",
+    "SkillImages/Quellen/set5-ersatz.png",
+    "SkillImages/Quellen/set5.png",
+    "SkillImages/Quellen/set6-ersatz.png",
+    "SkillImages/Quellen/set6.png",
+    "SkillImages/Quellen/set7.png",
+    "SkillImages/Quellen/set8.png",
+    "SkillImages/Quellen/set9.png",
+    "SkillImages/Quellen/Spektrale Wolfsbeschwörung – Eis und Gold.png",
+    "SkillImages/Quellen/verräter-schurke.png",
+    "SkillImages/Quellen/windfessel_neu.png",
+    "SkillImages/Quellen/Wolfsrudel im Schlachtensturm.png",
+    "SkillImages/Quellen/ätherregen-beben.png",
+    "SkillImages/Quellen/überschallschlag.png",
+    "SkillImages/quellen-uebersicht.png"
+  ],
+  "duplicatesOfInventory": 75,
+  "sourceSheetsAndOverviewWithoutIndividualDecision": [
+    "SkillImages/Quellen/Drei Elemente_ Meteore, Wind und Erdbeben.png",
+    "SkillImages/Quellen/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
+    "SkillImages/Quellen/Elementare Waffen-Ikonen im Fantasy-Stil.png",
+    "SkillImages/Quellen/ersatz.png",
+    "SkillImages/Quellen/Schwert- und Schildmeisterschaft.png",
+    "SkillImages/Quellen/set1.png",
+    "SkillImages/Quellen/set10.png",
+    "SkillImages/Quellen/set2.png",
+    "SkillImages/Quellen/set3.png",
+    "SkillImages/Quellen/set4.png",
+    "SkillImages/Quellen/set5-ersatz.png",
+    "SkillImages/Quellen/set5.png",
+    "SkillImages/Quellen/set6-ersatz.png",
+    "SkillImages/Quellen/set6.png",
+    "SkillImages/Quellen/set7.png",
+    "SkillImages/Quellen/set8.png",
+    "SkillImages/Quellen/set9.png",
+    "SkillImages/quellen-uebersicht.png"
+  ],
   "assets": [
     {
       "nr": 1,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_001.T_Skill_001",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_001.uasset",
+      "sha256": "51db916a8d57054156b50767c721e12435dc68936de4be673a9e20a86910fca8"
     },
     {
       "nr": 5,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_005.T_Skill_005",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_005.uasset",
+      "sha256": "5ca0e6dc96e651baae094f855c7aacc5a9020385cf79887e4556654aff8bc134"
     },
     {
       "nr": 7,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_007.T_Skill_007",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_007.uasset",
+      "sha256": "4f79296ac50289632083968f845cf349dd1ad6c77d864ac3127a1a4ac6aa01c8"
     },
     {
       "nr": 8,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_008.T_Skill_008",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_008.uasset",
+      "sha256": "7b39703b5d316a6bf1f9f4360be228b6882e24b998eec558f531fbd229af7f05"
     },
     {
       "nr": 9,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_009.T_Skill_009",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_009.uasset",
+      "sha256": "f9db7bcc13e5a7f4bc4a4f66c78f9d5e978aa2d5e1349e61b510d6c0a6ec0c58"
     },
     {
       "nr": 11,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_011.T_Skill_011",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_011.uasset",
+      "sha256": "e5a3b30fec5f20c3a579ea859881de183c433d290130d55f818715f1b9f3d99e"
     },
     {
       "nr": 13,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_013.T_Skill_013",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_013.uasset",
+      "sha256": "6a2974ad5e2f4591574cde547f684daada4e08a2acd6112770b1584971a944b3"
     },
     {
       "nr": 14,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_014.T_Skill_014",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_014.uasset",
+      "sha256": "855d67fa1156aa2262379aa9a8e568c928611078d8d7506fd35ba1192b448843"
     },
     {
       "nr": 16,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_016.T_Skill_016",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_016.uasset",
+      "sha256": "def8d8ca8cf6f1820f9ae92ddf3dfea8d5ba3ba136e2af4539f180ee7658b2cb"
     },
     {
       "nr": 17,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_017.T_Skill_017",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_017.uasset",
+      "sha256": "6beae7810bbb96b7a7477d39f28bdbeb63c3d72de7e73a8b49c5cba0d37f777b"
     },
     {
       "nr": 18,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_018.T_Skill_018",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_018.uasset",
+      "sha256": "6bf1f420e4714fdb1ab3ca358c169c34b753701567cde4ecab3c8c35f78aa5ea"
     },
     {
       "nr": 19,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_019.T_Skill_019",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_019.uasset",
+      "sha256": "0b586c3efb02fb57993063dd89996657870b14f617c4f07112c71149e792e936"
     },
     {
       "nr": 22,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_022.T_Skill_022",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_022.uasset",
+      "sha256": "ba417393f8885d5d67e3c579cbccccc436dc0ade668b276a527285037699dc04"
     },
     {
       "nr": 24,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_024.T_Skill_024",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_024.uasset",
+      "sha256": "a88e05779587a6e5a263a334af003e1d10f57f6122046705052d6d2562a8d2cf"
     },
     {
       "nr": 25,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_025.T_Skill_025",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_025.uasset",
+      "sha256": "9d18fc7becd4329736086948a4e52b8237acb6d0041092e6b20b3b66e5e95a02"
     },
     {
       "nr": 26,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_026.T_Skill_026",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_026.uasset",
+      "sha256": "82eb09b58b60b1f863a34f58169797da52688c8668f2f459f176bb19297c5ec9"
     },
     {
       "nr": 29,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_029.T_Skill_029",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_029.uasset",
+      "sha256": "a3234ad2c3c84492b6151ad2c405c4dfad300eb56447a3389c900eda3945ed30"
     },
     {
       "nr": 30,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_030.T_Skill_030",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_030.uasset",
+      "sha256": "ddbf773f655ac6a15f659d3cd302f00f213be3c7fc336786b68410fa489770c1"
     },
     {
       "nr": 31,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_031.T_Skill_031",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_031.uasset",
+      "sha256": "206e11381f26c46dc7dc0dd5e09595e28a5b2f59a2bad26917c8c85f5d08f23f"
     },
     {
       "nr": 32,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_032.T_Skill_032",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_032.uasset",
+      "sha256": "ed127780e037ebaec43015e75b7fa163dab0264480f294a1ade4a90a81074a69"
     },
     {
       "nr": 35,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_035.T_Skill_035",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_035.uasset",
+      "sha256": "ae61486f57fbb00cb6ec69596d29e1f924163fef14dccb3f79fe5bfa95067ae5"
     },
     {
       "nr": 36,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_036.T_Skill_036",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_036.uasset",
+      "sha256": "ceb4000a020927c731de42a91030a7b3e166d1521c076bc16f5726fa778b621b"
     },
     {
       "nr": 38,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_038.T_Skill_038",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_038.uasset",
+      "sha256": "d280281bbbb22dd3b42fc80915ab11b408276e616142b1519b096fb84e31cd19"
     },
     {
       "nr": 39,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_039.T_Skill_039",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_039.uasset",
+      "sha256": "3ef411e6812fcf6cd4614b9d85ec09e9a8d10acbf52e5a46d3a1f43207246d2d"
     },
     {
       "nr": 40,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_040.T_Skill_040",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_040.uasset",
+      "sha256": "5e42ceae82916614dab2cf2912188a681a0534114a127534cf54a8706bb90a00"
     },
     {
       "nr": 45,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_045.T_Skill_045",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_045.uasset",
+      "sha256": "42ae3153bfa17d99c7c2ce1dd441c018704b592095b1fa032ac592da0c024671"
     },
     {
       "nr": 47,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_047.T_Skill_047",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_047.uasset",
+      "sha256": "536c69a0bda4bfaa23cbc72bfcbe67e8df1adad6f3fee4444f0c02af6a35e610"
     },
     {
       "nr": 49,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_049.T_Skill_049",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_049.uasset",
+      "sha256": "33c999c5cb37b64c00a2c1dd6d34cc6129564e7e90f01b3daef6436963f127a5"
     },
     {
       "nr": 52,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_052.T_Skill_052",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_052.uasset",
+      "sha256": "a9bd2685dfd44d0ed69ded1d23e9fdbdd18d91d47ee89b16de29d2a2f8c8e7a5"
     },
     {
       "nr": 53,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_053.T_Skill_053",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_053.uasset",
+      "sha256": "5132e4a56d5bdf6d6f4774f1c99c80962e8f5d07cda94a74cb6230b8ac834b86"
     },
     {
       "nr": 55,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_055.T_Skill_055",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_055.uasset",
+      "sha256": "de68f1048f9ef8e2c88d046e3c21f030c1b0a20dc0f585ff3d804baa05409f30"
     },
     {
       "nr": 57,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_057.T_Skill_057",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_057.uasset",
+      "sha256": "1e3216552b5da660f17bd434f702b62bbfabde0a519f9bc103615d64cc594628"
     },
     {
       "nr": 58,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_058.T_Skill_058",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_058.uasset",
+      "sha256": "2286051effd37b26d31b8c6bc3de8db95eee8af25c04e3bc0dad7137fd00804f"
     },
     {
       "nr": 59,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_059.T_Skill_059",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_059.uasset",
+      "sha256": "549ee5e499d8ce97e2c24cf77cfddc5bce63edf7d5559fd17678263715623c03"
     },
     {
       "nr": 63,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_063.T_Skill_063",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_063.uasset",
+      "sha256": "914fad01c56526667527b1045471d2b3ca2080e736adbbd2d43134a5cffc288a"
     },
     {
       "nr": 64,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_064.T_Skill_064",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_064.uasset",
+      "sha256": "423efc6ec87d18b0b60b363af3d450d5ebc30a3ed447576c7fa09ec43b2236f6"
     },
     {
       "nr": 69,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_069.T_Skill_069",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_069.uasset",
+      "sha256": "0417c0135f36093f3b545982483fd9fbf9b93b9bd5fd6fc6aad3d26f5eb3aab1"
     },
     {
       "nr": 70,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_070.T_Skill_070",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_070.uasset",
+      "sha256": "6cab9cfee5769b848cb99397ebdee8182be3bc6d589fd83855b36a5d5669fdfa"
     },
     {
       "nr": 72,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_072.T_Skill_072",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_072.uasset",
+      "sha256": "73130366ab64ed070c8f34b64667194cf26170b0faaad2acb0000cc24be64f4e"
     },
     {
       "nr": 78,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_078.T_Skill_078",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_078.uasset",
+      "sha256": "a5ca71217cc1d7c6accc7fc916860438adaf009ce3d4bbcc66c52006188caf11"
     },
     {
       "nr": 79,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_079.T_Skill_079",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_079.uasset",
+      "sha256": "b0b235cae9abc01238dfa9af2d071ebac49c85407e0ba9a5ebdb546c1568294c"
     },
     {
       "nr": 80,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_080.uasset",
+      "sha256": "1f48f9229fd2d8c1cfd69c090d4fb36592d41ba9cebb6ab1993a58b6d168a357"
     },
     {
       "nr": 88,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_088.T_Skill_088",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_088.uasset",
+      "sha256": "a33b07fb647dbfd4eaa9a8f36434d708172c907c2c6935420c45ba7abd2d2d7a"
     },
     {
       "nr": 90,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_090.T_Skill_090",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_090.uasset",
+      "sha256": "59329649c653ebeb2a91dc687fe2f132732c7aaf9af1a7f5d359235803c1e6be"
     },
     {
       "nr": 91,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_091.T_Skill_091",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_091.uasset",
+      "sha256": "468d311b393635c65c8c205273902354882f736553818582b0038efe6233345b"
     },
     {
       "nr": 92,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_092.T_Skill_092",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_092.uasset",
+      "sha256": "beeb35e7f7f81329fdc2e7290a41b21f8dbb7c7f67a44db03ee3e5da70c6a179"
     },
     {
       "nr": 93,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_093.T_Skill_093",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_093.uasset",
+      "sha256": "ba3eda94413ccddce04b4763256b0b148a6441b6705cc7697f6d03e599994275"
     },
     {
       "nr": 94,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_094.T_Skill_094",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_094.uasset",
+      "sha256": "e7f0280e562e78b89c48dd8dc192f0d03f2f9df4707a9a20669d302e23c3c475"
     },
     {
       "nr": 96,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_096.T_Skill_096",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_096.uasset",
+      "sha256": "0a9e2e2985b6d4953a055cddc9fa128c34794a1cb3e40b32ec79e5bed30a0e59"
     },
     {
       "nr": 102,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_102.T_Skill_102",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_102.uasset",
+      "sha256": "e028177d69edbb7f16ceaa608746c99bd037c9f7fa0b43bacb9224b4620825be"
     },
     {
       "nr": 113,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_113.T_Skill_113",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_113.uasset",
+      "sha256": "352a07803cb92afc71a922d99862dc16892529b61a207e8a956ebbe05d558091"
     },
     {
       "nr": 114,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_114.T_Skill_114",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_114.uasset",
+      "sha256": "48d75f78f03ab8289f485494f35fda99fa158bd95e8565fdbd3b3f672c8c0a71"
     },
     {
       "nr": 115,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_115.T_Skill_115",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_115.uasset",
+      "sha256": "081c38b3ae6a6346a4e9c06f0521ddd6d51792a5fbef2857c53cde05aaba064e"
     },
     {
       "nr": 121,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_121.T_Skill_121",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_121.uasset",
+      "sha256": "c636510f440da871d65dcac1a34babe8e7983bb6450f7cbe643c39c56cf5e693"
     },
     {
       "nr": 124,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_124.T_Skill_124",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_124.uasset",
+      "sha256": "eaf0e538fcc20d4b01b2b1ae3003259e2a69814c0d9c4a12ffcec0fe88189336"
     },
     {
       "nr": 125,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_125.T_Skill_125",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_125.uasset",
+      "sha256": "c7c59fe7549fff5a9008b2ecfc2f3ce3f40300f345805addb91af50b83f5ae5f"
     },
     {
       "nr": 126,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_126.T_Skill_126",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_126.uasset",
+      "sha256": "949b65c4697a3a912c0f55a08a1b8f0513e7b99e19992468dc46fe68600efb10"
     },
     {
       "nr": 128,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_128.T_Skill_128",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_128.uasset",
+      "sha256": "7525d908c77aec5e66225791ba69b3162a2c06170ae986798a203b25385e35a9"
     },
     {
       "nr": 131,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_131.T_Skill_131",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_131.uasset",
+      "sha256": "63c4bec3a0388d06324753e922b18a199245d0d03cd67e09c53e89aa27fdc0c6"
     },
     {
       "nr": 138,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_138.T_Skill_138",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_138.uasset",
+      "sha256": "729772f0af6aa288cc552ca71bf05365c5f5be5a14a031f4cc855811af27dd66"
     },
     {
       "nr": 144,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_144.T_Skill_144",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_144.uasset",
+      "sha256": "eb54fb08cddb771a625ab82bcf27b075f29aef29132b30e5b0c8727cc0232393"
     },
     {
       "nr": 146,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_146.T_Skill_146",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_146.uasset",
+      "sha256": "8bb4393d8f164785e46ce35abfaf10d44130e4b8e9dfcc3f0bcb72b9ab220eee"
     },
     {
       "nr": 157,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_157.T_Skill_157",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_157.uasset",
+      "sha256": "65194774e3e4ea0f13d425b6ace1519e4d5e3e355adae927c2db4ae07a944f9c"
     },
     {
       "nr": 161,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_161.T_Skill_161",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_161.uasset",
+      "sha256": "863725b8fe2f6695e49a80c84bba706231a6b8aa778cff8c6bf00b60045bf65e"
     },
     {
       "nr": 171,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_171.T_Skill_171",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_171.uasset",
+      "sha256": "a72bb2c09fffbb9a7db690620fb5fcd4594b645a7d23eb6aa8b312d7f8e276bc"
     },
     {
       "nr": 183,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_183.T_Skill_183",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_183.uasset",
+      "sha256": "9e196aa1ea43097fa120709dba1d93f2939ec1e452961deb64b3224d3df229c1"
     },
     {
       "nr": 184,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_184.T_Skill_184",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_184.uasset",
+      "sha256": "4154684cccbd76d5eefb91209073eacbdafae0ee9ca5f354e36cdcadeb0d4fd7"
     },
     {
       "nr": 187,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_187.T_Skill_187",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_187.uasset",
+      "sha256": "ab0b724d540de13b6897f00703bf6c20aef8c64353f888ffbd04e446573c00e7"
     },
     {
       "nr": 188,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_188.T_Skill_188",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_188.uasset",
+      "sha256": "69a79cd4cf518b9aac8d6a1eb7853356984d0c33327cb8369821b3df167c2301"
     },
     {
       "nr": 192,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_192.T_Skill_192",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_192.uasset",
+      "sha256": "b94f52711eefe1688feee99f666d211a42b64f488d7e6820f87e9858e1211960"
     },
     {
       "nr": 193,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_193.T_Skill_193",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_193.uasset",
+      "sha256": "af1c00616dd6f20d07b91aa7f442c341827ced14db4c21e1c0fd12151c3cebc5"
     },
     {
       "nr": 194,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_194.T_Skill_194",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_194.uasset",
+      "sha256": "7ae90227f49c5450b68c73a2648a1d0fef032b3f7340ceeabd24efe1f0a073bb"
     },
     {
       "nr": 203,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_203.T_Skill_203",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_203.uasset",
+      "sha256": "47e5f4b74d00e3774c2f3e2e5ddce38c46cd76d35a0bbe0d412fc8bbd59b2952"
     },
     {
       "nr": 212,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_212.T_Skill_212",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_212.uasset",
+      "sha256": "4aa33f9de80ebed9086c22c80d9f4a8e88d57a19ee95ede6bd265c5fbc5aa4f3"
     },
     {
       "nr": 224,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_224.T_Skill_224",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_224.uasset",
+      "sha256": "c2f8fa81d5ff18368c57e614d9aca90926e54de206dd777ad9ad196ab4b609aa"
     },
     {
       "nr": 225,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_225.T_Skill_225",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_225.uasset",
+      "sha256": "50f32eba127e26d9dc50e78721b6d66968215f4aef1afd295c40307805ad6f48"
     },
     {
       "nr": 226,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_226.T_Skill_226",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_226.uasset",
+      "sha256": "ea8361229f5d3d4055c43a16b4dd4182baec1fa0f80053f4983644ae40ed0220"
     },
     {
       "nr": 228,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_228.T_Skill_228",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_228.uasset",
+      "sha256": "1caeb2f12c1ed1317a7194ac1bcbf22fb739a37d83d3a671a2ceb9970944c5af"
     },
     {
       "nr": 231,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_231.T_Skill_231",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_231.uasset",
+      "sha256": "d9f0695a7a0482db1d6681e783c6552e899fa1b4d72c187c0dfc4fc14b4a67eb"
     },
     {
       "nr": 235,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_235.T_Skill_235",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_235.uasset",
+      "sha256": "1a78e5f338ff8018c5a38718237eb042d55b3982fe461bdaa4152a7a7bbb5265"
     },
     {
       "nr": 238,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_238.T_Skill_238",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_238.uasset",
+      "sha256": "eed6505b8769e617ea118a52e69eaaa6b812706822fa2c9d74aaeda5f0c7e4f0"
     },
     {
       "nr": 241,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_241.T_Skill_241",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_241.uasset",
+      "sha256": "6d75f87918062610482490c97fcca599645c2027b6966281ca304208421dac8d"
     },
     {
       "nr": 244,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_244.T_Skill_244",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_244.uasset",
+      "sha256": "5e32ef342093e530cfec65c294dd5b1e33b843916eb6a1a8fecca3f6f875438f"
     },
     {
       "nr": 250,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_250.T_Skill_250",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_250.uasset",
+      "sha256": "9f14ddbfbbdb9edec2ba419aed1cdb76b01d7e87c16e4e02384ab99b4aa35922"
     },
     {
       "nr": 251,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_251.T_Skill_251",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_251.uasset",
+      "sha256": "04eff21f7bf81239810563838739b051a92c32d83a0fda4e0e6ce42f9f12e542"
     },
     {
       "nr": 255,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_255.T_Skill_255",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_255.uasset",
+      "sha256": "17cb1fdd428197a36f6d129b86223f08b090a8a6ffcc25f5912a37edf8db7d50"
     },
     {
       "nr": 256,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_256.T_Skill_256",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_256.uasset",
+      "sha256": "ea8a5cec0ca883749c6025e7be5c9ea08b357fb7ca45cb503f0333cc7a61e96f"
     },
     {
       "nr": 258,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_258.T_Skill_258",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_258.uasset",
+      "sha256": "fc4367cff9e1664b0290a35592a13b23565d3b0ac8485ade1e14a67d910d4db6"
     },
     {
       "nr": 260,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_260.T_Skill_260",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_260.uasset",
+      "sha256": "aa3425abbba3dd2adba420bc17f95133f8f66697f6bf47572a4549913f67339a"
     },
     {
       "nr": 261,
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_261.T_Skill_261",
-      "fileExists": true
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_261.uasset",
+      "sha256": "513625005446e294255e6ff4e78b857029e62d53e58b451836a2b1744a075cca"
     }
   ]
 }

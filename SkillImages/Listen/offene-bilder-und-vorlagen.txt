@@ -1,13 +1,14 @@
 OFFENE BILDER UND VORLAGEN
 
-Alle Bildnummern bleiben unverändert. Keine stillschweigende Zuordnung bei mehreren plausiblen Skills.
+Prüfung: 2026-11-01T09:25:44.830063+00:00
+Bildzahlen und Skillzahlen getrennt; keine neue Freigabe abgeleitet.
 
-VORLAEUFIGE ZUORDNUNGEN
+VORLÄUFIG ZUGEORDNET: 1 Bilder
 
 049 | 120 Reaper
     User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast.
 
-SKILL ERKANNT, STILPRUEFUNG ODER UEBERARBEITUNG
+STILPRÜFUNG/ÜBERARBEITUNG: 5 Bilder
 
 042 | 249 Rudelangriff
     Two charging wolves make a readable pack attack motif. User proposes Rudelangriff. Keep as named reference: spirit-like wolf rendering should be adapted to the intended player-and-companion action and main style.
@@ -20,7 +21,7 @@ SKILL ERKANNT, STILPRUEFUNG ODER UEBERARBEITUNG
 162 | 109 Sturm der Wut
     Sturm der Wut reference; user agreed to fewer opponents and fewer blood splashes before final selection.
 
-ALTERNATIVEN ZU BEREITS AUSGEWAEHLTEN BILDERN
+ALTERNATIVEN: 15 Bilder
 
 004 | 052 Glück des Narrens
     New die-and-clover icon selected for Glück des Narrens; retain old jewelry-clover image as alternative.
@@ -53,7 +54,7 @@ ALTERNATIVEN ZU BEREITS AUSGEWAEHLTEN BILDERN
 102 | 038 Erdbeben
     Earlier ground-quake triptych panel retained as alternative; new Erdbeben single image selected.
 
-ZUORDNUNG OFFEN
+ZUORDNUNG OFFEN: 22 Bilder
 
 011 | 014 Ausweichrolle / 021 Dash / 191 Flinke Füße
     Gute Stilreferenz; Ausweichbewegung, Dash oder Flinke Füße nicht eindeutig unterscheidbar.
@@ -99,4 +100,3 @@ ZUORDNUNG OFFEN
     Combined summoning/recall image retained intact. User explicitly wants to discuss merging the two abilities later. No shared runtime icon or gameplay merge applied yet.
 143 | 097 Schockschuss
     Electric arrow retained as possible Schockschuss 97. User has not named this extra image; no automatic assignment based solely on electricity.
-
