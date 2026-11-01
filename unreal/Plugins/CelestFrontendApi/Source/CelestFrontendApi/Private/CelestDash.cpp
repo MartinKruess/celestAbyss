@@ -34,10 +34,13 @@ void ACelestCharacter::StartDash(const FCelestSkillSummary& Skill)
 void ACelestCharacter::TickDash()
 {
     if(!bDashActive)return;const auto* S=GetPlayerState<ACelestPlayerState>();
-    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)||(CastingSkill==53&&(!BoundPair.IsValid()||BoundPair->LifeId!=S->CombatLifeId))){CancelDash();return;}
+    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==230&&BreakthroughLife!=S->CombatLifeId)||(CastingSkill==113&&DanceLifeId!=S->CombatLifeId)||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)||(CastingSkill==53&&(!BoundPair.IsValid()||BoundPair->LifeId!=S->CombatLifeId))){CancelDash();return;}
+    if(CastingSkill==230)SetActorRotation(BreakthroughForward.Rotation());
     if(GetWorld()->GetTimeSeconds()>=DashUntil)
     {
-        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool Bound=CastingSkill==53;CancelDash(false);
+        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool Bound=CastingSkill==53;const bool Dance=CastingSkill==113;const bool Breakthrough=CastingSkill==230;CancelDash(false);
+        if(Breakthrough)FinishBreakthrough();
+        if(Dance)AdvanceDanceLeg();
         if(Bound)FinishBoundShotRoll();
         if(Shadow){CastingRank.RangeCentimeters=130;CompleteSkillCast();if(CastingSkill==90)CancelSkillCast();bShadowChargeAuthorized=false;ShadowChargeLifeId=0;}
     }
@@ -47,6 +50,8 @@ void ACelestCharacter::CancelDash(bool bCancelShadow)
     if(DashRootMotionId)GetCharacterMovement()->RemoveRootMotionSourceByID(DashRootMotionId);
     DashRootMotionId=0;bDashActive=false;DashUntil=0;GetCharacterMovement()->StopMovementImmediately();
     if(HasAuthority())MulticastDash(FVector::ZeroVector,0);
+    if(HasAuthority()&&bCancelShadow&&CastingSkill==230)CancelSkillCast();
+    if(HasAuthority()&&bCancelShadow&&CastingSkill==113)CancelSkillCast();
     if(HasAuthority()&&bCancelShadow&&CastingSkill==53)CancelSkillCast();
     if(HasAuthority()&&bCancelShadow&&CastingSkill==90){bShadowChargeAuthorized=false;ShadowChargeLifeId=0;CancelSkillCast();}
 }

@@ -1,0 +1,40 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "Dom/JsonObject.h"
+#include "GameFramework/Actor.h"
+#include "CelestSkills.h"
+#include "CelestBatchArea.generated.h"
+namespace CelestBatchArea
+{
+ CELESTFRONTENDAPI_API bool Validate(const TSharedPtr<FJsonObject>& Plan,int32 Number);
+ CELESTFRONTENDAPI_API bool Contains(const TSharedPtr<FJsonObject>& Plan,FVector Center,FVector Forward,FVector Position);
+}
+UCLASS()
+class CELESTFRONTENDAPI_API ACelestBatchArea : public AActor
+{
+ GENERATED_BODY()
+public:
+ ACelestBatchArea();
+ bool Initialize(class ACelestCharacter* C,class ACelestCreature* T,int32 N,const FCelestProjectileRank& R,const TSharedPtr<FJsonObject>& P,double Sacrificed);
+ virtual void Tick(float DeltaSeconds) override;
+ virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+ UPROPERTY(ReplicatedUsing=OnRep_Platform) bool bPlatform=false;
+ UFUNCTION() void OnRep_Platform();
+ UPROPERTY() TObjectPtr<class UStaticMeshComponent> PlatformMesh;
+ FVector PlatformStart,EffectCenter;
+ FVector AreaCenter() const { return bPlatform?EffectCenter:GetActorLocation(); }
+ double LastRise=0;
+ virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+ void Pulse(const TSharedPtr<FJsonObject>& Phase);
+ TSharedPtr<FJsonObject> Plan;
+ TWeakObjectPtr<class ACelestCharacter> Caster;
+ TWeakObjectPtr<class ACelestCreature> Primary;
+ FCelestProjectileRank Rank;
+ FVector Forward;
+ int32 Number=0,PhaseIndex=0;
+ uint64 LifeId=0,ActionId=0;
+ double StartedAt=0,SacrificedHealth=0;
+ double SnapshotPhysical=0,SnapshotMagical=0;
+ TMap<TWeakObjectPtr<class ACelestCreature>,int32> HitCounts;
+ TSet<TWeakObjectPtr<class ACelestCreature>> AuraTargets;
+};

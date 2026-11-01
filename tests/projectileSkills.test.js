@@ -65,13 +65,13 @@ test('reviewed simple spells use the same rank transport and preserve class vari
  assert.equal(buildProjectileRanks(wind,'herbalist').length,10);assert.equal(buildProjectileRanks(wind,'druid').length,20);
 });
 
-test('simple physical hits carry explicit short-range delivery and leave dashes and areas disabled',()=>{
+test('simple physical hits carry explicit short-range delivery and keep unsupported skills gated',()=>{
  for(const entry of basicMelee.skills){
   const skill=catalog.find(s=>s.nr===entry.number),ranks=buildProjectileRanks(skill,'villian');
   assert.ok(ranks.length>0,entry.name);assert.equal(ranks[0].baseDamage,skill.patk);
   assert.equal(skill.damageType,'physical');assert.ok(!skill.attackArea);
   for(const rank of ranks){assert.equal(rank.delivery,'direct');assert.equal(rank.damageType,'physical');assert.equal(rank.rangeCentimeters,200);}
  }
- for(const nr of [...basicMelee.deferredMovementSkills,3,15,39,65,98,248,256])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'villian'),[]);
+ for(const nr of [...basicMelee.deferredMovementSkills,3,15,39,98,248,256])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'villian'),[]);
  const magical=buildProjectileRanks(catalog.find(s=>s.nr===16),'herbalist')[0];assert.equal(magical.delivery,undefined);
 });

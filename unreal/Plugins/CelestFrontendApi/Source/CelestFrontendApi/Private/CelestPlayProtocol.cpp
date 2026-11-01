@@ -1,3 +1,4 @@
+#include "CelestBatchArea.h"
 #include "CelestPlayTypes.h"
 #include "CelestInventoryProtocol.h"
 #include "CelestFrontendProtocol.h"
@@ -387,6 +388,28 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     || !(*R)->TryGetNumberField(TEXT("mana"),Rank.Mana) || !(*R)->TryGetNumberField(TEXT("castSeconds"),Rank.CastSeconds)
                     || !(*R)->TryGetNumberField(TEXT("cooldownSeconds"),Rank.CooldownSeconds)) return false;
                 if((*R)->HasField(TEXT("requiresStealth"))&&(!(*R)->TryGetBoolField(TEXT("requiresStealth"),Rank.bRequiresStealth)||!Rank.bRequiresStealth||(Skill.Number!=90&&Skill.Number!=92)||!(*R)->TryGetNumberField(TEXT("temporaryRevealSeconds"),Rank.TemporaryRevealSeconds)||!FMath::IsFinite(Rank.TemporaryRevealSeconds)||Rank.TemporaryRevealSeconds<0||Rank.TemporaryRevealSeconds>1))return false;
+                if((*R)->HasField(TEXT("areaHitSlots")))
+                {
+                    double Slots,PerTarget;
+                    if(!Integer(*R,TEXT("areaHitSlots"),1,32,Slots)||!Integer(*R,TEXT("areaMaxHitsPerTarget"),1,32,PerTarget)||!(*R)->TryGetNumberField(TEXT("areaSequenceSeconds"),Rank.AreaSequenceSeconds)||!(*R)->TryGetNumberField(TEXT("areaSequenceMinSeconds"),Rank.AreaSequenceMinSeconds)||!(*R)->TryGetNumberField(TEXT("areaSequenceMaxSeconds"),Rank.AreaSequenceMaxSeconds)||!(*R)->TryGetBoolField(TEXT("areaSequenceScalesWithAttackSpeed"),Rank.bAreaSequenceScalesWithAttackSpeed))return false;
+                    Rank.AreaHitSlots=int32(Slots);Rank.AreaMaxHitsPerTarget=int32(PerTarget);for(double N:{Rank.AreaSequenceSeconds,Rank.AreaSequenceMinSeconds,Rank.AreaSequenceMaxSeconds})if(!FMath::IsFinite(N)||N<=0||N>60)return false;if(Rank.AreaSequenceMinSeconds>Rank.AreaSequenceMaxSeconds||PerTarget>Slots)return false;
+                }
+                if((*R)->HasField(TEXT("danceHitCount")))
+                {
+                    double Count;if(Skill.Number!=113||!Integer(*R,TEXT("danceHitCount"),1,32,Count)||!(*R)->TryGetNumberField(TEXT("danceSeconds"),Rank.DanceSeconds)||!FMath::IsFinite(Rank.DanceSeconds)||Rank.DanceSeconds<=0||Rank.DanceSeconds>30)return false;Rank.DanceHitCount=int32(Count);
+                }
+                if((*R)->HasField(TEXT("areaRadiusCentimeters")))
+                {
+                    double AreaMaximum;
+                    if(!(*R)->TryGetNumberField(TEXT("areaRadiusCentimeters"),Rank.AreaRadiusCentimeters)||!(*R)->TryGetNumberField(TEXT("healthCostFraction"),Rank.HealthCostFraction)||!(*R)->TryGetNumberField(TEXT("areaLengthCentimeters"),Rank.AreaLengthCentimeters)||!(*R)->TryGetNumberField(TEXT("areaNearWidthCentimeters"),Rank.AreaNearWidthCentimeters)||!(*R)->TryGetNumberField(TEXT("areaFarWidthCentimeters"),Rank.AreaFarWidthCentimeters)||!Integer(*R,TEXT("areaMaxTargets"),0,100,AreaMaximum))return false;
+                    const TArray<TSharedPtr<FJsonValue>>* RayAngles;double PerRay;
+                    if(!(*R)->TryGetArrayField(TEXT("areaRayAngles"),RayAngles)||RayAngles->Num()>8||!(*R)->TryGetNumberField(TEXT("areaRayWidthCentimeters"),Rank.AreaRayWidthCentimeters)||!Integer(*R,TEXT("areaTargetsPerRay"),0,100,PerRay)||!(*R)->TryGetBoolField(TEXT("areaRepeatTargetAcrossRays"),Rank.bAreaRepeatTargetAcrossRays)||!(*R)->TryGetNumberField(TEXT("knockbackCentimeters"),Rank.KnockbackCentimeters))return false;
+                    Rank.AreaTargetsPerRay=int32(PerRay);for(const auto& Angle:*RayAngles){double Degrees;if(!Angle->TryGetNumber(Degrees)||!FMath::IsFinite(Degrees)||FMath::Abs(Degrees)>180)return false;Rank.AreaRayAngles.Add(Degrees);}
+                    for(double N:{Rank.AreaRayWidthCentimeters,Rank.KnockbackCentimeters})if(!FMath::IsFinite(N)||N<0||N>5000)return false;
+                    if(!Rank.AreaRayAngles.IsEmpty()&&(Rank.AreaLengthCentimeters<=0||Rank.AreaRayWidthCentimeters<=0||Rank.AreaTargetsPerRay<=0))return false;
+                    Rank.AreaMaxTargets=int32(AreaMaximum);for(double N:{Rank.AreaRadiusCentimeters,Rank.AreaLengthCentimeters,Rank.AreaNearWidthCentimeters,Rank.AreaFarWidthCentimeters})if(!FMath::IsFinite(N)||N<0||N>5000)return false;
+                    if(Rank.AreaRadiusCentimeters<=0||!FMath::IsFinite(Rank.HealthCostFraction)||Rank.HealthCostFraction<0||Rank.HealthCostFraction>=1||(Rank.AreaRayAngles.IsEmpty()&&((Rank.AreaLengthCentimeters>0)!=(Rank.AreaNearWidthCentimeters>0&&Rank.AreaFarWidthCentimeters>0))))return false;
+                }
                 if((*R)->HasField(TEXT("boundRollCentimeters"))&&(!(*R)->TryGetNumberField(TEXT("boundRollCentimeters"),Rank.BoundRollCentimeters)||!(*R)->TryGetNumberField(TEXT("boundRollSeconds"),Rank.BoundRollSeconds)||Skill.Number!=53||Rank.BoundRollCentimeters!=200||!FMath::IsNearlyEqual(Rank.BoundRollSeconds,142./60.,1e-5)))return false;
                 if((*R)->HasField(TEXT("shadowChargeMinSeconds"))&&(!(*R)->TryGetNumberField(TEXT("shadowChargeMinSeconds"),Rank.ShadowChargeMinSeconds)||!(*R)->TryGetNumberField(TEXT("shadowChargeMaxSeconds"),Rank.ShadowChargeMaxSeconds)||Skill.Number!=90||!FMath::IsFinite(Rank.ShadowChargeMinSeconds)||!FMath::IsFinite(Rank.ShadowChargeMaxSeconds)||Rank.ShadowChargeMinSeconds<=0||Rank.ShadowChargeMaxSeconds<Rank.ShadowChargeMinSeconds||Rank.ShadowChargeMaxSeconds>10))return false;
                 if((*R)->HasField(TEXT("activationThreat"))&&(!(*R)->TryGetNumberField(TEXT("activationThreat"),Rank.ActivationThreat)||!FMath::IsFinite(Rank.ActivationThreat)||Rank.ActivationThreat<0||Rank.ActivationThreat>1e9))return false;
@@ -411,6 +434,10 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     for(const auto& T:*Types){FString Type;if(!T->TryGetString(Type))return false;Rank.HitEffects.CreatureTypes.Add(FName(*Type));}
                     if(!Rank.HitEffects.IsValid())return false;
                 }
+                if(Skill.Number==230){if(!(*R)->TryGetNumberField(TEXT("advanceCentimeters"),Rank.AdvanceCentimeters)||!(*R)->TryGetNumberField(TEXT("advanceSeconds"),Rank.AdvanceSeconds)||!FMath::IsNearlyEqual(Rank.AdvanceCentimeters,200.)||!FMath::IsNearlyEqual(Rank.AdvanceSeconds,1.))return false;}
+                else if((*R)->HasField(TEXT("advanceCentimeters"))||(*R)->HasField(TEXT("advanceSeconds")))return false;
+                if(Skill.Number==38){if(!(*R)->TryGetNumberField(TEXT("magicalBaseDamage"),Rank.MagicalBaseDamage)||!FMath::IsFinite(Rank.MagicalBaseDamage)||Rank.MagicalBaseDamage<0||Rank.MagicalBaseDamage>1e9||Rank.AreaRadiusCentimeters<=0)return false;}
+                else if((*R)->HasField(TEXT("magicalBaseDamage")))return false;
                 for(double N:{Rank.BaseDamage,Rank.Mana,Rank.CastSeconds,Rank.CooldownSeconds})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
                 if((*R)->HasField(TEXT("delivery"))||(*R)->HasField(TEXT("damageType"))||(*R)->HasField(TEXT("rangeCentimeters")))
                 {
@@ -418,7 +445,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     if(Arrow||!(*R)->TryGetStringField(TEXT("delivery"),Delivery)||(Delivery!=TEXT("direct")&&Delivery!=TEXT("charge")&&Delivery!=TEXT("physicalProjectile")&&Delivery!=TEXT("status"))
                         ||!(*R)->TryGetStringField(TEXT("damageType"),DamageType)||DamageType!=(Delivery==TEXT("status")?TEXT("magical"):TEXT("physical"))
                         ||!(*R)->TryGetNumberField(TEXT("rangeCentimeters"),Rank.RangeCentimeters)
-                        ||!FMath::IsFinite(Rank.RangeCentimeters)||Rank.RangeCentimeters<=0||Rank.RangeCentimeters>(Delivery==TEXT("physicalProjectile")||Delivery==TEXT("status")?1000:Delivery==TEXT("charge")?500:300))return false;
+                        ||!FMath::IsFinite(Rank.RangeCentimeters)||Rank.RangeCentimeters<=0||Rank.RangeCentimeters>(Rank.AreaRadiusCentimeters>0?5000:Rank.DanceHitCount>0?350:Delivery==TEXT("physicalProjectile")||Delivery==TEXT("status")?1000:Delivery==TEXT("charge")?500:300))return false;
                     Rank.bCharge=Delivery==TEXT("charge");
                     if(Rank.bCharge&&((Skill.Number!=23&&Skill.Number!=95)||(!Parsed.Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)&&!Parsed.Character.ClassKey.Equals(TEXT("templar"),ESearchCase::IgnoreCase))))return false;
                     Rank.bPhysicalProjectile=Delivery==TEXT("physicalProjectile");Rank.bStatusOnly=Delivery==TEXT("status");Rank.bPhysicalDirect=!Rank.bPhysicalProjectile&&!Rank.bStatusOnly;
@@ -441,6 +468,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     if(Skill.Number!=88&&(Rank.ArrowWaves.Num()!=1||Rank.ArrowWaves[0]!=1))return false;
                 }
                 if(!ArrowEffects(*R,Rank.ArrowEffects)||!DebuffEffects(*R,Rank.Debuffs))return false;
+                if((*R)->HasField(TEXT("areaExecution"))){const TSharedPtr<FJsonObject>* Plan;if(!(*R)->TryGetObjectField(TEXT("areaExecution"),Plan)||!CelestBatchArea::Validate(*Plan,Skill.Number))return false;FJsonSerializer::Serialize((*Plan).ToSharedRef(),TJsonWriterFactory<>::Create(&Rank.AreaExecutionJson));Rank.bPhysicalDirect=(*Plan)->GetArrayField(TEXT("phases"))[0]->AsObject()->GetBoolField(TEXT("physical"));}
                 Skill.ProjectileRanks.Add(Rank);
             }
         }

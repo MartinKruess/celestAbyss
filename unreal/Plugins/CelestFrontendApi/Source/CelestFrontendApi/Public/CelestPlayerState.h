@@ -100,9 +100,12 @@ public:
     double SchoolDamageReduction(FName School) const;
     double RandomSkillDamageBonus() const;
     double BuffSkillDamageBonus(int32 Number,bool bPhysical) const;
+    TMap<TWeakObjectPtr<AActor>,double> AreaMagicalAttackBonuses;
+    double UnderworldProtectionUntil=0;
+    uint64 UnderworldProtectionLifeId=0;
     bool AttackSkillModifier(double& HealthCost,double& DamageMultiplier) const;
-    bool CanPayAttackSkill(double ManaCost) const;
-    bool PayAttackSkill(double ManaCost);
+    bool CanPayAttackSkill(double ManaCost,double ExtraHealthCost=0) const;
+    bool PayAttackSkill(double ManaCost,double ExtraHealthCost=0);
     double EffectiveSkillCooldown(double BaseSeconds,int32 Number=0) const;
     FCelestSkillModifiers SkillModifiers(int32 Number) const;
     double EffectiveSkillMana(double BaseMana,int32 Number) const;

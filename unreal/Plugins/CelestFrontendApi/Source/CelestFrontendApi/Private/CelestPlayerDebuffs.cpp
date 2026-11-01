@@ -5,7 +5,7 @@
 #include "TimerManager.h"
 
 double ACelestPlayerState::CombatStat(FName Key) const
-{return Stats.Get(Key)*(1.-CelestDebuffs::Reduction(Debuffs,Key,CelestDebuffs::Now(this)));}
+{const double Now=CelestDebuffs::Now(this);const double Protection=UnderworldProtectionLifeId==CombatLifeId&&!bDead&&UnderworldProtectionUntil>Now&&(Key==TEXT("physicalDefense")||Key==TEXT("magicalDefense"))?100:0;double AreaBonus=0;if(Key==TEXT("magicalAttack"))for(const auto& P:AreaMagicalAttackBonuses)if(P.Key.IsValid())AreaBonus=FMath::Max(AreaBonus,P.Value);return (Stats.Get(Key)+Protection+AreaBonus)*(1.-CelestDebuffs::Reduction(Debuffs,Key,Now));}
 bool ACelestPlayerState::IsStunned() const
 {return CelestDebuffs::Stunned(Debuffs,CelestDebuffs::Now(this));}
 bool ACelestPlayerState::IsRooted() const

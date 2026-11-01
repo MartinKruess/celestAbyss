@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-01",
+  "buildPolicy": "Collect decisions and implementation; one shared build/test/install at agreed batch checkpoint. No per-skill restart.",
+  "confirmed": [
+    {
+      "skill": 8,
+      "shape": "straight rectangular forward path",
+      "targets": "all enemies inside; no seven-target cap",
+      "maxHitsPerEnemy": 1,
+      "databaseStored": true,
+      "dimensionsStatus": "defined",
+      "lengthMeters": 5,
+      "widthMeters": 3
+    },
+    {
+      "skill": 227,
+      "shape": "forwardCone",
+      "rangeMeters": 3,
+      "halfAngleDegrees": 45,
+      "totalAngleDegrees": 90,
+      "targets": "all enemies inside",
+      "databaseStored": true,
+      "unrealRuntime": "pending batch implementation"
+    },
+    {
+      "skill": 40,
+      "radiusMeters": 12,
+      "diameterMeters": 24,
+      "status": "existing value explicitly accepted; earlier 12m-diameter recollection withdrawn"
+    },
+    {
+      "skill": 256,
+      "geometryStatus": "not previously decided, per user correction"
+    },
+    {
+      "skill": 118,
+      "pullRadiusMeters": 4,
+      "explosionRadiusMeters": 5,
+      "pullSpeedTiers": [
+        110,
+        100,
+        90
+      ],
+      "pullZoneBoundaries": "pending",
+      "databaseStored": true
+    }
+  ],
+  "recollectionsNotAppliedAsFinalRules": [],
+  "unchanged": [
+    {
+      "skill": 48,
+      "diameterMetersByRank": [
+        3,
+        3,
+        5,
+        5,
+        7
+      ]
+    },
+    {
+      "skill": 180,
+      "description": "single initial magical hit per enemy in forward rectangle, max six enemies; no lasting field or DoT; soul cost, no Mana",
+      "baseDamageByRank": "171 +58 per additional rank to 693",
+      "geometryDimensions": "still unassigned"
+    }
+  ]
+}

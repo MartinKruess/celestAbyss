@@ -1,0 +1,873 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b72",
+    "skillName_eng": "Tremor",
+    "__v": 0,
+    "category": "active",
+    "cd": 39,
+    "charClass": [
+      "Shamane",
+      "High Elves"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Schmettert deine Waffe auf den Boden und erzeugt ein Beben, das getroffene Gegner schädigt und verlangsamt. Der physische Grundangriffswert steigt von 81 um 39 je weiterer Skillstufe auf 822. Die Mana-Kosten 20 auf Stufe 1, +10 je weiterer Stufe, maximal 210 auf Stufe 20. Der Cooldown sinkt von 39 auf 29 Sekunden. Die Verlangsamung beginnt bei 5 Prozent für 1 Sekunde. Auf Skilllevel 5, 10, 15 und 20 steigt sie jeweils um 1 Prozentpunkt und ihre Dauer um 0,5 Sekunden, bis zu 9 Prozent für 3 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Castzeit 0,1 Sekunden.",
+    "description_eng": "Slams your weapon into the ground, causing a tremor that damages and slows affected enemies. Physical base attack increases from 81 by 39 per additional skill level to 822. Mana cost 20 at level 1, maximum 210 at level 20. Cooldown decreases from 39 to 29 seconds. The slow starts at 5 percent for 1 second. At skill levels 5, 10, 15 and 20, it increases by 1 percentage point and lasts 0.5 seconds longer, reaching 9 percent for 3 seconds. Cast time 0.1 seconds.",
+    "dmgType": "physical",
+    "maxSkillLv": 20,
+    "maxUpgradeLv": 10,
+    "nr": 15,
+    "patk": 81,
+    "skillName_de": "Beben",
+    "skillpoints": 1,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 39,
+      "perLevel": -0.5263157894736842
+    },
+    "effects": [
+      {
+        "key": "tremorSlow",
+        "type": "statModifier",
+        "target": "enemy",
+        "stat": "movementSpeed",
+        "value": -0.05,
+        "unit": "fraction",
+        "reference": "targetStat",
+        "durationStatus": "defined",
+        "progressionStatus": "defined",
+        "durationSeconds": 1,
+        "valueScaling": {
+          "type": "table",
+          "values": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.06,
+            -0.06,
+            -0.06,
+            -0.06,
+            -0.06,
+            -0.07,
+            -0.07,
+            -0.07,
+            -0.07,
+            -0.07,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.09
+          ]
+        },
+        "durationScaling": {
+          "type": "table",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            3
+          ]
+        }
+      }
+    ],
+    "effectsVersion": 1,
+    "mana": 20,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 20,
+          "perLevel": 10
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 81,
+        "perLevel": 39
+      }
+    },
+    "castTimeSeconds": 0.1,
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 39,
+              "perLevel": -0.5263157894736842
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": -0.05,
+            "steps": [
+              0,
+              0,
+              0,
+              -0.009999999999999995,
+              0
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 1,
+            "steps": [
+              0,
+              0,
+              0,
+              0.5,
+              0
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 20,
+              "perLevel": 10
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 81,
+            "perLevel": 39
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 10,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 5,
+      "rankCosts": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04b8a",
+    "skillName_eng": "Earthbreaker",
+    "__v": 0,
+    "category": "active",
+    "cd": 70,
+    "charClass": [
+      "Butcher",
+      "Destroyer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Bricht den Boden auf und schleudert nahe Gegner zurück. Mächtiger einmaliger physischer Flächenangriff: 501 Skill-Grundschaden auf Stufe 1, plus 611 je weiterer Stufe, insgesamt 6000 auf Stufe 10. Der aktuelle P-Angriff wird je getroffenem Gegner einmal addiert. Mana-Kosten 200 auf Stufe 1, plus 244 je weiterer Stufe, insgesamt 2396 auf Stufe 10. Finisher-Kostenkurve: ungefähr 40 % des Skill-Grundschadens, mit ganzzahligen Startkosten und Steigerungen. Cooldown unverändert von 70 um 1 Sekunde je weiterer Stufe auf 61 Sekunden. Castzeit 0,3 Sekunden. Die gespeicherte Wirkungsdauer bleibt 5 Sekunden; keine zusätzlichen wiederholten Schadenstreffer festgelegt. Flächenform, Reichweite, maximale Gegnerzahl und Rückstoßweite sind weiterhin nicht definiert.",
+    "description_eng": "Breaks open the ground and knocks nearby enemies back. Powerful single-hit physical area attack: 501 skill base damage at level 1, plus 611 per additional level, reaching 6000 at level 10. Current physical attack is added once per enemy hit. Mana cost 200 plus 244 per additional level, reaching 2396. Finisher pricing approximately 40% of skill base damage with integer starting costs and increments. Unchanged cooldown 70 minus 1 per additional level, reaching 61 seconds. Cast time 0.3 seconds. Stored duration remains 5 seconds; no additional repeated damage hits defined. Exact area shape, range, target cap and knockback distance remain undefined.",
+    "dmgType": "physical",
+    "dur": 5,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 39,
+    "patk": 501,
+    "skillName_de": "Erdbrecher",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.3,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 70,
+      "perLevel": -1
+    },
+    "mana": 200,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 200,
+          "perLevel": 244
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 501,
+        "perLevel": 611
+      }
+    },
+    "manaPricing": {
+      "category": "finisher",
+      "factor": 0.4,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 70,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 200,
+              "perLevel": 244
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 501,
+            "perLevel": 611
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 21,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04bc3",
+    "skillName_eng": "Smash",
+    "__v": 0,
+    "category": "active",
+    "cd": 41,
+    "charClass": [
+      "Butcher",
+      "Destroyer",
+      "Gladiator",
+      "Berserker"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Mit roher Gewalt schlägst du auf deinen Gegner ein und verursachst dabei großen Schaden. Der physische Skill-Grundschaden steigt gleichmäßig von 111 auf Stufe 1 auf 1368 auf Stufe 10. Die Mana-Kosten 28 auf Stufe 1, +35 je weiterer Stufe, maximal 343 auf Stufe 10. Die Castzeit beträgt 0,2 Sekunden. Keine anhaltende Schadensdauer. Genaue Zielwahl und Trefferfläche sind noch zu prüfen. Cooldown 41 Sekunden auf Stufe 1 und 41 Sekunden auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "You hit your opponent with brute force and deal great damage. Physical skill base damage increases evenly from 111 at level 1 to 1368 at level 10. Mana cost 28 at level 1, maximum 343 at level 10. Cast time is 0.2 seconds. No lingering damage duration. Exact targeting and hit area remain to be reviewed. Cooldown 41 seconds at level 1 and 41 seconds at level 10.",
+    "dmgType": "physical",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 96,
+    "patk": 111,
+    "skillName_de": "Schmetterschlag",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.2,
+    "hasLingeringDamage": false,
+    "mana": 28,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 28,
+          "perLevel": 35
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 111,
+        "perLevel": 139.66666666666666
+      }
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 28,
+              "perLevel": 35
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 111,
+            "perLevel": 139.66666666666666
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 17,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c4c",
+    "skillName_eng": "Warrior's Charge",
+    "__v": 0,
+    "atkSpeed": 0.1,
+    "category": "active",
+    "cd": 56,
+    "charClass": [
+      "Gladiator",
+      "Berserker"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Stürmt auf den Gegner zu und stößt ihn zurück. Verursacht einmalig physischen Grundschaden von 137 auf Skilllevel 1, plus 140 je weiterer Stufe, bis zu 1397 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +35 je weiterer Stufe, maximal 349 auf Stufe 10. Castzeit 0,3 Sekunden, Cooldown 56 Sekunden auf Stufe 1 und 56 Sekunden auf Stufe 10. Anschließend erhöht ein Eigenbuff Attack Speed um 10 Prozent auf Stufe 1, gleichmäßig steigend bis exakt 20 Prozent auf Stufe 10. Die Buffdauer steigt von 1 Sekunde um 0,2 Sekunden je weiterer Stufe auf 2,8 Sekunden. Der Angriff selbst verursacht keinen Schaden über Zeit. Der Ansturm verwendet den bestehenden Ablauf von Schildsturm. Der Rückstoß beträgt 1 Meter; Bosse werden nicht verschoben. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Charges at the enemy and pushes them back. Deals base physical damage once, starting at 137 at skill level 1 and increasing by 140 per additional level to 1397 at level 10. Mana cost 34 at level 1, maximum 349 at level 10. Cast time is 0.3 seconds; Cooldown 56 seconds at level 1 and 56 seconds at level 10. A subsequent self buff increases attack speed by 10 percent at level 1, increasing evenly to exactly 20 percent at level 10. Buff duration increases from 1 second by 0.2 seconds per additional level to 2.8 seconds. The attack itself deals no damage over time.  Uses the existing Shield Storm charge movement. Knockback is 1 metre away from the caster and never displaces bosses.",
+    "dmgType": "physical",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 233,
+    "patk": 137,
+    "skillName_de": "Kriegerischer Ansturm",
+    "skillpoints": 1,
+    "mana": 34,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 34,
+          "perLevel": 35
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 137,
+        "perLevel": 140
+      }
+    },
+    "castTimeSeconds": 0.3,
+    "dur": 1,
+    "durationScaling": {
+      "type": "linear",
+      "base": 1,
+      "perLevel": 0.2
+    },
+    "effects": [
+      {
+        "key": "warrior-charge-attack-speed",
+        "type": "statModifier",
+        "target": "self",
+        "stat": "atkSpeed",
+        "value": 0.1,
+        "unit": "fraction",
+        "valueScaling": {
+          "type": "linear",
+          "base": 0.1,
+          "perLevel": 0.011111111111111112
+        },
+        "durationSeconds": 1,
+        "durationScaling": {
+          "type": "linear",
+          "base": 1,
+          "perLevel": 0.2
+        }
+      }
+    ],
+    "statBonusUnits": {
+      "atkSpeed": "fraction"
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 137,
+            "perLevel": 140
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 1,
+            "perLevel": 0.2
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 0.1,
+            "perLevel": 0.011111111111111112
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 1,
+            "perLevel": 0.2
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending",
+      "minimumCharacterLevel": 47
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    },
+    "attackExecution": {
+      "chargeReferenceSkillNumber": 95,
+      "knockbackMeters": 1,
+      "knockbackDirection": "awayFromCaster",
+      "knockbackAffectsBosses": false,
+      "knockbackResistanceStatus": "defined"
+    }
+  },
+  {
+    "_id": "6ad514a36f8a3e08cd8034d0",
+    "nr": 258,
+    "skillName_de": "Erdsäule",
+    "skillName_eng": "Earth Pillar",
+    "category": "active",
+    "dmgType": "physical",
+    "charClass": [
+      "Shamane",
+      "High Elves"
+    ],
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "skillpoints": 1,
+    "patk": 231,
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 231,
+        "perLevel": 109
+      }
+    },
+    "mana": 58,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "base": 58,
+          "values": [
+            58,
+            85,
+            112,
+            140,
+            167,
+            262,
+            290,
+            317,
+            344,
+            371
+          ]
+        }
+      }
+    ],
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "castTimeSeconds": 0.2,
+    "cd": 38,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 38,
+      "perLevel": -1
+    },
+    "dur": 5.85,
+    "hasLingeringDamage": false,
+    "attackExecution": {
+      "channelTimeSeconds": 0.1,
+      "hitCount": 1,
+      "damageValueScope": "perApplication",
+      "hitTimingStatus": "defined",
+      "knockbackDirection": "awayFromCaster",
+      "knockbackAppliesOnSuccessfulHit": true,
+      "knockbackResistanceStatus": "pending",
+      "terrainPlatform": {
+        "riseSeconds": 0.85,
+        "standingSeconds": 5,
+        "heightRangeMeters": {
+          "min": 1,
+          "max": 1.5
+        },
+        "liftsCaster": true,
+        "supportsFurtherTerrainSkills": false,
+        "geometryStatus": "pending",
+        "cooldownRunsDuringLifetime": true
+      },
+      "damagePhases": [
+        {
+          "stat": "patk",
+          "timing": "castEnd",
+          "offsetSeconds": 0,
+          "target": "enemiesInArea",
+          "addsCasterAttack": true
+        },
+        {
+          "stat": "patk",
+          "timing": "castEnd",
+          "offsetSeconds": 0.85,
+          "minimumSkillLevel": 6,
+          "baseDamage": 273,
+          "target": "enemiesInArea",
+          "addsCasterAttack": false
+        }
+      ]
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "caster",
+      "centerTracking": "casterStartPosition",
+      "geometryStatus": "pending",
+      "target": "enemiesInArea",
+      "evaluation": "perHit"
+    },
+    "effectsVersion": 1,
+    "effects": [
+      {
+        "key": "earth-pillar-initial-stun",
+        "type": "control",
+        "controlKind": "stun",
+        "target": "enemiesInArea",
+        "durationSeconds": 0.5,
+        "applicationDelaySeconds": 0
+      }
+    ],
+    "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Genaue Höhe, Radien, Wegschubstrecke und Höheninteraktion mit anderen Skills werden später im Spiel abgestimmt.",
+    "description_eng": "Raises a stone pillar beneath you, carrying you upward. A 0.2-second cast is followed by 0.1 seconds of continued channeling for the initial lift. Small rock spikes deal 231 physical base damage plus 109 per additional level, up to 1212, plus your physical attack once. Enemies hit are pushed outward and stunned for 0.5 seconds. The pillar then rises over a provisional 0.85 seconds to roughly 1 to 1.5 meters and remains standing for 5 seconds. From level 6, larger spikes erupt around the fully raised pillar, dealing an additional 273 physical damage once, without another physical-attack contribution or stun. Each phase checks enemies currently in its area; escaping enemies are not automatically hit again. Cooldown starts when channeling finishes: 38 seconds minus 1 per additional level to 29, running during ascent and standing time. Mana is rounded from 25 percent of total base damage, excluding character attack: 58 to 371. Wisdom of the Salamander boosts both physical phases and its general skill Mana discount applies. No damage over time. The pillar cannot serve as ground for another pillar. Exact height, radii, push distance and interactions with other skills at different elevations remain subject to in-game tuning.",
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 231,
+            "perLevel": 109
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 38,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

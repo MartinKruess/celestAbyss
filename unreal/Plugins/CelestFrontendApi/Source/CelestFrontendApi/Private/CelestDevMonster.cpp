@@ -74,7 +74,7 @@ bool ACelestDevMonster::MoveToward(FVector Goal,double Speed)
 }
 void ACelestDevMonster::StepAi()
 {
-    if(!HasAuthority()||!bConfigured||bDead)return;
+    if(!HasAuthority()||!bConfigured||bDead||IsBeingKnockedBack())return;
     const double Now=GetWorld()->GetTimeSeconds(),Speed=300*CelestDevMap::movementSpeed*GetMovementMultiplier();
     if(Behavior==ECelestDevMonsterState::Returning)
     {

@@ -1,0 +1,21 @@
+{
+  "backup": "data/balancing/history/before-five-plate-mana-sync-1793500653066",
+  "reason": "Five plates at all ranks, using existing 25 percent of total skill base damage pricing; no new pricing rule.",
+  "values": [
+    764,
+    951,
+    1139,
+    1326,
+    1514,
+    1701,
+    1889,
+    2076,
+    2264,
+    2451,
+    2639,
+    2826,
+    3014,
+    3201,
+    3389
+  ]
+}

@@ -1,0 +1,1088 @@
+{
+  "date": "2026-11-01",
+  "areas": [
+    {
+      "number": 3,
+      "name": "Abräumer",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Kein eindeutiges Flächenmaß gespeichert",
+      "description": "Trifft mit einem einmaligen physischen Hieb bis zu drei Gegner vor dir. Der physische Grundangriffswert steigt von 75 um 52 je weiterer Skillstufe auf 543 auf Level 10. Die Mana-Kosten 19 auf Stufe 1, +13 je weiterer Stufe, maximal 136 auf Stufe 10. Die Cast Time beträgt 0,6 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Bestätigte Trefferfläche: schmales Trapez vor dem Anwender, 2,5 Meter lang, direkt vor der Figur 1 Meter und am entfernten Ende 1,5 Meter breit. Beim Einschlag am Ende der Castzeit werden die drei nächsten gültigen Gegner innerhalb dieser Fläche getroffen. Keine weiteren Treffer und kein zusätzlicher Schaden durch die Zielzahl.",
+      "tooltip": "Trifft mit einem einmaligen physischen Hieb bis zu drei Gegner vor dir.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 8,
+      "name": "Astralkörper",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "measurement": "5 m lang × 3 m breit",
+      "description": "Erschafft ein Abbild deiner selbst, das durch die Gegner fliegt, ihnen Schaden zufügt und dahinter verschwindet. Es fliegt geradlinig nach vorne und trifft alle Gegner innerhalb seiner Flugbahn, ohne Begrenzung auf sieben Gegner. Die vorläufige Animation dauert 4 Sekunden und blockiert keine weiteren Angriffe. Kein viersekündiger DoT. Magischer Skill-Grundschaden 506 auf Stufe 1, plus 236 je weiterer Stufe, bis zu 1450 auf Stufe 5. Mana-Kosten 127 auf Stufe 1, +59 je weiterer Stufe, maximal 363 auf Stufe 5. Cooldown 123 Sekunden auf Stufe 1, 115 Sekunden auf Stufe 5; bisheriger Stufenverlauf um 3 Sekunden erhöht. Castzeit 0,5 Sekunden. Jeder Gegner kann pro Anwendung höchstens einmal getroffen werden; keine Mehrfachtreffer auf dasselbe Ziel. Es handelt sich um eine gerade rechteckige Trefferbahn, nicht um einen Kreis. Die verbindliche Trefferbahn ist 5 Meter lang und 3 Meter breit und beginnt direkt vor dem Anwender in Blickrichtung. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein Abbild von dir fliegt geradlinig nach vorne und trifft alle Gegner innerhalb seiner rechteckigen Flugbahn höchstens einmal.",
+      "runtime": [
+        {
+          "class": "luminet",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 9,
+      "name": "Ätherregen",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Druide",
+        "Alchemist",
+        "Luminet",
+        "Lightmage"
+      ],
+      "measurement": "Ø 6 m · R 3 m",
+      "description": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Nach jedem Schadenstick erhält jedes eigene Gruppenmitglied im Feld einschließlich des Anwenders Heilung in Höhe von 15 Prozent des gesamten tatsächlich verursachten Lebensschadens dieses Ticks an allen getroffenen Gegnern. Der Heilwert wird nicht unter den Empfängern aufgeteilt. Kein zusätzlicher fester Heilbetrag. Bei insgesamt 1700 Lebensschaden erhält jeder berechtigte Empfänger 255 HP Heilung. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Die Gegnerauswahl erfolgt je Tick neu zufällig; die bestehenden Heilungsregeln bleiben erhalten. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+      "tooltip": "Trifft alle zwei Sekunden zufällige Gegner, höchstens einen pro eigenem Gruppenmitglied im Feld. Jedes Gruppenmitglied im Feld erhält einen Anteil des gesamten tatsächlichen Lebensschadens je Tick als Heilung.",
+      "runtime": [
+        {
+          "class": "druid",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "luminet",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend. Gruppenempfänger bleiben beim späteren Gruppensystem; derzeit Anwender im Feld."
+    },
+    {
+      "number": 15,
+      "name": "Beben",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "Ø 3 m · R 1.5 m",
+      "description": "Schmettert deine Waffe auf den Boden und erzeugt ein Beben, das getroffene Gegner schädigt und verlangsamt. Der physische Grundangriffswert steigt von 81 um 39 je weiterer Skillstufe auf 822. Die Mana-Kosten 20 auf Stufe 1, +10 je weiterer Stufe, maximal 210 auf Stufe 20. Der Cooldown sinkt von 39 auf 29 Sekunden. Die Verlangsamung beginnt bei 5 Prozent für 1 Sekunde. Auf Skilllevel 5, 10, 15 und 20 steigt sie jeweils um 1 Prozentpunkt und ihre Dauer um 0,5 Sekunden, bis zu 9 Prozent für 3 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Castzeit 0,1 Sekunden. Bestätigte Trefferfläche: einmaliger Rundumtreffer nach der Castzeit, 3 Meter Durchmesser (1,5 Meter Radius), auf alle Gegner in der Fläche. Die bestehende Verlangsamung wird auf jeden erfolgreichen Treffer angewendet.",
+      "tooltip": "Schmettert deine Waffe auf den Boden und erzeugt ein Beben, das getroffene Gegner schädigt und verlangsamt.",
+      "runtime": [
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 31,
+      "name": "Elektrisches Feld",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "measurement": "Ø 4 m · R 2 m",
+      "description": "Erzeugt ein kreisförmiges elektrisches Feld auf dem Boden. Das Feld hat 4 Meter Durchmesser, also 2 Meter Radius. Beim Auslösen verursacht es einmalig 137 magischen Skill-Grundschaden, plus 45 je weiterer Stufe, bis zu 542 auf Stufe 10. Solange Gegner im Feld stehen, erleiden sie alle 2 Sekunden zusätzlich 10 magischen Schaden, plus 3 je weiterer Stufe, bis zu 37 auf Stufe 10, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Gegner im Feld sind um 5 Prozent verlangsamt; beim Verlassen endet dieser Flächeneffekt. Feldlaufzeit 4 Sekunden auf Stufe 1 bis 4, 6 Sekunden auf Stufe 5 bis 9 und 8 Sekunden auf Stufe 10. Erster Tick nach 2 Sekunden, somit 2, 3 oder 4 Ticks bei vollständigem Aufenthalt. Mana-Kosten 63 auf Stufe 1, Stufenwerte 63, 83, 104, 124, 153, 175, 196, 218, 240, 276, maximal 276 auf Stufe 10. Cooldown 47 Sekunden, minus 1 je weiterer Stufe, bis zu 38 Sekunden. Castzeit 0,3 Sekunden. Die Laufzeitstaffel gilt wie angegeben: Stufen 1–4 vier Sekunden, Stufen 5–9 sechs Sekunden, Stufe 10 acht Sekunden. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Das Feld entsteht um die Position des anvisierten Gegners und bleibt dort stehen.",
+      "tooltip": "Ein elektrisches Bodenfeld verursacht beim Entstehen Schaden und verletzt Gegner danach wiederholt. Es verlangsamt sie nur, solange sie im Feld stehen.",
+      "runtime": [
+        {
+          "class": "herbalist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 35,
+      "name": "Energieentladung",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Entlädt nach 0,4 Sekunden Cast Time Energie und trifft Gegner in einem kreisförmigen Bereich mit 5 Metern Radius um dich einmal physisch. Der Grundangriffswert steigt von 787 um 134 je weiterer Skillstufe auf 1993 auf Level 10. Die Lebens-Kosten sinken von 30 Prozent des maximalen Lebens um 1 Prozentpunkt je weiterer Stufe auf 21 Prozent. Bei unzureichendem Leben ist der Skill nicht aktivierbar. Der Cooldown bleibt bei 180 Sekunden. Keine anhaltende Effektdauer; der einmalige Treffer erfolgt am Ende der Castzeit. Alle zu diesem Zeitpunkt im Bereich stehenden Gegner werden einmal erfasst; Treffer, Block, Crit und Schaden werden pro Gegner berechnet. Die Lebenskosten werden einmal pro Anwendung beim Einschlag bezahlt; Kosten, die den Anwender töten würden, verhindern die Anwendung.",
+      "tooltip": "Entlädt Energie und trifft Gegner in deiner Nähe mit physischem Schaden.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 38,
+      "name": "Erdbeben",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves",
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Erzeugt ein Erdbeben in einem kreisförmigen Bereich mit 5 Metern Radius um dich und trifft Gegner physisch und magisch. Verlangsamt getroffene Gegner für 3 Sekunden: auf Level 1 um 7 Prozent, je weiterer Stufe um 1 Prozentpunkt mehr, bis zu 16 Prozent auf Level 10. Der physische Grundangriffswert steigt von 167 um 53 je weiterer Stufe auf 644, der magische von 35 um 25 auf 260. Die Mana-Kosten 51 auf Stufe 1, +20 je weiterer Stufe, maximal 231 auf Stufe 10. Die Cast Time beträgt 0,1 Sekunden, der Cooldown bleibt zunächst bei 55 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein Erdbeben verletzt nahe Gegner mit physischem und magischem Schaden.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 39,
+      "name": "Erdbrecher",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Ø 5 m · R 2.5 m",
+      "description": "Bricht den Boden auf und schleudert nahe Gegner zurück. Mächtiger einmaliger physischer Flächenangriff: 501 Skill-Grundschaden auf Stufe 1, plus 611 je weiterer Stufe, insgesamt 6000 auf Stufe 10. Der aktuelle P-Angriff wird je getroffenem Gegner einmal addiert. Mana-Kosten 200 auf Stufe 1, plus 244 je weiterer Stufe, insgesamt 2396 auf Stufe 10. Finisher-Kostenkurve: ungefähr 40 % des Skill-Grundschadens, mit ganzzahligen Startkosten und Steigerungen. Cooldown unverändert von 70 um 1 Sekunde je weiterer Stufe auf 61 Sekunden. Castzeit 0,3 Sekunden. Die gespeicherte Wirkungsdauer bleibt 5 Sekunden; keine zusätzlichen wiederholten Schadenstreffer festgelegt. Bestätigt: 5 Meter Durchmesser (2,5 Meter Radius) um den Anwender; maximal die fünf nächsten Gegner in der Fläche. Ein Treffer am Ende der Castzeit. Nach erfolgreichem Schaden etwa 1 Meter Rückstoß vom Anwender weg, durch Wände oder fehlenden Boden begrenzt. Bosse werden niemals zurückgestoßen.",
+      "tooltip": "Bricht den Boden auf und schleudert nahe Gegner zurück.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 40,
+      "name": "Erlösendes Feld",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Knight",
+        "Templar"
+      ],
+      "measurement": "Ø 24 m · R 12 m",
+      "description": "Erschafft ein heiliges Feld, das deine Aggro auf Gegner erhöht. Beim Setzen trifft es betroffene Gegner einmal physisch: einmaliger Treffer. Physischer Skill-Grundschaden 187 auf Stufe 1, +120 je weiterer Stufe, maximal 1267 auf Stufe 10. Kein zusätzlicher Schaden über Zeit. Bei Aktivierung erzeugt das Feld auf betroffene Gegner einmalig 5000 zusätzliche Aggro. Dieser feste Bonus wird nach dem schadensbezogenen Aggro-Multiplikator addiert und nicht erneut multipliziert. Gruppenmitglieder im Feld erhalten 15 zusätzlichen magischen Angriff auf Stufe 1, plus 2,5 je weiterer Stufe bis zu 37,5 auf Stufe 10. Dieser Gruppenbonus ist vom Initialtreffer getrennt. Gegner im Feld verlieren auf Stufe 1 2 Prozent physische und 1 Prozent magische Verteidigung. Beide Reduktionen steigen um 1 Prozentpunkt je weiterer Stufe auf 11 Prozent physische und 10 Prozent magische Verteidigung. Die Dauer steigt gleichmäßig von 25 auf 30 Sekunden. Der Cooldown 83 Sekunden auf Stufe 1 und 74 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe 10. Castzeit 0,4 Sekunden. Ein Zeitfenster für das allgemeine Aggro-System wird hier nicht festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Trifft Gegner rund um dich einmal physisch und erzeugt zusätzliche Aggro. Das bleibende Feld schwächt die Verteidigung von Gegnern und stärkt den magischen Angriff deiner Gruppenmitglieder darin.",
+      "runtime": [
+        {
+          "class": "knight",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend. Gruppenbonus derzeit für Anwender im Feld; weitere Gruppenempfänger später."
+    },
+    {
+      "number": 48,
+      "name": "Feuer der Verdammten",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "measurement": "Stufe 1–2: Ø 3 m; Stufe 3–4: Ø 5 m; Stufe 5: Ø 7 m",
+      "description": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Das Feld bleibt am Entstehungsort stehen. Bei jedem Tick werden bis zum stufenabhängigen Ziellimit zufällige Gegner neu ausgewählt. Das bestehende Seelengewinnlimit pro Anwendung bleibt unverändert. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+      "tooltip": "Astrale Flammen umhüllen das Ziel und verletzen Gegner im Wirkungsbereich wiederholt.",
+      "runtime": [
+        {
+          "class": "ritualist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 56,
+      "name": "Geladener Nebel",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "measurement": "Ø 8 m · R 4 m",
+      "description": "Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 je weiterer Stufe, bis zu 1059 auf Stufe 15. Der Schaden erfolgt einmalig beim Erzeugen des Nebels, nicht wiederholt. Gegner im Nebel verlieren direkt 10 Genauigkeit auf Stufe 1, gleichmäßig steigend auf 25 Genauigkeit auf Stufe 15. Elektroangriffe gegen Ziele im Nebel verursachen 2 Prozent mehr Schaden. Beide Flächeneffekte gelten nur, solange der Gegner im Nebel steht. Die Nebeldauer startet bei 4 Sekunden und steigt um 1 Sekunde je weiterer Stufe auf 18 Sekunden. Mana-Kosten 44 auf Stufe 1, +16 je weiterer Stufe, maximal 268 auf Stufe 15. Castzeit 0,4 Sekunden. Cooldown vorläufig gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Der Nebel entsteht um die Position des anvisierten Gegners. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Geladener Nebel verursacht beim Entstehen einmal Schaden. Gegner im Nebel verlieren Genauigkeit und werden anfälliger für Elektroangriffe.",
+      "runtime": [
+        {
+          "class": "herbalist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 62,
+      "name": "Infernal Zyklon",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "Ø 5 m · R 2.5 m",
+      "description": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft beim Auslösen einmal das anvisierte Ziel in der Mitte. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Der Zyklon folgt dem anvisierten Ziel mit 90 Prozent der normalen Laufgeschwindigkeit. Die kreisförmige Schadensfläche hat 5 Meter Durchmesser (2,5 Meter Radius). Die periodischen Treffer erfassen alle Gegner darin. Optischer Entwurf: Tornado unten ungefähr 0,2 Meter, oben ungefähr 1,5 bis 2 Meter breit; diese sichtbare Form begrenzt nicht die Schadensfläche. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein Höllenfeuer-Zyklon trifft Gegner im betroffenen Gebiet zunächst einmal und verursacht danach wiederholt magischen Schaden.",
+      "runtime": [
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 65,
+      "name": "Klingentornado",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Verteilt insgesamt sechs physische Einzeltreffer auf Gegner im Radius von 5 Metern um die aktuelle Spielfigur. Maximal sechs verschiedene Gegner, maximal drei Treffer pro Gegner. Jeder verfügbare Gegner wird zunächst einmal angegriffen, bevor Treffer wiederholt werden. Sechs Gegner: je ein Treffer; drei Gegner: je zwei; zwei Gegner: je drei; ein Gegner: drei Treffer, die übrigen drei verfallen, wenn keine weiteren gültigen Gegner hinzukommen. Vor jedem Treffer wird die aktuelle Belegung im Radius geprüft. Keine sechs Treffer pro Gegner und keine pauschale Flächenwelle auf alle Ziele. Grundschaden je Treffer 113, +41 je weiterer Stufe bis 482 auf Stufe 10, zuzüglich aktuellem P-Angriff. Alle Ziele erhalten denselben vollen Trefferwert; kein alter 50-Prozent-Nebenzielabzug. Mana unverändert 113 +41 je weiterer Stufe bis 482, einmal pro Anwendung. Cooldown 75 minus 1 je weiterer Stufe bis 66 Sekunden. Castzeit 0,1 Sekunden. Ausführungsdauer 4 Sekunden geteilt durch effektives Angriffstempo, begrenzt auf 1 bis 4 Sekunden; Tempo wird beim Start der Folge bestimmt. Sechs gleichmäßig verteilte Trefferplätze vom Castende bis zum Ende dieser Dauer. Abbruch stoppt übrige Treffer, bereits bezahlte Kosten und Cooldown bleiben bestehen. Keine Vorwärtsbewegung und kein DoT.",
+      "tooltip": "Verteilt insgesamt sechs physische Einzeltreffer auf Gegner um dich herum. Jeder verfügbare Gegner wird zuerst einmal angegriffen; übrige Treffer werden verteilt, höchstens drei pro Gegner. Das Angriffstempo verkürzt die Folge.",
+      "runtime": [
+        {
+          "class": "villian",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 78,
+      "name": "Göttliche Heilung",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "measurement": "Ø 24 m · R 12 m",
+      "description": "Heilt die gesamte eigene Gruppe einschließlich des Heilers innerhalb von 12 Metern Radius um den Heiler. Nach der Castzeit erfolgt die erste Heilung mit dem vollen Skill-Heilwert; 1 Sekunde später folgt eine zweite Heilung mit 50 Prozent dieses Werts. Grundheilwert 162 HP auf Stufe 1, +97 je weiterer Stufe, auf Stufe 10 1035 HP. Je Gruppenmitglied insgesamt 243 HP auf Stufe 1 beziehungsweise 1552,5 HP auf Stufe 10 vor Begrenzung durch fehlende HP. Mana-Kosten 85 auf Stufe 1, +51 je weiterer Stufe, maximal 544 auf Stufe 10. Cooldown gleichmäßig von 64 auf 58 Sekunden über zehn Stufen. Castzeit 0,2 Sekunden. Gesamter visueller Ablauf ungefähr 2 Sekunden; genau zwei Heilungen, kein fortlaufender Heil-Tick. Ob Empfänger beim ersten Heal festgehalten oder beim zweiten erneut im Radius geprüft werden, ist noch offen. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Heilt dich und deine Gruppenmitglieder in deiner Nähe.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": [
+            "selfHealing"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 87,
+      "name": "Rotier Schlag",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Ø 4 m · R 2 m",
+      "description": "Führt einen rotierenden physischen Hieb aus. Der Grundangriffswert steigt von 36 um 62 je weiterer Stufe auf 594. Die Mana-Kosten 9 auf Stufe 1, +16 je weiterer Stufe, maximal 153 auf Stufe 10. Der Cooldown sinkt von 37 um 1 Sekunde je weiterer Stufe auf 28 Sekunden. Der Angriff beginnt ohne Cast Time; die Animation dauert vorläufig 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Bestätigte Trefferfläche: ein einmaliger physischer Treffer auf alle Gegner in einem Radius von 2 Metern (4 Meter Durchmesser) rund um den Anwender. Keine Zielbegrenzung. Der Treffer erfolgt bei Ausführung nach der Castzeit; die Animation bleibt getrennte Darstellung.",
+      "tooltip": "Ein rotierender Hieb trifft alle Gegner rund um dich einmal mit physischem Schaden.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 88,
+      "name": "Salve",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Archer",
+        "Hunter"
+      ],
+      "measurement": "Ø 8 m · R 4 m",
+      "description": "Schießt mehrere Wellen aus jeweils gleichzeitig abgefeuerten Pfeilen. Stufe 1: eine Welle mit 3 Pfeilen. Stufe 2: zwei Wellen mit je 3 Pfeilen. Stufe 3: 4 und 3 Pfeile. Stufe 4: 4 und 4 Pfeile. Stufe 5: drei Wellen mit 5, 4 und 3 Pfeilen. Jeder Pfeil hat 138 physischen Skill-Grundschaden; eine zusätzliche Schadensskalierung wurde noch nicht festgelegt. Castzeit 0,2 Sekunden, vorläufige Ausführungsanimation insgesamt 1 Sekunde. Keine anhaltende Wirkung nach den Einschlägen. Genaue Wellenabstände und Verteilungspriorität sind noch offen. Ein anvisierter Gegner bestimmt das Zentrum eines Kreises mit 4 Metern Radius. Gegner innerhalb dieses Bereichs können von den Pfeilen getroffen werden. Wie sich der Mittelpunkt bei Zielbewegung verhält und nach welcher Priorität Pfeile auf mehrere Ziele verteilt werden, ist noch offen. Alle Pfeile können denselben Gegner treffen, auch einen Boss. Bei mehreren Gegnern im 4-Meter-Bereich können sich die Pfeile auf diese verteilen; ein Ziel kann dabei mehrfach getroffen werden. Auf Stufe 5 sind bis zu 12 Treffer auf dasselbe Ziel möglich. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 207, 242, 276, 414, maximal 414 auf Stufe 5. Cooldown 72 Sekunden auf Stufe 1 und 64 Sekunden auf Stufe 5. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Verteilt Pfeilwellen auf Gegner im Bereich um das anvisierte Ziel. Sind wenige Gegner vorhanden, können mehrere Pfeile denselben Gegner treffen.",
+      "runtime": [
+        {
+          "class": "hunter",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 96,
+      "name": "Schmetterschlag",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer",
+        "Gladiator",
+        "Berserker"
+      ],
+      "measurement": "4 m lang × 0.5 m breit",
+      "description": "Mit roher Gewalt schlägst du auf deinen Gegner ein und verursachst dabei großen Schaden. Der physische Skill-Grundschaden steigt gleichmäßig von 111 auf Stufe 1 auf 1368 auf Stufe 10. Die Mana-Kosten 28 auf Stufe 1, +35 je weiterer Stufe, maximal 343 auf Stufe 10. Die Castzeit beträgt 0,2 Sekunden. Keine anhaltende Schadensdauer. Drei geradlinige Stränge nach vorne: einer mittig, einer 25 Grad rechts, einer 25 Grad links. Jeder Strang ist 4 Meter lang und 0,5 Meter breit und trifft bis zu drei hintereinanderstehende Gegner, die nächsten zuerst. Ein Gegner erhält je berührtem Strang einen vollständigen Schadenstreffer, maximal drei Treffer insgesamt. Pro Strang und Gegner wird der physische Skill-Grundschaden einschließlich Charakterangriff einmal berechnet. Die Auswahl erfolgt einmal am Ende der Castzeit. Mana und Cooldown einmal pro Anwendung. Cooldown 41 Sekunden auf Stufe 1 und 41 Sekunden auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Schlägt drei schmale Stränge nach vorne. Jeder Strang kann mehrere hintereinander stehende Gegner treffen; wer mehrere Stränge berührt, erhält je Strang einen Treffer.",
+      "runtime": [
+        {
+          "class": "gladiator",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 98,
+      "name": "Schockwelle der Regeneration",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Ø 5 m · R 2.5 m",
+      "description": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Bestätigte Trefferfläche: 5 Meter Durchmesser, entsprechend 2,5 Meter Radius um den Anwender. Ein Treffer auf jeden Gegner in der Fläche am Ende der 1 Sekunde Castzeit. Die bestehende Heilung wird aus dem tatsächlich verursachten Lebensschaden aller getroffenen Gegner berechnet. Keine Zielbegrenzung.",
+      "tooltip": "Eine Schockwelle verletzt nahe Gegner und heilt dich abhängig vom verursachten Schaden.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 99,
+      "name": "Schrei der Unterwelt",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Opfert 25 Prozent des maximalen Lebens. Nur aktivierbar, wenn das aktuelle Leben strikt über 25 Prozent des Maximal-Lebens liegt. Der dreisekündige Ablauf besteht aus 1 Sekunde Energie sammeln, 1 Sekunde Energie halten und 1 Sekunde Explosion; während dieser drei Sekunden +100 direkte P-Defense und +100 direkte M-Defense auf allen sechs Stufen. In der dritten Sekunde wird die Energie mit einem Schrei kreisförmig im Radius von 5 Metern um den Anwender ausgestoßen und trifft alle Gegner dort einmal magisch. Cooldown je Stufe 90/88/86/84/82/80 Sekunden. Magischer Skill-Schaden: auf allen Stufen 666 Grundschaden, zusätzlich je Stufe 0/20/40/65/95/125 Prozent des tatsächlich für diesen Skill geopferten Lebens. Die Lebensanteile ersetzen die 666 nicht. Bei 8000 Max-HP werden 2000 HP geopfert; Skill-Schaden auf Stufe 1/2/3/4/5/6: 666/1066/1466/1966/2566/3166 vor zusätzlichen Charakter- und Schadensberechnungen. Die alte Lebenszahl -25 war kein fixer HP-Abzug und wurde durch strukturierte Kosten ersetzt. Castzeit 0,1 Sekunden vor dem dreisekündigen Energieablauf. Während des Energieaufbaus ist freiwillige Bewegung gesperrt. Zum Explosionsschaden wird der aktuelle Charakter-M-Angriff addiert. Keine Manakosten im neuen Kostenentwurf. Sichtbarer Aufbau soll Gegner zum Abstandhalten bewegen und dem Anwender kurz Raum zum Reagieren oder Entkommen verschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere Knockback-Regeln werden in der zweiten Runde festgelegt. Der exakte einzelne Trefferzeitpunkt innerhalb der Explosionssekunde wird an die Animation angepasst. Stun und Rückstoß treffen den Anwender weiterhin, unterbrechen jedoch den aktivierten Energieablauf nicht. Gewöhnliche Stopp-Befehle brechen den Ablauf ebenfalls nicht ab. Die Explosion erfolgt um die aktuelle Position des Anwenders bei Freisetzung; ein Rückstoß kann die Gefahrenzone somit verschieben. Tod vor der Freisetzung lässt die Energie verflüchtigen, ohne Todesexplosion; eine bereits freigesetzte Explosion bleibt wirksam. Keine allgemeine Kontrollimmunität, der Skill entfernt keinen Stun.",
+      "tooltip": "Opfert einen Teil deines maximalen Lebens, sammelt Energie und entfesselt eine einmalige Explosion rund um dich. Getroffene Gegner werden zurückgestoßen; Bosse bleiben stehen.",
+      "runtime": [
+        {
+          "class": "ritualist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 101,
+      "name": "Schwerter des Lichtes",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Healer",
+        "Priest",
+        "Luminet",
+        "Lightmage"
+      ],
+      "measurement": "Ø 15 m · R 7.5 m",
+      "description": "Ein riesiges Schwert aus Licht spießt den anvisierten Gegner auf und verursacht einmalig magischen Skill-Grundschaden von 273 auf Stufe 1, plus 84 je weiterer Stufe, bis zu 1029 auf Stufe 10. Das Schwert und ein Feld mit 15 Metern Durchmesser beziehungsweise 7,5 Metern Radius bleiben danach bestehen. Die Feldlaufzeit steigt gleichmäßig von 10 auf 30 Sekunden. Du und deine Verbündeten erhalten im Feld 13 Intelligenz auf Stufe 1, plus 0,5 je weiterer Stufe, bis zu 17,5 auf Stufe 10. Der Bonus gilt nur während des Aufenthalts im Feld. Keine wiederholten Schadensticks festgelegt. Mana-Kosten 68 auf Stufe 1, +21 je weiterer Stufe, maximal 257 auf Stufe 10. Cooldown 72 Sekunden auf Stufe 1 und 63 Sekunden auf Stufe 10. Castzeit 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein Lichtschwert trifft das anvisierte Ziel einmal magisch. Das zurückbleibende Feld erhöht die Intelligenz von dir und Verbündeten, solange sie darin stehen.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": []
+        },
+        {
+          "class": "luminet",
+          "paths": []
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 106,
+      "name": "Sprungschlag",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Gladiator",
+        "Berserker",
+        "Abenteuer",
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "Ø 4 m · R 2 m",
+      "description": "Springt senkrecht hoch und schlägt mit der Waffe auf den Boden. Trifft Gegner in einem kreisförmigen Bereich mit 2 Metern Radius um dich, ohne Vorwärtsbewegung oder zusätzlichen Debuff. Der physische Skill-Grundschaden steigt gleichmäßig von 391 auf Stufe 1 auf 1606 auf Stufe 10. Die Mana-Kosten 98 auf Stufe 1, +34 je weiterer Stufe, maximal 404 auf Stufe 10. Der Cooldown 45 Sekunden auf Stufe 1 und 36 Sekunden auf Stufe 10. Die Aktion beginnt ohne zusätzliche Cast Time; die Animation dauert vorläufig 0,5 Sekunden. Sprunghöhe und genauer Trefferzeitpunkt werden im Spiel geprüft. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Springt senkrecht hoch und trifft beim Bodenschlag Gegner rund um dich einmal physisch, ohne Vorwärtsbewegung.",
+      "runtime": [
+        {
+          "class": "gladiator",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "adventurer",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 108,
+      "name": "Strahlendes Aurafeld",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "measurement": "Ø 8 m · R 4 m",
+      "description": "Aktiviert sofort ein 12 Sekunden dauerndes, mit dem Heiler mitbewegtes Aurafeld mit 4 Metern Radius. Der Heiler erhält Selbstheilung bei Sekunde 1, 3, 5, 7, 9 und 11. Verbündete im Feld erhalten jeweils 30 Prozent des Selbstheilungswerts bei Sekunde 2, 4, 6, 8, 10 und 12; der Heiler erhält diese zusätzlichen Verbündeten-Ticks nicht. Selbstheilung je Tick 10 HP je gelerntem Skilllevel, auf Stufe 10 100 HP. Verbündetenheilung je Tick 3 HP je gelerntem Skilllevel, auf Stufe 10 30 HP je Empfänger. Über die volle Laufzeit insgesamt 60 bis 600 HP für den Heiler und 18 bis 180 HP je durchgehend anwesendem Verbündeten. Mana-Kosten 21 auf Stufe 1, +21 je weiterer Stufe, maximal 210 auf Stufe 10. Cooldown 73 Sekunden auf Stufe 1 und 46 Sekunden auf Stufe 10. Castzeit 0 Sekunden. Bewegung ist erlaubt. Ein eigener Angriff, jede andere aktive Fähigkeit sowie jede Betäubung und andere Kontrollwirkungen, die aktive Angriffe oder aktive Fähigkeiten unterbrechen, beenden das gesamte Aurafeld und alle verbleibenden Heilticks. Reine Bewegungssperren wie Festhalten oder Fesseln brechen es nicht ab, solange sie keine aktive Handlung unterbrechen. Ohne vorzeitigen Abbruch endet es nach seiner regulären Laufzeit. Die eigenen Aura-Heilticks lösen keinen Abbruch aus. Eingehende Angriffe und erlittener Schaden brechen das Aurafeld nicht ab. Kein zusätzlicher Faith-Bonus. Eine Skalierung mit Waffen- oder Charakter-M-Angriff ist noch nicht festgelegt. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein mit dir wanderndes Aurafeld heilt dich und nahe Verbündete. Eigene Angriffe, jede andere aktive Fähigkeit und handlungsunterbrechende Kontrolle wie Betäubung beenden es. Bewegung, reine Fesseln und erlittener Schaden brechen es nicht ab.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": [
+            "selfHealing"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 109,
+      "name": "Sturm der Wut",
+      "kind": "damage",
+      "status": "notConnected",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "measurement": "Ø 6 m · R 3 m",
+      "description": "Kann nur eingesetzt werden, solange der Stärke-Buff von Ausbruch der Wut aktiv ist. Verursacht einmalig physischen Schaden an Gegnern um dich herum, ohne Mehrfachtreffer. Der physische Skill-Grundschaden steigt gleichmäßig von 281 auf Stufe 1 auf 1247 auf Stufe 10. Der Cooldown 65 Sekunden auf Stufe 1 und 55 Sekunden auf Stufe 10. Castzeit 0,3 Sekunden. Die Animation dauert vorläufig 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana. Kostet 5 Wutpunkte und kein Mana. Gibt keine Wut zurück. Zusammen mit Ausbruch der Wut (55), Wutexplosion (35) und Wutklinge (5) werden genau 100 Wutpunkte verbraucht.",
+      "tooltip": "Trifft Gegner rund um dich einmal physisch. Kann nur eingesetzt werden, solange der Buff Ausbruch der Wut aktiv ist.",
+      "runtime": [
+        {
+          "class": "gladiator",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung."
+    },
+    {
+      "number": 110,
+      "name": "Sturm des Feuers",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Erzeugt um das anvisierte Ziel eine anfangs unauffällige kreisförmige brennende Fläche mit 5 Metern Radius. Während der ersten 0,5 Sekunden entsteht kein Schaden. Danach erhebt beziehungsweise verdichtet sich das Feuer zur Mitte hin zu einer Feuersäule oder einem Feuersturm; diese visuelle Feuerphase dauert 3 Sekunden. Gesamte Feldlaufzeit 3,5 Sekunden. Der Schaden trifft jeden betroffenen Gegner genau einmal nach der 0,5-sekündigen Vorwarnung; die dreisekündige Feuerphase erzeugt keine zusätzlichen Schadensticks. Die Fläche bleibt stationär an der ursprünglichen Zielposition. Der exakte Animations-Trefferzeitpunkt wird später abgestimmt. Magischer Skill-Grundschaden 113 auf Stufe 1 und +69 je weiterer Stufe, auf Stufe 10 734. Mana-Kosten 28 auf Stufe 1, +17 je weiterer Stufe, maximal 181 auf Stufe 10. Cooldown 120 Sekunden und -2 je weiterer Stufe, auf Stufe 10 102 Sekunden. Castzeit 0,2 Sekunden. Endgültige optische Darstellung später im Spiel prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein zunächst ruhiges Feuerfeld verdichtet sich und verbrennt Gegner im Zielgebiet.",
+      "runtime": [
+        {
+          "class": "ritualist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "measurement": "Ø 16 m · R 8 m",
+      "description": "Eine Gewitterwolke bedeckt einen kreisförmigen Bereich mit 16 Metern Durchmesser beziehungsweise 8 Metern Radius. Kein Initialtreffer: Der erste volle Blitzschaden erfolgt 1 Sekunde nach Entstehung der Wolke, weitere Blitzwellen folgen alle 2 Sekunden. Pro Welle werden höchstens 5 Gegner innerhalb der Fläche getroffen, sowohl im PvE als auch im PvP. Bei jeder Welle werden die Ziele neu zufällig gewählt; sind weniger Gegner vorhanden, können entsprechend weniger getroffen werden. Die Wolke besteht auf Stufe 1 für 4 Sekunden und je weiterer Stufe 1,5 Sekunden länger, bis zu 17,5 Sekunden auf Stufe 10. Das ergibt 2 bis 9 Blitzwellen. Auf Stufe 10 trifft die letzte Welle bei Sekunde 17; die Wolke läuft danach noch 0,5 Sekunden aus. Jeder Blitz verursacht 266 magischen Skill-Grundschaden auf Stufe 1, plus 31 je weiterer Stufe, bis zu 545 auf Stufe 10, zusätzlich zum Charakter-M-Angriff. Mana-Kosten 213 auf Stufe 1, Stufenwerte 213, 356, 525, 574, 780, 1010, 1266, 1352, 1645, 1962, maximal 1962 auf Stufe 10. Castzeit 0,8 Sekunden. Cooldown beginnt bei 100 Sekunden und sinkt um 1 Sekunde je weiterer Stufe auf 91 Sekunden auf Stufe 10. Der Sturm hat keinen eigenen garantierten Stun; die passive Lähmung unterliegt ihren eigenen Regeln. Die Wolke entsteht über dem anvisierten Gegner und deckt dort das festgelegte Areal ab. Passive Effekte verwenden ihre bestehenden Proc-Regeln. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Eine Gewitterwolke trifft wiederholt wechselnde Gegner in ihrem Wirkungsbereich mit Blitzschaden.",
+      "runtime": [
+        {
+          "class": "herbalist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 113,
+      "name": "Tödlicher Tanz",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Villian",
+        "Shadowwarrior"
+      ],
+      "measurement": "Ø 7 m · R 3.5 m",
+      "description": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Die mechanische Folge nutzt die vorläufige Ausführungsdauer von 0,3 Sekunden als nominales Tempo, gleichmäßig auf die gespeicherte Trefferzahl verteilt. Kollisionsgeprüfte Wege und Serverframes können die tatsächliche Ausführung verlängern; Wände und fehlender Boden werden nicht übersprungen. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Trefferanimationen bleiben separat. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Springt zwischen nahen Gegnern umher und trifft sie mit schnellen Klingenangriffen. Bei einem einzelnen Gegner treffen ihn alle Angriffe.",
+      "runtime": [
+        {
+          "class": "villian",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 118,
+      "name": "Vakuumimpuls",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "measurement": "Ansaugen R 4 m (Ø 8 m), Zonen 30/40/30 %; Explosion R 5 m (Ø 10 m)",
+      "description": "Nach 0,4 Sekunden Castzeit trifft ausschließlich das anvisierte Ziel ein physischer Initialschlag: 266 +178,5 je weiterer Stufe bis 980 Grundschaden, zuzüglich vollem aktuellen P-Angriff. Gegner innerhalb von 4 Metern Ansaugradius (8 Meter Durchmesser) werden zum Skillzentrum gezogen. Drei Ansaugzonen mit Zugstärken 110 (stark), 100 (mittel) und 90 (schwach), bei Standard-Lauftempo 100. Die Ansaugzonen teilen den Radius von innen nach außen in 30/40/30 Prozent: stark bis 1,2 Meter, mittel über 1,2 bis 2,8 Meter, schwach über 2,8 bis 4 Meter. Der Zug wird mit freiwilliger Bewegung kombiniert und endet am Zentrum. Ansaugdauer und zugehörige Animation werden mit höheren Stufen schneller: 7 / 6,25 / 5,5 / 4,75 / 4 Sekunden. Kein wiederholter Schaden während des Ansaugens. Danach trifft eine einmalige magische Explosion alle Gegner innerhalb von 5 Metern Explosionsradius, einschließlich des ursprünglichen Ziels, falls es noch dort ist: 532 +357 bis 1960 Grundschaden zuzüglich vollem aktuellen M-Angriff je Ziel. Die Ansauganimation folgt der Wirkdauer; die abschließende Explosionsanimation ist noch nicht zeitlich festgelegt und keine zusätzliche definierte Aktionssperre. Verhalten in der Luft und Unreal-Bewegungseinheiten werden später getestet. Mana unverändert 133 +89 bis 489. Cooldown 100 −2 je weiterer Stufe bis 92 Sekunden.",
+      "tooltip": "Trifft zunächst das anvisierte Ziel physisch, zieht nahe Gegner zum Skillzentrum und verursacht zum Abschluss magischen Flächenschaden.",
+      "runtime": [
+        {
+          "class": "druid",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 126,
+      "name": "Wirbelnde Klinge",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Villian",
+        "Shadowwarrior",
+        "Abenteuer"
+      ],
+      "measurement": "Ø 8 m · R 4 m",
+      "description": "Verursacht einmalig den physischen Skill-Schaden an allen Gegnern im Radius von 4 Metern um die Spielfigur. Keine Vorwärtsbewegung, keine fünf Einzeltreffer, keine Zielbegrenzung und kein DoT. Ein Initialtreffer am Ende der Castzeit von 0,1 Sekunden. Skill-Grundschaden 277 auf Stufe 1, +35 je weiterer Stufe bis 592 auf Stufe 10, zuzüglich einmal des aktuellen P-Angriffs je Gegner. Mana-Kosten unverändert 346 +44 je weiterer Stufe bis 742, einmal pro Anwendung. Cooldown 75 minus 2 je weiterer Stufe bis 57 Sekunden. Die frühere vorläufige Animationsdauer 0,8 bis 1 Sekunde bleibt ausschließlich Darstellung und erzeugt keine weiteren Treffer.",
+      "tooltip": "Trifft alle Gegner rund um dich einmal gleichzeitig mit physischem Schaden. Du bleibst dabei an deiner Position.",
+      "runtime": [
+        {
+          "class": "adventurer",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "villian",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 127,
+      "name": "Wutexplosion",
+      "kind": "damage",
+      "status": "notConnected",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "measurement": "Ø 6 m · R 3 m",
+      "description": "Kann nur eingesetzt werden, solange der Buff Ausbruch der Wut aktiv ist. Verursacht einmalig physischen Schaden an Gegnern in einem Radius von 3 Metern um dich. Der Grundschaden steigt von 399 um 168 je weiterer Stufe auf 1911 auf Stufe 10. Gewährt keinen zusätzlichen Stärke-Buff und erzeugt keine Wut. Castzeit 0,8 Sekunden, Cooldown 54 Sekunden auf Stufe 1 und 54 Sekunden auf Stufe 10. Kostet 35 Wutpunkte und kein Mana.",
+      "tooltip": "Trifft Gegner rund um dich einmal mit physischem Schaden, solange der Buff Ausbruch der Wut aktiv ist. Erzeugt selbst keine Wut.",
+      "runtime": [
+        {
+          "class": "gladiator",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung."
+    },
+    {
+      "number": 180,
+      "name": "Seelenplage",
+      "kind": "damage",
+      "status": "notConnected",
+      "classes": [
+        "Bloodmage",
+        "Ritualist"
+      ],
+      "measurement": "5 m lang × 4 m breit",
+      "description": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Das Rechteck beginnt direkt vor dem Anwender in Blickrichtung, ist 5 Meter lang und 4 Meter breit. Genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation werden später abgestimmt. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
+      "tooltip": "Entfesselt vor dir eine Seelenplage, die mehrere Gegner mit magischem Schaden trifft.",
+      "runtime": [
+        {
+          "class": "ritualist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung."
+    },
+    {
+      "number": 204,
+      "name": "Katalysator Rein",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Druide",
+        "Alchemist"
+      ],
+      "measurement": "Kein eindeutiges Flächenmaß gespeichert",
+      "description": "Erschafft ein Verstärkungsfeld für Gruppenmitglieder der Völker Aurora. Im Feld steigen ihr physischer Angriff um 25 und ihr magischer Angriff um 50 pro Skilllevel. Auf Stufe 5 sind dies +125 P-Angriff und +250 M-Angriff. Die Felddauer beträgt 24 Sekunden auf Stufe 1 und steigt um 2 Sekunden je weiterer Stufe auf 32 Sekunden. Der Cooldown beginnt bei 180 Sekunden und sinkt um 2 Sekunden je weiterer Stufe auf 172 Sekunden. In einem bereits von einem Katalysator belegten Gebiet kann kein weiterer Katalysator platziert werden. Castzeit 1,8 Sekunden. Mana-Kosten unverändert 198 auf Stufe 1, plus 87 je weiterer Stufe bis 546 auf Stufe 5.",
+      "tooltip": "Erschafft ein Verstärkungsfeld für Gruppenmitglieder der Völker Aurora.",
+      "runtime": [
+        {
+          "class": "druid",
+          "paths": []
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 205,
+      "name": "Katalysator Unrein",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Herbalist",
+        "Witcher"
+      ],
+      "measurement": "Kein eindeutiges Flächenmaß gespeichert",
+      "description": "Erschafft ein Verstärkungsfeld für Gruppenmitglieder der Völker Menschen und Umbra. Im Feld steigen ihr physischer Angriff um 25 und ihr magischer Angriff um 50 pro Skilllevel. Auf Stufe 5 sind dies +125 P-Angriff und +250 M-Angriff. Die Felddauer beträgt 24 Sekunden auf Stufe 1 und steigt um 2 Sekunden je weiterer Stufe auf 32 Sekunden. Der Cooldown beginnt bei 180 Sekunden und sinkt um 2 Sekunden je weiterer Stufe auf 172 Sekunden. In einem bereits von einem Katalysator belegten Gebiet kann kein weiterer Katalysator platziert werden. Castzeit 1,8 Sekunden. Mana-Kosten unverändert 198 auf Stufe 1, plus 87 je weiterer Stufe bis 546 auf Stufe 5.",
+      "tooltip": "Erschafft ein Verstärkungsfeld für Gruppenmitglieder der Völker Menschen und Umbra.",
+      "runtime": [
+        {
+          "class": "herbalist",
+          "paths": []
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 207,
+      "name": "Himmlische Aufopferung",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "measurement": "Kein eindeutiges Flächenmaß gespeichert",
+      "description": "Sofortige Notfallheilung mit einer lernbaren Stufe, ausschließlich für Heiler/Priester. Opfert 90 Prozent des maximalen Manas; dieses Mana muss zur Aktivierung vorhanden sein und wird tatsächlich bezahlt. Zusätzlich werden 10 Prozent des maximalen Lebens geopfert. Beide Ressourcenpreise müssen zur Aktivierung bezahlbar sein; der Lebenspreis darf den Anwender nicht töten. Jedes andere eigene Gruppenmitglied innerhalb von 10 Metern Radius um den Heiler zum Zeitpunkt der sofortigen Heilung erhält einzeln dieselbe Heilung: 500 HP plus 1,5 HP je tatsächlich für diese Anwendung geopfertem Manapunkt. Die Heilmenge wird nicht unter den Empfängern aufgeteilt; der Anwender selbst wird nicht geheilt. Beispiel: Bei 3000 Max-Mana werden 2700 Mana und zusätzlich 10 Prozent Max-Leben geopfert, jedes andere Gruppenmitglied erhält 4550 HP vor Begrenzung durch fehlendes Leben. Keine garantierte vollständige Heilung und keine fortlaufenden Heilticks. Cooldown 900 Sekunden (15 Minuten), Castzeit 0 Sekunden; die Heilung erfolgt sofort. Die vorläufige Animation von ungefähr 2 Sekunden verzögert die Wirkung nicht; ob sie weitere Aktionen blockiert, ist noch offen. Rundung von Mana-/Heilwerten wird später zentral festgelegt.",
+      "tooltip": "Opfert eigenes Leben für eine sofortige Notfallheilung deiner Verbündeten.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": []
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 211,
+      "name": "Aurora Wellen",
+      "kind": "damage",
+      "status": "notConnected",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "measurement": "6 m lang × 4 m breit",
+      "description": "Beschwört eine Welle aus Licht, die durch eine größere Fläche fliegt. In der Mitte voller Schaden, an den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. Die Breite teilt sich quer zur Wellenrichtung in 30 Prozent linken Rand, 40 Prozent Mitte und 30 Prozent rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Schaden. Für die Zuordnung zählt ausschließlich der Positions-/Referenzpunkt des getroffenen Charakters, nicht seine sichtbare Körperbreite oder eine Überlappung mehrerer Zonen. Die exakten Übergangslinien zählen zur Mitte, jedes Ziel erhält nur einen Zonenfaktor je Treffer. Die genaue Position und Ausrichtung der Gesamtfläche relativ zum Gegner bleiben offen. M-Angriff 384 auf Stufe 1, +124 je weiterer Stufe, auf Stufe 10 insgesamt 1500. Mana-Kosten 96 auf Stufe 1, +31 je weiterer Stufe, maximal 375 auf Stufe 10. Cooldown 300 Sekunden, -7 je weiterer Stufe, auf Stufe 10 237 Sekunden. Castzeit 0,8 Sekunden. Die bisherigen 12 Sekunden sind keine bestätigte Wirkungsdauer: Animationsdauer (beispielsweise 4 Sekunden statt 12), Es werden drei Schadenswellen ausgeführt; deren Abstände und Schadensaufteilung müssen noch festgelegt werden. Ablauf: Zunächst etwa 1,5 Sekunden visuelles Spektakel am Himmel ohne Schaden; anschließend entlädt es sich als schadensverursachende Lichtwelle über die Fläche. Diese Vorphase ist keine zusätzliche Castzeit und legt die Gesamtlänge der Animation nicht fest. Die genaue zeitliche Einordnung zur Castzeit bleibt zu prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+      "tooltip": "Eine rechteckige Lichtwelle trifft Gegner vor dir. In der Mitte verursacht sie vollen Schaden, an den seitlichen Rändern halben Schaden.",
+      "runtime": [
+        {
+          "class": "luminet",
+          "paths": []
+        }
+      ],
+      "definitionReadiness": "specificRulesMissing",
+      "remainingRuleGaps": [
+        "Drei Wellen beschlossen; Platzierung, Zeitabstände und Schadensaufteilung werden wie vom Nutzer gewünscht bei der Sichtprüfung abgestimmt."
+      ],
+      "note": "Drei Wellen entschieden; Platzierung und zeitliche Abstimmung ausdrücklich für Sichtprüfung im Spiel vertagt."
+    },
+    {
+      "number": 217,
+      "name": "Göttliche Nova",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Luminet",
+        "Lightmage",
+        "Healer",
+        "Priest"
+      ],
+      "measurement": "Ø 4 m · R 2 m",
+      "description": "Im Zielgebiet um den anvisierten Gegner entsteht eine Lichtkugel. Nach 2 Sekunden explodiert sie und verursacht einmalig magischen Flächenschaden an bis zu fünf Gegnern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Das Zielgebiet bleibt stationär an der ursprünglichen Zielposition; der genaue Zeitpunkt des visuellen Zusammenziehens wird später abgestimmt. Grundschaden 473 auf Stufe 1, je weiterer Stufe bis einschließlich Stufe 9 +93 auf 1217; der letzte Schritt auf Stufe 10 gibt stattdessen +198, insgesamt 1415. Mana-Kosten 118 auf Stufe 1, Stufenwerte 118, 142, 165, 188, 211, 235, 258, 281, 304, 354, maximal 354 auf Stufe 10. Cooldown 176 Sekunden auf Stufe 1 und 158 Sekunden auf Stufe 10. Castzeit 0,4 Sekunden. Gesamtdauer der visuellen Wirkung vorläufig 2,5 Sekunden; Explosion nach 2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
+      "tooltip": "Eine Lichtkugel entsteht beim anvisierten Gegner und explodiert nach einer Verzögerung. Die Explosion trifft mehrere Gegner im Zielgebiet einmal magisch.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": [
+            "attack"
+          ]
+        },
+        {
+          "class": "luminet",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 227,
+      "name": "Dämonische Schockwelle",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Butcher",
+        "Destroyer"
+      ],
+      "measurement": "Frontkegel 3 m, ±45°",
+      "description": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3 Metern Reichweite und je 45 Grad links und rechts der Blickrichtung (90 Grad Gesamtwinkel). Keine Zielbegrenzung. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Eine Schockwelle trifft alle Gegner in einem nach vorne gerichteten Kegel mit physischem und magischem Schaden.",
+      "runtime": [
+        {
+          "class": "butcher",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 228,
+      "name": "Geheiligte Barriere",
+      "kind": "support",
+      "status": "support",
+      "classes": [
+        "Luminet",
+        "Lightmage"
+      ],
+      "measurement": "Ø 8 m · R 4 m",
+      "description": "Erschafft für 9 Sekunden eine schützende Barriere mit 4 Metern Radius um dich. Du und Verbündete innerhalb der Barriere erleiden 20 Prozent weniger magischen Schaden. Wer den Bereich verlässt, verliert den Schutz. Kostet 150 Mana, Castzeit 0,3 Sekunden. Bestehender Cooldown 300 Sekunden.",
+      "tooltip": "Eine Barriere um dich verringert den Schaden, den Verbündete in ihrem Bereich erleiden.",
+      "runtime": [
+        {
+          "class": "luminet",
+          "paths": []
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Regeln gespeichert; gemeinsame Ausführung wird gebaut und geprüft."
+    },
+    {
+      "number": 230,
+      "name": "Blutiger Durchbruch",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Gladiator",
+        "Berserker"
+      ],
+      "measurement": "Erstziel bis 2 m; 2 m Vorwärtsbewegung; danach vorderer Halbkreis R 2 m",
+      "description": "Zwei physische Trefferphasen in Blickrichtung. Zuerst wird genau ein Gegner bis 2 Meter vor dir getroffen. Danach bewegst du dich 2 Meter geradeaus durch Gegner hindurch, bei gleicher Blickrichtung. Der zweite Hieb trifft die bis zu drei nächsten weiteren Gegner im vorderen Halbkreis (180 Grad) mit 2 Metern Radius um die neue Position. Das erste Ziel ist ausgeschlossen; maximal vier verschiedene Gegner. Kein Axtwurf und kein Rundumabschluss mehr. Gesamter P-Skill-Grundschaden 540 auf Stufe 1, +540 je weiterer Stufe bis 5400: ein Drittel auf den ersten Gegner und zwei Drittel je Gegner des zweiten Hiebs. Jeder Treffer addiert einmal den aktuellen P-Angriff; der Charakterangriff wird nicht gedrittelt. Erzeugt einmalig 5 Wut beim ersten erfolgreichen Schadenstreffer, unabhängig von der Gegnerzahl. Mana unverändert 216 +216 je weiterer Stufe bis 2160, Castzeit 0,4 Sekunden, Cooldown 90 bis 81 Sekunden. Der vorhandene Abstand von einer Sekunde zwischen den ersten beiden Phasen bleibt vorläufig als Bewegungsdauer erhalten; endgültige Animation und Tempoabstimmung stehen separat aus.",
+      "tooltip": "Trifft einen Gegner vor dir, bewegt dich geradeaus durch die Gegner und trifft anschließend bis zu drei weitere Gegner im vorderen Halbkreis. Das erste Ziel wird nicht erneut getroffen. Der erste Hieb verursacht ein Drittel, jeder Folgetreffer zwei Drittel des Grundschadens.",
+      "runtime": [
+        {
+          "class": "gladiator",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 235,
+      "name": "Meteoritenschauer",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Ritualist",
+        "Bloodmage"
+      ],
+      "measurement": "Ø 12 m · R 6 m",
+      "description": "Vorläufig beibehaltener Flächenangriff: Meteoritenschauer über einer Fläche mit 12 Metern Durchmesser (6 Meter Radius). Drei Skillstufen. Der bisher gespeicherte physische Skill-Grundschaden 543 verdoppelt sich je weiterer Stufe: 543/1086/2172. Der Schaden bleibt physisch, sein zusätzlicher Charakterangriffsanteil skaliert jedoch mit dem aktuellen M-Angriff des Anwenders statt mit dessen P-Angriff. Physische Schadensboni und gegnerische physische Abwehr gehören weiterhin zum physischen Schadenskanal. Mana-Kosten 652 auf Stufe 1, Stufenwerte 652, 1304, 2608, maximal 2608 auf Stufe 3. Cooldown 280/240/200 Sekunden, auf Stufe 3 also 3 Minuten 20 Sekunden. Castzeit 0,8 Sekunden. Letztgenannte Gesamtlaufzeit 6 Sekunden. Meteoriteneinschläge erfolgen versetzt in kleinen und etwas größeren Wellen mit je sechs Meteoriten; erste Teilwelle 40 Prozent, zweite 60 Prozent, Abstand innerhalb eines Paars 0,5 Sekunden. Bestätigter Rhythmus: bei Sekunde 1/3/5 jeweils eine 40-Prozent-Welle, bei Sekunde 1,5/3,5/5,5 jeweils eine 60-Prozent-Welle. Sechs Wellen mit jeweils sechs Meteoriten, insgesamt 36 Meteoriten. Jede Teilwelle verursacht genau einen Flächentreffer bei jedem zulässigen Gegner, der zum jeweiligen Wellenzeitpunkt innerhalb der Fläche steht. Die sechs Meteoriten je Welle sind ausschließlich Optik: keine Einzelprojektiltreffer, keine lokalen Einschlags-Trefferflächen und kein zusätzlicher Schaden durch überlappende Meteoriten. Der Schaden je Ziel und Teilwelle beträgt den gespeicherten Wellenanteil (40 oder 60 Prozent) aus Skill-Grundschaden plus aktuellem M-Angriffsanteil einschließlich passendem physischen Skillschadenbonus. Ein Ziel, das während aller sechs Teilwellen in der Fläche bleibt, erhält insgesamt drei volle Schadensäquivalente. Entscheidung über langfristigen Verbleib des Skills noch offen. Vor jeder Teilwelle werden alle aktuell innerhalb der Fläche befindlichen Gegner neu ermittelt. Sind es höchstens 6, werden alle getroffen; sind es mehr, werden für diese Welle zufällig 6 unterschiedliche Gegner ohne Mehrfachauswahl desselben Gegners ausgewählt. Frühere Wellen schränken die neue Auswahl nicht ein. Gegner außerhalb der Fläche werden nicht getroffen, neu eingetretene Gegner können ab der nächsten Welle ausgewählt werden. Maximal 6 Ziele je Welle, kein Gesamtlimit unterschiedlicher Ziele über die gesamte Anwendung. Die Anzahl sichtbarer Meteoriten ist kein zusätzlicher Schadensmultiplikator. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "tooltip": "Ein Meteoritenschauer trifft Gegner wiederholt im Zielgebiet.",
+      "runtime": [
+        {
+          "class": "ritualist",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 239,
+      "name": "Frostschauer",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Healer",
+        "Priest"
+      ],
+      "measurement": "Ø 10 m · R 5 m",
+      "description": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Das Feld bleibt stationär; die bis zu drei Gegner werden je Tick neu zufällig ausgewählt. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+      "tooltip": "Eisiger Regen verletzt Gegner wiederholt im Zielgebiet.",
+      "runtime": [
+        {
+          "class": "healer",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 255,
+      "name": "Felszähne",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "5 m lang × 4 m breit",
+      "description": "Felszähne entstehen direkt vor dem Anwender und fahren in Blickrichtung nach vorne durch Gegner. Die Trefferfläche ist 4 Meter breit und ungefähr 5 Meter lang. Alle beim Initialtreffer nach der Castzeit in der Fläche befindlichen Gegner erhalten genau einmal physischen Schaden; keine Zielbegrenzung, kein DoT und kein zusätzlicher Kontrolleffekt. Drei oder vier sichtbare Felszähne werden später nach optischer Wirkung gewählt und vervielfachen den Schaden nicht. Grundschaden 73 auf Stufe 1, +46 je weiterer Stufe bis 947 auf Stufe 20, zuzüglich einmal des aktuellen P-Angriffs je getroffenem Gegner. Castzeit 0,1 Sekunden. Cooldown 34 Sekunden auf Stufe 1, minus 1 je weiterer Stufe bis 15 auf Stufe 20. Mana je Stufe gerundet 25 Prozent des Skill-Grundschadens, ohne Charakterangriff oder Gegnerzahl: 18 bis 237 Mana. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Animation und sichtbare Zahnzahl bleiben ein separater Darstellungsdurchgang.",
+      "tooltip": "Felszähne fahren direkt vor dir durch einen rechteckigen Bereich in Blickrichtung. Jeder Gegner darin erhält einmal physischen Schaden.",
+      "runtime": [
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 256,
+      "name": "Felsensalve",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "Zwei Splitterfelder, je vorne 2 m / hinten 3 m breit, 2,5 m tief",
+      "description": "Hebt Felsplatten aus dem Boden und schleudert sie auf ein Hauptziel. Beschwört fünf Felsplatten um den Anwender und schießt sie nacheinander auf das anvisierte Hauptziel; vor der letzten Platte liegt eine etwas längere Pause. Es gibt fünf Hauptzieltreffer. Jede Platte verursacht 611 physischen Grundschaden, +150 je weiterer Skillstufe bis 2711, zuzüglich einmal des aktuellen P-Angriffs. Jeder Einschlag erzeugt eine Splitterwelle hinter dem Hauptziel: bis zu vier verschiedene zufällige Nebenziele erhalten jeweils 10 Prozent des Schadens der jeweiligen Platte. Die Auswahl erfolgt je Platte neu aus den dann im Gebiet stehenden Gegnern. Das Hauptziel erhält keinen zusätzlichen Splitterschaden. Fehlende Nebenziele lassen Trefferplätze verfallen; keine Umverteilung auf bereits getroffene Gegner und keine weiteren Splitter aus Splittern. Die Splitter treffen zwei getrennte trapezförmige Felder seitlich hinter dem Hauptziel gemäß der Flächenreferenz: jedes Feld ist am Anfang 2 Meter breit, am Ende 3 Meter breit und 2,5 Meter tief. Diese bemaßte Form ersetzt den früheren Dreiecks-/30-Grad-Entwurf. Die normale Reichweite zum Hauptziel bleibt unverändert. Castzeit 0,6 Sekunden. Cooldown 65 Sekunden, −1 je weiterer Stufe bis 51 Sekunden. Vorläufige Animationsdauer 2,5 Sekunden; genaue Trefferzeitpunkte bleiben offen. Mana pro gesamter Anwendung: gerundet 25 Prozent des gesamten Grundschadens der Hauptziel-Platten, ohne Charakterangriff oder zusätzliche Gegnerzahl; 764 bis 3389. Kein DoT oder Kontrolleffekt. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Verbindliche Flächenreferenz: zwei getrennte seitliche Splitterfelder hinter dem Hauptziel entsprechend der Skizze; der Zwischenraum gehört nicht zum Splitterbereich. Bei jedem Platteneinschlag werden aus den Gegnern innerhalb dieser beiden Felder insgesamt bis zu vier verschiedene Nebenziele zufällig ausgewählt. Keine Treffer außerhalb der Felder und kein zusätzliches Kontingent pro Feld.",
+      "tooltip": "Schleudert fünf Felsplatten nacheinander auf das Hauptziel. Jeder Einschlag trifft bis zu vier zufällige weitere Gegner in zwei seitlichen Splitterfeldern dahinter mit schwächerem Splitterschaden. Das Hauptziel erhält keinen zusätzlichen Splittertreffer.",
+      "runtime": [
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    },
+    {
+      "number": 258,
+      "name": "Erdsäule",
+      "kind": "damage",
+      "status": "connected",
+      "classes": [
+        "Shamane",
+        "High Elves"
+      ],
+      "measurement": "Plattform Ø 2 m; Trefferring R 1–2 m (äußerer Ø 4 m)",
+      "description": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Die Trefferfläche reicht rundum 1 Meter über den Plattformrand hinaus, der Rückstoß beträgt 1 Meter (nicht bei Bossen). Die Plattform hat 2 Meter Durchmesser; mit dem zusätzlichen Meter rundum beträgt der äußere Trefferdurchmesser 4 Meter. Höhe und Höheninteraktion werden später im Spiel abgestimmt.",
+      "tooltip": "Eine Steinsäule hebt dich an. Felsspitzen treffen nahe Gegner, stoßen sie zurück und betäuben sie kurz; auf höheren Stufen folgt beim Ausfahren ein weiterer Schadenstreffer.",
+      "runtime": [
+        {
+          "class": "shaman",
+          "paths": [
+            "attack"
+          ]
+        }
+      ],
+      "definitionReadiness": "rulesDefined",
+      "remainingRuleGaps": [],
+      "note": "Installierter Ausführungspfad; finale Animationen und individuelle Sichttests gegebenenfalls noch ausstehend."
+    }
+  ],
+  "uncertain": [
+    {
+      "number": 47,
+      "name": "Explosionspfeil"
+    },
+    {
+      "number": 215,
+      "name": "Heiliges Kreuz"
+    },
+    {
+      "number": 219,
+      "name": "Manaexplosion"
+    },
+    {
+      "number": 221,
+      "name": "Windschlitzer"
+    },
+    {
+      "number": 232,
+      "name": "Dunkler Impuls"
+    }
+  ]
+}

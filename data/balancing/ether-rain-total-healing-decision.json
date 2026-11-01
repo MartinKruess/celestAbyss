@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-ether-rain-total-healing-1793499683965",
+  "status": "databaseDefinedUnrealPending",
+  "formula": "healPerEligibleRecipient = 0.15 * sum(actualHealthDamageThisTick)",
+  "replaces": "75 HP + 10% primary + 1% up to four additional enemies",
+  "fields": {
+    "effects": [
+      {
+        "key": "ether-rain-damage",
+        "type": "periodicDamage",
+        "target": "enemiesInArea",
+        "value": 300,
+        "unit": "flat",
+        "damageTypes": [
+          "magical"
+        ],
+        "addsCasterMagicalAttack": true,
+        "valueScaling": {
+          "type": "linear",
+          "base": 300,
+          "perLevel": 73
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 2,
+        "durationSeconds": 6,
+        "durationScaling": {
+          "type": "table",
+          "values": [
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8
+          ]
+        },
+        "periodicDamageKind": "areaAttack",
+        "maxHitsPerTargetPerTick": 1,
+        "redistributeUnusedTargetSlots": false
+      },
+      {
+        "key": "ether-rain-heal",
+        "type": "heal",
+        "target": "alliesInArea",
+        "recipientGroup": "ownGroup",
+        "distribution": "fullAmountToEachRecipient",
+        "value": 0,
+        "unit": "flat",
+        "damageSourceEffectKey": "ether-rain-damage",
+        "damageBasisStatus": "defined",
+        "healingFromDamage": {
+          "sourceTargets": "allHitEnemiesPerTick",
+          "formulaStatus": "defined",
+          "totalDamageFraction": 0.15,
+          "capsDamageTargets": false
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 2,
+        "durationSeconds": 6,
+        "durationScaling": {
+          "type": "table",
+          "values": [
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8
+          ]
+        },
+        "damageBasis": "actualHealthDamage"
+      }
+    ],
+    "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Nach jedem Schadenstick erhält jedes eigene Gruppenmitglied im Feld einschließlich des Anwenders Heilung in Höhe von 15 Prozent des gesamten tatsächlich verursachten Lebensschadens dieses Ticks an allen getroffenen Gegnern. Der Heilwert wird nicht unter den Empfängern aufgeteilt. Kein zusätzlicher fester Heilbetrag. Bei insgesamt 1700 Lebensschaden erhält jeder berechtigte Empfänger 255 HP Heilung. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Die Gegnerauswahl erfolgt je Tick neu zufällig; die bestehenden Heilungsregeln bleiben erhalten. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+    "description_eng": "Summons an ether field that deals magical damage to enemies and heals each member of your own group within the field every 2 seconds. Base magical attack per pulse increases from 300 by 73 per additional level to 957. Healing per pulse is 75 HP plus 10 percent of damage to one hit target and 1 percent of damage to each of up to four additional hit targets. Further enemies still take damage but do not contribute to healing. Each group member within the field receives the full healing. Duration starts at 6 seconds, becomes 7 seconds at level 5 and 8 seconds at level 10. Pulses occur at 2, 4, 6 and, where applicable, 8 seconds. Mana cost 110 at level 1, maximum 239 at level 10. Cast time is 0.6 seconds. Cooldown 152 seconds at level 1 and 125 seconds at level 10; previous progression increased by 2 seconds throughout. Starting diameter, primary target selection and exact damage basis remain pending. Before each tick, count own group members currently inside the field, including the caster. This count limits the number of distinct enemy targets for that tick. Each selected enemy receives at most one damage hit per tick. Unused target slots expire; extra group members do not add hits to a single enemy. Only own group members currently inside receive the full calculated healing amount per recipient. Healing formula superseded: after each damage tick, each eligible own-group ally in the field including the caster receives 15 percent of the total actual health damage dealt to all enemies by that tick. Full amount per recipient; no flat healing bonus."
+  }
+}

@@ -1,0 +1,27 @@
+import {curveValue} from './skillProgression.js';
+// Dedicated execution plans. No tooltip parsing and no replication of rank plans.
+export const batchAreaNumbers=[8,9,31,40,48,56,62,99,106,109,110,112,118,127,180,217,227,235,239,256,258];
+export const batchAreaClasses={8:['luminet'],9:['druid','luminet'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],118:['druid'],127:['gladiator'],180:['ritualist'],217:['luminet','healer'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
+export function areaExecution(s){
+ if(!batchAreaNumbers.includes(s.nr))return undefined;
+ const n=s.nr,level=s.effectiveSkillLevel??s.currentSkillLv??1,a={...s.attackArea},x=s.attackExecution??{};
+ if(a.radiusScaling)a.radiusMeters=curveValue(a.radiusScaling,level);if(a.maxTargetsScaling)a.maxTargets=curveValue(a.maxTargetsScaling,level);
+ const p={version:1,number:n,shape:a.shape??'circle',center:a.center??(n===40?'caster':'selectedTarget'),radius:100*(a.radiusMeters??a.rangeMeters??s.areaSettings?.radiusMeters??0),length:100*(a.lengthMeters??0),width:100*(a.widthMeters??0),angle:a.halfAngleDegrees??0,maxTargets:a.maxTargets??a.maxTargetsPerWave??0,random:a.targetSelection?.startsWith('random')??false,followSpeed:a.trackingSpeedFractionOfStandardMovement??0,duration:s.dur??0,healFraction:n===9?0.15:0,groupTargets:n===9,healthFraction:0,knockback:100*(x.knockbackMeters??0),threat:n===40?5000:0,phases:[],effects:[]};
+ if(n===40)p.alliedMagicBonus=s.effects.find(e=>e.key==='redeeming-field-magic')?.value??0;
+ if(n===256){p.radius=0;p.splinters={near:200,far:300,depth:250,max:4,fraction:.1};}
+ const physical=['physical','mixed'].includes(s.damageType)||[40,106,109,127,256,258].includes(n);
+ const add=(at,base=s[physical?'patk':'matk']??0,physicalDamage=physical,multiplier=1,mode='area',attack=true)=>p.phases.push({at,base,physical:physicalDamage,multiplier,mode,attack});
+ if([109,127,180].includes(n))p.resourceGate=true;
+ if(n===99){p.healthFraction=.25;add(2,(s.matk??666),false);p.sacrificeMultiplier=curveValue(x.additionalDamageFromSacrificedHealth,s.effectiveSkillLevel??s.currentSkillLv??1);p.knockback=100;}
+ else if(n===118){add(0,s.patk,true,1,'primary');add(s.dur,s.matk,false);p.pullRadius=100*s.areaSettings.radiusMeters;p.pullSpeeds=[1.1,1,.9];p.pullZones=[.3,.7,1];}
+ else if(n===256){for(const at of [0,.4,.8,1.2,2])add(at,s.patk,true,1,'plate');}
+ else if(n===235){for(const w of x.meteorWaveSequence)add(w.offsetSeconds,s.patk??s.matk,true,w.damageFraction);p.attackUsesMagic=true;}
+ else if(n===258){add(0,s.patk,true);if((s.effectiveSkillLevel??s.currentSkillLv)>=6)add(.85,273,true,1,'area',false);p.platform=true;p.innerRadius=100;p.duration=5.85;}
+ else{
+  if(![9,112,239].includes(n))add(n===110?.5:n===217?2:0,s[physical?'patk':'matk']??0,physical,1,n===62?'primary':'area');
+  for(const e of s.effects??[])if(e.type==='periodicDamage')for(let at=e.firstTickAfterSeconds;at<=e.durationSeconds+1e-6;at+=e.intervalSeconds)add(at,e.initialCalculatedDamageFraction?(s.matk??0):e.value,false,e.initialCalculatedDamageFraction??1);
+ }
+ for(const e of s.effects??[])if(['statModifier','control','damageTakenBonus'].includes(e.type)&&['enemy','enemiesInArea'].includes(e.target)&&e.controlKind!=='pull')p.effects.push({key:e.key,kind:e.type==='control'?e.controlKind:e.type==='damageTakenBonus'?'electricVulnerability':e.unit==='flat'?'flatStat':'stat',stat:({pdef:'physicalDefense',mdef:'magicalDefense',accuracy:'accuracy',movementSpeed:'movementSpeed'})[e.stat]??'',value:Math.abs(e.value??0),seconds:e.durationSeconds??1,aura:!!e.onlyWhileTargetInsideArea,stack:e.additionalSlowFractionPerHit??0,cap:e.maximumSlowFraction??0});
+ if(!p.phases.length||p.phases.some(x=>![x.at,x.base,x.multiplier].every(Number.isFinite)))throw Error('Invalid area phases '+n);
+ return p;
+}

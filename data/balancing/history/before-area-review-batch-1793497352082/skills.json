@@ -1,0 +1,266 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b6b",
+    "skillName_eng": "Astral Body",
+    "__v": 0,
+    "category": "active",
+    "cd": 123,
+    "charClass": [
+      "Luminet",
+      "Lightmage"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erschafft ein Abbild deiner selbst, das durch die Gegner fliegt, ihnen Schaden zufügt und dahinter verschwindet. Es kann auch Gegnergruppen treffen, laut bisheriger Beschreibung bis zu sieben Gegner. Die vorläufige Animation dauert 4 Sekunden und blockiert keine weiteren Angriffe. Kein viersekündiger DoT. Magischer Skill-Grundschaden 506 auf Stufe 1, plus 236 je weiterer Stufe, bis zu 1450 auf Stufe 5. Mana-Kosten 127 auf Stufe 1, +59 je weiterer Stufe, maximal 363 auf Stufe 5. Cooldown 123 Sekunden auf Stufe 1, 115 Sekunden auf Stufe 5; bisheriger Stufenverlauf um 3 Sekunden erhöht. Castzeit 0,5 Sekunden. Jeder Gegner kann pro Anwendung höchstens einmal getroffen werden; keine Mehrfachtreffer auf dasselbe Ziel. Genaue Flugbahn und Trefferbereich bleiben noch offen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Creates an image of yourself that flies through enemies, deals damage and disappears behind them. Can hit groups, up to seven enemies according to the existing description. Provisional animation lasts 4 seconds and does not block further attacks. Does not deal damage over time for four seconds. Magical skill base damage starts at 506 and increases by 236 per additional level to 1450 at level 5. Mana cost 127 at level 1, maximum 363 at level 5. Cooldown 123 seconds at level 1 and 115 seconds at level 5; previous progression increased by 3 seconds throughout. Cast time is 0.5 seconds. Each enemy can be hit at most once per activation; no repeated hits on the same target. Exact trajectory and hit area remain pending.",
+    "dmgType": "spell",
+    "matk": 506,
+    "maxSkillLv": 5,
+    "maxUpgradeLv": 10,
+    "nr": 8,
+    "skillName_de": "Astralkörper",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.5,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 123,
+      "perLevel": -2
+    },
+    "mana": 127,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 127,
+          "perLevel": 59
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 506,
+        "perLevel": 236
+      }
+    },
+    "animationDurationSeconds": 4,
+    "animationTimingStatus": "provisional",
+    "blocksOtherSkillsDuringAnimation": false,
+    "hasLingeringDamage": false,
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 123,
+              "perLevel": -2
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 506,
+            "perLevel": 236
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "attackExecution": {
+      "hitCount": 1,
+      "maxHitsPerTargetPerActivation": 1
+    },
+    "learningRequirements": {
+      "minimumCharacterLevel": 47,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 30,
+      "rankCosts": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c46",
+    "skillName_eng": "Demonic Blast",
+    "__v": 0,
+    "category": "active",
+    "cd": 125,
+    "charClass": [
+      "Butcher",
+      "Destroyer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Schlägt auf den Boden vor dir und erzeugt eine Schockwelle, die Gegner in einem kegelförmigen Bereich trifft. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Strikes the ground in front of you, creating a shock wave that hits enemies in a cone. Physical base attack by level: 172 / 344 / 688; magical base attack: 109 / 218 / 436. Both double each additional level. Mana cost 70 at level 1, maximum 280 at level 3. Cast time 0.2 seconds. Cooldown 125 seconds at level 1 and 125 seconds at level 3.",
+    "dmgType": "physical",
+    "dur": 2,
+    "matk": 109,
+    "maxSkillLv": 3,
+    "maxUpgradeLv": 10,
+    "nr": 227,
+    "patk": 172,
+    "skillName_de": "Dämonische Schockwelle",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.2,
+    "mana": 70,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            70,
+            140,
+            280
+          ],
+          "base": 70
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "table",
+        "values": [
+          172,
+          344,
+          688
+        ]
+      },
+      "matk": {
+        "type": "table",
+        "values": [
+          109,
+          218,
+          436
+        ]
+      }
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "exponential",
+              "base": 70,
+              "factor": 2
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "exponential",
+            "base": 172,
+            "factor": 2
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "exponential",
+            "base": 109,
+            "factor": 2
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "mixed",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 47,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 80,
+      "rankCosts": [
+        80,
+        100,
+        120
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

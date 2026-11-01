@@ -478,7 +478,7 @@ Wertespalten werden separat gezählt.
 | ---: | --- | --- | --- | --- |
 | 1 | Erleuchtung | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 2 | Überleben | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
-| 3 | Abräumer | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 3 | Abräumer | Physische Nahkampffläche angeschlossen | Gemeinsame Treffer-/Effektberechnung; Geometrie bestätigt | Darstellung separat |
 | 4 | Abschöpfen | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
 | 5 | Adaption | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 6 | Adrenalin | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
@@ -490,7 +490,7 @@ Wertespalten werden separat gezählt.
 | 12 | Aufladung | Buff nur auf Anwender | Rot/Brace | generisch |
 | 13 | Ausbruch der Wut | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 14 | Ausweichrolle | Bewegungsmechanik noch nicht angeschlossen | Bewegung/Kollision/Animation zusammen umsetzen | zugeordnet |
-| 15 | Beben | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 15 | Beben | Physische Nahkampffläche angeschlossen | Bestätigte Geometrie und vorhandene Wirkungen; Erdbrecher mit bossfestem Rückstoß | Darstellung separat |
 | 16 | Wasserfesseln | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Orb-Geste; eigene Zauberdarstellung fehlt | zugeordnet |
 | 17 | Blutklinge | Einzeltreffer und Lebensraub aus tatsächlichem Lebensschaden angeschlossen | Waffenbewegung/Kontaktzeit fehlt | zugeordnet |
 | 18 | Bogenschießtraining | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | zugeordnet |
@@ -510,11 +510,11 @@ Wertespalten werden separat gezählt.
 | 32 | Elementarenergie | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 33 | Energie Umwandler | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
 | 34 | Energieausbruch | Angeschlossen, nativ getestet und installiert; gemeinsame PvE-/PvP-Skillregeln | Nach Mechanik einer passenden Familie zuordnen | generisch |
-| 35 | Energieentladung | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
+| 35 | Energieentladung | Physische Nahkampffläche angeschlossen | Gemeinsame Treffer-/Effektberechnung; Geometrie bestätigt | Darstellung separat |
 | 36 | Energieschlag | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Orb-Geste; Kugel-Arbeitsstand | zugeordnet |
 | 37 | Entzugspfeil | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Pfeil-VFX vorhanden; Bogenbewegung fehlt | generisch |
 | 38 | Erdbeben | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
-| 39 | Erdbrecher | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
+| 39 | Erdbrecher | Physische Nahkampffläche angeschlossen | Bestätigte Geometrie und vorhandene Wirkungen; Erdbrecher mit bossfestem Rückstoß | Darstellung separat |
 | 40 | Erlösendes Feld | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 41 | Erste Hilfe | Selbstheilung; andere Empfänger separat | Empfänger-VFX vorhanden; Heilerbewegung fehlt | generisch |
 | 42 | Erwachen | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
@@ -540,7 +540,7 @@ Wertespalten werden separat gezählt.
 | 62 | Infernal Zyklon | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 63 | Kettenschuss | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 64 | Heilung | Selbstheilung; andere Empfänger separat | Empfänger-VFX vorhanden; Heilerbewegung fehlt | zugeordnet |
-| 65 | Klingentornado | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 65 | Klingentornado | Sechs Gesamt-Einzeltreffer verteilt, je Ziel maximal drei | Native Ausführung und bestätigte Regeln angeschlossen | Darstellung separat |
 | 66 | Kopfschuss | Physischer Projektilpfad und garantierter Crit angeschlossen | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 67 | Körperbeherrschung | Permanente Werte und bestehender Skill-Mana-Rabatt angeschlossen | Keine aktive Geste pauschal erforderlich | generisch |
 | 68 | Kristallisierte Wasserspähre | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Orb-Geste; eigene Zauberdarstellung fehlt | generisch |
@@ -559,7 +559,7 @@ Wertespalten werden separat gezählt.
 | 83 | Opfergabe | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
 | 84 | Lähmung | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
 | 86 | Präzisionsschuss | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Pfeil-VFX vorhanden; Bogenbewegung fehlt | generisch |
-| 87 | Rotier Schlag | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 87 | Rotier Schlag | Physische Nahkampffläche angeschlossen | Gemeinsame Treffer-/Effektberechnung; Geometrie bestätigt | Darstellung separat |
 | 88 | Salve | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen; Wellen vorhanden; Gebietsverteilung offen | Pfeil-VFX vorhanden; Bogenbewegung fehlt | zugeordnet |
 | 89 | Schädelspalter | Einzeltreffer und vorhandene Benommenheitsausführung angeschlossen | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 90 | Schattendolch | Angeschlossen und nativ geprüft; Sichtabnahme separat | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
@@ -568,9 +568,9 @@ Wertespalten werden separat gezählt.
 | 93 | Schildangriffstraining | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 94 | Schildstoß | Angeschlossen, nativ getestet und installiert; gemeinsame PvE-/PvP-Skillregeln | Schildbewegung vorhanden; persönliche Abnahme | zugeordnet |
 | 95 | Schildsturm | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen; Ansturm/Benommenheit vorhanden; übrige Bedingungen prüfen | Schildbewegung vorhanden; persönliche Abnahme | generisch |
-| 96 | Schmetterschlag | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Waffenbewegung/Kontaktzeit fehlt | zugeordnet |
+| 96 | Schmetterschlag | Physische Nahkampffläche angeschlossen | Bestätigte Geometrie und vorhandene Wirkungen; Erdbrecher mit bossfestem Rückstoß | Darstellung separat |
 | 97 | Schockschuss | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Pfeil-VFX vorhanden; Bogenbewegung fehlt | generisch |
-| 98 | Schockwelle der Regeneration | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 98 | Schockwelle der Regeneration | Physische Nahkampffläche angeschlossen | Gemeinsame Treffer-/Effektberechnung; Geometrie bestätigt | Darstellung separat |
 | 99 | Schrei der Unterwelt | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 100 | Schwäche des Fleisches | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 101 | Schwerter des Lichtes | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
@@ -585,7 +585,7 @@ Wertespalten werden separat gezählt.
 | 110 | Sturm des Feuers | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 111 | Sturmklinge | Ein physischer Einzelhit angeschlossen | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 112 | Tobender Sturm | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
-| 113 | Tödlicher Tanz | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
+| 113 | Tödlicher Tanz | Bewegte Zielkette angeschlossen | Bestätigte Mechanik mit vorhandener Trefferberechnung | Darstellung separat |
 | 114 | Überlebenswille | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 115 | Überschallklinge | Einzeltreffer und vorhandene Paralyseausführung angeschlossen | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 116 | Unerschöpfliche Hoffnung | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
@@ -598,7 +598,7 @@ Wertespalten werden separat gezählt.
 | 123 | Wiederaufladung | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
 | 124 | Wiederherstellung | Selbstheilung; andere Empfänger separat | Empfänger-VFX vorhanden; Heilerbewegung fehlt | zugeordnet |
 | 125 | Windfesseln | Angriff angeschlossen, Zusatzwirkungen einzeln prüfen | Orb-Geste; eigene Zauberdarstellung fehlt | zugeordnet |
-| 126 | Wirbelnde Klinge | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
+| 126 | Wirbelnde Klinge | Einmaliger Rundumtreffer, Radius 4 m, Variante B | Native Ausführung und bestätigte Regeln angeschlossen | Darstellung separat |
 | 127 | Wutexplosion | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 128 | Wutklinge | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 131 | Zweihändiges Axttraining | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | zugeordnet |
@@ -712,7 +712,7 @@ Wertespalten werden separat gezählt.
 | 252 | Streitkolbentraining | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
 | 253 | Gunst der Sylphen | Vorhandene Windskill-Schadens-/Mana-/Cooldown-/Castzeitmodifikatoren angeschlossen | Keine aktive Geste pauschal erforderlich | generisch |
 | 254 | Weisheit des Salamanders | Vorhandene Erd-/Feuerschadensboni und allgemeiner Skill-Mana-Rabatt angeschlossen | Keine aktive Geste pauschal erforderlich | generisch |
-| 255 | Felszähne | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
+| 255 | Felszähne | Vorwärts-Rechteck angeschlossen | Bestätigte Mechanik mit vorhandener Trefferberechnung | Darstellung separat |
 | 256 | Felsensalve | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
 | 257 | Feurige Leidenschaft | Angeschlossen, nativ getestet und installiert; siehe Abschlussprotokoll | Keine aktive Geste pauschal erforderlich | generisch |
 | 258 | Erdsäule | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | zugeordnet |
@@ -740,7 +740,7 @@ Hier stehen die 54 Definitionen mit mindestens einem pending-Feld außerhalb sp�
 | 53 | Gebundener Schuss | `effects.0.actionRestrictionsStatus` |
 | 56 | Geladener Nebel | `attackArea.timingStatus` |
 | 63 | Kettenschuss | `tetherSettings.delayRelationToCastTimeStatus`, `tetherSettings.enemyPullSelectionStatus`, `tetherSettings.levelFourBehaviorStatus`, `tetherSettings.worldAnchorEligibilityStatus`, `tetherSettings.worldAnchorRangeStatus` |
-| 65 | Klingentornado | `attackArea.geometryStatus`, `attackArea.timingStatus`, `attackExecution.hitTimingStatus` |
+| 65 | Klingentornado | Sechs Gesamt-Einzeltreffer verteilt, je Ziel maximal drei | Native Ausführung und bestätigte Regeln angeschlossen | Darstellung separat |
 | 66 | Kopfschuss | `attackExecution.criticalImmunityStatus`, `attackExecution.timingStatus` |
 | 70 | Kunai Todesstoß | `attackExecution.hitTimingStatus`, `usageRestrictions.pvpDamageFactorStatus` |
 | 76 | Infernaler Kreuzschlag | `attackExecution.hitTimingStatus` |
@@ -757,10 +757,10 @@ Hier stehen die 54 Definitionen mit mindestens einem pending-Feld außerhalb sp�
 | 109 | Sturm der Wut | `attackArea.timingStatus`, `attackExecution.hitTimingStatus` |
 | 110 | Sturm des Feuers | `attackArea.centerTracking` |
 | 111 | Sturmklinge | `attackExecution.hitTimingStatus` |
-| 113 | Tödlicher Tanz | `attackExecution.hitTimingStatus`, `attackArea.timingStatus` |
+| 113 | Tödlicher Tanz | Bewegte Zielkette angeschlossen | Bestätigte Mechanik mit vorhandener Trefferberechnung | Darstellung separat |
 | 115 | Überschallklinge | `attackExecution.hitTimingStatus`, `effects.0.actionRestrictionsStatus` |
 | 118 | Vakuumimpuls | `effects.0.actionRestrictionsStatus`, `effects.0.airbornePullStatus` |
-| 126 | Wirbelnde Klinge | `attackArea.geometryStatus`, `attackArea.timingStatus`, `attackExecution.hitTimingStatus` |
+| 126 | Wirbelnde Klinge | Einmaliger Rundumtreffer, Radius 4 m, Variante B | Native Ausführung und bestätigte Regeln angeschlossen | Darstellung separat |
 | 127 | Wutexplosion | `attackArea.timingStatus`, `attackExecution.hitTimingStatus` |
 | 128 | Wutklinge | `attackExecution.hitTimingStatus` |
 | 133 | Tamen | `taming.itemConsumptionStatus` |
@@ -777,7 +777,7 @@ Hier stehen die 54 Definitionen mit mindestens einem pending-Feld außerhalb sp�
 | 246 | Wilde Bindung | `companionBondSettings.magicalPetAttackMappingStatus` |
 | 248 | Kreuzhieb | `attackExecution.hitTimingStatus` |
 | 249 | Rudelangriff | `packAttackSettings.preparationTimingStatus`, `packAttackSettings.magicalCompanionDamageMappingStatus` |
-| 255 | Felszähne | `attackArea.geometryStatus` |
+| 255 | Felszähne | Vorwärts-Rechteck angeschlossen | Bestätigte Mechanik mit vorhandener Trefferberechnung | Darstellung separat |
 | 256 | Felsensalve | `attackExecution.hitTimingStatus`, `attackExecution.secondarySplinters.geometryStatus` |
 | 258 | Erdsäule | `attackExecution.knockbackResistanceStatus`, `attackExecution.terrainPlatform.geometryStatus`, `attackArea.geometryStatus` |
 | 262 | Durchdringender Schuss | `attackExecution.timingStatus` |

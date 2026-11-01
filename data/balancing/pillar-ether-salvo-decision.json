@@ -1,0 +1,256 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-pillar-ether-salvo-1793499001383",
+  "status": "databaseSavedUnrealPending",
+  "decisions": [
+    {
+      "number": 9,
+      "fields": {
+        "effects": [
+          {
+            "key": "ether-rain-damage",
+            "type": "periodicDamage",
+            "target": "enemiesInArea",
+            "value": 300,
+            "unit": "flat",
+            "damageTypes": [
+              "magical"
+            ],
+            "addsCasterMagicalAttack": true,
+            "valueScaling": {
+              "type": "linear",
+              "base": 300,
+              "perLevel": 73
+            },
+            "intervalSeconds": 2,
+            "firstTickAfterSeconds": 2,
+            "durationSeconds": 6,
+            "durationScaling": {
+              "type": "table",
+              "values": [
+                6,
+                6,
+                6,
+                6,
+                7,
+                7,
+                7,
+                7,
+                7,
+                8
+              ]
+            },
+            "periodicDamageKind": "areaAttack",
+            "maxHitsPerTargetPerTick": 1,
+            "redistributeUnusedTargetSlots": false
+          },
+          {
+            "key": "ether-rain-heal",
+            "type": "heal",
+            "target": "alliesInArea",
+            "recipientGroup": "ownGroup",
+            "distribution": "fullAmountToEachRecipient",
+            "value": 75,
+            "unit": "flat",
+            "damageSourceEffectKey": "ether-rain-damage",
+            "damageBasisStatus": "pending",
+            "primaryTargetSelectionStatus": "pending",
+            "healingFromDamage": {
+              "primaryTargetFraction": 0.1,
+              "additionalTargetFraction": 0.01,
+              "maxAdditionalTargets": 4,
+              "capsDamageTargets": false,
+              "sourceTargets": "allHitEnemiesPerTick",
+              "formulaStatus": "pending"
+            },
+            "intervalSeconds": 2,
+            "firstTickAfterSeconds": 2,
+            "durationSeconds": 6,
+            "durationScaling": {
+              "type": "table",
+              "values": [
+                6,
+                6,
+                6,
+                6,
+                7,
+                7,
+                7,
+                7,
+                7,
+                8
+              ]
+            }
+          }
+        ],
+        "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Nach jedem Schadenstick werden die Spieler im Feld geheilt. Als Schadensbezug zählen alle in diesem Tick getroffenen Gegner. Die bisherige Formel mit 75 HP, 10 Prozent eines Ziels und je 1 Prozent von höchstens vier weiteren Zielen passt nicht zu diesem Gesamtbezug; die numerische Umrechnung wird nicht ohne Festlegung verändert. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Die Gegnerauswahl erfolgt je Tick neu zufällig; die bestehenden Heilungsregeln bleiben erhalten. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu."
+      }
+    },
+    {
+      "number": 256,
+      "fields": {
+        "attackExecution": {
+          "hitCount": 5,
+          "hitCountScaling": {
+            "type": "table",
+            "values": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "damageValueScope": "perHit",
+          "targetMode": "singleEnemy",
+          "hitTimingStatus": "pending",
+          "secondarySplinters": {
+            "damageFractionOfPrimaryHit": 0.1,
+            "maxTargetsPerProjectile": 4,
+            "reselectEachProjectile": true,
+            "distinctWithinProjectile": true,
+            "excludesPrimaryTarget": true,
+            "unusedSlotsExpire": true,
+            "canCauseFurtherSplinters": false,
+            "region": "behindPrimaryTarget",
+            "geometryStatus": "pending",
+            "halfAngleDegrees": 30,
+            "triangleCount": 2
+          }
+        },
+        "description_de": "Hebt Felsplatten aus dem Boden und schleudert sie auf ein Hauptziel. Beschwört fünf Felsplatten um den Anwender und schießt sie nacheinander auf das anvisierte Hauptziel; vor der letzten Platte liegt eine etwas längere Pause. Es gibt fünf Hauptzieltreffer. Jede Platte verursacht 611 physischen Grundschaden, +150 je weiterer Skillstufe bis 2711, zuzüglich einmal des aktuellen P-Angriffs. Jeder Einschlag erzeugt eine Splitterwelle hinter dem Hauptziel: bis zu vier verschiedene zufällige Nebenziele erhalten jeweils 10 Prozent des Schadens der jeweiligen Platte. Die Auswahl erfolgt je Platte neu aus den dann im Gebiet stehenden Gegnern. Das Hauptziel erhält keinen zusätzlichen Splitterschaden. Fehlende Nebenziele lassen Trefferplätze verfallen; keine Umverteilung auf bereits getroffene Gegner und keine weiteren Splitter aus Splittern. Die Splitter fliegen hinter dem Hauptziel in zwei dreieckige Bereiche bis 30 Grad nach links und 30 Grad nach rechts. Die Reichweite ist noch nicht angegeben. Castzeit 0,6 Sekunden. Cooldown 65 Sekunden, −1 je weiterer Stufe bis 51 Sekunden. Vorläufige Animationsdauer 2,5 Sekunden; genaue Trefferzeitpunkte bleiben offen. Mana pro gesamter Anwendung: gerundet 25 Prozent des gesamten Grundschadens der Hauptziel-Platten, ohne Charakterangriff oder zusätzliche Gegnerzahl; 306 bis 3389. Kein DoT oder Kontrolleffekt. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten.",
+        "levelProgression": {
+          "version": 1,
+          "rules": [
+            {
+              "path": [
+                "statScaling",
+                "patk"
+              ],
+              "rule": {
+                "kind": "linear",
+                "base": 611,
+                "perLevel": 150
+              },
+              "source": "storedFormula"
+            },
+            {
+              "path": [
+                "resourceCosts",
+                "0",
+                "scaling"
+              ],
+              "rule": {
+                "kind": "outputCost",
+                "factor": 0.25,
+                "basis": "damage",
+                "minimum": 0
+              },
+              "source": "verifiedManaPricing"
+            },
+            {
+              "path": [
+                "cooldownScaling"
+              ],
+              "rule": {
+                "kind": "bounded",
+                "min": 0.1,
+                "rule": {
+                  "kind": "linear",
+                  "base": 65,
+                  "perLevel": -1
+                }
+              },
+              "source": "storedFormula"
+            },
+            {
+              "path": [
+                "attackExecution",
+                "hitCountScaling"
+              ],
+              "rule": {
+                "kind": "constant",
+                "value": 5
+              },
+              "source": "storedFormula"
+            }
+          ],
+          "extensionNeedsDefinition": []
+        }
+      }
+    },
+    {
+      "number": 258,
+      "fields": {
+        "attackArea": {
+          "shape": "circle",
+          "center": "caster",
+          "centerTracking": "casterStartPosition",
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "evaluation": "perHit",
+          "radiusBeyondPlatformEdgeMeters": 1,
+          "radiusMeters": 2
+        },
+        "attackExecution": {
+          "channelTimeSeconds": 0.1,
+          "hitCount": 1,
+          "damageValueScope": "perApplication",
+          "hitTimingStatus": "defined",
+          "knockbackDirection": "awayFromCaster",
+          "knockbackAppliesOnSuccessfulHit": true,
+          "knockbackResistanceStatus": "pending",
+          "terrainPlatform": {
+            "riseSeconds": 0.85,
+            "standingSeconds": 5,
+            "heightRangeMeters": {
+              "min": 1,
+              "max": 1.5
+            },
+            "liftsCaster": true,
+            "supportsFurtherTerrainSkills": false,
+            "geometryStatus": "defined",
+            "cooldownRunsDuringLifetime": true,
+            "diameterMeters": 2
+          },
+          "damagePhases": [
+            {
+              "stat": "patk",
+              "timing": "castEnd",
+              "offsetSeconds": 0,
+              "target": "enemiesInArea",
+              "addsCasterAttack": true
+            },
+            {
+              "stat": "patk",
+              "timing": "castEnd",
+              "offsetSeconds": 0.85,
+              "minimumSkillLevel": 6,
+              "baseDamage": 273,
+              "target": "enemiesInArea",
+              "addsCasterAttack": false
+            }
+          ],
+          "knockbackAffectsBosses": false,
+          "knockbackMeters": 1
+        },
+        "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Die Trefferfläche reicht rundum 1 Meter über den Plattformrand hinaus, der Rückstoß beträgt 1 Meter (nicht bei Bossen). Die Plattform hat 2 Meter Durchmesser; mit dem zusätzlichen Meter rundum beträgt der äußere Trefferdurchmesser 4 Meter. Höhe und Höheninteraktion werden später im Spiel abgestimmt."
+      }
+    }
+  ],
+  "remaining": [
+    "Ether healing numeric formula for all damaged enemies; no invented percentage.",
+    "Aurora placement and timing deferred to visual review.",
+    "Salvo splitter reach, exact hit offsets, and cost recalculation under existing pricing after five-plate decision."
+  ]
+}

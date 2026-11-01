@@ -15,13 +15,13 @@
 
 ACelestCreature::ACelestCreature()
 {
-    bReplicates = true;
+    bReplicates = true;SetReplicateMovement(true);
     SetCanBeDamaged(true);
     PrimaryActorTick.bCanEverTick = true;
     auto* Mesh=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CreatureMesh"));SetRootComponent(Mesh);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if(Cube.Succeeded())Mesh->SetStaticMesh(Cube.Object);
-    Mesh->SetCollisionProfileName(TEXT("BlockAll"));
+    Mesh->SetCollisionProfileName(TEXT("BlockAll"));Mesh->SetMobility(EComponentMobility::Movable);
     CreatureLabel=CreateDefaultSubobject<UTextRenderComponent>(TEXT("CreatureLabel"));CreatureLabel->SetupAttachment(Mesh);
     CreatureLabel->SetRelativeLocation({0,0,110});CreatureLabel->SetWorldSize(18);CreatureLabel->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
 }
@@ -59,7 +59,7 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     if (Health <= 0)
     {
         // Fence death before invoking variant/reward code, including reentrant damage callbacks.
-        Health = 0; bDead = true; ClearThreat(); SetCanBeDamaged(false);
+        Health = 0; bDead = true;CancelKnockback(); ClearThreat(); SetCanBeDamaged(false);
         Defeated(EventInstigator, Causer);
         bSelected=false;
         if(bRespawnEnabled)
@@ -87,7 +87,8 @@ void ACelestCreature::ApplyHitHealing(double ActualHealthDamage,const FDamageEve
 CelestCombat::FRatings ACelestCreature::GetCombatRatings() const
 {
     CelestCombat::FRatings R;R.BaseHitChance=bBoss?.95:.90;
-    R.Accuracy=Accuracy;R.Dodge=Dodge;R.Block=Block;R.Penetration=Penetration;
+    double AccuracyLoss=0;TMap<int32,double> AccuracyBySkill;for(const auto& D:Debuffs)if(D.Until>CelestDebuffs::Now(this)&&D.Kind==TEXT("flatStat")&&D.Stat==TEXT("accuracy"))AccuracyBySkill.FindOrAdd(D.Number)=FMath::Max(AccuracyBySkill.FindRef(D.Number),D.Value);for(const auto& P:AccuracyBySkill)AccuracyLoss+=P.Value;
+    R.Accuracy=FMath::Max(0.,Accuracy-AccuracyLoss);R.Dodge=Dodge;R.Block=Block;R.Penetration=Penetration;
     R.Crit=CritChanceRating;R.CriticalDamageBonus=CriticalDamageBonus;R.AdditionalBlock=AdditionalBlockChance;return R;
 }
 double ACelestCreature::AttackPlayer(ACelestPlayerState* Target,const CelestCombat::FDamageParts& Damage,const CelestCombat::FHitRules& Rules,int32 SkillNumber,const TArray<FCelestDebuffSpec>& Effects,FName DamageSchool)
@@ -126,6 +127,7 @@ double ACelestCreature::ResolveIncomingDamage(double Damage,const FDamageEvent& 
         Attacker=CelestCombat::HitRatings(Attacker,Hit.HitEffects);
         bool Eligible=false;for(FName T:Hit.HitEffects.CreatureTypes)if(CreatureTypes.Contains(T))Eligible=true;
         if(Eligible)Raw.Magical+=Hit.HitEffects.CreatureBonusBase*Hit.HitEffects.CreatureBonusFraction;
+        if(Hit.HitEffects.DamageSchool==TEXT("electric"))Raw.Magical*=1.+CelestDebuffs::Reduction(Debuffs,TEXT("electricVulnerability"),CelestDebuffs::Now(this));
         if(Hit.HitEffects.DamageSchool==TEXT("light"))Raw.Magical*=1.+CelestDebuffs::Reduction(Debuffs,TEXT("lightVulnerability"),CelestDebuffs::Now(this));
     }
     CelestCombat::FDefenseProfile Profile;
@@ -212,12 +214,12 @@ void ACelestCreature::RespawnCreature()
     RemoveEmbeddedArrows();
     GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);
     SetActorTransform(HomeTransform,false,nullptr,ETeleportType::TeleportPhysics);
-    ClearThreat();Health=MaxHealth;bDead=false;bCorpseHidden=false;bSelected=false;SetCanBeDamaged(true);RefreshCreature();ForceNetUpdate();
+    CancelKnockback();ClearThreat();Health=MaxHealth;bDead=false;bCorpseHidden=false;bSelected=false;SetCanBeDamaged(true);RefreshCreature();ForceNetUpdate();
     ReplayMarks.Reset();GetWorldTimerManager().ClearTimer(ReplayTimer);
     Debuffs.Reset();GetWorldTimerManager().ClearTimer(DebuffTimer);OnRep_Debuffs();
 }
 void ACelestCreature::EndPlay(const EEndPlayReason::Type Reason)
-{ReplayMarks.Reset();GetWorldTimerManager().ClearTimer(ReplayTimer);RemoveEmbeddedArrows();GetWorldTimerManager().ClearTimer(DebuffTimer);GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);Super::EndPlay(Reason);}
+{CancelKnockback();ReplayMarks.Reset();GetWorldTimerManager().ClearTimer(ReplayTimer);RemoveEmbeddedArrows();GetWorldTimerManager().ClearTimer(DebuffTimer);GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);Super::EndPlay(Reason);}
 void ACelestCreature::RemoveEmbeddedArrows()
 {
     if(!HasAuthority())return;

@@ -1,8 +1,9 @@
+import elementalSchools from '../data/target-passive-schools.json' with {type:'json'};
 import schools from '../data/skill-damage-schools.json' with {type:'json'};
 // Compile resolved catalog effects; no tooltip parsing or target-specific damage formulas.
 export function singleHitEffects(s) {
  const replay=(s.effects??[]).find(e=>e.type==='damageReplay');
- const out={guaranteedHit:s.attackExecution?.guaranteedHit===true,guaranteedCritical:s.attackExecution?.guaranteedCriticalHit===true,penetrationBonus:s.attackExecution?.penetrationBonus??0,replayChance:replay?.hitChance??0,replaySeconds:replay?.durationSeconds??0,replayFraction:replay?.value??0,critRatingBonus:0,healFlat:0,healDamageFraction:0,creatureBonusBase:0,creatureBonusFraction:0,creatureTypes:[],damageSchool:schools.skills[s.nr]??''};
+ const out={guaranteedHit:s.attackExecution?.guaranteedHit===true,guaranteedCritical:s.attackExecution?.guaranteedCriticalHit===true,penetrationBonus:s.attackExecution?.penetrationBonus??0,replayChance:replay?.hitChance??0,replaySeconds:replay?.durationSeconds??0,replayFraction:replay?.value??0,critRatingBonus:0,healFlat:0,healDamageFraction:0,creatureBonusBase:0,creatureBonusFraction:0,creatureTypes:[],damageSchool:schools.skills[s.nr]??elementalSchools.skills[s.nr]?.[0]??''};
  for(const e of s.effects??[]) {
   if(e.minimumSkillLevel>(s.effectiveSkillLevel??s.currentSkillLv??0))continue;
   if(e.type==='heal'&&e.target==='self'&&e.unit==='flat'&&!e.intervalSeconds)out.healFlat+=e.value;

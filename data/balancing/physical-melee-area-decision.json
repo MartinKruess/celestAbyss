@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-01",
+  "scope": "single-impact physical melee areas; existing per-target combat pipeline",
+  "skills": [
+    {
+      "number": 3,
+      "name": "Abräumer",
+      "shape": "trapezoid",
+      "lengthMeters": 2.5,
+      "nearWidthMeters": 1,
+      "farWidthMeters": 1.5,
+      "maxTargets": 3,
+      "selection": "nearestFirst"
+    },
+    {
+      "number": 35,
+      "name": "Energieentladung",
+      "shape": "circle",
+      "radiusMeters": 5,
+      "healthCostFraction": "existing rank curve 0.30 to 0.21"
+    },
+    {
+      "number": 87,
+      "name": "Rotier Schlag",
+      "shape": "circle",
+      "radiusMeters": 2
+    },
+    {
+      "number": 98,
+      "name": "Schockwelle der Regeneration",
+      "shape": "circle",
+      "radiusMeters": 2.5,
+      "diameterMeters": 5,
+      "healing": "existing fraction of summed actual health damage 0.015 to 0.024"
+    },
+    {
+      "number": 15,
+      "name": "Beben",
+      "shape": "circle",
+      "radiusMeters": 1.5,
+      "diameterMeters": 3,
+      "effects": "existing movement slow"
+    },
+    {
+      "number": 39,
+      "name": "Erdbrecher",
+      "shape": "circle",
+      "radiusMeters": 2.5,
+      "diameterMeters": 5,
+      "maxTargets": 5,
+      "selection": "nearestFirst",
+      "knockbackMeters": 1,
+      "knockbackAffectsBosses": false
+    },
+    {
+      "number": 96,
+      "name": "Schmetterschlag",
+      "shape": "rays",
+      "lengthMeters": 4,
+      "widthMeters": 0.5,
+      "anglesDegrees": [
+        0,
+        25,
+        -25
+      ],
+      "maxTargetsPerRay": 3,
+      "repeatTargetAcrossRays": true,
+      "damage": "one full skill-base-plus-attack hit per intersected ray"
+    }
+  ],
+  "selectionTiming": "once at cast completion",
+  "payment": "once per application; lethal health costs rejected",
+  "status": "all seven implemented, database verified, installed and natively tested",
+  "remainingSimpleAreaDecisions": [],
+  "separatePackages": [
+    "jump skill 106",
+    "multi-hit skills 65,113,126,230",
+    "rage-gated 109,127",
+    "persistent field 40",
+    "ranged physical area 255,256",
+    "meteor waves 235"
+  ],
+  "verification": {
+    "javascriptTests": 53,
+    "nativeGroupsHost": 28,
+    "nativeGroupsInstalled": 28,
+    "installedFiles": 80,
+    "hashMismatches": 0,
+    "manifest": "tmp/physical-area-installed.json"
+  },
+  "bossKnockbackRule": {
+    "meaning": "Bosses never displace; shared native helper guard",
+    "storedSkillNumbers": [
+      39,
+      233,
+      258
+    ],
+    "bossesCanBeKnockedBack": false
+  }
+}

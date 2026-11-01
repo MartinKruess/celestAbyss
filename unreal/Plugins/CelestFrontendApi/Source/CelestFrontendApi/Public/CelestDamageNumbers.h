@@ -18,7 +18,7 @@ class CELESTFRONTENDAPI_API UCelestDamageNumbers : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    void AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false);
+    void AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false);
     int32 ActiveCount() const { return Numbers.Num(); }
 protected:
     virtual void NativeOnInitialized() override;
@@ -37,7 +37,7 @@ private:
     struct FLane
     {
         TWeakObjectPtr<AActor> Target;
-        bool bPeriodic=false,bIncoming=false;
+        bool bPeriodic=false,bIncoming=false,bHealing=false;
         double Starts[5]={-100,-100,-100,-100,-100};
         double LastUsed=0;
     };

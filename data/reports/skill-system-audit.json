@@ -21,9 +21,9 @@
     },
     "classMapped": 245,
     "activeAssigned": 178,
-    "activeWithAnyPath": 103,
-    "activeWithoutPath": 75,
-    "attack": 48,
+    "activeWithAnyPath": 113,
+    "activeWithoutPath": 65,
+    "attack": 58,
     "buffSelf": 47,
     "healSelf": 7,
     "passiveWithStats": 43,
@@ -60,33 +60,33 @@
       "total": 32,
       "active": 18,
       "passive": 14,
-      "attack": 1,
+      "attack": 2,
       "buff": 4,
       "healing": 1,
       "passiveStats": 8,
-      "withoutActivePath": 11
+      "withoutActivePath": 10
     },
     {
       "class": "butcher",
       "total": 32,
       "active": 20,
       "passive": 12,
-      "attack": 5,
+      "attack": 10,
       "buff": 5,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 10
+      "withoutActivePath": 5
     },
     {
       "class": "villian",
       "total": 32,
       "active": 21,
       "passive": 11,
-      "attack": 7,
+      "attack": 10,
       "buff": 6,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 8
+      "withoutActivePath": 5
     },
     {
       "class": "summoner",
@@ -137,11 +137,11 @@
       "total": 32,
       "active": 18,
       "passive": 14,
-      "attack": 2,
+      "attack": 4,
       "buff": 4,
       "healing": 0,
       "passiveStats": 8,
-      "withoutActivePath": 12
+      "withoutActivePath": 10
     },
     {
       "class": "luminet",
@@ -226,12 +226,18 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 4,
@@ -468,12 +474,18 @@
       "classes": [
         "shaman"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 16,
@@ -882,21 +894,18 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackExecution.hitTimingStatus",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 36,
@@ -974,12 +983,18 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 40,
@@ -1535,29 +1550,23 @@
       "classes": [
         "villian"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackExecution.hitTimingStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 66,
@@ -2043,7 +2052,10 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
@@ -2053,7 +2065,10 @@
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 88,
@@ -2272,7 +2287,8 @@
         "butcher"
       ],
       "runtime": [
-        "attack"
+        "attack",
+        "physicalAreaAtImpact"
       ],
       "markers": [],
       "missing": [],
@@ -2316,12 +2332,18 @@
       "classes": [
         "butcher"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 99,
@@ -2628,25 +2650,23 @@
       "classes": [
         "villian"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "movingTargetChain"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackExecution.hitTimingStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 114,
@@ -2895,29 +2915,23 @@
         "adventurer",
         "villian"
       ],
-      "runtime": [],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
       "markers": [
         {
           "path": "animationTimingStatus",
           "value": "provisional"
-        },
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackArea.timingStatus",
-          "value": "pending"
-        },
-        {
-          "path": "attackExecution.hitTimingStatus",
-          "value": "pending"
         }
       ],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 127,
@@ -5573,17 +5587,18 @@
       "classes": [
         "shaman"
       ],
-      "runtime": [],
-      "markers": [
-        {
-          "path": "attackArea.geometryStatus",
-          "value": "pending"
-        }
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
       ],
+      "markers": [],
       "missing": [],
       "errors": [],
       "specialFields": [],
-      "prerequisitePolicyVersion": 2
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
     },
     {
       "number": 256,

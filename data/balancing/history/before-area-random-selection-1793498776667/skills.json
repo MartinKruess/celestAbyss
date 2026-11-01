@@ -1,0 +1,1628 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b6c",
+    "skillName_eng": "Ether Rain",
+    "__v": 0,
+    "category": "active",
+    "cd": 152,
+    "charClass": [
+      "Druide",
+      "Alchemist",
+      "Luminet",
+      "Lightmage"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Die Heilung je Auslösung beträgt 75 HP plus 10 Prozent des Schadens an einem getroffenen Ziel und je 1 Prozent des Schadens an bis zu vier weiteren getroffenen Zielen. Weitere Gegner erhalten weiterhin Schaden, tragen aber nicht zur Heilung bei. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Auswahl des ersten Heilungs-Bezugsziels und genaue Schadensbasis bleiben gesondert zu klären. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert.",
+    "description_eng": "Summons an ether field that deals magical damage to enemies and heals each member of your own group within the field every 2 seconds. Base magical attack per pulse increases from 300 by 73 per additional level to 957. Healing per pulse is 75 HP plus 10 percent of damage to one hit target and 1 percent of damage to each of up to four additional hit targets. Further enemies still take damage but do not contribute to healing. Each group member within the field receives the full healing. Duration starts at 6 seconds, becomes 7 seconds at level 5 and 8 seconds at level 10. Pulses occur at 2, 4, 6 and, where applicable, 8 seconds. Mana cost 110 at level 1, maximum 239 at level 10. Cast time is 0.6 seconds. Cooldown 152 seconds at level 1 and 125 seconds at level 10; previous progression increased by 2 seconds throughout. Starting diameter, primary target selection and exact damage basis remain pending. Before each tick, count own group members currently inside the field, including the caster. This count limits the number of distinct enemy targets for that tick. Each selected enemy receives at most one damage hit per tick. Unused target slots expire; extra group members do not add hits to a single enemy. Only own group members currently inside receive the full calculated healing amount per recipient.",
+    "dmgType": "spell",
+    "dur": 6,
+    "matk": 300,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 9,
+    "skillName_de": "Ätherregen",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.6,
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8
+      ]
+    },
+    "mana": 110,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            110,
+            118,
+            126,
+            133,
+            141,
+            149,
+            156,
+            164,
+            172,
+            239
+          ],
+          "base": 110
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 300,
+        "perLevel": 73
+      }
+    },
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 152,
+      "perLevel": -3
+    },
+    "effects": [
+      {
+        "key": "ether-rain-damage",
+        "type": "periodicDamage",
+        "target": "enemiesInArea",
+        "value": 300,
+        "unit": "flat",
+        "damageTypes": [
+          "magical"
+        ],
+        "addsCasterMagicalAttack": true,
+        "valueScaling": {
+          "type": "linear",
+          "base": 300,
+          "perLevel": 73
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 2,
+        "durationSeconds": 6,
+        "durationScaling": {
+          "type": "table",
+          "values": [
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8
+          ]
+        },
+        "periodicDamageKind": "areaAttack",
+        "maxHitsPerTargetPerTick": 1,
+        "redistributeUnusedTargetSlots": false
+      },
+      {
+        "key": "ether-rain-heal",
+        "type": "heal",
+        "target": "alliesInArea",
+        "recipientGroup": "ownGroup",
+        "distribution": "fullAmountToEachRecipient",
+        "value": 75,
+        "unit": "flat",
+        "damageSourceEffectKey": "ether-rain-damage",
+        "damageBasisStatus": "pending",
+        "primaryTargetSelectionStatus": "pending",
+        "healingFromDamage": {
+          "primaryTargetFraction": 0.1,
+          "additionalTargetFraction": 0.01,
+          "maxAdditionalTargets": 4,
+          "capsDamageTargets": false
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 2,
+        "durationSeconds": 6,
+        "durationScaling": {
+          "type": "table",
+          "values": [
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8
+          ]
+        }
+      }
+    ],
+    "manaPricing": {
+      "category": "heal",
+      "factor": 0.35,
+      "basis": "healingPerRecipient",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 6,
+            "changes": [
+              {
+                "level": 5,
+                "value": 7
+              },
+              {
+                "level": 10,
+                "value": 8
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "sum",
+              "terms": [
+                {
+                  "kind": "periodicSteps",
+                  "base": 110,
+                  "steps": [
+                    8,
+                    8,
+                    7
+                  ]
+                },
+                {
+                  "kind": "thresholds",
+                  "base": 0,
+                  "changes": [
+                    {
+                      "level": 10,
+                      "value": 60
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 300,
+            "perLevel": 73
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 152,
+              "perLevel": -3
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 300,
+            "perLevel": 73
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 6,
+            "changes": [
+              {
+                "level": 5,
+                "value": 7
+              },
+              {
+                "level": 10,
+                "value": 8
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "effects",
+            "1",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 6,
+            "changes": [
+              {
+                "level": 5,
+                "value": 7
+              },
+              {
+                "level": 10,
+                "value": 8
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "attackArea": {
+      "target": "enemiesInArea",
+      "geometryStatus": "defined",
+      "maxTargetsFrom": "ownGroupMembersCurrentlyInAreaIncludingCaster",
+      "targetSelectionTiming": "eachTick",
+      "center": "selectedTarget",
+      "centerTracking": "selectedTargetStartPosition",
+      "shape": "circle",
+      "radiusMeters": 3
+    },
+    "learningRequirements": {
+      "minimumCharacterLevel": 30,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04b93",
+    "skillName_eng": "Fire of the Damned",
+    "__v": 0,
+    "category": "active",
+    "cd": 57,
+    "charClass": [
+      "Ritualist",
+      "Bloodmage"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Das Feld bleibt am Entstehungsort stehen. Die Auswahl bei mehr Gegnern als dem Ziellimit bleibt offen. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Creates a field of bluish-black astral flames, around the selected target, lasting at most 10 seconds. Area and target limit increase in milestones: levels 1–2: 3-meter diameter, up to 2 enemies; levels 3–4: 5-meter diameter, up to 4 enemies; level 5: 7-meter diameter, up to 6 enemies. Each enemy successfully hit for the first time grants exactly 1 soul fragment per activation, regardless of subsequent damage ticks, with no kill requirement. The limit applies to unique enemies across the entire activation so switching targets cannot generate more than 2/4/6 souls. Further hits on the same enemy grant no extra souls. Maximum 6 souls at level 5, limited by remaining Reaper storage capacity. Target selection among excess enemies and field tracking remain pending. Initial hit at second 0 deals full calculated initial damage. Six subsequent ticks at 1.5/3/4.5/6/7.5/9 seconds each deal 30 percent of calculated initial damage (70 percent less). Before further damage calculations, all seven hits total 2.8 times the initial value if all land. The first successful hit slows movement by 5 percent; each subsequent successful field hit adds one percentage point, up to 11 percent after seven hits. Exit/reentry behavior and the exact slow expiry remain pending. Initial magical base damage 273 plus 112 per additional level, reaching 721 at level 5. Mana cost 191 at level 1, maximum 503 at level 5. Cooldown 57 minus 1.5 per additional level, reaching 51 seconds. Cast time 0.4 seconds. Replaces the previous pillar concept and its 2-second animation. No additional damage bonus based on stored souls or victim count. Field placement timing and mitigation of subsequent ticks remain pending. Soul generation also works against players in PvP under the same rules: one soul per distinct successfully hit opponent per activation, limited by target cap and available storage. Training dummies grant no soul fragments; exact training-target detection will be implemented server-side later.",
+    "dmgType": "spell",
+    "matk": 273,
+    "maxSkillLv": 5,
+    "maxUpgradeLv": 10,
+    "nr": 48,
+    "skillName_de": "Feuer der Verdammten",
+    "skillpoints": 1,
+    "animationTimingStatus": "provisional",
+    "castTimeSeconds": 0.4,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 57,
+      "perLevel": -1.5
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 191,
+          "perLevel": 78
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 273,
+        "perLevel": 112
+      }
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "selectedTarget",
+      "radiusMeters": 1.5,
+      "target": "enemiesInArea",
+      "geometryStatus": "defined",
+      "evaluation": "perHit",
+      "radiusScaling": {
+        "type": "table",
+        "values": [
+          1.5,
+          1.5,
+          2.5,
+          2.5,
+          3.5
+        ]
+      },
+      "maxTargets": 2,
+      "maxTargetsScaling": {
+        "type": "table",
+        "values": [
+          2,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      "centerTracking": "selectedTargetStartPosition"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit"
+    },
+    "dur": 10,
+    "effects": [
+      {
+        "key": "damned-fire-periodic-damage",
+        "type": "periodicDamage",
+        "target": "enemiesInArea",
+        "value": 0.3,
+        "unit": "fraction",
+        "initialCalculatedDamageFraction": 0.3,
+        "intervalSeconds": 1.5,
+        "firstTickAfterSeconds": 1.5,
+        "durationSeconds": 10,
+        "damageTypes": [
+          "magical"
+        ],
+        "damageBasisStatus": "pending",
+        "periodicDamageKind": "areaAttack"
+      },
+      {
+        "key": "damned-fire-stacking-slow",
+        "type": "statModifier",
+        "target": "enemy",
+        "stat": "movementSpeed",
+        "value": -0.05,
+        "unit": "fraction",
+        "applicationTrigger": "ownSkillHit",
+        "targetSkillNumber": 48,
+        "additionalSlowFractionPerHit": 0.01,
+        "maximumSlowFraction": 0.11,
+        "durationSeconds": 10,
+        "slowLifetimeStatus": "pending"
+      }
+    ],
+    "effectsVersion": 1,
+    "soulGenerationSettings": {
+      "onSuccessfulHit": true,
+      "fragmentsPerUniqueEnemy": 1,
+      "oncePerEnemyPerActivation": true,
+      "requiresKill": false,
+      "maximumUniqueEnemiesScaling": {
+        "type": "table",
+        "values": [
+          2,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      "allowsPvpTargets": true,
+      "excludesTrainingDummies": true
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 57,
+              "perLevel": -1.5
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 191,
+              "perLevel": 78
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 273,
+            "perLevel": 112
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "attackArea",
+            "radiusScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 1.5,
+            "steps": [
+              0,
+              1
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "attackArea",
+            "maxTargetsScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 2,
+            "steps": [
+              0,
+              2
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "soulGenerationSettings",
+            "maximumUniqueEnemiesScaling"
+          ],
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 2,
+            "steps": [
+              0,
+              2
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 23,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 30,
+      "rankCosts": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c17",
+    "skillName_eng": "Soul Plague",
+    "__v": 0,
+    "category": "active",
+    "cd": 85,
+    "charClass": [
+      "Bloodmage",
+      "Ritualist"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Das Rechteck beginnt direkt vor dem Anwender in Blickrichtung, ist 5 Meter lang und 4 Meter breit. Genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation werden später abgestimmt.",
+    "description_eng": "Independent one-time magical area attack in a rectangle in front of the caster, hitting up to six enemies. No persistent field, seed marks or Soul Shackle/Torment/Harvest requirement. Consumes 3 soul fragments at level 1 plus 3 per additional level, reaching 30 at level 10; no Mana cost. Requires sufficient fragments and ready cooldown. Magical base damage per hit enemy 171 plus 58 per additional level, reaching 693. Cooldown 85 minus 1 per additional level, reaching 76 seconds. Cast time 0.3 seconds, provisional animation 4 seconds at every level. Exactly one hit per enemy, no damage over time. The rectangle starts directly ahead of the caster along the facing direction and is 5 meters long and 4 meters wide. Animation timing and action blocking remain for later review.",
+    "dmgType": "spell",
+    "matk": 171,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 180,
+    "skillName_de": "Seelenplage",
+    "skillpoints": 1,
+    "animationDurationSeconds": 4,
+    "animationTimingStatus": "provisional",
+    "attackArea": {
+      "shape": "rectangle",
+      "center": "caster",
+      "maxTargets": 6,
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "geometryStatus": "defined",
+      "lengthMeters": 5,
+      "widthMeters": 4
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit"
+    },
+    "castTimeSeconds": 0.3,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 85,
+      "perLevel": -1
+    },
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "hasLingeringDamage": false,
+    "resourceCosts": [
+      {
+        "resource": "soulFragments",
+        "reference": "currentSoulFragments",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 3,
+          "perLevel": 3
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 171,
+        "perLevel": 58
+      }
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 85,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "constant",
+            "value": 0
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 3,
+              "perLevel": 3
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 171,
+            "perLevel": 58
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 65,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 13,
+      "rankCosts": [
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49,
+        55,
+        61,
+        67
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c36",
+    "skillName_eng": "Aurora Waves",
+    "__v": 0,
+    "category": "active",
+    "cd": 300,
+    "charClass": [
+      "Luminet",
+      "Lightmage"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Beschwört eine Welle aus Licht, die durch eine größere Fläche fliegt. In der Mitte voller Schaden, an den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. Die Breite teilt sich quer zur Wellenrichtung in 30 Prozent linken Rand, 40 Prozent Mitte und 30 Prozent rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Schaden. Für die Zuordnung zählt ausschließlich der Positions-/Referenzpunkt des getroffenen Charakters, nicht seine sichtbare Körperbreite oder eine Überlappung mehrerer Zonen. Die exakten Übergangslinien zählen zur Mitte, jedes Ziel erhält nur einen Zonenfaktor je Treffer. Die genaue Position und Ausrichtung der Gesamtfläche relativ zum Gegner bleiben offen. M-Angriff 384 auf Stufe 1, +124 je weiterer Stufe, auf Stufe 10 insgesamt 1500. Mana-Kosten 96 auf Stufe 1, +31 je weiterer Stufe, maximal 375 auf Stufe 10. Cooldown 300 Sekunden, -7 je weiterer Stufe, auf Stufe 10 237 Sekunden. Castzeit 0,8 Sekunden. Die bisherigen 12 Sekunden sind keine bestätigte Wirkungsdauer: Animationsdauer (beispielsweise 4 Sekunden statt 12), Trefferzahl und mögliche anhaltende Wirkung müssen noch geklärt werden. Ablauf: Zunächst etwa 1,5 Sekunden visuelles Spektakel am Himmel ohne Schaden; anschließend entlädt es sich als schadensverursachende Lichtwelle über die Fläche. Diese Vorphase ist keine zusätzliche Castzeit und legt die Gesamtlänge der Animation nicht fest. Die genaue zeitliche Einordnung zur Castzeit bleibt zu prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Summons a wave of light traveling through a large area. Full damage in the center, half damage at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to the selected enemy. Across the wave width, the left edge occupies 30 percent, the center 40 percent, and the right edge 30 percent. For a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage half. Determine the zone solely from the character reference position, not visible body width or overlap. Exact transition lines belong to the center; each hit applies only one zone multiplier. Exact placement and orientation of the overall area relative to the target remain pending. Magical attack 384 plus 124 per additional level, totaling 1500 at level 10. Mana cost 96 at level 1, maximum 375 at level 10. Cooldown 300 minus 7 per additional level, totaling 237 seconds. Cast time 0.8 seconds. The old 12-second duration is unconfirmed: animation duration (possibly 4 rather than 12 seconds), hit count and any lingering effect remain pending. Sequence: approximately 1.5 seconds of visual spectacle in the sky without damage, followed by discharge as a damaging light wave across the area. This visual prelude is not an additional cast time and does not define total animation length. Its exact timing relative to the cast remains to be reviewed.",
+    "dmgType": "spell",
+    "matk": 384,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 211,
+    "skillName_de": "Aurora Wellen",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.8,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 300,
+      "perLevel": -7
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 96,
+          "perLevel": 31
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 384,
+        "perLevel": 124
+      }
+    },
+    "waveDamageProfile": {
+      "centerDamageMultiplier": 1,
+      "edgeDamageMultiplier": 0.5,
+      "edgeWidthStatus": "defined",
+      "areaDimensionsStatus": "defined",
+      "hitFrequencyStatus": "pending",
+      "visualPreludeSeconds": 1.5,
+      "damageStartsAfterVisualPrelude": true,
+      "leftWidthFraction": 0.3,
+      "centerWidthFraction": 0.4,
+      "rightWidthFraction": 0.3,
+      "targetPositionBasis": "characterReferencePoint",
+      "boundaryAssignment": "centerIncludesBoundaries"
+    },
+    "attackArea": {
+      "shape": "rectangle",
+      "center": "skillCenter",
+      "lengthMeters": 6,
+      "widthMeters": 4,
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "centerTracking": "pending"
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 300,
+              "perLevel": -7
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 384,
+            "perLevel": 124
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 55,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 13,
+      "rankCosts": [
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49,
+        55,
+        61,
+        67
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c3c",
+    "skillName_eng": "Divine Nova",
+    "__v": 0,
+    "category": "active",
+    "cd": 176,
+    "charClass": [
+      "Luminet",
+      "Lightmage",
+      "Healer",
+      "Priest"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Im Zielgebiet um den anvisierten Gegner entsteht eine Lichtkugel. Nach 2 Sekunden explodiert sie und verursacht einmalig magischen Flächenschaden an bis zu fünf Gegnern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Der genaue Zeitpunkt des Zusammenziehens und die Mitbewegung des Zielgebiets bleiben offen. Grundschaden 473 auf Stufe 1, je weiterer Stufe bis einschließlich Stufe 9 +93 auf 1217; der letzte Schritt auf Stufe 10 gibt stattdessen +198, insgesamt 1415. Mana-Kosten 118 auf Stufe 1, Stufenwerte 118, 142, 165, 188, 211, 235, 258, 281, 304, 354, maximal 354 auf Stufe 10. Cooldown 176 Sekunden auf Stufe 1 und 158 Sekunden auf Stufe 10. Castzeit 0,4 Sekunden. Gesamtdauer der visuellen Wirkung vorläufig 2,5 Sekunden; Explosion nach 2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "A sphere of light forms in the target area around the selected enemy. After 2 seconds it explodes, dealing magical area damage once to up to five enemies; no repeated damage. The visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a 4-meter-diameter area (2-meter radius). Exact contraction timing and target-area tracking remain pending. Base damage 473 at level 1, +93 per additional level through level 9 (1217); the final step to level 10 instead adds 198, totaling 1415. Mana cost 118 at level 1, maximum 354 at level 10. Cooldown 176 seconds at level 1 and 158 seconds at level 10. Cast time 0.4 seconds. Provisional total visual effect duration 2.5 seconds; explosion after 2 seconds.",
+    "dmgType": "spell",
+    "matk": 473,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 217,
+    "skillName_de": "Göttliche Nova",
+    "skillpoints": 1,
+    "animationDurationSeconds": 2.5,
+    "animationTimingStatus": "provisional",
+    "attackArea": {
+      "shape": "circle",
+      "center": "selectedTarget",
+      "geometryStatus": "defined",
+      "maxTargets": 5,
+      "radiusMeters": 2,
+      "centerTracking": "pending"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "explosionDelayAfterCreationSeconds": 2
+    },
+    "castTimeSeconds": 0.4,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 176,
+      "perLevel": -2
+    },
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            118,
+            142,
+            165,
+            188,
+            211,
+            235,
+            258,
+            281,
+            304,
+            354
+          ],
+          "base": 118
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "table",
+        "values": [
+          473,
+          566,
+          659,
+          752,
+          845,
+          938,
+          1031,
+          1124,
+          1217,
+          1415
+        ]
+      }
+    },
+    "visualSphereProfile": {
+      "initialDiameterMeters": 2,
+      "contractedDiameterMeters": 0.5,
+      "contractionTimingStatus": "pending"
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 176,
+              "perLevel": -2
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "constant",
+            "value": 2.5
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "sum",
+            "terms": [
+              {
+                "kind": "linear",
+                "base": 473,
+                "perLevel": 93
+              },
+              {
+                "kind": "thresholds",
+                "base": 0,
+                "changes": [
+                  {
+                    "level": 10,
+                    "value": 105
+                  }
+                ]
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 25,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6ad16c307a9be0e8beddf80f",
+    "activationRequirements": {
+      "targetHealthBelowFractionScaling": {
+        "values": []
+      }
+    },
+    "tetherSettings": {
+      "worldAnchorKinds": []
+    },
+    "collectedPointScaling": {
+      "thresholds": [],
+      "durationSecondsByTier": [],
+      "baseDamageBonusFractionByTier": []
+    },
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 32,
+        "perLevel": 26.555555555555557
+      }
+    },
+    "castTimeSeconds": 0.4,
+    "attackExecution": {
+      "hitCountScaling": {
+        "values": []
+      },
+      "damageMultiplierScaling": {
+        "values": []
+      },
+      "armorIgnoreFractionByLevel": []
+    },
+    "attackArea": {
+      "centerTracking": "pending",
+      "maxTargets": 3,
+      "shape": "circle",
+      "center": "selectedTarget",
+      "radiusMeters": 5,
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "perHit"
+    },
+    "movement": {
+      "distanceScaling": {
+        "values": []
+      },
+      "hopDirections": []
+    },
+    "durationScaling": {
+      "type": "linear",
+      "base": 4,
+      "perLevel": 0.4444444444444444
+    },
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 53,
+      "perLevel": -1
+    },
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            26,
+            47,
+            102,
+            134,
+            166,
+            264,
+            306,
+            349,
+            489,
+            542
+          ],
+          "base": 26
+        }
+      }
+    ],
+    "effectsVersion": 1,
+    "effects": [
+      {
+        "targetCreatureTypes": [],
+        "damageSchool": "ice",
+        "requiredActiveSkillNumbers": [],
+        "firstTickAfterSeconds": 1.5,
+        "disablesEffects": [],
+        "valueScaling": {
+          "type": "linear",
+          "base": 32,
+          "perLevel": 26.555555555555557
+        },
+        "durationScaling": {
+          "type": "linear",
+          "base": 4,
+          "perLevel": 0.4444444444444444
+        },
+        "type": "periodicDamage",
+        "target": "enemiesInArea",
+        "allowedRaces": [],
+        "value": 32,
+        "unit": "flat",
+        "damageTypes": [
+          "magical"
+        ],
+        "intervalSeconds": 1.5,
+        "durationSeconds": 4,
+        "key": "ice-rain-periodic-damage",
+        "addsCasterMagicalAttack": true,
+        "periodicDamageKind": "areaAttack"
+      },
+      {
+        "key": "frost-shower-movement-slow",
+        "type": "statModifier",
+        "target": "enemy",
+        "stat": "movementSpeed",
+        "value": -0.01,
+        "unit": "fraction",
+        "valueAtMaxLevel": -0.1,
+        "progressionStatus": "defined",
+        "durationSeconds": 3,
+        "applicationTrigger": "ownSkillHit",
+        "targetSkillNumber": 239,
+        "maxStacksPerTarget": 1,
+        "reapplicationPolicy": "refreshDuration",
+        "valueScaling": {
+          "type": "linear",
+          "base": -0.01,
+          "perLevel": -0.01
+        }
+      }
+    ],
+    "burstUsage": {
+      "usesPerBurstScaling": {
+        "values": []
+      },
+      "afterBurstCooldownScaling": {
+        "values": []
+      },
+      "belowTargetHealthFractionByLevel": [],
+      "usesBelowThresholdByLevel": []
+    },
+    "triggerCondition": {
+      "chancePerCheckScaling": {
+        "values": []
+      },
+      "chancePerCheck": null,
+      "healthThresholds": []
+    },
+    "allowedRaces": [],
+    "isClassCore": false,
+    "nr": 239,
+    "skillName_eng": "Frost Shower",
+    "skillName_de": "Frostschauer",
+    "charClass": [
+      "Healer",
+      "Priest"
+    ],
+    "currentSkillLv": 0,
+    "maxSkillLv": 10,
+    "currentUpgradeLv": 0,
+    "maxUpgradeLv": 10,
+    "category": "active",
+    "description_eng": "Creates icy rain within a 5-meter radius around the selected target. Each tick hits at most 3 enemies. No additional initial hit; first tick at 1.5 seconds, then every 1.5 seconds. Field duration starts at 4 seconds and increases evenly to 8 seconds at level 10. Magical skill base damage per tick per enemy starts at 32 and increases evenly to 271 at level 10. At maximum level ticks occur at 1.5 / 3 / 4.5 / 6 / 7.5 seconds, totaling 1355 skill base damage per continuously hit target. Each tick adds the caster’s current magical attack to skill base damage. Each hit slows movement by 1 percent at level 1, plus 1 percentage point per additional level to 10 percent. Slow lasts 3 seconds after each hit; subsequent hits refresh duration only. Mana cost 26 at level 1, maximum 542 at level 10. Cast time 0.4 seconds. Cooldown 53 seconds at level 1 and 44 seconds at level 10. Target selection per tick and field tracking remain pending. No collected points.",
+    "description_de": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Auswahl der bis zu drei Ziele je Tick und Mitbewegung des Feldes bleiben offen. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "dmgType": "spell",
+    "skillpoints": 1,
+    "matk": 32,
+    "dur": 4,
+    "__v": 0,
+    "cd": 53,
+    "manaPricing": {
+      "category": "finisher",
+      "factor": 0.4,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 32,
+            "perLevel": 26.555555555555557
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 4,
+            "perLevel": 0.4444444444444444
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 53,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.4,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 32,
+            "perLevel": 26.555555555555557
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 4,
+            "perLevel": 0.4444444444444444
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "1",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": -0.01,
+            "perLevel": -0.01
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 37,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6ad514a36f8a3e08cd8034d0",
+    "nr": 258,
+    "skillName_de": "Erdsäule",
+    "skillName_eng": "Earth Pillar",
+    "category": "active",
+    "dmgType": "physical",
+    "charClass": [
+      "Shamane",
+      "High Elves"
+    ],
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "skillpoints": 1,
+    "patk": 231,
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 231,
+        "perLevel": 109
+      }
+    },
+    "mana": 58,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "base": 58,
+          "values": [
+            58,
+            85,
+            112,
+            140,
+            167,
+            262,
+            290,
+            317,
+            344,
+            371
+          ]
+        }
+      }
+    ],
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "castTimeSeconds": 0.2,
+    "cd": 38,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 38,
+      "perLevel": -1
+    },
+    "dur": 5.85,
+    "hasLingeringDamage": false,
+    "attackExecution": {
+      "channelTimeSeconds": 0.1,
+      "hitCount": 1,
+      "damageValueScope": "perApplication",
+      "hitTimingStatus": "defined",
+      "knockbackDirection": "awayFromCaster",
+      "knockbackAppliesOnSuccessfulHit": true,
+      "knockbackResistanceStatus": "pending",
+      "terrainPlatform": {
+        "riseSeconds": 0.85,
+        "standingSeconds": 5,
+        "heightRangeMeters": {
+          "min": 1,
+          "max": 1.5
+        },
+        "liftsCaster": true,
+        "supportsFurtherTerrainSkills": false,
+        "geometryStatus": "pending",
+        "cooldownRunsDuringLifetime": true
+      },
+      "damagePhases": [
+        {
+          "stat": "patk",
+          "timing": "castEnd",
+          "offsetSeconds": 0,
+          "target": "enemiesInArea",
+          "addsCasterAttack": true
+        },
+        {
+          "stat": "patk",
+          "timing": "castEnd",
+          "offsetSeconds": 0.85,
+          "minimumSkillLevel": 6,
+          "baseDamage": 273,
+          "target": "enemiesInArea",
+          "addsCasterAttack": false
+        }
+      ],
+      "knockbackAffectsBosses": false
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "caster",
+      "centerTracking": "casterStartPosition",
+      "geometryStatus": "pending",
+      "target": "enemiesInArea",
+      "evaluation": "perHit"
+    },
+    "effectsVersion": 1,
+    "effects": [
+      {
+        "key": "earth-pillar-initial-stun",
+        "type": "control",
+        "controlKind": "stun",
+        "target": "enemiesInArea",
+        "durationSeconds": 0.5,
+        "applicationDelaySeconds": 0
+      }
+    ],
+    "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Genaue Höhe, Radien, Wegschubstrecke und Höheninteraktion mit anderen Skills werden später im Spiel abgestimmt.",
+    "description_eng": "Raises a stone pillar beneath you, carrying you upward. A 0.2-second cast is followed by 0.1 seconds of continued channeling for the initial lift. Small rock spikes deal 231 physical base damage plus 109 per additional level, up to 1212, plus your physical attack once. Enemies hit are pushed outward and stunned for 0.5 seconds. The pillar then rises over a provisional 0.85 seconds to roughly 1 to 1.5 meters and remains standing for 5 seconds. From level 6, larger spikes erupt around the fully raised pillar, dealing an additional 273 physical damage once, without another physical-attack contribution or stun. Each phase checks enemies currently in its area; escaping enemies are not automatically hit again. Cooldown starts when channeling finishes: 38 seconds minus 1 per additional level to 29, running during ascent and standing time. Mana is rounded from 25 percent of total base damage, excluding character attack: 58 to 371. Wisdom of the Salamander boosts both physical phases and its general skill Mana discount applies. No damage over time. The pillar cannot serve as ground for another pillar. Exact height, radii, push distance and interactions with other skills at different elevations remain subject to in-game tuning.",
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 231,
+            "perLevel": 109
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 38,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 8,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

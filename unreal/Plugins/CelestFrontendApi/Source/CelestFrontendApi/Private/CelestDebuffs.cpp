@@ -14,8 +14,9 @@ bool FCelestDebuffSpec::IsValid() const
     if(!Status.IsNone()&&Status!=TEXT("poison")&&Status!=TEXT("curse"))return false;
     if(!DamageSchool.IsNone()&&DamageSchool!=TEXT("poison")&&DamageSchool!=TEXT("darkness")&&DamageSchool!=TEXT("ice")&&DamageSchool!=TEXT("fire")&&DamageSchool!=TEXT("electric")&&DamageSchool!=TEXT("light")&&DamageSchool!=TEXT("soul"))return false;
     if(SourceSkillOverride<0||SourceSkillOverride>263)return false;
+    if(Kind==TEXT("flatStat"))return Stat==TEXT("accuracy");
     if(Kind==TEXT("stat"))return Value<=1&&(Stat==TEXT("physicalAttack")||Stat==TEXT("magicalAttack")||Stat==TEXT("physicalDefense")||Stat==TEXT("magicalDefense")||Stat==TEXT("attackSpeed")||Stat==TEXT("movementSpeed"));
-    return Kind==TEXT("dot")||(Value<=1&&(Kind==TEXT("taunt")||Kind==TEXT("root")||Kind==TEXT("stun")||Kind==TEXT("dazed")||Kind==TEXT("freeze")||Kind==TEXT("paralysis")||Kind==TEXT("spellSuppression")||Kind==TEXT("reduction")||Kind==TEXT("lightVulnerability")||Kind==TEXT("replay")));
+    return Kind==TEXT("dot")||(Value<=1&&(Kind==TEXT("taunt")||Kind==TEXT("root")||Kind==TEXT("stun")||Kind==TEXT("dazed")||Kind==TEXT("freeze")||Kind==TEXT("paralysis")||Kind==TEXT("spellSuppression")||Kind==TEXT("reduction")||Kind==TEXT("lightVulnerability")||Kind==TEXT("electricVulnerability")||Kind==TEXT("replay")));
 }
 
 bool CelestDebuffs::Apply(TArray<FCelestCreatureDebuff>& List,int32 Number,AActor* Actor,AController* Instigator,const FCelestDebuffSpec& Spec,double Now)
@@ -46,6 +47,7 @@ double CelestDebuffs::Reduction(const TArray<FCelestCreatureDebuff>& List,FName 
         if(Stat==TEXT("attackSpeed"))Value=FMath::Max(Value,D.AttackSlow);
         if(Stat==TEXT("movementSpeed"))Value=FMath::Max(Value,D.MovementSlow);
         if(Stat==TEXT("lightVulnerability")&&D.Kind==TEXT("lightVulnerability"))Value=D.Value;
+        if(Stat==TEXT("electricVulnerability")&&D.Kind==TEXT("electricVulnerability"))Value=D.Value;
         if(Stat==TEXT("damageReduction")&&D.Kind==TEXT("reduction"))Value=D.Value;
         BySkill.FindOrAdd(D.Number)=FMath::Max(BySkill.FindRef(D.Number),Value);
     }

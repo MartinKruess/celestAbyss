@@ -14,18 +14,18 @@ bool ACelestPlayerState::AttackSkillModifier(double& HealthCost,double& DamageMu
     HealthCost=Health.Maximum*HP;DamageMultiplier=1.+Damage;
     return FMath::IsFinite(HealthCost);
 }
-bool ACelestPlayerState::CanPayAttackSkill(double ManaCost) const
+bool ACelestPlayerState::CanPayAttackSkill(double ManaCost,double ExtraHealthCost) const
 {
     double Cost,Multiplier;
     return bCharacterLoaded&&!bDead&&Health.bReady&&Mana.bReady&&FMath::IsFinite(Health.Current)&&Health.Current>0
-        &&FMath::IsFinite(ManaCost)&&ManaCost>=0&&Mana.Current>=ManaCost&&AttackSkillModifier(Cost,Multiplier)&&Health.Current>Cost;
+        &&FMath::IsFinite(ManaCost)&&ManaCost>=0&&Mana.Current>=ManaCost&&AttackSkillModifier(Cost,Multiplier)&&FMath::IsFinite(ExtraHealthCost)&&ExtraHealthCost>=0&&Health.Current>Cost+ExtraHealthCost;
 }
-bool ACelestPlayerState::PayAttackSkill(double ManaCost)
+bool ACelestPlayerState::PayAttackSkill(double ManaCost,double ExtraHealthCost)
 {
-    if(!HasAuthority()||!CanPayAttackSkill(ManaCost))return false;
+    if(!HasAuthority()||!CanPayAttackSkill(ManaCost,ExtraHealthCost))return false;
     double Cost,Multiplier;if(!AttackSkillModifier(Cost,Multiplier))return false;
     // Single atomic payment at release. A resource cost is not incoming damage:
     // do not trigger retaliation, hurt numbers or pause ordinary regeneration.
-    Health.Current-=Cost;Mana.Current-=ManaCost;
+    Health.Current-=Cost+ExtraHealthCost;Mana.Current-=ManaCost;
     OnStatsChanged();ForceNetUpdate();return true;
 }

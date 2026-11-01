@@ -195,6 +195,9 @@ void ACelestPlayerState::ChangeHealth(double Amount,bool bCritical)
     if(Health.Current<BeforeDamage)
         if(auto* PC=Cast<ACelestPlayerController>(GetOwner()))
             if(APawn* DamagePawn=PC->GetPawn())PC->ClientDamageNumber(DamagePawn,DamagePawn->GetActorLocation()+FVector(0,0,80),BeforeDamage-Health.Current,false,true,bCritical);
+    if(Health.Current>BeforeDamage)
+        if(auto* PC=Cast<ACelestPlayerController>(GetOwner()))
+            if(APawn* HealingPawn=PC->GetPawn())PC->ClientDamageNumber(HealingPawn,HealingPawn->GetActorLocation()+FVector(0,0,80),Health.Current-BeforeDamage,false,false,false,true);
     if(Health.Current<=0&&!TryBeginLastStand())EnterDeath();
     OnStatsChanged(); ForceNetUpdate();
 }

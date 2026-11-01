@@ -1,0 +1,497 @@
+{
+  "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
+  "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
+  "mappedIcons": 90,
+  "existingMappedAssets": 90,
+  "inspection": "Read-only inspection of installed project files and runtime C++ mapping; no live editor rendering performed.",
+  "requestedSkills": [
+    {
+      "nr": 34,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 158,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 166,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 191,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 195,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 196,
+      "mapped": false,
+      "namedAssetExists": false
+    },
+    {
+      "nr": 197,
+      "mapped": false,
+      "namedAssetExists": false
+    }
+  ],
+  "runtimeFallback": "T_SkillPhysical for odd skill numbers; T_SkillMagical for even skill numbers",
+  "assets": [
+    {
+      "nr": 1,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_001.T_Skill_001",
+      "fileExists": true
+    },
+    {
+      "nr": 5,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_005.T_Skill_005",
+      "fileExists": true
+    },
+    {
+      "nr": 7,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_007.T_Skill_007",
+      "fileExists": true
+    },
+    {
+      "nr": 8,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_008.T_Skill_008",
+      "fileExists": true
+    },
+    {
+      "nr": 9,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_009.T_Skill_009",
+      "fileExists": true
+    },
+    {
+      "nr": 11,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_011.T_Skill_011",
+      "fileExists": true
+    },
+    {
+      "nr": 13,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_013.T_Skill_013",
+      "fileExists": true
+    },
+    {
+      "nr": 14,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_014.T_Skill_014",
+      "fileExists": true
+    },
+    {
+      "nr": 16,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_016.T_Skill_016",
+      "fileExists": true
+    },
+    {
+      "nr": 17,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_017.T_Skill_017",
+      "fileExists": true
+    },
+    {
+      "nr": 18,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_018.T_Skill_018",
+      "fileExists": true
+    },
+    {
+      "nr": 19,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_019.T_Skill_019",
+      "fileExists": true
+    },
+    {
+      "nr": 22,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_022.T_Skill_022",
+      "fileExists": true
+    },
+    {
+      "nr": 24,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_024.T_Skill_024",
+      "fileExists": true
+    },
+    {
+      "nr": 25,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_025.T_Skill_025",
+      "fileExists": true
+    },
+    {
+      "nr": 26,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_026.T_Skill_026",
+      "fileExists": true
+    },
+    {
+      "nr": 29,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_029.T_Skill_029",
+      "fileExists": true
+    },
+    {
+      "nr": 30,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_030.T_Skill_030",
+      "fileExists": true
+    },
+    {
+      "nr": 31,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_031.T_Skill_031",
+      "fileExists": true
+    },
+    {
+      "nr": 32,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_032.T_Skill_032",
+      "fileExists": true
+    },
+    {
+      "nr": 35,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_035.T_Skill_035",
+      "fileExists": true
+    },
+    {
+      "nr": 36,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_036.T_Skill_036",
+      "fileExists": true
+    },
+    {
+      "nr": 38,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_038.T_Skill_038",
+      "fileExists": true
+    },
+    {
+      "nr": 39,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_039.T_Skill_039",
+      "fileExists": true
+    },
+    {
+      "nr": 40,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_040.T_Skill_040",
+      "fileExists": true
+    },
+    {
+      "nr": 45,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_045.T_Skill_045",
+      "fileExists": true
+    },
+    {
+      "nr": 47,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_047.T_Skill_047",
+      "fileExists": true
+    },
+    {
+      "nr": 49,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_049.T_Skill_049",
+      "fileExists": true
+    },
+    {
+      "nr": 52,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_052.T_Skill_052",
+      "fileExists": true
+    },
+    {
+      "nr": 53,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_053.T_Skill_053",
+      "fileExists": true
+    },
+    {
+      "nr": 55,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_055.T_Skill_055",
+      "fileExists": true
+    },
+    {
+      "nr": 57,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_057.T_Skill_057",
+      "fileExists": true
+    },
+    {
+      "nr": 58,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_058.T_Skill_058",
+      "fileExists": true
+    },
+    {
+      "nr": 59,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_059.T_Skill_059",
+      "fileExists": true
+    },
+    {
+      "nr": 63,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_063.T_Skill_063",
+      "fileExists": true
+    },
+    {
+      "nr": 64,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_064.T_Skill_064",
+      "fileExists": true
+    },
+    {
+      "nr": 69,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_069.T_Skill_069",
+      "fileExists": true
+    },
+    {
+      "nr": 70,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_070.T_Skill_070",
+      "fileExists": true
+    },
+    {
+      "nr": 72,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_072.T_Skill_072",
+      "fileExists": true
+    },
+    {
+      "nr": 78,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_078.T_Skill_078",
+      "fileExists": true
+    },
+    {
+      "nr": 79,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_079.T_Skill_079",
+      "fileExists": true
+    },
+    {
+      "nr": 80,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080",
+      "fileExists": true
+    },
+    {
+      "nr": 88,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_088.T_Skill_088",
+      "fileExists": true
+    },
+    {
+      "nr": 90,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_090.T_Skill_090",
+      "fileExists": true
+    },
+    {
+      "nr": 91,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_091.T_Skill_091",
+      "fileExists": true
+    },
+    {
+      "nr": 92,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_092.T_Skill_092",
+      "fileExists": true
+    },
+    {
+      "nr": 93,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_093.T_Skill_093",
+      "fileExists": true
+    },
+    {
+      "nr": 94,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_094.T_Skill_094",
+      "fileExists": true
+    },
+    {
+      "nr": 96,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_096.T_Skill_096",
+      "fileExists": true
+    },
+    {
+      "nr": 102,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_102.T_Skill_102",
+      "fileExists": true
+    },
+    {
+      "nr": 113,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_113.T_Skill_113",
+      "fileExists": true
+    },
+    {
+      "nr": 114,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_114.T_Skill_114",
+      "fileExists": true
+    },
+    {
+      "nr": 115,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_115.T_Skill_115",
+      "fileExists": true
+    },
+    {
+      "nr": 121,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_121.T_Skill_121",
+      "fileExists": true
+    },
+    {
+      "nr": 124,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_124.T_Skill_124",
+      "fileExists": true
+    },
+    {
+      "nr": 125,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_125.T_Skill_125",
+      "fileExists": true
+    },
+    {
+      "nr": 126,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_126.T_Skill_126",
+      "fileExists": true
+    },
+    {
+      "nr": 128,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_128.T_Skill_128",
+      "fileExists": true
+    },
+    {
+      "nr": 131,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_131.T_Skill_131",
+      "fileExists": true
+    },
+    {
+      "nr": 138,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_138.T_Skill_138",
+      "fileExists": true
+    },
+    {
+      "nr": 144,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_144.T_Skill_144",
+      "fileExists": true
+    },
+    {
+      "nr": 146,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_146.T_Skill_146",
+      "fileExists": true
+    },
+    {
+      "nr": 157,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_157.T_Skill_157",
+      "fileExists": true
+    },
+    {
+      "nr": 161,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_161.T_Skill_161",
+      "fileExists": true
+    },
+    {
+      "nr": 171,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_171.T_Skill_171",
+      "fileExists": true
+    },
+    {
+      "nr": 183,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_183.T_Skill_183",
+      "fileExists": true
+    },
+    {
+      "nr": 184,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_184.T_Skill_184",
+      "fileExists": true
+    },
+    {
+      "nr": 187,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_187.T_Skill_187",
+      "fileExists": true
+    },
+    {
+      "nr": 188,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_188.T_Skill_188",
+      "fileExists": true
+    },
+    {
+      "nr": 192,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_192.T_Skill_192",
+      "fileExists": true
+    },
+    {
+      "nr": 193,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_193.T_Skill_193",
+      "fileExists": true
+    },
+    {
+      "nr": 194,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_194.T_Skill_194",
+      "fileExists": true
+    },
+    {
+      "nr": 203,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_203.T_Skill_203",
+      "fileExists": true
+    },
+    {
+      "nr": 212,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_212.T_Skill_212",
+      "fileExists": true
+    },
+    {
+      "nr": 224,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_224.T_Skill_224",
+      "fileExists": true
+    },
+    {
+      "nr": 225,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_225.T_Skill_225",
+      "fileExists": true
+    },
+    {
+      "nr": 226,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_226.T_Skill_226",
+      "fileExists": true
+    },
+    {
+      "nr": 228,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_228.T_Skill_228",
+      "fileExists": true
+    },
+    {
+      "nr": 231,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_231.T_Skill_231",
+      "fileExists": true
+    },
+    {
+      "nr": 235,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_235.T_Skill_235",
+      "fileExists": true
+    },
+    {
+      "nr": 238,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_238.T_Skill_238",
+      "fileExists": true
+    },
+    {
+      "nr": 241,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_241.T_Skill_241",
+      "fileExists": true
+    },
+    {
+      "nr": 244,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_244.T_Skill_244",
+      "fileExists": true
+    },
+    {
+      "nr": 250,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_250.T_Skill_250",
+      "fileExists": true
+    },
+    {
+      "nr": 251,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_251.T_Skill_251",
+      "fileExists": true
+    },
+    {
+      "nr": 255,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_255.T_Skill_255",
+      "fileExists": true
+    },
+    {
+      "nr": 256,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_256.T_Skill_256",
+      "fileExists": true
+    },
+    {
+      "nr": 258,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_258.T_Skill_258",
+      "fileExists": true
+    },
+    {
+      "nr": 260,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_260.T_Skill_260",
+      "fileExists": true
+    },
+    {
+      "nr": 261,
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_261.T_Skill_261",
+      "fileExists": true
+    }
+  ]
+}

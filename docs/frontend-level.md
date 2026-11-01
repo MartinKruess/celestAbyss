@@ -1120,3 +1120,50 @@ Figurensicht, zweiter Schuss. Pro Pfeil halber Gesamtangriff; nur beide
 Schadentreffer fesseln. Mana/CD einmal beim ersten Schuss. Datenbank und
 serverautoritative Unreal-Ausführung umgesetzt; 26 native Testgruppen grün.
 Separate In-place-Rollkopie erhält den vorhandenen Originalclip.
+
+
+1.11.2026: Erste physische Nahkampfflächen angeschlossen und installiert:
+Abräumer 3 (Trapez 2,5 m / Breite 1–1,5 m / drei nächste Ziele), Energieentladung
+35 (Radius 5 m), Rotier Schlag 87 (Radius 2 m), Schockwelle der Regeneration 98
+(Durchmesser 5 m). Datenbank und Export identisch, 49 JavaScript-Tests und 27
+native Gruppen im Host sowie installierten Projekt grün. Bestehende Treffer-
+und Effektberechnung pro Ziel, Kosten/CD einmal. Details: physical-melee-areas.md.
+
+
+1.11.2026: Erdbrecher 39, Beben 15 und Schmetterschlag 96 mit bestätigten
+Flächenmaßen angeschlossen, in DB aktualisiert und ins lokale Spielprojekt
+installiert. Schmetterschlag: drei Stränge 4 m × 0,5 m bei 0°/±25°, drei Gegner
+je Strang, voller Treffer je berührtem Strang. Erdbrecher: Durchmesser 5 m,
+maximal fünf Gegner, 1 m kollisions-/bodengeprüfter Rückstoß. Beben: Durchmesser
+3 m, vorhandene Verlangsamung. Boss-Rückstoß zentral gesperrt, auch in vorhandenen
+strukturierten Definitionen festgehalten. 53 JavaScript-Tests und 28 native Gruppen
+im Host sowie installierten Projekt bestanden, 80 Installationshashes identisch.
+
+
+1.11.2026: Felszähne 255 und Tödlicher Tanz 113 mechanisch angeschlossen, in DB
+aktualisiert und ins lokale Spielprojekt installiert. Felszähne: 4 × 5 m vor dem
+Anwender, ein Initialtreffer je Gegner. Tanz: bestehende 3–8 Treffer und bewegte
+3,5-m-Zielsuche, einmalige Kosten, kollisionsgeprüfte Folge; Einzelziel/Boss erhält
+alle Treffer, Ende gegenüber der Startseite. Vorläufige 0,3 s nur nominales Tempo.
+55 JavaScript-Tests und 29 native Gruppen im Host sowie installierten Projekt grün,
+inklusive großem Boss. 83 Installationshashes identisch. Zahnzahl/Animation separat.
+
+
+1.11.2026: Klingentornado 65 und Wirbelnde Klinge 126 bestätigt, in DB gespeichert
+und installiert. Klingentornado: sechs Einzeltreffer INSGESAMT in Radius 5 m,
+maximal sechs Gegner und drei Treffer je Gegner, unbesuchte Ziele vor Wiederholung;
+Dauer 4/effektives Angriffstempo auf 1–4 s begrenzt. Wirbelnde Klinge: Variante B,
+einmaliger Rundumtreffer Radius 4 m ohne Vorwärtsbewegung. Bestehende Mana-Kurven
+unverändert. 57 JavaScript-Prüfungen, 30 native Gruppen im Host und installierten
+Projekt grün; Schadenszählung für null bis sieben Gegner verifiziert die Verteilung.
+86 Installationshashes identisch. Keine Animationsassets verändert.
+
+
+1.11.2026: Lokaler Deploy/Start auf Nutzerwunsch ohne zusätzlichen Testlauf.
+Build erfolgreich (vorhandener Stand aktuell), über InstallRogueArea ins reale
+Spielprojekt installiert. Backend /health/ready bestätigt. Dedicated mit dem
+vorhandenen StartDedicated-Supervisor und korrekter lokaler Authentifizierung/
+Instanzregistrierung gestartet, UDP 7777 bereit. Editor bis zur Charakterauswahl
+gestartet; normaler Test-Login abgeschlossen. Start-/Fundstellen in
+local-unreal-start.md, Prozessnachweis tmp/deploy-start.json. Persönliche
+Skill-Lernstände und Toolbar unverändert aus dem normalen Charakterstand.

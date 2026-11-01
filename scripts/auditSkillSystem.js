@@ -63,6 +63,8 @@ for(const t of templates){
     if(!row.visualFamilies.includes(family))row.visualFamilies.push(family);
    }
   }
+  if(b.projectileRanks.some(r=>r.areaRadiusCentimeters>0))paths.push('physicalAreaAtImpact');
+  if(b.projectileRanks.some(r=>r.danceHitCount>0))paths.push('movingTargetChain');
   if(b.dashRanks?.length)paths.push('directionalDash');
   if(b.movementBuffRanks.some(r=>r.stealth))paths.push('stealthWithPreparation');
   if(b.projectileRanks.some(r=>r.requiresStealth))paths.push('stealthAttack');

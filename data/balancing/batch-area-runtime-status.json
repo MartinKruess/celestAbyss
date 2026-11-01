@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-01",
+  "status": "installed",
+  "playableNumbers": [
+    8,
+    9,
+    31,
+    40,
+    48,
+    56,
+    62,
+    99,
+    106,
+    110,
+    112,
+    118,
+    217,
+    227,
+    235,
+    239,
+    256,
+    258
+  ],
+  "resourcePreparedButGatedNumbers": [
+    109,
+    127,
+    180
+  ],
+  "deferredVisualReviewNumbers": [
+    211
+  ],
+  "groupScope": "Self-recipient and self-presence implemented; own-group member identification and other group recipients deferred to group system.",
+  "visualStatus": "Final animations/VFX and personal combat review remain open; native combat execution tested.",
+  "tests": {
+    "javascript": 40,
+    "nativeGroups": 33,
+    "normalCharacterEntries": [
+      {
+        "name": "Herby",
+        "classKey": "Herbalist",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      },
+      {
+        "name": "Lumi",
+        "classKey": "Luminet",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      },
+      {
+        "name": "Heili",
+        "classKey": "Healer",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      },
+      {
+        "name": "Schurki",
+        "classKey": "Villian",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      },
+      {
+        "name": "Jürgen",
+        "classKey": "Hunter",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      },
+      {
+        "name": "Tanky",
+        "classKey": "Knight",
+        "success": true,
+        "readiness": "Playing: character, vitals, stats and complete skill catalogue received"
+      }
+    ],
+    "all13ClassCataloguesBelow48000": true
+  },
+  "installation": {
+    "files": 94,
+    "allHashesVerified": true,
+    "installedAtUtc": "2026-11-01T02:42:47.6300701Z",
+    "backup": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\ReplicationStartFixBackup\\20261101-034246-609"
+  },
+  "proofLogs": {
+    "build": "tmp/batch-area-build.log",
+    "native": "tmp/replication-start-fix-native.log",
+    "javascript": "tmp/batch-area-js-tests.log",
+    "entries": "tmp/all-classes-live-entries.log"
+  },
+  "editor": "Closed after normal character save and entry smoke test"
+}

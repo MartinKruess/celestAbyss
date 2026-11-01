@@ -12,7 +12,16 @@ UCLASS(Blueprintable)
 class CELESTFRONTENDAPI_API ACelestCreature : public AActor
 {
     GENERATED_BODY()
+    friend class ACelestBatchArea;
 public:
+    bool ApplyPullStep(FVector Center,double DistanceCentimeters);
+    bool ApplyKnockback(FVector Origin,double DistanceCentimeters);
+    void ProcessKnockback();
+    void CancelKnockback();
+    bool IsBeingKnockedBack() const { return KnockbackUntil>0; }
+    FVector KnockbackStart=FVector::ZeroVector,KnockbackGoal=FVector::ZeroVector;
+    double KnockbackStartedAt=0,KnockbackUntil=0;
+    FTimerHandle KnockbackTimer;
     struct FThreatEntry {double Value=0;uint64 LifeId=0;};
     TMap<TWeakObjectPtr<AController>,FThreatEntry> Threat;
     virtual void ForgetThreat(AController* Source);

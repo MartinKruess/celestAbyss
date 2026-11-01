@@ -113,6 +113,7 @@ void ACelestCharacter::StartMovementBuffCast(const FCelestSkillSummary& Skill,AC
     Rank.Mana=S->EffectiveSkillMana(Rank.Mana,Skill.Number);
     if(!S->Mana.bReady||S->Mana.Current+1e-9<Rank.Mana){Notice(TEXT("Nicht genug Mana."));return;}
     CancelHealingAura();
+    if(Rank.bStealth){StopAutoAttack();CancelMeleeAutoAttack();}
     CastingSkill=Skill.Number;CastingBuffRank=Rank;CastingBuffLevel=Skill.LearnedLevel;SkillTarget.Reset();bWantsToRun=false;
     BeginSkillAction(Rank.CastSeconds);
     if(Rank.CastSeconds<=0)CompleteSkillCast();

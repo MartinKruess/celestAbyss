@@ -20,7 +20,7 @@ public:
     UFUNCTION(Client,Reliable) void ClientTrainingMeter(class ACelestTrainingTarget* Target,double Total,double Started,double Last);
     FString TrainingMeterText(class ACelestTrainingTarget* Target) const;
     TMap<TWeakObjectPtr<class ACelestTrainingTarget>,FCelestDpsMeter> TrainingMeters;
-    UFUNCTION(Client, Unreliable) void ClientDamageNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false);
+    UFUNCTION(Client, Unreliable) void ClientDamageNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false);
     UFUNCTION(Server,Reliable) void ServerVisitDamagePreview();
     virtual void BeginPlay() override;
     virtual void SetupInputComponent() override;

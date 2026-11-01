@@ -9,9 +9,15 @@ UCLASS()
 class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
 {
     GENERATED_BODY()
+    friend class ACelestBatchArea;
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestStealthTest;
     friend class FCelestBoundShotTest;
+    friend class FCelestPhysicalAreaTest;
+    friend class FCelestExtendedPhysicalAreaTest;
+    friend class FCelestDanceRockTest;
+    friend class FCelestRogueAreaTest;
+    friend class FCelestBreakthroughTest;
 #endif
 public:
     void OnSuccessfulArrow(class ACelestCreature* Target,const FCelestArrowEffects& Effects,int32 SkillNumber,bool bBasic,bool bTriggered);
@@ -31,6 +37,33 @@ public:
     void UpdateStealthVisibility();
     void StartShadowCharge(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void BeginShadowCharge();
+    void StartDeadlyDance(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
+    void BeginDanceHop();
+    void AdvanceDanceLeg();
+    void CompleteDanceHit();
+    void ResetDeadlyDance();
+    bool PlanDancePath(class ACelestCreature* Target,bool bOpposite,TArray<FVector>& Path) const;
+    uint64 DanceLifeId=0,DanceActionId=0;
+    int32 DanceHitsDone=0,DanceLegIndex=0;
+    bool bDancePaid=false;
+    FVector DanceStart=FVector::ZeroVector;
+    TArray<FVector> DancePath;
+    TMap<TWeakObjectPtr<class ACelestCreature>,int32> DanceHitCounts;
+    bool MovementPathSafe(const FVector& From,const FVector& Goal,bool bIgnoreCreatures=false) const;
+
+    void StartBatchArea(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
+    void CompleteBatchArea();
+    bool bBatchEnergyActive=false;
+    void StartPhysicalArea(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank);
+    void CompletePhysicalArea();
+    bool StartAreaHitSequence();
+    void TickAreaHitSequence();
+    void ResetAreaHitSequence();
+    int32 AreaSlotsDone=0;
+    uint64 AreaSequenceLifeId=0,AreaSequenceActionId=0;
+    double AreaSequenceInterval=0;
+    bool bAreaSequencePaid=false;
+    TMap<TWeakObjectPtr<class ACelestCreature>,int32> AreaSequenceCounts;
     void StartBoundShot(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void ReleaseBoundShot();
     void FinishBoundShotRoll();
@@ -105,6 +138,18 @@ private:
     friend class FCelestShieldSkillsTest;
     friend class FCelestMeleeAutoAttackTest;
 #endif
+    void StartBreakthrough(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank);
+    void ReleaseBreakthrough();
+    void FinishBreakthrough();
+    void ResetBreakthrough();
+    TArray<class ACelestCreature*> BreakthroughTargets(const FVector& Center,int32 Maximum,bool bExcludeFirst) const;
+    bool BreakthroughHit(class ACelestCreature* Target,double Fraction);
+    UFUNCTION(NetMulticast,Reliable) void MulticastBreakthroughPassage(bool bEnabled);
+    TArray<TWeakObjectPtr<AActor>> BreakthroughIgnored;
+    TWeakObjectPtr<class ACelestCreature> BreakthroughFirst;
+    FVector BreakthroughForward=FVector::ForwardVector,BreakthroughGoal=FVector::ZeroVector;
+    uint64 BreakthroughLife=0,BreakthroughAction=0;
+    bool bBreakthroughPaid=false;
     FTimerHandle SkillCastTimer;
     bool bShieldSkillActive=false;
     uint8 ShieldPhase=0;

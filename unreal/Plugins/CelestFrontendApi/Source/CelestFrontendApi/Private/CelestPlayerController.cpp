@@ -121,9 +121,13 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
         CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;
     }
     const auto& Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];
+    if(Skill->Number==8||Skill->Number==40||Skill->Number==99||Skill->Number==106||Skill->Number==109||Skill->Number==127||Skill->Number==180||Skill->Number==227||Skill->Number==258){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
+    if(Skill->Number==230){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
+    if(Rank.AreaRadiusCentimeters>0){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
     if(!State->Mana.bReady||State->Mana.Current+1e-9<Rank.Mana){ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
+    if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
     const double Range=CelestArrow::IsClass(State->Character.ClassKey)&&CelestArrow::IsSkill(Skill->Number)?CelestCombatRange::Bow:Rank.RangeCentimeters;
     if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range)||GetPawn()->GetVelocity().SizeSquared2D()>25)
     {if(State->IsRooted()){ClientInventoryNotice(TEXT("Gefesselt: Ziel ausser Reichweite."));return;}QueueAttackApproach(Target,Range,Bar,Index,Skill->Number);return;}

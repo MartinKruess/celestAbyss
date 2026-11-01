@@ -20,6 +20,21 @@ bool FCelestDebuffTest::RunTest(const FString&)
 {
     const auto* Execution=FindFProperty<FArrayProperty>(FCelestProjectileRank::StaticStruct(),TEXT("Debuffs"));
     TestTrue(TEXT("All-rank debuff execution data is excluded from client replication"),Execution&&Execution->HasAnyPropertyFlags(CPF_RepSkip));
+    TSet<FName> ClientFields;
+    for(const TCHAR* Field:{TEXT("DanceHitCount"),TEXT("AreaRadiusCentimeters"),TEXT("Mana"),TEXT("CastSeconds"),TEXT("CooldownSeconds"),TEXT("ArrowWaves"),TEXT("bPhysicalDirect"),TEXT("bPhysicalProjectile"),TEXT("bStatusOnly"),TEXT("bCharge"),TEXT("RangeCentimeters")})ClientFields.Add(FName(Field));
+    for(TFieldIterator<FProperty> It(FCelestProjectileRank::StaticStruct());It;++It)
+    {
+        const bool ExpectedServerOnly=!ClientFields.Contains(It->GetFName());
+        TestEqual(*FString::Printf(TEXT("Projectile rank replication contract: %s"),*It->GetName()),It->HasAnyPropertyFlags(CPF_RepSkip),ExpectedServerOnly);
+    }
+    TSet<FName> BuffClientFields={TEXT("DashStaminaReduction"),TEXT("MinimumIceCooldownSeconds"),TEXT("IceCooldownReduction"),TEXT("bToggle"),TEXT("Mana"),TEXT("CastSeconds"),TEXT("CooldownSeconds"),TEXT("DurationSeconds")};
+    for(TFieldIterator<FProperty> It(FCelestMovementBuffRank::StaticStruct());It;++It)
+        TestEqual(*FString::Printf(TEXT("Buff rank replication contract: %s"),*It->GetName()),It->HasAnyPropertyFlags(CPF_RepSkip),!BuffClientFields.Contains(It->GetFName()));
+    for(const TCHAR* Name:{TEXT("PassiveStats"),TEXT("SacrificeHealthFractions"),TEXT("SacrificeDamageFractions"),TEXT("PassiveHealthDrainRanks"),TEXT("AttackTriggerRanks"),TEXT("TargetProcRanks"),TEXT("SuccessfulAttackRanks"),TEXT("ReactiveCritRanks"),TEXT("ProtectionRanks")})
+    {
+        const auto* Field=FindFProperty<FProperty>(FCelestSkillSummary::StaticStruct(),Name);
+        TestTrue(*FString::Printf(TEXT("Dedicated-only catalogue field: %s"),Name),Field&&Field->HasAnyPropertyFlags(CPF_RepSkip));
+    }
     auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
     auto* SourcePC=W->SpawnActor<ACelestPlayerController>();auto* Source=W->SpawnActor<ACelestPlayerState>();SourcePC->SetPlayerState(Source);Source->bCharacterLoaded=true;Source->Progress.Level=1;
     auto* Monster=W->SpawnActor<ACelestCreature>(FVector(600,0,150),FRotator::ZeroRotator);Monster->InitializeCreature(1,10000,0,0);Monster->PhysicalDefense=1000;Monster->MagicalDefense=1000;

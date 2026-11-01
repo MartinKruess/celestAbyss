@@ -32,7 +32,7 @@ void ACelestPlayerController::ServerVisitDamagePreview_Implementation()
     }
 }
 
-void ACelestPlayerController::ClientDamageNumber_Implementation(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical)
+void ACelestPlayerController::ClientDamageNumber_Implementation(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical,bool bHealing)
 {
     if(!IsLocalController()||!GetLocalPlayer()||!FMath::IsFinite(Damage)||Damage<=0||Anchor.ContainsNaN())return;
     if(!DamageNumbers)
@@ -41,7 +41,7 @@ void ACelestPlayerController::ClientDamageNumber_Implementation(AActor* Target,F
         if(!DamageNumbers)return;
         DamageNumbers->AddToPlayerScreen(15);
     }
-    DamageNumbers->AddNumber(Target,Anchor,Damage,bPeriodic,bIncoming,bCritical);
+    DamageNumbers->AddNumber(Target,Anchor,Damage,bPeriodic,bIncoming,bCritical,bHealing);
 }
 void UCelestDamageNumbers::NativeOnInitialized()
 {
@@ -49,28 +49,28 @@ void UCelestDamageNumbers::NativeOnInitialized()
     Canvas=WidgetTree->ConstructWidget<UCanvasPanel>();WidgetTree->RootWidget=Canvas;
     SetVisibility(ESlateVisibility::HitTestInvisible);
 }
-void UCelestDamageNumbers::AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical)
+void UCelestDamageNumbers::AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical,bool bHealing)
 {
     if(!Canvas||!FMath::IsFinite(Damage)||Damage<=0||Anchor.ContainsNaN())return;
     const double Now=GetWorld()->GetTimeSeconds();
-    auto* Lane=Lanes.FindByPredicate([&](const auto& L){return L.Target.Get()==Target&&L.bPeriodic==bPeriodic&&L.bIncoming==bIncoming;});
-    if(!Lane){FLane New;New.Target=Target;New.bPeriodic=bPeriodic;New.bIncoming=bIncoming;Lane=&Lanes.Add_GetRef(New);}
+    auto* Lane=Lanes.FindByPredicate([&](const auto& L){return L.Target.Get()==Target&&L.bPeriodic==bPeriodic&&L.bIncoming==bIncoming&&L.bHealing==bHealing;});
+    if(!Lane){FLane New;New.Target=Target;New.bPeriodic=bPeriodic;New.bIncoming=bIncoming;New.bHealing=bHealing;Lane=&Lanes.Add_GetRef(New);}
     TArray<int32> Free;int32 Oldest=0;
     for(int32 I=0;I<5;++I){if(Now-Lane->Starts[I]>=.2)Free.Add(I);if(Lane->Starts[I]<Lane->Starts[Oldest])Oldest=I;}
     const int32 Point=Free.IsEmpty()?Oldest:Free[FMath::RandHelper(Free.Num())];
     Lane->Starts[Point]=Now;Lane->LastUsed=Now;
     auto* Label=WidgetTree->ConstructWidget<UTextBlock>();
     FNumberFormattingOptions Format;Format.SetUseGrouping(false);Format.SetMaximumFractionalDigits(Damage<1?2:0);
-    Label->SetText(FText::AsNumber(Damage,&Format));
+    Label->SetText(bHealing?FText::FromString(TEXT("+")+FText::AsNumber(Damage,&Format).ToString()):FText::AsNumber(Damage,&Format));
     auto Font=CelestUi::CompactFont(22,true);Font.OutlineSettings.OutlineSize=1;Font.OutlineSettings.OutlineColor=FLinearColor::Black;Label->SetFont(Font);
-    Label->SetColorAndOpacity(bIncoming?(bCritical?FLinearColor(.7f,.08f,.08f):FLinearColor(1,.24f,.19f)):bPeriodic?FLinearColor(.62f,.56f,.72f):bCritical?FLinearColor(.9f,.55f,.32f):FLinearColor(1,.92f,.72f));
+    Label->SetColorAndOpacity(bHealing?FLinearColor(.2f,1.f,.35f):bIncoming?(bCritical?FLinearColor(.7f,.08f,.08f):FLinearColor(1,.24f,.19f)):bPeriodic?FLinearColor(.62f,.56f,.72f):bCritical?FLinearColor(.9f,.55f,.32f):FLinearColor(1,.92f,.72f));
     Label->SetShadowColorAndOpacity(FLinearColor(0,0,0,.9f));Label->SetShadowOffset({1,1});
     auto* CanvasSlot=Canvas->AddChildToCanvas(Label);CanvasSlot->SetAutoSize(true);CanvasSlot->SetAlignment({.5f,1});
     // Independent trajectories: new hits never move or reset an older number.
     static const FVector2D Points[]={{-36,0},{-18,-14},{0,-3},{20,-17},{38,-1}};
     FNumber N;N.Target=Target;N.Label=Label;N.LastAnchor=Anchor;
     N.RelativeAnchor=Target?Target->GetActorTransform().InverseTransformPosition(Anchor):Anchor;
-    N.Offset=Points[Point]+FVector2D(bIncoming?-115:bPeriodic?95:0,0);N.bIncoming=bIncoming;
+    N.Offset=Points[Point]+FVector2D(bHealing?115:bIncoming?-115:bPeriodic?95:0,0);N.bIncoming=bIncoming;
     Numbers.Add(N);
     Label->SetVisibility(ESlateVisibility::Hidden); // Project before the first visible frame.
 }

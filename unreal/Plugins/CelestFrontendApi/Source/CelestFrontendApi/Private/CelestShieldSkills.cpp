@@ -11,6 +11,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/RootMotionSource.h"
 #include "TimerManager.h"
+#include "EngineUtils.h"
 
 namespace
 {
@@ -21,9 +22,14 @@ constexpr double StartClipSeconds=7./30.,StrikeContactSeconds=6./30.;
 
 bool ACelestCharacter::ShieldPathSafe(const FVector& Goal) const
 {
-    const FVector From=GetActorLocation(),Delta=Goal-From;
+    return MovementPathSafe(GetActorLocation(),Goal);
+}
+bool ACelestCharacter::MovementPathSafe(const FVector& From,const FVector& Goal,bool bIgnoreCreatures) const
+{
+    const FVector Delta=Goal-From;
     if(Goal.ContainsNaN()||FMath::Abs(Delta.Z)>60)return false;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestShieldCharge),false,this);
+    if(bIgnoreCreatures)for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)Query.AddIgnoredActor(*It);
     const double Radius=GetCapsuleComponent()->GetScaledCapsuleRadius(),Half=GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     FHitResult Hit;
     if(GetWorld()->SweepSingleByChannel(Hit,From,Goal,FQuat::Identity,ECC_Pawn,FCollisionShape::MakeCapsule(Radius,Half-2),Query))return false;

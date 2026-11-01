@@ -1,0 +1,997 @@
+{
+  "date": "2026-11-01",
+  "jsonSearch": {
+    "filesScanned": 1279,
+    "unreadable": [
+      "data\\balancing\\sneaky-arrow-decision.json",
+      "data\\balancing\\kunai-cooldown-decision.json",
+      "data\\balancing\\inner-restlessness-decision.json"
+    ],
+    "findings": {
+      "256": {},
+      "258": {
+        "measureText=\"ule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollstän\"": {
+          "key": "measureText",
+          "value": "ule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollstän",
+          "count": 138,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\skill-classification-migration-preview.json",
+            "data\\balancing\\simulation-inputs\\fecef3325d83084e522810aa081038b1c2639dbc0e35444230569f88c5fd7d50.skills.json",
+            "data\\balancing\\simulation-inputs\\fc3779dc8edb4d014eca9e5bd542e7ea82f16cacc86b372b8448b3d4431220a5.skills.json"
+          ]
+        },
+        "measureText=\"illar then rises over a provisional 0.85 seconds to roughly 1 to 1.5 meters and remains standing for 5 seconds. From level 6, larger spikes erupt arou\"": {
+          "key": "measureText",
+          "value": "illar then rises over a provisional 0.85 seconds to roughly 1 to 1.5 meters and remains standing for 5 seconds. From level 6, larger spikes erupt arou",
+          "count": 138,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\skill-classification-migration-preview.json",
+            "data\\balancing\\simulation-inputs\\fecef3325d83084e522810aa081038b1c2639dbc0e35444230569f88c5fd7d50.skills.json",
+            "data\\balancing\\simulation-inputs\\fc3779dc8edb4d014eca9e5bd542e7ea82f16cacc86b372b8448b3d4431220a5.skills.json"
+          ]
+        }
+      },
+      "8": {},
+      "9": {},
+      "211": {
+        "measureText=\"n den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvi\"": {
+          "key": "measureText",
+          "value": "n den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvi",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"dern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. D\"": {
+          "key": "measureText",
+          "value": "dern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. D",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide \"": {
+          "key": "measureText",
+          "value": "rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide ",
+          "count": 69,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "measureText=\"rn Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Scha\"": {
+          "key": "measureText",
+          "value": "rn Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Scha",
+          "count": 69,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "measureText=\" center, half damage at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to t\"": {
+          "key": "measureText",
+          "value": " center, half damage at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to t",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"ge at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to the selected enemy.\"": {
+          "key": "measureText",
+          "value": "ge at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to the selected enemy.",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"and the right edge 30 percent. For a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage\"": {
+          "key": "measureText",
+          "value": "and the right edge 30 percent. For a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage",
+          "count": 69,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "measureText=\" a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage half. Determine the zone solely f\"": {
+          "key": "measureText",
+          "value": " a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage half. Determine the zone solely f",
+          "count": 69,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "waveDamageProfile.leftWidthFraction=0.3": {
+          "key": "waveDamageProfile.leftWidthFraction",
+          "value": 0.3,
+          "count": 68,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\history\\before-full-skill-point-costs-1792808445550\\catalog.json"
+          ]
+        },
+        "waveDamageProfile.centerWidthFraction=0.4": {
+          "key": "waveDamageProfile.centerWidthFraction",
+          "value": 0.4,
+          "count": 68,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\history\\before-full-skill-point-costs-1792808445550\\catalog.json"
+          ]
+        },
+        "waveDamageProfile.rightWidthFraction=0.3": {
+          "key": "waveDamageProfile.rightWidthFraction",
+          "value": 0.3,
+          "count": 68,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\simulation-inputs\\424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6.skills.json",
+            "data\\balancing\\luminet-skill-review.json",
+            "data\\balancing\\history\\before-full-skill-point-costs-1792808445550\\catalog.json"
+          ]
+        },
+        "attackArea.lengthMeters=6": {
+          "key": "attackArea.lengthMeters",
+          "value": 6,
+          "count": 173,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "attackArea.widthMeters=4": {
+          "key": "attackArea.widthMeters",
+          "value": 4,
+          "count": 173,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "set.waveDamageProfile.leftWidthFraction=0.3": {
+          "key": "set.waveDamageProfile.leftWidthFraction",
+          "value": 0.3,
+          "count": 1,
+          "sources": [
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "set.waveDamageProfile.centerWidthFraction=0.4": {
+          "key": "set.waveDamageProfile.centerWidthFraction",
+          "value": 0.4,
+          "count": 1,
+          "sources": [
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        },
+        "set.waveDamageProfile.rightWidthFraction=0.3": {
+          "key": "set.waveDamageProfile.rightWidthFraction",
+          "value": 0.3,
+          "count": 1,
+          "sources": [
+            "data\\balancing\\astral-aurora-clarification.json"
+          ]
+        }
+      },
+      "217": {
+        "measureText=\"nern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser z\"": {
+          "key": "measureText",
+          "value": "nern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser z",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"fangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmes\"": {
+          "key": "measureText",
+          "value": "fangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmes",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"sammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Der genaue Zeitpunkt des Zusammenziehens und die Mitbewegung des \"": {
+          "key": "measureText",
+          "value": "sammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Der genaue Zeitpunkt des Zusammenziehens und die Mitbewegung des ",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"to five enemies; no repeated damage. The visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a\"": {
+          "key": "measureText",
+          "value": "to five enemies; no repeated damage. The visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\" visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a 4-meter-diameter area (2-meter radius). E\"": {
+          "key": "measureText",
+          "value": " visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a 4-meter-diameter area (2-meter radius). E",
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=2": {
+          "key": "attackArea.radiusMeters",
+          "value": 2,
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "visualSphereProfile.initialDiameterMeters=2": {
+          "key": "visualSphereProfile.initialDiameterMeters",
+          "value": 2,
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "visualSphereProfile.contractedDiameterMeters=0.5": {
+          "key": "visualSphereProfile.contractedDiameterMeters",
+          "value": 0.5,
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        }
+      },
+      "31": {
+        "measureText=\" elektrisches Feld auf dem Boden. Vorläufig werden die genannten 4 Meter als Durchmesser gerechnet, also 2 Meter Radius; Flächengröße noch bestätig\"": {
+          "key": "measureText",
+          "value": " elektrisches Feld auf dem Boden. Vorläufig werden die genannten 4 Meter als Durchmesser gerechnet, also 2 Meter Radius; Flächengröße noch bestätig",
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"fig werden die genannten 4 Meter als Durchmesser gerechnet, also 2 Meter Radius; Flächengröße noch bestätigen. Beim Auslösen verursacht es einmalig\"": {
+          "key": "measureText",
+          "value": "fig werden die genannten 4 Meter als Durchmesser gerechnet, also 2 Meter Radius; Flächengröße noch bestätigen. Beim Auslösen verursacht es einmalig",
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=2": {
+          "key": "attackArea.radiusMeters",
+          "value": 2,
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        }
+      },
+      "99": {
+        "measureText=\"erschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere \"": {
+          "key": "measureText",
+          "value": "erschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere ",
+          "count": 171,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"o react or escape. The explosion knocks successfully hit enemies 1 meter radially away from the caster. Boss resistance, collision and further knoc\"": {
+          "key": "measureText",
+          "value": "o react or escape. The explosion knocks successfully hit enemies 1 meter radially away from the caster. Boss resistance, collision and further knoc",
+          "count": 171,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=5": {
+          "key": "attackArea.radiusMeters",
+          "value": 5,
+          "count": 174,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\underworld-scream-phases-before.json"
+          ]
+        }
+      },
+      "227": {},
+      "230": {
+        "measureText=\"reffer ein Ziel, Folgehiebe maximal fünf Gegner; Abschlussradius 3 m. Exakte Ansturmreichweite und Frontfläche noch offen. Vorläufige Trefferze\"": {
+          "key": "measureText",
+          "value": "reffer ein Ziel, Folgehiebe maximal fünf Gegner; Abschlussradius 3 m. Exakte Ansturmreichweite und Frontfläche noch offen. Vorläufige Trefferze",
+          "count": 148,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"l target single; later sweeps at most five enemies, final radius 3m. Rush distance and frontal geometry pending. Provisional impacts 0/1/2 sec\"": {
+          "key": "measureText",
+          "value": "l target single; later sweeps at most five enemies, final radius 3m. Rush distance and frontal geometry pending. Provisional impacts 0/1/2 sec",
+          "count": 148,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "attackArea.radiusMeters=3": {
+          "key": "attackArea.radiusMeters",
+          "value": 3,
+          "count": 177,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "attackExecution.hitSequence.radius=3": {
+          "key": "attackExecution.hitSequence.radius",
+          "value": 3,
+          "count": 146,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"Spins around, hitting up to five enemies within a 3 meter radius once each. Physical skill base damage increases evenly from 153 at \"": {
+          "key": "measureText",
+          "value": "Spins around, hitting up to five enemies within a 3 meter radius once each. Physical skill base damage increases evenly from 153 at ",
+          "count": 29,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json",
+            "data\\balancing\\simulation-inputs\\ed50972700baff859dcb9c76ca4d300cdcb6daeaeb37bc98a364fe91bf6f2049.skills.json"
+          ]
+        },
+        "measureText=\"Spins for 3 seconds, hitting enemies within a 3 meter radius around you. Base physical damage value increases from 153 by 51 per\"": {
+          "key": "measureText",
+          "value": "Spins for 3 seconds, hitting enemies within a 3 meter radius around you. Base physical damage value increases from 153 by 51 per",
+          "count": 1,
+          "sources": [
+            "data\\balancing\\gladiator-final-area-caps-before.json"
+          ]
+        },
+        "measureText=\"Spins around, hitting up to five enemies within a 3 meter radius once each. Base physical damage per enemy increases from 153 by 51 \"": {
+          "key": "measureText",
+          "value": "Spins around, hitting up to five enemies within a 3 meter radius once each. Base physical damage per enemy increases from 153 by 51 ",
+          "count": 1,
+          "sources": [
+            "data\\balancing\\gladiator-attack-endpoints-second-pass-before.json"
+          ]
+        }
+      },
+      "40": {
+        "measureText=\"auf Stufe 1 und 74 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe \"": {
+          "key": "measureText",
+          "value": "auf Stufe 1 und 74 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe ",
+          "count": 119,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\skill-classification-migration-preview.json",
+            "data\\balancing\\simulation-inputs\\fecef3325d83084e522810aa081038b1c2639dbc0e35444230569f88c5fd7d50.skills.json",
+            "data\\balancing\\simulation-inputs\\fc3779dc8edb4d014eca9e5bd542e7ea82f16cacc86b372b8448b3d4431220a5.skills.json"
+          ]
+        },
+        "measureText=\"3 seconds at level 1 and 74 seconds at level 10. Field radius is 12 meters.  Cast time 0.4 seconds. No general threat-system time window is defined h\"": {
+          "key": "measureText",
+          "value": "3 seconds at level 1 and 74 seconds at level 10. Field radius is 12 meters.  Cast time 0.4 seconds. No general threat-system time window is defined h",
+          "count": 119,
+          "sources": [
+            "data\\skills.json",
+            "data\\balancing\\skill-classification-migration-preview.json",
+            "data\\balancing\\simulation-inputs\\fecef3325d83084e522810aa081038b1c2639dbc0e35444230569f88c5fd7d50.skills.json",
+            "data\\balancing\\simulation-inputs\\fc3779dc8edb4d014eca9e5bd542e7ea82f16cacc86b372b8448b3d4431220a5.skills.json"
+          ]
+        },
+        "areaSettings.radiusMeters=12": {
+          "key": "areaSettings.radiusMeters",
+          "value": 12,
+          "count": 178,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"ekunde je weiterer Stufe auf 75 Sekunden. Der Feldradius beträgt 12 Meter. Mana-Kosten 83 auf Stufe 1, je weiterer Stufe +34 bis 389 auf Stufe 10. C\"": {
+          "key": "measureText",
+          "value": "ekunde je weiterer Stufe auf 75 Sekunden. Der Feldradius beträgt 12 Meter. Mana-Kosten 83 auf Stufe 1, je weiterer Stufe +34 bis 389 auf Stufe 10. C",
+          "count": 9,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\d29a9ceff19f3f0550069c25cd91e81fa145b9134ed258f70045ee2e79288f12.skills.json",
+            "data\\balancing\\simulation-inputs\\76127302cf01149707d10918c10276f657104589510fef1a4a124a726d8a4b41.skills.json"
+          ]
+        },
+        "measureText=\" by 1 second per additional level to 75 seconds. Field radius is 12 meters. Mana cost 83 at level 1 plus 34 per additional level to 389 at level 10. \"": {
+          "key": "measureText",
+          "value": " by 1 second per additional level to 75 seconds. Field radius is 12 meters. Mana cost 83 at level 1 plus 34 per additional level to 389 at level 10. ",
+          "count": 9,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\d29a9ceff19f3f0550069c25cd91e81fa145b9134ed258f70045ee2e79288f12.skills.json",
+            "data\\balancing\\simulation-inputs\\76127302cf01149707d10918c10276f657104589510fef1a4a124a726d8a4b41.skills.json"
+          ]
+        },
+        "measureText=\"ekunde je weiterer Stufe auf 75 Sekunden. Der Feldradius beträgt 12 Meter. Mana-Kosten und Castzeit müssen mit der bisherigen Festlegung abgeglichen\"": {
+          "key": "measureText",
+          "value": "ekunde je weiterer Stufe auf 75 Sekunden. Der Feldradius beträgt 12 Meter. Mana-Kosten und Castzeit müssen mit der bisherigen Festlegung abgeglichen",
+          "count": 2,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\knight-attack-increase-before.json"
+          ]
+        },
+        "measureText=\" by 1 second per additional level to 75 seconds. Field radius is 12 meters. Mana cost and cast time must be reconciled with prior decisions. No gener\"": {
+          "key": "measureText",
+          "value": " by 1 second per additional level to 75 seconds. Field radius is 12 meters. Mana cost and cast time must be reconciled with prior decisions. No gener",
+          "count": 2,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\knight-attack-increase-before.json"
+          ]
+        },
+        "measureText=\"auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe \"": {
+          "key": "measureText",
+          "value": "auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +30 je weiterer Stufe, maximal 317 auf Stufe ",
+          "count": 25,
+          "sources": [
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\simulation-inputs\\fdf39d74cb30d9251601f310caf66bcbbaa4c59b10e77e50307e96d3eeb8a867.skills.json",
+            "data\\balancing\\simulation-inputs\\d6796e73ad97ec25f2ca0da4a770c5bf0d1a12eced1c71877482c00d962249c3.skills.json"
+          ]
+        },
+        "measureText=\"1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters.  Cast time 0.4 seconds. No general threat-system time window is defined h\"": {
+          "key": "measureText",
+          "value": "1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters.  Cast time 0.4 seconds. No general threat-system time window is defined h",
+          "count": 25,
+          "sources": [
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\simulation-inputs\\fdf39d74cb30d9251601f310caf66bcbbaa4c59b10e77e50307e96d3eeb8a867.skills.json",
+            "data\\balancing\\simulation-inputs\\d6796e73ad97ec25f2ca0da4a770c5bf0d1a12eced1c71877482c00d962249c3.skills.json"
+          ]
+        },
+        "measureText=\"auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +21 je weiterer Stufe, maximal 236 auf Stufe \"": {
+          "key": "measureText",
+          "value": "auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 47 auf Stufe 1, +21 je weiterer Stufe, maximal 236 auf Stufe ",
+          "count": 6,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\f81441a1ebbcc062d09925c32969a55c0079911186a9091daeb7d15da8733d9a.skills.json",
+            "data\\balancing\\simulation-inputs\\cc26bc13d5f514689ed7bd9cb3f4d4925ea1c2546a6e7fb7835a793f4298c27e.skills.json",
+            "data\\balancing\\simulation-inputs\\beacdd364d3b58892382d68bdeb3962503fb312c0978948f548d46afd38f20ec.skills.json",
+            "data\\balancing\\simulation-inputs\\96aae2e23037d44923d4a13be7419a192d223b32595c7f849a2f6059a349cb49.skills.json"
+          ]
+        },
+        "measureText=\"1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters. Mana cost 47 at level 1, maximum 236 at level 10. Cast time 0.4 seconds. \"": {
+          "key": "measureText",
+          "value": "1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters. Mana cost 47 at level 1, maximum 236 at level 10. Cast time 0.4 seconds. ",
+          "count": 6,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\f81441a1ebbcc062d09925c32969a55c0079911186a9091daeb7d15da8733d9a.skills.json",
+            "data\\balancing\\simulation-inputs\\cc26bc13d5f514689ed7bd9cb3f4d4925ea1c2546a6e7fb7835a793f4298c27e.skills.json",
+            "data\\balancing\\simulation-inputs\\beacdd364d3b58892382d68bdeb3962503fb312c0978948f548d46afd38f20ec.skills.json",
+            "data\\balancing\\simulation-inputs\\96aae2e23037d44923d4a13be7419a192d223b32595c7f849a2f6059a349cb49.skills.json"
+          ]
+        },
+        "measureText=\"auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 83 auf Stufe 1, je weiterer Stufe +34 bis 389 auf Stufe 10. C\"": {
+          "key": "measureText",
+          "value": "auf Stufe 1 und 72 Sekunden auf Stufe 10. Der Feldradius beträgt 12 Meter. Mana-Kosten 83 auf Stufe 1, je weiterer Stufe +34 bis 389 auf Stufe 10. C",
+          "count": 17,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json",
+            "data\\balancing\\simulation-inputs\\ed50972700baff859dcb9c76ca4d300cdcb6daeaeb37bc98a364fe91bf6f2049.skills.json",
+            "data\\balancing\\simulation-inputs\\e88fedb9b8b65d3d8b64e16e7f6cbe91cbc0a9632479eaa784f67adc8dd29e48.skills.json",
+            "data\\balancing\\simulation-inputs\\e5f3be7a132f73f614c0ba5eb10451583d43d561424d3affede33c574a6e295e.skills.json"
+          ]
+        },
+        "measureText=\"1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters. Mana cost 83 at level 1 plus 34 per additional level to 389 at level 10. \"": {
+          "key": "measureText",
+          "value": "1 seconds at level 1 and 72 seconds at level 10. Field radius is 12 meters. Mana cost 83 at level 1 plus 34 per additional level to 389 at level 10. ",
+          "count": 17,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json",
+            "data\\balancing\\simulation-inputs\\ed50972700baff859dcb9c76ca4d300cdcb6daeaeb37bc98a364fe91bf6f2049.skills.json",
+            "data\\balancing\\simulation-inputs\\e88fedb9b8b65d3d8b64e16e7f6cbe91cbc0a9632479eaa784f67adc8dd29e48.skills.json",
+            "data\\balancing\\simulation-inputs\\e5f3be7a132f73f614c0ba5eb10451583d43d561424d3affede33c574a6e295e.skills.json"
+          ]
+        }
+      },
+      "106": {
+        "measureText=\"slams the weapon into the ground. Hits enemies within a circular 2 meter radius around you, with no forward movement or additional debuff. Physical\"": {
+          "key": "measureText",
+          "value": "slams the weapon into the ground. Hits enemies within a circular 2 meter radius around you, with no forward movement or additional debuff. Physical",
+          "count": 178,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=2": {
+          "key": "attackArea.radiusMeters",
+          "value": 2,
+          "count": 178,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        }
+      },
+      "235": {
+        "measureText=\": Meteoritenschauer über einer Fläche mit 12 Metern Durchmesser (6 Meter Radius). Drei Skillstufen. Der bisher gespeicherte physische Skill-Grundsc\"": {
+          "key": "measureText",
+          "value": ": Meteoritenschauer über einer Fläche mit 12 Metern Durchmesser (6 Meter Radius). Drei Skillstufen. Der bisher gespeicherte physische Skill-Grundsc",
+          "count": 176,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\storm-meteor-cooldowns-before.json"
+          ]
+        },
+        "attackArea.radiusMeters=6": {
+          "key": "attackArea.radiusMeters",
+          "value": 6,
+          "count": 176,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\storm-meteor-cooldowns-before.json"
+          ]
+        }
+      },
+      "109": {
+        "measureText=\" 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana. Kostet 5 Wutpunkte und kein Mana. Gibt keine \"": {
+          "key": "measureText",
+          "value": " 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana. Kostet 5 Wutpunkte und kein Mana. Gibt keine ",
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana. Costs 5 Rage points and no Mana. Does not restor\"": {
+          "key": "measureText",
+          "value": "nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana. Costs 5 Rage points and no Mana. Does not restor",
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=3": {
+          "key": "attackArea.radiusMeters",
+          "value": 3,
+          "count": 176,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\storm-of-wrath-no-refund-before.json"
+          ]
+        },
+        "measureText=\" 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana. Kostet vor Anwendung 5 Wutpunkte und kein Man\"": {
+          "key": "measureText",
+          "value": " 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana. Kostet vor Anwendung 5 Wutpunkte und kein Man",
+          "count": 1,
+          "sources": [
+            "data\\balancing\\storm-of-wrath-no-refund-before.json"
+          ]
+        },
+        "measureText=\"nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana. Requires and consumes 5 Rage points before use, \"": {
+          "key": "measureText",
+          "value": "nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana. Requires and consumes 5 Rage points before use, ",
+          "count": 1,
+          "sources": [
+            "data\\balancing\\storm-of-wrath-no-refund-before.json"
+          ]
+        },
+        "measureText=\" 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana.\"": {
+          "key": "measureText",
+          "value": " 1 Sekunde; keine anhaltende Schadenswirkung. Der Radius beträgt 3 Meter. Der Skill kostet kein Mana.",
+          "count": 3,
+          "sources": [
+            "data\\balancing\\gladiator-rage-costs-energy70-before.json",
+            "data\\balancing\\gladiator-attack-growth-oct17-before.json",
+            "data\\balancing\\gladiator-attack-endpoints-second-pass-before.json"
+          ]
+        },
+        "measureText=\"nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana.\"": {
+          "key": "measureText",
+          "value": "nimation duration is 1 second, with no ongoing damage. Radius is 3 meters. The skill costs no Mana.",
+          "count": 3,
+          "sources": [
+            "data\\balancing\\gladiator-rage-costs-energy70-before.json",
+            "data\\balancing\\gladiator-attack-growth-oct17-before.json",
+            "data\\balancing\\gladiator-attack-endpoints-second-pass-before.json"
+          ]
+        }
+      },
+      "110": {
+        "attackArea.radiusMeters=5": {
+          "key": "attackArea.radiusMeters",
+          "value": 5,
+          "count": 171,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        }
+      },
+      "239": {
+        "attackArea.radiusMeters=5": {
+          "key": "attackArea.radiusMeters",
+          "value": 5,
+          "count": 179,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        }
+      },
+      "48": {
+        "measureText=\"0 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu\"": {
+          "key": "measureText",
+          "value": "0 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu",
+          "count": 180,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "measureText=\": Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6\"": {
+          "key": "measureText",
+          "value": ": Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6",
+          "count": 180,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "measureText=\"er; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Geg\"": {
+          "key": "measureText",
+          "value": "er; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Geg",
+          "count": 180,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "attackArea.radiusMeters=1.5": {
+          "key": "attackArea.radiusMeters",
+          "value": 1.5,
+          "count": 178,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "measureText=\"ch-schwarzen, astral wirkenden Flammen mit 7 Metern Durchmesser (3,5 Meter Radius), maximale Feldlaufzeit 10 Sekunden. Initialtreffer bei Sekunde 0 m\"": {
+          "key": "measureText",
+          "value": "ch-schwarzen, astral wirkenden Flammen mit 7 Metern Durchmesser (3,5 Meter Radius), maximale Feldlaufzeit 10 Sekunden. Initialtreffer bei Sekunde 0 m",
+          "count": 2,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "measureText=\"Creates a field of bluish-black astral flames, 7 meters in diameter (3.5-meter radius), lasting at most 10 seconds. Initial hit at\"": {
+          "key": "measureText",
+          "value": "Creates a field of bluish-black astral flames, 7 meters in diameter (3.5-meter radius), lasting at most 10 seconds. Initial hit at",
+          "count": 2,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        },
+        "attackArea.radiusMeters=3.5": {
+          "key": "attackArea.radiusMeters",
+          "value": 3.5,
+          "count": 2,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json"
+          ]
+        }
+      },
+      "112": {
+        "attackArea.radiusMeters=8": {
+          "key": "attackArea.radiusMeters",
+          "value": 8,
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\storm-meteor-cooldowns-before.json"
+          ]
+        }
+      },
+      "180": {},
+      "118": {
+        "measureText=\"aktuellen P-Angriff. Gegner innerhalb von 2 Metern Ansaugradius (4 Meter Durchmesser) werden zum Skillzentrum gezogen. Zugstärke 110 bei Standard-L\"": {
+          "key": "measureText",
+          "value": "aktuellen P-Angriff. Gegner innerhalb von 2 Metern Ansaugradius (4 Meter Durchmesser) werden zum Skillzentrum gezogen. Zugstärke 110 bei Standard-L",
+          "count": 136,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=5": {
+          "key": "attackArea.radiusMeters",
+          "value": 5,
+          "count": 136,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "areaSettings.radiusMeters=2": {
+          "key": "areaSettings.radiusMeters",
+          "value": 2,
+          "count": 136,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\"80 at level 5, plus current physical attack once. Enemies within 10 meters are then pulled toward the skill center at speed 110 on a relative scale w\"": {
+          "key": "measureText",
+          "value": "80 at level 5, plus current physical attack once. Enemies within 10 meters are then pulled toward the skill center at speed 110 on a relative scale w",
+          "count": 2,
+          "sources": [
+            "data\\balancing\\vacuum-hybrid-decision.json",
+            "data\\balancing\\history\\before-druid-heavy-attacks-1792325236364\\skills.json"
+          ]
+        },
+        "attackArea.radiusMeters=10": {
+          "key": "attackArea.radiusMeters",
+          "value": 10,
+          "count": 41,
+          "sources": [
+            "data\\balancing\\vacuum-hybrid-decision.json",
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\f81441a1ebbcc062d09925c32969a55c0079911186a9091daeb7d15da8733d9a.skills.json",
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json"
+          ]
+        },
+        "measureText=\"Pulls enemies within a 10 meter radius toward the skill center. After the pull phase, the field explodes o\"": {
+          "key": "measureText",
+          "value": "Pulls enemies within a 10 meter radius toward the skill center. After the pull phase, the field explodes o",
+          "count": 39,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\f81441a1ebbcc062d09925c32969a55c0079911186a9091daeb7d15da8733d9a.skills.json",
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json",
+            "data\\balancing\\simulation-inputs\\ed50972700baff859dcb9c76ca4d300cdcb6daeaeb37bc98a364fe91bf6f2049.skills.json"
+          ]
+        }
+      },
+      "56": {
+        "measureText=\"g gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noc\"": {
+          "key": "measureText",
+          "value": "g gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noc",
+          "count": 171,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\". Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noch offen. Aktuelle Mana-Gruppe: norma\"": {
+          "key": "measureText",
+          "value": ". Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noch offen. Aktuelle Mana-Gruppe: norma",
+          "count": 146,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=4": {
+          "key": "attackArea.radiusMeters",
+          "value": 4,
+          "count": 171,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "measureText=\". Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noch offen.\"": {
+          "key": "measureText",
+          "value": ". Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noch offen.",
+          "count": 25,
+          "sources": [
+            "data\\balancing\\simulation-inputs\\fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5.skills.json",
+            "data\\balancing\\simulation-inputs\\eeeb2fad7d1db2b953a916b90954549999dbf840c8186ba1c239352dea5e5da2.skills.json",
+            "data\\balancing\\simulation-inputs\\ed50972700baff859dcb9c76ca4d300cdcb6daeaeb37bc98a364fe91bf6f2049.skills.json",
+            "data\\balancing\\simulation-inputs\\e88fedb9b8b65d3d8b64e16e7f6cbe91cbc0a9632479eaa784f67adc8dd29e48.skills.json"
+          ]
+        }
+      },
+      "62": {},
+      "127": {
+        "measureText=\"uff to be active. Deals physical damage once to enemies within a 3 meter radius around you. Base damage increases from 399 by 168 per additional le\"": {
+          "key": "measureText",
+          "value": "uff to be active. Deals physical damage once to enemies within a 3 meter radius around you. Base damage increases from 399 by 168 per additional le",
+          "count": 172,
+          "sources": [
+            "data\\skills.json",
+            "data\\localization\\source-audit.json",
+            "data\\localization\\history\\before-missing-language-fill-1792336416329\\source.json",
+            "data\\balancing\\skill-classification-migration-preview.json"
+          ]
+        },
+        "attackArea.radiusMeters=3": {
+          "key": "attackArea.radiusMeters",
+          "value": 3,
+          "count": 175,
+          "sources": [
+            "data\\skills.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\localization\\source-audit.json"
+          ]
+        },
+        "measureText=\"uff to be active. Deals physical damage once to enemies within a 3 meter radius around you. Base damage increases from 399 by 157 per additional le\"": {
+          "key": "measureText",
+          "value": "uff to be active. Deals physical damage once to enemies within a 3 meter radius around you. Base damage increases from 399 by 157 per additional le",
+          "count": 3,
+          "sources": [
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\reports\\data-version-cleanup-20261029.json",
+            "data\\balancing\\gladiator-attack-growth-oct17-before.json"
+          ]
+        }
+      }
+    }
+  },
+  "markdownSearch": {
+    "filesScanned": 147,
+    "hits": [
+      {
+        "path": "docs\\balancing\\all-skills.md",
+        "line": 47739,
+        "snippets": [
+          "nd in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 b"
+        ]
+      },
+      {
+        "path": "docs\\balancing\\all-skills.md",
+        "line": 47880,
+        "snippets": [
+          "nd in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 b"
+        ]
+      },
+      {
+        "path": "docs\\balancing\\classes\\shaman-skills.md",
+        "line": 1038,
+        "snippets": [
+          "nd in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 b"
+        ]
+      },
+      {
+        "path": "docs\\balancing\\classes\\shaman-skills.md",
+        "line": 1142,
+        "snippets": [
+          "nd in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 b"
+        ]
+      }
+    ]
+  },
+  "interpretation": "Historical measures are evidence, not automatic overrides. Current explicit decisions are retained. Missing evidence is not a request for new design."
+}

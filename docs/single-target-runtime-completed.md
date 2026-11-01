@@ -338,3 +338,250 @@ Mehransicht-Screenshots: `tmp/bound-shot-roll-frames/` (Front/Seite/Draufsicht).
 Ein bestehender Schattendolch-Zeittest setzt nun in seiner Test-Fikstur garantierte
 Treffer, damit zufälliges Verfehlen keine Bewegungsprüfung scheitern lässt;
 die Trefferchance im Spiel wurde dafür nicht verändert.
+
+
+## Erste physische Nahkampfflächen – 1. November 2026
+
+Abräumer 3, Energieentladung 35, Rotier Schlag 87 und Schockwelle der Regeneration
+98 verwenden jetzt eine gemeinsame serverautoritative Flächenausführung.
+Bestätigte Maße und Zielregeln stehen in `docs/physical-melee-areas.md` und
+`data/balancing/physical-melee-area-decision.json`; alle vier Definitionen sind
+in Mongo gespeichert, exportiert und mit stabilen IDs zurückgeprüft.
+
+49 ausgewählte JavaScript-Tests und 27 native Host-Testgruppen bestanden.
+`Celest.Skills.PhysicalArea` prüft echte Toolbar-Aktivierung ohne gewähltes Ziel,
+mehrere Schadensempfänger, Ein-/Austreten vor Einschlag, Körper-/Wandverhalten,
+Kosten einmal pro Anwendung, Abbruch, fehlende Ressourcen, leere Flächen,
+gemeinsame Effekte/Heilung, beide Rundumradien, Trapezrichtung und die drei
+nächsten Ziele. Der kombinierte Lebenskosten-/Opfergabeabzug wird atomar geprüft.
+Keine Animationsassets verändert. Logs: `tmp/physical-area-js.log`,
+`tmp/physical-area-host-native.log`, `tmp/physical-area-native.log`.
+
+Installation ins lokale Spielprojekt abgeschlossen: alle 27 nativen Gruppen auch
+dort grün. Manifest `tmp/physical-area-installed.json`, 78 Dateien ohne Hash-
+Abweichungen; vorheriger Stand unter Saved/PhysicalAreaBackup gesichert.
+
+
+## Erdbrecher, Beben und Schmetterschlag – 1. November 2026
+
+Bestätigte Geometrien und Ausführung in DB gespeichert und zurückgelesen:
+Erdbrecher 39, Kreis mit 5 m Durchmesser, bis fünf nächste Gegner, etwa 1 m
+Rückstoß; Beben 15, Kreis mit 3 m Durchmesser und bestehender Verlangsamung;
+Schmetterschlag 96, drei Stränge 4 m × 0,5 m bei 0°/±25°, drei nächste Gegner
+je Strang. Bei Überlappung erhält ein Gegner ausdrücklich je Strang einen
+vollen Treffer. Kosten/CD bleiben einmalig; der frühere Einzelzielpfad für 96
+ist in beiden Klassen durch die gemeinsame Flächenausführung ersetzt.
+
+Gemeinsamer Rückstoß wird auf dem Dedicated Server über einen Timer ausgeführt
+und repliziert. Kollisionssweep und Bodenprüfung begrenzen die Verschiebung;
+KI pausiert währenddessen ihre eigene Bewegung. Bossstatus sperrt jeden Aufruf,
+auch bei späteren Skills. Keine neuen Animationen. Die strukturierten übrigen
+Rückstoßdefinitionen 233/258 speichern ebenfalls Bossimmunität; deren separate
+Bewegungs-/Terrainmechaniken bleiben dadurch nicht vorzeitig abgeschlossen.
+
+53 JavaScript-Tests und alle 28 nativen Host-Gruppen grün. Der neue native Test
+prüft echte Mehrzieltreffer, Zielbegrenzung, einen Meter tatsächlichen Rückstoß,
+Boss-Schaden ohne Verschiebung, Wandkontakt, fehlenden Boden, Beben-Verlangsamung,
+alle drei Stränge, dreifachen Überlappungsschaden und Ausschluss des vierten
+Gegners je Strang. Logs: `tmp/extended-physical-area-js.log`,
+`tmp/extended-physical-area-host-native.log`, `tmp/physical-area-native.log`.
+
+Auch alle 28 nativen Gruppen im installierten Spielprojekt bestanden. 80 Dateien
+per SHA-256 verifiziert, keine Abweichung. Backup und Installationsmanifest:
+`tmp/physical-area-installed.json`. Alle 261 Katalogdefinitionen und IDs gegen
+Mongo geprüft. Für die drei neu bestätigten Flächen ist kein Regelpunkt offen.
+
+
+## Felszähne 255 und Tödlicher Tanz 113 – 1. November 2026
+
+Felszähne: bestätigte Vorwärtsfläche 4 × 5 m, ein Initialtreffer je Gegner,
+Anwender als Ursprung und Blickrichtung als Orientierung. Kein Zielzentrum,
+keine zusätzlichen Treffer durch die drei/vier später sichtbaren Zähne.
+
+Tödlicher Tanz nutzt die gespeicherten Rangwerte, 3–8 Einzeltreffer, bewegten
+Suchradius von 3,5 m und die bereits vereinbarte Verteilung. Aktuell erreichbare
+Ziele mit den wenigsten bisherigen Versuchen werden bevorzugt; noch unbesuchte
+kommen vor Wiederholungen. Ein einzelner Gegner/Boss erhält alle Treffer, und
+die Figur endet gegenüber der ursprünglichen Startseite. Die Bewegung verwendet
+die bestehende replizierte Root-Motion-Ausführung mit kollisions-/bodengeprüften
+Wegpunkten und Umwegen; keine Teleports durch Wände oder Gegnerkörper. Der frühere
+Schildpfad-Check wurde ohne Regeländerung um eine Prüfung beliebiger Startpunkte
+erweitert. Kosten, Opfergabe und Cooldown einmal beim ersten gültigen Wegstart.
+Tarnung folgt den vorhandenen eigenen Angriffsregeln; kein neuer Sonderfall.
+
+0,3 Sekunden bleiben ausdrücklich vorläufiges nominales Tempo, geteilt durch die
+Trefferzahl. Wegpunkte und Serverframes können die tatsächliche Folge verlängern.
+Animationen sind nicht neu erstellt/freigegeben. Felszähne-Zahnzahl bleibt optisch.
+
+55 JavaScript-Tests und 29 native Host-Gruppen bestanden. Der neue Test benutzt
+die Toolbar, tatsächliche CharacterMovement-Root-Motion und bestehende
+Schadensberechnung. Nachgewiesen: ein Rechtecktreffer und seine Grenzen,
+alle acht Boss-Treffer samt gegenüberliegender Endposition, drei Treffer auf zwei
+Gegner 2:1 mit neu erreichtem Ziel außerhalb des ursprünglichen Suchbereichs,
+einmalige Kosten, Unterbrechung, Lebenwechsel, Zielverlust und Ablehnung unsicherer
+Wege vor Zahlung. Logs: `tmp/dance-rock-js.log`, `tmp/dance-rock-host-native.log`.
+
+Zusatzprüfung große Bosse: auch ein achtfach skalierter Kollisionskörper erhält
+alle acht vollen Treffer, mit korrekter gegenüberliegender Endposition. Der
+Umrundungsradius berücksichtigt die geraden Wegpunktsegmente; danach geht die
+Figur bis auf normalen Nahkampfabstand an die Zieloberfläche heran. Bereits
+nahe Ziele benötigen keine wiederholte Annäherungsbewegung. 29 Host-Gruppen
+auch mit diesem Größenfall grün.
+
+Abschluss: Auch alle 29 Gruppen im installierten Spielprojekt grün, einschließlich
+des großen Bosses. 83 installierte Dateien ohne SHA-256-Abweichung; Manifest und
+Backupnachweis `tmp/dance-rock-installed.json`. DB-Abgleich: alle 261 Definitionen
+und IDs identisch. Optische Zahnzahl und Tanzanimation bleiben separat.
+
+
+## Klingentornado 65 und Wirbelnde Klinge 126 – 1. November 2026
+
+Explizit bestätigte und gespeicherte Zuordnung: Wirbelnde Klinge Variante B,
+ein Initialtreffer auf alle Gegner im Radius 4 m, keine Bewegung und keine alte
+Fünferfolge. Klingentornado hat **sechs Trefferplätze insgesamt**, maximal sechs
+verschiedene Gegner in Radius 5 m und maximal drei Versuche je Gegner. Aktuell
+ungeprüfte/unbesuchte gültige Ziele kommen vor Wiederholungen; nachträglich
+in den Bereich eintretende Gegner können noch offene Plätze erhalten.
+Keine Flächenwelle mit sechs Treffern je Empfänger. Geprüfte Verteilungen:
+1 Gegner → 3, 2 → 3/3, 3 → 2/2/2, 4 → 2/2/1/1, 5 → 2/1/1/1/1, 6 → je 1.
+
+Bestätigtes Tempo: clamp(4 / effektives Angriffstempo, 1, 4), bei Folgenstart
+ermittelt, sechs gleichmäßige Slots einschließlich Anfang/Ende. Abbruch stoppt
+verbleibende Slots, Kosten/CD einmal. Vorhandene Mana-Kurven bleiben ausdrücklich
+unverändert. Der alte von vier Treffern abgeleitete OutputCost bei Klingentornado
+wurde durch die bestehende lineare Kostenkurve ersetzt, damit die neue Trefferzahl
+keine unbeauftragte Mana-Erhöhung bewirkt. Bestehende physische Trefferberechnung
+ist über einen gemeinsamen Hilfsaufruf für Pulse und Einzeltrefferslots angebunden.
+
+57 JavaScript-Tests und 30 native Host-Gruppen bestanden. Der native Test zählt
+tatsächlichen Schaden bei null bis sieben Gegnern einschließlich Einzelboss,
+prüft Eintritt während der Folge, Angriffstempo und Begrenzungen, einmalige
+Zahlung, Abbruch/Lebenwechsel und den einmaligen Rundumtreffer von Variante B.
+Nachweise: `tmp/rogue-area-js.log`, `tmp/rogue-area-host-native.log`.
+
+Abschluss: Auch alle 30 nativen Gruppen im installierten Spielprojekt grün.
+86 Dateien per SHA-256 ohne Abweichung geprüft. Backup/Manifest:
+`tmp/rogue-area-installed.json`. Alle 261 Definitionen und IDs DB-identisch.
+
+2026-11-01: Ladehänger beim tatsächlichen Dedicated-Beitritt behoben. Serverinterne
+ProjectileRank-Ausführungsfelder von der Clientreplikation ausgeschlossen;
+Reflection-Regression sichert die elf erforderlichen Clientfelder. Alle 30 nativen
+Gruppen grün, neu installiert, Schurki mit HUD und Toolbar im Testlevel sichtbar.
+Details und Live-Nachweis: `local-unreal-start.md`.
+
+
+2026-11-01, klassenübergreifender Nachtrag: Tank-Ladehänger ebenfalls durch ein
+übergroßes PlayerState-Paket verursacht (75.010 Byte). Buff-Ausführungsdaten und
+rein serverseitige passive Katalogfelder von Replikation ausgeschlossen; benötigte
+Clientdaten für Tooltips und Eingabe erhalten. Alle 13 vollständigen Klassenkataloge
+per FRepLayout gemessen: 32.320–43.167 Byte, Knight 37.666 Byte, Budget unter
+48.000 Byte. 31 native Gruppen und 19 gezielte JS-Tests grün, alle 261 Definitionen
+DB-identisch. 89 installierte Dateien per Hash bestätigt.
+
+Echter normaler Login und Dedicated-Beitritt für Herby, Lumi, Heili, Schurki,
+Jürgen und Tanky erfolgreich, jeweils mit Charakter, Werten und vollständigem
+Skillkatalog. Getrennte PIE-Sitzungen; der Menüwechsel wurde vom Python-Testhelfer
+nicht zuverlässig ausgelöst und gilt ausdrücklich nicht als geprüft. Im frischen
+Dedicated-Log keine Meldung über übergroße Bunches.
+
+Dunkler Schleier deaktiviert beim Castbeginn einen zuvor laufenden Autoangriff
+samt ausstehendem Nahkampfschlag, damit dieser nicht ungewollt die Tarnung bricht.
+Native Regression prüft diesen Fall sowie Monstererkennung, Fokusverlust und
+Wiedererkennung. Der konkrete gemeldete Sichttest beim Monster bleibt erneut
+im Spiel zu prüfen; die genaue damalige Abbruchursache ist nicht protokolliert.
+ChangeHealth meldet tatsächlich erhaltene Heilung als getrennte grüne +Zahl,
+begrenzt auf den effektiven Lebensgewinn. Visuelle Sichtprüfung noch offen.
+Nachweis: `tmp/all-classes-fix-proof.json`, `tmp/all-classes-live-entries.log`.
+
+2026-11-01 Nutzerprüfung: Wirbelnde Klinge 126 und Klingentornado 65 verursachen
+im laufenden Schurken-Test Schaden an mehreren Gegnern; beide AOEs damit auch
+im Spiel bestätigt. Player-Tooltips in services/skillTooltip.js unterscheiden nun
+den gleichzeitigen Rundumtreffer von der verteilten Sechserfolge. Definierte
+Flächen erhalten die Kategorie „Flächenangriff (AOE)“. Sieben Tooltiptests grün.
+Die Katalogbeschreibungen in MongoDB waren bereits unterschiedlich und korrekt;
+der generische kurze Präsentationstext war die Ursache der gleichen Anzeige.
+Die neuen Präsentationstexte benötigen einen Backend-Neustart und neuen Beitritt;
+während der laufenden Nutzerprüfung noch nicht neu gestartet.
+
+Dunkler Schleier: Nutzer bestätigt Schutz vor Angriffen während der Laufzeit,
+beobachtet aber weiterlaufende Verfolgung. Dieser Fehler ist offen. Bestehender
+Code enthält Fokusentfernung und Rückkehr zur Ausgangsposition; deshalb zunächst
+Verfolgung bei Richtungswechseln von einer Rückkehrbewegung unterscheiden.
+Keine weitere Änderung der Tarnungsregeln oder behauptete Behebung ohne Nachweis.
+
+
+2026-11-01 AOE-Gesamtaudit: 261 Definitionen geprüft; 36 bestätigte Schadens-
+Flächen-/Mehrzielskills, davon 12 angebunden und 24 noch nicht vollständig
+angebunden. Sieben Unterstützungsfelder separat; fünf weitere Namen/Explosionen
+sind keine bestätigten zusätzlichen AOEs. Vollständige Liste und Anbindungsstand:
+`open-area-skills.md`, maschinenlesbar `../data/reports/area-skill-audit.json`.
+Erlösendes Feld 40: 12 m Radius, physischer Initialtreffer und 5000 zusätzliche
+Aggro pro betroffenem Gegner bereits definiert, keine neue Grundregel nötig.
+Präsentation erfasst nun bestätigte Flächen auch ohne definierte Geometriemarkierung
+und unterscheidet unterstützende Flächen von Flächenschaden. Falsche/generische
+Kurztexte der betroffenen AOEs korrigiert. Sieben Tooltiptests grün; neue Texte
+mit nativer Replikationsserialisierung aller 13 Klassen geprüft, Maximum 43.685 Byte
+unter 48.000-Byte-Budget. Kein zusätzlicher replizierter Ausführungswert. Laufender
+Backendprozess während Nutzerprüfung nicht neu gestartet, Anzeigewechsel deshalb
+noch ausstehend. Keine Schadensmechaniken oder MongoDB-Definitionen geändert.
+Dunkler Schleier wird auf Nutzerwunsch bis zur späteren Spezialskillprüfung
+zurückgestellt; Nähe-/Verfolgungsproblem bleibt ausdrücklich offen.
+
+
+## Erdbeben 38 angeschlossen – 2026-11-01
+
+Bestehende Definition unverändert übernommen: Schamane und Butcher, Kreis um den
+Anwender mit 5 m Radius, ein Treffer pro gültigem Gegner, keine Zielbegrenzung.
+P-Grundschaden 167 +53/Rang und M-Grundschaden 35 +25/Rang, jeweils einmal plus
+passendem aktuellem Charakterangriff. Gemeinsame Treffer-/Crit-/Block-/Abwehrpipeline;
+passende Schadensmodifikatoren getrennt je Kanal. Slow 7–16 % für 3 Sekunden nach
+Treffer, Mana 51 +20/Rang einmalig, 0,1 s Cast und 55 s Cooldown. Kein Rückstoß.
+MagicalBaseDamage bleibt ausdrücklich NotReplicated; kein neuer Client-Payload.
+Datenbankmarker definiert, Backup vor Update; alle 261 IDs und Felder DB-identisch.
+
+Build und 31 native Gruppen grün, 27 gezielte JS-Tests grün. Der native Test führt
+den echten Rundumcast für beide Klassen aus und prüft beide Schadenskanäle gegen
+Abwehr, Vorder-/Rückseite, Außenbereich, Slow, einmalige Zahlung und Doppelabschluss.
+Alle 13 Klassenkataloge unter 48.000 Byte. 89 installierte Dateien hashidentisch.
+Backend, Dedicated und Editor neu gestartet; Schurki normal beigetreten und im
+Testlevel mit Werten und Toolbar sichtbar. Persönliche Sichtprüfung von Erdbeben
+am betreffenden Charakter bleibt offen. Die AOE-Labels und korrigierten Kurztexte
+sind beim Backend-Neustart ebenfalls ausgeliefert. Offene AOE-Liste: 23 statt 24.
+Nachweise: `tmp/earthquake-proof.json`, `tmp/earthquake-build.log`,
+`tmp/earthquake-native-tests.log`, `tmp/earthquake-install.log`.
+
+
+## Blutiger Durchbruch 230 – Zweiphasenfolge installiert (2026-11-01)
+
+Neue bestätigte Folge ersetzt Axtwurf und dreiphasigen Rundumabschluss: zuerst
+höchstens ein Gegner bis 2 m vorne mit einem Drittel P-Skill-Grundschaden; dann
+2 m geradeaus durch Kreaturenkörper, Blickrichtung bleibt; danach die drei
+nächsten weiteren Gegner im vorderen Halbkreis (180 Grad, Radius 2 m) um die
+neue Position mit je zwei Dritteln Grundschaden. Das erste Ziel wird nicht erneut
+getroffen. Je Treffer voller aktueller P-Angriff, maximal vier verschiedene Ziele.
+Grundschadenskurve 540–5400, Mana 216–2160, Cast 0,4 s und CD 90–81 s erhalten.
+
+Der gespeicherte Abstand von einer Sekunde zwischen den ersten beiden alten
+Phasen ist vorläufig die Bewegungsdauer; keine neue freigegebene Animation.
+Root Motion benutzt den vorhandenen Dashweg. Weltkollision und tragfähiger Boden
+werden geprüft; der Endpunkt muss frei sein. Nur Kreaturen werden während der
+Passage ignoriert; bestehende Ignore-Einträge bleiben erhalten. Nach Abschluss,
+Abbruch oder Lebenwechsel wird die temporäre Ausnahme entfernt. Zahlung/CD einmal
+beim ersten Hieb, Doppelaufrufe erzeugen keine weiteren Treffer oder Zahlungen.
+Folgeziele werden erst am Ende der tatsächlichen Bewegung erfasst.
+
+32 native Gruppen und 28 gezielte JS-Tests grün. Neuer nativer Test führt echte
+Root Motion durch das erste Monster aus (gemessene X-Verschiebung 200,02 cm),
+prüft Drittel-/Zweidrittelschaden, Front-/Rückseite, nächste drei, Ausschluss des
+ersten Ziels, Reichweite, Weltwand, leere Anfangsfläche, Kosten, Abbruch und
+Lebenwechsel. Vollständige 13 Klassenkataloge unter dem Replikationsbudget.
+Definition in MongoDB samt Backup aktualisiert; alle 261 Definitionen DB-identisch.
+Getesteten Build installiert und Backend/Dedicated/Editor neu gestartet.
+
+Der definierte Gewinn von fünf Wut bleibt ausdrücklich beim späteren
+Sonderressourcenanschluss. Der Skill ist deshalb hinsichtlich Angriff/Bewegung
+angeschlossen, nicht hinsichtlich dieses Wutgewinns. Persönlicher Sichttest am
+Gladiator und endgültige Animation sind nicht behauptet. Tooltips unterscheiden
+beide Schadensphasen, drei Folgeziele und vier verschiedene Gesamtziele.
+Nachweise: tmp/breakthrough-native-tests.log, tmp/breakthrough-js-tests.log,
+tmp/breakthrough-build-fixed.log, tmp/breakthrough-install.log.

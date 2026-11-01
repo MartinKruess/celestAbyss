@@ -44,6 +44,10 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar,int32 Ind
     if(Rank.BurstWindowSeconds>0?!State->CanUseKunai(Rank,Now):State->SkillCooldownRemaining(Skill->Number,Now)>0)
     {Notice(TEXT("Skill ist noch in der Abklingzeit."));return;}
     if(Rank.bRequiresStealth&&!State->IsStealthed()){Notice(TEXT("Dieser Angriff braucht aktive Tarnung."));return;}
+    if(!Rank.AreaExecutionJson.IsEmpty()){StartBatchArea(*Skill,Rank,Target);return;}
+    if(Skill->Number==230){StartBreakthrough(*Skill,Rank);return;}
+    if(Rank.AreaRadiusCentimeters>0){StartPhysicalArea(*Skill,Rank);return;}
+    if(Rank.DanceHitCount>0){StartDeadlyDance(*Skill,Rank,Target);return;}
     if(!ValidateSkillTarget(Target,Rank.RangeCentimeters)){Notice(Rank.bPhysicalDirect?TEXT("Nahkampfangriff: lebendes Ziel, freie Sicht und hoechstens 2 Meter bis zur Zieloberflaeche erforderlich."):TEXT("Skill: lebendes Ziel, freie Sicht und hoechstens 10 Meter Abstand erforderlich."));return;}
     if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling())
     {Notice(TEXT("Zum Zaubern bitte stehen bleiben."));return;}
@@ -72,6 +76,10 @@ void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim,float Cas
 }
 void ACelestCharacter::CancelSkillCast()
 {
+    if(bBatchEnergyActive){auto* State=GetPlayerState<ACelestPlayerState>();if(State&&State->Health.Current>0&&!State->bDead)return;bBatchEnergyActive=false;}
+    if(CastingSkill==230){ResetBreakthrough();if(bDashActive)CancelDash(false);}
+    ResetAreaHitSequence();
+    if(CastingSkill==113)ResetDeadlyDance();
     if(CastingSkill==53)ResetBoundShot();
     if(CastingSkill==90){bShadowChargeAuthorized=false;ShadowChargeLifeId=0;if(bDashActive)CancelDash(false);}
     ResetShieldSkill();
@@ -83,6 +91,9 @@ void ACelestCharacter::CancelSkillCast()
 }
 void ACelestCharacter::CompleteSkillCast()
 {
+    if(!CastingRank.AreaExecutionJson.IsEmpty()&&CastingSkill){CompleteBatchArea();return;}
+    if(CastingSkill==113||CastingSkill==230)return;
+    if(CastingSkill&&CastingRank.AreaRadiusCentimeters>0){CompletePhysicalArea();return;}
     if(CastingSkill==53)return; // Only the authorized shot/roll sequence releases these arrows.
     if(CastingSkill==90&&(!bShadowChargeAuthorized||bDashActive))return;
     if(CastingHealingLevel>0){CompleteHealingCast();return;}

@@ -16,12 +16,26 @@
 #include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
 #include "Serialization/JsonSerializer.h"
+#include "Net/RepLayout.h"
+#include "Net/DataBunch.h"
+#include "UObject/UnrealType.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestStealthTest,"Celest.Skills.Stealth",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestStealthTest::RunTest(const FString&)
 {
  FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;TMap<FString,FCelestAdmission> Admissions;
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission A;if(TestTrue(TEXT("Stealth catalogue parses"),CelestPlayProtocol::ParseAdmission(J,A)))Admissions.Add(A.Character.ClassKey,A);}
+ // Serialize the complete catalogue of every class with Unreal's replication layout.
+ auto Layout=FRepLayout::CreateFromStruct(FCelestSkillSummary::StaticStruct());
+ for(auto& Pair:Admissions)
+ {
+  FNetBitWriter Bits(nullptr,0);bool Unmapped=false;
+  for(auto& Skill:Pair.Value.Skills)Layout->SerializePropertiesForStruct(FCelestSkillSummary::StaticStruct(),Bits,nullptr,FRepObjectDataBuffer(&Skill),Unmapped);
+  const int64 Bytes=Bits.GetNumBytes();
+  AddInfo(FString::Printf(TEXT("[CelestCatalogueBudget] class=%s skills=%d bytes=%lld"),*Pair.Key,Pair.Value.Skills.Num(),Bytes));
+  TestFalse(*FString::Printf(TEXT("%s catalogue serialization succeeds"),*Pair.Key),Bits.IsError());
+  TestTrue(*FString::Printf(TEXT("%s full catalogue leaves room for PlayerState below 64 KiB"),*Pair.Key),Bytes<48000);
+ }
  if(!Admissions.Contains(TEXT("villian"))||!Admissions.Contains(TEXT("knight")))return false;
  auto A=Admissions.FindChecked(TEXT("villian"));for(auto& S:A.Skills)if(S.Number==188||S.Number==90||S.Number==92){S.LearnedLevel=S.MaximumLevel;A.State.LearnedSkills.Add({S.Number,S.MaximumLevel});if(S.Number==90||S.Number==92)for(auto& Rank:S.ProjectileRanks)Rank.HitEffects.bGuaranteedHit=true;} // Timing checks use deterministic hit fixtures.
  auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);Floor->InitBoxExtent({6000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
@@ -30,7 +44,7 @@ bool FCelestStealthTest::RunTest(const FString&)
  auto Near=[&](const TCHAR* L,double X,double Y){TestTrue(L,FMath::IsNearlyEqual(X,Y,1e-4));};auto Bind=[&](int32 N){FCelestToolbarSkill B;B.Bar=1;B.Index=0;B.Number=N;S->Progress.ToolbarSkills={B};};
  auto* N=W->SpawnActor<ACelestDevMonster>(FVector(3200,0,Z),FRotator::ZeroRotator);N->Configure(true,1);N->InitializeCreature(100,1e6,0,0);auto* N2=W->SpawnActor<ACelestDevMonster>(FVector(3400,600,Z),FRotator::ZeroRotator);N2->Configure(true,2);N2->InitializeCreature(100,1e6,0,0);
  N->AddThreat(OtherPC,200);N->AddThreat(PC,500);N2->AddThreat(OtherPC,300);N2->AddThreat(PC,1000);TestTrue(TEXT("Monster initially focuses caster"),N->Enemy.Get()==PC);
- Bind(188);const double Mana=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Near(TEXT("Veil pays mana once"),S->Mana.Current,Mana-63);TestFalse(TEXT("Preparation is not full stealth"),S->IsStealthed());TestTrue(TEXT("Other viewers see initial disappearance"),C->ShouldHideStealthFrom(OtherPC));TestFalse(TEXT("Caster always sees own character"),C->ShouldHideStealthFrom(PC));TestTrue(TEXT("Monster retains focus during preparation"),N->Enemy.Get()==PC);Near(TEXT("Own threat not cleared early"),N->Threat.FindRef(PC).Value,500);Near(TEXT("Movement bonus waits for full stealth"),S->MovementBuffFraction,0);
+ C->AutoAttack.bEnabled=true;C->bAutoAttackActive=true;Bind(188);const double Mana=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();TestFalse(TEXT("Veil disables previously enabled autoattack"),C->AutoAttack.bEnabled);Near(TEXT("Veil pays mana once"),S->Mana.Current,Mana-63);TestFalse(TEXT("Preparation is not full stealth"),S->IsStealthed());TestTrue(TEXT("Other viewers see initial disappearance"),C->ShouldHideStealthFrom(OtherPC));TestFalse(TEXT("Caster always sees own character"),C->ShouldHideStealthFrom(PC));TestTrue(TEXT("Monster retains focus during preparation"),N->Enemy.Get()==PC);Near(TEXT("Own threat not cleared early"),N->Threat.FindRef(PC).Value,500);Near(TEXT("Movement bonus waits for full stealth"),S->MovementBuffFraction,0);
  W->TimeSeconds=10.3;S->ProcessStealth();TestFalse(TEXT("Preparation flashes visible again"),S->IsStealthVisualHidden());W->TimeSeconds=10.5;S->ProcessStealth();TestTrue(TEXT("Stealth becomes effective after half second"),S->IsStealthed());Near(TEXT("Full eight seconds begin after preparation"),S->StealthActiveUntil,18.5);Near(TEXT("Movement bonus active"),S->MovementBuffFraction,.05);TestFalse(TEXT("Own threat removed from first monster"),N->Threat.Contains(PC));TestFalse(TEXT("Own threat removed from second monster"),N2->Threat.Contains(PC));Near(TEXT("Other player's threat preserved"),N->Threat.FindRef(OtherPC).Value,200);Near(TEXT("Other player's second threat preserved"),N2->Threat.FindRef(OtherPC).Value,300);TestTrue(TEXT("Monster retargets other player"),N->Enemy.Get()==OtherPC);TestFalse(TEXT("Invisible player cannot be reacquired"),N->Engage(PC));Near(TEXT("Targeted monster attack cannot hit hidden player"),N->AttackPlayer(S,{10,0}),0);
  auto* RemoteView=W->SpawnActor<ACelestPlayerState>();RemoteView->bCharacterLoaded=true;RemoteView->StealthActiveUntil=S->StealthActiveUntil;RemoteView->StealthFullAt=S->StealthFullAt;RemoteView->StealthRevealEnd=S->StealthRevealEnd;RemoteView->StealthWarmup=S->StealthWarmup;TestTrue(TEXT("Remote visibility works without owner-only buff or skill arrays"),RemoteView->ActiveBuffs.IsEmpty()&&RemoteView->Skills.IsEmpty()&&RemoteView->IsStealthVisualHidden());
  const double End=S->StealthActiveUntil,CooldownUntil=S->SkillCooldowns.FindByPredicate([](const auto& CD){return CD.Number==188;})->Until;auto Saved=S->Snapshot();FString Body;TestTrue(TEXT("Stealth state serializes"),CelestPlayProtocol::SaveBody(FString::ChrN(43,'x'),1,TEXT("stealth-save"),false,Saved,Body));auto Rejoin=A;Rejoin.State=Saved;auto* Restored=W->SpawnActor<ACelestPlayerState>();Restored->Load(Rejoin);Near(TEXT("Rejoining preserves original end"),Restored->StealthActiveUntil,End);Restored->Deactivate();

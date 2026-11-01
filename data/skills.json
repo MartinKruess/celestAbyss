@@ -304,8 +304,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Trifft zwei bis drei Gegner in deiner Nähe. Der physische Grundangriffswert steigt von 75 um 52 je weiterer Skillstufe auf 543 auf Level 10. Die Mana-Kosten 19 auf Stufe 1, +13 je weiterer Stufe, maximal 136 auf Stufe 10. Die Cast Time beträgt 0,6 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Hits two to three nearby enemies. Physical base attack increases from 75 by 52 per additional skill level to 543 at level 10. Mana cost 19 at level 1, maximum 136 at level 10. Cast time is 0.6 seconds.",
+    "description_de": "Trifft mit einem einmaligen physischen Hieb bis zu drei Gegner vor dir. Der physische Grundangriffswert steigt von 75 um 52 je weiterer Skillstufe auf 543 auf Level 10. Die Mana-Kosten 19 auf Stufe 1, +13 je weiterer Stufe, maximal 136 auf Stufe 10. Die Cast Time beträgt 0,6 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Bestätigte Trefferfläche: schmales Trapez vor dem Anwender, 2,5 Meter lang, direkt vor der Figur 1 Meter und am entfernten Ende 1,5 Meter breit. Beim Einschlag am Ende der Castzeit werden die drei nächsten gültigen Gegner innerhalb dieser Fläche getroffen. Keine weiteren Treffer und kein zusätzlicher Schaden durch die Zielzahl.",
+    "description_eng": "Hits two to three nearby enemies. Physical base attack increases from 75 by 52 per additional skill level to 543 at level 10. Mana cost 19 at level 1, maximum 136 at level 10. Cast time is 0.6 seconds. Confirmed area: one frontal trapezoid hit, 2.5 meters long, 1 meter wide at the caster and 1.5 meters wide at the far end. At cast completion, select up to three nearest eligible enemies in the area. No additional hits or target-count damage multiplier.",
     "dmgType": "physical",
     "dur": 2,
     "maxSkillLv": 10,
@@ -399,6 +399,24 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "shape": "trapezoid",
+      "center": "caster",
+      "lengthMeters": 2.5,
+      "nearWidthMeters": 1,
+      "farWidthMeters": 1.5,
+      "maxTargets": 3,
+      "targetSelection": "nearestFirst",
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -905,8 +923,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erschafft ein Abbild deiner selbst, das durch die Gegner fliegt, ihnen Schaden zufügt und dahinter verschwindet. Es kann auch Gegnergruppen treffen, laut bisheriger Beschreibung bis zu sieben Gegner. Die vorläufige Animation dauert 4 Sekunden und blockiert keine weiteren Angriffe. Kein viersekündiger DoT. Magischer Skill-Grundschaden 506 auf Stufe 1, plus 236 je weiterer Stufe, bis zu 1450 auf Stufe 5. Mana-Kosten 127 auf Stufe 1, +59 je weiterer Stufe, maximal 363 auf Stufe 5. Cooldown 123 Sekunden auf Stufe 1, 115 Sekunden auf Stufe 5; bisheriger Stufenverlauf um 3 Sekunden erhöht. Castzeit 0,5 Sekunden. Jeder Gegner kann pro Anwendung höchstens einmal getroffen werden; keine Mehrfachtreffer auf dasselbe Ziel. Genaue Flugbahn und Trefferbereich bleiben noch offen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Creates an image of yourself that flies through enemies, deals damage and disappears behind them. Can hit groups, up to seven enemies according to the existing description. Provisional animation lasts 4 seconds and does not block further attacks. Does not deal damage over time for four seconds. Magical skill base damage starts at 506 and increases by 236 per additional level to 1450 at level 5. Mana cost 127 at level 1, maximum 363 at level 5. Cooldown 123 seconds at level 1 and 115 seconds at level 5; previous progression increased by 3 seconds throughout. Cast time is 0.5 seconds. Each enemy can be hit at most once per activation; no repeated hits on the same target. Exact trajectory and hit area remain pending.",
+    "description_de": "Erschafft ein Abbild deiner selbst, das durch die Gegner fliegt, ihnen Schaden zufügt und dahinter verschwindet. Es fliegt geradlinig nach vorne und trifft alle Gegner innerhalb seiner Flugbahn, ohne Begrenzung auf sieben Gegner. Die vorläufige Animation dauert 4 Sekunden und blockiert keine weiteren Angriffe. Kein viersekündiger DoT. Magischer Skill-Grundschaden 506 auf Stufe 1, plus 236 je weiterer Stufe, bis zu 1450 auf Stufe 5. Mana-Kosten 127 auf Stufe 1, +59 je weiterer Stufe, maximal 363 auf Stufe 5. Cooldown 123 Sekunden auf Stufe 1, 115 Sekunden auf Stufe 5; bisheriger Stufenverlauf um 3 Sekunden erhöht. Castzeit 0,5 Sekunden. Jeder Gegner kann pro Anwendung höchstens einmal getroffen werden; keine Mehrfachtreffer auf dasselbe Ziel. Es handelt sich um eine gerade rechteckige Trefferbahn, nicht um einen Kreis. Die verbindliche Trefferbahn ist 5 Meter lang und 3 Meter breit und beginnt direkt vor dem Anwender in Blickrichtung. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Creates an image of yourself that flies through enemies, deals damage and disappears behind them. Travels straight forward and hits all enemies inside its rectangular path, without a seven-target cap. Provisional animation lasts 4 seconds and does not block further attacks. Does not deal damage over time for four seconds. Magical skill base damage starts at 506 and increases by 236 per additional level to 1450 at level 5. Mana cost 127 at level 1, maximum 363 at level 5. Cooldown 123 seconds at level 1 and 115 seconds at level 5; previous progression increased by 3 seconds throughout. Cast time is 0.5 seconds. Each enemy can be hit at most once per activation; no repeated hits on the same target. The area is a straight rectangular path rather than a circle. The confirmed hit path is 5 meters long and 3 meters wide, starting directly in front of the caster along the facing direction.",
     "dmgType": "spell",
     "matk": 506,
     "maxSkillLv": 5,
@@ -1022,6 +1040,15 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "shape": "rectangle",
+      "center": "caster",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "geometryStatus": "defined",
+      "lengthMeters": 5,
+      "widthMeters": 3
     }
   },
   {
@@ -1037,8 +1064,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Die Heilung je Auslösung beträgt 75 HP plus 10 Prozent des Schadens an einem getroffenen Ziel und je 1 Prozent des Schadens an bis zu vier weiteren getroffenen Zielen. Weitere Gegner erhalten weiterhin Schaden, tragen aber nicht zur Heilung bei. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Startdurchmesser, Auswahl des ersten Ziels und genaue Schadensbasis werden noch geklärt. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert.",
-    "description_eng": "Summons an ether field that deals magical damage to enemies and heals each member of your own group within the field every 2 seconds. Base magical attack per pulse increases from 300 by 73 per additional level to 957. Healing per pulse is 75 HP plus 10 percent of damage to one hit target and 1 percent of damage to each of up to four additional hit targets. Further enemies still take damage but do not contribute to healing. Each group member within the field receives the full healing. Duration starts at 6 seconds, becomes 7 seconds at level 5 and 8 seconds at level 10. Pulses occur at 2, 4, 6 and, where applicable, 8 seconds. Mana cost 110 at level 1, maximum 239 at level 10. Cast time is 0.6 seconds. Cooldown 152 seconds at level 1 and 125 seconds at level 10; previous progression increased by 2 seconds throughout. Starting diameter, primary target selection and exact damage basis remain pending. Before each tick, count own group members currently inside the field, including the caster. This count limits the number of distinct enemy targets for that tick. Each selected enemy receives at most one damage hit per tick. Unused target slots expire; extra group members do not add hits to a single enemy. Only own group members currently inside receive the full calculated healing amount per recipient.",
+    "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Nach jedem Schadenstick erhält jedes eigene Gruppenmitglied im Feld einschließlich des Anwenders Heilung in Höhe von 15 Prozent des gesamten tatsächlich verursachten Lebensschadens dieses Ticks an allen getroffenen Gegnern. Der Heilwert wird nicht unter den Empfängern aufgeteilt. Kein zusätzlicher fester Heilbetrag. Bei insgesamt 1700 Lebensschaden erhält jeder berechtigte Empfänger 255 HP Heilung. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Die Gegnerauswahl erfolgt je Tick neu zufällig; die bestehenden Heilungsregeln bleiben erhalten. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+    "description_eng": "Summons an ether field that deals magical damage to enemies and heals each member of your own group within the field every 2 seconds. Base magical attack per pulse increases from 300 by 73 per additional level to 957. Healing per pulse is 75 HP plus 10 percent of damage to one hit target and 1 percent of damage to each of up to four additional hit targets. Further enemies still take damage but do not contribute to healing. Each group member within the field receives the full healing. Duration starts at 6 seconds, becomes 7 seconds at level 5 and 8 seconds at level 10. Pulses occur at 2, 4, 6 and, where applicable, 8 seconds. Mana cost 110 at level 1, maximum 239 at level 10. Cast time is 0.6 seconds. Cooldown 152 seconds at level 1 and 125 seconds at level 10; previous progression increased by 2 seconds throughout. Starting diameter, primary target selection and exact damage basis remain pending. Before each tick, count own group members currently inside the field, including the caster. This count limits the number of distinct enemy targets for that tick. Each selected enemy receives at most one damage hit per tick. Unused target slots expire; extra group members do not add hits to a single enemy. Only own group members currently inside receive the full calculated healing amount per recipient. Healing formula superseded: after each damage tick, each eligible own-group ally in the field including the caster receives 15 percent of the total actual health damage dealt to all enemies by that tick. Full amount per recipient; no flat healing bonus.",
     "dmgType": "spell",
     "dur": 6,
     "matk": 300,
@@ -1143,15 +1170,14 @@
         "target": "alliesInArea",
         "recipientGroup": "ownGroup",
         "distribution": "fullAmountToEachRecipient",
-        "value": 75,
+        "value": 0,
         "unit": "flat",
         "damageSourceEffectKey": "ether-rain-damage",
-        "damageBasisStatus": "pending",
-        "primaryTargetSelectionStatus": "pending",
+        "damageBasisStatus": "defined",
         "healingFromDamage": {
-          "primaryTargetFraction": 0.1,
-          "additionalTargetFraction": 0.01,
-          "maxAdditionalTargets": 4,
+          "sourceTargets": "allHitEnemiesPerTick",
+          "formulaStatus": "defined",
+          "totalDamageFraction": 0.15,
           "capsDamageTargets": false
         },
         "intervalSeconds": 2,
@@ -1171,7 +1197,8 @@
             7,
             8
           ]
-        }
+        },
+        "damageBasis": "actualHealthDamage"
       }
     ],
     "manaPricing": {
@@ -1332,9 +1359,14 @@
     "type": "skill",
     "attackArea": {
       "target": "enemiesInArea",
-      "geometryStatus": "pending",
+      "geometryStatus": "defined",
       "maxTargetsFrom": "ownGroupMembersCurrentlyInAreaIncludingCaster",
-      "targetSelectionTiming": "eachTick"
+      "targetSelectionTiming": "eachTick",
+      "center": "selectedTarget",
+      "centerTracking": "selectedTargetStartPosition",
+      "shape": "circle",
+      "radiusMeters": 3,
+      "targetSelection": "randomEachTick"
     },
     "learningRequirements": {
       "minimumCharacterLevel": 30,
@@ -2021,8 +2053,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Schmettert deine Waffe auf den Boden und erzeugt ein Beben, das getroffene Gegner schädigt und verlangsamt. Der physische Grundangriffswert steigt von 81 um 39 je weiterer Skillstufe auf 822. Die Mana-Kosten 20 auf Stufe 1, +10 je weiterer Stufe, maximal 210 auf Stufe 20. Der Cooldown sinkt von 39 auf 29 Sekunden. Die Verlangsamung beginnt bei 5 Prozent für 1 Sekunde. Auf Skilllevel 5, 10, 15 und 20 steigt sie jeweils um 1 Prozentpunkt und ihre Dauer um 0,5 Sekunden, bis zu 9 Prozent für 3 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Castzeit 0,1 Sekunden.",
-    "description_eng": "Slams your weapon into the ground, causing a tremor that damages and slows affected enemies. Physical base attack increases from 81 by 39 per additional skill level to 822. Mana cost 20 at level 1, maximum 210 at level 20. Cooldown decreases from 39 to 29 seconds. The slow starts at 5 percent for 1 second. At skill levels 5, 10, 15 and 20, it increases by 1 percentage point and lasts 0.5 seconds longer, reaching 9 percent for 3 seconds. Cast time 0.1 seconds.",
+    "description_de": "Schmettert deine Waffe auf den Boden und erzeugt ein Beben, das getroffene Gegner schädigt und verlangsamt. Der physische Grundangriffswert steigt von 81 um 39 je weiterer Skillstufe auf 822. Die Mana-Kosten 20 auf Stufe 1, +10 je weiterer Stufe, maximal 210 auf Stufe 20. Der Cooldown sinkt von 39 auf 29 Sekunden. Die Verlangsamung beginnt bei 5 Prozent für 1 Sekunde. Auf Skilllevel 5, 10, 15 und 20 steigt sie jeweils um 1 Prozentpunkt und ihre Dauer um 0,5 Sekunden, bis zu 9 Prozent für 3 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Castzeit 0,1 Sekunden. Bestätigte Trefferfläche: einmaliger Rundumtreffer nach der Castzeit, 3 Meter Durchmesser (1,5 Meter Radius), auf alle Gegner in der Fläche. Die bestehende Verlangsamung wird auf jeden erfolgreichen Treffer angewendet.",
+    "description_eng": "Slams your weapon into the ground, causing a tremor that damages and slows affected enemies. Physical base attack increases from 81 by 39 per additional skill level to 822. Mana cost 20 at level 1, maximum 210 at level 20. Cooldown decreases from 39 to 29 seconds. The slow starts at 5 percent for 1 second. At skill levels 5, 10, 15 and 20, it increases by 1 percentage point and lasts 0.5 seconds longer, reaching 9 percent for 3 seconds. Cast time 0.1 seconds. Confirmed area: one hit at cast completion against all enemies in a 3-meter-diameter circle (1.5-meter radius). Existing slow applies on each successful damaging hit.",
     "dmgType": "physical",
     "maxSkillLv": 20,
     "maxUpgradeLv": 10,
@@ -2251,6 +2283,20 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "center": "caster",
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined",
+      "shape": "circle",
+      "radiusMeters": 1.5
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -4666,7 +4712,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt ein kreisförmiges elektrisches Feld auf dem Boden. Vorläufig werden die genannten 4 Meter als Durchmesser gerechnet, also 2 Meter Radius; Flächengröße noch bestätigen. Beim Auslösen verursacht es einmalig 137 magischen Skill-Grundschaden, plus 45 je weiterer Stufe, bis zu 542 auf Stufe 10. Solange Gegner im Feld stehen, erleiden sie alle 2 Sekunden zusätzlich 10 magischen Schaden, plus 3 je weiterer Stufe, bis zu 37 auf Stufe 10, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Gegner im Feld sind um 5 Prozent verlangsamt; beim Verlassen endet dieser Flächeneffekt. Feldlaufzeit vorläufig 4 Sekunden auf Stufe 1 bis 4, 6 Sekunden auf Stufe 5 bis 9 und 8 Sekunden auf Stufe 10. Erster Tick nach 2 Sekunden, somit 2, 3 oder 4 Ticks bei vollständigem Aufenthalt. Mana-Kosten 63 auf Stufe 1, Stufenwerte 63, 83, 104, 124, 153, 175, 196, 218, 240, 276, maximal 276 auf Stufe 10. Cooldown 47 Sekunden, minus 1 je weiterer Stufe, bis zu 38 Sekunden. Castzeit 0,3 Sekunden. Die genauen Stufenübergänge der Laufzeit sind als vorläufige Staffelung festgehalten. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Erzeugt ein kreisförmiges elektrisches Feld auf dem Boden. Das Feld hat 4 Meter Durchmesser, also 2 Meter Radius. Beim Auslösen verursacht es einmalig 137 magischen Skill-Grundschaden, plus 45 je weiterer Stufe, bis zu 542 auf Stufe 10. Solange Gegner im Feld stehen, erleiden sie alle 2 Sekunden zusätzlich 10 magischen Schaden, plus 3 je weiterer Stufe, bis zu 37 auf Stufe 10, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Gegner im Feld sind um 5 Prozent verlangsamt; beim Verlassen endet dieser Flächeneffekt. Feldlaufzeit 4 Sekunden auf Stufe 1 bis 4, 6 Sekunden auf Stufe 5 bis 9 und 8 Sekunden auf Stufe 10. Erster Tick nach 2 Sekunden, somit 2, 3 oder 4 Ticks bei vollständigem Aufenthalt. Mana-Kosten 63 auf Stufe 1, Stufenwerte 63, 83, 104, 124, 153, 175, 196, 218, 240, 276, maximal 276 auf Stufe 10. Cooldown 47 Sekunden, minus 1 je weiterer Stufe, bis zu 38 Sekunden. Castzeit 0,3 Sekunden. Die Laufzeitstaffel gilt wie angegeben: Stufen 1–4 vier Sekunden, Stufen 5–9 sechs Sekunden, Stufe 10 acht Sekunden. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Das Feld entsteht um die Position des anvisierten Gegners und bleibt dort stehen.",
     "description_eng": "Creates a circular electrical field on the ground. The stated 4 metres are provisionally treated as diameter, giving a 2 metre radius; area size needs confirmation. Initial magical skill base damage is 137, increasing by 45 per additional level to 542 at level 10. Enemies inside take 10 additional magical damage every 2 seconds, increasing by 3 per additional level to 37 at level 10, adding current caster magical attack to each tick. Enemies inside are slowed by 5 percent; this area effect ends when they leave. Provisional field duration is 4 seconds at levels 1 through 4, 6 seconds at levels 5 through 9 and 8 seconds at level 10. First tick is after 2 seconds, giving 2, 3 or 4 ticks with full exposure. Mana cost 63 at level 1, maximum 276 at level 10. Cooldown starts at 47 seconds and decreases by 1 per additional level to 38 seconds. Cast time is 0.3 seconds. Duration milestone levels remain provisional.",
     "dmgType": "spell",
     "dur": 4,
@@ -4678,11 +4724,12 @@
     "skillpoints": 1,
     "attackArea": {
       "shape": "circle",
-      "center": "skillCenter",
+      "center": "selectedTarget",
       "radiusMeters": 2,
-      "geometryStatus": "pending",
+      "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "timingStatus": "pending"
+      "timingStatus": "defined",
+      "centerTracking": "selectedTargetStartPosition"
     },
     "castTimeSeconds": 0.3,
     "cooldownScaling": {
@@ -5541,8 +5588,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Entlädt nach 0,4 Sekunden Cast Time Energie und trifft Gegner in einem kreisförmigen Bereich mit 5 Metern Radius um dich einmal physisch. Der Grundangriffswert steigt von 787 um 134 je weiterer Skillstufe auf 1993 auf Level 10. Die Lebens-Kosten sinken von 30 Prozent des maximalen Lebens um 1 Prozentpunkt je weiterer Stufe auf 21 Prozent. Bei unzureichendem Leben ist der Skill nicht aktivierbar. Der Cooldown bleibt bei 180 Sekunden. Keine anhaltende Effektdauer; der genaue Trefferzeitpunkt wird im Spiel festgelegt.",
-    "description_eng": "After a 0.4 second cast time, discharges energy and hits enemies once physically in a circular 5 meter radius around you. Base attack increases from 787 by 134 per additional skill level to 1993 at level 10. Health cost decreases from 30 percent of maximum Health by 1 percentage point per additional level to 21 percent. The skill cannot be activated with insufficient Health. Cooldown remains 180 seconds. No lingering effect duration; exact hit timing will be defined in game.",
+    "description_de": "Entlädt nach 0,4 Sekunden Cast Time Energie und trifft Gegner in einem kreisförmigen Bereich mit 5 Metern Radius um dich einmal physisch. Der Grundangriffswert steigt von 787 um 134 je weiterer Skillstufe auf 1993 auf Level 10. Die Lebens-Kosten sinken von 30 Prozent des maximalen Lebens um 1 Prozentpunkt je weiterer Stufe auf 21 Prozent. Bei unzureichendem Leben ist der Skill nicht aktivierbar. Der Cooldown bleibt bei 180 Sekunden. Keine anhaltende Effektdauer; der einmalige Treffer erfolgt am Ende der Castzeit. Alle zu diesem Zeitpunkt im Bereich stehenden Gegner werden einmal erfasst; Treffer, Block, Crit und Schaden werden pro Gegner berechnet. Die Lebenskosten werden einmal pro Anwendung beim Einschlag bezahlt; Kosten, die den Anwender töten würden, verhindern die Anwendung.",
+    "description_eng": "After a 0.4 second cast time, discharges energy and hits enemies once physically in a circular 5 meter radius around you. Base attack increases from 787 by 134 per additional skill level to 1993 at level 10. Health cost decreases from 30 percent of maximum Health by 1 percentage point per additional level to 21 percent. The skill cannot be activated with insufficient Health. Cooldown remains 180 seconds. No lingering effect duration; the single impact occurs at cast completion. Determine all enemies in range at that instant and resolve hit, block, critical and damage separately for each. Pay Health once per activation at impact; reject costs that would kill the caster.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -5569,12 +5616,21 @@
       "radiusMeters": 5,
       "target": "enemiesInArea",
       "evaluation": "atImpact",
-      "timingStatus": "pending"
+      "timingStatus": "defined"
     },
     "attackExecution": {
       "hitCount": 1,
       "damageValueScope": "perHit",
-      "hitTimingStatus": "pending"
+      "hitTimingStatus": "defined",
+      "hitSequence": [
+        {
+          "offsetSeconds": 0,
+          "damageMultiplier": 1,
+          "phase": "Einschlag nach Castende",
+          "targetMode": "circle",
+          "radius": 5
+        }
+      ]
     },
     "castTimeSeconds": 0.4,
     "statScaling": {
@@ -6128,7 +6184,8 @@
       "radiusMeters": 5,
       "target": "enemiesInArea",
       "evaluation": "atImpact",
-      "timingStatus": "pending"
+      "timingStatus": "defined",
+      "geometryStatus": "defined"
     },
     "effects": [
       {
@@ -6242,6 +6299,11 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -6255,8 +6317,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Bricht den Boden auf und schleudert nahe Gegner zurück. Mächtiger einmaliger physischer Flächenangriff: 501 Skill-Grundschaden auf Stufe 1, plus 611 je weiterer Stufe, insgesamt 6000 auf Stufe 10. Der aktuelle P-Angriff wird je getroffenem Gegner einmal addiert. Mana-Kosten 200 auf Stufe 1, plus 244 je weiterer Stufe, insgesamt 2396 auf Stufe 10. Finisher-Kostenkurve: ungefähr 40 % des Skill-Grundschadens, mit ganzzahligen Startkosten und Steigerungen. Cooldown unverändert von 70 um 1 Sekunde je weiterer Stufe auf 61 Sekunden. Castzeit 0,3 Sekunden. Die gespeicherte Wirkungsdauer bleibt 5 Sekunden; keine zusätzlichen wiederholten Schadenstreffer festgelegt. Flächenform, Reichweite, maximale Gegnerzahl und Rückstoßweite sind weiterhin nicht definiert.",
-    "description_eng": "Breaks open the ground and knocks nearby enemies back. Powerful single-hit physical area attack: 501 skill base damage at level 1, plus 611 per additional level, reaching 6000 at level 10. Current physical attack is added once per enemy hit. Mana cost 200 plus 244 per additional level, reaching 2396. Finisher pricing approximately 40% of skill base damage with integer starting costs and increments. Unchanged cooldown 70 minus 1 per additional level, reaching 61 seconds. Cast time 0.3 seconds. Stored duration remains 5 seconds; no additional repeated damage hits defined. Exact area shape, range, target cap and knockback distance remain undefined.",
+    "description_de": "Bricht den Boden auf und schleudert nahe Gegner zurück. Mächtiger einmaliger physischer Flächenangriff: 501 Skill-Grundschaden auf Stufe 1, plus 611 je weiterer Stufe, insgesamt 6000 auf Stufe 10. Der aktuelle P-Angriff wird je getroffenem Gegner einmal addiert. Mana-Kosten 200 auf Stufe 1, plus 244 je weiterer Stufe, insgesamt 2396 auf Stufe 10. Finisher-Kostenkurve: ungefähr 40 % des Skill-Grundschadens, mit ganzzahligen Startkosten und Steigerungen. Cooldown unverändert von 70 um 1 Sekunde je weiterer Stufe auf 61 Sekunden. Castzeit 0,3 Sekunden. Die gespeicherte Wirkungsdauer bleibt 5 Sekunden; keine zusätzlichen wiederholten Schadenstreffer festgelegt. Bestätigt: 5 Meter Durchmesser (2,5 Meter Radius) um den Anwender; maximal die fünf nächsten Gegner in der Fläche. Ein Treffer am Ende der Castzeit. Nach erfolgreichem Schaden etwa 1 Meter Rückstoß vom Anwender weg, durch Wände oder fehlenden Boden begrenzt. Bosse werden niemals zurückgestoßen.",
+    "description_eng": "Breaks open the ground and knocks nearby enemies back. Powerful single-hit physical area attack: 501 skill base damage at level 1, plus 611 per additional level, reaching 6000 at level 10. Current physical attack is added once per enemy hit. Mana cost 200 plus 244 per additional level, reaching 2396. Finisher pricing approximately 40% of skill base damage with integer starting costs and increments. Unchanged cooldown 70 minus 1 per additional level, reaching 61 seconds. Cast time 0.3 seconds. Stored duration remains 5 seconds; no additional repeated damage hits defined. Confirmed: 5-meter diameter (2.5-meter radius) around the caster, up to the five nearest enemies in the area. One impact at cast completion. Successful damaging hits knock enemies approximately 1 meter away, limited by obstacles or missing ground. Bosses are never knocked back.",
     "dmgType": "physical",
     "dur": 5,
     "maxSkillLv": 10,
@@ -6373,6 +6435,27 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "center": "caster",
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined",
+      "shape": "circle",
+      "radiusMeters": 2.5,
+      "maxTargets": 5,
+      "targetSelection": "nearestFirst"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined",
+      "knockbackMeters": 1,
+      "knockbackDirection": "awayFromCaster",
+      "knockbackAppliesOnSuccessfulHit": true,
+      "knockbackAffectsBosses": false,
+      "knockbackResistanceStatus": "defined"
     }
   },
   {
@@ -7804,7 +7887,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Zielauswahl bei mehr Gegnern sowie Mitbewegung des Felds bleiben offen. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Das Feld bleibt am Entstehungsort stehen. Bei jedem Tick werden bis zum stufenabhängigen Ziellimit zufällige Gegner neu ausgewählt. Das bestehende Seelengewinnlimit pro Anwendung bleibt unverändert. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
     "description_eng": "Creates a field of bluish-black astral flames, around the selected target, lasting at most 10 seconds. Area and target limit increase in milestones: levels 1–2: 3-meter diameter, up to 2 enemies; levels 3–4: 5-meter diameter, up to 4 enemies; level 5: 7-meter diameter, up to 6 enemies. Each enemy successfully hit for the first time grants exactly 1 soul fragment per activation, regardless of subsequent damage ticks, with no kill requirement. The limit applies to unique enemies across the entire activation so switching targets cannot generate more than 2/4/6 souls. Further hits on the same enemy grant no extra souls. Maximum 6 souls at level 5, limited by remaining Reaper storage capacity. Target selection among excess enemies and field tracking remain pending. Initial hit at second 0 deals full calculated initial damage. Six subsequent ticks at 1.5/3/4.5/6/7.5/9 seconds each deal 30 percent of calculated initial damage (70 percent less). Before further damage calculations, all seven hits total 2.8 times the initial value if all land. The first successful hit slows movement by 5 percent; each subsequent successful field hit adds one percentage point, up to 11 percent after seven hits. Exit/reentry behavior and the exact slow expiry remain pending. Initial magical base damage 273 plus 112 per additional level, reaching 721 at level 5. Mana cost 191 at level 1, maximum 503 at level 5. Cooldown 57 minus 1.5 per additional level, reaching 51 seconds. Cast time 0.4 seconds. Replaces the previous pillar concept and its 2-second animation. No additional damage bonus based on stored souls or victim count. Field placement timing and mitigation of subsequent ticks remain pending. Soul generation also works against players in PvP under the same rules: one soul per distinct successfully hit opponent per activation, limited by target cap and available storage. Training dummies grant no soul fragments; exact training-target detection will be implemented server-side later.",
     "dmgType": "spell",
     "matk": 273,
@@ -7867,7 +7950,9 @@
           6
         ]
       },
-      "centerTracking": "pending"
+      "centerTracking": "selectedTargetStartPosition",
+      "targetSelection": "randomEachTick",
+      "targetSelectionTiming": "eachTick"
     },
     "attackExecution": {
       "hitCount": 1,
@@ -9277,7 +9362,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 je weiterer Stufe, bis zu 1059 auf Stufe 15. Der Schaden erfolgt einmalig beim Erzeugen des Nebels, nicht wiederholt. Gegner im Nebel verlieren direkt 10 Genauigkeit auf Stufe 1, gleichmäßig steigend auf 25 Genauigkeit auf Stufe 15. Elektroangriffe gegen Ziele im Nebel verursachen 2 Prozent mehr Schaden. Beide Flächeneffekte gelten nur, solange der Gegner im Nebel steht. Die Nebeldauer startet bei 4 Sekunden und steigt um 1 Sekunde je weiterer Stufe auf 18 Sekunden. Mana-Kosten 44 auf Stufe 1, +16 je weiterer Stufe, maximal 268 auf Stufe 15. Castzeit 0,4 Sekunden. Cooldown vorläufig gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Die genaue Platzierung ist noch offen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 je weiterer Stufe, bis zu 1059 auf Stufe 15. Der Schaden erfolgt einmalig beim Erzeugen des Nebels, nicht wiederholt. Gegner im Nebel verlieren direkt 10 Genauigkeit auf Stufe 1, gleichmäßig steigend auf 25 Genauigkeit auf Stufe 15. Elektroangriffe gegen Ziele im Nebel verursachen 2 Prozent mehr Schaden. Beide Flächeneffekte gelten nur, solange der Gegner im Nebel steht. Die Nebeldauer startet bei 4 Sekunden und steigt um 1 Sekunde je weiterer Stufe auf 18 Sekunden. Mana-Kosten 44 auf Stufe 1, +16 je weiterer Stufe, maximal 268 auf Stufe 15. Castzeit 0,4 Sekunden. Cooldown vorläufig gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Der Nebel entsteht um die Position des anvisierten Gegners. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
     "description_eng": "Creates charged mist. Magical skill base damage starts at 177 and increases by 63 per additional level to 1059 at level 15. Damage is applied once when the mist is created, not repeatedly. Enemies inside lose 10 direct Accuracy at level 1, increasing evenly to a reduction of 25 at level 15. Electric attacks against targets inside deal 2 percent more damage. Both area effects apply only while the target stays in the mist. Mist duration starts at 4 seconds and increases by 1 second per additional level to 18 seconds. Mana cost 44 at level 1, maximum 268 at level 15. Cast time is 0.4 seconds. Provisional cooldown decreases evenly from 62 to 37 seconds. The circular mist has an 8 metre diameter, or 4 metre radius. Exact placement remains pending.",
     "dmgType": "spell",
     "matk": 177,
@@ -9357,11 +9442,12 @@
     },
     "attackArea": {
       "shape": "circle",
-      "center": "skillCenter",
+      "center": "selectedTarget",
       "radiusMeters": 4,
       "target": "enemiesInArea",
       "geometryStatus": "defined",
-      "timingStatus": "pending"
+      "timingStatus": "pending",
+      "centerTracking": "selectedTargetStartPosition"
     },
     "attackExecution": {
       "damageValueScope": "perHit",
@@ -10313,8 +10399,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft einmal beim Auslösen. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Trefferbereich und Verhalten bei Bewegung des Ziels bleiben offen. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Creates a cyclone of hellfire in the affected area. Existing magical base damage increases from 368 by 142 per additional level to 936 at level 5. Mana cost 234 at level 1, maximum 746 at level 5. Duration increases from 6 by 1 second per additional level to 10 seconds. Cooldown decreases from 119 by 2 seconds per additional level to 111 seconds. Cast time is 0.4 seconds. The stated base damage hits once on activation. Additional magical damage ticks every 2 seconds: 72 at level 1 plus 28.5 per additional level to 186 at level 5, adding current caster magical attack to each tick. First tick after 2 seconds. Full duration gives three ticks at level 1 (2/4/6 seconds) and five at level 5 (2/4/6/8/10 seconds). Hit area and behavior when the target moves remain pending.",
+    "description_de": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft beim Auslösen einmal das anvisierte Ziel in der Mitte. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Der Zyklon folgt dem anvisierten Ziel mit 90 Prozent der normalen Laufgeschwindigkeit. Die kreisförmige Schadensfläche hat 5 Meter Durchmesser (2,5 Meter Radius). Die periodischen Treffer erfassen alle Gegner darin. Optischer Entwurf: Tornado unten ungefähr 0,2 Meter, oben ungefähr 1,5 bis 2 Meter breit; diese sichtbare Form begrenzt nicht die Schadensfläche. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Creates a cyclone of hellfire in the affected area. Existing magical base damage increases from 368 by 142 per additional level to 936 at level 5. Mana cost 234 at level 1, maximum 746 at level 5. Duration increases from 6 by 1 second per additional level to 10 seconds. Cooldown decreases from 119 by 2 seconds per additional level to 111 seconds. Cast time is 0.4 seconds. The stated base damage hits once on activation. Additional magical damage ticks every 2 seconds: 72 at level 1 plus 28.5 per additional level to 186 at level 5, adding current caster magical attack to each tick. First tick after 2 seconds. Full duration gives three ticks at level 1 (2/4/6 seconds) and five at level 5 (2/4/6/8/10 seconds). The cyclone follows the selected target at 90 percent of standard movement speed. Damage area diameter is 5 meters (radius 2.5 meters). Initial damage hits the selected enemy at the center; periodic damage hits all enemies within the area.",
     "dmgType": "spell",
     "dur": 6,
     "matk": 368,
@@ -10498,6 +10584,17 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "center": "selectedTarget",
+      "centerTracking": "selectedTargetCurrentPosition",
+      "trackingSpeedFractionOfStandardMovement": 0.9,
+      "geometryStatus": "defined",
+      "shape": "circle",
+      "radiusMeters": 2.5
+    },
+    "attackExecution": {
+      "initialDamageTarget": "selectedEnemyAtCenter"
     }
   },
   {
@@ -10946,8 +11043,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Führt vier physische Treffer gegen Gegner vor dir aus. Der Grundschaden je Treffer steigt von 113 um 41 je weiterer Stufe auf 482 auf Stufe 10; vier volle Treffer entsprechen 1928 Skill-Grundschaden vor Charakterangriff und Verteidigung. Mana-Kosten 113 auf Stufe 1, +41 je weiterer Stufe, maximal 482 auf Stufe 10. Der Cooldown sinkt von 75 um 1 Sekunde je weiterer Stufe auf 66 Sekunden. Castzeit 0,1 Sekunden. Die Animation dauert vorläufig 4 Sekunden und kann durch Attack Speed auf ungefähr 1 Sekunde sinken; die genaue Umrechnung wird im Spiel geprüft. Kein zusätzlicher DoT. Trefferbereich und Trefferzeitpunkte bleiben offen. Die frühere Angabe von 50 Prozent Schaden an Nebenzielen wird separat geprüft. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Performs four physical hits against enemies in front of you. Base damage per hit increases from 113 by 41 per additional level to 482 at level 10; four full hits total 1928 skill base damage before character attack and defense. Mana cost 113 at level 1, maximum 482 at level 10. Cooldown decreases from 75 by 1 second per additional level to 66 seconds. Cast time is 0.1 seconds. Provisional animation is 4 seconds and may decrease to roughly 1 second through attack speed; exact conversion will be verified in game. No additional DoT. Hit area and timing remain pending. The former rule of 50 percent damage to secondary targets will be reviewed separately.",
+    "description_de": "Verteilt insgesamt sechs physische Einzeltreffer auf Gegner im Radius von 5 Metern um die aktuelle Spielfigur. Maximal sechs verschiedene Gegner, maximal drei Treffer pro Gegner. Jeder verfügbare Gegner wird zunächst einmal angegriffen, bevor Treffer wiederholt werden. Sechs Gegner: je ein Treffer; drei Gegner: je zwei; zwei Gegner: je drei; ein Gegner: drei Treffer, die übrigen drei verfallen, wenn keine weiteren gültigen Gegner hinzukommen. Vor jedem Treffer wird die aktuelle Belegung im Radius geprüft. Keine sechs Treffer pro Gegner und keine pauschale Flächenwelle auf alle Ziele. Grundschaden je Treffer 113, +41 je weiterer Stufe bis 482 auf Stufe 10, zuzüglich aktuellem P-Angriff. Alle Ziele erhalten denselben vollen Trefferwert; kein alter 50-Prozent-Nebenzielabzug. Mana unverändert 113 +41 je weiterer Stufe bis 482, einmal pro Anwendung. Cooldown 75 minus 1 je weiterer Stufe bis 66 Sekunden. Castzeit 0,1 Sekunden. Ausführungsdauer 4 Sekunden geteilt durch effektives Angriffstempo, begrenzt auf 1 bis 4 Sekunden; Tempo wird beim Start der Folge bestimmt. Sechs gleichmäßig verteilte Trefferplätze vom Castende bis zum Ende dieser Dauer. Abbruch stoppt übrige Treffer, bereits bezahlte Kosten und Cooldown bleiben bestehen. Keine Vorwärtsbewegung und kein DoT.",
+    "description_eng": "Distributes exactly six single physical attack attempts total among enemies within 5 meters of the caster. At most six distinct enemies and three attempts per enemy. Visit available unvisited enemies before repeating. Six enemies receive one each, three receive two each, two receive three each. With one enemy, three attempts expire if no additional eligible enemies enter. Re-evaluate occupants before every attempt. Full damage per recipient; no legacy secondary-target reduction. Base damage 113 plus 41 per rank to 482, plus current physical attack. Preserve Mana 113 plus 41 per rank to 482, paid once. Cooldown 75 minus 1 per rank to 66; cast 0.1 seconds. Duration 4 divided by effective attack speed, clamped to 1-4 seconds and evaluated at sequence start. Six equally spaced slots from cast completion to sequence end. No forward movement or DoT.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -10963,17 +11060,29 @@
     "animationScalesWithAttackSpeed": true,
     "animationTimingStatus": "provisional",
     "attackArea": {
-      "shape": "frontal",
+      "shape": "circle",
       "center": "caster",
-      "geometryStatus": "pending",
+      "centerTracking": "casterCurrentPosition",
+      "radiusMeters": 5,
+      "geometryStatus": "defined",
       "target": "enemiesInArea",
       "evaluation": "perHit",
-      "timingStatus": "pending"
+      "timingStatus": "defined",
+      "maxTargets": 6,
+      "maxUniqueTargetsPerActivation": 6
     },
     "attackExecution": {
-      "hitCount": 4,
+      "hitCount": 6,
+      "maxHitsPerTargetPerActivation": 3,
       "damageValueScope": "perHit",
-      "hitTimingStatus": "pending"
+      "hitTimingStatus": "defined",
+      "targetDistribution": "roundRobinBeforeRepeating",
+      "canRepeatTarget": true,
+      "sequenceDurationSeconds": 4,
+      "sequenceMinDurationSeconds": 1,
+      "sequenceMaxDurationSeconds": 4,
+      "sequenceScalesWithAttackSpeed": true,
+      "preserveExistingManaCosts": true
     },
     "castTimeSeconds": 0.1,
     "cooldownScaling": {
@@ -11034,12 +11143,15 @@
             "scaling"
           ],
           "rule": {
-            "kind": "outputCost",
-            "factor": 0.25,
-            "basis": "damage",
-            "minimum": 0
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 113,
+              "perLevel": 41
+            }
           },
-          "source": "verifiedManaPricing"
+          "source": "preservedExistingManaCurve"
         },
         {
           "path": [
@@ -13963,8 +14075,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Führt einen rotierenden physischen Hieb aus. Der Grundangriffswert steigt von 36 um 62 je weiterer Stufe auf 594. Die Mana-Kosten 9 auf Stufe 1, +16 je weiterer Stufe, maximal 153 auf Stufe 10. Der Cooldown sinkt von 37 um 1 Sekunde je weiterer Stufe auf 28 Sekunden. Der Angriff beginnt ohne Cast Time; die Animation dauert vorläufig 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Performs a rotating physical strike. Base attack increases from 36 by 62 per additional level to 594. Mana cost 9 at level 1, maximum 153 at level 10. Cooldown decreases from 37 by 1 second per additional level to 28 seconds. The attack starts without cast time; provisional animation duration is 0.7 seconds.",
+    "description_de": "Führt einen rotierenden physischen Hieb aus. Der Grundangriffswert steigt von 36 um 62 je weiterer Stufe auf 594. Die Mana-Kosten 9 auf Stufe 1, +16 je weiterer Stufe, maximal 153 auf Stufe 10. Der Cooldown sinkt von 37 um 1 Sekunde je weiterer Stufe auf 28 Sekunden. Der Angriff beginnt ohne Cast Time; die Animation dauert vorläufig 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Bestätigte Trefferfläche: ein einmaliger physischer Treffer auf alle Gegner in einem Radius von 2 Metern (4 Meter Durchmesser) rund um den Anwender. Keine Zielbegrenzung. Der Treffer erfolgt bei Ausführung nach der Castzeit; die Animation bleibt getrennte Darstellung.",
+    "description_eng": "Performs a rotating physical strike. Base attack increases from 36 by 62 per additional level to 594. Mana cost 9 at level 1, maximum 153 at level 10. Cooldown decreases from 37 by 1 second per additional level to 28 seconds. The attack starts without cast time; provisional animation duration is 0.7 seconds. Confirmed hit area: one physical hit on all enemies within a 2-meter radius (4-meter diameter) around the caster, without a target cap, at release after cast completion. Animation is separate presentation.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -14098,6 +14210,20 @@
       },
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "caster",
+      "radiusMeters": 2,
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -15246,8 +15372,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Mit roher Gewalt schlägst du auf deinen Gegner ein und verursachst dabei großen Schaden. Der physische Skill-Grundschaden steigt gleichmäßig von 111 auf Stufe 1 auf 1368 auf Stufe 10. Die Mana-Kosten 28 auf Stufe 1, +35 je weiterer Stufe, maximal 343 auf Stufe 10. Die Castzeit beträgt 0,2 Sekunden. Keine anhaltende Schadensdauer. Genaue Zielwahl und Trefferfläche sind noch zu prüfen. Cooldown 41 Sekunden auf Stufe 1 und 41 Sekunden auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "You hit your opponent with brute force and deal great damage. Physical skill base damage increases evenly from 111 at level 1 to 1368 at level 10. Mana cost 28 at level 1, maximum 343 at level 10. Cast time is 0.2 seconds. No lingering damage duration. Exact targeting and hit area remain to be reviewed. Cooldown 41 seconds at level 1 and 41 seconds at level 10.",
+    "description_de": "Mit roher Gewalt schlägst du auf deinen Gegner ein und verursachst dabei großen Schaden. Der physische Skill-Grundschaden steigt gleichmäßig von 111 auf Stufe 1 auf 1368 auf Stufe 10. Die Mana-Kosten 28 auf Stufe 1, +35 je weiterer Stufe, maximal 343 auf Stufe 10. Die Castzeit beträgt 0,2 Sekunden. Keine anhaltende Schadensdauer. Drei geradlinige Stränge nach vorne: einer mittig, einer 25 Grad rechts, einer 25 Grad links. Jeder Strang ist 4 Meter lang und 0,5 Meter breit und trifft bis zu drei hintereinanderstehende Gegner, die nächsten zuerst. Ein Gegner erhält je berührtem Strang einen vollständigen Schadenstreffer, maximal drei Treffer insgesamt. Pro Strang und Gegner wird der physische Skill-Grundschaden einschließlich Charakterangriff einmal berechnet. Die Auswahl erfolgt einmal am Ende der Castzeit. Mana und Cooldown einmal pro Anwendung. Cooldown 41 Sekunden auf Stufe 1 und 41 Sekunden auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "You hit your opponent with brute force and deal great damage. Physical skill base damage increases evenly from 111 at level 1 to 1368 at level 10. Mana cost 28 at level 1, maximum 343 at level 10. Cast time is 0.2 seconds. No lingering damage duration. Exact targeting and hit area remain to be reviewed. Cooldown 41 seconds at level 1 and 41 seconds at level 10. Confirmed: three straight 4-meter-long, 0.5-meter-wide rays at 0 and +/-25 degrees. Each ray hits up to the three nearest enemies along its path. Each intersected ray deals one full hit to that enemy, up to three hits per enemy. Damage includes full skill base plus caster attack per ray hit. Select at cast completion; pay Mana and cooldown once per activation.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -15344,6 +15470,28 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "center": "caster",
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined",
+      "shape": "rays",
+      "lengthMeters": 4,
+      "widthMeters": 0.5,
+      "rayAnglesDegrees": [
+        0,
+        25,
+        -25
+      ],
+      "maxTargetsPerRay": 3,
+      "repeatTargetAcrossRays": true
+    },
+    "attackExecution": {
+      "hitCount": 3,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -15512,8 +15660,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Der Flächenradius und der genaue Trefferzeitpunkt sind noch festzulegen.",
-    "description_eng": "After a 1 second cast time, creates a shockwave that deals physical damage to nearby enemies and heals you for 1.5 percent of actual damage dealt at level 1. The healing share increases by 0.1 percentage points per additional skill level to 2.4 percent at level 10. Physical base attack increases from 337 by 67 per additional skill level to 940 at level 10. Mana cost 183 at level 1, plus 50 per additional level, reaching 633 at level 10. Cooldown decreases from 77 by 1 second per additional level to 68 seconds. Stored execution duration is 1 second; there is no lingering damage over time. Area radius and exact hit timing remain to be defined.",
+    "description_de": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Bestätigte Trefferfläche: 5 Meter Durchmesser, entsprechend 2,5 Meter Radius um den Anwender. Ein Treffer auf jeden Gegner in der Fläche am Ende der 1 Sekunde Castzeit. Die bestehende Heilung wird aus dem tatsächlich verursachten Lebensschaden aller getroffenen Gegner berechnet. Keine Zielbegrenzung.",
+    "description_eng": "After a 1 second cast time, creates a shockwave that deals physical damage to nearby enemies and heals you for 1.5 percent of actual damage dealt at level 1. The healing share increases by 0.1 percentage points per additional skill level to 2.4 percent at level 10. Physical base attack increases from 337 by 67 per additional skill level to 940 at level 10. Mana cost 183 at level 1, plus 50 per additional level, reaching 633 at level 10. Cooldown decreases from 77 by 1 second per additional level to 68 seconds. Stored execution duration is 1 second; there is no lingering damage over time. Confirmed area: 5-meter diameter, 2.5-meter radius around the caster. One hit per enemy at completion of the 1-second cast. Existing healing uses actual health damage summed across all recipients. No target cap.",
     "dmgType": "physical",
     "dur": 1,
     "maxSkillLv": 10,
@@ -15656,6 +15804,20 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "caster",
+      "radiusMeters": 2.5,
+      "geometryStatus": "defined",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
     }
   },
   {
@@ -15669,7 +15831,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Opfert 25 Prozent des maximalen Lebens. Nur aktivierbar, wenn das aktuelle Leben strikt über 25 Prozent des Maximal-Lebens liegt. Der dreisekündige Ablauf besteht aus 1 Sekunde Energie sammeln, 1 Sekunde Energie halten und 1 Sekunde Explosion; während dieser drei Sekunden +100 direkte P-Defense und +100 direkte M-Defense auf allen sechs Stufen. In der dritten Sekunde wird die Energie mit einem Schrei kreisförmig im Radius von 5 Metern um den Anwender ausgestoßen und trifft alle Gegner dort einmal magisch. Cooldown je Stufe 90/88/86/84/82/80 Sekunden. Magischer Skill-Schaden: auf allen Stufen 666 Grundschaden, zusätzlich je Stufe 0/20/40/65/95/125 Prozent des tatsächlich für diesen Skill geopferten Lebens. Die Lebensanteile ersetzen die 666 nicht. Bei 8000 Max-HP werden 2000 HP geopfert; Skill-Schaden auf Stufe 1/2/3/4/5/6: 666/1066/1466/1966/2566/3166 vor zusätzlichen Charakter- und Schadensberechnungen. Die alte Lebenszahl -25 war kein fixer HP-Abzug und wurde durch strukturierte Kosten ersetzt. Castzeit 0,1 Sekunden vor dem dreisekündigen Energieablauf. Freiwillige Bewegung während des Sammelns und Charakter-M-Angriffsbeitrag sind noch offen. Keine Manakosten im neuen Kostenentwurf. Sichtbarer Aufbau soll Gegner zum Abstandhalten bewegen und dem Anwender kurz Raum zum Reagieren oder Entkommen verschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere Knockback-Regeln werden in der zweiten Runde festgelegt. Der exakte einzelne Trefferzeitpunkt innerhalb der Explosionssekunde wird an die Animation angepasst. Stun und Rückstoß treffen den Anwender weiterhin, unterbrechen jedoch den aktivierten Energieablauf nicht. Gewöhnliche Stopp-Befehle brechen den Ablauf ebenfalls nicht ab. Die Explosion erfolgt um die aktuelle Position des Anwenders bei Freisetzung; ein Rückstoß kann die Gefahrenzone somit verschieben. Tod vor der Freisetzung lässt die Energie verflüchtigen, ohne Todesexplosion; eine bereits freigesetzte Explosion bleibt wirksam. Keine allgemeine Kontrollimmunität, der Skill entfernt keinen Stun.",
+    "description_de": "Opfert 25 Prozent des maximalen Lebens. Nur aktivierbar, wenn das aktuelle Leben strikt über 25 Prozent des Maximal-Lebens liegt. Der dreisekündige Ablauf besteht aus 1 Sekunde Energie sammeln, 1 Sekunde Energie halten und 1 Sekunde Explosion; während dieser drei Sekunden +100 direkte P-Defense und +100 direkte M-Defense auf allen sechs Stufen. In der dritten Sekunde wird die Energie mit einem Schrei kreisförmig im Radius von 5 Metern um den Anwender ausgestoßen und trifft alle Gegner dort einmal magisch. Cooldown je Stufe 90/88/86/84/82/80 Sekunden. Magischer Skill-Schaden: auf allen Stufen 666 Grundschaden, zusätzlich je Stufe 0/20/40/65/95/125 Prozent des tatsächlich für diesen Skill geopferten Lebens. Die Lebensanteile ersetzen die 666 nicht. Bei 8000 Max-HP werden 2000 HP geopfert; Skill-Schaden auf Stufe 1/2/3/4/5/6: 666/1066/1466/1966/2566/3166 vor zusätzlichen Charakter- und Schadensberechnungen. Die alte Lebenszahl -25 war kein fixer HP-Abzug und wurde durch strukturierte Kosten ersetzt. Castzeit 0,1 Sekunden vor dem dreisekündigen Energieablauf. Während des Energieaufbaus ist freiwillige Bewegung gesperrt. Zum Explosionsschaden wird der aktuelle Charakter-M-Angriff addiert. Keine Manakosten im neuen Kostenentwurf. Sichtbarer Aufbau soll Gegner zum Abstandhalten bewegen und dem Anwender kurz Raum zum Reagieren oder Entkommen verschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere Knockback-Regeln werden in der zweiten Runde festgelegt. Der exakte einzelne Trefferzeitpunkt innerhalb der Explosionssekunde wird an die Animation angepasst. Stun und Rückstoß treffen den Anwender weiterhin, unterbrechen jedoch den aktivierten Energieablauf nicht. Gewöhnliche Stopp-Befehle brechen den Ablauf ebenfalls nicht ab. Die Explosion erfolgt um die aktuelle Position des Anwenders bei Freisetzung; ein Rückstoß kann die Gefahrenzone somit verschieben. Tod vor der Freisetzung lässt die Energie verflüchtigen, ohne Todesexplosion; eine bereits freigesetzte Explosion bleibt wirksam. Keine allgemeine Kontrollimmunität, der Skill entfernt keinen Stun.",
     "description_eng": "Sacrifices 25 percent of maximum health. Usable only when current health is strictly above 25 percent of maximum. The three-second sequence consists of 1 second gathering energy, 1 second holding it and 1 second exploding, granting +100 direct physical and magical defense at all six levels during that time. During the third second releases the energy in a scream, hitting every enemy within a 5-meter radius once with magical damage. Cooldown by level 90/88/86/84/82/80 seconds. Magical skill damage: 666 base damage at all levels, plus 0/20/40/65/95/125 percent of actual health sacrificed for this skill by level. Health-based damage adds to, rather than replaces, 666. At 8000 maximum HP, sacrifices 2000 HP and yields 666/1066/1466/1966/2566/3166 skill damage at levels 1/2/3/4/5/6 before additional character and damage calculations. Legacy health -25 replaced by structured costs. Cast time 0.1 seconds before the three-second energy sequence. Voluntary movement while gathering energy and character magical attack contribution remain pending. No Mana cost in the new cost design. Visible buildup is intended to encourage opponents to move away, giving the caster space to react or escape. The explosion knocks successfully hit enemies 1 meter radially away from the caster. Boss resistance, collision and further knockback rules will be defined in the second review round. Exact single-hit timing within the explosion second will be matched to the animation. Stuns and displacement still affect the caster but do not interrupt the activated energy sequence. Ordinary stop commands do not cancel it either. Explosion centers on the caster’s current position at release; displacement can therefore move the danger zone. Death before release dissipates the energy without a death explosion; an already released explosion remains effective. No general crowd-control immunity and no stun removal.",
     "dmgType": "spell",
     "dur": 3,
@@ -15719,7 +15881,9 @@
       "knockbackMeters": 1,
       "knockbackDirection": "awayFromCaster",
       "knockbackAppliesOnSuccessfulHit": true,
-      "knockbackResistanceStatus": "pending"
+      "knockbackResistanceStatus": "pending",
+      "blocksVoluntaryMovementDuringEnergyBuild": true,
+      "addsCasterMagicalAttack": true
     },
     "cooldownScaling": {
       "type": "linear",
@@ -17676,7 +17840,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt um das anvisierte Ziel eine anfangs unauffällige kreisförmige brennende Fläche mit 5 Metern Radius. Während der ersten 0,5 Sekunden entsteht kein Schaden. Danach erhebt beziehungsweise verdichtet sich das Feuer zur Mitte hin zu einer Feuersäule oder einem Feuersturm; diese visuelle Feuerphase dauert 3 Sekunden. Gesamte Feldlaufzeit 3,5 Sekunden. Der Schaden trifft jeden betroffenen Gegner genau einmal nach der 0,5-sekündigen Vorwarnung; die dreisekündige Feuerphase erzeugt keine zusätzlichen Schadensticks. Mitbewegung des Feldes und exakter Animations-Trefferzeitpunkt bleiben offen. Magischer Skill-Grundschaden 113 auf Stufe 1 und +69 je weiterer Stufe, auf Stufe 10 734. Mana-Kosten 28 auf Stufe 1, +17 je weiterer Stufe, maximal 181 auf Stufe 10. Cooldown 120 Sekunden und -2 je weiterer Stufe, auf Stufe 10 102 Sekunden. Castzeit 0,2 Sekunden. Endgültige optische Darstellung später im Spiel prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Erzeugt um das anvisierte Ziel eine anfangs unauffällige kreisförmige brennende Fläche mit 5 Metern Radius. Während der ersten 0,5 Sekunden entsteht kein Schaden. Danach erhebt beziehungsweise verdichtet sich das Feuer zur Mitte hin zu einer Feuersäule oder einem Feuersturm; diese visuelle Feuerphase dauert 3 Sekunden. Gesamte Feldlaufzeit 3,5 Sekunden. Der Schaden trifft jeden betroffenen Gegner genau einmal nach der 0,5-sekündigen Vorwarnung; die dreisekündige Feuerphase erzeugt keine zusätzlichen Schadensticks. Die Fläche bleibt stationär an der ursprünglichen Zielposition. Der exakte Animations-Trefferzeitpunkt wird später abgestimmt. Magischer Skill-Grundschaden 113 auf Stufe 1 und +69 je weiterer Stufe, auf Stufe 10 734. Mana-Kosten 28 auf Stufe 1, +17 je weiterer Stufe, maximal 181 auf Stufe 10. Cooldown 120 Sekunden und -2 je weiterer Stufe, auf Stufe 10 102 Sekunden. Castzeit 0,2 Sekunden. Endgültige optische Darstellung später im Spiel prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
     "description_eng": "Creates an initially subtle circular burning area around the selected target with a 5-meter radius. No damage during the first 0.5 seconds. Fire then rises/converges toward the center as a pillar or storm for a 3-second visual fire phase. Total field duration 3.5 seconds. Each affected enemy takes damage exactly once after the 0.5-second warning; the three-second fire phase adds no damage ticks. Area tracking and exact animation hit timing remain pending. Magical skill base damage 113 plus 69 per additional level, reaching 734 at level 10. Mana cost 28 at level 1, maximum 181 at level 10. Cooldown 120 minus 2 per additional level, reaching 102 seconds. Cast time 0.2 seconds. Final visual presentation will be reviewed in game.",
     "dmgType": "spell",
     "dur": 3.5,
@@ -17692,7 +17856,7 @@
       "radiusMeters": 5,
       "target": "enemiesInArea",
       "geometryStatus": "defined",
-      "centerTracking": "pending"
+      "centerTracking": "selectedTargetStartPosition"
     },
     "attackExecution": {
       "damageStartsAfterSeconds": 0.5,
@@ -17960,7 +18124,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Eine Gewitterwolke bedeckt einen kreisförmigen Bereich mit 16 Metern Durchmesser beziehungsweise 8 Metern Radius. Kein Initialtreffer: Der erste volle Blitzschaden erfolgt 1 Sekunde nach Entstehung der Wolke, weitere Blitzwellen folgen alle 2 Sekunden. Pro Welle werden höchstens 5 Gegner innerhalb der Fläche getroffen, sowohl im PvE als auch im PvP. Bei jeder Welle werden die Ziele neu zufällig gewählt; sind weniger Gegner vorhanden, können entsprechend weniger getroffen werden. Die Wolke besteht auf Stufe 1 für 4 Sekunden und je weiterer Stufe 1,5 Sekunden länger, bis zu 17,5 Sekunden auf Stufe 10. Das ergibt 2 bis 9 Blitzwellen. Auf Stufe 10 trifft die letzte Welle bei Sekunde 17; die Wolke läuft danach noch 0,5 Sekunden aus. Jeder Blitz verursacht 266 magischen Skill-Grundschaden auf Stufe 1, plus 31 je weiterer Stufe, bis zu 545 auf Stufe 10, zusätzlich zum Charakter-M-Angriff. Mana-Kosten 213 auf Stufe 1, Stufenwerte 213, 356, 525, 574, 780, 1010, 1266, 1352, 1645, 1962, maximal 1962 auf Stufe 10. Castzeit 0,8 Sekunden. Cooldown beginnt bei 100 Sekunden und sinkt um 1 Sekunde je weiterer Stufe auf 91 Sekunden auf Stufe 10. Der Sturm hat keinen eigenen garantierten Stun; die passive Lähmung unterliegt ihren eigenen Regeln. Platzierung und genaue Proc-Prüfung periodischer Blitzwellen bleiben zu klären. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Eine Gewitterwolke bedeckt einen kreisförmigen Bereich mit 16 Metern Durchmesser beziehungsweise 8 Metern Radius. Kein Initialtreffer: Der erste volle Blitzschaden erfolgt 1 Sekunde nach Entstehung der Wolke, weitere Blitzwellen folgen alle 2 Sekunden. Pro Welle werden höchstens 5 Gegner innerhalb der Fläche getroffen, sowohl im PvE als auch im PvP. Bei jeder Welle werden die Ziele neu zufällig gewählt; sind weniger Gegner vorhanden, können entsprechend weniger getroffen werden. Die Wolke besteht auf Stufe 1 für 4 Sekunden und je weiterer Stufe 1,5 Sekunden länger, bis zu 17,5 Sekunden auf Stufe 10. Das ergibt 2 bis 9 Blitzwellen. Auf Stufe 10 trifft die letzte Welle bei Sekunde 17; die Wolke läuft danach noch 0,5 Sekunden aus. Jeder Blitz verursacht 266 magischen Skill-Grundschaden auf Stufe 1, plus 31 je weiterer Stufe, bis zu 545 auf Stufe 10, zusätzlich zum Charakter-M-Angriff. Mana-Kosten 213 auf Stufe 1, Stufenwerte 213, 356, 525, 574, 780, 1010, 1266, 1352, 1645, 1962, maximal 1962 auf Stufe 10. Castzeit 0,8 Sekunden. Cooldown beginnt bei 100 Sekunden und sinkt um 1 Sekunde je weiterer Stufe auf 91 Sekunden auf Stufe 10. Der Sturm hat keinen eigenen garantierten Stun; die passive Lähmung unterliegt ihren eigenen Regeln. Die Wolke entsteht über dem anvisierten Gegner und deckt dort das festgelegte Areal ab. Passive Effekte verwenden ihre bestehenden Proc-Regeln. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
     "description_eng": "A thundercloud covers a circular area with a 16 metre diameter and 8 metre radius. No initial hit: the first full lightning damage occurs 1 second after the cloud appears, with subsequent waves every 2 seconds. Each wave hits at most 5 enemies in the area in both PvE and PvP. Targets are randomly selected again for each wave; fewer enemies allow fewer targets. Cloud duration starts at 4 seconds and increases by 1.5 per additional level to 17.5 seconds at level 10, producing 2 to 9 waves. At level 10 the final wave hits at second 17 and the cloud fades over the remaining 0.5 seconds. Each lightning hit deals 266 magical skill base damage at level 1 plus 31 per additional level to 545 at level 10, plus character magical attack. Mana cost 213 at level 1, maximum 1962 at level 10. Cast time is 0.8 seconds. Cooldown starts at 100 seconds and decreases by 1 second per additional level to 91 seconds at level 10. The storm itself does not guarantee a stun; passive Paralysis follows its own rules. Placement and exact proc checks for periodic lightning waves remain pending.",
     "dmgType": "spell",
     "matk": 266,
@@ -17971,14 +18135,15 @@
     "skillpoints": 1,
     "attackArea": {
       "shape": "circle",
-      "center": "skillCenter",
+      "center": "selectedTarget",
       "radiusMeters": 8,
       "geometryStatus": "defined",
       "target": "enemiesInArea",
       "evaluation": "perHit",
       "timingStatus": "defined",
       "maxTargets": 5,
-      "targetSelection": "randomEachTick"
+      "targetSelection": "randomEachTick",
+      "centerTracking": "selectedTargetStartPosition"
     },
     "castTimeSeconds": 0.8,
     "cooldownScaling": {
@@ -18181,8 +18346,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Trefferzeitpunkte und Bewegungsanimation werden im Spiel geprüft. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Leaps to an enemy and rapidly moves between sufficiently close enemies. Hit counts at skill levels 1 through 10 are 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Each reachable enemy is hit once before targets repeat. A single enemy receives every hit, including a boss. Three hits against two enemies distribute as 2 and 1; eight hits against eight enemies give one each. Base physical damage per hit increases from 138 by 37 per additional level to 471. At level 10 eight hits total 3768 skill base damage before character attack and defense. The Rogue finishes at the last target. Against a single target, ends on the opposite side of the enemy from the starting position. Mana cost 104 at level 1, maximum 942 at level 10. Cooldown is 68 seconds, cast time is 0.1 seconds. Existing 0.3 second execution remains provisional; target search radius is 3.5 meters around the player, not around an enemy. Each subsequent jump searches again within 3.5 meters of the current player position. The search radius follows the player. Hit timings and movement animation will be reviewed in game.",
+    "description_de": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Die mechanische Folge nutzt die vorläufige Ausführungsdauer von 0,3 Sekunden als nominales Tempo, gleichmäßig auf die gespeicherte Trefferzahl verteilt. Kollisionsgeprüfte Wege und Serverframes können die tatsächliche Ausführung verlängern; Wände und fehlender Boden werden nicht übersprungen. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Trefferanimationen bleiben separat. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Leaps to an enemy and rapidly moves between sufficiently close enemies. Hit counts at skill levels 1 through 10 are 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Each reachable enemy is hit once before targets repeat. A single enemy receives every hit, including a boss. Three hits against two enemies distribute as 2 and 1; eight hits against eight enemies give one each. Base physical damage per hit increases from 138 by 37 per additional level to 471. At level 10 eight hits total 3768 skill base damage before character attack and defense. The Rogue finishes at the last target. Against a single target, ends on the opposite side of the enemy from the starting position. Mana cost 104 at level 1, maximum 942 at level 10. Cooldown is 68 seconds, cast time is 0.1 seconds. Existing 0.3 second execution remains provisional; target search radius is 3.5 meters around the player, not around an enemy. Each subsequent jump searches again within 3.5 meters of the current player position. The search radius follows the player. Mechanical execution uses the provisional 0.3-second duration as nominal pacing divided across the stored hit count. Collision-safe paths and server frames can extend actual execution; walls and missing ground are never bypassed. Resolve each hit through existing combat math. Pay once and start cooldown at first valid movement. Combat animations remain separate.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -18243,7 +18408,7 @@
         ]
       },
       "damageValueScope": "perHit",
-      "hitTimingStatus": "pending",
+      "hitTimingStatus": "defined",
       "targetDistribution": "roundRobinBeforeRepeating",
       "canRepeatTarget": true
     },
@@ -18259,7 +18424,7 @@
       "radiusMeters": 3.5,
       "target": "enemiesInArea",
       "evaluation": "perHit",
-      "timingStatus": "pending"
+      "timingStatus": "defined"
     },
     "manaPricing": {
       "category": "normal",
@@ -18922,8 +19087,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Nach 0,4 Sekunden Castzeit trifft ausschließlich das anvisierte Ziel ein physischer Initialschlag: 266 +178,5 je weiterer Stufe bis 980 Grundschaden, zuzüglich vollem aktuellen P-Angriff. Gegner innerhalb von 2 Metern Ansaugradius (4 Meter Durchmesser) werden zum Skillzentrum gezogen. Zugstärke 110 bei Standard-Lauftempo 100, mit freiwilliger Bewegung kombiniert; der Zug endet am Zentrum. Ansaugdauer und zugehörige Animation werden mit höheren Stufen schneller: 7 / 6,25 / 5,5 / 4,75 / 4 Sekunden. Kein wiederholter Schaden während des Ansaugens. Danach trifft eine einmalige magische Explosion alle Gegner innerhalb von 5 Metern Explosionsradius, einschließlich des ursprünglichen Ziels, falls es noch dort ist: 532 +357 bis 1960 Grundschaden zuzüglich vollem aktuellen M-Angriff je Ziel. Die Ansauganimation folgt der Wirkdauer; die abschließende Explosionsanimation ist noch nicht zeitlich festgelegt und keine zusätzliche definierte Aktionssperre. Zugzonen, Verhalten in der Luft und Unreal-Bewegungseinheiten werden später getestet. Mana unverändert 133 +89 bis 489. Cooldown 100 −2 je weiterer Stufe bis 92 Sekunden.",
-    "description_eng": "After a 0.4-second cast, only the selected target takes physical base damage 266 +178.5 per additional level to 980, plus full current physical attack. Enemies within a 2-meter pull radius (4-meter diameter) are pulled toward the skill center at strength 110 relative to standard movement 100, combined with voluntary movement and stopping at the center. Pull duration and its animation shorten with level: 7 / 6.25 / 5.5 / 4.75 / 4 seconds. No repeated damage during pulling. Then one magical explosion hits enemies within a 5-meter explosion radius, including the original target if still present: base 532 +357 to 1960, plus full current magical attack per target. Pull animation follows effect duration; final explosion animation timing and any additional action lock remain undefined. Pull zones, airborne behavior and Unreal movement units will be tested later. Mana unchanged at 133 +89 to 489. Cooldown 100 minus 2 per additional level to 92 seconds.",
+    "description_de": "Nach 0,4 Sekunden Castzeit trifft ausschließlich das anvisierte Ziel ein physischer Initialschlag: 266 +178,5 je weiterer Stufe bis 980 Grundschaden, zuzüglich vollem aktuellen P-Angriff. Gegner innerhalb von 4 Metern Ansaugradius (8 Meter Durchmesser) werden zum Skillzentrum gezogen. Drei Ansaugzonen mit Zugstärken 110 (stark), 100 (mittel) und 90 (schwach), bei Standard-Lauftempo 100. Die Ansaugzonen teilen den Radius von innen nach außen in 30/40/30 Prozent: stark bis 1,2 Meter, mittel über 1,2 bis 2,8 Meter, schwach über 2,8 bis 4 Meter. Der Zug wird mit freiwilliger Bewegung kombiniert und endet am Zentrum. Ansaugdauer und zugehörige Animation werden mit höheren Stufen schneller: 7 / 6,25 / 5,5 / 4,75 / 4 Sekunden. Kein wiederholter Schaden während des Ansaugens. Danach trifft eine einmalige magische Explosion alle Gegner innerhalb von 5 Metern Explosionsradius, einschließlich des ursprünglichen Ziels, falls es noch dort ist: 532 +357 bis 1960 Grundschaden zuzüglich vollem aktuellen M-Angriff je Ziel. Die Ansauganimation folgt der Wirkdauer; die abschließende Explosionsanimation ist noch nicht zeitlich festgelegt und keine zusätzliche definierte Aktionssperre. Verhalten in der Luft und Unreal-Bewegungseinheiten werden später getestet. Mana unverändert 133 +89 bis 489. Cooldown 100 −2 je weiterer Stufe bis 92 Sekunden.",
+    "description_eng": "After a 0.4-second cast, only the selected target takes physical base damage 266 +178.5 per additional level to 980, plus full current physical attack. Enemies within a 4-meter pull radius (8-meter diameter) are pulled toward the skill center in three tiers of strength 110, 100 and 90 relative to standard movement 100, with radial zone widths of 30/40/30 percent from the center outward (boundaries 1.2/2.8/4 meters), combined with voluntary movement and stopping at the center. Pull duration and its animation shorten with level: 7 / 6.25 / 5.5 / 4.75 / 4 seconds. No repeated damage during pulling. Then one magical explosion hits enemies within a 5-meter explosion radius, including the original target if still present: base 532 +357 to 1960, plus full current magical attack per target. Pull animation follows effect duration; final explosion animation timing and any additional action lock remain undefined. Pull zones, airborne behavior and Unreal movement units will be tested later. Mana unchanged at 133 +89 to 489. Cooldown 100 minus 2 per additional level to 92 seconds.",
     "dmgType": "spell",
     "dur": 7,
     "matk": 532,
@@ -18989,7 +19154,19 @@
         "pullSpeedReference": "standardMovement100",
         "combinesWithVoluntaryMovement": true,
         "stopsAtCenter": true,
-        "airbornePullStatus": "pending"
+        "airbornePullStatus": "pending",
+        "pullSpeedTiers": [
+          110,
+          100,
+          90
+        ],
+        "pullZoneBoundariesStatus": "defined",
+        "pullZoneRadialFractions": [
+          0.3,
+          0.4,
+          0.3
+        ],
+        "pullZoneOrder": "innerToOuter"
       }
     ],
     "hasLingeringDamage": false,
@@ -19027,7 +19204,7 @@
     },
     "patk": 266,
     "areaSettings": {
-      "radiusMeters": 2
+      "radiusMeters": 4
     },
     "levelProgression": {
       "version": 1,
@@ -20238,8 +20415,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Führt fünf physische Treffer im Bereich bis 3 Meter vor dir aus, ohne nach vorne zu stürmen. Jeder Treffer hat auf Skilllevel 1 einen Grundangriffswert von 277, der je weiterer Stufe um 35 auf 592 steigt. Die Mana-Kosten 346 auf Stufe 1, +44 je weiterer Stufe, maximal 742 auf Stufe 10. Der Cooldown sinkt von 75 um 2 Sekunden je weiterer Stufe auf 57 Sekunden. Die Ausführung dauert vorläufig 0,8 bis 1 Sekunde. Genaue Breite des Trefferbereichs und Trefferzeitpunkte werden im Spiel festgelegt. Castzeit 0,1 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Performs five physical hits in the area up to 3 meters in front of you, without charging forward. Each hit has a base attack value of 277 at skill level 1, increasing by 35 per additional level to 592. Mana cost 346 at level 1, maximum 742 at level 10. Cooldown decreases from 75 by 2 seconds per additional level to 57 seconds. Execution provisionally lasts 0.8 to 1 second. Exact area width and hit timings will be defined in game. Cast time is 0.1 seconds.",
+    "description_de": "Verursacht einmalig den physischen Skill-Schaden an allen Gegnern im Radius von 4 Metern um die Spielfigur. Keine Vorwärtsbewegung, keine fünf Einzeltreffer, keine Zielbegrenzung und kein DoT. Ein Initialtreffer am Ende der Castzeit von 0,1 Sekunden. Skill-Grundschaden 277 auf Stufe 1, +35 je weiterer Stufe bis 592 auf Stufe 10, zuzüglich einmal des aktuellen P-Angriffs je Gegner. Mana-Kosten unverändert 346 +44 je weiterer Stufe bis 742, einmal pro Anwendung. Cooldown 75 minus 2 je weiterer Stufe bis 57 Sekunden. Die frühere vorläufige Animationsdauer 0,8 bis 1 Sekunde bleibt ausschließlich Darstellung und erzeugt keine weiteren Treffer.",
+    "description_eng": "Deals one initial physical skill hit to every enemy within a 4-meter radius around the caster. No forward movement, five-hit sequence, target cap or DoT. Impact at completion of the 0.1-second cast. Base damage 277 plus 35 per rank to 592, plus current physical attack once per recipient. Preserve Mana 346 plus 44 per rank to 742, paid once. Cooldown 75 minus 2 per rank to 57. Earlier provisional animation duration 0.8-1 second is visual only and causes no additional hits.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -20253,18 +20430,20 @@
     },
     "animationTimingStatus": "provisional",
     "attackArea": {
-      "shape": "frontal",
+      "shape": "circle",
       "center": "caster",
-      "rangeMeters": 3,
-      "geometryStatus": "pending",
+      "centerTracking": "casterCurrentPosition",
+      "radiusMeters": 4,
+      "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "evaluation": "perHit",
-      "timingStatus": "pending"
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
     },
     "attackExecution": {
-      "hitCount": 5,
+      "hitCount": 1,
       "damageValueScope": "perHit",
-      "hitTimingStatus": "pending"
+      "hitTimingStatus": "defined",
+      "preserveExistingManaCosts": true
     },
     "cooldownScaling": {
       "type": "linear",
@@ -27670,8 +27849,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Länge und Breite des Rechtecks, genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation bleiben offen.",
-    "description_eng": "Independent one-time magical area attack in a rectangle in front of the caster, hitting up to six enemies. No persistent field, seed marks or Soul Shackle/Torment/Harvest requirement. Consumes 3 soul fragments at level 1 plus 3 per additional level, reaching 30 at level 10; no Mana cost. Requires sufficient fragments and ready cooldown. Magical base damage per hit enemy 171 plus 58 per additional level, reaching 693. Cooldown 85 minus 1 per additional level, reaching 76 seconds. Cast time 0.3 seconds, provisional animation 4 seconds at every level. Exactly one hit per enemy, no damage over time. Rectangle length/width, hit timing and action blocking during animation remain pending.",
+    "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Das Rechteck beginnt direkt vor dem Anwender in Blickrichtung, ist 5 Meter lang und 4 Meter breit. Genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation werden später abgestimmt. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
+    "description_eng": "Independent one-time magical area attack in a rectangle in front of the caster, hitting up to six enemies. No persistent field, seed marks or Soul Shackle/Torment/Harvest requirement. Consumes 3 soul fragments at level 1 plus 3 per additional level, reaching 30 at level 10; no Mana cost. Requires sufficient fragments and ready cooldown. Magical base damage per hit enemy 171 plus 58 per additional level, reaching 693. Cooldown 85 minus 1 per additional level, reaching 76 seconds. Cast time 0.3 seconds, provisional animation 4 seconds at every level. Exactly one hit per enemy, no damage over time. The rectangle starts directly ahead of the caster along the facing direction and is 5 meters long and 4 meters wide. Animation timing and action blocking remain for later review.",
     "dmgType": "spell",
     "matk": 171,
     "maxSkillLv": 10,
@@ -27687,7 +27866,10 @@
       "maxTargets": 6,
       "target": "enemiesInArea",
       "evaluation": "atImpact",
-      "geometryStatus": "pending"
+      "geometryStatus": "defined",
+      "lengthMeters": 5,
+      "widthMeters": 4,
+      "targetSelection": "randomWithoutReplacement"
     },
     "attackExecution": {
       "hitCount": 1,
@@ -31828,7 +32010,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Beschwört eine Welle aus Licht, die durch eine größere Fläche fliegt. In der Mitte voller Schaden, an den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. Die Breite teilt sich quer zur Wellenrichtung in 30 Prozent linken Rand, 40 Prozent Mitte und 30 Prozent rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Schaden. Für die Zuordnung zählt ausschließlich der Positions-/Referenzpunkt des getroffenen Charakters, nicht seine sichtbare Körperbreite oder eine Überlappung mehrerer Zonen. Die exakten Übergangslinien zählen zur Mitte, jedes Ziel erhält nur einen Zonenfaktor je Treffer. Die genaue Position und Ausrichtung der Gesamtfläche relativ zum Gegner bleiben offen. M-Angriff 384 auf Stufe 1, +124 je weiterer Stufe, auf Stufe 10 insgesamt 1500. Mana-Kosten 96 auf Stufe 1, +31 je weiterer Stufe, maximal 375 auf Stufe 10. Cooldown 300 Sekunden, -7 je weiterer Stufe, auf Stufe 10 237 Sekunden. Castzeit 0,8 Sekunden. Die bisherigen 12 Sekunden sind keine bestätigte Wirkungsdauer: Animationsdauer (beispielsweise 4 Sekunden statt 12), Trefferzahl und mögliche anhaltende Wirkung müssen noch geklärt werden. Ablauf: Zunächst etwa 1,5 Sekunden visuelles Spektakel am Himmel ohne Schaden; anschließend entlädt es sich als schadensverursachende Lichtwelle über die Fläche. Diese Vorphase ist keine zusätzliche Castzeit und legt die Gesamtlänge der Animation nicht fest. Die genaue zeitliche Einordnung zur Castzeit bleibt zu prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Beschwört eine Welle aus Licht, die durch eine größere Fläche fliegt. In der Mitte voller Schaden, an den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. Die Breite teilt sich quer zur Wellenrichtung in 30 Prozent linken Rand, 40 Prozent Mitte und 30 Prozent rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Schaden. Für die Zuordnung zählt ausschließlich der Positions-/Referenzpunkt des getroffenen Charakters, nicht seine sichtbare Körperbreite oder eine Überlappung mehrerer Zonen. Die exakten Übergangslinien zählen zur Mitte, jedes Ziel erhält nur einen Zonenfaktor je Treffer. Die genaue Position und Ausrichtung der Gesamtfläche relativ zum Gegner bleiben offen. M-Angriff 384 auf Stufe 1, +124 je weiterer Stufe, auf Stufe 10 insgesamt 1500. Mana-Kosten 96 auf Stufe 1, +31 je weiterer Stufe, maximal 375 auf Stufe 10. Cooldown 300 Sekunden, -7 je weiterer Stufe, auf Stufe 10 237 Sekunden. Castzeit 0,8 Sekunden. Die bisherigen 12 Sekunden sind keine bestätigte Wirkungsdauer: Animationsdauer (beispielsweise 4 Sekunden statt 12), Es werden drei Schadenswellen ausgeführt; deren Abstände und Schadensaufteilung müssen noch festgelegt werden. Ablauf: Zunächst etwa 1,5 Sekunden visuelles Spektakel am Himmel ohne Schaden; anschließend entlädt es sich als schadensverursachende Lichtwelle über die Fläche. Diese Vorphase ist keine zusätzliche Castzeit und legt die Gesamtlänge der Animation nicht fest. Die genaue zeitliche Einordnung zur Castzeit bleibt zu prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
     "description_eng": "Summons a wave of light traveling through a large area. Full damage in the center, half damage at the outer edges. The area is a rectangle 6 meters long and 4 meters wide, in front of the caster with placement related to the selected enemy. Across the wave width, the left edge occupies 30 percent, the center 40 percent, and the right edge 30 percent. For a 4-meter width, each edge is 1.2 meters wide and the center is 1.6 meters wide. Center damage is full, edge damage half. Determine the zone solely from the character reference position, not visible body width or overlap. Exact transition lines belong to the center; each hit applies only one zone multiplier. Exact placement and orientation of the overall area relative to the target remain pending. Magical attack 384 plus 124 per additional level, totaling 1500 at level 10. Mana cost 96 at level 1, maximum 375 at level 10. Cooldown 300 minus 7 per additional level, totaling 237 seconds. Cast time 0.8 seconds. The old 12-second duration is unconfirmed: animation duration (possibly 4 rather than 12 seconds), hit count and any lingering effect remain pending. Sequence: approximately 1.5 seconds of visual spectacle in the sky without damage, followed by discharge as a damaging light wave across the area. This visual prelude is not an additional cast time and does not define total animation length. Its exact timing relative to the cast remains to be reviewed.",
     "dmgType": "spell",
     "matk": 384,
@@ -31883,7 +32065,9 @@
       "widthMeters": 4,
       "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "centerTracking": "pending"
+      "centerTracking": "pending",
+      "targetSelection": "randomEachTick",
+      "targetSelectionTiming": "eachWave"
     },
     "manaPricing": {
       "category": "normal",
@@ -31964,6 +32148,9 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackExecution": {
+      "hitCount": 3
     }
   },
   {
@@ -32805,7 +32992,7 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Im Zielgebiet um den anvisierten Gegner entsteht eine Lichtkugel. Nach 2 Sekunden explodiert sie und verursacht einmalig magischen Flächenschaden an bis zu fünf Gegnern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Der genaue Zeitpunkt des Zusammenziehens und die Mitbewegung des Zielgebiets bleiben offen. Grundschaden 473 auf Stufe 1, je weiterer Stufe bis einschließlich Stufe 9 +93 auf 1217; der letzte Schritt auf Stufe 10 gibt stattdessen +198, insgesamt 1415. Mana-Kosten 118 auf Stufe 1, Stufenwerte 118, 142, 165, 188, 211, 235, 258, 281, 304, 354, maximal 354 auf Stufe 10. Cooldown 176 Sekunden auf Stufe 1 und 158 Sekunden auf Stufe 10. Castzeit 0,4 Sekunden. Gesamtdauer der visuellen Wirkung vorläufig 2,5 Sekunden; Explosion nach 2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Im Zielgebiet um den anvisierten Gegner entsteht eine Lichtkugel. Nach 2 Sekunden explodiert sie und verursacht einmalig magischen Flächenschaden an bis zu fünf Gegnern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Das Zielgebiet bleibt stationär an der ursprünglichen Zielposition; der genaue Zeitpunkt des visuellen Zusammenziehens wird später abgestimmt. Grundschaden 473 auf Stufe 1, je weiterer Stufe bis einschließlich Stufe 9 +93 auf 1217; der letzte Schritt auf Stufe 10 gibt stattdessen +198, insgesamt 1415. Mana-Kosten 118 auf Stufe 1, Stufenwerte 118, 142, 165, 188, 211, 235, 258, 281, 304, 354, maximal 354 auf Stufe 10. Cooldown 176 Sekunden auf Stufe 1 und 158 Sekunden auf Stufe 10. Castzeit 0,4 Sekunden. Gesamtdauer der visuellen Wirkung vorläufig 2,5 Sekunden; Explosion nach 2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
     "description_eng": "A sphere of light forms in the target area around the selected enemy. After 2 seconds it explodes, dealing magical area damage once to up to five enemies; no repeated damage. The visual sphere starts at 2 meters diameter, briefly contracts to 0.5 meters diameter before exploding over a 4-meter-diameter area (2-meter radius). Exact contraction timing and target-area tracking remain pending. Base damage 473 at level 1, +93 per additional level through level 9 (1217); the final step to level 10 instead adds 198, totaling 1415. Mana cost 118 at level 1, maximum 354 at level 10. Cooldown 176 seconds at level 1 and 158 seconds at level 10. Cast time 0.4 seconds. Provisional total visual effect duration 2.5 seconds; explosion after 2 seconds.",
     "dmgType": "spell",
     "matk": 473,
@@ -32822,7 +33009,8 @@
       "geometryStatus": "defined",
       "maxTargets": 5,
       "radiusMeters": 2,
-      "centerTracking": "pending"
+      "centerTracking": "selectedTargetStartPosition",
+      "targetSelection": "randomWithoutReplacement"
     },
     "attackExecution": {
       "hitCount": 1,
@@ -34616,8 +34804,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Schlägt auf den Boden vor dir und erzeugt eine Schockwelle, die Gegner in einem kegelförmigen Bereich trifft. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Strikes the ground in front of you, creating a shock wave that hits enemies in a cone. Physical base attack by level: 172 / 344 / 688; magical base attack: 109 / 218 / 436. Both double each additional level. Mana cost 70 at level 1, maximum 280 at level 3. Cast time 0.2 seconds. Cooldown 125 seconds at level 1 and 125 seconds at level 3.",
+    "description_de": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3 Metern Reichweite und je 45 Grad links und rechts der Blickrichtung (90 Grad Gesamtwinkel). Keine Zielbegrenzung. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Strikes the ground in front of the caster and hits every enemy in a forward cone of range 3 meters, 45 degrees to each side (90 degrees total). No target cap. Existing physical and magical damage, Mana, cast time and cooldown remain unchanged.",
     "dmgType": "physical",
     "dur": 2,
     "matk": 109,
@@ -34735,6 +34923,19 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "attackArea": {
+      "shape": "cone",
+      "center": "caster",
+      "rangeMeters": 3,
+      "halfAngleDegrees": 45,
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "geometryStatus": "defined"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit"
     }
   },
   {
@@ -34953,8 +35154,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Wirft eine Axt auf das Hauptziel, stürmt kurz hinterher und schlägt mit der zweiten Axt frontal zu. Beim Herausziehen der ersten Axt folgt ein kreisförmiger Abschlussschlag. Gesamter P-Skill-Grundschaden: 540 auf Stufe 1, +540 je weiterer Stufe, 5400 auf Stufe 10. Die drei Phasen verteilen diesen Grundschaden im Verhältnis 1:2:3 (maximal 900/1800/2700); jede Phase addiert den vollen aktuellen P-Angriff. Erzeugt einmalig 5 Wut beim ersten erfolgreichen Schadenstreffer, unabhängig von der Anzahl getroffener Gegner. Dieser eigene Skill-Wutgewinn erfordert weder Energie der Wut noch einen anderen Buff oder Auto-Attack. Haupttreffer ein Ziel, Folgehiebe maximal fünf Gegner; Abschlussradius 3 m. Exakte Ansturmreichweite und Frontfläche noch offen. Vorläufige Trefferzeiten 0/1/2 Sekunden nach Castende; Animation 3 Sekunden. Mana 216 +216 je weiterer Stufe, maximal 2160. Castzeit 0,4 Sekunden; Cooldown unverändert 90 bis 81 Sekunden. Keine Tötung erforderlich.",
-    "description_eng": "Throws an axe, follows with a short rush and frontal sweep, then pulls the axe free with a circular finishing sweep. Total physical skill base damage 540 plus 540 per additional level, reaching 5400. Three phases split skill base 1:2:3; each separately adds full current physical attack. Grants 5 rage once on the first successful damaging hit, regardless of target count. This skill-specific Rage gain does not require Energy of Wrath, any other buff or a basic attack. Initial target single; later sweeps at most five enemies, final radius 3m. Rush distance and frontal geometry pending. Provisional impacts 0/1/2 seconds after cast completion; animation 3 seconds. Mana 216 plus 216 per additional level, maximum 2160. Cast 0.4 seconds, unchanged cooldown 90 to 81 seconds. No kill required.",
+    "description_de": "Zwei physische Trefferphasen in Blickrichtung. Zuerst wird genau ein Gegner bis 2 Meter vor dir getroffen. Danach bewegst du dich 2 Meter geradeaus durch Gegner hindurch, bei gleicher Blickrichtung. Der zweite Hieb trifft die bis zu drei nächsten weiteren Gegner im vorderen Halbkreis (180 Grad) mit 2 Metern Radius um die neue Position. Das erste Ziel ist ausgeschlossen; maximal vier verschiedene Gegner. Kein Axtwurf und kein Rundumabschluss mehr. Gesamter P-Skill-Grundschaden 540 auf Stufe 1, +540 je weiterer Stufe bis 5400: ein Drittel auf den ersten Gegner und zwei Drittel je Gegner des zweiten Hiebs. Jeder Treffer addiert einmal den aktuellen P-Angriff; der Charakterangriff wird nicht gedrittelt. Erzeugt einmalig 5 Wut beim ersten erfolgreichen Schadenstreffer, unabhängig von der Gegnerzahl. Mana unverändert 216 +216 je weiterer Stufe bis 2160, Castzeit 0,4 Sekunden, Cooldown 90 bis 81 Sekunden. Der vorhandene Abstand von einer Sekunde zwischen den ersten beiden Phasen bleibt vorläufig als Bewegungsdauer erhalten; endgültige Animation und Tempoabstimmung stehen separat aus.",
+    "description_eng": "Two forward physical hit phases. Strike exactly one enemy within 2 meters ahead, advance 2 meters straight through creature bodies without changing facing, then strike the nearest three other enemies within the forward 180-degree half-circle of radius 2 meters at the new position. Exclude the initial target; at most four distinct enemies. No axe throw or radial final hit. Total skill base damage 540 plus 540 per additional rank to 5400: one third for the initial hit and two thirds for each followup recipient. Add full current physical attack once per recipient. Preserve once-only 5 rage on first actual damage, Mana 216 plus 216 per rank to 2160, cast 0.4 seconds and cooldown 90 to 81 seconds. Existing one-second phase interval provisionally supplies advance duration; final animation timing remains separate.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -34965,11 +35166,12 @@
     "attackArea": {
       "shape": "circle",
       "center": "caster",
-      "radiusMeters": 3,
+      "radiusMeters": 2,
+      "maxTargets": 3,
       "target": "enemiesInArea",
-      "evaluation": "atImpact",
-      "timingStatus": "pending",
-      "maxTargets": 5
+      "evaluation": "perHit",
+      "geometryStatus": "defined",
+      "timingStatus": "defined"
     },
     "castTimeSeconds": 0.4,
     "cooldownScaling": {
@@ -35000,34 +35202,30 @@
     "animationDurationSeconds": 3,
     "animationTimingStatus": "provisional",
     "attackExecution": {
-      "hitCount": 3,
+      "hitCount": 2,
       "damageValueScope": "perApplication",
       "sequenceScalesSkillBaseOnly": true,
-      "hitTimingStatus": "pending",
+      "hitTimingStatus": "defined",
       "hitSequence": [
         {
           "offsetSeconds": 0,
-          "damageMultiplier": 0.16666666666666666,
-          "phase": "Axtwurf",
+          "damageMultiplier": 0.3333333333333333,
+          "phase": "Erster Hieb",
           "targetMode": "singleEnemy",
-          "maxTargets": 1
+          "maxTargets": 1,
+          "radius": 2
         },
         {
           "offsetSeconds": 1,
-          "damageMultiplier": 0.3333333333333333,
-          "phase": "Ansturm und Hieb",
+          "damageMultiplier": 0.6666666666666666,
+          "phase": "Zweiter Hieb nach Vorwärtsbewegung",
           "targetMode": "frontalSweep",
-          "maxTargets": 5
-        },
-        {
-          "offsetSeconds": 2,
-          "damageMultiplier": 0.5,
-          "phase": "Abschlussschlag",
-          "targetMode": "circle",
-          "maxTargets": 5,
-          "radius": 3
+          "maxTargets": 3,
+          "radius": 2
         }
-      ]
+      ],
+      "excludeInitialTargetFromFollowup": true,
+      "followupHalfAngleDegrees": 90
     },
     "blocksOtherSkillsDuringAnimation": true,
     "hasLingeringDamage": false,
@@ -35123,6 +35321,13 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "movement": {
+      "type": "forwardBreakthrough",
+      "distanceMeters": 2,
+      "advanceSeconds": 1,
+      "keepsFacing": true,
+      "passesThroughCreatureBodies": true
     }
   },
   {
@@ -36404,14 +36609,16 @@
       "armorIgnoreFractionByLevel": []
     },
     "attackArea": {
-      "centerTracking": "pending",
+      "centerTracking": "selectedTargetStartPosition",
       "maxTargets": 3,
       "shape": "circle",
       "center": "selectedTarget",
       "radiusMeters": 5,
       "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "evaluation": "perHit"
+      "evaluation": "perHit",
+      "targetSelection": "randomEachTick",
+      "targetSelectionTiming": "eachTick"
     },
     "movement": {
       "distanceScaling": {
@@ -36537,7 +36744,7 @@
     "maxUpgradeLv": 10,
     "category": "active",
     "description_eng": "Creates icy rain within a 5-meter radius around the selected target. Each tick hits at most 3 enemies. No additional initial hit; first tick at 1.5 seconds, then every 1.5 seconds. Field duration starts at 4 seconds and increases evenly to 8 seconds at level 10. Magical skill base damage per tick per enemy starts at 32 and increases evenly to 271 at level 10. At maximum level ticks occur at 1.5 / 3 / 4.5 / 6 / 7.5 seconds, totaling 1355 skill base damage per continuously hit target. Each tick adds the caster’s current magical attack to skill base damage. Each hit slows movement by 1 percent at level 1, plus 1 percentage point per additional level to 10 percent. Slow lasts 3 seconds after each hit; subsequent hits refresh duration only. Mana cost 26 at level 1, maximum 542 at level 10. Cast time 0.4 seconds. Cooldown 53 seconds at level 1 and 44 seconds at level 10. Target selection per tick and field tracking remain pending. No collected points.",
-    "description_de": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Auswahl der bis zu drei Ziele je Tick und Mitbewegung des Feldes bleiben offen. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_de": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Das Feld bleibt stationär; die bis zu drei Gegner werden je Tick neu zufällig ausgewählt. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
     "dmgType": "spell",
     "skillpoints": 1,
     "matk": 32,
@@ -39559,14 +39766,17 @@
       "hitTimingStatus": "defined"
     },
     "attackArea": {
-      "shape": "circle",
-      "center": "selectedTarget",
-      "geometryStatus": "pending",
+      "shape": "rectangle",
+      "center": "caster",
+      "lengthMeters": 5,
+      "widthMeters": 4,
+      "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "evaluation": "atImpact"
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
     },
-    "description_de": "Lässt große, überkreuzte Felsspitzen um das anvisierte Ziel aus dem Boden schießen. Verursacht einmalig physischen Schaden an Gegnern in einem kleinen kreisförmigen Bereich um das Ziel; eng beieinanderstehende Gegner können gemeinsam getroffen werden. Grundschaden 73 auf Stufe 1, +46 je weiterer Stufe bis 947 auf Stufe 20, zuzüglich einmal des aktuellen P-Angriffs je getroffenem Gegner. Keine Verlangsamung, kein DoT und kein zusätzlicher Kontroll- oder Mehrfachtreffereffekt. Castzeit 0,1 Sekunden. Cooldown 34 Sekunden auf Stufe 1, −1 je weiterer Stufe bis 15 auf Stufe 20. Mana-Kosten entsprechen je Stufe gerundet 25 Prozent des Skill-Grundschadens, ohne Charakterangriff oder Gegnerzahl: 18 bis 237 Mana. Genauer Flächenradius, Reichweite und Animation noch offen. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten.",
-    "description_eng": "Crossing rock spikes erupt around the selected target, dealing one physical hit to enemies in a small circular area. Closely grouped enemies can be hit together. Base damage 73 at level 1 plus 46 per additional level to 947 at level 20, plus full current physical attack once per target. No slow, damage over time, additional control or multi-hit effect. Cast time 0.1 seconds. Cooldown 34 seconds minus 1 per additional level to 15. Mana per level is rounded from 25 percent of skill base damage, excluding character attack and target count: 18 to 237. Exact area radius, range and animation remain undefined. Wisdom of the Salamander boosts physical damage and its general skill Mana discount applies.",
+    "description_de": "Felszähne entstehen direkt vor dem Anwender und fahren in Blickrichtung nach vorne durch Gegner. Die Trefferfläche ist 4 Meter breit und ungefähr 5 Meter lang. Alle beim Initialtreffer nach der Castzeit in der Fläche befindlichen Gegner erhalten genau einmal physischen Schaden; keine Zielbegrenzung, kein DoT und kein zusätzlicher Kontrolleffekt. Drei oder vier sichtbare Felszähne werden später nach optischer Wirkung gewählt und vervielfachen den Schaden nicht. Grundschaden 73 auf Stufe 1, +46 je weiterer Stufe bis 947 auf Stufe 20, zuzüglich einmal des aktuellen P-Angriffs je getroffenem Gegner. Castzeit 0,1 Sekunden. Cooldown 34 Sekunden auf Stufe 1, minus 1 je weiterer Stufe bis 15 auf Stufe 20. Mana je Stufe gerundet 25 Prozent des Skill-Grundschadens, ohne Charakterangriff oder Gegnerzahl: 18 bis 237 Mana. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Animation und sichtbare Zahnzahl bleiben ein separater Darstellungsdurchgang.",
+    "description_eng": "Rock Fangs originate directly in front of the caster and extend forward along the facing direction. A 4-meter-wide, approximately 5-meter-long rectangle deals physical damage exactly once to each enemy inside at the initial impact after cast completion. No target cap, damage over time or control effect. Three or four visible fangs are a later visual choice and never multiply damage. Skill base 73 plus 46 per additional rank, up to 947 at rank 20, plus current physical attack once per target. Cast 0.1 seconds. Cooldown 34 minus 1 per additional rank to 15. Mana is rounded 25 percent of skill base, 18 to 237, paid once. Existing Wisdom of the Salamander modifiers apply.",
     "levelProgression": {
       "version": 1,
       "rules": [
@@ -39675,7 +39885,7 @@
         "perLevel": 150
       }
     },
-    "mana": 306,
+    "mana": 764,
     "resourceCosts": [
       {
         "resource": "mana",
@@ -39683,22 +39893,22 @@
         "unit": "flat",
         "scaling": {
           "type": "table",
-          "base": 306,
+          "base": 764,
           "values": [
-            306,
-            381,
-            456,
-            531,
-            908,
-            1021,
-            1133,
-            1246,
-            1358,
-            1961,
-            2111,
-            2261,
-            2411,
-            2561,
+            764,
+            951,
+            1139,
+            1326,
+            1514,
+            1701,
+            1889,
+            2076,
+            2264,
+            2451,
+            2639,
+            2826,
+            3014,
+            3201,
             3389
           ]
         }
@@ -39722,24 +39932,24 @@
     "animationTimingStatus": "provisional",
     "hasLingeringDamage": false,
     "attackExecution": {
-      "hitCount": 2,
+      "hitCount": 5,
       "hitCountScaling": {
         "type": "table",
         "values": [
-          2,
-          2,
-          2,
-          2,
-          3,
-          3,
-          3,
-          3,
-          3,
-          4,
-          4,
-          4,
-          4,
-          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
           5
         ]
       },
@@ -39755,10 +39965,16 @@
         "unusedSlotsExpire": true,
         "canCauseFurtherSplinters": false,
         "region": "behindPrimaryTarget",
-        "geometryStatus": "pending"
+        "geometryStatus": "defined",
+        "separateLateralFields": true,
+        "excludesCentralGap": true,
+        "selectionAcrossFields": "randomFromUnionWithoutReplacement",
+        "fieldNearWidthMeters": 2,
+        "fieldFarWidthMeters": 3,
+        "fieldDepthMeters": 2.5
       }
     },
-    "description_de": "Hebt Felsplatten aus dem Boden und schleudert sie auf ein Hauptziel. Zwei Platten auf Stufe 1–4, drei auf Stufe 5–9, vier auf Stufe 10–14 und fünf auf Stufe 15. Jede Platte verursacht 611 physischen Grundschaden, +150 je weiterer Skillstufe bis 2711, zuzüglich einmal des aktuellen P-Angriffs. Jeder Einschlag erzeugt eine Splitterwelle hinter dem Hauptziel: bis zu vier verschiedene zufällige Nebenziele erhalten jeweils 10 Prozent des Schadens der jeweiligen Platte. Die Auswahl erfolgt je Platte neu aus den dann im Gebiet stehenden Gegnern. Das Hauptziel erhält keinen zusätzlichen Splitterschaden. Fehlende Nebenziele lassen Trefferplätze verfallen; keine Umverteilung auf bereits getroffene Gegner und keine weiteren Splitter aus Splittern. Exakte Fächergeometrie und Reichweite bleiben offen. Castzeit 0,6 Sekunden. Cooldown 65 Sekunden, −1 je weiterer Stufe bis 51 Sekunden. Vorläufige Animationsdauer 2,5 Sekunden; genaue Trefferzeitpunkte bleiben offen. Mana pro gesamter Anwendung: gerundet 25 Prozent des gesamten Grundschadens der Hauptziel-Platten, ohne Charakterangriff oder zusätzliche Gegnerzahl; 306 bis 3389. Kein DoT oder Kontrolleffekt. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten.",
+    "description_de": "Hebt Felsplatten aus dem Boden und schleudert sie auf ein Hauptziel. Beschwört fünf Felsplatten um den Anwender und schießt sie nacheinander auf das anvisierte Hauptziel; vor der letzten Platte liegt eine etwas längere Pause. Es gibt fünf Hauptzieltreffer. Jede Platte verursacht 611 physischen Grundschaden, +150 je weiterer Skillstufe bis 2711, zuzüglich einmal des aktuellen P-Angriffs. Jeder Einschlag erzeugt eine Splitterwelle hinter dem Hauptziel: bis zu vier verschiedene zufällige Nebenziele erhalten jeweils 10 Prozent des Schadens der jeweiligen Platte. Die Auswahl erfolgt je Platte neu aus den dann im Gebiet stehenden Gegnern. Das Hauptziel erhält keinen zusätzlichen Splitterschaden. Fehlende Nebenziele lassen Trefferplätze verfallen; keine Umverteilung auf bereits getroffene Gegner und keine weiteren Splitter aus Splittern. Die Splitter treffen zwei getrennte trapezförmige Felder seitlich hinter dem Hauptziel gemäß der Flächenreferenz: jedes Feld ist am Anfang 2 Meter breit, am Ende 3 Meter breit und 2,5 Meter tief. Diese bemaßte Form ersetzt den früheren Dreiecks-/30-Grad-Entwurf. Die normale Reichweite zum Hauptziel bleibt unverändert. Castzeit 0,6 Sekunden. Cooldown 65 Sekunden, −1 je weiterer Stufe bis 51 Sekunden. Vorläufige Animationsdauer 2,5 Sekunden; genaue Trefferzeitpunkte bleiben offen. Mana pro gesamter Anwendung: gerundet 25 Prozent des gesamten Grundschadens der Hauptziel-Platten, ohne Charakterangriff oder zusätzliche Gegnerzahl; 764 bis 3389. Kein DoT oder Kontrolleffekt. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Verbindliche Flächenreferenz: zwei getrennte seitliche Splitterfelder hinter dem Hauptziel entsprechend der Skizze; der Zwischenraum gehört nicht zum Splitterbereich. Bei jedem Platteneinschlag werden aus den Gegnern innerhalb dieser beiden Felder insgesamt bis zu vier verschiedene Nebenziele zufällig ausgewählt. Keine Treffer außerhalb der Felder und kein zusätzliches Kontingent pro Feld.",
     "description_eng": "Lifts rock plates and throws them at one primary target. Two plates at levels1–4, three at5–9, four at10–14 and five at15. Each plate deals physical base damage611 plus150 per additional level to2711, plus full current physical attack once. Each impact sends splinters behind the primary target: up to four distinct random secondary enemies each receive10 percent of that plate damage. Targets are reselected independently for every plate from enemies currently inside. Excludes the primary target; unused slots expire, with no redistribution or recursive splinters. Exact fan geometry and range remain undefined. Cast0.6 seconds, cooldown65 minus1 per additional level to51. Provisional animation2.5 seconds, exact hit offsets pending. Mana per full application is rounded25 percent of all primary-projectile base damage, excluding character attack and secondary target count:306–3389. No DoT or control. Wisdom of the Salamander boosts physical damage and its general skill Mana discount applies.",
     "levelProgression": {
       "version": 1,
@@ -39810,17 +40026,10 @@
             "hitCountScaling"
           ],
           "rule": {
-            "kind": "periodicSteps",
-            "base": 2,
-            "steps": [
-              0,
-              0,
-              0,
-              1,
-              0
-            ]
+            "kind": "constant",
+            "value": 5
           },
-          "source": "verifiedExistingLevels"
+          "source": "storedFormula"
         }
       ],
       "extensionNeedsDefinition": []
@@ -40085,8 +40294,9 @@
         },
         "liftsCaster": true,
         "supportsFurtherTerrainSkills": false,
-        "geometryStatus": "pending",
-        "cooldownRunsDuringLifetime": true
+        "geometryStatus": "defined",
+        "cooldownRunsDuringLifetime": true,
+        "diameterMeters": 2
       },
       "damagePhases": [
         {
@@ -40105,15 +40315,19 @@
           "target": "enemiesInArea",
           "addsCasterAttack": false
         }
-      ]
+      ],
+      "knockbackAffectsBosses": false,
+      "knockbackMeters": 1
     },
     "attackArea": {
       "shape": "circle",
       "center": "caster",
       "centerTracking": "casterStartPosition",
-      "geometryStatus": "pending",
+      "geometryStatus": "defined",
       "target": "enemiesInArea",
-      "evaluation": "perHit"
+      "evaluation": "perHit",
+      "radiusBeyondPlatformEdgeMeters": 1,
+      "radiusMeters": 2
     },
     "effectsVersion": 1,
     "effects": [
@@ -40126,7 +40340,7 @@
         "applicationDelaySeconds": 0
       }
     ],
-    "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Genaue Höhe, Radien, Wegschubstrecke und Höheninteraktion mit anderen Skills werden später im Spiel abgestimmt.",
+    "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Die Trefferfläche reicht rundum 1 Meter über den Plattformrand hinaus, der Rückstoß beträgt 1 Meter (nicht bei Bossen). Die Plattform hat 2 Meter Durchmesser; mit dem zusätzlichen Meter rundum beträgt der äußere Trefferdurchmesser 4 Meter. Höhe und Höheninteraktion werden später im Spiel abgestimmt.",
     "description_eng": "Raises a stone pillar beneath you, carrying you upward. A 0.2-second cast is followed by 0.1 seconds of continued channeling for the initial lift. Small rock spikes deal 231 physical base damage plus 109 per additional level, up to 1212, plus your physical attack once. Enemies hit are pushed outward and stunned for 0.5 seconds. The pillar then rises over a provisional 0.85 seconds to roughly 1 to 1.5 meters and remains standing for 5 seconds. From level 6, larger spikes erupt around the fully raised pillar, dealing an additional 273 physical damage once, without another physical-attack contribution or stun. Each phase checks enemies currently in its area; escaping enemies are not automatically hit again. Cooldown starts when channeling finishes: 38 seconds minus 1 per additional level to 29, running during ascent and standing time. Mana is rounded from 25 percent of total base damage, excluding character attack: 58 to 371. Wisdom of the Salamander boosts both physical phases and its general skill Mana discount applies. No damage over time. The pillar cannot serve as ground for another pillar. Exact height, radii, push distance and interactions with other skills at different elevations remain subject to in-game tuning.",
     "levelProgression": {
       "version": 1,

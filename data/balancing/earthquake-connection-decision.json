@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-01",
+  "skill": 38,
+  "name": "Erdbeben",
+  "scope": "Connect previously decided rules; no new balancing",
+  "classes": ["shaman", "butcher"],
+  "area": {"shape":"circle","center":"caster","radiusMeters":5,"evaluation":"atImpact","targetLimit":null},
+  "damage": {"hitsPerTarget":1,"physicalBase":"167 + 53 per additional rank","magicalBase":"35 + 25 per additional rank","addsLivePhysicalAttackOnce":true,"addsLiveMagicalAttackOnce":true,"usesSharedHitCritBlockAndDefensePipeline":true},
+  "slow": {"fraction":"0.07 + 0.01 per additional rank","seconds":3,"requiresSuccessfulHit":true},
+  "costs": {"mana":"51 + 20 per additional rank","castSeconds":0.1,"cooldownSeconds":55,"paidOncePerApplication":true},
+  "replication": "MagicalBaseDamage is Dedicated-only; existing client category remains mixed damage.",
+  "source": "Existing skill 38 database definition; user explicitly requested connecting it without reopening its rules."
+}

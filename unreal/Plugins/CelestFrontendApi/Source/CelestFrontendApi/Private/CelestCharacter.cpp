@@ -260,6 +260,7 @@ void ACelestCharacter::OnJumped_Implementation()
 void ACelestCharacter::EnforceDebuffControls()
 {
     const auto* S=GetPlayerState<ACelestPlayerState>();if(!S)return;
+    if(CastingSkill==99)ConsumeMovementInputVector();
     if(S->IsRooted())
     {
         ConsumeMovementInputVector();GetCharacterMovement()->StopMovementImmediately();

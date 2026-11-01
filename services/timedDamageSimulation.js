@@ -165,7 +165,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if(e.initialCalculatedDamageFraction===undefined){const mod=modifiers(s);amount*=e.damageTypes?.includes('physical')&&!e.damageTypes.includes('magical')?(mod.physicalDamageMultiplier??1):(mod.magicalDamageMultiplier??1);}
  const dealt=damage(s.nr,s.skillName_de,'skill',amount);
  // Healing linked to damage belongs to the damaging action; self as primary recipient is a test convention.
- for(const h of s.effects??[])if(h.type==='heal'&&h.damageSourceEffectKey===e.key&&h.healingFromDamage){heal(s.nr,s.skillName_de,dealt*h.healingFromDamage.primaryTargetFraction);warn('Ätherregen: Anwender als primäres Heilziel angenommen; keine Gruppe simuliert.');}
+ for(const h of s.effects??[])if(h.type==='heal'&&h.damageSourceEffectKey===e.key&&h.healingFromDamage){heal(s.nr,s.skillName_de,dealt*(h.healingFromDamage.totalDamageFraction??h.healingFromDamage.primaryTargetFraction??0));warn('Ätherregen: Heilung für den Anwender aus simuliertem Schaden; weitere Gruppenempfänger nicht simuliert.');}
  }
  function finish(s){
  state.lastSkillFinishedAt=state.time;

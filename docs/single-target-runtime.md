@@ -6,6 +6,37 @@ Prüfnachweise stehen im [Abschlussprotokoll](single-target-runtime-completed.md
 
 ## Zuletzt abgeschlossen
 
+- Klingentornado 65: **sechs Einzeltreffer insgesamt**, Radius 5 m, höchstens sechs
+  verschiedene Gegner, maximal drei Treffer je Gegner. Unbesuchte Ziele vor
+  Wiederholungen; sechs Gegner je 1, drei je 2, zwei je 3, einer maximal 3.
+  Dauer = 4 / effektives Angriffstempo, begrenzt auf 1–4 s; Kosten/CD einmalig.
+- Wirbelnde Klinge 126: Variante B, einmaliger Schaden an allen Gegnern in Radius
+  4 m, keine Vorwärtsbewegung und keine fünf Treffer. Mana-Kurven beider Skills
+  bewusst unverändert. Details: [Nahkampfflächen](physical-melee-areas.md).
+
+- Felszähne 255: ein Initialtreffer je Gegner im Rechteck direkt vor dem Anwender,
+  4 m breit und ungefähr 5 m lang, in Blickrichtung. Drei/vier sichtbare Zähne sind
+  nur Darstellung, keine zusätzlichen Treffer. Keine weitere Flächenentscheidung offen.
+- Tödlicher Tanz 113: gespeicherte 3–8 Einzelhitfolge, neue Zielsuche je Sprung im
+  Radius 3,5 m um die aktuelle Figur, unbesuchte erreichbare Ziele vor Wiederholungen.
+  Gegen ein einzelnes Ziel alle Treffer und Ende gegenüber der Startseite, auch
+  gegen Bosse. Kosten/CD einmalig; Kapsel-/Bodenprüfung, Tod, Kontrolle, Lebenwechsel
+  und Abbruch berücksichtigt. Vorläufige 0,3 s sind nominales Tempo, keine finale
+  Animationsdauer; sichere Umwege und Serverframes können die Folge verlängern.
+
+- Ergänzende Nahkampfflächen: Erdbrecher 39 (Durchmesser 5 m, fünf nächste Gegner,
+  etwa 1 m Rückstoß, keine Bossverschiebung), Beben 15 (Durchmesser 3 m, bestehende
+  Verlangsamung), Schmetterschlag 96 (drei Stränge 4 m × 0,5 m bei 0° und ±25°,
+  drei Gegner je Strang, ein voller Treffer je berührtem Strang). Gemeinsame
+  Rückstoßausführung prüft Kollision/Boden und sperrt Bosse grundsätzlich.
+
+- Erste physische Nahkampfflächen: Abräumer 3 (Trapez 2,5 m, Breite 1 → 1,5 m,
+  drei nächste Ziele), Energieentladung 35 (Radius 5 m, einmalige Lebenskosten),
+  Rotier Schlag 87 (Radius 2 m, alle Ziele) und Schockwelle der Regeneration 98
+  (Durchmesser 5 m = Radius 2,5 m, bestehende Heilung aus tatsächlichem Schaden).
+  Gemeinsame Ausführung erfasst bei Einschlag und nutzt die Einzelzielberechnungen
+  je Empfänger. Details und übrige echte Geometrielücken: [Nahkampfflächen](physical-melee-areas.md).
+
 - Gebundener Schuss 53: erster Schuss, Vorwärtsrolle zwei Meter nach rechts aus
   Sicht der Figur, zweiter Schuss auf dasselbe Ziel. Jeder Pfeil trägt die Hälfte
   des Gesamtschadens einschließlich Charakterangriff. Nur beide erfolgreichen,
@@ -71,4 +102,4 @@ Für Kriegerischer Ansturm sind Schildsturm als Bewegungsreferenz, ein Meter
 Rückstoß und keine Bossverschiebung bestätigt und in der Datenbank gespeichert.
 Seine native Ausführung folgt im späteren Bewegungsdurchgang.
 Kettenschuss 63 bleibt ausdrücklich zurückgestellt.
-Gruppen, Begleiter, Flächen/Mehrfachtreffer und Wut/Seelen bleiben eigene Pakete.
+Gruppen, Begleiter, weitere Flächen-/Mehrfachmechaniken und Wut/Seelen bleiben eigene Pakete.

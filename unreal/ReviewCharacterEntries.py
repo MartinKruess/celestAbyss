@@ -1,0 +1,87 @@
+"""Opt-in local smoke test: normal login and character entry with a fresh PIE session per character."""
+import json
+import os
+import time
+from pathlib import Path
+import unreal
+
+root = Path(__file__).resolve().parent
+
+characters = json.loads(Path(os.environ['CELEST_ENTRY_CHARACTERS']).read_text(encoding='utf-8-sig'))
+report = Path(os.environ['CELEST_ENTRY_REPORT'])
+results = []
+state = {'phase': 'login', 'index': 0, 'deadline': time.monotonic() + 90}
+
+def persist():
+    report.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+
+def finish(error=None):
+    if error:
+        results.append({'name': characters[state['index']]['name'], 'success': False, 'error': error})
+        unreal.log_error('[CelestEntrySmoke] ' + error)
+    persist()
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_end_play()
+    state.update(phase='quit', deadline=time.monotonic() + 3)
+
+def tick(delta):
+    now = time.monotonic()
+    if state['phase'] == 'quit':
+        if now >= state['deadline']:
+            unreal.unregister_slate_post_tick_callback(unreal._celest_entry_smoke_tick)
+            unreal.SystemLibrary.quit_editor()
+        return
+    if now > state['deadline']:
+        finish('Normal character entry or save timed out')
+        return
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+    if state['phase'] == 'closing' and world is None and now >= state['restart_at']:
+        state['index'] += 1
+        if state['index'] >= len(characters):
+            finish()
+            return
+        state.update(phase='login', deadline=now + 60)
+        unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_begin_play()
+        return
+    if world is None:
+        return
+    pc = unreal.GameplayStatics.get_player_controller(world, 0)
+    flow = unreal.CelestFrontendFlowSubsystem.get_frontend_flow(world)
+    if pc is None or flow is None:
+        return
+    phase = state['phase']
+    if phase == 'login':
+        account = json.loads(Path(os.environ['CELEST_DEV_ACCOUNT_FILE']).read_text(encoding='utf-8-sig'))
+        action = unreal.get_default_object(unreal.CelestFrontendApiAsyncAction).call_method('Login', args=(world, account['username'], account['password']))
+        account.clear()
+        unreal._celest_entry_smoke_login = action
+        state.update(phase='roster', deadline=now + 60)
+        action.call_method('Activate')
+        return
+    if phase in ('roster', 'saving') and flow.get_step() == unreal.CelestFrontendStep.CHARACTERS and not flow.is_busy():
+        if phase == 'saving':
+            state['index'] += 1
+        if state['index'] >= len(characters):
+            finish()
+            return
+        wanted = characters[state['index']]
+        chosen = next((c for c in flow.get_characters() if c.character_name == wanted['name']), None)
+        if chosen is None:
+            finish('Requested existing character missing')
+            return
+        flow.select_character(chosen.character_id)
+        flow.enter_selected_character()
+        state.update(phase='connecting', deadline=now + 60)
+    elif phase == 'connecting' and flow.get_step() == unreal.CelestFrontendStep.PLAYING:
+        wanted = characters[state['index']]
+        results.append(dict(wanted, success=True, readiness='Playing: character, vitals, stats and complete skill catalogue received'))
+        persist()
+        unreal.log('[CelestEntrySmoke] Ready: ' + wanted['name'] + ' / ' + wanted['classKey'])
+        state.update(phase='hold', hold_until=now + 2, deadline=now + 60)
+    elif phase == 'hold' and now >= state['hold_until']:
+        unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_end_play()
+        state.update(phase='closing', restart_at=now + 3, deadline=now + 60)
+
+unreal._celest_entry_smoke_tick = unreal.register_slate_post_tick_callback(tick)
+
+if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world() is None:
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_begin_play()
