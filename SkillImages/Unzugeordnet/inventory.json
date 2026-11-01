@@ -1174,19 +1174,18 @@
       ],
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "0656d3fcd4ee609353332e83abe48d282458d2f0909c16495bc3106269734eb5",
-      "status": "unassigned",
-      "skillNumber": null,
+      "status": "selected",
+      "skillNumber": 237,
       "reviewNumber": 37,
-      "reviewDecision": "unassigned",
+      "reviewDecision": "selected",
       "reviewNote": "Retain as potential Morak summoning reference; not final assignment",
       "originalCandidateFile": "set2__04.png",
       "folder": "Unzugeordnet",
-      "classification": "unassigned",
-      "assignmentReason": "Vom Nutzer unbedingt als Morrak-Referenz behalten. Morrak-Beschwörung nicht als eigener Katalogskill erfasst; 237 ist eine Passive und wird nicht automatisch belegt.",
-      "candidateSkillNumbers": [
-        237
-      ],
-      "styleAssessment": "reference"
+      "classification": "selected",
+      "assignmentReason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "reference",
+      "skillName": "Morrak´s Meister"
     },
     {
       "file": "094-schildstoss__bild-038.png",
@@ -1575,14 +1574,14 @@
       ],
       "method": "Exact panel crop; centred black padding; no resampling",
       "sha256": "a13324fee40409e63d338098c17fb43e0207a165cb3fe3153a5cda2167f5749e",
-      "status": "unassigned",
+      "status": "selected",
       "skillNumber": 120,
       "reviewNumber": 49,
       "originalCandidateFile": "set4__04.png",
       "folder": "Unzugeordnet",
-      "classification": "provisional",
-      "reviewDecision": "provisional",
-      "assignmentReason": "User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast.",
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "assignmentReason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
       "candidateSkillNumbers": [],
       "styleAssessment": "review-or-rework",
       "skillName": "Reaper"
@@ -4122,12 +4121,10 @@
       "status": "unassigned",
       "skillNumber": null,
       "originalCandidateFile": "Höllenbestie und dunkler Magier bei Blutmond__01.png",
-      "classification": "unassigned",
-      "reviewDecision": "unassigned",
+      "classification": "reserve",
+      "reviewDecision": "reserve",
       "assignmentReason": "User identified Morrak. Catalogue 237 is Morraks Meister, a passive improvement; the separate quest-bound base summon has no catalogue entry. Preserve new summoning reference without assigning it as the passive or inventing a new skill.",
-      "candidateSkillNumbers": [
-        237
-      ],
+      "candidateSkillNumbers": [],
       "styleAssessment": "reference"
     },
     {

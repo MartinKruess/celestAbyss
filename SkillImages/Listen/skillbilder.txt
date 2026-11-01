@@ -1,23 +1,23 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T12:58:20.782621+00:00
+Prüfung: 2026-11-01T13:11:08.093031+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 256 unterschiedliche Skills.
 Asset-Dateien insgesamt im Ordner: 185.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 123.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 62.
-Ohne eigenes Bild in diesem Ordner: 133.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 125.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 60.
+Ohne eigenes Bild in diesem Ordner: 131.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
-Passive | 70 | 28 | 42
+Passive | 70 | 30 | 40
 Aktive inklusive Heals und Bewegung | 130 | 73 | 57
 Buffs | 15 | 12 | 3
 Selbstbuffs | 41 | 10 | 31
 
-PASSIVE – NICHT IM ASSIGNED-ORDNER: 42
+PASSIVE – NICHT IM ASSIGNED-ORDNER: 40
 
 002 | Überleben | Klasse zugeordnet
 004 | Abschöpfen | Klasse zugeordnet
@@ -35,7 +35,6 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 42
 084 | Lähmung | Klasse zugeordnet
 116 | Unerschöpfliche Hoffnung | Klasse zugeordnet
 119 | Verbessertes Nachladen | Klasse zugeordnet
-120 | Reaper | Klasse zugeordnet
 122 | Voll Durchziehen | Klasse zugeordnet
 123 | Wiederaufladung | Klasse zugeordnet
 129 | Ewige Verderbnis | keine Klassenzuordnung
@@ -52,7 +51,6 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 42
 209 | Verloren in der Dunkelheit | Klasse zugeordnet
 214 | Ausbrennen | Klasse zugeordnet
 222 | Vergessener Zauber | Klasse zugeordnet
-237 | Morrak´s Meister | Klasse zugeordnet
 243 | Technische Perfektion | Klasse zugeordnet
 246 | Wilde Bindung | Klasse zugeordnet
 247 | Beharrlichkeit | Klasse zugeordnet
@@ -232,6 +230,7 @@ T_Skill_113 | Tödlicher Tanz
 T_Skill_114 | Überlebenswille
 T_Skill_115 | Überschallklinge
 T_Skill_118_Old | Vakuumimpuls | später überarbeiten
+T_Skill_120 | Reaper
 T_Skill_121 | Verstärkter Pfeil
 T_Skill_124 | Wiederherstellung
 T_Skill_125 | Windfesseln
@@ -276,6 +275,7 @@ T_Skill_228 | Geheiligte Barriere
 T_Skill_231 | Luminus
 T_Skill_234_Old | Zorn des Henkers | später überarbeiten
 T_Skill_235 | Meteoritenschauer
+T_Skill_237 | Morrak´s Meister
 T_Skill_238 | Attentäter
 T_Skill_241 | Zahl der Opfer
 T_Skill_244 | Naturgeist
@@ -291,7 +291,6 @@ T_Skill_261 | Dornige Rose
 WEITERE BEHALTENE BILDER IM SELBEN ORDNER – KEINE ZUSÄTZLICHE SKILLABDECKUNG
 T_SkillRef_000_03b10fa648eb_Old | legacy | Zuordnung offen
 T_SkillRef_000_04d9f6bc3c49_V | reserve | Zuordnung offen
-T_SkillRef_000_0656d3fcd4ee_V | unassigned | Zuordnung offen
 T_SkillRef_000_13b570ea83c2_V | unassigned | Zuordnung offen
 T_SkillRef_000_16d65aca8f87_V | reserve | Zuordnung offen
 T_SkillRef_000_18cb1904462f_V | unassigned | Zuordnung offen
@@ -300,7 +299,7 @@ T_SkillRef_000_1ed312f744cb_Old | legacy | Zuordnung offen
 T_SkillRef_000_21b98825015a_Old | legacy | Zuordnung offen
 T_SkillRef_000_26b152ba0f9a_Old | legacy | Zuordnung offen
 T_SkillRef_000_2d2f83e44838_Old | legacy | Zuordnung offen
-T_SkillRef_000_3bef5ef53689_V | unassigned | Zuordnung offen
+T_SkillRef_000_3bef5ef53689_V | reserve | Zuordnung offen
 T_SkillRef_000_3c5072ad7ea0_V | reserve | Zuordnung offen
 T_SkillRef_000_3ce0d2375b86_Old | legacy | Zuordnung offen
 T_SkillRef_000_3f8a664237bc_Old | legacy | Zuordnung offen
@@ -326,7 +325,6 @@ T_SkillRef_000_8cf90635fe3b_Old | legacy | Zuordnung offen
 T_SkillRef_000_8d199dd1290c_Old | legacy | Zuordnung offen
 T_SkillRef_000_9cde5c2a3b0a_V | reserve | Zuordnung offen
 T_SkillRef_000_9fc9ceffae61_V | reserve | Zuordnung offen
-T_SkillRef_120_a13324fee404_V | provisional | Reaper
 T_SkillRef_000_b294fa902215_Old | legacy | Zuordnung offen
 T_SkillRef_000_b3e5dfd9aeb7_V | unassigned | Zuordnung offen
 T_SkillRef_000_b50bacc0513f_V | unassigned | Zuordnung offen

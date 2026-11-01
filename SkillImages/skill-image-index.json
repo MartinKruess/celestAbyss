@@ -1,21 +1,20 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T12:58:20.782621+00:00",
+  "checkedAt": "2026-11-01T13:11:08.093031+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 256,
-    "selectedSkills": 123,
-    "missingSelectedImage": 133,
-    "coveragePercent": 48.05,
-    "skillsWithOnlyReworkReferences": 2,
+    "selectedSkills": 125,
+    "missingSelectedImage": 131,
+    "coveragePercent": 48.83,
+    "skillsWithOnlyReworkReferences": 1,
     "imageCounts": {
-      "selected": 123,
-      "reserve": 21,
-      "unassigned": 14,
-      "rework": 3,
-      "provisional": 1
+      "selected": 125,
+      "reserve": 22,
+      "unassigned": 12,
+      "rework": 3
     },
-    "unrealMappedSkills": 123,
+    "unrealMappedSkills": 125,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -23,8 +22,8 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 28,
-        "missing": 42
+        "selected": 30,
+        "missing": 40
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
@@ -2364,19 +2363,17 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "rework-reference",
-      "selectedImage": null,
-      "draftImages": [
-        {
-          "reviewNumber": 49,
-          "path": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
-          "reason": "User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast."
-        }
-      ],
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 49,
+        "path": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
+        "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister."
+      },
+      "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 121,
@@ -4533,16 +4530,17 @@
         "Ritualist",
         "Bloodmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 37,
+        "path": "SkillImages/Unzugeordnet/set2__04.png",
+        "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister."
+      },
       "draftImages": [],
-      "uncertainCandidateNumbers": [
-        37,
-        128
-      ],
+      "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 238,

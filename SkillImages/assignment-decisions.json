@@ -172,12 +172,11 @@
     },
     {
       "reviewNumber": 37,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        237
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "reference",
-      "reason": "Vom Nutzer unbedingt als Morrak-Referenz behalten. Morrak-Beschwörung nicht als eigener Katalogskill erfasst; 237 ist eine Passive und wird nicht automatisch belegt."
+      "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
+      "skillNumber": 237
     },
     {
       "reviewNumber": 38,
@@ -251,9 +250,10 @@
     },
     {
       "reviewNumber": 49,
-      "category": "provisional",
+      "category": "selected",
       "skillNumber": 120,
-      "reason": "User proposes Reaper. Souls gathered around the character can symbolize the passive soul reservoir. Reaper itself stores souls and does not generate them; retain provisional assignment rather than interpreting this as an active gathering cast."
+      "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
+      "candidateSkillNumbers": []
     },
     {
       "reviewNumber": 50,
@@ -663,12 +663,11 @@
     },
     {
       "reviewNumber": 128,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        237
-      ],
+      "category": "reserve",
+      "candidateSkillNumbers": [],
       "styleAssessment": "reference",
-      "reason": "User identified Morrak. Catalogue 237 is Morraks Meister, a passive improvement; the separate quest-bound base summon has no catalogue entry. Preserve new summoning reference without assigning it as the passive or inventing a new skill."
+      "reason": "Nutzer wählt für Morrak-Meister ausschließlich den violetten Kopf; anderes Bild als Reserve behalten.",
+      "skillNumber": null
     },
     {
       "reviewNumber": 129,

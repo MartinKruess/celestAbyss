@@ -613,6 +613,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_118_Old.T_Skill_118_Old"
     },
     {
+      "number": 120,
+      "name": "Reaper",
+      "reviewNumber": 49,
+      "source": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
+      "sha256": "a13324fee40409e63d338098c17fb43e0207a165cb3fe3153a5cda2167f5749e",
+      "assetName": "T_Skill_120",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_120.T_Skill_120"
+    },
+    {
       "number": 121,
       "name": "Verstärkter Pfeil",
       "reviewNumber": 77,
@@ -1009,6 +1018,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_235.T_Skill_235"
     },
     {
+      "number": 237,
+      "name": "Morrak´s Meister",
+      "reviewNumber": 37,
+      "source": "SkillImages/Unzugeordnet/set2__04.png",
+      "sha256": "0656d3fcd4ee609353332e83abe48d282458d2f0909c16495bc3106269734eb5",
+      "assetName": "T_Skill_237",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_237.T_Skill_237"
+    },
+    {
       "number": 238,
       "name": "Attentäter",
       "reviewNumber": 151,
@@ -1128,15 +1146,6 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_04d9f6bc3c49_V.T_SkillRef_000_04d9f6bc3c49_V"
     },
     {
-      "source": "SkillImages/Unzugeordnet/set2__04.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 37,
-      "sha256": "0656d3fcd4ee609353332e83abe48d282458d2f0909c16495bc3106269734eb5",
-      "assetName": "T_SkillRef_000_0656d3fcd4ee_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_0656d3fcd4ee_V.T_SkillRef_000_0656d3fcd4ee_V"
-    },
-    {
       "source": "SkillImages/Unzugeordnet/set6__06.png",
       "number": 0,
       "category": "unassigned",
@@ -1211,7 +1220,7 @@
     {
       "source": "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png",
       "number": 0,
-      "category": "unassigned",
+      "category": "reserve",
       "reviewNumber": 128,
       "sha256": "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a",
       "assetName": "T_SkillRef_000_3bef5ef53689_V",
@@ -1441,15 +1450,6 @@
       "sha256": "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370",
       "assetName": "T_SkillRef_000_9fc9ceffae61_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_9fc9ceffae61_V.T_SkillRef_000_9fc9ceffae61_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/120-reaper__bild-049.png",
-      "number": 120,
-      "category": "provisional",
-      "reviewNumber": 49,
-      "sha256": "a13324fee40409e63d338098c17fb43e0207a165cb3fe3153a5cda2167f5749e",
-      "assetName": "T_SkillRef_120_a13324fee404_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_120_a13324fee404_V.T_SkillRef_120_a13324fee404_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet08/schildangriffstraining-093.png",

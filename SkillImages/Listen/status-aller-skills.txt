@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 123
+Installierte Bilder: 125
 Importe offen: 0
-Offene Skills ohne Bilder: 133
+Offene Skills ohne Bilder: 131
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -127,7 +127,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 117 | Urteil des Himmels | Aktive | Offene Skills ohne Bilder | zugeordnet
 118 | Vakuumimpuls | Aktive | Installierte Bilder | zugeordnet
 119 | Verbessertes Nachladen | Passive | Offene Skills ohne Bilder | zugeordnet
-120 | Reaper | Passive | Offene Skills ohne Bilder | zugeordnet
+120 | Reaper | Passive | Installierte Bilder | zugeordnet
 121 | Verstärkter Pfeil | Aktive | Installierte Bilder | zugeordnet
 122 | Voll Durchziehen | Passive | Offene Skills ohne Bilder | zugeordnet
 123 | Wiederaufladung | Passive | Offene Skills ohne Bilder | zugeordnet
@@ -237,7 +237,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 234 | Zorn des Henkers | Aktive | Installierte Bilder | zugeordnet
 235 | Meteoritenschauer | Aktive | Installierte Bilder | zugeordnet
 236 | Teufelspakt | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet
-237 | Morrak´s Meister | Passive | Offene Skills ohne Bilder | zugeordnet
+237 | Morrak´s Meister | Passive | Installierte Bilder | zugeordnet
 238 | Attentäter | Selbstbuffs | Installierte Bilder | zugeordnet
 239 | Frostschauer | Aktive | Offene Skills ohne Bilder | zugeordnet
 240 | Permafrost | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet

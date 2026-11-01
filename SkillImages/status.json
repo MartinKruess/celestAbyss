@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 123,
-    "open": 133
+    "installed": 125,
+    "open": 131
   },
   "skills": [
     {
@@ -1732,12 +1732,12 @@
       "name": "Reaper",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "existing-confirmed-by-user",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
         [
-          "Vorlage / Alternative",
+          "Ausgewählt",
           "SkillImages/Unzugeordnet/120-reaper__bild-049.png"
         ]
       ],
@@ -3182,17 +3182,13 @@
       "name": "Morrak´s Meister",
       "category": "Passive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "existing-confirmed-by-user",
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
       "previews": [
         [
-          "Kandidat 37",
+          "Ausgewählt",
           "SkillImages/Unzugeordnet/set2__04.png"
-        ],
-        [
-          "Kandidat 128",
-          "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png"
         ]
       ],
       "selectionNote": ""
