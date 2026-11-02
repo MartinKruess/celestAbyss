@@ -67,11 +67,13 @@ namespace
             if(!Stowed)
             {
                 const bool Reviewed=Character->BowPresentation>=2;
-                const FQuat Rotation=Character->BowPresentation==3?CelestBowPose::FightRotation():Character->BowPresentation==2?CelestBowPose::PrepareRotation():FQuat(FVector::ForwardVector,PI);
+                const FQuat Rotation=Character->BowPresentation>=3?CelestBowPose::FightRotation():Character->BowPresentation==2?CelestBowPose::PrepareRotation():FQuat(FVector::ForwardVector,PI);
                 Bow->SetActorRelativeTransform(FTransform(Rotation,Reviewed?CelestBowPose::Palm():FVector(7,-3,0)));
             }
             const float Draw=Character->BowPresentation==3?CelestBowPose::FightDraw:Character->BowPresentation==2?CelestBowPose::PrepareDraw:0.f;
-            if(!FMath::IsNearlyEqual(Bow->DrawAmount,Draw))Bow->SetDrawAmount(Draw);
+            const float DrawNow=FMath::FInterpTo(Bow->DrawAmount,Draw,Character->GetWorld()->GetDeltaSeconds(),Character->BowPresentation==4?45.f:24.f);
+            if(!FMath::IsNearlyEqual(Bow->DrawAmount,DrawNow))Bow->SetDrawAmount(DrawNow);
+            if(Character->BowPresentation==4)for(auto* Component:Bow->GetComponents())if(auto* Part=Cast<UStaticMeshComponent>(Component))if(Part->GetFName()==TEXT("NockedArrowShaft")||Part->GetFName()==TEXT("NockedArrowTip"))Part->SetVisibility(false);
             Bow->SetActorHiddenInGame(!Mesh->IsVisible());
         }
     }
@@ -189,6 +191,10 @@ void ACelestCharacter::BeginSkillAction(double Duration)
 {
     if(!HasAuthority()||!FMath::IsFinite(Duration)||Duration<0)return;
     CancelMagicWindup();AutoAttack.SkillStarted(GetWorld()->GetTimeSeconds(),Duration);
+    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&CelestArrow::IsClass(S->Character.ClassKey)&&(CelestArrow::IsSkill(CastingSkill)||CastingSkill==53||CastingRank.bPhysicalProjectile)){
+        // A new shot owns the pose immediately, even during the previous shot's recovery.
+        BowShotUntil=0;BowPresentation=3;ForceNetUpdate();
+    }
 }
 bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
 {
@@ -281,7 +287,8 @@ void ACelestCharacter::Tick(float Seconds)
             if(BowObservedHealth>=0&&State->Health.Current<BowObservedHealth)BowReadyUntil=Now+5.;
             const bool Busy=AutoAttack.bEnabled||CastingSkill!=0||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
             if(Busy)BowReadyUntil=Now+5.;
-            Next=Now<BowShotUntil?3:Busy?2:(bBowTargetSelected||Now<BowReadyUntil)?1:0;
+            const bool Aiming=CastingSkill!=0&&(CelestArrow::IsSkill(CastingSkill)||CastingSkill==53||CastingRank.bPhysicalProjectile);
+            Next=Aiming?3:Now<BowShotUntil?(BowPresentation==4?4:3):Busy?2:(bBowTargetSelected||Now<BowReadyUntil)?1:0;
         }
         BowObservedHealth=State->Health.Current;
         if(BowPresentation!=Next){BowPresentation=Next;ForceNetUpdate();}

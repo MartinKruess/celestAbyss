@@ -49,7 +49,7 @@ void ACelestBoundTether::Tick(float Seconds)
  const double Sag=bActive?FMath::Clamp((150-FVector::Dist(A,B))*.15,0.,15.):3.;
  FVector Previous=A;
  for(int32 I=1;I<=12;++I){const double T=I/12.;const FVector Next=FMath::Lerp(A,B,T)-FVector(0,0,4*T*(1-T)*Sag);const FVector D=Next-Previous;
-  Rope->AddInstance(FTransform(FQuat::FindBetweenNormals(FVector::UpVector,D.GetSafeNormal()),(Previous+Next)*.5,FVector(.008,.008,D.Size()/100.)),true);Previous=Next;}
+  Rope->AddInstance(FTransform(FQuat::FindBetweenNormals(FVector::UpVector,D.GetSafeNormal()),(Previous+Next)*.5,FVector(.015,.015,D.Size()/100.)),true);Previous=Next;}
 }
 void ACelestBoundTether::EndPlay(const EEndPlayReason::Type Reason)
 {

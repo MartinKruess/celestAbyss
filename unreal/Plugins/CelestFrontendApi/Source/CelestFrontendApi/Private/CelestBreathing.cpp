@@ -170,7 +170,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                 if(!(Body||Name.StartsWith(TEXT("upperarm_"))||Name.StartsWith(TEXT("lowerarm_"))||Name.StartsWith(TEXT("hand_"))||Name.StartsWith(TEXT("clavicle_"))||Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"))))continue;
                 const FQuat Target=FQuat::Slerp(Output.Pose[Index].GetRotation(),Bow.Pose[Index].GetRotation(),BowWeight*(Body?BowBodyWeight:1.f)).GetNormalized();
                 if(BowRotations[I]==FQuat::Identity)BowRotations[I]=Output.Pose[Index].GetRotation();
-                BowRotations[I]=FQuat::Slerp(BowRotations[I],Target,1.-FMath::Exp(-12.*BowDelta)).GetNormalized();
+                BowRotations[I]=FQuat::Slerp(BowRotations[I],Target,1.-FMath::Exp(-(BowState==3?32.:12.)*BowDelta)).GetNormalized();
                 Output.Pose[Index].SetRotation(BowRotations[I]);
                 Output.Pose[Index].SetTranslation(FMath::Lerp(Output.Pose[Index].GetTranslation(),Bow.Pose[Index].GetTranslation(),BowWeight*(Body?BowBodyWeight:1.f)));
             }

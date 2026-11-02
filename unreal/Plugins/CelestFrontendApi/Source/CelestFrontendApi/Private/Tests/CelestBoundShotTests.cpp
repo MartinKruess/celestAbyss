@@ -29,7 +29,7 @@ bool FCelestBoundShotTest::RunTest(const FString&)
  if(!Found)return false;for(auto& D:A.Skills)if(D.Number==53){D.LearnedLevel=10;A.State.LearnedSkills.Add({53,10});}
  auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
  auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);Floor->InitBoxExtent({6000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
- auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);const double Z=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.15;C->SetActorLocation({3000,0,Z});auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);const double Z=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.15;C->SetActorLocation({3000,0,Z});auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetAsLocalPlayerController();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  auto* T=W->SpawnActor<ACelestCreature>(FVector(3600,0,Z),FRotator::ZeroRotator);T->InitializeCreature(100,1e6,0,0);
  FCelestToolbarSkill B;B.Bar=1;B.Index=0;B.Number=53;S->Progress.ToolbarSkills={B};S->Mana.Current=S->Mana.Maximum;
  auto Near=[&](const TCHAR* L,double X,double Y){TestTrue(L,FMath::IsNearlyEqual(X,Y,.01));};const double Mana=S->Mana.Current;
@@ -43,10 +43,11 @@ bool FCelestBoundShotTest::RunTest(const FString&)
  Near(TEXT("Anchor one metre toward caster"),Link->Anchor.X,3500);
  for(auto* Arrow:Arrows){Arrow->HitEffects.bGuaranteedHit=true;Arrow->Tick(1.f);}
  Link->Tick(.01f);TestTrue(TEXT("Both real impacts activate tether"),Link->bActive);TestTrue(TEXT("Body arrow damages target"),T->Health<1e6);
- Near(TEXT("Small slows by forty percent"),T->GetMovementMultiplier(),.6);T->TetherSize=ECelestTetherSize::Medium;Near(TEXT("Medium slows by twenty percent"),T->GetMovementMultiplier(),.8);
+ Near(TEXT("Small slows by sixty percent"),T->GetMovementMultiplier(),.4);T->TetherSize=ECelestTetherSize::Medium;Near(TEXT("Medium slows by thirty percent"),T->GetMovementMultiplier(),.7);
  T->bBoss=true;Near(TEXT("Boss never slowed"),T->GetMovementMultiplier(),1);T->bBoss=false;
  T->TetherSize=ECelestTetherSize::Large;Near(TEXT("Large never slowed"),T->GetMovementMultiplier(),1);T->TetherSize=ECelestTetherSize::Small;
- T->SetActorLocation(Link->Anchor+FVector(151,0,100));Near(TEXT("Outside radius immediately unblocked"),T->GetMovementMultiplier(),1);Link->Tick(.01f);TestTrue(TEXT("Leaving radius breaks tether permanently"),Link->IsActorBeingDestroyed());
+ T->SetActorLocation(Link->Anchor+FVector(299,0,100));Near(TEXT("Target remains slowed just inside three metres"),T->GetMovementMultiplier(),.4);
+ T->SetActorLocation(Link->Anchor+FVector(301,0,100));Near(TEXT("Outside radius immediately unblocked"),T->GetMovementMultiplier(),1);Link->Tick(.01f);TestTrue(TEXT("Leaving radius breaks tether permanently"),Link->IsActorBeingDestroyed());
  TestTrue(TEXT("Body arrow removed with rope"),Arrows[0]->IsActorBeingDestroyed());TestTrue(TEXT("Ground arrow removed with rope"),Arrows[1]->IsActorBeingDestroyed());
  auto* Timeout=W->SpawnActor<ACelestBoundTether>();Timeout->Target=T;Timeout->Source=S;Timeout->SourceLife=S->CombatLifeId;Timeout->Anchor=T->GetActorLocation();Timeout->bActive=true;Timeout->Until=W->TimeSeconds+3;T->BoundTethers.Add(Timeout);
  Near(TEXT("Stationary target initially slowed"),T->GetMovementMultiplier(),.6);W->TimeSeconds+=3;Near(TEXT("Stationary target released at three seconds"),T->GetMovementMultiplier(),1);

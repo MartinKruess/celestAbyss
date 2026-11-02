@@ -1,5 +1,7 @@
 #include "CelestArrowSkillVisual.h"
 #include "CelestArrowProjectile.h"
+#include "CelestPrototypeBow.h"
+#include "Components/SceneComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -207,7 +209,12 @@ void ACelestArrowSkillVisual::AdvanceVisual(float Seconds)
         FVector Tip=Source->GetActorLocation();Forward=Source->GetActorForwardVector();
         if(bCharging)
         {
-            ReleaseNormal=Forward;ReleaseOrigin=Tip+FVector(0,0,25)+Forward*45.;Tip=ReleaseOrigin+Forward*18.;
+            // Follow the actual nocked arrow rather than an independent point in front of the caster.
+            TArray<AActor*> Attached;Source->GetAttachedActors(Attached);ACelestPrototypeBow* Bow=nullptr;
+            for(auto* Actor:Attached)if(Actor->ActorHasTag(TEXT("HunterTestBow")))Bow=Cast<ACelestPrototypeBow>(Actor);
+            SetActorHiddenInGame(!Bow||Bow->DrawAmount<=.01f);
+            if(!Bow||Bow->DrawAmount<=.01f)return;
+            Forward=Bow->GetActorForwardVector();ReleaseNormal=Forward;ReleaseOrigin=Bow->ArrowRest->GetComponentLocation();Tip=ReleaseOrigin+Forward*(22.f*Bow->HeightCm/160.f);
         }
         if(!bPrevious){Previous=Tip;bPrevious=true;}
         Flight(Tip);Emission+=Dt;

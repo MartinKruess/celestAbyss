@@ -59,8 +59,18 @@ bool FCelestArrowTest::RunTest(const FString&)
         const auto Skill=State->Skills[0];const auto Rank=Skill.ProjectileRanks[Skill.LearnedLevel-1];
         const double Mana=State->Mana.Current,HP=State->Health.Current,Before=Target->Health;
         TSet<ACelestArrowProjectile*> Previous;for(TActorIterator<ACelestArrowProjectile> It(World);It;++It)Previous.Add(*It);
+        // Reproduce pressing a skill while the previous shot is still lowering the bow.
+        Pawn->BowPresentation=4;Pawn->BowShotUntil=World->GetTimeSeconds()+.25;
         Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
-        if(Rank.CastSeconds>0){TestEqual(TEXT("Arrow cast start does not pay"),State->Mana.Current,Mana);Pawn->CompleteSkillCast();}
+        if(Rank.CastSeconds>0){
+            TestEqual(TEXT("Arrow cast start does not pay"),State->Mana.Current,Mana);
+            TestEqual(TEXT("Casting owns the drawn pose before release"),Pawn->BowPresentation,uint8(3));
+            if(Skill.Number==51)TestTrue(TEXT("Fire arrow has a visible preparation interval"),Rank.CastSeconds>=.25);
+            int32 DuringCast=0;for(TActorIterator<ACelestArrowProjectile> It(World);It;++It)if(!Previous.Contains(*It)&&!It->IsActorBeingDestroyed())++DuringCast;
+            TestEqual(TEXT("No arrow leaves before cast completion"),DuringCast,0);
+            Pawn->CompleteSkillCast();
+            TestEqual(TEXT("Release uses recovery, not a late drawing pose"),Pawn->BowPresentation,uint8(4));
+        }
         for(int32 Wave=1;Wave<Rank.ArrowWaves.Num();++Wave)Pawn->ReleaseArrowWave();
         int32 Expected=0;for(int32 Count:Rank.ArrowWaves)Expected+=Count;
         TArray<ACelestArrowProjectile*> Shots;for(TActorIterator<ACelestArrowProjectile> It(World);It;++It)if(!Previous.Contains(*It)&&!It->IsActorBeingDestroyed())Shots.Add(*It);

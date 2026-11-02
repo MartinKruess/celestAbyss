@@ -26,7 +26,7 @@ void ACelestCharacter::ServerSetBowReady_Implementation(bool Selected)
 void ACelestCharacter::MulticastArrowCharge_Implementation(uint8 Style,bool bStart)
 {
     if(GetNetMode()==NM_DedicatedServer)return;
-    if(IsValid(ArrowChargeVisual)){ArrowChargeVisual->StopFlight();ArrowChargeVisual=nullptr;}
+    if(IsValid(ArrowChargeVisual)){ArrowChargeVisual->Destroy();ArrowChargeVisual=nullptr;}
     if(bStart&&Style>=1&&Style<=3)
     {
         ArrowChargeVisual=GetWorld()->SpawnActor<ACelestArrowSkillVisual>();
@@ -41,7 +41,7 @@ ACelestArrowProjectile* ACelestCharacter::SpawnArrow(ACelestCreature* Target,dou
     FActorSpawnParameters P;P.Owner=this;P.Instigator=this;P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     auto* Arrow=GetWorld()->SpawnActor<ACelestArrowProjectile>(Origin,(Target->GetActorLocation()-Origin).Rotation(),P);
     if(Arrow){ArrowShotSequence=(ArrowShotSequence+1)%1000000;Arrow->Launch(Target,Damage,ArrowShotSequence,bFire,Style);
-        BowShotUntil=GetWorld()->GetTimeSeconds()+.25;BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;BowPresentation=3;ForceNetUpdate();}
+        BowShotUntil=GetWorld()->GetTimeSeconds()+.25;BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;BowPresentation=(CastingSkill!=0||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))?4:3;ForceNetUpdate();}
     return Arrow;
 }
 bool ACelestCharacter::TryArrowAutoAttack(ACelestCreature* Target,bool bSilent)

@@ -3,6 +3,8 @@
 #include "CelestArrowSkillVisual.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCreature.h"
+#include "CelestPrototypeBow.h"
+#include "Components/SceneComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/World.h"
 
@@ -46,11 +48,13 @@ bool FCelestArrowVisualTest::RunTest(const FString&)
     }
     Arrow->Advance(.12);Arrow->SkillVisual->AdvanceVisual(.05f);
     TestTrue(TEXT("Arrow reaches full length after clearing the release point"),FMath::IsNearlyEqual(Arrow->Mesh->GetRelativeScale3D().X,1.));
+    auto* HeldBow=W->SpawnActor<ACelestPrototypeBow>();HeldBow->Tags.Add(TEXT("HunterTestBow"));HeldBow->AttachToActor(Target,FAttachmentTransformRules::KeepRelativeTransform);HeldBow->SetActorRelativeLocation(FVector(45,0,18));HeldBow->SetDrawAmount(1.f);
     auto* Charge=W->SpawnActor<ACelestArrowSkillVisual>();Charge->FollowCast(Target,3);Charge->AdvanceVisual(.05f);
+    TestTrue(TEXT("Charge emits on the actual nocked arrow"),Charge->CoreTransforms.Num()>5);
     for(const auto& T:Charge->CoreTransforms)if(T.GetScale3D().Z>0)
     {
-        const double X=T.GetLocation().X-Target->GetActorLocation().X;
-        TestTrue(TEXT("Compressed cast spirals stay in front of the caster"),X>=47.-.01&&X<70.);
+        const double X=T.GetLocation().X-HeldBow->ArrowRest->GetComponentLocation().X;
+        TestTrue(TEXT("Compressed cast spirals stay on the nocked arrow"),X>=0&&X<30.);
     }
     Charge->StopFlight();
     auto* Shock=W->SpawnActor<ACelestArrowSkillVisual>();Shock->BurstAtSurface(FVector(450,0,150),FVector(-1,0,0),Surface,2);
