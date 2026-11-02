@@ -161,6 +161,7 @@ private:
     friend class FCelestTargetingTest;
     friend class FCelestShieldSkillsTest;
     friend class FCelestMeleeAutoAttackTest;
+    friend class FCelestCrossbowAutoAttackTest;
 #endif
     void StartBreakthrough(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank);
     void ReleaseBreakthrough();
@@ -214,6 +215,8 @@ private:
     TWeakObjectPtr<class ACelestCreature> ArrowWaveTarget;
     int32 ArrowWaveIndex=0,ArrowShotSequence=0;
     double ArrowWaveDamage=0;
+    int32 ExplosiveShotsRemaining=0;
+    double ExplosiveShotDamage=0,ExplosiveShotDelay=0;
     FCelestArrowEffects ArrowWaveEffects;
     uint64 ArrowWavePassiveActionId=0,MeleePassiveActionId=0;
     int32 ArrowWaveSkillNumber=0,ArrowDistributionCursor=0;

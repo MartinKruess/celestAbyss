@@ -1,3 +1,4 @@
+#include "TimerManager.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
@@ -110,6 +111,21 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
         if(!bTriggeredArrow){Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;}
         Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
         bBoundTargetHit=Applied>0;
+        if(Applied>0&&ExplosionDamage>0&&ExplosionDelay>0)
+        {
+            const TWeakObjectPtr<ACelestCreature> Victim=Creature;
+            const double ExtraDamage=ExplosionDamage;
+            FTimerHandle ExplosionTimer;
+            GetWorldTimerManager().SetTimer(ExplosionTimer,FTimerDelegate::CreateWeakLambda(this,[this,Victim,ExtraDamage]()
+            {
+                if(!Victim.IsValid()||Victim->bDead)return;
+                auto Explosion=CelestCombat::HitEvent({ExtraDamage,0},AttackerLevelSnapshot);
+                Explosion.SkillNumber=47;
+                Explosion.HitEffects.bGuaranteedHit=true; // The triggering arrow already landed.
+                const double AppliedExplosion=Victim->TakeDamage(float(ExtraDamage),Explosion,GetInstigatorController(),this);
+                UE_LOG(LogTemp,Display,TEXT("[CelestExplosiveArrow] delayed damage=%.3f"),AppliedExplosion);
+            }),ExplosionDelay,false);
+        }
         if(Applied>0)if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
     }
     if(bVanishOnHit)Destroy();

@@ -8,6 +8,9 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerState.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBreathingEnvelopeTest,"Celest.Animation.Breathing.Profiles",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestBreathingEnvelopeTest::RunTest(const FString&)
@@ -91,5 +94,39 @@ bool FCelestBreathingRigTest::RunTest(const FString&)
     }
     World->DestroyWorld(false);
     return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestWeaponLocomotionTest,"Celest.Animation.WeaponLocomotion",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestWeaponLocomotionTest::RunTest(const FString&)
+{
+ auto* Mesh=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"));
+ auto* Walk=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd"));
+ auto* Layer=LoadClass<UAnimInstance>(nullptr,TEXT("/Game/Combat/Animations/ABP_CelestBreathing.ABP_CelestBreathing_C"));
+ if(!TestNotNull(TEXT("Mannequin"),Mesh)||!TestNotNull(TEXT("Original walking clip"),Walk)||!TestNotNull(TEXT("Weapon layer"),Layer))return false;
+ const auto IVS=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(false).CreateNavigation(false).CreateAISystem(false).ShouldSimulatePhysics(false);
+ auto* W=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,nullptr,true,ERHIFeatureLevel::Num,&IVS);
+ auto* C=W->SpawnActor<ACelestCharacter>();auto* S=W->SpawnActor<ACelestPlayerState>();C->SetPlayerState(S);S->bCharacterLoaded=true;
+ auto* Component=C->GetMesh();Component->SetSkeletalMeshAsset(Mesh);Component->SetAnimationMode(EAnimationMode::AnimationSingleNode);Component->SetOverridePostProcessAnimBP(Layer,false);Component->PlayAnimation(Walk,true);
+ for(const TCHAR* Key:{TEXT("hunter"),TEXT("summoner")})for(uint8 State:{uint8(0),uint8(1),uint8(2),uint8(3)})
+ {
+  S->Character.ClassKey=Key;C->BowPresentation=State;
+  // Enter movement from a settled standing weapon pose as well as sampling a complete stride.
+  C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
+  for(int32 I=0;I<20;++I){Component->TickAnimation(1.f/60,false);Component->RefreshBoneTransforms();}
+  C->GetCharacterMovement()->Velocity=FVector(450,0,0);
+  for(int32 Frame=0;Frame<90;++Frame)
+  {
+   Component->SetDisablePostProcessBlueprint(false);Component->TickAnimation(1.f/60,false);Component->RefreshBoneTransforms();
+   TMap<FName,FTransform> Actual;
+   for(const TCHAR* Bone:{TEXT("root"),TEXT("pelvis"),TEXT("thigh_l"),TEXT("thigh_r"),TEXT("calf_l"),TEXT("calf_r"),TEXT("foot_l"),TEXT("foot_r"),TEXT("hand_l"),TEXT("hand_r")})Actual.Add(Bone,Component->GetSocketTransform(Bone,RTS_Component));
+   Component->SetDisablePostProcessBlueprint(true);Component->RefreshBoneTransforms();
+   for(const auto& Pair:Actual)
+   {
+    if(State!=0&&(Pair.Key==TEXT("hand_l")||Pair.Key==TEXT("hand_r")))continue;
+    if(!Pair.Value.Equals(Component->GetSocketTransform(Pair.Key,RTS_Component),.001))
+    {AddError(FString::Printf(TEXT("%s state=%d frame=%d changed locomotion bone %s"),Key,State,Frame,*Pair.Key.ToString()));W->DestroyWorld(false);return false;}
+   }
+  }
+ }
+ W->DestroyWorld(false);return true;
 }
 #endif

@@ -1,0 +1,34 @@
+{
+  "level": "/Game/Combat/Previews/L_CrossbowStatesReview",
+  "rows": [
+    {
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Stowed",
+      "clip": "01 City - on back",
+      "seconds": 7.566666603088379,
+      "supportPalmGapCm": 66.08560558440065,
+      "actor": "Crossbow - 01 City - on back"
+    },
+    {
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Drawn",
+      "clip": "02 Outside - drawn idle",
+      "seconds": 7.699999809265137,
+      "supportPalmGapCm": 8.409544710183402,
+      "actor": "Crossbow - 02 Outside - drawn idle"
+    },
+    {
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Rifle_Run",
+      "clip": "03 Run - Rifle",
+      "seconds": 0.6666666865348816,
+      "supportPalmGapCm": 9.844572870177574,
+      "actor": "Crossbow - 03 Run - Rifle"
+    },
+    {
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Fire_Soft",
+      "clip": "04 Fire - reduced recoil",
+      "seconds": 0.5333333611488342,
+      "supportPalmGapCm": 0.5901380004416277,
+      "actor": "Crossbow - 04 Fire - reduced recoil"
+    }
+  ],
+  "status": "Four selected states; state 03 fingers corrected; state 04 aim unchanged"
+}

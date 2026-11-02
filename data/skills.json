@@ -7745,8 +7745,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Die nächsten drei Pfeile verursachen jeweils 2 Sekunden nach dem Auftreffen zusätzlichen physischen Explosionsschaden. Der Explosionsgrundschaden startet bei 334 und steigt um 42 je weiterer Stufe auf 712 auf Stufe 10. Cooldown sinkt gleichmäßig von 36 auf 30 Sekunden. Zusätzliche Castzeit 0 Sekunden. Vorläufige Ausführungs-/Fluganimation 1,5 Sekunden; die Explosionsverzögerung nach dem Treffer ist davon getrennt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Mana-Kosten je Stufe: 251/282/314/345/377/408/440/471/503/534. Exakt gerundete 25 Prozent des gesamten Skill-Grundschadens ohne Charakterangriff; garantierte Mehrfachtreffer und garantierter kritischer Treffer sind enthalten, Heilung erhält keinen zusätzlichen Kostenaufschlag.",
-    "description_eng": "The next three arrows each deal additional physical explosion damage 2 seconds after impact. Base explosion damage starts at 334 and increases by 42 per additional level to 712 at level 10. Activation costs 147  Cooldown decreases evenly from 36 to 30 seconds. Additional cast time is 0 seconds. Provisional execution/travel animation is 1.5 seconds; post-impact explosion delay is separate. Mana costs by level: 251/282/314/345/377/408/440/471/503/534. Exactly rounded 25 percent of total skill base damage excluding character attack; guaranteed multiple hits and guaranteed critical damage are included, with no additional healing surcharge.",
+    "description_de": "Schießt zunächst einen Pfeil auf das Ziel, der einmalig physischen Skill-Grundschaden verursacht: 334 auf Stufe 1, +42 je weiterer Stufe, bis 712 auf Stufe 10, zuzüglich aktuellem P-Angriff. Danach verursachen die nächsten drei normalen Pfeilangriffe jeweils 2 Sekunden nach einem erfolgreichen Treffer zusätzlichen physischen Explosionsschaden mit demselben Skill-Grundschaden und P-Angriff. Der erste Skill-Pfeil verbraucht keine dieser drei Ladungen und löst selbst keine zusätzliche verzögerte Explosion aus. Kein Flächenradius definiert: Der Zusatzschaden trifft das getroffene Ziel. Cooldown sinkt gleichmäßig von 36 auf 30 Sekunden. Zusätzliche Castzeit 0 Sekunden. Vorläufige Ausführungs-/Fluganimation 1,5 Sekunden. Mana-Kosten bleiben bei 251/282/314/345/377/408/440/471/503/534; die Ergänzung des ersten Schadenspfeils erhöht die bisherigen Kosten nicht.",
+    "description_eng": "Fires one initial arrow dealing physical skill base damage of 334 at level 1, +42 per additional level, reaching 712 at level 10, plus current physical attack. The next three basic arrows each deal additional physical explosion damage two seconds after a successful impact, using the same skill base damage and physical attack. The initial arrow consumes none of these three charges and causes no extra delayed explosion itself. No area radius is defined; explosion damage affects the struck target. Cooldown decreases evenly from 36 to 30 seconds. Additional cast time is zero. Provisional execution/travel animation is 1.5 seconds. Existing Mana costs remain 251/282/314/345/377/408/440/471/503/534; adding the initial arrow does not increase costs.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -7761,7 +7761,9 @@
       "empoweredBasicAttacks": 3,
       "explosionDelayAfterImpactSeconds": 2,
       "damageValueScope": "perHit",
-      "timingStatus": "pending"
+      "timingStatus": "pending",
+      "hitCount": 1,
+      "preserveExistingManaCosts": true
     },
     "cooldownScaling": {
       "type": "linear",
@@ -7831,12 +7833,22 @@
             "scaling"
           ],
           "rule": {
-            "kind": "outputCost",
-            "factor": 0.25,
-            "basis": "damage",
-            "minimum": 0
+            "kind": "legacyTable",
+            "values": [
+              251,
+              282,
+              314,
+              345,
+              377,
+              408,
+              440,
+              471,
+              503,
+              534
+            ],
+            "beyond": "requiresDefinition"
           },
-          "source": "verifiedManaPricing"
+          "source": "preservedCostsAfterActivationArrowFix"
         },
         {
           "path": [

@@ -1,0 +1,5 @@
+{
+  "sampledPoses": 33,
+  "maxLocalTranslationErrorCm": 0.0,
+  "maxUnrelatedQuaternionErrorSquared": 0.0
+}

@@ -15,6 +15,7 @@ void ACelestCharacter::ApplyDeathState()
     {
         if(HasAuthority())
         {
+            ExplosiveShotsRemaining=0;ExplosiveShotDamage=0;ExplosiveShotDelay=0;
             PendingHeals.Reset();GetWorldTimerManager().ClearTimer(HealingTimer);
             CancelDash();StopAutoAttack();bWantsToRun=false;GetWorldTimerManager().ClearTimer(ArrowWaveTimer);PendingArrowWaves.Reset();ArrowWaveTarget.Reset();
             if(ArrowChargeVisual)ArrowChargeVisual->Destroy();ArrowChargeVisual=nullptr;

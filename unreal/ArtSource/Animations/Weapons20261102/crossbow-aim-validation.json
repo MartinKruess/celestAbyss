@@ -1,0 +1,6 @@
+{
+  "sampledPoses": 33,
+  "maxSupportContactErrorCm": 0.04584453246734082,
+  "maxLocalTranslationErrorCm": 0.0,
+  "maxUnrelatedQuaternionErrorSquared": 0.0
+}

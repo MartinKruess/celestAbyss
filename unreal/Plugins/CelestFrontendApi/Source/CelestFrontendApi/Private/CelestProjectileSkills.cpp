@@ -36,7 +36,7 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar,int32 Ind
     if(!Skill->HealingRanks.IsEmpty()){StartHealingCast(*Skill);return;}
     if(!Skill->MovementBuffRanks.IsEmpty()){StartMovementBuffCast(*Skill,Target);return;}
     if(!Skill->BuffUnavailableReason.IsEmpty()){Notice(*Skill->BuffUnavailableReason);return;}
-    if(CelestArrow::IsClass(State->Character.ClassKey)&&CelestArrow::IsSkill(Skill->Number)){StartArrowSkillCast(*Skill,Target);return;}
+    if(CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)){StartArrowSkillCast(*Skill,Target);return;}
     if(!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))
     {Notice(TEXT("Dieser Skill hat noch keine Spielausfuehrung."));return;}
     auto Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];Rank.Mana=State->EffectiveSkillMana(Rank.Mana,Skill->Number);Rank.CastSeconds=State->EffectiveSkillCast(Rank.CastSeconds,Skill->Number);
@@ -98,7 +98,7 @@ void ACelestCharacter::CompleteSkillCast()
     if(CastingSkill==90&&(!bShadowChargeAuthorized||bDashActive))return;
     if(CastingHealingLevel>0){CompleteHealingCast();return;}
     if(CastingBuffLevel>0){CompleteMovementBuffCast();return;}
-    if(auto* S=GetPlayerState<ACelestPlayerState>())if(CelestArrow::IsClass(S->Character.ClassKey)&&CelestArrow::IsSkill(CastingSkill)){CompleteArrowSkillCast();return;}
+    if(auto* S=GetPlayerState<ACelestPlayerState>())if(CelestArrow::CanUseSkill(S->Character.ClassKey,CastingSkill)){CompleteArrowSkillCast();return;}
     const int32 Number=CastingSkill;const auto Rank=CastingRank;auto* Target=SkillTarget.Get();
     auto* State=GetPlayerState<ACelestPlayerState>();
     const auto* Skill=State?State->Skills.FindByPredicate([=](const auto& S){return S.Number==Number;}):nullptr;

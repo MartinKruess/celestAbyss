@@ -1,0 +1,26 @@
+{
+  "frames": 32,
+  "changedTracks": [
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l"
+  ],
+  "maxReachErrorCm": 1.0658141036401503e-14,
+  "unreachable": [],
+  "dockLocation": [
+    -16.816147885844977,
+    -2.161566668479942,
+    5.60600608404777
+  ],
+  "dockRotation": [
+    -11.579595176021458,
+    177.3030115251528,
+    9.99604880276529
+  ],
+  "forward": [
+    0,
+    1,
+    0
+  ],
+  "source": "/Game/Combat/Animations/Crossbow/ReferenceWork/A_CrossbowFire_BeforeAimAlignment.A_CrossbowFire_BeforeAimAlignment"
+}

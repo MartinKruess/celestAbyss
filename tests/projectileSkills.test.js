@@ -36,13 +36,13 @@ test('new hotbars start unlocked and retain an explicitly saved lock',()=>{
  assert.equal(normalizeHudProfile(saved).fastSettings.toolbar.isLocked,true);
 });
 
-test('six hunter shots resolve physical rank values and Salve wave counts only for hunter',()=>{
+test('hunter shots preserve physical ranks and Salve, with fire shared by night hunter',()=>{
  for(const nr of [37,51,86,88,97,121]){
   const skill=catalog.find(s=>s.nr===nr),ranks=buildProjectileRanks(skill,'hunter');
   assert.equal(ranks.length,skill.maxSkillLv);
   assert.equal(ranks[0].baseDamage,skill.patk);
   for(const rank of ranks){assert.ok(rank.mana>=0&&rank.castSeconds>=0&&rank.cooldownSeconds>0);assert.ok(rank.arrowWaves.length>0);}
-  assert.deepEqual(buildProjectileRanks(skill,'summoner'),[]);
+  if(nr!==51)assert.deepEqual(buildProjectileRanks(skill,'summoner'),[]);
  }
  const waves=buildProjectileRanks(catalog.find(s=>s.nr===88),'hunter').map(r=>r.arrowWaves);
  assert.deepEqual(waves,[[3],[3,3],[4,3],[4,4],[5,4,3]]);
@@ -74,4 +74,18 @@ test('simple physical hits carry explicit short-range delivery and keep unsuppor
  }
  for(const nr of [...basicMelee.deferredMovementSkills,3,15,39,98,248,256])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'villian'),[]);
  const magical=buildProjectileRanks(catalog.find(s=>s.nr===16),'herbalist')[0];assert.equal(magical.delivery,undefined);
+});
+
+
+test('night hunter shared fire, double shot and explosive charges use reviewed rank data',()=>{
+ for(const key of ['summoner','soulseeker']){
+  const fire=buildProjectileRanks(catalog.find(s=>s.nr===51),key);
+  assert.ok(fire.length);assert.equal(fire[0].baseDamage,67);assert.deepEqual(fire[0].arrowWaves,[1]);
+  const double=buildProjectileRanks(catalog.find(s=>s.nr===24),key);
+  assert.equal(double[0].baseDamage,243);assert.deepEqual(double[0].arrowWaves,[1,1]);assert.equal(double[0].castSeconds,0);
+  const explosive=buildProjectileRanks(catalog.find(s=>s.nr===47),key);
+  assert.equal(explosive[0].baseDamage,334);assert.equal(explosive.at(-1).baseDamage,712);
+  for(const rank of explosive){assert.equal(rank.explosiveShots,3);assert.equal(rank.explosionDelay,2);}
+ }
+ for(const nr of [24,47])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
 });

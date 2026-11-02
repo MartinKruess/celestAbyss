@@ -116,6 +116,8 @@ struct FCelestProjectileRank
     UPROPERTY(NotReplicated) double ActivationThreat=0;
     UPROPERTY(NotReplicated) FString AreaExecutionJson;
     UPROPERTY(NotReplicated) double BaseDamage=0;
+    UPROPERTY(NotReplicated) int32 ExplosiveShots=0;
+    UPROPERTY(NotReplicated) double ExplosionDelay=0;
     UPROPERTY(NotReplicated) double MagicalBaseDamage=0;
     UPROPERTY(NotReplicated) double AdvanceCentimeters=0;
     UPROPERTY(NotReplicated) double AdvanceSeconds=0;

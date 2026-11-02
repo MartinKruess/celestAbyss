@@ -1,0 +1,31 @@
+{
+  "status": "Crossbow, weapon locomotion and three night hunter skills installed; explosive activation projectile included",
+  "acceptedAssets": [
+    {
+      "path": "unreal\\FrontendApiHost\\Content\\Combat\\Animations\\Crossbow\\Working\\A_Crossbow_Idle_Stowed.uasset",
+      "sha256": "8632538a3e227efb7a5bb18f9e222a63469daf71464e169b4112907324158af9"
+    },
+    {
+      "path": "unreal\\FrontendApiHost\\Content\\Combat\\Animations\\Crossbow\\Working\\A_Crossbow_Idle_Drawn.uasset",
+      "sha256": "b023dfdc1709543058035bf18b75f826c570fb0fe311921919f4ccb7f5a3d905"
+    },
+    {
+      "path": "unreal\\FrontendApiHost\\Content\\Combat\\Animations\\Crossbow\\Working\\A_Crossbow_Rifle_Run.uasset",
+      "sha256": "9095c34a13cca90be636c7e4ddfdaa3279a9d66827b0043b15d4aaa9d003a6bf"
+    },
+    {
+      "path": "unreal\\FrontendApiHost\\Content\\Combat\\Animations\\Crossbow\\Working\\A_Crossbow_Fire_Soft.uasset",
+      "sha256": "acdbb4ba7ca4b75b684f215e2d0cb08e96692687ca26eef8ec5ab4455f1b5c80"
+    }
+  ],
+  "openChecks": [
+    "Personal review of initial Explosive Arrow projectile and transitions",
+    "Soulshot / Soul Collector / Spectral Chains remain unimplemented; plan in docs/night-hunter-next-steps.md"
+  ],
+  "validation": [
+    "Nine native groups passed, including initial arrow damage, three delayed explosions, locomotion and replication",
+    "18 targeted backend tests passed",
+    "Existing Herbalist Storm cooldown simulation test also fails with original simulator",
+    "Normal dedicated join after final installation: Schatti admitted, gameplay ready"
+  ]
+}

@@ -7,10 +7,9 @@
 namespace CelestCombatRange
 {
     constexpr double Magic=1000.,Bow=1200.,Crossbow=1000.;
-    // The current weaponless hunter test represents a bow. Equipment selection
-    // will choose Bow/Crossbow explicitly when that gameplay path is connected.
+    // Class defaults until inventory weapon selection drives the presentation.
     inline double ForClass(const FString& Key)
-    {return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)?Bow:Magic;}
+    {return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)?Bow:Key.Equals(TEXT("summoner"),ESearchCase::IgnoreCase)?Crossbow:Magic;}
     inline double ForAutoAttack(const FString& Key)
     {return CelestMeleeAuto::IsClass(Key)?CelestMeleeAuto::Range:ForClass(Key);}
 

@@ -26,7 +26,8 @@ export function buildProjectileRanks(skill,classKey) {
   const shadow=classKey==='villian'&&[90,92].includes(skill.nr);
   const burst=skill.nr===70;
   const statusOnly=skill.nr===202;
-  const arrow=classKey==='hunter'&&[37,51,86,88,97,121].includes(skill.nr);
+  const crossbow=['summoner','soulseeker'].includes(classKey.toLowerCase())&&[24,47,51].includes(skill.nr);
+  const arrow=(classKey==='hunter'&&[37,51,86,88,97,121].includes(skill.nr))||crossbow;
   const shield=['knight','templar'].includes(classKey.toLowerCase())?shieldSkills.skills.find(e=>e.number===skill.nr):undefined;
   const melee=skill.type==='skill'&&skill.damageType==='physical'&&basicMelee.skills.some(entry=>entry.number===skill.nr);
   const debuffAttack=debuffAttackExecution.find(e=>e.number===skill.nr&&e.classes.includes(classKey.toLowerCase()));
@@ -37,7 +38,8 @@ export function buildProjectileRanks(skill,classKey) {
     if(Object.values(rank).some(v=>!Number.isFinite(v)||v<0||v>1e9))throw Error('Invalid projectile skill rank');
     if(arrow){
       rank.arrowEffects=arrowEffects(s);
-      rank.arrowWaves=skill.nr===88?skill.attackExecution?.projectileWavesByLevel?.[i]?.counts:[1];
+      rank.arrowWaves=skill.nr===88?skill.attackExecution?.projectileWavesByLevel?.[i]?.counts:skill.nr===24?[1,1]:[1];
+      if(crossbow&&skill.nr===47)Object.assign(rank,{explosiveShots:s.attackExecution.empoweredBasicAttacks,explosionDelay:s.attackExecution.explosionDelayAfterImpactSeconds});
       if(!Array.isArray(rank.arrowWaves)||!rank.arrowWaves.length||rank.arrowWaves.length>3||rank.arrowWaves.some(n=>!Number.isInteger(n)||n<1||n>5))throw Error('Invalid arrow waves');
     }
     if(breakthrough)Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:200,advanceCentimeters:skill.movement.distanceMeters*100,advanceSeconds:skill.movement.advanceSeconds});

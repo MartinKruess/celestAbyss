@@ -14,7 +14,10 @@ namespace CelestArrow
     constexpr double Length=80.;
     constexpr double WaveSpacing=.25; // Provisional visual timing, not final Salve tuning.
     inline bool IsClass(const FString& Key){return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase);}
+    inline bool IsCrossbowClass(const FString& Key){return Key.Equals(TEXT("summoner"),ESearchCase::IgnoreCase);}
+    inline bool IsAutoAttackClass(const FString& Key){return IsClass(Key)||IsCrossbowClass(Key);}
     inline bool IsSkill(int32 N){return N==37||N==51||N==86||N==88||N==97||N==121;}
+    inline bool CanUseSkill(const FString& Key,int32 N){return (IsClass(Key)&&IsSkill(N))||((IsCrossbowClass(Key)||Key.Equals(TEXT("soulseeker"),ESearchCase::IgnoreCase))&&(N==24||N==47||N==51));}
 }
 
 UCLASS()
@@ -35,6 +38,7 @@ public:
     uint64 PassiveActionId=0;
     TWeakObjectPtr<class ACelestPlayerState> PassiveSource;
     bool bBasicAttack=false,bTriggeredArrow=false;
+    double ExplosionDamage=0,ExplosionDelay=0; // Dedicated-only launch snapshot.
     UPROPERTY(Replicated) bool bVanishOnHit=false;
     ACelestArrowProjectile();
     virtual void BeginPlay() override;
@@ -48,6 +52,7 @@ private:
     friend class FCelestSpecialMechanicsTest;
     friend class FCelestHunterEffectsTest;
     friend class FCelestArrowTest;
+    friend class FCelestCrossbowAutoAttackTest;
     friend class FCelestArrowVisualTest;
 #endif
     UPROPERTY() TObjectPtr<class USphereComponent> Tip;

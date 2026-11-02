@@ -1,3 +1,4 @@
+#include "CelestArrowProjectile.h"
 #include "CelestBatchArea.h"
 #include "CelestPlayTypes.h"
 #include "CelestInventoryProtocol.h"
@@ -377,7 +378,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         if ((*S)->HasField(TEXT("projectileRanks")))
         {
             const TArray<TSharedPtr<FJsonValue>>* Ranks;
-            const bool Arrow=Parsed.Character.ClassKey.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)&&(Skill.Number==37||Skill.Number==51||Skill.Number==86||Skill.Number==88||Skill.Number==97||Skill.Number==121);
+            const bool Arrow=CelestArrow::CanUseSkill(Parsed.Character.ClassKey,Skill.Number);
             // Only the authenticated backend supplies executable ranks. Target actors
             // and the damage calculator never maintain a skill-number allowlist.
             if(!(*S)->TryGetArrayField(TEXT("projectileRanks"),Ranks) || (Ranks->Num()!=0 && Ranks->Num()!=Skill.MaximumLevel)) return false;
@@ -471,7 +472,9 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     const TArray<TSharedPtr<FJsonValue>>* Waves;
                     if(!(*R)->TryGetArrayField(TEXT("arrowWaves"),Waves)||Waves->IsEmpty()||Waves->Num()>3)return false;
                     for(const auto& Wave:*Waves){double Count;if(!Wave->TryGetNumber(Count)||!FMath::IsFinite(Count)||Count<1||Count>5||Count!=FMath::FloorToDouble(Count))return false;Rank.ArrowWaves.Add(int32(Count));}
-                    if(Skill.Number!=88&&(Rank.ArrowWaves.Num()!=1||Rank.ArrowWaves[0]!=1))return false;
+                    if(Skill.Number==24){if(Rank.ArrowWaves!=TArray<int32>{1,1})return false;}
+                    else if(Skill.Number!=88&&(Rank.ArrowWaves.Num()!=1||Rank.ArrowWaves[0]!=1))return false;
+                    if(Skill.Number==47){double Shots;if(!Integer(*R,TEXT("explosiveShots"),3,3,Shots)||!(*R)->TryGetNumberField(TEXT("explosionDelay"),Rank.ExplosionDelay)||!FMath::IsNearlyEqual(Rank.ExplosionDelay,2.))return false;Rank.ExplosiveShots=int32(Shots);}
                 }
                 if(!ArrowEffects(*R,Rank.ArrowEffects)||!DebuffEffects(*R,Rank.Debuffs))return false;
                 if((*R)->HasField(TEXT("areaExecution"))){const TSharedPtr<FJsonObject>* Plan;if(!(*R)->TryGetObjectField(TEXT("areaExecution"),Plan)||!CelestBatchArea::Validate(*Plan,Skill.Number))return false;FJsonSerializer::Serialize((*Plan).ToSharedRef(),TJsonWriterFactory<>::Create(&Rank.AreaExecutionJson));Rank.bPhysicalDirect=(*Plan)->GetArrayField(TEXT("phases"))[0]->AsObject()->GetBoolField(TEXT("physical"));}

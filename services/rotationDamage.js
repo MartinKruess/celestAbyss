@@ -24,7 +24,7 @@ export function evaluateDamageSkill(skill,stats,{extraSkillBase=0,extraFlatDamag
   if(execution.meteorWaveSequence?.length)weight=execution.meteorWaveSequence.reduce((a,h)=>a+h.damageFraction,0);
   else if(execution.hitSequence?.length)weight=execution.hitSequence.reduce((a,h)=>a+h.damageMultiplier,0);
   else if(execution.projectileWavesByLevel?.[level-1]?.counts)weight=execution.projectileWavesByLevel[level-1].counts.reduce((a,b)=>a+b,0);
-  else weight=curveValue(execution.hitCountScaling,level)??execution.hitCount??execution.empoweredBasicAttacks??1;
+  else weight=execution.empoweredBasicAttacks?(execution.hitCount??0)+execution.empoweredBasicAttacks:curveValue(execution.hitCountScaling,level)??execution.hitCount??1;
   if(execution.guaranteedCriticalHit){weight*=1+stats.criticalDamageBonus;notes.push('Garantierter Crit ×1,8 eingerechnet.');}
   if((skill.effects??[]).some(e=>e.type==='conditionalCriticalHit')){weight+=stats.criticalDamageBonus;notes.push('Erster Treffer normal, zweiter garantiert kritisch; keine zufälligen Crits.');}
   let initial=periodicOnly?0:single*weight,periodicDamage=0,uncertainCasterAttackContribution=0;

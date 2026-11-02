@@ -136,7 +136,7 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
     if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
-    const double Range=CelestArrow::IsClass(State->Character.ClassKey)&&CelestArrow::IsSkill(Skill->Number)?CelestCombatRange::Bow:Rank.RangeCentimeters;
+    const double Range=CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)?CelestCombatRange::ForClass(State->Character.ClassKey):Rank.RangeCentimeters;
     if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range)||GetPawn()->GetVelocity().SizeSquared2D()>25)
     {if(State->IsRooted()){ClientInventoryNotice(TEXT("Gefesselt: Ziel ausser Reichweite."));return;}QueueAttackApproach(Target,Range,Bar,Index,Skill->Number);return;}
     CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);
@@ -529,7 +529,7 @@ void ACelestPlayerController::TrainingSingleAttack()
     if(auto* Target=ResolveTrainingTarget())
     {
         const auto* State=GetPlayerState<ACelestPlayerState>();
-        if(State && (CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)||CelestArrow::IsClass(State->Character.ClassKey)||CelestMeleeAuto::IsClass(State->Character.ClassKey)))
+        if(State && (CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)||CelestArrow::IsAutoAttackClass(State->Character.ClassKey)||CelestMeleeAuto::IsClass(State->Character.ClassKey)))
         { if(auto* Caster=Cast<ACelestCharacter>(GetPawn())) Caster->CastUnarmedMagic(Target); }
         else ServerTrainingAttack(Target,false);
     }

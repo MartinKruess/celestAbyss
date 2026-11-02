@@ -1,0 +1,18 @@
+{
+  "changedTracks": [
+    "index_01_l",
+    "index_02_l",
+    "index_03_l",
+    "middle_01_l",
+    "middle_02_l",
+    "middle_03_l",
+    "ring_01_l",
+    "ring_02_l",
+    "ring_03_l",
+    "pinky_01_l",
+    "pinky_02_l",
+    "pinky_03_l"
+  ],
+  "minTipTravelCm": 2.3955508179569325,
+  "maxTipTravelCm": 2.499054392897941
+}

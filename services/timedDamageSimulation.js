@@ -188,7 +188,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  }
 
  if([226,237,244].includes(s.nr)){const dur=s.nr===237?300:360;state.summons=state.summons.filter(p=>p.nr!==s.nr);state.summons.push({nr:s.nr,until:state.time+dur,next:state.time+1/summonRate(s.nr)});if(s.nr===237){const intelligence=s.effects?.find(e=>e.stat==='int')?.value??0;const d={maxHealth:-500};for(const [attribute,amount]of Object.entries({wisdom:5,intelligence}))for(const [stat,value]of Object.entries(conversionDelta(model,key,attribute,amount)))d[stat]=(d[stat]??0)+value;state.buffs.push({nr:237,until:state.time+dur,delta:d,attributeBonuses:{wisdom:5,intelligence},intelligenceBonus:intelligence});state.health=Math.min(state.health,stats().maxHealth);}return;}
- if(s.nr===47){state.explosive=3;return;}
+ if(s.nr===47){state.explosive=3;if(s.attackExecution?.hitCount)damage(s.nr,s.skillName_de,'skill',skillValue(s,'patk')+casterAttackForDamage(s,skillStats(),'patk'));return;}
  const exec=s.attackExecution??{},report=evaluateDamageSkill(s,skillStats(),attackOptions(s));
  const sequence=exec.meteorWaveSequence??exec.hitSequence;
  if(exec.damagePhases?.length){
@@ -232,7 +232,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if(s.nr===23&&s.castTimeSeconds===undefined)warn('Donnernde Lanze: keine feste Castzeit gespeichert; Ansturm-/Animationsdauer im vereinbarten Test ignoriert (0 s).');
  if(cast>0)state.cast={end:round(state.time+cast),skill:s};else finish(s);
  }
- const attacks=(cfg.attackMode==='autoOnly'?[]:attackNumbers).map(get).filter(s=>s&&s.nr!==185&&s.nr!==226&&s.nr!==244&&!(cfg.attackMode==='skillsOnly'&&s.nr===47));
+ const attacks=(cfg.attackMode==='autoOnly'?[]:attackNumbers).map(get).filter(s=>s&&s.nr!==185&&s.nr!==226&&s.nr!==244&&!(cfg.attackMode==='skillsOnly'&&s.nr===47&&!s.attackExecution?.hitCount));
  let priorityStats;const priorityScores=new Map();
  const rank=s=>{if(cfg.skillPriorityScores?.[s.nr]!==undefined)return cfg.skillPriorityScores[s.nr];if(s.nr===219)return -1;const current=skillStats();if(cfg.cacheCombatStats){if(current!==priorityStats){priorityStats=current;priorityScores.clear();}if(priorityScores.has(s.nr))return priorityScores.get(s.nr);}const score=evaluateDamageSkill(s,current,{...(s.nr===229?{baseMultiplier:1.15}:{}),...(key==='ritualist'?{totalMultiplier:1.01}: {})}).damage;if(cfg.cacheCombatStats)priorityScores.set(s.nr,score);return score;};
  const setupNumbers=[];if(cfg.attackMode!=='autoOnly'){if(key==='gladiator')setupNumbers.push(161);if(key==='summoner')setupNumbers.push(185);if(key==='villian')setupNumbers.push(188);}if(key==='druid')setupNumbers.push(244);if(key==='hunter')setupNumbers.push(226);if(key==='ritualist')setupNumbers.push(237);

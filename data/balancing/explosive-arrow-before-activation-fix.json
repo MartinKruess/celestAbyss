@@ -1,0 +1,147 @@
+{
+  "_id": "6acc1c7e4826525c70d04b92",
+  "skillName_eng": "Explosive Arrow",
+  "__v": 0,
+  "category": "active",
+  "cd": 36,
+  "charClass": [
+    "Summoner",
+    "Soulseeker"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Die nächsten drei Pfeile verursachen jeweils 2 Sekunden nach dem Auftreffen zusätzlichen physischen Explosionsschaden. Der Explosionsgrundschaden startet bei 334 und steigt um 42 je weiterer Stufe auf 712 auf Stufe 10. Cooldown sinkt gleichmäßig von 36 auf 30 Sekunden. Zusätzliche Castzeit 0 Sekunden. Vorläufige Ausführungs-/Fluganimation 1,5 Sekunden; die Explosionsverzögerung nach dem Treffer ist davon getrennt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Mana-Kosten je Stufe: 251/282/314/345/377/408/440/471/503/534. Exakt gerundete 25 Prozent des gesamten Skill-Grundschadens ohne Charakterangriff; garantierte Mehrfachtreffer und garantierter kritischer Treffer sind enthalten, Heilung erhält keinen zusätzlichen Kostenaufschlag.",
+  "description_eng": "The next three arrows each deal additional physical explosion damage 2 seconds after impact. Base explosion damage starts at 334 and increases by 42 per additional level to 712 at level 10. Activation costs 147  Cooldown decreases evenly from 36 to 30 seconds. Additional cast time is 0 seconds. Provisional execution/travel animation is 1.5 seconds; post-impact explosion delay is separate. Mana costs by level: 251/282/314/345/377/408/440/471/503/534. Exactly rounded 25 percent of total skill base damage excluding character attack; guaranteed multiple hits and guaranteed critical damage are included, with no additional healing surcharge.",
+  "dmgType": "physical",
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 47,
+  "patk": 334,
+  "skillName_de": "Explosionspfeil",
+  "skillpoints": 1,
+  "castTimeSeconds": 0,
+  "animationDurationSeconds": 1.5,
+  "animationTimingStatus": "provisional",
+  "attackExecution": {
+    "empoweredBasicAttacks": 3,
+    "explosionDelayAfterImpactSeconds": 2,
+    "damageValueScope": "perHit",
+    "timingStatus": "pending"
+  },
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 36,
+    "perLevel": -0.6666666666666666
+  },
+  "mana": 251,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "table",
+        "base": 251,
+        "values": [
+          251,
+          282,
+          314,
+          345,
+          377,
+          408,
+          440,
+          471,
+          503,
+          534
+        ]
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 334,
+      "perLevel": 42
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 36,
+            "perLevel": -0.6666666666666666
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "outputCost",
+          "factor": 0.25,
+          "basis": "damage",
+          "minimum": 0
+        },
+        "source": "verifiedManaPricing"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 334,
+          "perLevel": 42
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 27,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

@@ -9,6 +9,8 @@
 #include "CelestArrowFacing.h"
 #include "CelestPrototypeBow.h"
 #include "CelestBowPose.h"
+#include "CelestPrototypeCrossbow.h"
+#include "CelestCrossbowPose.h"
 #include "CelestCombatRange.h"
 #include "CelestMagicFlight.h"
 #include "CelestAttackSpeed.h"
@@ -27,6 +29,31 @@
 
 namespace
 {
+    void UpdateNightHunterCrossbow(ACelestCharacter* Character,const ACelestPlayerState* State)
+    {
+        if(Character->GetNetMode()==NM_DedicatedServer)return;
+        TArray<AActor*> Attached;Character->GetAttachedActors(Attached);
+        ACelestPrototypeCrossbow* Weapon=nullptr;
+        for(auto* A:Attached)if(A->ActorHasTag(TEXT("NightHunterCrossbow")))Weapon=Cast<ACelestPrototypeCrossbow>(A);
+        if(!CelestArrow::IsCrossbowClass(State->Character.ClassKey)){if(Weapon)Weapon->Destroy();return;}
+        auto* Mesh=Character->GetMesh();if(!Mesh->GetSkeletalMeshAsset())return;
+        if(!Weapon)
+        {
+            FActorSpawnParameters P;P.Owner=Character;P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+            Weapon=Character->GetWorld()->SpawnActor<ACelestPrototypeCrossbow>(Character->GetActorLocation(),Character->GetActorRotation(),P);
+            if(!Weapon)return;Weapon->Tags.Add(TEXT("NightHunterCrossbow"));
+        }
+        const uint8 Presentation=Character->BowPresentation;
+        const bool Running=Character->GetVelocity().SizeSquared2D()>25;
+        const uint8 Pose=Presentation==0?1:Presentation>=3?4:Presentation==2&&Running?3:2;
+        const FName Socket=Pose==1?FName(TEXT("spine_03")):FName(TEXT("hand_r"));
+        if(Weapon->GetRootComponent()->GetAttachParent()!=Mesh||Weapon->GetRootComponent()->GetAttachSocketName()!=Socket)
+            Weapon->AttachToComponent(Mesh,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);
+        Weapon->SetActorRelativeTransform(CelestCrossbowPose::Dock(Pose));
+        const bool Loaded=Presentation!=3&&Presentation!=4;
+        if(Weapon->bLoaded!=Loaded){Weapon->bLoaded=Loaded;Weapon->SetDrawAmount(1.f);}
+        Weapon->SetActorHiddenInGame(!Mesh->IsVisible());
+    }
     void UpdateHunterTestBow(ACelestCharacter* Character,const ACelestPlayerState* State)
     {
         if(Character->GetNetMode()==NM_DedicatedServer)return;
@@ -154,7 +181,7 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature* Ta
     if(AutoAttack.bEnabled) { StopAutoAttack(); return; }
     auto* State=GetPlayerState<ACelestPlayerState>();
     if(!State || !State->bCharacterLoaded || State->Health.Current<=0 || !IsValid(Target) || Target->bDead || Target->GetWorld()!=GetWorld())return;
-    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)&&!CelestArrow::IsClass(State->Character.ClassKey)&&!CelestMeleeAuto::IsClass(State->Character.ClassKey))
+    if(!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey)&&!CelestArrow::IsAutoAttackClass(State->Character.ClassKey)&&!CelestMeleeAuto::IsClass(State->Character.ClassKey))
     { if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Fuer diese Klasse ist noch kein Autoangriff angeschlossen."));return; }
     AutoAttack.bEnabled=true;AutoAttackTarget=Target;
     if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Auto-Attack an (Rechtsklick: aus)."));
@@ -191,7 +218,7 @@ void ACelestCharacter::BeginSkillAction(double Duration)
 {
     if(!HasAuthority()||!FMath::IsFinite(Duration)||Duration<0)return;
     CancelMagicWindup();AutoAttack.SkillStarted(GetWorld()->GetTimeSeconds(),Duration);
-    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&CelestArrow::IsClass(S->Character.ClassKey)&&(CelestArrow::IsSkill(CastingSkill)||CastingSkill==53||CastingRank.bPhysicalProjectile)){
+    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&CelestArrow::IsAutoAttackClass(S->Character.ClassKey)&&(CelestArrow::CanUseSkill(S->Character.ClassKey,CastingSkill)||CastingSkill==53||CastingRank.bPhysicalProjectile)){
         // A new shot owns the pose immediately, even during the previous shot's recovery.
         BowShotUntil=0;BowPresentation=3;ForceNetUpdate();
     }
@@ -200,7 +227,7 @@ bool ACelestCharacter::TryUnarmedMagic(ACelestCreature* Target,bool bSilent)
 {
     auto* State=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());
     if(State&&CelestMeleeAuto::IsClass(State->Character.ClassKey))return TryMeleeAutoAttack(Target,bSilent);
-    if(State&&CelestArrow::IsClass(State->Character.ClassKey))return TryArrowAutoAttack(Target,bSilent);
+    if(State&&CelestArrow::IsAutoAttackClass(State->Character.ClassKey))return TryArrowAutoAttack(Target,bSilent);
     if(!HasAuthority()||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStunned()||State->DebuffAttackMultiplier()<=0||!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey))return false;
     const double Now=GetWorld()->GetTimeSeconds();
     if(!AutoAttack.CanStart(Now)||GetWorldTimerManager().TimerExists(ReleaseTimer))return false;
@@ -282,7 +309,7 @@ void ACelestCharacter::Tick(float Seconds)
     if(HasAuthority())
     {
         uint8 Next=0;const double Now=GetWorld()->GetTimeSeconds();
-        if(State->Character.ClassKey==TEXT("hunter")&&!State->bDead&&State->Health.Current>0)
+        if(CelestArrow::IsAutoAttackClass(State->Character.ClassKey)&&!State->bDead&&State->Health.Current>0)
         {
             if(BowObservedHealth>=0&&State->Health.Current<BowObservedHealth)BowReadyUntil=Now+5.;
             const bool Busy=AutoAttack.bEnabled||CastingSkill!=0||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
@@ -295,6 +322,7 @@ void ACelestCharacter::Tick(float Seconds)
     }
     UpdateStealthVisibility();
     UpdateHunterTestBow(this,State);
+    UpdateNightHunterCrossbow(this,State);
     if(HasAuthority())TickDash();
     TickOriginalRoll();
     ApplyDeathState();

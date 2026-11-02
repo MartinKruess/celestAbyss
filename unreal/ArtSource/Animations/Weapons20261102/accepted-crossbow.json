@@ -1,0 +1,65 @@
+{
+  "status": "User accepted 2026-11-02",
+  "rows": [
+    {
+      "state": 1,
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Stowed",
+      "socket": "spine_03",
+      "location": [
+        1.6214121085372117,
+        -18.57732308500119,
+        8.44827386587522
+      ],
+      "rotation": [
+        -26.721082230625207,
+        -19.290246132168193,
+        115.56402607233245
+      ]
+    },
+    {
+      "state": 2,
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Drawn",
+      "socket": "hand_r",
+      "location": [
+        -15.558863943438226,
+        -2.955367796089636,
+        6.88211194365927
+      ],
+      "rotation": [
+        -5.2515635957342495,
+        -175.2928274374307,
+        6.982821080040805
+      ]
+    },
+    {
+      "state": 3,
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Rifle_Run",
+      "socket": "hand_r",
+      "location": [
+        -15.549328613529465,
+        -4.113032673558227,
+        6.293706474549047
+      ],
+      "rotation": [
+        -6.817020830444059,
+        -171.54408868199835,
+        4.796036575505179
+      ]
+    },
+    {
+      "state": 4,
+      "asset": "/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Fire_Soft",
+      "socket": "hand_r",
+      "location": [
+        -16.816147885844977,
+        -2.161566668479942,
+        5.60600608404777
+      ],
+      "rotation": [
+        -11.579595176021458,
+        177.3030115251528,
+        9.99604880276529
+      ]
+    }
+  ]
+}
