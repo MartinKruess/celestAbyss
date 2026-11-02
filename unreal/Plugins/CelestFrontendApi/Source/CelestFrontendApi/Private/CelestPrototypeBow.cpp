@@ -28,6 +28,13 @@ ACelestPrototypeBow::ACelestPrototypeBow()
         if(Cylinder.Succeeded())C->SetStaticMesh(Cylinder.Object);
         C->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->SetCanEverAffectNavigation(false);
     }
+    // Cosmetic nocked arrow: shaft lies above the closed holding fingers.
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
+    auto* Shaft=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("NockedArrowShaft"));
+    auto* Tip=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("NockedArrowTip"));
+    for(auto* C:{Shaft,Tip}){C->SetupAttachment(RootComponent);C->SetMobility(EComponentMobility::Movable);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->SetCanEverAffectNavigation(false);}
+    if(Cylinder.Succeeded())Shaft->SetStaticMesh(Cylinder.Object);
+    if(Cone.Succeeded())Tip->SetStaticMesh(Cone.Object);
     GripLeft=CreateDefaultSubobject<USceneComponent>(TEXT("Grip_LeftHand"));
     SupportRight=CreateDefaultSubobject<USceneComponent>(TEXT("Support_RightHand"));
     StringTop=CreateDefaultSubobject<USceneComponent>(TEXT("String_Top"));
@@ -53,13 +60,13 @@ void ACelestPrototypeBow::Rebuild()
 {
     HeightCm=FMath::IsFinite(HeightCm)?FMath::Clamp(HeightCm,80.f,220.f):160.f;
     const double Scale=HeightCm/160.,Half=HeightCm*.5,Draw=FMath::Clamp(double(DrawAmount),0.,1.);
-    const double TipX=(-12.-8.*Draw)*Scale,PullX=(-12.-50.*Draw)*Scale;
+    const double TipX=(-12.-8.*Draw)*Scale,PullX=(-12.-65.*Draw)*Scale;
     // Fixed string length: bending the limbs compensates for the pulled centre.
-    const double TipZ=FMath::Sqrt(Half*Half-FMath::Square(TipX-PullX));
-    const FVector Top(TipX,0,TipZ),Bottom(TipX,0,-TipZ),Pull(PullX,0,0);
+    const double TipZ=FMath::Sqrt(Half*Half-FMath::Square(TipX-PullX)-FMath::Square(2.6*Scale));
+    const FVector Top(TipX,0,TipZ+7*Scale),Bottom(TipX,0,-TipZ+7*Scale),Pull(PullX,2.6*Scale,7*Scale);
     StringTop->SetRelativeLocation(Top);StringBottom->SetRelativeLocation(Bottom);StringPull->SetRelativeLocation(Pull);
     GripLeft->SetRelativeLocation(FVector::ZeroVector);ArrowRest->SetRelativeLocation(FVector(0,2.6*Scale,7*Scale));
-    auto Point=[&](double T,int32 Sign){return FVector(TipX*T+10.*Scale*FMath::Sin(PI*T),0,Sign*TipZ*T);};
+    auto Point=[&](double T,int32 Sign){return FVector(TipX*T+10.*Scale*FMath::Sin(PI*T),0,Sign*TipZ*T+7*Scale*T);};
     SupportRight->SetRelativeLocation(Point(.22,1)+FVector(-1.5*Scale,0,0));
     Wood->ClearInstances();Leather->ClearInstances();
     for(int32 Sign:{-1,1})for(int32 I=0;I<32;++I)
@@ -72,6 +79,11 @@ void ACelestPrototypeBow::Rebuild()
     {
         const double Z=(-9.+I*1.5)*Scale;
         Leather->AddInstance(Segment(FVector(0,0,Z),FVector(0,0,Z+1.4*Scale),1.05*Scale,2.05*Scale));
+    }
+    for(auto* Component:GetComponents())if(auto* C=Cast<UStaticMeshComponent>(Component))
+    {
+        if(C->GetFName()==TEXT("NockedArrowShaft")){C->SetRelativeTransform(Segment(FVector(PullX,2.6*Scale,7*Scale),FVector(20*Scale,2.6*Scale,7*Scale),.22*Scale,.22*Scale));C->SetVisibility(Draw>.01);}
+        if(C->GetFName()==TEXT("NockedArrowTip")){C->SetRelativeLocation(FVector(22*Scale,2.6*Scale,7*Scale));C->SetRelativeRotation(FRotator(90,0,0));C->SetRelativeScale3D(FVector(.025,.025,.04)*Scale);C->SetVisibility(Draw>.01);}
     }
     UpperString->SetRelativeTransform(Segment(Top,Pull,.09*Scale,.09*Scale));
     LowerString->SetRelativeTransform(Segment(Pull,Bottom,.09*Scale,.09*Scale));

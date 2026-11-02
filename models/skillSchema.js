@@ -859,8 +859,17 @@ const skillSchema = mongoose.Schema({
         evaluation: { type: String, enum: ['atImpact', 'perHit'] },
         timingStatus: { type: String, enum: ['pending', 'defined'] },
     },
+    groundTether: {
+        anchorOffsetMeters: {type:Number,min:0},
+        radiusMeters: {type:Number,min:0},
+        maxSeconds: {type:Number,min:0},
+        smallSlowFraction: {type:Number,min:0,max:1},
+        mediumSlowFraction: {type:Number,min:0,max:1},
+        largeImmune: Boolean,
+        bossImmune: Boolean,
+    },
     movement: {
-        type: { type: String, enum: ['directionalSlide', 'doubleJump', 'verticalJump', 'chargeToEnemy', 'targetChain', 'alternatingSideHops', 'shotRollShot', 'forwardBreakthrough'] },
+        type: { type: String, enum: ['directionalSlide', 'directionalRoll', 'doubleJump', 'verticalJump', 'chargeToEnemy', 'targetChain', 'alternatingSideHops', 'shotRollShot', 'forwardBreakthrough'] },
         keepsFacing: Boolean,
         passesThroughCreatureBodies: Boolean,
         advanceSeconds: { type: Number, min: 0 },

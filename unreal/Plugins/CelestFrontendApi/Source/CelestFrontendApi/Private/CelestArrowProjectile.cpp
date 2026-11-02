@@ -81,7 +81,7 @@ void ACelestArrowProjectile::Advance(double Seconds)
             const FVector Aim=TargetActor->GetActorTransform().TransformPosition(LocalAim);
             const FVector NextDirection=(Aim-GetActorLocation()).GetSafeNormal();if(!NextDirection.IsNearlyZero())Direction=NextDirection;
         }
-        const double Distance=FMath::Min(Dt*CelestArrow::Speed,CelestArrow::Range*1.5-Travelled);
+        const double Distance=FMath::Min(Dt*FlightSpeed,CelestArrow::Range*1.5-Travelled);
         if(Distance<=0){Destroy();return;}
         FHitResult Hit;const FVector Before=GetActorLocation();
         Tip->MoveComponent(Direction*Distance,Direction.Rotation().Quaternion(),true,&Hit);
@@ -104,12 +104,12 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     if(SkillVisualStyle)MulticastSkillImpact(Hit.ImpactPoint,Normal,Hit.GetComponent(),Hit.BoneName,SkillVisualStyle);
     TargetActor.Reset();SetLifeSpan(CelestArrow::Retention);ForceNetUpdate();
     double Applied=0;
-    if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor()))
+    if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor());Creature&&!bGroundAnchor)
     {
         auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.HitEffects=HitEffects;Event.bGuaranteedCritical=Effects.bGuaranteedCritical||HitEffects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
         if(!bTriggeredArrow){Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;}
         Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
-        if(BoundPair)BoundPair->Record(Creature,BoundShotIndex,Applied,GetInstigatorController());
+        bBoundTargetHit=Applied>0;
         if(Applied>0)if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
     }
     if(bVanishOnHit)Destroy();
@@ -154,4 +154,22 @@ void ACelestArrowProjectile::UpdateMeshReveal()
     const double Length=bStuck?CelestArrow::Length:FMath::Clamp(Distance/FMath::Max(.01,Alignment),0.,CelestArrow::Length);
     Mesh->SetRelativeScale3D(FVector(FMath::Max(.0001,Length/CelestArrow::Length),1,1));
     Mesh->SetRelativeLocation(FVector(-Length,0,0));Mesh->SetVisibility(Length>.1);
+}
+
+void ACelestArrowProjectile::LaunchAnchor(FVector Point)
+{
+ if(!HasAuthority()||Point.ContainsNaN())return;
+ bGroundAnchor=true;FlightSpeed=4000;ReleaseOrigin=GetActorLocation();ReleaseNormal=Direction=(Point-ReleaseOrigin).GetSafeNormal();
+ TargetActor.Reset();bLaunched=true;SetActorRotation(Direction.Rotation());SetLifeSpan(3);UpdateMeshReveal();ForceNetUpdate();
+ if(GetInstigator())Tip->IgnoreActorWhenMoving(GetInstigator(),true);
+ for(TActorIterator<ACelestArrowProjectile> It(GetWorld());It;++It)if(*It!=this){Tip->IgnoreActorWhenMoving(*It,true);It->Tip->IgnoreActorWhenMoving(this,true);}
+}
+void ACelestArrowProjectile::AimAtLowestVisible(AActor* Target)
+{
+ if(!HasAuthority()||!IsValid(Target))return;
+ FVector Best=ChooseAim(Target,ReleaseOrigin,0);bool Found=false;
+ FCollisionQueryParams Q;Q.AddIgnoredActor(this);if(GetInstigator())Q.AddIgnoredActor(GetInstigator());
+ for(int32 I=0;I<32;++I){const FVector P=ChooseAim(Target,ReleaseOrigin,I);FHitResult H;
+  if((!Found||P.Z<Best.Z)&&(!GetWorld()->LineTraceSingleByChannel(H,ReleaseOrigin,P,ECC_Visibility,Q)||H.GetActor()==Target)){Best=P;Found=true;}}
+ LocalAim=Target->GetActorTransform().InverseTransformPosition(Best);ReleaseNormal=Direction=(Best-ReleaseOrigin).GetSafeNormal();FlightSpeed=4000;SetActorRotation(Direction.Rotation());ForceNetUpdate();
 }

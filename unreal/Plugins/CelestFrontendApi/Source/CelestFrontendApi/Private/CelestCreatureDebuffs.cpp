@@ -1,3 +1,4 @@
+#include "CelestBoundTether.h"
 #include "CelestCreature.h"
 #include "CelestPlayerState.h"
 #include "CelestCombatHit.h"
@@ -56,6 +57,6 @@ void ACelestCreature::OnRep_Debuffs(){Changed.Broadcast();}
 bool ACelestCreature::IsStunned() const
 {return CelestDebuffs::Stunned(Debuffs,CelestDebuffs::Now(this));}
 double ACelestCreature::GetMovementMultiplier() const
-{const double Now=CelestDebuffs::Now(this);return IsStunned()||CelestDebuffs::Control(Debuffs,TEXT("root"),Now)?0:1.-CelestDebuffs::Reduction(Debuffs,TEXT("movementSpeed"),Now);}
+{const double Now=CelestDebuffs::Now(this);double Slow=CelestDebuffs::Reduction(Debuffs,TEXT("movementSpeed"),Now);for(const auto& T:BoundTethers)if(T.IsValid())Slow=FMath::Max(Slow,T->MovementSlow());return IsStunned()||CelestDebuffs::Control(Debuffs,TEXT("root"),Now)?0:1.-Slow;}
 double ACelestCreature::GetAttackSpeedMultiplier() const
 {return IsStunned()?0:1.-CelestDebuffs::Reduction(Debuffs,TEXT("attackSpeed"),CelestDebuffs::Now(this));}

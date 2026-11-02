@@ -1,4 +1,7 @@
 #include "CelestCharacter.h"
+#include "CelestOriginalRoll.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "CelestPlayerState.h"
 #include "CelestArrowProjectile.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -23,30 +26,35 @@ void ACelestCharacter::StartDash(const FCelestSkillSummary& Skill)
     auto* S=GetPlayerState<ACelestPlayerState>();auto* M=GetCharacterMovement();
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||bDashActive||CastingSkill||!S->CanUseSkill(Skill)||S->IsRooted()||!M->IsMovingOnGround()||!Skill.DashRanks.IsValidIndex(Skill.LearnedLevel-1))return;
     const auto R=Skill.DashRanks[Skill.LearnedLevel-1];const double Now=GetWorld()->GetTimeSeconds();if(S->SkillCooldownRemaining(Skill.Number,Now)>0)return;
-    FVector Direction=GetVelocity().GetSafeNormal2D();if(Direction.IsNearlyZero())Direction=GetActorForwardVector().GetSafeNormal2D();
-    const FVector Goal=GetActorLocation()+Direction*R.DistanceCentimeters;
+    FVector Direction=PendingDashDirection.GetSafeNormal2D();if(Direction.IsNearlyZero())Direction=GetVelocity().GetSafeNormal2D();if(Direction.IsNearlyZero())Direction=GetActorForwardVector().GetSafeNormal2D();
+    auto* Original=Skill.Number==14?CelestOriginalRoll::Clip():nullptr;
+    if(Skill.Number==14&&!Original)return;
+    const double Duration=Original?CelestOriginalRoll::Duration():R.DurationSeconds;
+    const FVector Travel=Original?(Direction.Rotation().Quaternion()*GetMesh()->GetRelativeRotation().Quaternion()).RotateVector(CelestOriginalRoll::Travel(Duration)):Direction*R.DistanceCentimeters;
+    const FVector Goal=GetActorLocation()+Travel;
     // Reuse the existing capsule sweep and sampled walkable-ground checks.
     if(!ShieldPathSafe(Goal)||!S->SpendDashStamina(R.StaminaFraction))return;
-    StopAutoAttack();CancelMeleeAutoAttack();CancelHealingAura();bWantsToRun=false;BeginSkillAction(R.DurationSeconds);
-    StartDashMotion(Goal,R.DurationSeconds);
+    StopAutoAttack();CancelMeleeAutoAttack();CancelHealingAura();bWantsToRun=false;BeginSkillAction(Duration);
+    if(Original){bDashActive=true;DashUntil=Now+Duration;MulticastBoundRoll(Direction,float(Duration));}
+    else StartDashMotion(Goal,Duration);
     S->SkillCooldowns.RemoveAll([=](const auto& CD){return CD.Number==Skill.Number||CD.Until<=Now;});FCelestSkillCooldown CD;CD.Number=Skill.Number;CD.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Skill.Number);CD.Until=Now+CD.Duration;S->SkillCooldowns.Add(CD);S->StatsChanged.Broadcast();S->ForceNetUpdate();
 }
 void ACelestCharacter::TickDash()
 {
     if(!bDashActive)return;const auto* S=GetPlayerState<ACelestPlayerState>();
-    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==230&&BreakthroughLife!=S->CombatLifeId)||(CastingSkill==113&&DanceLifeId!=S->CombatLifeId)||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)||(CastingSkill==53&&(!BoundPair.IsValid()||BoundPair->LifeId!=S->CombatLifeId))){CancelDash();return;}
+    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==230&&BreakthroughLife!=S->CombatLifeId)||(CastingSkill==113&&DanceLifeId!=S->CombatLifeId)||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)){CancelDash();return;}
     if(CastingSkill==230)SetActorRotation(BreakthroughForward.Rotation());
     if(GetWorld()->GetTimeSeconds()>=DashUntil)
     {
-        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool Bound=CastingSkill==53;const bool Dance=CastingSkill==113;const bool Breakthrough=CastingSkill==230;CancelDash(false);
+        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool Dance=CastingSkill==113;const bool Breakthrough=CastingSkill==230;CancelDash(false);
         if(Breakthrough)FinishBreakthrough();
         if(Dance)AdvanceDanceLeg();
-        if(Bound)FinishBoundShotRoll();
         if(Shadow){CastingRank.RangeCentimeters=130;CompleteSkillCast();if(CastingSkill==90)CancelSkillCast();bShadowChargeAuthorized=false;ShadowChargeLifeId=0;}
     }
 }
 void ACelestCharacter::CancelDash(bool bCancelShadow)
 {
+    if(bOriginalRoll){if(HasAuthority())MulticastBoundRoll(FVector::ZeroVector,0);else FinishOriginalRoll();}
     if(DashRootMotionId)GetCharacterMovement()->RemoveRootMotionSourceByID(DashRootMotionId);
     DashRootMotionId=0;bDashActive=false;DashUntil=0;GetCharacterMovement()->StopMovementImmediately();
     if(HasAuthority())MulticastDash(FVector::ZeroVector,0);
@@ -67,4 +75,11 @@ void ACelestCharacter::StartDashMotion(FVector Goal,double Duration)
 {
     auto Motion=MakeShared<FRootMotionSource_MoveToForce>();Motion->InstanceName=TEXT("CelestDash");Motion->Priority=500;Motion->AccumulateMode=ERootMotionAccumulateMode::Override;Motion->StartLocation=GetActorLocation();Motion->TargetLocation=Goal;Motion->Duration=float(Duration);Motion->bRestrictSpeedToExpected=true;Motion->FinishVelocityParams.Mode=ERootMotionFinishVelocityMode::SetVelocity;Motion->FinishVelocityParams.SetVelocity=FVector::ZeroVector;
     DashRootMotionId=GetCharacterMovement()->ApplyRootMotionSource(Motion);bDashActive=true;DashUntil=GetWorld()->GetTimeSeconds()+Duration;MulticastDash(Goal,float(Duration));
+}
+
+void ACelestCharacter::ServerCastMovementSkill_Implementation(int32 Bar,int32 Index,FVector Direction)
+{
+ if(!HasAuthority()||Direction.ContainsNaN()||Direction.SizeSquared()>1.01)return;
+ PendingDashDirection=FVector(Direction.X,Direction.Y,0).GetSafeNormal();
+ ServerCastToolbarSkill_Implementation(Bar,Index,nullptr);PendingDashDirection=FVector::ZeroVector;
 }

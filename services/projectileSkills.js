@@ -51,13 +51,13 @@ export function buildProjectileRanks(skill,classKey) {
     if(area&&skill.nr===38){rank.magicalBaseDamage=s.matk;if(!Number.isFinite(rank.magicalBaseDamage)||rank.magicalBaseDamage<0)throw Error('Invalid earthquake magical rank');}
     if(area&&skill.nr===65)Object.assign(rank,{areaHitSlots:s.attackExecution.hitCount,areaMaxHitsPerTarget:s.attackExecution.maxHitsPerTargetPerActivation,areaSequenceSeconds:s.attackExecution.sequenceDurationSeconds,areaSequenceMinSeconds:s.attackExecution.sequenceMinDurationSeconds,areaSequenceMaxSeconds:s.attackExecution.sequenceMaxDurationSeconds,areaSequenceScalesWithAttackSpeed:s.attackExecution.sequenceScalesWithAttackSpeed});
     if(dance)Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:s.attackArea.radiusMeters*100,danceHitCount:curveValue(s.attackExecution.hitCountScaling,i+1),danceSeconds:s.animationDurationSeconds});
-    if(bound)Object.assign(rank,{damageType:'physical',delivery:'physicalProjectile',rangeCentimeters:1000,boundRollCentimeters:s.movement.distanceMeters*100,boundRollSeconds:s.movement.rollDurationSeconds});
+    if(bound)Object.assign(rank,{damageType:'physical',delivery:'physicalProjectile',rangeCentimeters:1000,boundTether:s.groundTether??{anchorOffsetMeters:1,radiusMeters:1.5,maxSeconds:3,smallSlowFraction:.4,mediumSlowFraction:.2,largeImmune:true,bossImmune:true}});
     if(shadow){Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:skill.nr===90?300:200,requiresStealth:true,temporaryRevealSeconds:s.stealthInteraction?.temporaryRevealSeconds??0});if(s.nr===90)Object.assign(rank,{shadowChargeMinSeconds:s.movement.durationRangeSeconds.min,shadowChargeMaxSeconds:s.movement.durationRangeSeconds.max});}
     if(burst){Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:200,burstWindowSeconds:s.burstUsage.applicationWindowSeconds,burstIntervalSeconds:s.burstUsage.betweenUsesCooldownSeconds,burstThreshold:s.burstUsage.belowTargetHealthFractionByLevel[i],burstUses:s.burstUsage.usesBelowThresholdByLevel[i],burstMultiplier:curveValue(s.attackExecution.damageMultiplierScaling,i+1),burstArmorIgnore:s.attackExecution.armorIgnoreFractionByLevel[i]});}
     if(batchArea){rank.areaExecution=areaExecution(s);rank.mana=s.mana??0;if(skill.nr===258)rank.castSeconds+=s.attackExecution.channelTimeSeconds;}
     const threat=s.effects?.find(e=>e.type==='threatGain');if(threat)rank.activationThreat=threat.value;
     rank.hitEffects=singleHitEffects(s);
-    const debuffs=targetDebuffs(s);if(debuffs.length)rank.debuffs=debuffs;
+    const debuffs=bound?[]:targetDebuffs(s);if(debuffs.length)rank.debuffs=debuffs;
     return rank;
   });
 }

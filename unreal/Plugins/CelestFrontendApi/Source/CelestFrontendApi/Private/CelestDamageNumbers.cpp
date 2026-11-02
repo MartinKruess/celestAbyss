@@ -9,6 +9,7 @@
 #include "CelestPlayerState.h"
 #include "CelestDamagePreviewArea.h"
 #include "EngineUtils.h"
+#include "GameFramework/PlayerStart.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
@@ -17,6 +18,21 @@ void ACelestPlayerController::ServerVisitDamagePreview_Implementation()
     const auto* State=GetPlayerState<ACelestPlayerState>();APawn* PreviewPawn=GetPawn();
     UE_LOG(LogTemp,Display,TEXT("[CelestDamagePreview] request state=%d loaded=%d pawn=%d ended=%d"),State!=nullptr,State&&State->bCharacterLoaded,PreviewPawn!=nullptr,HasEndedGameSession());
     if(!FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups"))||!State||!State->bCharacterLoaded||State->Health.Current<=0||!PreviewPawn||HasEndedGameSession())return;
+    // A persisted login on the preview platform has no usable return point.
+    // Return to the normal map's actual PlayerStart instead of toggling within the platform.
+    for(TActorIterator<ACelestDamagePreviewArea> It(GetWorld());It;++It)
+    {
+        const auto OnPreview=[&](FVector P){return FMath::Abs(P.X-It->GetActorLocation().X)<2000;};
+        if(OnPreview(PreviewPawn->GetActorLocation())&&(!DamagePreviewReturn.IsSet()||OnPreview(DamagePreviewReturn.GetValue())))
+        {
+            for(TActorIterator<APlayerStart> Start(GetWorld());Start;++Start)
+            {
+                FVector Destination=Start->GetActorLocation();const FRotator Rotation=Start->GetActorRotation();
+                if(!OnPreview(Destination)&&GetWorld()->FindTeleportSpot(PreviewPawn,Destination,Rotation)&&PreviewPawn->TeleportTo(Destination,Rotation))
+                {DamagePreviewReturn.Reset();ClientInventoryNotice(TEXT("Zurueck auf der normalen Monster-/NPC-Spielflaeche."));return;}
+            }
+        }
+    }
     if(DamagePreviewReturn.IsSet())
     {if(PreviewPawn->TeleportTo(DamagePreviewReturn.GetValue(),PreviewPawn->GetActorRotation()))DamagePreviewReturn.Reset();return;}
     for(TActorIterator<ACelestDamagePreviewArea> It(GetWorld());It;++It)

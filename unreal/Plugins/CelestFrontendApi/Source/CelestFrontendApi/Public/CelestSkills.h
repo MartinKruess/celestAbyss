@@ -106,8 +106,11 @@ struct FCelestProjectileRank
     UPROPERTY(NotReplicated) bool bAreaRepeatTargetAcrossRays=false;
     UPROPERTY(NotReplicated) double KnockbackCentimeters=0;
     UPROPERTY(NotReplicated) double HealthCostFraction=0;
-    UPROPERTY(NotReplicated) double BoundRollCentimeters=0;
-    UPROPERTY(NotReplicated) double BoundRollSeconds=0;
+    UPROPERTY(NotReplicated) double BoundAnchorOffset=100;
+    UPROPERTY(NotReplicated) double BoundRadius=150;
+    UPROPERTY(NotReplicated) double BoundMaxSeconds=3;
+    UPROPERTY(NotReplicated) double BoundSmallSlow=.4;
+    UPROPERTY(NotReplicated) double BoundMediumSlow=.2;
     UPROPERTY(NotReplicated) double ShadowChargeMinSeconds=0;
     UPROPERTY(NotReplicated) double ShadowChargeMaxSeconds=0;
     UPROPERTY(NotReplicated) double ActivationThreat=0;

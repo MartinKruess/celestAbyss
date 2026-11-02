@@ -1,12 +1,17 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestCharacter.h"
+#include "CelestOriginalRoll.h"
+#include "Animation/AnimSequence.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
 #include "CelestArrowProjectile.h"
+#include "CelestBoundTether.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -28,17 +33,46 @@ bool FCelestBoundShotTest::RunTest(const FString&)
  auto* T=W->SpawnActor<ACelestCreature>(FVector(3600,0,Z),FRotator::ZeroRotator);T->InitializeCreature(100,1e6,0,0);
  FCelestToolbarSkill B;B.Bar=1;B.Index=0;B.Number=53;S->Progress.ToolbarSkills={B};S->Mana.Current=S->Mana.Maximum;
  auto Near=[&](const TCHAR* L,double X,double Y){TestTrue(L,FMath::IsNearlyEqual(X,Y,.01));};const double Mana=S->Mana.Current;
- C->ServerCastToolbarSkill_Implementation(1,0,T);TestEqual(TEXT("Toolbar starts confirmed skill"),C->CastingSkill,53);Near(TEXT("Right from character perspective is positive Y"),C->BoundRollGoal.Y,200);Near(TEXT("No mana before first shot"),S->Mana.Current,Mana);
- C->CompleteSkillCast();TestFalse(TEXT("Generic completion cannot bypass sequence"),C->bBoundFirstReleased);C->ReleaseBoundShot();TestTrue(TEXT("First shot starts roll"),C->bBoundFirstReleased&&C->bDashActive);Near(TEXT("Mana paid once"),S->Mana.Current,Mana-54);const double ShotDamage=C->BoundShotDamage;TestTrue(TEXT("Damage snapshot is valid"),ShotDamage>0);TestEqual(TEXT("One cooldown"),S->SkillCooldowns.FilterByPredicate([](const auto& CD){return CD.Number==53;}).Num(),1);
- TSharedPtr<FCelestBoundShotPair> Pair=C->BoundPair;int32 First=0;for(TActorIterator<ACelestArrowProjectile> It(W);It;++It)if(It->SourceSkillNumber==53){First++;TestTrue(TEXT("First projectile shares activation"),It->BoundPair==Pair);}
- TestEqual(TEXT("Only first arrow before roll end"),First,1);const double Finish=C->DashUntil;PC->UnPossess();C->SetPlayerState(S);C->GetCharacterMovement()->bRunPhysicsWithNoController=true;for(int32 I=0;I<50;++I)C->GetCharacterMovement()->TickComponent(.05f,LEVELTICK_All,nullptr);PC->Possess(C);C->SetPlayerState(S);Near(TEXT("Actual capsule travels two metres right"),C->GetActorLocation().Y,200);W->TimeSeconds=Finish+.01;C->TickDash();TestEqual(TEXT("Sequence finishes"),C->CastingSkill,0);Near(TEXT("Second shot costs no additional mana"),S->Mana.Current,Mana-54);
- int32 Second=0;for(TActorIterator<ACelestArrowProjectile> It(W);It;++It)if(It->SourceSkillNumber==53){Second++;TestTrue(TEXT("Both projectiles share same pair"),It->BoundPair==Pair);}TestEqual(TEXT("Exactly two arrows"),Second,2);C->TickDash();
- Pair->Record(T,0,ShotDamage,PC);TestTrue(TEXT("Single hit does not root"),T->Debuffs.IsEmpty());Pair->Record(T,0,ShotDamage,PC);TestTrue(TEXT("Duplicate first hit is not both hits"),T->Debuffs.IsEmpty());Pair->Record(T,1,0,PC);TestTrue(TEXT("Miss or full block cannot complete pair"),T->Debuffs.IsEmpty());Pair->Record(T,1,ShotDamage,PC);TestEqual(TEXT("Both hits root exactly once"),T->Debuffs.Num(),1);Near(TEXT("Max-rank root lasts three seconds"),T->Debuffs[0].Until,W->TimeSeconds+3);Pair->Record(T,1,ShotDamage,PC);TestEqual(TEXT("Repeated callback cannot duplicate root"),T->Debuffs.Num(),1);
- T->Debuffs.Reset();Pair->HitMask=0;Pair->bRootApplied=false;const double BeforeImpact=T->Health;
- for(TActorIterator<ACelestArrowProjectile> It(W);It;++It)if(It->SourceSkillNumber==53){It->HitEffects.bGuaranteedHit=true;It->Tick(1.f);}
- TestTrue(TEXT("Real projectiles deliver their damage through collision"),T->Health<BeforeImpact);TestTrue(TEXT("Real pair impacts apply root"),Pair->bRootApplied);TestEqual(TEXT("Root applied after both real projectiles"),T->Debuffs.Num(),1);
- auto Other=MakeShared<FCelestBoundShotPair>();Other->Source=S;Other->LifeId=S->CombatLifeId;Other->Target=T;Other->RootEffects=Pair->RootEffects;Other->Record(T,1,10,PC);TestFalse(TEXT("Second hit alone cannot root"),Other->bRootApplied);S->CombatLifeId++;Other->Record(T,0,10,PC);TestFalse(TEXT("Old life cannot complete a pair"),Other->bRootApplied);
- S->SkillCooldowns.Empty();C->SetActorLocation({3000,0,Z});C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);C->ServerCastToolbarSkill_Implementation(1,0,T);C->ReleaseBoundShot();const double Paid=S->Mana.Current;C->CancelSkillCast();TestFalse(TEXT("Cancellation stops movement"),C->bDashActive);TestEqual(TEXT("Cancellation clears sequence"),C->CastingSkill,0);Near(TEXT("Cancellation after first shot does not refund"),S->Mana.Current,Paid);TestTrue(TEXT("Cooldown remains after cancellation"),S->SkillCooldownRemaining(53,W->TimeSeconds)>0);
+
+ C->ServerCastToolbarSkill_Implementation(1,0,T);TestEqual(TEXT("Toolbar starts bound shot"),C->CastingSkill,53);Near(TEXT("No mana before release"),S->Mana.Current,Mana);
+ C->ReleaseBoundShot();TestEqual(TEXT("Release leaves player free"),C->CastingSkill,0);TestFalse(TEXT("No roll or dash"),C->bDashActive);Near(TEXT("Mana paid once"),S->Mana.Current,Mana-54);
+ TArray<ACelestArrowProjectile*> Arrows;ACelestBoundTether* Link=nullptr;
+ for(TActorIterator<ACelestArrowProjectile> It(W);It;++It)if(It->SourceSkillNumber==53)Arrows.Add(*It);
+ for(TActorIterator<ACelestBoundTether> It(W);It;++It)Link=*It;
+ TestEqual(TEXT("Both arrows released together"),Arrows.Num(),2);if(!Link)return false;Link->DispatchBeginPlay();
+ Near(TEXT("Anchor one metre toward caster"),Link->Anchor.X,3500);
+ for(auto* Arrow:Arrows){Arrow->HitEffects.bGuaranteedHit=true;Arrow->Tick(1.f);}
+ Link->Tick(.01f);TestTrue(TEXT("Both real impacts activate tether"),Link->bActive);TestTrue(TEXT("Body arrow damages target"),T->Health<1e6);
+ Near(TEXT("Small slows by forty percent"),T->GetMovementMultiplier(),.6);T->TetherSize=ECelestTetherSize::Medium;Near(TEXT("Medium slows by twenty percent"),T->GetMovementMultiplier(),.8);
+ T->bBoss=true;Near(TEXT("Boss never slowed"),T->GetMovementMultiplier(),1);T->bBoss=false;
+ T->TetherSize=ECelestTetherSize::Large;Near(TEXT("Large never slowed"),T->GetMovementMultiplier(),1);T->TetherSize=ECelestTetherSize::Small;
+ T->SetActorLocation(Link->Anchor+FVector(151,0,100));Near(TEXT("Outside radius immediately unblocked"),T->GetMovementMultiplier(),1);Link->Tick(.01f);TestTrue(TEXT("Leaving radius breaks tether permanently"),Link->IsActorBeingDestroyed());
+ TestTrue(TEXT("Body arrow removed with rope"),Arrows[0]->IsActorBeingDestroyed());TestTrue(TEXT("Ground arrow removed with rope"),Arrows[1]->IsActorBeingDestroyed());
+ auto* Timeout=W->SpawnActor<ACelestBoundTether>();Timeout->Target=T;Timeout->Source=S;Timeout->SourceLife=S->CombatLifeId;Timeout->Anchor=T->GetActorLocation();Timeout->bActive=true;Timeout->Until=W->TimeSeconds+3;T->BoundTethers.Add(Timeout);
+ Near(TEXT("Stationary target initially slowed"),T->GetMovementMultiplier(),.6);W->TimeSeconds+=3;Near(TEXT("Stationary target released at three seconds"),T->GetMovementMultiplier(),1);
+ Timeout->Until=W->TimeSeconds+3;S->CombatLifeId++;Near(TEXT("Previous life cannot retain tether"),T->GetMovementMultiplier(),1);
+
+ S->SkillCooldowns.Reset();S->Stamina.Current=S->Stamina.Maximum;S->Stamina.bReady=true;
+ if(auto* Dodge=S->Skills.FindByPredicate([](const auto& V){return V.Number==14;})){Dodge->LearnedLevel=1;Dodge->bLearnedLevelKnown=true;}
+ S->Progress.ToolbarSkills[0].Number=14;C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ auto* Arm=NewObject<USpringArmComponent>(C);C->AddInstanceComponent(Arm);Arm->SetupAttachment(C->GetMesh());Arm->SetRelativeLocation(FVector(0,0,80));Arm->RegisterComponent();
+ Arm->bEnableCameraLag=false;Arm->CameraLagSpeed=7.f;Arm->CameraLagMaxDistance=25.f;const FTransform CameraRelative=Arm->GetRelativeTransform();
+ const double Stamina=S->Stamina.Current;C->ServerCastMovementSkill_Implementation(1,0,FVector(0,1,0));
+ TestTrue(TEXT("Dodge starts without an enemy target"),C->bDashActive);Near(TEXT("Dodge turns right immediately"),C->GetActorRotation().Yaw,90);
+ TestTrue(TEXT("Roll camera follows stable capsule anchor"),Arm->GetAttachParent()==C->GetRootComponent());
+ TestTrue(TEXT("Roll camera position is damped"),Arm->bEnableCameraLag);Near(TEXT("Roll camera damping speed"),Arm->CameraLagSpeed,12);
+ auto* Original=CelestOriginalRoll::Clip();TestNotNull(TEXT("Original accepted candidate exists"),Original);
+ if(Original){Near(TEXT("Dodge skips two source frames at double speed"),C->DashUntil-W->TimeSeconds,(Original->GetPlayLength()-2.f/60.f)/2.f);TestTrue(TEXT("Original travel is not clamped to two metres"),CelestOriginalRoll::Offset(Original->GetPlayLength()).Size()>400);
+ TestTrue(TEXT("Trimmed root motion starts without a position jump"),CelestOriginalRoll::Travel(0).IsNearlyZero());
+ FRootMotionSource_CelestOriginalRoll Motion;Motion.Start=C->GetActorLocation();Motion.Heading=FQuat::Identity;Motion.Duration=CelestOriginalRoll::Duration();
+ const float Step=Original->GetPlayLength()*.25f/2.f;Motion.PrepareRootMotion(Step,Step,*C,*C->GetCharacterMovement());
+ const FVector Travel=Motion.RootMotionParams.GetRootMotionTransform().GetTranslation()*Step;
+ TestTrue(TEXT("Capsule follows original quarter-phase path, not linear endpoint scaling"),Travel.Equals((CelestOriginalRoll::Offset(2.f/60.f+Step*2.f)-CelestOriginalRoll::Offset(2.f/60.f)),.01));}
+ Near(TEXT("Dodge pays its existing stamina cost"),S->Stamina.Current,Stamina-S->Stamina.Maximum*.15);C->CancelDash();
+ C->RestoreRollCamera();TestTrue(TEXT("Camera attachment restored"),Arm->GetAttachParent()==C->GetMesh());TestTrue(TEXT("Camera offset restored"),Arm->GetRelativeTransform().Equals(CameraRelative));
+ TestFalse(TEXT("Camera lag setting restored"),Arm->bEnableCameraLag);Near(TEXT("Camera lag speed restored"),Arm->CameraLagSpeed,7);Near(TEXT("Camera lag limit restored"),Arm->CameraLagMaxDistance,25);
+ const double AfterDodge=S->Stamina.Current;S->SkillCooldowns.Reset();C->ServerCastMovementSkill_Implementation(1,0,FVector(100,0,0));
+ TestFalse(TEXT("Oversized client direction rejected"),C->bDashActive);Near(TEXT("Rejected direction costs nothing"),S->Stamina.Current,AfterDodge);
  GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
 }
 #endif

@@ -38,7 +38,7 @@ bool FCelestMovementBuffTest::RunTest(const FString&)
         TestEqual(TEXT("One effect per successful activation"),Bursts(),Level);
         TestEqual(TEXT("Rank cost paid once"),State->Mana.Current,100.-(47+19*(Level-1)));
         TestEqual(TEXT("Rank points applied"),State->MovementBuffPoints,Points);
-        Pawn->Tick(.001f);TestEqual(TEXT("Walk speed adds raw points"),double(Pawn->GetCharacterMovement()->MaxWalkSpeed),240.+Points);
+        Pawn->Tick(.001f);TestEqual(TEXT("Walk speed adds raw points"),double(Pawn->GetCharacterMovement()->MaxWalkSpeed),450.+Points);
         Pawn->bWantsToRun=true;Pawn->Tick(.001f);Pawn->bWantsToRun=false;
         TestEqual(TEXT("Run speed adds the same raw points"),double(Pawn->GetCharacterMovement()->MaxWalkSpeed),600.+Points);
         TestTrue(TEXT("Cooldown starts after success"),State->SkillCooldownRemaining(191,World->GetTimeSeconds())>0);
@@ -55,7 +55,7 @@ bool FCelestMovementBuffTest::RunTest(const FString&)
     TestEqual(TEXT("Buff restored before play"),Rejoined->MovementBuffPoints,10.);
     TestEqual(TEXT("Offline time does not consume duration"),Rejoined->Snapshot().ActiveBuffs[0].RemainingSeconds,123.5);
     State->ActiveBuffs[0].Until=World->GetTimeSeconds()-.1;State->RefreshMovementBuffs();Pawn->Tick(.001f);
-    TestEqual(TEXT("Expiry removes bonus"),State->MovementBuffPoints,0.);TestEqual(TEXT("Walk baseline restored"),Pawn->GetCharacterMovement()->MaxWalkSpeed,240.f);
+    TestEqual(TEXT("Expiry removes bonus"),State->MovementBuffPoints,0.);TestEqual(TEXT("Walk baseline restored"),Pawn->GetCharacterMovement()->MaxWalkSpeed,450.f);
     TestEqual(TEXT("Expired buffs are not saved"),State->Snapshot().ActiveBuffs.Num(),0);
     State->Load(A);Pawn->ServerCastToolbarSkill_Implementation(1,0,nullptr);
     Pawn->GetCharacterMovement()->Velocity=FVector(30,0,0);Pawn->Tick(.01f);Pawn->GetCharacterMovement()->Velocity=FVector::ZeroVector;

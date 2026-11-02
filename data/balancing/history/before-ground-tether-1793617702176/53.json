@@ -1,0 +1,166 @@
+{
+  "_id": "6acc1c7e4826525c70d04b98",
+  "skillName_eng": "Bound Shot",
+  "__v": 0,
+  "category": "active",
+  "cd": 17,
+  "charClass": [
+    "Hunter",
+    "Archer"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Erster Seilpfeil, dann eine Vorwärtsrolle 2 Meter nach rechts aus Sicht der zum Ziel blickenden Figur, danach ein zweiter Seilpfeil auf dasselbe Ziel. Jeder Schuss verursacht die Hälfte des Gesamtschadens einschließlich des Charakterangriffs. Nur wenn beide Schüsse dieses Ziel erfolgreich treffen, greift die vorhandene Fesselung: 1 bis 3 Sekunden auf Stufe 1 bis 10. Gesamter physischer Skill-Grundschaden 37, +18 je weiterer Stufe, maximal 199 pro Anwendung. Mana 9, +5 je weiterer Stufe, maximal 54; einmalige Zahlung beim ersten Schuss. Castzeit 0,4 Sekunden vor dem ersten Schuss; die Rolle dauert anschließend 2,37 Sekunden im natürlichen Tempo der vorhandenen Animation. Cooldown 17 Sekunden ab dem ersten Schuss. Keine Zugwirkung, keine Unverwundbarkeit während der Rolle. Bestehende Fesselungsregeln werden übernommen.",
+  "description_eng": "First tether shot, then a forward roll two meters to the character's right, then a second shot at the same target. Each shot deals half of the total damage including character attack. Both shots must successfully hit that target to apply the existing 1 to 3 second root. Total physical skill base damage 37 +18 per additional rank, maximum 199. Mana 9 +5 per additional rank, maximum 54, paid once at the first shot. Cast time 0.4 seconds before the first shot; roll duration 2.37 seconds at natural animation speed. Cooldown 17 seconds from the first shot. No pull or invulnerability.",
+  "dmgType": "physical",
+  "dur": 1,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 53,
+  "patk": 37,
+  "skillName_de": "Gebundener Schuss",
+  "skillpoints": 1,
+  "castTimeSeconds": 0.4,
+  "durationScaling": {
+    "type": "linear",
+    "base": 1,
+    "perLevel": 0.2222222222222222
+  },
+  "effects": [
+    {
+      "key": "bound-shot-root",
+      "type": "control",
+      "target": "enemy",
+      "controlKind": "root",
+      "value": 1,
+      "unit": "flat",
+      "durationSeconds": 1,
+      "durationScaling": {
+        "type": "linear",
+        "base": 1,
+        "perLevel": 0.2222222222222222
+      },
+      "actionRestrictionsStatus": "defined"
+    }
+  ],
+  "mana": 9,
+  "movement": {
+    "type": "shotRollShot",
+    "rollDirection": "right",
+    "distanceMeters": 2,
+    "rollDurationSeconds": 2.3666666666666667,
+    "damageFractionPerShot": 0.5,
+    "rootRequiresBothHits": true
+  },
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 9,
+        "perLevel": 5
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 37,
+      "perLevel": 18
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 1,
+          "perLevel": 0.2222222222222222
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "0",
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 1,
+          "perLevel": 0.2222222222222222
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 9,
+            "perLevel": 5
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 37,
+          "perLevel": 18
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 17,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

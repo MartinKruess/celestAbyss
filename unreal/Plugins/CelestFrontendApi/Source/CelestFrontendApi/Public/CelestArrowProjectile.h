@@ -17,25 +17,17 @@ namespace CelestArrow
     inline bool IsSkill(int32 N){return N==37||N==51||N==86||N==88||N==97||N==121;}
 }
 
-// Shared only by the two arrows of one server-authorized activation.
-struct FCelestBoundShotPair
-{
-    TWeakObjectPtr<class ACelestCreature> Target;
-    TWeakObjectPtr<class ACelestPlayerState> Source;
-    uint64 LifeId=0;
-    uint8 HitMask=0;
-    bool bRootApplied=false;
-    TArray<FCelestDebuffSpec> RootEffects;
-    void Record(class ACelestCreature* HitTarget,uint8 Shot,double Applied,AController* Controller);
-};
-
 UCLASS()
 class CELESTFRONTENDAPI_API ACelestArrowProjectile : public AActor
 {
     GENERATED_BODY()
 public:
-    TSharedPtr<FCelestBoundShotPair> BoundPair;
-    uint8 BoundShotIndex=0;
+    bool HasImpacted()const{return bStuck;}
+    bool bGroundAnchor=false,bBoundTargetHit=false;
+    double FlightSpeed=CelestArrow::Speed;
+    void LaunchAnchor(FVector Point);
+    void AimAtLowestVisible(AActor* Target);
+
     FCelestArrowEffects Effects;
     FCelestSingleHitEffects HitEffects;
     UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;

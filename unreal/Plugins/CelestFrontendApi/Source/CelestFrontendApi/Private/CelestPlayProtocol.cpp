@@ -221,7 +221,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         if((*S)->HasField(TEXT("buffUnavailableReason"))&&(!(*S)->TryGetStringField(TEXT("buffUnavailableReason"),Skill.BuffUnavailableReason)||Skill.BuffUnavailableReason.Len()>512))return false;
         if((*S)->HasField(TEXT("dashRanks")))
         {
-            const TArray<TSharedPtr<FJsonValue>>* Ranks;if(!(*S)->TryGetArrayField(TEXT("dashRanks"),Ranks)||(!Ranks->IsEmpty()&&(Skill.Number!=21||Skill.Type!=TEXT("movement")||Ranks->Num()!=Skill.MaximumLevel)))return false;
+            const TArray<TSharedPtr<FJsonValue>>* Ranks;if(!(*S)->TryGetArrayField(TEXT("dashRanks"),Ranks)||(!Ranks->IsEmpty()&&((Skill.Number!=21&&Skill.Number!=14)||Skill.Type!=TEXT("movement")||Ranks->Num()!=Skill.MaximumLevel)))return false;
             for(const auto& V:*Ranks){const TSharedPtr<FJsonObject>* R;FCelestDashRank D;if(!V->TryGetObject(R)||!(*R)->TryGetNumberField(TEXT("distanceCentimeters"),D.DistanceCentimeters)||!(*R)->TryGetNumberField(TEXT("durationSeconds"),D.DurationSeconds)||!(*R)->TryGetNumberField(TEXT("cooldownSeconds"),D.CooldownSeconds)||!(*R)->TryGetNumberField(TEXT("staminaFraction"),D.StaminaFraction))return false;
             for(double N:{D.DistanceCentimeters,D.DurationSeconds,D.CooldownSeconds,D.StaminaFraction})if(!FMath::IsFinite(N)||N<0)return false;
             if(D.DistanceCentimeters<=0||D.DistanceCentimeters>5000||D.DurationSeconds<=0||D.DurationSeconds>60||D.CooldownSeconds>86400||D.StaminaFraction>1)return false;Skill.DashRanks.Add(D);}
@@ -410,7 +410,13 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     Rank.AreaMaxTargets=int32(AreaMaximum);for(double N:{Rank.AreaRadiusCentimeters,Rank.AreaLengthCentimeters,Rank.AreaNearWidthCentimeters,Rank.AreaFarWidthCentimeters})if(!FMath::IsFinite(N)||N<0||N>5000)return false;
                     if(Rank.AreaRadiusCentimeters<=0||!FMath::IsFinite(Rank.HealthCostFraction)||Rank.HealthCostFraction<0||Rank.HealthCostFraction>=1||(Rank.AreaRayAngles.IsEmpty()&&((Rank.AreaLengthCentimeters>0)!=(Rank.AreaNearWidthCentimeters>0&&Rank.AreaFarWidthCentimeters>0))))return false;
                 }
-                if((*R)->HasField(TEXT("boundRollCentimeters"))&&(!(*R)->TryGetNumberField(TEXT("boundRollCentimeters"),Rank.BoundRollCentimeters)||!(*R)->TryGetNumberField(TEXT("boundRollSeconds"),Rank.BoundRollSeconds)||Skill.Number!=53||Rank.BoundRollCentimeters!=200||!FMath::IsNearlyEqual(Rank.BoundRollSeconds,142./60.,1e-5)))return false;
+                if((*R)->HasField(TEXT("boundTether")))
+                {
+                    const TSharedPtr<FJsonObject>* B;
+                    if(Skill.Number!=53||!(*R)->TryGetObjectField(TEXT("boundTether"),B)||!(*B)->TryGetNumberField(TEXT("anchorOffsetMeters"),Rank.BoundAnchorOffset)||!(*B)->TryGetNumberField(TEXT("radiusMeters"),Rank.BoundRadius)||!(*B)->TryGetNumberField(TEXT("maxSeconds"),Rank.BoundMaxSeconds)||!(*B)->TryGetNumberField(TEXT("smallSlowFraction"),Rank.BoundSmallSlow)||!(*B)->TryGetNumberField(TEXT("mediumSlowFraction"),Rank.BoundMediumSlow))return false;
+                    Rank.BoundAnchorOffset*=100;Rank.BoundRadius*=100;
+                    if(!FMath::IsFinite(Rank.BoundAnchorOffset)||!FMath::IsFinite(Rank.BoundRadius)||!FMath::IsFinite(Rank.BoundMaxSeconds)||!FMath::IsFinite(Rank.BoundSmallSlow)||!FMath::IsFinite(Rank.BoundMediumSlow)||Rank.BoundAnchorOffset<0||Rank.BoundAnchorOffset>500||Rank.BoundRadius<=0||Rank.BoundRadius>500||Rank.BoundMaxSeconds<=0||Rank.BoundMaxSeconds>10||Rank.BoundSmallSlow<0||Rank.BoundSmallSlow>=1||Rank.BoundMediumSlow<0||Rank.BoundMediumSlow>=1)return false;
+                }
                 if((*R)->HasField(TEXT("shadowChargeMinSeconds"))&&(!(*R)->TryGetNumberField(TEXT("shadowChargeMinSeconds"),Rank.ShadowChargeMinSeconds)||!(*R)->TryGetNumberField(TEXT("shadowChargeMaxSeconds"),Rank.ShadowChargeMaxSeconds)||Skill.Number!=90||!FMath::IsFinite(Rank.ShadowChargeMinSeconds)||!FMath::IsFinite(Rank.ShadowChargeMaxSeconds)||Rank.ShadowChargeMinSeconds<=0||Rank.ShadowChargeMaxSeconds<Rank.ShadowChargeMinSeconds||Rank.ShadowChargeMaxSeconds>10))return false;
                 if((*R)->HasField(TEXT("activationThreat"))&&(!(*R)->TryGetNumberField(TEXT("activationThreat"),Rank.ActivationThreat)||!FMath::IsFinite(Rank.ActivationThreat)||Rank.ActivationThreat<0||Rank.ActivationThreat>1e9))return false;
                 if((*R)->HasField(TEXT("hitEffects")))

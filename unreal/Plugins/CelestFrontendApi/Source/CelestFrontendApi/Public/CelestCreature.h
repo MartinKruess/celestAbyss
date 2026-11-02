@@ -4,6 +4,8 @@
 #include "CelestCombatDamage.h"
 #include "CelestDebuffs.h"
 #include "CelestCreature.generated.h"
+UENUM(BlueprintType)
+enum class ECelestTetherSize:uint8 {Small,Medium,Large};
 DECLARE_MULTICAST_DELEGATE(FCelestCreatureChanged);
 
 // Reusable gameplay creature base. Appearance, AI and loot presentation are supplied by variants.
@@ -14,6 +16,8 @@ class CELESTFRONTENDAPI_API ACelestCreature : public AActor
     GENERATED_BODY()
     friend class ACelestBatchArea;
 public:
+    UPROPERTY(EditAnywhere,Category="Celest|Combat") ECelestTetherSize TetherSize=ECelestTetherSize::Small;
+    TArray<TWeakObjectPtr<class ACelestBoundTether>> BoundTethers;
     bool ApplyPullStep(FVector Center,double DistanceCentimeters);
     bool ApplyKnockback(FVector Origin,double DistanceCentimeters);
     void ProcessKnockback();

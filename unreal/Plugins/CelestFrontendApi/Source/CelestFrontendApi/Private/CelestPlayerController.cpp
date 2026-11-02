@@ -115,6 +115,14 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     const auto* Skill=State->Skills.FindByPredicate([&](const auto& S){return S.Number==Binding->Number;});
     if(!Skill||!Skill->bLearnedLevelKnown||Skill->LearnedLevel<1)return;
     if(!State->CanUseSkill(*Skill)){ClientInventoryNotice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
+    if(!Skill->DashRanks.IsEmpty())
+    {
+        const float Forward=float(IsInputKeyDown(EKeys::W))-float(IsInputKeyDown(EKeys::S));
+        const float Right=float(IsInputKeyDown(EKeys::D))-float(IsInputKeyDown(EKeys::A));
+        const FRotator Yaw(0,GetControlRotation().Yaw,0);
+        const FVector Direction=Yaw.RotateVector(FVector(Forward,Right,0)).GetSafeNormal();
+        CancelAttackApproach();CharacterPawn->ServerCastMovementSkill(Bar,Index,Direction);return;
+    }
     if(!Skill->HealingRanks.IsEmpty()||!Skill->MovementBuffRanks.IsEmpty()||!Skill->BuffUnavailableReason.IsEmpty()||!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))
     {
         auto* Target=TrainingTarget.Get();

@@ -77,3 +77,16 @@ Beauftragte Zuordnung: Schild-Angriff 06 für Schildstoß #94, Brecher der Decku
 ## Bogen-Zustände (01.11.2026)
 
 Nutzer beurteilt den ersten Ablauf Idle am Rücken, Ready, Prepare, Fight als gut ausgeführt; Posen und Griff bleiben Entwürfe. Rücken–Hand braucht ausdrücklich keine Greifanimation, nur direktes Umhängen. Beim Verstauen die gesamte Ebene aus Bogen und Sehne parallel zum Rücken drehen, nicht nur die Längsachse schräg stellen. Sonst steht die Sehne trotz korrektem Ankerabstand nach hinten ab; die Nutzer-Seitenansicht machte das sichtbar. Kleidung und Köcher später zusätzlich prüfen.
+
+## Bogen und Rollen: bestätigte Trennung (02.11.2026)
+
+Die überarbeiteten Prepare-/Fight-Posen wurden im Spiel vom Nutzer positiv beurteilt. Arbeitsassets unter /Game/Combat/Animations/Bow/ReferenceWork, exakte Sicherung unter unreal/AnimationWork/Bow/Accepted-20261102. Für dauerhafte Single-Node-Vorschauen OverrideAnimationData speichern und das Level erneut öffnen; nur SetAnimation/PlayAnimation belegt keine persistierte Vorschau. Beim Ausrichten nicht den Oberarm bis zur sichtbaren Verdrehung erzwingen: akzeptierter Fight verteilt kleine Korrekturen auf Becken, Kopf und Bogendrehung um den Handgriff. Schätzwerte sind keine anatomischen Grenzen.
+
+Stand To Roll ist die ausgewählte Vorlage für die Ausweichrolle. Front Flip, Run To Flip und roll_forward sind für diesen Zweck verworfen, aber bleiben im Bestand. Ein Rollenclip muss mit der autoritativen Fortbewegung und Ein-/Ausblendung abgestimmt werden; die Auswahl der Vorlage ist keine Abnahme der Gameplaybewegung. WASD beim Auslösen gibt die kamerarelative Rollrichtung vor, die Figur dreht sich dorthin und verwendet weiterhin dieselbe Vorwärtsrolle.
+
+Die zwischenzeitliche Zuordnung von Stand To Roll zum Gebundenen Schuss ist überholt: #53 bekommt zwei gleichzeitige Pfeile und eine zeitlich begrenzte Verlangsamung am Bodenanker. Keine Rolle beim Schuss. Details und Prüfnachweise in docs/bound-shot-ground-tether.md. Kettenschuss bleibt separat und unverändert.
+
+
+### Ausweichrolle: Original ausdr�cklich angefordert (02.11.2026)
+
+Nach dem Spieltest lehnt der Nutzer die Beinbewegung des bisherigen In-place-Ablegers ab. Neue Vorgabe: A_Mixamo_Stand_To_Roll unver�ndert mit vollst�ndiger Originall�nge und Autorenbahn verwenden; keine Begrenzung auf zwei Meter/eine Sekunde. Die gemessenen circa 2,37 Sekunden/4,28 Meter sind keine neue Vorgabe. Bei der Einbindung Originalpose und Gameplay-AnimBP getrennt pr�fen: Fu�-IK und Postprocess k�nnen einen korrekt retargeteten Clip im Spiel verf�lschen. Der neue Integrationsstand verwendet den Originalclip im Single-Node-Player und die aus demselben Asset gelesene horizontale Root-Bahn f�r die Kapsel; normale Animationsklasse danach wiederherstellen. Native Pr�fungen bestanden, gemeinsame Sichtabnahme dieses neuen Standes noch offen. Nicht aus bestandenen Techniktests erneut eine visuelle Freigabe ableiten.

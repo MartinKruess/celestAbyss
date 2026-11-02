@@ -8,6 +8,7 @@
 #include "CelestArrowProjectile.h"
 #include "CelestArrowFacing.h"
 #include "CelestPrototypeBow.h"
+#include "CelestBowPose.h"
 #include "CelestCombatRange.h"
 #include "CelestMagicFlight.h"
 #include "CelestAttackSpeed.h"
@@ -44,7 +45,8 @@ namespace
             {
                 Bow->Tags.Add(TEXT("HunterTestBow"));
                 Bow->AttachToComponent(Mesh,FAttachmentTransformRules::KeepWorldTransform,TEXT("hand_l"));
-                Bow->HandDock=Bow->GetRootComponent()->GetRelativeTransform();
+                Bow->HandDock=FTransform(FQuat(FVector::ForwardVector,PI),FVector(7,-3,0));
+                Bow->SetActorRelativeTransform(Bow->HandDock);
             }
         }
         if(Bow)
@@ -62,7 +64,13 @@ namespace
             USceneComponent* Parent=Stowed?Back:Mesh;const FName Socket=Stowed?NAME_None:FName(TEXT("hand_l"));
             if(Bow->GetRootComponent()->GetAttachParent()!=Parent||Bow->GetRootComponent()->GetAttachSocketName()!=Socket)
             {Bow->AttachToComponent(Parent,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);Bow->SetActorRelativeTransform(Stowed?FTransform::Identity:Bow->HandDock);}
-            const float Draw=Character->BowPresentation==3?1.f:0.f;
+            if(!Stowed)
+            {
+                const bool Reviewed=Character->BowPresentation>=2;
+                const FQuat Rotation=Character->BowPresentation==3?CelestBowPose::FightRotation():Character->BowPresentation==2?CelestBowPose::PrepareRotation():FQuat(FVector::ForwardVector,PI);
+                Bow->SetActorRelativeTransform(FTransform(Rotation,Reviewed?CelestBowPose::Palm():FVector(7,-3,0)));
+            }
+            const float Draw=Character->BowPresentation==3?CelestBowPose::FightDraw:Character->BowPresentation==2?CelestBowPose::PrepareDraw:0.f;
             if(!FMath::IsNearlyEqual(Bow->DrawAmount,Draw))Bow->SetDrawAmount(Draw);
             Bow->SetActorHiddenInGame(!Mesh->IsVisible());
         }
@@ -102,6 +110,7 @@ void ACelestCharacter::BeginPlay()
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
 {
+    RestoreRollCamera();
     TArray<AActor*> Attached;GetAttachedActors(Attached);
     for(auto* A:Attached)if(A->ActorHasTag(TEXT("HunterTestBow")))A->Destroy();
     CancelMeleeAutoAttack();GetWorldTimerManager().ClearTimer(HealingTimer);PendingHeals.Reset();GetWorldTimerManager().ClearTimer(ArrowWaveTimer);GetWorldTimerManager().ClearTimer(ReleaseTimer); GetWorldTimerManager().ClearTimer(ChargeTimer); GetWorldTimerManager().ClearTimer(SkillCastTimer); Super::EndPlay(Reason);
@@ -280,6 +289,7 @@ void ACelestCharacter::Tick(float Seconds)
     UpdateStealthVisibility();
     UpdateHunterTestBow(this,State);
     if(HasAuthority())TickDash();
+    TickOriginalRoll();
     ApplyDeathState();
     if(State->bDead){bArrowFacingActive=false;return;}
     if(bArrowFacingActive)
@@ -319,7 +329,7 @@ void ACelestCharacter::Tick(float Seconds)
     const bool Running=bWantsToRun && State->Stamina.Current>0 && State->Health.Current>0;
     const float SpeedFactor=FMath::Max(.1,State->Stats.Get(TEXT("movementSpeed")));
     // Buff rating points are absolute centimetres per second, shared by both modes.
-    Movement->MaxWalkSpeed=((Running?600.f:240.f)*SpeedFactor*(1.+State->MovementBuffFraction)+State->MovementBuffPoints)*State->DebuffMovementMultiplier();
+    Movement->MaxWalkSpeed=((Running?600.f:450.f)*SpeedFactor*(1.+State->MovementBuffFraction)+State->MovementBuffPoints)*State->DebuffMovementMultiplier();
     if(HasAuthority()) State->AdvanceStamina(Seconds,Running && Movement->IsMovingOnGround() && GetVelocity().SizeSquared2D()>1,Movement->IsFalling());
 }
 bool ACelestCharacter::CanJumpInternal_Implementation() const

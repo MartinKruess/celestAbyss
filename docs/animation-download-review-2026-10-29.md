@@ -28,3 +28,15 @@ Sichtung: sechs gerenderte Phasen je Clip (0/20/40/60/80/Ende), für fünf Kampf
 Technik: Die FBX enthalten neben `mixamo.com` auch einen Modell-Take `Take 001`. Nur den eigentlichen Mixamo-Downloadtake als Kandidaten verwenden. Automatische Unreal-Abtastung ergab bei vier Quellen 420 bzw. 1.920 fps; Kandidaten stattdessen mit expliziten 60 fps importiert, gleiche Dauer, Originale unverändert. Explizite Poseauswertung verhindert Referenzpose statt Animation in unbeaufsichtigten Screenshots. Neutrales Vorschaumaterial und zwei Richtungslichter dienen nur der Lesbarkeit und verändern keine Mesh-Assets.
 
 Werkzeuge: `AuditDownloadedAnimations.py`, `StageDownloadedAnimationReview.py`, `ImportDownloadedAnimations.py`, `RetargetDownloadedAnimations.py`, `ReviewDownloadedAnimations.py`, `ArchiveDownloadedAnimationCandidates.py`, `ValidateDownloadedAnimationCandidates.py`, jeweils unter `unreal/`; Bildübersichten über `scripts/renderDownloadedAnimationReview.py`. Audit-/Import-/Retarget-/Sichtberichte unter `tmp/downloaded-animation-*.json`. Neue staging-spezifische Namen sind bewusst getrennt; Skripte verweigern das Überschreiben früherer Kandidaten.
+
+## Nutzerentscheidung: Rollen-Vorlage (02.11.2026)
+
+Stand To Roll ist die ausgewählte Bewegungsvorlage sowohl für den Gebundenen Schuss (#53) als auch für die Ausweichrolle. roll_forward, Front Flip und Run To Flip wurden für diesen Zweck verworfen; ihre Originalassets bleiben erhalten. Die gemeinsame Vorlage bedeutet noch keine Freigabe des aktuellen Gameplaytempos oder der Übergänge: Der Nutzer bemängelt die langsame, unnatürlich wirkende aktuelle Einbindung beim Gebundenen Schuss. Dessen vorhandener In-place-Ableger basiert bereits auf Stand To Roll. Keine neue Vorlage suchen oder die Entscheidung erneut abfragen. Tempo, Weg, Bodenkontakt und Ein-/Ausblendung separat prüfen; die früher genannten zwei Meter waren eine grobe Nutzerschätzung, keine zwingende gestalterische Vorgabe. Die Zuordnung zur Ausweichrolle ist hier dokumentiert, noch nicht neu implementiert.
+
+
+### Aktualisierung 02.11.2026: Umsetzung nach Mechanikwechsel
+
+Die oben festgehaltene Zuordnung zum Gebundenen Schuss ist überholt: #53 verwendet jetzt zwei gleichzeitige Pfeile mit Bodenleine und keine Rolle. Stand To Roll ist für Ausweichrolle #14 eingebunden, mit kamerarelativem WASD und Drehung in Bewegungsrichtung. Zwei Meter und eine Sekunde sind der erste Spielteststand, keine abschließende Freigabe. Details und Prüfnachweise: [Gebundener Schuss und Ausweichrolle](bound-shot-ground-tether.md).
+
+
+Nach erneuter Nutzerkorrektur wird die Ausweichrolle jetzt direkt aus A_Mixamo_Stand_To_Roll mit Originaldauer und Originalbahn ausgef�hrt. Der fr�here In-place-/2-Meter-/1-Sekunde-Teststand ist abgelehnt und ersetzt. Original-UAsset unver�ndert ins Spielprojekt �bernommen. Gameplay-Sichtabnahme dieses neuen Stands noch offen.

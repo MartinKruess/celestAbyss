@@ -18,6 +18,10 @@ bool FCelestDashTest::RunTest(const FString&)
  FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;FCelestAdmission A;
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  bool Found=false;for(const auto& V:Cases)if(V->AsObject()->GetObjectField(TEXT("character"))->GetStringField(TEXT("class"))==TEXT("summoner")){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));Found=CelestPlayProtocol::ParseAdmission(J,A);break;}if(!TestTrue(TEXT("Real Dash and buff catalogue parses"),Found))return false;
+ // This subsystem fixture deliberately combines the actual Adventurer Dash with the Summoner rebate.
+ // It does not grant Dash to Summoner in the gameplay catalogue.
+ for(const auto& V:Cases)if(V->AsObject()->GetObjectField(TEXT("character"))->GetStringField(TEXT("class"))==TEXT("adventurer"))
+ {FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Other;if(!CelestPlayProtocol::ParseAdmission(J,Other))return false;for(const auto& Skill:Other.Skills)if(Skill.Number==21)A.Skills.Add(Skill);}
  for(auto& S:A.Skills)if(S.Number==21||S.Number==183){S.LearnedLevel=S.MaximumLevel;A.State.LearnedSkills.Add({S.Number,S.MaximumLevel});}
  auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);Floor->InitBoxExtent({3000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(0,0,100),FRotator::ZeroRotator);const double Z=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.15;C->SetActorLocation({0,0,Z});auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);

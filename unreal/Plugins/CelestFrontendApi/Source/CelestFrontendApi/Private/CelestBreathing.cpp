@@ -94,7 +94,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     double Clock=0;
     float Amount=0, ActivityAlpha=1;
     uint8 BowState=0;
-    float BowDelta=0,BowWeight=0;
+    float BowDelta=0,BowWeight=0,BowBodyWeight=0;
     TStrongObjectPtr<UAnimSequence> BowPoses[3];
     TArray<FQuat> BowRotations;
 
@@ -111,7 +111,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))BowState=C->BowPresentation;
             if(BowState>0&&!BowPoses[0].IsValid())
             {
-                const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowReady_Draft"),TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowPrepare_Draft"),TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowFight_Draft")};
+                const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowReady_Draft"),TEXT("/Game/Combat/Animations/Bow/ReferenceWork/A_BowPrepare_ReferenceWork"),TEXT("/Game/Combat/Animations/Bow/ReferenceWork/A_BowFight_ReferenceWork")};
                 for(int32 I=0;I<3;++I)BowPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
             }
             if(const auto* Main=Component->GetAnimInstance())
@@ -146,6 +146,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             const auto* Character=Cast<ACharacter>(Component->GetOwner());
             const bool Moving=Character && (Character->GetVelocity().SizeSquared()>25 || Character->GetCharacterMovement()->IsFalling());
             ActivityAlpha=FMath::FInterpTo(ActivityAlpha,Moving?0.f:1.f,DeltaSeconds,8.f);
+            BowBodyWeight=FMath::FInterpTo(BowBodyWeight,BowState>=2&&!Moving?1.f:0.f,DeltaSeconds,12.f);
         }
         Amount=(Remaining*CelestBreathing::QuietAmount(Clock)+Effort)*ActivityAlpha;
         BowWeight=FMath::FInterpTo(BowWeight,BowState>0?1.f:0.f,DeltaSeconds,12.f);
@@ -165,11 +166,13 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             {
                 const FCompactPoseBoneIndex Index(I);
                 const FString Name=Bones.GetReferenceSkeleton().GetBoneName(Bones.GetBoneIndicesArray()[I]).ToString();
-                if(!(Name.StartsWith(TEXT("upperarm_"))||Name.StartsWith(TEXT("lowerarm_"))||Name.StartsWith(TEXT("hand_"))||Name.StartsWith(TEXT("clavicle_"))||Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"))))continue;
-                const FQuat Target=FQuat::Slerp(Output.Pose[Index].GetRotation(),Bow.Pose[Index].GetRotation(),BowWeight).GetNormalized();
+                const bool Body=Name==TEXT("pelvis")||Name.StartsWith(TEXT("spine_"))||Name.StartsWith(TEXT("neck_"))||Name==TEXT("head")||Name.StartsWith(TEXT("thigh_"))||Name.StartsWith(TEXT("calf_"))||Name.StartsWith(TEXT("foot_"))||Name.StartsWith(TEXT("ball_"));
+                if(!(Body||Name.StartsWith(TEXT("upperarm_"))||Name.StartsWith(TEXT("lowerarm_"))||Name.StartsWith(TEXT("hand_"))||Name.StartsWith(TEXT("clavicle_"))||Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"))))continue;
+                const FQuat Target=FQuat::Slerp(Output.Pose[Index].GetRotation(),Bow.Pose[Index].GetRotation(),BowWeight*(Body?BowBodyWeight:1.f)).GetNormalized();
                 if(BowRotations[I]==FQuat::Identity)BowRotations[I]=Output.Pose[Index].GetRotation();
                 BowRotations[I]=FQuat::Slerp(BowRotations[I],Target,1.-FMath::Exp(-12.*BowDelta)).GetNormalized();
                 Output.Pose[Index].SetRotation(BowRotations[I]);
+                Output.Pose[Index].SetTranslation(FMath::Lerp(Output.Pose[Index].GetTranslation(),Bow.Pose[Index].GetTranslation(),BowWeight*(Body?BowBodyWeight:1.f)));
             }
         }
         else BowRotations.Reset();

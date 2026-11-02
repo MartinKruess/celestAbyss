@@ -7,7 +7,7 @@ if(@(Get-Process -Name UnrealEditor,UnrealEditor-Cmd -ErrorAction SilentlyContin
 $test=Get-Content (Join-Path $repoRoot 'tmp/bow-states-native.log') -Raw
 if($test -match 'Result=\{Fail\}' -or $test -notmatch 'Result=\{Success\}[^\r\n]*Path=\{Celest.Weapon.PrototypeBow\}'){throw 'Native bow test required'}
 $jobs=@()
-foreach($rel in @('Public/CelestPrototypeBow.h','Public/CelestCharacter.h','Private/CelestCharacter.cpp','Private/CelestPlayerController.cpp','Private/CelestArrowAttacks.cpp','Private/CelestBreathing.cpp','Private/Tests/CelestPrototypeBowTests.cpp')){
+foreach($rel in @('Public/CelestPrototypeBow.h','Public/CelestCharacter.h','Private/CelestCharacter.cpp','Private/CelestPrototypeBow.cpp','Private/CelestPlayerController.cpp','Private/CelestArrowAttacks.cpp','Private/CelestBreathing.cpp','Private/Tests/CelestPrototypeBowTests.cpp')){
  $path='Plugins/CelestFrontendApi/Source/CelestFrontendApi/'+$rel;$jobs+=@{source=(Join-Path $PSScriptRoot $path);relative=$path}
 }
 foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFrontendApi.pdb','UnrealEditor.modules')){$jobs+=@{source=(Join-Path $PSScriptRoot ('FrontendApiHost/Binaries/Win64/'+$name));relative=('Plugins/CelestFrontendApi/Binaries/Win64/'+$name)}}

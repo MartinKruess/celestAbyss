@@ -53,7 +53,7 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar,int32 Ind
     {Notice(TEXT("Zum Zaubern bitte stehen bleiben."));return;}
     if(!State->Mana.bReady || State->Mana.Current+1e-9<Rank.Mana){Notice(TEXT("Nicht genug Mana."));return;}
     if(!State->CanPayAttackSkill(Rank.Mana)){Notice(TEXT("Nicht genug Leben fuer Opfergabe."));return;}
-    if(Rank.BoundRollCentimeters>0){StartBoundShot(*Skill,Rank,Target);return;}
+    if(Skill->Number==53){StartBoundShot(*Skill,Rank,Target);return;}
     if(Rank.ShadowChargeMinSeconds>0){StartShadowCharge(*Skill,Rank,Target);return;}
     if(Rank.bPhysicalDirect&&(Skill->Number==19||Skill->Number==55||Skill->Number==94||Skill->Number==23||Skill->Number==95))
     {StartShieldSkillCast(*Skill,Rank,Target);return;}

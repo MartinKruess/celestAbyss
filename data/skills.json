@@ -1928,8 +1928,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Weiche mit einer Rolle aus. Auf Skilllevel 1 verbraucht sie 15 Prozent deiner maximalen Ausdauer und hat 4 Sekunden Cooldown, auf Skilllevel 2 sind es 10 Prozent und 2 Sekunden. Die Rolle dauert vorläufig 1 Sekunde und kostet kein Mana.",
-    "description_eng": "Dodge with a roll. At skill level 1 it costs 15 percent of maximum stamina with a 4 second cooldown; at level 2 it costs 10 percent with a 2 second cooldown. The provisional roll duration is 1 second. It costs no mana.",
+    "description_de": "Unver�nderte Stand-To-Roll-Vorlage in originalem Tempo und mit ihrer eigenen Bewegungsbahn (rund 2,37 Sekunden und 4,28 Meter). WASD bestimmt beim Ausl�sen die kamerarelative Richtung. Ohne Eingabe gilt Bewegung, sonst Blickrichtung. Die Messwerte sind keine zus�tzliche Strecken- oder Zeitbegrenzung. Bestehende Ausdauerkosten und Cooldowns bleiben erhalten; keine zus�tzliche Unverwundbarkeit.",
+    "description_eng": "Original Stand To Roll at authored speed and trajectory (approximately 2.37 seconds and 4.28 meters). Held camera-relative WASD selects direction, otherwise movement or facing. These measurements are not additional limits. Existing stamina cost and cooldown remain; no added invulnerability.",
     "dmgType": "Movement",
     "maxSkillLv": 2,
     "maxUpgradeLv": 10,
@@ -1943,7 +1943,7 @@
         2
       ]
     },
-    "dur": 1,
+    "dur": 2.3666666666666667,
     "resourceCosts": [
       {
         "resource": "mana",
@@ -2042,6 +2042,10 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "movement": {
+      "type": "directionalRoll",
+      "distanceMeters": 4.28268346
     }
   },
   {
@@ -8823,10 +8827,10 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erster Seilpfeil, dann eine Vorwärtsrolle 2 Meter nach rechts aus Sicht der zum Ziel blickenden Figur, danach ein zweiter Seilpfeil auf dasselbe Ziel. Jeder Schuss verursacht die Hälfte des Gesamtschadens einschließlich des Charakterangriffs. Nur wenn beide Schüsse dieses Ziel erfolgreich treffen, greift die vorhandene Fesselung: 1 bis 3 Sekunden auf Stufe 1 bis 10. Gesamter physischer Skill-Grundschaden 37, +18 je weiterer Stufe, maximal 199 pro Anwendung. Mana 9, +5 je weiterer Stufe, maximal 54; einmalige Zahlung beim ersten Schuss. Castzeit 0,4 Sekunden vor dem ersten Schuss; die Rolle dauert anschließend 2,37 Sekunden im natürlichen Tempo der vorhandenen Animation. Cooldown 17 Sekunden ab dem ersten Schuss. Keine Zugwirkung, keine Unverwundbarkeit während der Rolle. Bestehende Fesselungsregeln werden übernommen.",
-    "description_eng": "First tether shot, then a forward roll two meters to the character's right, then a second shot at the same target. Each shot deals half of the total damage including character attack. Both shots must successfully hit that target to apply the existing 1 to 3 second root. Total physical skill base damage 37 +18 per additional rank, maximum 199. Mana 9 +5 per additional rank, maximum 54, paid once at the first shot. Cast time 0.4 seconds before the first shot; roll duration 2.37 seconds at natural animation speed. Cooldown 17 seconds from the first shot. No pull or invulnerability.",
+    "description_de": "Zwei gleichzeitige Pfeile: einer trifft den Gegner, einer verankert die Leine einen Meter vor dessen Abschussposition in Richtung des Schützen im Boden. Der Körperpfeil verursacht den gesamten bisherigen Skill-Schaden; der Bodenpfeil keinen zusätzlichen Schaden. Nach beiden Treffern wird nur dieses Ziel im Radius von 1,5 Metern um den Bodenanker verlangsamt: Small um 40 Prozent, Medium um 20 Prozent, Large und Bosse gar nicht. Die Verbindung reißt beim Verlassen des Radius oder spätestens nach 3 Sekunden. Keine Rolle, keine Bewegungssperre und keine zusätzliche Angriffspause nach dem Doppelschuss. Schaden, Mana, Castzeit und Cooldown bleiben unverändert.",
+    "description_eng": "Two simultaneous arrows: one hits the target and deals the existing total skill damage, the other anchors a rope one meter toward the shooter from the target position at release. After both impacts, only the hit target is slowed within 1.5 meters of the anchor: Small 40 percent, Medium 20 percent, Large and bosses immune. Breaks permanently on leaving that radius or after 3 seconds. No roll or root; damage, mana, cast time and cooldown unchanged.",
     "dmgType": "physical",
-    "dur": 1,
+    "dur": 3,
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
     "nr": 53,
@@ -8834,37 +8838,8 @@
     "skillName_de": "Gebundener Schuss",
     "skillpoints": 1,
     "castTimeSeconds": 0.4,
-    "durationScaling": {
-      "type": "linear",
-      "base": 1,
-      "perLevel": 0.2222222222222222
-    },
-    "effects": [
-      {
-        "key": "bound-shot-root",
-        "type": "control",
-        "target": "enemy",
-        "controlKind": "root",
-        "value": 1,
-        "unit": "flat",
-        "durationSeconds": 1,
-        "durationScaling": {
-          "type": "linear",
-          "base": 1,
-          "perLevel": 0.2222222222222222
-        },
-        "actionRestrictionsStatus": "defined"
-      }
-    ],
+    "effects": [],
     "mana": 9,
-    "movement": {
-      "type": "shotRollShot",
-      "rollDirection": "right",
-      "distanceMeters": 2,
-      "rollDurationSeconds": 2.3666666666666667,
-      "damageFractionPerShot": 0.5,
-      "rootRequiresBothHits": true
-    },
     "resourceCosts": [
       {
         "resource": "mana",
@@ -8894,30 +8869,6 @@
     "levelProgression": {
       "version": 1,
       "rules": [
-        {
-          "path": [
-            "durationScaling"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 1,
-            "perLevel": 0.2222222222222222
-          },
-          "source": "storedFormula"
-        },
-        {
-          "path": [
-            "effects",
-            "0",
-            "durationScaling"
-          ],
-          "rule": {
-            "kind": "linear",
-            "base": 1,
-            "perLevel": 0.2222222222222222
-          },
-          "source": "storedFormula"
-        },
         {
           "path": [
             "resourceCosts",
@@ -8975,6 +8926,15 @@
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
       "version": 2
+    },
+    "groundTether": {
+      "anchorOffsetMeters": 1,
+      "radiusMeters": 1.5,
+      "maxSeconds": 3,
+      "smallSlowFraction": 0.4,
+      "mediumSlowFraction": 0.2,
+      "largeImmune": true,
+      "bossImmune": true
     }
   },
   {

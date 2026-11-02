@@ -20,6 +20,7 @@ bool FCelestPrototypeBowTest::RunTest(const FString&)
         TestTrue(TEXT("String keeps the same length at every size and draw"),FMath::IsNearlyEqual(FVector::Dist(T,P)+FVector::Dist(P,D),double(Height),.001));
         TestTrue(TEXT("Both hands have distinct stable attachment points"),!B->GripLeft->GetRelativeLocation().Equals(B->SupportRight->GetRelativeLocation()));
         TestTrue(TEXT("Arrow rest stays above the holding hand"),B->ArrowRest->GetRelativeLocation().Z>0);
+        TestTrue(TEXT("Nock and arrow rest share one shaft line above the fingers"),FMath::IsNearlyEqual(P.Z,B->ArrowRest->GetRelativeLocation().Z,.001)&&FMath::IsNearlyEqual(P.Y,B->ArrowRest->GetRelativeLocation().Y,.001));
     }
     B->SetDrawAmount(2);TestEqual(TEXT("Draw is bounded"),B->DrawAmount,1.f);
     auto* C=W->SpawnActor<ACelestCharacter>();auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();
