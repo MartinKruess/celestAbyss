@@ -5,6 +5,7 @@
 #include "CelestCreature.h"
 #include "CelestMagicProjectile.h"
 #include "CelestItemSlotWidget.h"
+#include "CelestSkillTooltipWidget.h"
 #include "CelestSkillIcons.h"
 #include "Components/Border.h"
 #include "Components/TextBlock.h"
@@ -74,7 +75,7 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  // Inspect the real slot widgets, including restoration after cooldown expiry.
  auto* BP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestItemSlotWidget::StaticClass(),GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("CooldownSlotFixture")),BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
  BP->bCanCallInitializedWithoutPlayerContext=true;FKismetEditorUtilities::CompileBlueprint(BP);
- auto* Slot=NewObject<UCelestItemSlotWidget>(GetTransientPackage(),BP->GeneratedClass);Slot->Initialize();Slot->TakeWidget();Slot->State=State;Slot->SkillNumber=232;
+ auto* Slot=NewObject<UCelestItemSlotWidget>(GetTransientPackage(),BP->GeneratedClass);Slot->Initialize();const auto SlotSlate=Slot->TakeWidget();Slot->State=State;Slot->SkillNumber=232;
  State->SkillCooldowns.Last().Until=5;Slot->RefreshSkillCooldown();
  TestEqual(TEXT("Cooldown shade permits hit testing through to the draggable slot"),Slot->CooldownShade->GetVisibility(),ESlateVisibility::HitTestInvisible);
  TestEqual(TEXT("Slot displays remaining seconds"),Slot->CooldownLabel->GetText().ToString(),FString(TEXT("5")));
@@ -84,6 +85,19 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestEqual(TEXT("Expiry removes cooldown shade"),Slot->CooldownShade->GetVisibility(),ESlateVisibility::Collapsed);
  TestEqual(TEXT("Ready skill returns to full opacity"),Slot->SkillIcon->GetRenderOpacity(),1.f);
  State->Mana.Current=0;Slot->RefreshSkillCooldown();TestTrue(TEXT("Insufficient mana dims skill independently of cooldown"),Slot->SkillIcon->GetRenderOpacity()<1.f);
+ // Regeneration refreshes must retain the Slate tooltip, not just its UWidget.
+ // Supply the tooltip directly because this fixture has no local player.
+ Slot->SkillTooltip=NewObject<UCelestSkillTooltipWidget>();Slot->SkillTooltip->Initialize();
+ Slot->Configure(1,0);
+ const auto HoverTooltip=SlotSlate->GetToolTip();
+ TestTrue(TEXT("Bound skill installs a Slate tooltip"),HoverTooltip.IsValid());
+ for(int32 Update=0;Update<20;++Update)
+ {
+   State->Mana.Current=Update;Slot->Refresh();
+   TestTrue(TEXT("Vital refresh preserves the open skill tooltip"),SlotSlate->GetToolTip()==HoverTooltip);
+ }
+ Slot->Configure(1,9);
+ TestFalse(TEXT("Clearing a binding removes the previous tooltip"),SlotSlate->GetToolTip().IsValid());
  // A newly supplied executable rank needs no native skill-number registration.
  State->Character.ClassKey=TEXT("herbalist");State->Skills[0].Number=16;State->Progress.ToolbarSkills[0].Number=16;
  auto& WaterRank=State->Skills[0].ProjectileRanks[0];WaterRank.BaseDamage=89;WaterRank.Mana=22;WaterRank.CastSeconds=.2;WaterRank.CooldownSeconds=35.8889;

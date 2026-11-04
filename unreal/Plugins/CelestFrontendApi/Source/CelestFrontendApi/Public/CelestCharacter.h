@@ -20,6 +20,29 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     friend class FCelestBreakthroughTest;
 #endif
 public:
+    // Owner consumes only these result values. Execution/session data stays on Dedicated.
+    UPROPERTY(Replicated) TObjectPtr<class ACelestCreature> SoulMarkedTarget;
+    UPROPERTY(Replicated) double SoulMarkUntil=0;
+    UPROPERTY(Replicated) uint8 SoulCount=0;
+    UPROPERTY(Replicated) bool bSoulWeaponPose=false; // Observer-facing fixed release pose only.
+    uint32 SoulSession=0;
+    uint64 SoulLifeId=0;
+    int32 SoulApplications=0;
+    double SoulNextRelease=0;
+    bool bSoulMarkPending=false;
+    bool bSoulCollectorHeld=false; // Dedicated input state, never replicated.
+    int32 SoulHeldBar=1,SoulHeldIndex=0;
+    int32 SoulCollectorInputIndex=INDEX_NONE; // Local physical key, never replicated.
+    FTimerHandle SoulRepeatTimer;
+    UFUNCTION(Server,Reliable) void ServerSetSoulCollectorHeld(int32 Bar,int32 Index,bool bHeld);
+    void StartSoulCast(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
+    void CompleteSoulCast();
+    bool ConfirmSoulHit(class ACelestCreature* Target,uint32 Session,bool bMark,FVector Position);
+    void UpdateSoulPresentation(float Seconds);
+    void ResetSoulCollection();
+    UFUNCTION(Client,Reliable) void ClientSoulReturned(FVector Position,uint32 Session);
+    UFUNCTION(NetMulticast,Reliable) void MulticastSoulFacing(FVector Aim);
+    UPROPERTY(Transient) TObjectPtr<class ACelestSoulVisual> SoulVisual;
     void OnSuccessfulArrow(class ACelestCreature* Target,const FCelestArrowEffects& Effects,int32 SkillNumber,bool bBasic,bool bTriggered);
     TWeakObjectPtr<class ACelestCreature> AncestorTarget;
     UPROPERTY() TObjectPtr<class ACelestAncestorVisual> AncestorVisual;
@@ -67,7 +90,7 @@ public:
     void StartBoundShot(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void ReleaseBoundShot();
     void ResetBoundShot();
-    UFUNCTION(NetMulticast,Reliable) void MulticastBoundRoll(FVector Direction,float Duration);
+    UFUNCTION(NetMulticast,Reliable) void MulticastBoundRoll(FVector Direction,float Duration,uint8 Variant=0);
     double BoundShotDamage=0;
     uint64 BoundShotActionId=0;
     FVector BoundAnchorPoint=FVector::ZeroVector;
@@ -85,6 +108,7 @@ public:
     FTimerHandle RollCameraRestoreTimer;
     bool bOriginalRoll=false,bRollPostProcessDisabled=false;
     double OriginalRollStart=0;
+    uint8 OriginalRollVariant=0;
     FVector RollMeshLocation=FVector::ZeroVector;
     UPROPERTY(Transient) TSubclassOf<class UAnimInstance> RollAnimClass;
 

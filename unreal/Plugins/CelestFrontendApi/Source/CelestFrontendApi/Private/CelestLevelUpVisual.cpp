@@ -12,6 +12,13 @@
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Engine/World.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/Texture2D.h"
+#include "Widgets/Images/SImage.h"
+#include "Styling/SlateBrush.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/Layout/SConstraintCanvas.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Engine/FontFace.h"
@@ -48,11 +55,16 @@ ACelestLevelUpVisual::ACelestLevelUpVisual()
     }
     Heading=CreateDefaultSubobject<UWidgetComponent>(TEXT("DynamicLevel"));Heading->SetupAttachment(RootComponent);
     Heading->SetCollisionEnabled(ECollisionEnabled::NoCollision);Heading->SetCastShadow(false);
+    Heading->SetVisibility(false); // World text is retained only for isolated editor previews.
     Heading->SetWidgetSpace(EWidgetSpace::World);Heading->SetDrawSize(FVector2D(1536,768));
     Heading->SetTickWhenOffscreen(true);Heading->SetBlendMode(EWidgetBlendMode::Transparent);
     Heading->SetPivot(FVector2D(.5,.5));Heading->SetTwoSided(true);Heading->SetTintColorAndOpacity(FLinearColor(1,.9625,.8875,1));
     static ConstructorHelpers::FObjectFinder<UFontFace> FontFace(TEXT("/Game/UI/Fonts/CinzelSemibold.CinzelSemibold"));
     if(FontFace.Succeeded())HeadingFace=FontFace.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Ornaments(TEXT("/Game/Combat/LevelUp/Runtime/T_LevelUpOrnaments.T_LevelUpOrnaments"));
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Halo(TEXT("/Game/Combat/LevelUp/Runtime/T_LevelUpOrnamentsHalo.T_LevelUpOrnamentsHalo"));
+    if(Ornaments.Succeeded())OrnamentTexture=Ornaments.Object;
+    if(Halo.Succeeded())OrnamentHaloTexture=Halo.Object;
 }
 void ACelestLevelUpVisual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestLevelUpVisual,StartData);}
@@ -60,7 +72,7 @@ void ACelestLevelUpVisual::StartForOwner(AActor* Recipient,int32 Level,APlayerCo
 {
     if(!HasAuthority()||!IsValid(Recipient)||!IsValid(Viewer)||Level<15||Level>200){Destroy();return;}
     SetOwner(Viewer);SetActorLocation(Recipient->GetActorLocation());StartData.Recipient=Recipient;
-    StartData.Level=Level;StartData.StartedAt=Clock(GetWorld());SetLifeSpan(3.9);ForceNetUpdate();
+    StartData.Level=Level;StartData.StartedAt=Clock(GetWorld());SetLifeSpan(4.9);ForceNetUpdate();
     if(GetNetMode()!=NM_DedicatedServer)OnRep_Start();
 }
 void ACelestLevelUpVisual::OnRep_Start()
@@ -83,7 +95,34 @@ void ACelestLevelUpVisual::OnRep_Start()
             .Justification(ETextJustify::Center).ColorAndOpacity(FLinearColor(1,.9625,.8875,1))];
     };
     AddText(TEXT("LEVEL UP"),99,140);AddText(FString::FromInt(StartData.Level),107,345);
-    HeadingContent=Canvas;HeadingContent->SetRenderOpacity(0);Heading->SetSlateWidget(Canvas);Render();
+    HeadingContent=Canvas;HeadingContent->SetRenderOpacity(0);
+    if(auto* PC=Cast<APlayerController>(GetOwner());PC&&PC->IsLocalController())
+    {
+        auto* Player=PC->GetLocalPlayer();auto* Viewport=GetWorld()->GetGameViewport();
+        if(Player&&Viewport)
+        {
+            // Same ornament masks and exact canvas coordinates as the accepted world heading.
+            auto AddOrnament=[&](UTexture2D* Texture,TSharedPtr<FSlateBrush>& Brush,float Alpha)
+            {
+                if(!Texture)return;
+                Brush=MakeShared<FSlateBrush>();Brush->SetResourceObject(Texture);
+                Brush->ImageSize=FVector2D(1536,768);Brush->DrawAs=ESlateBrushDrawType::Image;
+                Canvas->AddSlot().ZOrder(-1).Alignment(FVector2D::ZeroVector).Offset(FMargin(0,0,1536,768))
+                    [SNew(SImage).Image(Brush.Get()).ColorAndOpacity(FLinearColor(1.f,.9625f,.8875f,Alpha))];
+            };
+            AddOrnament(OrnamentHaloTexture,OrnamentHaloBrush,.35f);
+            AddOrnament(OrnamentTexture,OrnamentBrush,1.f);
+            TSharedRef<SConstraintCanvas> Screen=SNew(SConstraintCanvas).Visibility(EVisibility::HitTestInvisible);
+            Screen->AddSlot().Anchors(FAnchors(.5f,.28f)).Alignment(FVector2D(.5,.5)).Offset(FMargin(0,0,500,250))
+                [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
+                    [SNew(SBox).WidthOverride(1536).HeightOverride(768)[Canvas]]];
+            HeadingViewport=Screen;TextViewport=Viewport;TextPlayer=Player;
+            Viewport->AddViewportWidgetForPlayer(Player,Screen,40);
+        }
+    }
+    if(GetWorld()->WorldType==EWorldType::Editor||GetWorld()->WorldType==EWorldType::EditorPreview)
+    {Heading->SetSlateWidget(Canvas);Heading->SetVisibility(true);}
+    Render();
 }
 void ACelestLevelUpVisual::Tick(float Seconds)
 {
@@ -92,7 +131,14 @@ void ACelestLevelUpVisual::Tick(float Seconds)
     if(!bStarted){if(GetNetMode()!=NM_DedicatedServer)OnRep_Start();return;}
     if(!IsValid(StartData.Recipient)){Destroy();return;}
     Age=FMath::Max(0.,Clock(GetWorld())-StartData.StartedAt);
-    if(Age>=3.75){Destroy();return;}Render();
+    if(Age>=4.75){Destroy();return;}Render();
+}
+void ACelestLevelUpVisual::EndPlay(const EEndPlayReason::Type Reason)
+{
+    if(HeadingViewport.IsValid()&&TextViewport.IsValid()&&TextPlayer.IsValid())
+        TextViewport->RemoveViewportWidgetForPlayer(TextPlayer.Get(),HeadingViewport.ToSharedRef());
+    HeadingViewport.Reset();HeadingContent.Reset();OrnamentBrush.Reset();OrnamentHaloBrush.Reset();
+    Super::EndPlay(Reason);
 }
 void ACelestLevelUpVisual::PreviewAt(double Seconds,FVector Camera)
 {
@@ -112,7 +158,7 @@ void ACelestLevelUpVisual::Render()
     for(int32 I=0;I<Materials.Num();++I)if(auto* M=Materials[I].Get())
     {
         const double Intensity=I==0?1.5:I==3?3.5:I==4?2.:I==5?1.8:I==6?2.:5.;
-        const double Fade=I==0?Env*.9:I==3?Env*Lights*.17:I==4?Env*.10:I==5?HeadEnv:I==6?HeadEnv*.35:Env*.85*Lights;
+        const double Fade=(I>=5&&HeadingViewport.IsValid())?0.:I==0?Env*.9:I==3?Env*Lights*.17:I==4?Env*.10:I==5?HeadEnv:I==6?HeadEnv*.35:Env*.85*Lights;
         M->SetVectorParameterValue(TEXT("Tint"),FLinearColor(Intensity,Intensity*.9625,Intensity*.8875,1));
         M->SetScalarParameterValue(TEXT("Fade"),Fade);M->SetScalarParameterValue(TEXT("Opacity"),Fade);
     }
@@ -166,7 +212,7 @@ void ACelestLevelUpVisual::Render()
     FVector View=(Camera-Origin).GetSafeNormal(),Head=FVector(0,0,239)+View*8;
     Card(5,Head,245,122.5);Card(6,Head,245,122.5);
     Heading->SetWorldLocation(Origin+Head+View*.1);Heading->SetWorldRotation((Camera-Heading->GetComponentLocation()).Rotation());
-    Heading->SetWorldScale3D(FVector(245./1536));if(HeadingContent)HeadingContent->SetRenderOpacity(HeadEnv);
+    Heading->SetWorldScale3D(FVector(245./1536));if(HeadingContent)HeadingContent->SetRenderOpacity(bPreview?HeadEnv:Smooth(1.05,1.36,T)*(1-Smooth(4.05,4.75,T)));
     for(int32 J=0;J<18;++J)
     {double A=J*2.399963+T*.10,R=30+(J%5)*17;B[4].Add(FTransform(FQuat::Identity,Origin+FVector(FMath::Cos(A)*R,FMath::Sin(A)*R,3+(J%3)*1.4),FVector(.70,.45,1)));}
     for(int32 I=0;I<7;++I)

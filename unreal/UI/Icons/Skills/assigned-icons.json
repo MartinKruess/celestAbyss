@@ -400,7 +400,7 @@
       "number": 60,
       "name": "Hoffnungsschimmer",
       "reviewNumber": 214,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png",
       "sha256": "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9",
       "assetName": "T_Skill_060",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_060.T_Skill_060"
@@ -436,7 +436,7 @@
       "number": 67,
       "name": "Körperbeherrschung",
       "reviewNumber": 213,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png",
       "sha256": "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c",
       "assetName": "T_Skill_067",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_067.T_Skill_067"
@@ -535,7 +535,7 @@
       "number": 83,
       "name": "Opfergabe",
       "reviewNumber": 212,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png",
       "sha256": "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab",
       "assetName": "T_Skill_083",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_083.T_Skill_083"
@@ -859,7 +859,7 @@
       "number": 142,
       "name": "Ausweichtraining",
       "reviewNumber": 211,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png",
       "sha256": "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b",
       "assetName": "T_Skill_142",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_142.T_Skill_142"
@@ -971,6 +971,15 @@
       "sha256": "f44989593fae2642d640f2fa01556a609a8fa0abc358e5cf78eedbf14d8ec9f4",
       "assetName": "T_Skill_184",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_184.T_Skill_184"
+    },
+    {
+      "number": 186,
+      "name": "Seelensammler",
+      "reviewNumber": 218,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+      "sha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+      "assetName": "T_Skill_186",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_186.T_Skill_186"
     },
     {
       "number": 187,
@@ -1156,7 +1165,7 @@
       "number": 230,
       "name": "Blutiger Durchbruch",
       "reviewNumber": 217,
-      "source": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png",
       "sha256": "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b",
       "assetName": "T_Skill_230",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_230.T_Skill_230"

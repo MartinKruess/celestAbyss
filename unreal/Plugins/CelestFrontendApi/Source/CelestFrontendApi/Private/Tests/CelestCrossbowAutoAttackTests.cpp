@@ -91,6 +91,11 @@ bool FCelestCrossbowAutoAttackTest::RunTest(const FString&)
     TestEqual(TEXT("Exactly one initial damage arrow"),ActivationCount,1);
     C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestEqual(TEXT("Cooldown retry cannot pay twice"),S->Mana.Current,9990.);
     Target->InitializeCreature(1,100000,0,0);
+    C->AutoAttack={};C->AutoAttack.bEnabled=true;C->SoulMarkedTarget=Target;C->SoulMarkUntil=W->GetTimeSeconds()+7;
+    TestFalse(TEXT("Soul mark pauses basic arrows"),C->TryArrowAutoAttack(Target,true));
+    TestTrue(TEXT("Pause preserves enabled autoattack toggle"),C->AutoAttack.bEnabled);
+    TestEqual(TEXT("Pause consumes no explosive charges"),C->ExplosiveShotsRemaining,3);
+    C->SoulMarkUntil=W->GetTimeSeconds(); // Existing launch checks below also verify resume at expiry.
     ACelestArrowProjectile* Explosive=nullptr;
     for(int32 I=0;I<4;++I)
     {

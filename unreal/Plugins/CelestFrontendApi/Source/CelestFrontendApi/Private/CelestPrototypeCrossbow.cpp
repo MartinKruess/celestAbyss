@@ -44,6 +44,18 @@ ACelestPrototypeCrossbow::ACelestPrototypeCrossbow()
     StringCatch=CreateDefaultSubobject<USceneComponent>(TEXT("String_Catch"));
     for(auto* C:{GripRight.Get(),SupportLeft.Get(),Shoulder.Get(),BoltRest.Get(),Muzzle.Get(),StringCatch.Get()})C->SetupAttachment(RootComponent);
 }
+void ACelestPrototypeCrossbow::SetSoulEnergy(bool Enabled)
+{
+    if(Enabled==bSoulEnergy)return;
+    if(Enabled)
+    {
+        OriginalSoulCord=Cord->GetMaterial(0);OriginalSoulBolt=Bolt->GetMaterial(0);
+        if(auto* M=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/VFX/Souls/MI_SoulString_Turquoise.MI_SoulString_Turquoise")))Cord->SetMaterial(0,M);
+        if(auto* M=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/VFX/Souls/MI_SoulArrow_Turquoise.MI_SoulArrow_Turquoise")))Bolt->SetMaterial(0,M);
+    }
+    else {Cord->SetMaterial(0,OriginalSoulCord);Bolt->SetMaterial(0,OriginalSoulBolt);}
+    bSoulEnergy=Enabled;
+}
 void ACelestPrototypeCrossbow::OnConstruction(const FTransform& Transform)
 {
     Super::OnConstruction(Transform);

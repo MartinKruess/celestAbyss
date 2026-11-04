@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestCharacter.h"
+#include "CelestShieldAnimation.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -56,7 +57,7 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
             TestEqual(TEXT("No damage during delay"),Target->Health,HP);
             C->BeginShieldAnimation();
         }
-        TestTrue(TEXT("Authored animation starts its own timer"),FMath::IsNearlyEqual(W->GetTimerManager().GetTimerRemaining(C->SkillCastTimer),Rank.bCharge?.4:6./30.,.001));
+        TestTrue(TEXT("Authored animation starts its own timer"),FMath::IsNearlyEqual(W->GetTimerManager().GetTimerRemaining(C->SkillCastTimer),Rank.bCharge?.4:CelestShieldAnimation::ContactSeconds(Skill.Number),.001));
         if(!Rank.bCharge)
         {
             TestEqual(TEXT("Ordinary shield hit is pending during windup"),C->ShieldPhase,uint8(3));
@@ -130,6 +131,15 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
         const FString Asset=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);
         if(TestNotNull(TEXT("Bound shield clip loads"),Clip)&&Mesh)TestEqual(TEXT("Clip is retargeted to player skeleton"),Clip->GetSkeleton(),Mesh->GetSkeleton());
     }
+    for(const TCHAR* Name:{TEXT("A_SwordShield_Slash_Quinn"),TEXT("A_SwordShield_Attack_Quinn")})
+    {
+        const FString Asset=FString::Printf(TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/%s.%s"),Name,Name);
+        auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);
+        if(TestNotNull(TEXT("Breaker source clip installed"),Clip)&&Mesh)TestEqual(TEXT("Breaker uses player skeleton"),Clip->GetSkeleton(),Mesh->GetSkeleton());
+    }
+    TestEqual(TEXT("Armor breaker plays at requested 1.3 speed"),CelestShieldAnimation::Rate(19),1.3);
+    TestEqual(TEXT("Mind breaker keeps original speed"),CelestShieldAnimation::Rate(55),1.);
+    TestEqual(TEXT("Shield strike retains original contact"),CelestShieldAnimation::ContactSeconds(94),.2);
     W->DestroyWorld(false);return true;
 }
 #endif

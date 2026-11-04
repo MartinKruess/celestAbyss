@@ -63,7 +63,7 @@ bool FCelestBoundShotTest::RunTest(const FString&)
  TestTrue(TEXT("Roll camera follows stable capsule anchor"),Arm->GetAttachParent()==C->GetRootComponent());
  TestTrue(TEXT("Roll camera position is damped"),Arm->bEnableCameraLag);Near(TEXT("Roll camera damping speed"),Arm->CameraLagSpeed,12);
  auto* Original=CelestOriginalRoll::Clip();TestNotNull(TEXT("Original accepted candidate exists"),Original);
- if(Original){Near(TEXT("Dodge skips two source frames at double speed"),C->DashUntil-W->TimeSeconds,(Original->GetPlayLength()-2.f/60.f)/2.f);TestTrue(TEXT("Original travel is not clamped to two metres"),CelestOriginalRoll::Offset(Original->GetPlayLength()).Size()>400);
+ if(Original){Near(TEXT("Dodge uses selected weapon roll timing"),C->DashUntil-W->TimeSeconds,CelestOriginalRoll::Duration(CelestOriginalRoll::VariantForClass(S->Character.ClassKey)));TestTrue(TEXT("Original travel is not clamped to two metres"),CelestOriginalRoll::Offset(Original->GetPlayLength()).Size()>400);
  TestTrue(TEXT("Trimmed root motion starts without a position jump"),CelestOriginalRoll::Travel(0).IsNearlyZero());
  FRootMotionSource_CelestOriginalRoll Motion;Motion.Start=C->GetActorLocation();Motion.Heading=FQuat::Identity;Motion.Duration=CelestOriginalRoll::Duration();
  const float Step=Original->GetPlayLength()*.25f/2.f;Motion.PrepareRootMotion(Step,Step,*C,*C->GetCharacterMovement());

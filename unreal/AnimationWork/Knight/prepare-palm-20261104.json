@@ -1,0 +1,79 @@
+{
+  "prepareArmBones": [
+    "upperarm_r",
+    "lowerarm_r",
+    "lowerarm_twist_02_r",
+    "lowerarm_twist_01_r",
+    "lowerarm_correctiveRoot_r",
+    "lowerarm_out_r",
+    "lowerarm_in_r",
+    "lowerarm_fwd_r",
+    "lowerarm_bck_r",
+    "hand_r",
+    "upperarm_twist_01_r",
+    "upperarm_twistCor_01_r",
+    "upperarm_twist_02_r",
+    "upperarm_tricep_r",
+    "upperarm_bicep_r",
+    "upperarm_twistCor_02_r",
+    "upperarm_correctiveRoot_r",
+    "upperarm_bck_r",
+    "upperarm_in_r",
+    "upperarm_fwd_r",
+    "upperarm_out_r"
+  ],
+  "docks": {
+    "Idle": {
+      "socket": "pelvis",
+      "position": [
+        3.0,
+        7.000000000000094,
+        -21.0
+      ],
+      "rotation": [
+        -95.0,
+        15.0,
+        -63.0
+      ]
+    },
+    "Prepare": {
+      "socket": "pelvis",
+      "position": [
+        3.0,
+        7.000000000000094,
+        -21.0
+      ],
+      "rotation": [
+        -95.0,
+        15.0,
+        -63.0
+      ]
+    },
+    "Ready": {
+      "socket": "hand_r",
+      "position": [
+        -5.625606633800974,
+        1.9937965765346188,
+        -0.09538967961896905
+      ],
+      "rotation": [
+        11.025979995727539,
+        7.134246826171875,
+        90.34408569335938
+      ]
+    },
+    "Fight": {
+      "socket": "hand_r",
+      "position": [
+        -5.625606844535931,
+        1.9937954797881856,
+        -0.09539026738094636
+      ],
+      "rotation": [
+        11.026002883911133,
+        7.134298324584961,
+        90.34410095214844
+      ]
+    }
+  }
+}

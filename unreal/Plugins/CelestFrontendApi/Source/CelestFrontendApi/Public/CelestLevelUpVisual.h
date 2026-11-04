@@ -28,6 +28,7 @@ public:
     UFUNCTION(BlueprintCallable) void StartForOwner(AActor* Recipient,int32 Level,class APlayerController* Viewer);
     UFUNCTION(BlueprintCallable) void PreviewAt(double Seconds,FVector Camera);
     virtual void Tick(float Seconds) override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
 private:
     UPROPERTY(ReplicatedUsing=OnRep_Start) FCelestLevelUpStart StartData;
@@ -36,7 +37,14 @@ private:
     UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> Materials;
     UPROPERTY() TObjectPtr<class UWidgetComponent> Heading;
     UPROPERTY() TObjectPtr<class UFontFace> HeadingFace;
+    UPROPERTY() TObjectPtr<class UTexture2D> OrnamentTexture;
+    UPROPERTY() TObjectPtr<class UTexture2D> OrnamentHaloTexture;
+    TSharedPtr<struct FSlateBrush> OrnamentBrush;
+    TSharedPtr<struct FSlateBrush> OrnamentHaloBrush;
     TSharedPtr<class SWidget> HeadingContent;
+    TSharedPtr<class SWidget> HeadingViewport;
+    TWeakObjectPtr<class UGameViewportClient> TextViewport;
+    TWeakObjectPtr<class ULocalPlayer> TextPlayer;
     double Age=0;
     bool bStarted=false;
     bool bPreview=false;

@@ -14,6 +14,7 @@ public:
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Crossbow",meta=(ClampMin="0",ClampMax="1")) float DrawAmount=1;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Crossbow") bool bLoaded=true;
     UFUNCTION(BlueprintCallable,Category="Crossbow") void SetDrawAmount(float Amount);
+    void SetSoulEnergy(bool Enabled);
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Crossbow|Anchors") TObjectPtr<USceneComponent> GripRight;
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Crossbow|Anchors") TObjectPtr<USceneComponent> SupportLeft;
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Crossbow|Anchors") TObjectPtr<USceneComponent> Shoulder;
@@ -26,4 +27,7 @@ private:
     UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Metal;
     UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Cord;
     UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> Bolt;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> OriginalSoulCord;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> OriginalSoulBolt;
+    bool bSoulEnergy=false;
 };

@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-01T16:06:04.555924+00:00",
+  "checkedAt": "2026-11-03T12:54:35.815428+00:00",
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
   "mappingFile": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-  "mappedIcons": 151,
-  "existingMappedAssets": 151,
+  "mappedIcons": 152,
+  "existingMappedAssets": 152,
   "pendingInstallation": [],
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "selectedSourceHashesMatch": true,
@@ -20,8 +20,8 @@
     {
       "category": "Aktive inklusive Heals und Bewegung",
       "total": 130,
-      "selected": 77,
-      "missing": 53
+      "selected": 78,
+      "missing": 52
     },
     {
       "category": "Buffs",
@@ -691,6 +691,11 @@
       "nr": 184,
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_184.uasset",
       "sha256": "4154684cccbd76d5eefb91209073eacbdafae0ee9ca5f354e36cdcadeb0d4fd7"
+    },
+    {
+      "nr": 186,
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_186.uasset",
+      "sha256": "f4c0825a6b80d88b664a913a1a8989540a4b791a1966163286187f0e815a32d0"
     },
     {
       "nr": 187,

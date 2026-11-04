@@ -27,15 +27,16 @@ void ACelestCharacter::StartDash(const FCelestSkillSummary& Skill)
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||bDashActive||CastingSkill||!S->CanUseSkill(Skill)||S->IsRooted()||!M->IsMovingOnGround()||!Skill.DashRanks.IsValidIndex(Skill.LearnedLevel-1))return;
     const auto R=Skill.DashRanks[Skill.LearnedLevel-1];const double Now=GetWorld()->GetTimeSeconds();if(S->SkillCooldownRemaining(Skill.Number,Now)>0)return;
     FVector Direction=PendingDashDirection.GetSafeNormal2D();if(Direction.IsNearlyZero())Direction=GetVelocity().GetSafeNormal2D();if(Direction.IsNearlyZero())Direction=GetActorForwardVector().GetSafeNormal2D();
-    auto* Original=Skill.Number==14?CelestOriginalRoll::Clip():nullptr;
+    const uint8 RollVariant=CelestOriginalRoll::VariantForClass(S->Character.ClassKey);
+    auto* Original=Skill.Number==14?CelestOriginalRoll::Clip(RollVariant):nullptr;
     if(Skill.Number==14&&!Original)return;
-    const double Duration=Original?CelestOriginalRoll::Duration():R.DurationSeconds;
-    const FVector Travel=Original?(Direction.Rotation().Quaternion()*GetMesh()->GetRelativeRotation().Quaternion()).RotateVector(CelestOriginalRoll::Travel(Duration)):Direction*R.DistanceCentimeters;
+    const double Duration=Original?CelestOriginalRoll::Duration(RollVariant):R.DurationSeconds;
+    const FVector Travel=Original?(Direction.Rotation().Quaternion()*GetMesh()->GetRelativeRotation().Quaternion()).RotateVector(CelestOriginalRoll::Travel(Duration,RollVariant)):Direction*R.DistanceCentimeters;
     const FVector Goal=GetActorLocation()+Travel;
     // Reuse the existing capsule sweep and sampled walkable-ground checks.
     if(!ShieldPathSafe(Goal)||!S->SpendDashStamina(R.StaminaFraction))return;
     StopAutoAttack();CancelMeleeAutoAttack();CancelHealingAura();bWantsToRun=false;BeginSkillAction(Duration);
-    if(Original){bDashActive=true;DashUntil=Now+Duration;MulticastBoundRoll(Direction,float(Duration));}
+    if(Original){bDashActive=true;DashUntil=Now+Duration;MulticastBoundRoll(Direction,float(Duration),RollVariant);}
     else StartDashMotion(Goal,Duration);
     S->SkillCooldowns.RemoveAll([=](const auto& CD){return CD.Number==Skill.Number||CD.Until<=Now;});FCelestSkillCooldown CD;CD.Number=Skill.Number;CD.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Skill.Number);CD.Until=Now+CD.Duration;S->SkillCooldowns.Add(CD);S->StatsChanged.Broadcast();S->ForceNetUpdate();
 }

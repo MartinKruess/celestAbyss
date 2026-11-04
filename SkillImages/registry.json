@@ -965,7 +965,7 @@
       "explicitlyMissing": false
     },
     "186": {
-      "selectedImageId": null,
+      "selectedImageId": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3203,16 +3203,16 @@
       ]
     },
     "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png",
+        "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png",
         "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png"
       ]
     },
     "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png",
         "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png"
       ]
     },
@@ -3231,24 +3231,61 @@
       ]
     },
     "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png",
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png",
         "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png"
       ]
     },
     "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png",
         "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png"
       ]
     },
     "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/durchburch.png",
+        "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png",
         "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png"
+      ]
+    },
+    "394668e97e54aa30192570c8171cbc290e48693b6b54e9d530eccb4c26c19f77": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ahnenpfeile im Nebelreich.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ahnenpfeile im Nebelreich.png"
+      ]
+    },
+    "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+        "SkillImages/Skills/186-seelensammler/186-seelensammler__bild-218.png"
+      ]
+    },
+    "f9430ff5c9fa2cfd30254aa1065528676720f8eb32bc654d8ea39bd787335cf6": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/seelenmarker.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/seelenmarker.png"
+      ]
+    },
+    "30d8705772ac2feb0ee1a489255b4c6e6098fa0a9441c8e9aa30e97561fd54c7": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/soulenergy.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/soulenergy.png"
+      ]
+    },
+    "90d67e128065cf874d5e313db19b9695feee4660c68f1ebc9499eaf0cbb8ea3b": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png"
+      ]
+    },
+    "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png"
       ]
     }
   },
@@ -4494,6 +4531,13 @@
       "category": "selected",
       "skillNumber": 230,
       "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 218,
+      "category": "selected",
+      "skillNumber": 186,
+      "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105.",
       "candidateSkillNumbers": []
     }
   ],
@@ -10824,6 +10868,22 @@
         "reviewDecision": "selected",
         "skillName": "Blutiger Durchbruch",
         "assignmentReason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade."
+      },
+      {
+        "reviewNumber": 218,
+        "file": "186-seelensammler__bild-218.png",
+        "folder": "Skills/186-seelensammler",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+        "sha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+        "sourceSha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 186,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Seelensammler",
+        "assignmentReason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105."
       }
     ],
     "reviewNotes": [

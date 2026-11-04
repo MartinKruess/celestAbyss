@@ -1,0 +1,16 @@
+[
+  {
+    "asset": "/Game/Weapon_Shield_Animations/Animations/Downloads/A_SwordShield_Attack_Quinn",
+    "frames": 104,
+    "maxMarkerErrorBefore": 94.92196597186562,
+    "maxMarkerErrorAfter": 8.682463446364544e-06,
+    "maxBodyPositionChange": 0.0
+  },
+  {
+    "asset": "/Game/Weapon_Shield_Animations/Animations/Downloads/A_SwordShield_Slash_Quinn",
+    "frames": 212,
+    "maxMarkerErrorBefore": 99.08703295349348,
+    "maxMarkerErrorAfter": 1.1048842662554873e-05,
+    "maxBodyPositionChange": 0.0
+  }
+]

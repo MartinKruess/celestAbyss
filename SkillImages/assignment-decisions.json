@@ -1243,6 +1243,13 @@
       "skillNumber": 230,
       "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade.",
       "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 218,
+      "category": "selected",
+      "skillNumber": 186,
+      "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105.",
+      "candidateSkillNumbers": []
     }
   ]
 }

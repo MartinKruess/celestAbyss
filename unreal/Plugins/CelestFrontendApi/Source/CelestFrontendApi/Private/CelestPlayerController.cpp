@@ -99,7 +99,13 @@ void ACelestPlayerController::PreviewWindGesture()
 void ACelestPlayerController::StopRunning()
 { if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->SetRunning(false); }
 void ACelestPlayerController::ActivateSkillSlot(int32 Index)
-{ if(IsTrainingInputAllowed())RequestActivateSkill(1,Index); }
+{
+    if(!IsTrainingInputAllowed())return;
+    if(auto* C=Cast<ACelestCharacter>(GetPawn()))if(auto* S=GetPlayerState<ACelestPlayerState>())
+        if(S->Progress.ToolbarSkills.ContainsByPredicate([=](const auto& B){return B.Bar==1&&B.Index==Index&&B.Number==186;}))
+        {C->SoulCollectorInputIndex=Index;C->ServerSetSoulCollectorHeld(1,Index,true);}
+    RequestActivateSkill(1,Index);
+}
 void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
 {
     const auto* State=GetPlayerState<ACelestPlayerState>();
@@ -152,6 +158,12 @@ void ACelestPlayerController::PlayerTick(float Seconds)
 {
     Super::PlayerTick(Seconds);
     if (IsLocalController()) TryCompleteAdmission();
+    if(IsLocalController())if(auto* C=Cast<ACelestCharacter>(GetPawn()))if(C->SoulCollectorInputIndex!=INDEX_NONE)
+    {
+        const FKey Keys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine,EKeys::Zero};
+        if(!IsTrainingInputAllowed()||!IsInputKeyDown(Keys[C->SoulCollectorInputIndex])||!TrainingTarget.IsValid()||(C->SoulMarkedTarget&&TrainingTarget.Get()!=C->SoulMarkedTarget))
+        {C->ServerSetSoulCollectorHeld(1,C->SoulCollectorInputIndex,false);C->SoulCollectorInputIndex=INDEX_NONE;}
+    }
     if(IsLocalController()){UpdateDeathScreen();if(IsDead()){CancelAttackApproach();if(TrainingTarget.IsValid())SetTrainingTarget(nullptr);return;}}
     if(!IsLocalController() || !GetPawn()) return;
     if(TrainingTarget.IsValid())

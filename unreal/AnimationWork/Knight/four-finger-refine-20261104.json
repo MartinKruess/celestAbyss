@@ -1,0 +1,143 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Knight\\BeforeFourFingerRefine-1793751253778900800",
+  "changed": [
+    "index_01_r",
+    "index_02_r",
+    "index_03_r",
+    "middle_01_r",
+    "middle_02_r",
+    "middle_03_r",
+    "ring_01_r",
+    "ring_02_r",
+    "ring_03_r",
+    "pinky_01_r",
+    "pinky_02_r",
+    "pinky_03_r"
+  ],
+  "states": {
+    "Ready": {
+      "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview.A_Knight_Ready_GripReview",
+      "preservedBoneRotationErrorDegrees": {
+        "thumb_01_r": 0.0,
+        "thumb_02_r": 0.04024161230385944,
+        "thumb_03_r": 0.038057147232859224,
+        "hand_r": 0.0
+      }
+    },
+    "Fight": {
+      "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview.A_Knight_Fight_GripReview",
+      "preservedBoneRotationErrorDegrees": {
+        "thumb_01_r": 0.0,
+        "thumb_02_r": 0.01329801205323904,
+        "thumb_03_r": 0.0,
+        "hand_r": 0.01495190813726234
+      }
+    }
+  },
+  "weaponDocks": {
+    "Idle - SM_KnightSword": {
+      "socket": "pelvis",
+      "position": [
+        3.0,
+        7.000000000000094,
+        -21.0
+      ],
+      "rotation": [
+        -95.0,
+        15.0,
+        -63.0
+      ]
+    },
+    "Idle - SM_KnightShield": {
+      "socket": "spine_03",
+      "position": [
+        2.1561009642063738,
+        -22.358254497944586,
+        10.004106959091903
+      ],
+      "rotation": [
+        88.00492858886719,
+        -67.31482696533203,
+        -94.985595703125
+      ]
+    },
+    "Prepare - SM_KnightSword": {
+      "socket": "pelvis",
+      "position": [
+        3.0,
+        7.000000000000094,
+        -21.0
+      ],
+      "rotation": [
+        -95.0,
+        15.0,
+        -63.0
+      ]
+    },
+    "Prepare - SM_KnightShield": {
+      "socket": "lowerarm_l",
+      "position": [
+        26.27931433403753,
+        -0.6866592092328396,
+        1.5060761946673376
+      ],
+      "rotation": [
+        81.65274810791016,
+        -1.2977560758590698,
+        30.354257583618164
+      ]
+    },
+    "Ready - SM_KnightSword": {
+      "socket": "hand_r",
+      "position": [
+        -7.300000000000015,
+        3.5000000000000515,
+        -0.49999999999995204
+      ],
+      "rotation": [
+        18.0,
+        18.0,
+        92.0
+      ]
+    },
+    "Ready - SM_KnightShield": {
+      "socket": "lowerarm_l",
+      "position": [
+        26.301294898329314,
+        -0.7229753196870963,
+        1.5031170851298299
+      ],
+      "rotation": [
+        91.70240783691406,
+        -27.449182510375977,
+        9.820195198059082
+      ]
+    },
+    "Fight - SM_KnightSword": {
+      "socket": "hand_r",
+      "position": [
+        -8.000000000000053,
+        1.9937954797881758,
+        -0.09539026738096679
+      ],
+      "rotation": [
+        35.0,
+        7.134298324584961,
+        90.34410095214844
+      ]
+    },
+    "Fight - SM_KnightShield": {
+      "socket": "lowerarm_l",
+      "position": [
+        26.301294898329314,
+        -0.7229753196870963,
+        1.5031170851298299
+      ],
+      "rotation": [
+        91.70240783691406,
+        -27.449182510375977,
+        9.820195198059082
+      ]
+    }
+  }
+}

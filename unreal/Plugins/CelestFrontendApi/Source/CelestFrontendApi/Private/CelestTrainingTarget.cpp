@@ -1,4 +1,6 @@
 #include "CelestTrainingTarget.h"
+#include "CelestCharacter.h"
+#include "CelestArrowProjectile.h"
 #include "CelestCombatHit.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -81,6 +83,11 @@ float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event,
     FCelestDamageEvent Prepared;const FDamageEvent* Effective=&Event;
     if(Event.IsOfType(FCelestDamageEvent::ClassID)){Prepared=static_cast<const FCelestDamageEvent&>(Event);Effective=&Prepared;if(Prepared.bHasDamageParts&&(!Prepared.Parts.IsValid()||!FMath::IsNearlyEqual(Prepared.Parts.Total(),double(Damage),FMath::Max(1e-3,FMath::Abs(double(Damage))*1e-6))))return 0;if(auto* S=Prepared.PassiveSource.Get())S->PrepareTargetPassiveHit(Prepared.PassiveActionId,this,Prepared);}
     const double Resolved=ResolveIncomingDamage(Prepared.bHasDamageParts?Prepared.Parts.Total():Damage,*Effective,EventInstigator,&Outcome);
+    // The character enforces the default exclusion. Only the explicit local
+    // Dedicated development flag permits souls for end-to-end VFX testing.
+    if(Prepared.SkillNumber==186&&!bDamageImmune&&!Outcome.bMissed&&(Resolved>0||Outcome.bBlocked))
+        if(auto* Arrow=Cast<ACelestArrowProjectile>(Causer);Arrow&&Arrow->SourceSkillNumber==186)
+            if(auto* C=Cast<ACelestCharacter>(Arrow->GetInstigator()))C->ConfirmSoulHit(this,Arrow->SoulSession,false,Arrow->GetActorLocation());
     if(Resolved<=0)return 0;
     // Health is a replicated targeting fixture; reaching zero does not destroy it.
     const double Before=Health;

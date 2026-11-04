@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestShieldAnimation.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -62,7 +63,7 @@ void ACelestCharacter::StartShieldSkillCast(const FCelestSkillSummary& Skill,con
     // Cast time is a delay before the authored attack, never an animation rate.
     ShieldPhase=4;
     const double Delay=FMath::Max(0.,Rank.CastSeconds);
-    BeginSkillAction(Delay+(Rank.bCharge?StartSeconds+FVector::Dist2D(GetActorLocation(),ShieldGoal)/ChargeSpeed+FinishImpactSeconds:StrikeContactSeconds));
+    BeginSkillAction(Delay+(Rank.bCharge?StartSeconds+FVector::Dist2D(GetActorLocation(),ShieldGoal)/ChargeSpeed+FinishImpactSeconds:CelestShieldAnimation::ContactSeconds(Skill.Number)));
     if(Delay>0)
         GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::BeginShieldAnimation,Delay,false);
     else BeginShieldAnimation();
@@ -86,8 +87,8 @@ void ACelestCharacter::BeginShieldAnimation()
     else
     {
         ShieldPhase=3;
-        MulticastShieldSkill(Target->GetActorLocation(),0,1.f);
-        GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::CompleteShieldImpact,float(StrikeContactSeconds),false);
+        MulticastShieldSkill(Target->GetActorLocation(),CelestShieldAnimation::Phase(CastingSkill),float(CelestShieldAnimation::Rate(CastingSkill)));
+        GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::CompleteShieldImpact,float(CelestShieldAnimation::ContactSeconds(CastingSkill)),false);
     }
 }
 
@@ -189,7 +190,12 @@ void ACelestCharacter::MulticastShieldSkill_Implementation(FVector Aim,uint8 Pha
     if(Phase==2)PlayRate=1.2f;
     FRotator Facing=(Aim-GetActorLocation()).Rotation();Facing.Pitch=0;Facing.Roll=0;SetActorRotation(Facing);
     const TCHAR* Name=Phase==0?TEXT("A_ShieldStrike_Quinn"):Phase==1?TEXT("A_ShieldStorm_Start_Quinn"):Phase==2?TEXT("A_ShieldStorm_Run_Quinn"):TEXT("A_ShieldStorm_Finish_Quinn");
-    const FString Path=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);
+    FString Path=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);
+    if(Phase==5||Phase==6)
+    {
+        const TCHAR* Breaker=Phase==5?TEXT("A_SwordShield_Slash_Quinn"):TEXT("A_SwordShield_Attack_Quinn");
+        Path=FString::Printf(TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/%s.%s"),Breaker,Breaker);
+    }
     if(auto* Clip=LoadObject<UAnimSequence>(nullptr,*Path))if(auto* Instance=GetMesh()->GetAnimInstance())
     {
         if(AttackMontage)Instance->Montage_Stop(.04f,AttackMontage);

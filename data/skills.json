@@ -2757,7 +2757,7 @@
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
     "nr": 19,
-    "skillName_de": "Brecher der Deckung",
+    "skillName_de": "Rüstungsbrecher",
     "skillpoints": 1,
     "castTimeSeconds": 0.1,
     "effects": [
@@ -28120,8 +28120,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Markiert einen Gegner für 5 Sekunden und eröffnet das Seelensammler-Fenster. Verursacht selbst keinen Schaden. Castzeit 0 Sekunden, vorläufige Animation 0,1 Sekunden. Bezahlt die Sammlung im Voraus: Kosten von 20 Seelensammler-Anwendungen auf der jeweiligen Stufe, Mana je Stufe 40/140/240/340/440/560/660/760/860/960. Während der Markierung ist Seelensammler kostenlos; maximal 25 vollständige Anwendungen sind möglich. Nicht genutzte Anwendungen werden nicht erstattet. Spektralketten bleibt ein separat bezahlter Abschluss und kann gegen dasselbe Ziel bis 1,5 Sekunden nach Markierungsende eingesetzt werden. Cooldown gleichmäßig von 90 Sekunden auf Stufe 1 bis 75 Sekunden auf Stufe 10.",
-    "description_eng": "Marks an enemy for 5 seconds and opens the Soul Collector window. Deals no damage itself. Cast time 0 seconds; provisional animation 0.1 seconds. Prepays collection at the price of 20 Soul Collector applications at the corresponding level. Mana costs by level: 40/140/240/340/440/560/660/760/860/960. Soul Collector is free during the mark, allowing at most 25 completed applications. Unused applications are not refunded. Spectral Chains remains a separately paid finisher usable against the same target for up to 1.5 seconds after mark expiry. Cooldown decreases evenly from 90 seconds at level 1 to 75 seconds at level 10.",
+    "description_de": "Markiert einen Gegner für 7 Sekunden und eröffnet das Seelensammler-Fenster. Verursacht selbst keinen Schaden. Castzeit 0 Sekunden, vorläufige Animation 0,1 Sekunden. Bezahlt die Sammlung im Voraus: Kosten von 20 Seelensammler-Anwendungen auf der jeweiligen Stufe, Mana je Stufe 40/140/240/340/440/560/660/760/860/960. Während der Markierung ist Seelensammler kostenlos; maximal 25 vollständige Anwendungen sind möglich. Nicht genutzte Anwendungen werden nicht erstattet. Spektralketten bleibt ein separat bezahlter Abschluss und kann gegen dasselbe Ziel bis 1,7 Sekunden nach Markierungsende eingesetzt werden. Cooldown gleichmäßig von 90 Sekunden auf Stufe 1 bis 75 Sekunden auf Stufe 10.",
+    "description_eng": "Marks an enemy for 7 seconds and opens the Soul Collector window. Deals no damage itself. Cast time 0 seconds; provisional animation 0.1 seconds. Prepays collection at the price of 20 Soul Collector applications at the corresponding level. Mana costs by level: 40/140/240/340/440/560/660/760/860/960. Soul Collector is free during the mark, allowing at most 25 completed applications. Unused applications are not refunded. Spectral Chains remains a separately paid finisher usable against the same target for up to 1.7 seconds after mark expiry. Cooldown decreases evenly from 90 seconds at level 1 to 75 seconds at level 10.",
     "dmgType": "spell",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -28131,7 +28131,7 @@
     "castTimeSeconds": 0,
     "animationDurationSeconds": 0.1,
     "animationTimingStatus": "provisional",
-    "dur": 5,
+    "dur": 7,
     "resourceCosts": [
       {
         "resource": "mana",
@@ -28173,7 +28173,7 @@
       }
     },
     "targetMarkSettings": {
-      "durationSeconds": 5,
+      "durationSeconds": 7,
       "visuallyProminent": true
     },
     "cooldownScaling": {
@@ -28484,22 +28484,22 @@
     "_id": "6acc1c7e4826525c70d04c1d",
     "skillName_eng": "Soul Collector",
     "category": "active",
-    "cd": 0,
+    "cd": 0.25,
     "charClass": [
       "Summoner",
       "Soulseeker"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Nur gegen ein mit Seelenschuss markiertes Ziel einsetzbar. Verursacht einmalig physischen Schaden aus dem regulären Charakter-P-Angriff plus zusätzlichem Skill-Grundschaden. Dieser Zusatz beträgt auf Stufe 1 genau 4 und steigt je weiterer Stufe um 13 bis auf 121 auf Stufe 10. Es wird kein separater Auto-Attack zusätzlich ausgelöst. Jeder erfolgreiche Treffer gibt 1 Sammelpunkt. Geblockte und kritische Treffer geben ebenfalls genau 1 Punkt, verfehlte und ausgewichene Angriffe keinen. Feste Castzeit 0,2 Sekunden, kein zusätzlicher Cooldown. Die vorläufige Animation von 0,3 Sekunden blockiert keine weiteren Aktionen. Die fünf Sekunden lange Markierung begrenzt das Sammelfenster.  Eine neue Anwendung beginnt frühestens nach Abschluss der vorherigen 0,2 Sekunden Castzeit. Angriffstempo, Cast-Speed-Boni und Cooldown-Reduktion verkürzen diese Zeit nicht. Im fünfsekündigen Sammelfenster sind daher höchstens 25 vollständige Anwendungen möglich. Seelensammler selbst kostet kein Mana: Seelenschuss bezahlt bereits ein gemeinsames Budget für 20 Anwendungen auf der jeweiligen Stufe. Im fünfsekündigen Fenster sind weiterhin bis zu 25 Anwendungen möglich. Spektralketten wird separat bezahlt.",
-    "description_eng": "Requires a target marked by Soulshot. Deals physical damage from normal character physical attack plus additional skill base damage. The extra damage is 4 at level 1 and increases by 13 per additional level, reaching 121 at level 10. No separate basic attack is added. Each successful hit grants one collected point; blocked and critical hits also grant one, while misses and dodges grant none. Fixed cast time 0.2 seconds, no additional cooldown. The provisional 0.3-second animation does not block other actions. The 5-second target mark limits the collection window. No Mana cost. A new application starts only after the previous 0.2-second cast completes. Attack speed, cast-speed bonuses and cooldown reduction cannot shorten this timing. The five-second collection window therefore permits at most 25 completed applications. Soul Collector itself costs no Mana: Soulshot prepays a shared budget for 20 applications at the corresponding level. The five-second window still allows up to 25 applications. Spectral Chains is paid separately.",
+    "description_de": "Nur gegen ein mit Seelenschuss markiertes Ziel einsetzbar. Ein sofortiger physischer Sammelschuss aus Charakter-P-Angriff plus Skill-Grundschaden (4 auf Stufe 1, +13 je Stufe bis 121). Jeder erfolgreiche Treffer gibt 1 Sammelpunkt, auch geblockte und kritische Treffer; verfehlte und ausgewichene Angriffe geben keinen. Fester Gesamttakt 0,25 Sekunden ohne zusätzliche Castzeit, unabhängig von Angriffstempo, Cast-Speed und Cooldown-Reduktion. Sieben Sekunden Sammelfenster, maximal 25 Schüsse. Gedrückthalten wiederholt den Schuss; Loslassen beendet die Folge. Rechtzeitig abgefeuerte Pfeile dürfen noch bis 1,5 Sekunden nach Markierungsende treffen. Keine zusätzlichen Manakosten: Seelenschuss bezahlt das bestehende Budget von 20 Anwendungen voraus. Spektralketten wird separat bezahlt.",
+    "description_eng": "Requires a target marked by Soulshot. Immediate physical collection shot using character physical attack plus skill base damage (4 at level 1, +13 per rank up to 121). Each successful hit grants one point, including blocks and critical hits; misses and dodges grant none. Fixed total shot interval 0.25 seconds with no additional cast time, unaffected by attack speed, cast speed or cooldown reduction. Seven-second collection window, maximum 25 shots. Hold to repeat and release to stop. Arrows released in time may hit for up to 1.5 seconds after mark expiry. No additional Mana cost: Soulshot prepays the existing budget for 20 applications. Spectral Chains is paid separately.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
     "nr": 186,
     "skillName_de": "Seelensammler",
     "skillpoints": 1,
-    "castTimeSeconds": 0.2,
+    "castTimeSeconds": 0,
     "activationRequirements": {
       "requiredTargetMarkSkillNumber": 185
     },

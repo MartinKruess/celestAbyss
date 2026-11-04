@@ -1,5 +1,5 @@
-#include "TimerManager.h"
 #include "CelestArrowProjectile.h"
+#include "TimerManager.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
 #include "CelestPlayerState.h"
@@ -14,6 +14,7 @@
 #include "EngineUtils.h"
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
+#include "Materials/MaterialInterface.h"
 
 ACelestArrowProjectile::ACelestArrowProjectile()
 {
@@ -36,7 +37,7 @@ void ACelestArrowProjectile::BeginPlay()
     OnRep_Stuck();OnRep_Release();
 }
 void ACelestArrowProjectile::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps)const
-{Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestArrowProjectile,bVanishOnHit);DOREPLIFETIME(ACelestArrowProjectile,bStuck);DOREPLIFETIME(ACelestArrowProjectile,bFireArrow);DOREPLIFETIME(ACelestArrowProjectile,SkillVisualStyle);DOREPLIFETIME(ACelestArrowProjectile,ReleaseOrigin);DOREPLIFETIME(ACelestArrowProjectile,ReleaseNormal);}
+{Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestArrowProjectile,bSoulArrow);DOREPLIFETIME(ACelestArrowProjectile,bVanishOnHit);DOREPLIFETIME(ACelestArrowProjectile,bStuck);DOREPLIFETIME(ACelestArrowProjectile,bFireArrow);DOREPLIFETIME(ACelestArrowProjectile,SkillVisualStyle);DOREPLIFETIME(ACelestArrowProjectile,ReleaseOrigin);DOREPLIFETIME(ACelestArrowProjectile,ReleaseNormal);}
 FVector ACelestArrowProjectile::ChooseAim(AActor* Target,FVector From,int32 Sequence)
 {
     if(!IsValid(Target))return From;
@@ -109,7 +110,16 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     {
         auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.HitEffects=HitEffects;Event.bGuaranteedCritical=Effects.bGuaranteedCritical||HitEffects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
         if(!bTriggeredArrow){Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;}
-        Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
+        if(SourceSkillNumber==185)
+        {
+            // Resolve accuracy/block once without applying damage or damage-triggered effects.
+            Event=CelestCombat::HitEvent({1.,0},AttackerLevelSnapshot);Event.SkillNumber=185;Event.HitEffects=HitEffects;
+            CelestCombat::FHitOutcome Outcome;
+            const double Probe=Creature->ResolveIncomingDamage(1.,Event,GetInstigatorController(),&Outcome);
+            if(!Creature->bDead&&!Creature->bDamageImmune&&!Outcome.bMissed&&(Probe>0||Outcome.bBlocked))
+                if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->ConfirmSoulHit(Creature,SoulSession,true,Hit.ImpactPoint);
+        }
+        else Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
         bBoundTargetHit=Applied>0;
         if(Applied>0&&ExplosionDamage>0&&ExplosionDelay>0)
         {
@@ -130,6 +140,12 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     }
     if(bVanishOnHit)Destroy();
     UE_LOG(LogTemp,Display,TEXT("[CelestArrow] impact actor=%s surface=%s tip=%s penetration=5cm retention=20s damage=%.3f"),*GetNameSafe(Hit.GetActor()),*Hit.ImpactPoint.ToString(),*GetActorLocation().ToString(),Applied);
+}
+void ACelestArrowProjectile::OnRep_SoulArrow()
+{
+    if(!bSoulArrow||GetNetMode()==NM_DedicatedServer)return;
+    if(auto* M=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/VFX/Souls/MI_SoulArrow_Turquoise.MI_SoulArrow_Turquoise")))
+        for(int32 I=0;I<Mesh->GetNumMaterials();++I)Mesh->SetMaterial(I,M);
 }
 void ACelestArrowProjectile::OnRep_Stuck()
 {if(bStuck){Tip->SetCollisionEnabled(ECollisionEnabled::NoCollision);SetActorTickEnabled(false);if(bVanishOnHit)Mesh->SetVisibility(false);if(IsValid(FireVisual)){FireVisual->StopFlight();FireVisual=nullptr;}if(IsValid(SkillVisual)){SkillVisual->StopFlight();SkillVisual=nullptr;}}UpdateMeshReveal();}

@@ -1,19 +1,19 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-01T16:06:04.555924+00:00
+Prüfung: 2026-11-03T12:54:35.815428+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 209.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 151.
+Asset-Dateien insgesamt im Ordner: 210.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 152.
 Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 58.
-Ohne eigenes Bild in diesem Ordner: 104.
+Ohne eigenes Bild in diesem Ordner: 103.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
 Passive | 70 | 49 | 21
-Aktive inklusive Heals und Bewegung | 130 | 77 | 53
+Aktive inklusive Heals und Bewegung | 130 | 78 | 52
 Buffs | 14 | 12 | 2
 Selbstbuffs | 41 | 13 | 28
 
@@ -41,7 +41,7 @@ PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
 247 | Beharrlichkeit | Klasse zugeordnet
 252 | Streitkolbentraining | Klasse zugeordnet
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 53
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 52
 
 003 | Abräumer | Klasse zugeordnet
 020 | Brecher des Lichts | Klasse zugeordnet
@@ -75,7 +75,6 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 53
 127 | Wutexplosion | Klasse zugeordnet
 180 | Seelenplage | Klasse zugeordnet
 185 | Seelenschuss | Klasse zugeordnet
-186 | Seelensammler | Klasse zugeordnet
 202 | Verbrennen | Klasse zugeordnet
 204 | Katalysator Rein | Klasse zugeordnet
 205 | Katalysator Unrein | Klasse zugeordnet
@@ -243,6 +242,7 @@ T_Skill_171 | Aktive Deckung
 T_Skill_181 | Arkane Aufladung
 T_Skill_183 | Gute Reflexe
 T_Skill_184 | Hinterhältiger Pfeil
+T_Skill_186 | Seelensammler
 T_Skill_187 | Hartes Training
 T_Skill_188 | Dunkler Schleier
 T_Skill_191 | Flinke Füße

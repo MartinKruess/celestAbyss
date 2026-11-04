@@ -39,7 +39,8 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar,int32 Ind
     if(CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)){StartArrowSkillCast(*Skill,Target);return;}
     if(!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))
     {Notice(TEXT("Dieser Skill hat noch keine Spielausfuehrung."));return;}
-    auto Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];Rank.Mana=State->EffectiveSkillMana(Rank.Mana,Skill->Number);Rank.CastSeconds=State->EffectiveSkillCast(Rank.CastSeconds,Skill->Number);
+    auto Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];Rank.Mana=State->EffectiveSkillMana(Rank.Mana,Skill->Number);Rank.CastSeconds=Skill->Number==186?0.:State->EffectiveSkillCast(Rank.CastSeconds,Skill->Number);
+    if(Skill->Number==185||Skill->Number==186){StartSoulCast(*Skill,Rank,Target);return;}
     const double Now=GetWorld()->GetTimeSeconds();
     if(Rank.BurstWindowSeconds>0?!State->CanUseKunai(Rank,Now):State->SkillCooldownRemaining(Skill->Number,Now)>0)
     {Notice(TEXT("Skill ist noch in der Abklingzeit."));return;}
@@ -91,6 +92,7 @@ void ACelestCharacter::CancelSkillCast()
 }
 void ACelestCharacter::CompleteSkillCast()
 {
+    if(CastingSkill==185||CastingSkill==186){CompleteSoulCast();return;}
     if(!CastingRank.AreaExecutionJson.IsEmpty()&&CastingSkill){CompleteBatchArea();return;}
     if(CastingSkill==113||CastingSkill==230)return;
     if(CastingSkill&&CastingRank.AreaRadiusCentimeters>0){CompletePhysicalArea();return;}

@@ -8,10 +8,11 @@ namespace CelestOriginalRoll {
 inline constexpr float PlayRate = 2.f;
 // Trial: omit frames 0 and 1 of this 60 fps source without editing the asset.
 inline constexpr float StartSeconds = 2.f / 60.f;
-UAnimSequence* Clip();
-float Duration();
-FVector Travel(float ElapsedSeconds);
-FVector Offset(float Seconds);
+uint8 VariantForClass(const FString& ClassKey);
+UAnimSequence* Clip(uint8 Variant=0);
+float Duration(uint8 Variant=0);
+FVector Travel(float ElapsedSeconds,uint8 Variant=0);
+FVector Offset(float Seconds,uint8 Variant=0);
 }
 // Original root XY path, with authored height/rotation remaining in the visual pose.
 USTRUCT()
@@ -19,6 +20,7 @@ struct FRootMotionSource_CelestOriginalRoll : public FRootMotionSource {
  GENERATED_BODY()
  FVector Start=FVector::ZeroVector;
  FQuat Heading=FQuat::Identity;
+ uint8 Variant=0; // Client consumes this to evaluate the same movement curve as the Dedicated.
  virtual FRootMotionSource* Clone() const override { return new FRootMotionSource_CelestOriginalRoll(*this); }
  virtual UScriptStruct* GetScriptStruct() const override { return StaticStruct(); }
  virtual bool Matches(const FRootMotionSource* Other) const override;

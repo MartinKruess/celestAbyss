@@ -108,7 +108,9 @@ void UCelestItemSlotWidget::Refresh()
     {
         if (!SkillTooltip) SkillTooltip=CreateWidget<UCelestSkillTooltipWidget>(GetOwningPlayer());
         SkillTooltip->Configure(*BoundSkill,State->Progress.Level,State->Progress.Skillpoints,State->Skills);
-        SetToolTip(SkillTooltip);
+        // SetToolTip creates a new Slate tooltip even for the same UWidget.
+        // Vital/stat refreshes must not restart a tooltip that is already open.
+        if(GetToolTip()!=SkillTooltip)SetToolTip(SkillTooltip);
     }
     else
     {

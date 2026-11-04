@@ -8,6 +8,10 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TimerManager.h"
 #include "Engine/World.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
 
 void ACelestCharacter::CancelMeleeAutoAttack()
 {
@@ -71,5 +75,21 @@ void ACelestCharacter::ReleaseMeleeAutoAttack()
 void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds)
 {
     FRotator Facing=(Aim-GetActorLocation()).Rotation();Facing.Pitch=0;Facing.Roll=0;SetActorRotation(Facing);
-    if(GetNetMode()!=NM_DedicatedServer)MeleeAutoAttackSwing(bOffHand,HitDelay,CycleSeconds);
+    if(GetNetMode()==NM_DedicatedServer)return;
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if(State&&State->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)&&!bOffHand)
+    {
+        if(auto* Instance=GetMesh()->GetAnimInstance())
+        {
+            // Keep the full three-strike source across three authoritative attack cycles.
+            if(AttackMontage&&Instance->Montage_IsPlaying(AttackMontage))return;
+            if(auto* Clip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/A_OneHand_ClubCombo_Quinn.A_OneHand_ClubCombo_Quinn")))
+            {
+                const float Rate=Clip->GetPlayLength()/FMath::Max(.03f,3.f*CycleSeconds-.02f);
+                AttackMontage=Instance->PlaySlotAnimationAsDynamicMontage(Clip,TEXT("DefaultSlot"),.04f,.04f,Rate);
+                if(AttackMontage)return;
+            }
+        }
+    }
+    MeleeAutoAttackSwing(bOffHand,HitDelay,CycleSeconds);
 }

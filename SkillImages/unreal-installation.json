@@ -2,7 +2,7 @@
   "installedAtUtc": "2026-11-01T14:30:31.4394905Z",
   "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\SkillIconInstallBackup\\20261101-153029-575",
   "nativeValidation": "passed",
-  "totalAssets": 209,
+  "totalAssets": 210,
   "icons": [
     {
       "number": 1,
@@ -977,6 +977,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_184.T_Skill_184"
     },
     {
+      "number": 186,
+      "name": "Seelensammler",
+      "reviewNumber": 218,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+      "sha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+      "assetName": "T_Skill_186",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_186.T_Skill_186"
+    },
+    {
       "number": 187,
       "name": "Hartes Training",
       "reviewNumber": 149,
@@ -1889,7 +1898,7 @@
     }
   ],
   "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
-  "count": 151,
+  "count": 152,
   "files": [
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_001.uasset",
@@ -2733,7 +2742,7 @@
     },
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedSkillIcons.inl",
-      "sha256": "69A61C247D80A78040799C1C83F666BCF3A48BB70566118149EA312E33DB4326"
+      "sha256": "4C2D330E14510AD7C3EFFF90D1559E2F75A20638F0E6B6607746E80AAA837804"
     },
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestSkillIconReferences.inl",
@@ -2753,18 +2762,24 @@
     },
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.dll",
-      "sha256": "4E646C3CB53284768FC6AA737593567E24D358889BDF7CD050C2942B24B09414"
+      "sha256": "f73f60cc15c86b67b6177082d9b3636396c86bbd1003487f7cf1f98da69cadde"
     },
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.pdb",
-      "sha256": "96B63457D9A398B19A0EAFEAE440D2F0B50D15E7DA35F4E85BF48F7C591FD65E"
+      "sha256": "72a78d4f611cb6fe3e503b42a029778b8230a14666600b61fe82e6e43c8272a2"
     },
     {
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor.modules",
-      "sha256": "5B3084BF2DB54B6C70E01F3B69BB6003B96A77D9E9EA7D1B660C02088FAC2B7D"
+      "sha256": "5b3084bf2db54b6c70e01f3b69bb6003b96a77d9e9ea7d1b660c02088fac2b7d"
+    },
+    {
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Skills\\Assigned\\T_Skill_186.uasset",
+      "sha256": "F4C0825A6B80D88B664A913A1A8989540A4B791A1966163286187F0E815A32D0"
     }
   ],
   "nativeTest": "Celest.SkillIcons.AssignedAssets",
-  "nativeTestLog": "tmp/skill-icons-installed-tests.log",
-  "visiblePIEVerified": false
+  "nativeTestLog": "tmp/soul-native-final.log",
+  "visiblePIEVerified": false,
+  "latestIconNote": "186 imported with verified metadata, rebuilt runtime mapping and icon visible in Schatti gameplay toolbar after normal Dedicated join.",
+  "latestIconPIEVerified": true
 }

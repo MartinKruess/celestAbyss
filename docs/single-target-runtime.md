@@ -103,3 +103,26 @@ Rückstoß und keine Bossverschiebung bestätigt und in der Datenbank gespeicher
 Seine native Ausführung folgt im späteren Bewegungsdurchgang.
 Kettenschuss 63 bleibt ausdrücklich zurückgestellt.
 Gruppen, Begleiter, weitere Flächen-/Mehrfachmechaniken und Wut/Seelen bleiben eigene Pakete.
+
+
+## Wegen fehlender Monsterformen zurückgestellte Darstellung
+
+Entscheidung vom 3. November 2026: Die endgültige, am Gegnerkörper anliegende
+Fessel-/Kettendarstellung wird erst ausgearbeitet, wenn die tatsächlichen
+Monstermodelle, Körperformen und geeigneten Ansatzpunkte vorliegen. Eine einzelne
+Kollisionskapsel ist dafür keine ausreichende Gestaltungsvorlage. Keine
+vorläufigen universellen Fesselanimationen als fertige Lösung einbauen.
+
+| Skillnummer | Skill | Zurückgestellter Teil |
+| --- | --- | --- |
+| 63 | Kettenschuss | Zielkörperabhängige Ketten-/Bewegungsdarstellung; bisherige Zurückstellung bleibt bestehen. |
+| 229 | Spektralketten | Zwei Ketten aus dem Boden mit passender Fesselung des jeweiligen Zielkörpers; vollständige Anbindung und Sichtabnahme bleiben offen. |
+| 218 | Lichtgefängnis (Licht kristallenes Gefängnis) | Endgültige Gefängnis-/Fesseldarstellung passend zur Gegnerform. |
+| 125 | Windfesseln | Endgültige Fesseldarstellung passend zur Gegnerform. |
+| 16 | Wasserfesseln | Endgültige Fesseldarstellung passend zur Gegnerform; Skill ist im Katalog vorhanden. |
+
+Dies ist eine gezielte Zurückstellung der genannten offenen Arbeiten. Bereits
+vorhandene Treffer-, Schadens- und Statusausführung bleibt bestehen und wird
+hierdurch weder deaktiviert noch pauschal als fehlend gewertet. Weitere ähnliche
+Skills erst nach konkreter Prüfung ergänzen; keine zusätzlichen Kandidaten
+allein aufgrund ihres Namens als blockiert erklären.

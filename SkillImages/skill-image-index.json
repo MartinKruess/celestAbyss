@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-01T16:06:04.555924+00:00",
+  "checkedAt": "2026-11-03T12:54:35.815428+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
-    "selectedSkills": 151,
-    "missingSelectedImage": 104,
-    "coveragePercent": 59.22,
+    "selectedSkills": 152,
+    "missingSelectedImage": 103,
+    "coveragePercent": 59.61,
     "skillsWithOnlyReworkReferences": 0,
     "imageCounts": {
-      "selected": 151,
+      "selected": 152,
       "reserve": 23,
       "unassigned": 8,
       "rework": 2,
       "alternative": 2
     },
-    "unrealMappedSkills": 151,
+    "unrealMappedSkills": 152,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -29,8 +29,8 @@
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 77,
-        "missing": 53
+        "selected": 78,
+        "missing": 52
       },
       {
         "category": "Buffs",
@@ -3714,13 +3714,17 @@
         "Summoner",
         "Soulseeker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 218,
+        "path": "SkillImages/Skills/186-seelensammler/186-seelensammler__bild-218.png",
+        "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 187,

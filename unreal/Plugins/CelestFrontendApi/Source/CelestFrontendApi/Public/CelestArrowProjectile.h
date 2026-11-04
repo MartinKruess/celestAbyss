@@ -14,7 +14,7 @@ namespace CelestArrow
     constexpr double Length=80.;
     constexpr double WaveSpacing=.25; // Provisional visual timing, not final Salve tuning.
     inline bool IsClass(const FString& Key){return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase);}
-    inline bool IsCrossbowClass(const FString& Key){return Key.Equals(TEXT("summoner"),ESearchCase::IgnoreCase);}
+    inline bool IsCrossbowClass(const FString& Key){return Key.Equals(TEXT("summoner"),ESearchCase::IgnoreCase)||Key.Equals(TEXT("soulseeker"),ESearchCase::IgnoreCase);}
     inline bool IsAutoAttackClass(const FString& Key){return IsClass(Key)||IsCrossbowClass(Key);}
     inline bool IsSkill(int32 N){return N==37||N==51||N==86||N==88||N==97||N==121;}
     inline bool CanUseSkill(const FString& Key,int32 N){return (IsClass(Key)&&IsSkill(N))||((IsCrossbowClass(Key)||Key.Equals(TEXT("soulseeker"),ESearchCase::IgnoreCase))&&(N==24||N==47||N==51));}
@@ -35,6 +35,9 @@ public:
     FCelestSingleHitEffects HitEffects;
     UPROPERTY() TArray<FCelestDebuffSpec> DebuffEffects;
     int32 SourceSkillNumber=0;
+    uint32 SoulSession=0; // Dedicated-only fence against late arrows from previous marks/lives.
+    UPROPERTY(ReplicatedUsing=OnRep_SoulArrow) bool bSoulArrow=false;
+    UFUNCTION() void OnRep_SoulArrow();
     uint64 PassiveActionId=0;
     TWeakObjectPtr<class ACelestPlayerState> PassiveSource;
     bool bBasicAttack=false,bTriggeredArrow=false;
@@ -49,6 +52,7 @@ public:
     bool GetReleasePlane(FVector& Origin,FVector& Normal)const;
 private:
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestSoulCollectionTest;
     friend class FCelestSpecialMechanicsTest;
     friend class FCelestHunterEffectsTest;
     friend class FCelestArrowTest;

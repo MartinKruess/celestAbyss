@@ -1,4 +1,6 @@
 #include "CelestCharacter.h"
+#include "CelestSoulVisual.h"
+#include "CelestKnightWeapons.h"
 #include "CelestMeleeAutoAttack.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
@@ -43,13 +45,14 @@ namespace
             Weapon=Character->GetWorld()->SpawnActor<ACelestPrototypeCrossbow>(Character->GetActorLocation(),Character->GetActorRotation(),P);
             if(!Weapon)return;Weapon->Tags.Add(TEXT("NightHunterCrossbow"));
         }
-        const uint8 Presentation=Character->BowPresentation;
+        const uint8 Presentation=Character->bOriginalRoll&&Character->OriginalRollVariant==2?1:Character->BowPresentation;
         const bool Running=Character->GetVelocity().SizeSquared2D()>25;
         const uint8 Pose=Presentation==0?1:Presentation>=3?4:Presentation==2&&Running?3:2;
         const FName Socket=Pose==1?FName(TEXT("spine_03")):FName(TEXT("hand_r"));
         if(Weapon->GetRootComponent()->GetAttachParent()!=Mesh||Weapon->GetRootComponent()->GetAttachSocketName()!=Socket)
             Weapon->AttachToComponent(Mesh,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);
         Weapon->SetActorRelativeTransform(CelestCrossbowPose::Dock(Pose));
+        Weapon->SetSoulEnergy(Character->bSoulWeaponPose);
         const bool Loaded=Presentation!=3&&Presentation!=4;
         if(Weapon->bLoaded!=Loaded){Weapon->bLoaded=Loaded;Weapon->SetDrawAmount(1.f);}
         Weapon->SetActorHiddenInGame(!Mesh->IsVisible());
@@ -87,7 +90,7 @@ namespace
             };
             auto* Back=Anchor(TEXT("Bow_BackAnchor"),FVector(-24,0,40),FRotator(25,90,0));
             Anchor(TEXT("Quiver_BackAnchor"),FVector(-26,12,48),FRotator(0,0,-15));
-            const bool Stowed=Character->BowPresentation==0;
+            const bool Stowed=Character->BowPresentation==0&&!(Character->bOriginalRoll&&Character->OriginalRollVariant==1);
             USceneComponent* Parent=Stowed?Back:Mesh;const FName Socket=Stowed?NAME_None:FName(TEXT("hand_l"));
             if(Bow->GetRootComponent()->GetAttachParent()!=Parent||Bow->GetRootComponent()->GetAttachSocketName()!=Socket)
             {Bow->AttachToComponent(Parent,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);Bow->SetActorRelativeTransform(Stowed?FTransform::Identity:Bow->HandDock);}
@@ -139,6 +142,7 @@ void ACelestCharacter::BeginPlay()
 }
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if(SoulVisual)SoulVisual->Destroy();
     RestoreRollCamera();
     TArray<AActor*> Attached;GetAttachedActors(Attached);
     for(auto* A:Attached)if(A->ActorHasTag(TEXT("HunterTestBow")))A->Destroy();
@@ -289,6 +293,10 @@ void ACelestCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestCharacter,bWantsToRun);
   DOREPLIFETIME_CONDITION(ACelestCharacter,bCombatActionActive,COND_OwnerOnly);
   DOREPLIFETIME_CONDITION(ACelestCharacter,bAutoAttackActive,COND_OwnerOnly);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,SoulMarkedTarget,COND_OwnerOnly);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,SoulMarkUntil,COND_OwnerOnly);
+  DOREPLIFETIME_CONDITION(ACelestCharacter,SoulCount,COND_OwnerOnly);
+  DOREPLIFETIME(ACelestCharacter,bSoulWeaponPose);
   DOREPLIFETIME_CONDITION(ACelestCharacter,CastingSkill,COND_OwnerOnly); DOREPLIFETIME(ACelestCharacter,BowPresentation); }
 void ACelestCharacter::SetRunning(bool Requested)
 {
@@ -306,6 +314,7 @@ void ACelestCharacter::Tick(float Seconds)
     Super::Tick(Seconds);
     EnforceDebuffControls();
     auto* State=GetPlayerState<ACelestPlayerState>(); if(!State || !State->bCharacterLoaded) return;
+    UpdateSoulPresentation(Seconds);
     if(HasAuthority())
     {
         uint8 Next=0;const double Now=GetWorld()->GetTimeSeconds();
@@ -318,11 +327,13 @@ void ACelestCharacter::Tick(float Seconds)
             Next=Aiming?3:Now<BowShotUntil?(BowPresentation==4?4:3):Busy?2:(bBowTargetSelected||Now<BowReadyUntil)?1:0;
         }
         BowObservedHealth=State->Health.Current;
+        if(bSoulWeaponPose&&CastingSkill!=185&&CastingSkill!=186&&Now>=BowShotUntil){bSoulWeaponPose=false;ForceNetUpdate();}
         if(BowPresentation!=Next){BowPresentation=Next;ForceNetUpdate();}
     }
     UpdateStealthVisibility();
     UpdateHunterTestBow(this,State);
     UpdateNightHunterCrossbow(this,State);
+    UpdateKnightWeapons(this,State);
     if(HasAuthority())TickDash();
     TickOriginalRoll();
     ApplyDeathState();

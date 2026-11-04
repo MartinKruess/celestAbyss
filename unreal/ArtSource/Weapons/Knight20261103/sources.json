@@ -1,0 +1,14 @@
+[
+  {
+    "file": "Knight.mtl",
+    "sha256": "57e03c35d187a77c7290cdcaaf878a2288d1692c9e39c6d23c031e95fcfb7970"
+  },
+  {
+    "file": "SM_KnightShield.obj",
+    "sha256": "1846a91513eaafce5297f9ace8218cdc46402a6ed69aabb413a856d74b5136f6"
+  },
+  {
+    "file": "SM_KnightSword.obj",
+    "sha256": "8d530a6b8e9e8a00605aa0c6d71a6ee0bc7c05a457a90ea971c0260f3850af46"
+  }
+]

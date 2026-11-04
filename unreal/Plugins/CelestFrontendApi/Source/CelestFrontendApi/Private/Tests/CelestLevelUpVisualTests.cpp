@@ -36,7 +36,7 @@ bool FCelestLevelUpVisualTest::RunTest(const FString&)
     for(TActorIterator<ACelestLevelUpVisual> It(W);It;++It)
     {
         TestTrue(TEXT("Effect replicated to recipient owner"),It->GetIsReplicated()&&It->bOnlyRelevantToOwner&&It->GetOwner()==PC);
-        TestTrue(TEXT("Effect has finite cleanup time"),It->GetLifeSpan()>3.75&&It->GetLifeSpan()<4);
+        TestTrue(TEXT("Effect has finite cleanup time"),It->GetLifeSpan()>4.75&&It->GetLifeSpan()<5);
     }
     TestTrue(TEXT("Multi-level quest-sized award accepted"),State->GrantExperience(20));
     TestEqual(TEXT("Multi-level award shows final level once without stacked effects"),Count(),2);

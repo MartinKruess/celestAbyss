@@ -52,22 +52,23 @@ void ACelestCharacter::ResetBoundShot()
 {
  bBoundFirstReleased=false;BoundShotDamage=0;BoundShotActionId=0;BoundAnchorPoint=FVector::ZeroVector;
 }
-void ACelestCharacter::MulticastBoundRoll_Implementation(FVector Direction,float Duration)
+void ACelestCharacter::MulticastBoundRoll_Implementation(FVector Direction,float Duration,uint8 Variant)
 {
  if(Duration<=0){FinishOriginalRoll();return;}
- auto* Clip=CelestOriginalRoll::Clip();if(!Clip)return;
+ OriginalRollVariant=Variant<=2?Variant:0;
+ auto* Clip=CelestOriginalRoll::Clip(OriginalRollVariant);if(!Clip)return;
  StartRollCamera();
  bArrowFacingActive=false;SetActorRotation(Direction.Rotation());
  bOriginalRoll=true;OriginalRollStart=GetWorld()->GetTimeSeconds();
  if(HasAuthority()||IsLocallyControlled()){
   auto Motion=MakeShared<FRootMotionSource_CelestOriginalRoll>();Motion->InstanceName=TEXT("CelestOriginalRoll");Motion->Priority=500;Motion->AccumulateMode=ERootMotionAccumulateMode::Override;
-  Motion->Start=GetActorLocation();Motion->Heading=GetMesh()->GetComponentQuat();Motion->Duration=Duration;
+  Motion->Start=GetActorLocation();Motion->Heading=GetMesh()->GetComponentQuat();Motion->Duration=Duration;Motion->Variant=OriginalRollVariant;
   Motion->FinishVelocityParams.Mode=ERootMotionFinishVelocityMode::SetVelocity;Motion->FinishVelocityParams.SetVelocity=FVector::ZeroVector;
   DashRootMotionId=GetCharacterMovement()->ApplyRootMotionSource(Motion);
  }
  if(GetNetMode()==NM_DedicatedServer)return;
  auto* RollMesh=GetMesh();RollMeshLocation=RollMesh->GetRelativeLocation();RollAnimClass=RollMesh->GetAnimClass();bRollPostProcessDisabled=RollMesh->GetDisablePostProcessBlueprint();
- RollMesh->SetDisablePostProcessBlueprint(true);RollMesh->PlayAnimation(Clip,false);RollMesh->SetPlayRate(CelestOriginalRoll::PlayRate);RollMesh->SetPosition(CelestOriginalRoll::StartSeconds,false);RollMesh->SetRelativeLocation(RollMeshLocation-RollMesh->GetRelativeRotation().RotateVector(CelestOriginalRoll::Offset(CelestOriginalRoll::StartSeconds)));if(auto* Single=RollMesh->GetSingleNodeInstance())Single->SetPlaying(false);
+ RollMesh->SetDisablePostProcessBlueprint(true);RollMesh->PlayAnimation(Clip,false);RollMesh->SetPlayRate(CelestOriginalRoll::PlayRate);RollMesh->SetPosition(CelestOriginalRoll::StartSeconds,false);RollMesh->SetRelativeLocation(RollMeshLocation-RollMesh->GetRelativeRotation().RotateVector(CelestOriginalRoll::Offset(CelestOriginalRoll::StartSeconds,OriginalRollVariant)));if(auto* Single=RollMesh->GetSingleNodeInstance())Single->SetPlaying(false);
 }
 void ACelestCharacter::TickOriginalRoll()
 {
@@ -76,14 +77,14 @@ void ACelestCharacter::TickOriginalRoll()
   if(auto* Arm=RollCameraArm.Get())Arm->CameraLagSpeed=FMath::Lerp(12.f,300.f,FMath::Clamp(GetWorldTimerManager().GetTimerElapsed(RollCameraRestoreTimer)/.35f,0.f,1.f));
   return;
  }
- auto* Clip=CelestOriginalRoll::Clip();auto* S=GetPlayerState<ACelestPlayerState>();
+ auto* Clip=CelestOriginalRoll::Clip(OriginalRollVariant);auto* S=GetPlayerState<ACelestPlayerState>();
  const float Time=CelestOriginalRoll::StartSeconds+(GetWorld()->GetTimeSeconds()-OriginalRollStart)*CelestOriginalRoll::PlayRate;
  if(!Clip||!S||S->bDead||Time>=Clip->GetPlayLength()){FinishOriginalRoll();return;}
  if(GetNetMode()==NM_DedicatedServer)return;
  auto* RollMesh=GetMesh();RollMesh->SetPosition(Time,false);
  // Capsule travels the original XY curve; subtract only that same displacement
  // from the visual component, leaving every original bone key unchanged.
- RollMesh->SetRelativeLocation(RollMeshLocation-RollMesh->GetRelativeRotation().RotateVector(CelestOriginalRoll::Offset(Time)));
+ RollMesh->SetRelativeLocation(RollMeshLocation-RollMesh->GetRelativeRotation().RotateVector(CelestOriginalRoll::Offset(Time,OriginalRollVariant)));
 }
 void ACelestCharacter::FinishOriginalRoll()
 {

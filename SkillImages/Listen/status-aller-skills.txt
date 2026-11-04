@@ -3,9 +3,9 @@ VERBINDLICHER SKILLBILD-STATUS
 Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
 Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
 
-Installierte Bilder: 151
+Installierte Bilder: 152
 Importe offen: 0
-Offene Skills ohne Bilder: 104
+Offene Skills ohne Bilder: 103
 
 NR | SKILL | KATEGORIE | STATUS | KLASSE
 001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
@@ -189,7 +189,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 183 | Gute Reflexe | Selbstbuffs | Installierte Bilder | zugeordnet
 184 | Hinterhältiger Pfeil | Aktive | Installierte Bilder | zugeordnet
 185 | Seelenschuss | Aktive | Offene Skills ohne Bilder | zugeordnet
-186 | Seelensammler | Aktive | Offene Skills ohne Bilder | zugeordnet
+186 | Seelensammler | Aktive | Installierte Bilder | zugeordnet
 187 | Hartes Training | Passive | Installierte Bilder | zugeordnet
 188 | Dunkler Schleier | Selbstbuffs | Installierte Bilder | zugeordnet
 189 | Herz des Verräters | Selbstbuffs | Offene Skills ohne Bilder | zugeordnet

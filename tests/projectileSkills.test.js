@@ -89,3 +89,14 @@ test('night hunter shared fire, double shot and explosive charges use reviewed r
  }
  for(const nr of [24,47])assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===nr),'hunter'),[]);
 });
+
+test('soul mark and collection expose existing rank costs without a new replicated execution payload',()=>{
+ for(const key of ['summoner','soulseeker']){
+  const mark=buildProjectileRanks(catalog.find(s=>s.nr===185),key),collect=buildProjectileRanks(catalog.find(s=>s.nr===186),key);
+  assert.equal(mark.length,10);assert.equal(mark[0].baseDamage,0);assert.equal(mark[0].mana,40);assert.equal(mark.at(-1).mana,960);
+  assert.equal(mark[0].delivery,'physicalProjectile');assert.equal(collect[0].delivery,'physicalProjectile');
+  assert.equal(collect[0].baseDamage,4);assert.equal(collect.at(-1).baseDamage,121);
+  for(const r of collect){assert.equal(r.mana,0);assert.equal(r.castSeconds,0);assert.equal(r.cooldownSeconds,.25);}
+ }
+ assert.deepEqual(buildProjectileRanks(catalog.find(s=>s.nr===186),'hunter'),[]);
+});

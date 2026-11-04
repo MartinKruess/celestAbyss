@@ -1,8 +1,8 @@
 {
   "generatedFrom": "SkillImages/registry.json",
   "counts": {
-    "installed": 151,
-    "open": 104
+    "installed": 152,
+    "open": 103
   },
   "skills": [
     {
@@ -897,7 +897,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Hoffnungsschimmer.png"
+          "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png"
         ]
       ],
       "selectionNote": ""
@@ -994,7 +994,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Körperbeherschung.png"
+          "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png"
         ]
       ],
       "selectionNote": ""
@@ -1242,7 +1242,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Opfergabe.png"
+          "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png"
         ]
       ],
       "selectionNote": ""
@@ -2080,7 +2080,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Ausweichtraining.png"
+          "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png"
         ]
       ],
       "selectionNote": ""
@@ -2594,10 +2594,15 @@
       "name": "Seelensammler",
       "category": "Aktive",
       "assigned": true,
-      "status": "open",
-      "statusLabel": "Offene Skills ohne Bilder",
-      "evidence": "unresolved",
-      "previews": [],
+      "status": "installed",
+      "statusLabel": "Installierte Bilder",
+      "evidence": "selected",
+      "previews": [
+        [
+          "Ausgewählt",
+          "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png"
+        ]
+      ],
       "selectionNote": ""
     },
     {
@@ -3150,7 +3155,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/durchburch.png"
+          "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png"
         ]
       ],
       "selectionNote": ""

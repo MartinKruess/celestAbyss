@@ -51,6 +51,8 @@ bool ACelestCharacter::TryArrowAutoAttack(ACelestCreature* Target,bool bSilent)
     auto* S=GetPlayerState<ACelestPlayerState>();
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStunned()||S->DebuffAttackMultiplier()<=0||!CelestArrow::IsAutoAttackClass(S->Character.ClassKey)||CastingSkill||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))return false;
     const double Now=GetWorld()->GetTimeSeconds();
+    // Preserve the enabled toggle, but never insert a basic shot into soul collection.
+    if(bSoulMarkPending||(IsValid(SoulMarkedTarget)&&Now<SoulMarkUntil))return false;
     if(!AutoAttack.CanStart(Now)||!ValidateSkillTarget(Target)||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())return false;
     const double Damage=S->CombatStat(TEXT("physicalAttack"));if(!FMath::IsFinite(Damage)||Damage<=0)return false;
     auto* BasicArrow=SpawnArrow(Target,Damage);if(!BasicArrow)return false;BasicArrow->bBasicAttack=true;CancelHealingAura();

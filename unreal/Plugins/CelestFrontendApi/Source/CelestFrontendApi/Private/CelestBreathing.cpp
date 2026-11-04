@@ -207,7 +207,11 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                 const bool LowerBody=Name==TEXT("pelvis")||Name.StartsWith(TEXT("thigh_"))||Name.StartsWith(TEXT("calf_"))||Name.StartsWith(TEXT("foot_"))||Name.StartsWith(TEXT("ball_"));
                 // Preserve locomotion exactly, including at the first moving frame.
                 // A zero target blend alone would still filter these rotations.
-                if(Moving&&(WeaponStowed||LowerBody))
+                // Lowered outside stance keeps the locomotion torso, neck and head too.
+                // Applying a standing torso over a jumping pelvis bends the body backwards.
+                // The lowered stance must not raise the idle pelvis above locomotion height.
+                // Otherwise starting to walk drops the whole body by the weapon-pose offset.
+                if((BowState==1&&LowerBody)||(Moving&&(WeaponStowed||LowerBody||(BowState==1&&Body))))
                 {BowRotations[I]=Output.Pose[Index].GetRotation();continue;}
                 if(!(Body||Name.StartsWith(TEXT("upperarm_"))||Name.StartsWith(TEXT("lowerarm_"))||Name.StartsWith(TEXT("hand_"))||Name.StartsWith(TEXT("clavicle_"))||Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"))))continue;
                 const float Weight=BowWeight*(Body&&(!Moving||LowerBody)?BowBodyWeight:1.f);

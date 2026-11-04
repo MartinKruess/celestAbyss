@@ -6325,6 +6325,22 @@
       "reviewDecision": "selected",
       "skillName": "Blutiger Durchbruch",
       "assignmentReason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade."
+    },
+    {
+      "reviewNumber": 218,
+      "file": "186-seelensammler__bild-218.png",
+      "folder": "Skills/186-seelensammler",
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+      "sha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+      "sourceSha256": "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33",
+      "position": 1,
+      "status": "selected",
+      "skillNumber": 186,
+      "candidateSkillNumbers": [],
+      "classification": "selected",
+      "reviewDecision": "selected",
+      "skillName": "Seelensammler",
+      "assignmentReason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105."
     }
   ],
   "reviewNotes": [

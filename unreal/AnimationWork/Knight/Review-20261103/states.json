@@ -1,0 +1,70 @@
+[
+  {
+    "state": "Idle",
+    "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft.A_Knight_Idle_Draft",
+    "source": "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+    "seconds": 7.566666603088379,
+    "frames": 454,
+    "swordAxis": [
+      -1.3107673771877586,
+      6.847300777331488,
+      -0.7866987255201252
+    ],
+    "rightAxis": [
+      -0.9309603049995324,
+      -0.3651204055036883,
+      0.0
+    ]
+  },
+  {
+    "state": "Prepare",
+    "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Prepare_GripReview.A_Knight_Prepare_GripReview",
+    "source": "/Game/Combat/Animations/Knight/Candidates/A_Knight_SourceIdle_01.A_Knight_SourceIdle_01",
+    "seconds": 3.1666667461395264,
+    "frames": 190,
+    "swordAxis": [
+      -0.006917392633457808,
+      2.79563566227678,
+      -1.248027351399827
+    ],
+    "rightAxis": [
+      -0.9309603049995324,
+      -0.3651204055036883,
+      0.0
+    ]
+  },
+  {
+    "state": "Ready",
+    "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview.A_Knight_Ready_GripReview",
+    "source": "/Game/Combat/Animations/Knight/Candidates/A_Knight_SourceIdle_02.A_Knight_SourceIdle_02",
+    "seconds": 2.0,
+    "frames": 120,
+    "swordAxis": [
+      0.34704987404989396,
+      0.8221966734936537,
+      2.9285994456436697
+    ],
+    "rightAxis": [
+      -0.9309603049995324,
+      -0.3651204055036883,
+      0.0
+    ]
+  },
+  {
+    "state": "Fight",
+    "asset": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview.A_Knight_Fight_GripReview",
+    "source": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_Draft.A_Knight_Ready_Draft",
+    "seconds": 2.0,
+    "frames": 160,
+    "swordAxis": [
+      1.5156270253790396,
+      -1.3695128018612301,
+      2.2804459011052245
+    ],
+    "rightAxis": [
+      -0.9309603049995324,
+      -0.3651204055036883,
+      0.0
+    ]
+  }
+]
