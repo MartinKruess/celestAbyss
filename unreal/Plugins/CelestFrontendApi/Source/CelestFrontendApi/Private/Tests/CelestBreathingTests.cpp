@@ -112,7 +112,7 @@ bool FCelestWeaponLocomotionTest::RunTest(const FString&)
  auto* Clip=LoadObject<UAnimSequence>(nullptr,ClipPath);
  if(!TestNotNull(ClipPath,Clip)){W->DestroyWorld(false);return false;}
  Component->PlayAnimation(Clip,true);
- for(const TCHAR* Key:{TEXT("hunter"),TEXT("summoner")})for(uint8 State:{uint8(0),uint8(1),uint8(2),uint8(3)})for(bool Falling:{false,true})
+ for(const TCHAR* Key:{TEXT("hunter"),TEXT("summoner"),TEXT("knight")})for(uint8 State:{uint8(0),uint8(1),uint8(2),uint8(3)})for(bool Falling:{false,true})
  {
   S->Character.ClassKey=Key;C->BowPresentation=State;
   // Enter movement from a settled standing weapon pose as well as sampling a complete stride.
@@ -120,7 +120,7 @@ bool FCelestWeaponLocomotionTest::RunTest(const FString&)
   C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
   C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
   for(int32 I=0;I<20;++I){Component->TickAnimation(1.f/60,false);Component->RefreshBoneTransforms();}
-  if(State==1)
+  if(State==1&&FString(Key)!=TEXT("knight"))
   {
    AddInfo(FString::Printf(TEXT("STANCE %s clip=%s pelvis=%s feet=%s/%s"),Key,ClipPath,*Component->GetSocketLocation(TEXT("pelvis")).ToString(),*Component->GetSocketLocation(TEXT("foot_l")).ToString(),*Component->GetSocketLocation(TEXT("foot_r")).ToString()));
    TMap<FName,FTransform> StandingLower;
@@ -139,13 +139,14 @@ bool FCelestWeaponLocomotionTest::RunTest(const FString&)
    if(State==1&&Frame==0)AddInfo(FString::Printf(TEXT("MOVE %s clip=%s pelvis=%s feet=%s/%s"),Key,ClipPath,*Component->GetSocketLocation(TEXT("pelvis")).ToString(),*Component->GetSocketLocation(TEXT("foot_l")).ToString(),*Component->GetSocketLocation(TEXT("foot_r")).ToString()));
    TMap<FName,FTransform> Actual;
    for(const TCHAR* Bone:{TEXT("root"),TEXT("pelvis"),TEXT("thigh_l"),TEXT("thigh_r"),TEXT("calf_l"),TEXT("calf_r"),TEXT("foot_l"),TEXT("foot_r"),TEXT("hand_l"),TEXT("hand_r"),TEXT("spine_01"),TEXT("spine_02"),TEXT("spine_03"),TEXT("spine_04"),TEXT("spine_05"),TEXT("neck_01"),TEXT("head")})Actual.Add(Bone,Component->GetSocketTransform(Bone,RTS_Component));
+   if(FString(Key)==TEXT("knight"))for(const TCHAR* Bone:{TEXT("clavicle_l"),TEXT("clavicle_r"),TEXT("upperarm_l"),TEXT("upperarm_r"),TEXT("lowerarm_l"),TEXT("lowerarm_r")})Actual.Add(Bone,Component->GetSocketTransform(Bone,RTS_Component));
    Component->SetDisablePostProcessBlueprint(true);Component->TickAnimation(0.f,false);Component->RefreshBoneTransforms();
    for(const auto& Pair:Actual)
    {
-    if(State!=0&&(Pair.Key==TEXT("hand_l")||Pair.Key==TEXT("hand_r")))continue;
+    if(FString(Key)!=TEXT("knight")&&State!=0&&(Pair.Key==TEXT("hand_l")||Pair.Key==TEXT("hand_r")))continue;
     if(State>1&&(Pair.Key.ToString().StartsWith(TEXT("spine_"))||Pair.Key==TEXT("neck_01")||Pair.Key==TEXT("head")))continue;
     const FTransform Base=Component->GetSocketTransform(Pair.Key,RTS_Component);
-    const bool Upper=Pair.Key.ToString().StartsWith(TEXT("spine_"))||Pair.Key==TEXT("neck_01")||Pair.Key==TEXT("head")||Pair.Key.ToString().StartsWith(TEXT("hand_"));
+    const bool Upper=Pair.Key.ToString().StartsWith(TEXT("spine_"))||Pair.Key==TEXT("neck_01")||Pair.Key==TEXT("head")||Pair.Key.ToString().StartsWith(TEXT("hand_"))||Pair.Key.ToString().StartsWith(TEXT("clavicle_"))||Pair.Key.ToString().StartsWith(TEXT("upperarm_"))||Pair.Key.ToString().StartsWith(TEXT("lowerarm_"));
     // Quiet breathing fades out on movement; allow its sub-millimetre torso offset.
     const bool Equal=Upper?(Pair.Value.GetTranslation().Equals(Base.GetTranslation(),.15)&&Pair.Value.GetRotation().AngularDistance(Base.GetRotation())<FMath::DegreesToRadians(.2f)):Pair.Value.Equals(Base,.001);
     if(!Equal)

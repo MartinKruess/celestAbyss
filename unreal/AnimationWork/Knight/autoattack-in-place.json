@@ -1,0 +1,14 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Knight\\AutoAttackBeforeInPlace-1793837144756667500",
+  "clips": [
+    {
+      "asset": "/Game/Weapon_Shield_Animations/Animations/Downloads/A_OneHand_ClubCombo_Quinn",
+      "frames": 219,
+      "beforeHorizontalTravelCm": 210.41258547774015,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.0008059138630351228
+    }
+  ]
+}

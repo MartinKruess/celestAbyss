@@ -20,7 +20,7 @@ void ACelestCharacter::MulticastArrowFacing_Implementation(FVector Aim)
 }
 void ACelestCharacter::ServerSetBowReady_Implementation(bool Selected)
 {
-    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&S->bCharacterLoaded&&CelestArrow::IsAutoAttackClass(S->Character.ClassKey))
+    if(const auto* S=GetPlayerState<ACelestPlayerState>();S&&S->bCharacterLoaded&&(CelestArrow::IsAutoAttackClass(S->Character.ClassKey)||S->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)))
     {if(bBowTargetSelected!=Selected||Selected)BowReadyUntil=GetWorld()->GetTimeSeconds()+5.;bBowTargetSelected=Selected;}
 }
 void ACelestCharacter::MulticastArrowCharge_Implementation(uint8 Style,bool bStart)

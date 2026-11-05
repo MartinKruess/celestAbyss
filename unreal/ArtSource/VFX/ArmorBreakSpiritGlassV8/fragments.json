@@ -1,0 +1,283 @@
+{
+  "widthCm": 130,
+  "heightCm": 175,
+  "thicknessCm": 5,
+  "centerBowCm": 14,
+  "fragments": [
+    {
+      "name": "SM_ArmorSpiritGlassV8_00",
+      "center": [
+        0,
+        -8.965102382518165,
+        -73.16311304106469
+      ],
+      "chip": false,
+      "seed": 0.41314226613699057,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_01",
+      "center": [
+        0,
+        2.8701965009765655,
+        -61.657243147321054
+      ],
+      "chip": false,
+      "seed": 0.23895390317154241,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_02",
+      "center": [
+        0,
+        20.460854171441177,
+        -49.59312291245971
+      ],
+      "chip": false,
+      "seed": 0.6147646601185506,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_03",
+      "center": [
+        0,
+        26.82229803018016,
+        -27.771584137781907
+      ],
+      "chip": false,
+      "seed": 0.29793318571993965,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_04",
+      "center": [
+        0,
+        -27.943634178943416,
+        -47.27696751227675
+      ],
+      "chip": false,
+      "seed": 0.7135392119292431,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_05",
+      "center": [
+        0,
+        -6.926095388064108,
+        -25.926095388064102
+      ],
+      "chip": false,
+      "seed": 0.3688658802373471,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_06",
+      "center": [
+        0,
+        3.4703947368420978,
+        -11.529605263157894
+      ],
+      "chip": false,
+      "seed": 0.0926891282783967,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_07",
+      "center": [
+        0,
+        -44.726780185758514,
+        -20.726780185758514
+      ],
+      "chip": false,
+      "seed": 0.24963271478079463,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_08",
+      "center": [
+        0,
+        -24.92553394355454,
+        -4.725533943554541
+      ],
+      "chip": false,
+      "seed": 0.4786338700026752,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_09",
+      "center": [
+        0,
+        -56.0751206923496,
+        -6.4676854945324145
+      ],
+      "chip": false,
+      "seed": 0.2156753177295163,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_10",
+      "center": [
+        0,
+        -49.49515444857661,
+        10.151247005266288
+      ],
+      "chip": false,
+      "seed": 0.9103665328561781,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_11",
+      "center": [
+        0,
+        45.592208639247254,
+        -7.34395590237012
+      ],
+      "chip": false,
+      "seed": 0.12324032744371416,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_12",
+      "center": [
+        0,
+        54.47556224114097,
+        9.608980284342996
+      ],
+      "chip": false,
+      "seed": 0.20211315348744596,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_13",
+      "center": [
+        0,
+        14.763577421815407,
+        3.7635774218154068
+      ],
+      "chip": false,
+      "seed": 0.5981551238634728,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_14",
+      "center": [
+        0,
+        27.472587719298247,
+        12.472587719298245
+      ],
+      "chip": false,
+      "seed": 0.5473537227718076,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_15",
+      "center": [
+        0,
+        45.43900206546555,
+        27.462590591082083
+      ],
+      "chip": false,
+      "seed": 0.3751549361906007,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_16",
+      "center": [
+        0,
+        52.987184646350805,
+        50.410773171967335
+      ],
+      "chip": false,
+      "seed": 0.5502783972619972,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_17",
+      "center": [
+        0,
+        -9.342105263157897,
+        14.657894736842103
+      ],
+      "chip": false,
+      "seed": 0.4122827579816293,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_18",
+      "center": [
+        0,
+        3.486114621074251,
+        27.486114621074254
+      ],
+      "chip": false,
+      "seed": 0.5115059813417241,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_19",
+      "center": [
+        0,
+        24.26004335692042,
+        48.26004335692043
+      ],
+      "chip": false,
+      "seed": 0.599734313695011,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_20",
+      "center": [
+        0,
+        36.78921651117761,
+        64.38921651117761
+      ],
+      "chip": false,
+      "seed": 0.014880321284448939,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_21",
+      "center": [
+        0,
+        -39.065645835759106,
+        38.54553703297183
+      ],
+      "chip": false,
+      "seed": 0.8885106938887309,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_22",
+      "center": [
+        0,
+        -25.21855055800657,
+        58.16508647269702
+      ],
+      "chip": false,
+      "seed": 0.01354612970328628,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_23",
+      "center": [
+        0,
+        -6.22060589135268,
+        65.92728749758618
+      ],
+      "chip": false,
+      "seed": 0.12113963195139155,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorSpiritGlassV8_24",
+      "center": [
+        0,
+        10.411495960486587,
+        74.84842007859064
+      ],
+      "chip": false,
+      "seed": 0.08532316799766526,
+      "firstCrack": false
+    }
+  ]
+}

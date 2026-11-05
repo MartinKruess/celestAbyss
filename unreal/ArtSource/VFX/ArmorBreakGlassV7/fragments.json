@@ -1,0 +1,195 @@
+{
+  "widthCm": 130,
+  "heightCm": 175,
+  "thicknessCm": 5,
+  "centerBowCm": 14,
+  "fragments": [
+    {
+      "name": "SM_ArmorGlassV7_00",
+      "center": [
+        0,
+        -15.679602460955987,
+        -67.96927839244829
+      ],
+      "chip": false,
+      "seed": 0.41314226613699057,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_01",
+      "center": [
+        0,
+        12.913376927423911,
+        -67.48995876234675
+      ],
+      "chip": false,
+      "seed": 0.23895390317154241,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_02",
+      "center": [
+        0,
+        -22.69158276521345,
+        -43.03782694546278
+      ],
+      "chip": false,
+      "seed": 0.6147646601185506,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_03",
+      "center": [
+        0,
+        23.141731899963396,
+        -52.68577971016923
+      ],
+      "chip": false,
+      "seed": 0.29793318571993965,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_04",
+      "center": [
+        0,
+        -35.159120028291014,
+        -20.70183442197709
+      ],
+      "chip": false,
+      "seed": 0.7135392119292431,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV7_05",
+      "center": [
+        0,
+        -14.218076913932235,
+        3.8452458151459012
+      ],
+      "chip": false,
+      "seed": 0.3688658802373471,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV7_06",
+      "center": [
+        0,
+        -48.628116374418425,
+        10.745275654525523
+      ],
+      "chip": false,
+      "seed": 0.0926891282783967,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV7_07",
+      "center": [
+        0,
+        -41.37206062040897,
+        33.94140992687556
+      ],
+      "chip": false,
+      "seed": 0.24963271478079463,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_08",
+      "center": [
+        0,
+        -3.9310344827586214,
+        27.705172413793104
+      ],
+      "chip": false,
+      "seed": 0.4786338700026752,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV7_09",
+      "center": [
+        0,
+        -28.49339100174629,
+        51.20706225337724
+      ],
+      "chip": false,
+      "seed": 0.2156753177295163,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_10",
+      "center": [
+        0,
+        -10.566361268807222,
+        76.6651212198674
+      ],
+      "chip": false,
+      "seed": 0.9103665328561781,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_11",
+      "center": [
+        0,
+        17.860070796760855,
+        -34.22656679122273
+      ],
+      "chip": false,
+      "seed": 0.12324032744371416,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_12",
+      "center": [
+        0,
+        26.071347693015838,
+        -11.989164922441372
+      ],
+      "chip": false,
+      "seed": 0.20211315348744596,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_13",
+      "center": [
+        0,
+        30.94792212437397,
+        13.671661756164744
+      ],
+      "chip": false,
+      "seed": 0.5981551238634728,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_14",
+      "center": [
+        0,
+        40.09806080893151,
+        50.41097151182714
+      ],
+      "chip": false,
+      "seed": 0.5473537227718076,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_15",
+      "center": [
+        0,
+        8.243935753265687,
+        54.664155411715306
+      ],
+      "chip": false,
+      "seed": 0.3751549361906007,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV7_16",
+      "center": [
+        0,
+        20.551267360843603,
+        75.69376784015556
+      ],
+      "chip": false,
+      "seed": 0.5502783972619972,
+      "firstCrack": false
+    }
+  ]
+}

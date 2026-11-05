@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestBreakerVisual.h"
 #include "CelestSoulVisual.h"
 #include "CelestKnightWeapons.h"
 #include "CelestMeleeAutoAttack.h"
@@ -126,6 +127,7 @@ ACelestCharacter::ACelestCharacter()
 }
 void ACelestCharacter::BeginPlay()
 {
+    CelestBreakerVisual::Preload(this);
     Super::BeginPlay();
     if(!GetMesh()->GetPostProcessAnimBPClassToBeUsed())
     {
@@ -318,6 +320,12 @@ void ACelestCharacter::Tick(float Seconds)
     if(HasAuthority())
     {
         uint8 Next=0;const double Now=GetWorld()->GetTimeSeconds();
+        if(State->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)&&!State->bDead&&State->Health.Current>0)
+        {
+            const bool Busy=AutoAttack.bEnabled||CastingSkill!=0||PendingMeleeHand!=INDEX_NONE;
+            // Locomotion must not sheath a weapon while the target remains selected.
+            Next=Busy?3:bBowTargetSelected?2:0;
+        }
         if(CelestArrow::IsAutoAttackClass(State->Character.ClassKey)&&!State->bDead&&State->Health.Current>0)
         {
             if(BowObservedHealth>=0&&State->Health.Current<BowObservedHealth)BowReadyUntil=Now+5.;

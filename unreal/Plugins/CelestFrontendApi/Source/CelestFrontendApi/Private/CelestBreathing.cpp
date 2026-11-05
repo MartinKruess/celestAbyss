@@ -103,6 +103,10 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     uint8 CrossbowState=0,PreviousCrossbowState=0;
     double CrossbowPoseStart=0;
     bool Moving=false,WeaponStowed=false;
+    bool Knight=false,KnightMontage=false;
+    uint8 KnightState=0;
+    TStrongObjectPtr<UAnimSequence> KnightPoses[4];
+    TArray<FTransform> KnightPrevious;
 
     virtual void PreUpdate(UAnimInstance* Instance,float DeltaSeconds) override
     {
@@ -111,11 +115,22 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
         Clock+=FMath::Max(0.f,DeltaSeconds);
         BowDelta=FMath::Max(0.f,DeltaSeconds);BowState=0;CrossbowState=0;
         Moving=false;WeaponStowed=false;
+        Knight=false;KnightMontage=false;
         float Remaining=1, Effort=0;
         // Snapshot UObject/montage data on the game thread. Evaluation uses only values.
         if(const auto* Component=Instance->GetSkelMeshComponent())
         {
             if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))BowState=C->BowPresentation;
+            if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))
+                if(const auto* S=C->GetPlayerState<ACelestPlayerState>();S&&S->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase))
+                {
+                    Knight=true;KnightState=FMath::Min<uint8>(C->BowPresentation,3);BowState=0;
+                    if(!KnightPoses[0].IsValid())
+                    {
+                        const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Prepare_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview")};
+                        for(int32 I=0;I<4;++I)KnightPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
+                    }
+                }
             if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))
                 if(const auto* S=C->GetPlayerState<ACelestPlayerState>();S&&CelestArrow::IsCrossbowClass(S->Character.ClassKey))
                 {
@@ -137,6 +152,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                 for(const auto* Montage:Main->MontageInstances)
                 {
                     if(!Montage || !Montage->Montage || Montage->GetWeight()<=0) continue;
+                    KnightMontage=true;
                     BowState=0;CrossbowState=0; // Authored skill/roll montages retain their complete movement.
                     for(const auto& Track:Montage->Montage->SlotAnimTracks)
                     {
@@ -175,6 +191,45 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     {
         if(!Input) return false;
         Input->Evaluate_AnyThread(Output);
+        if(Knight)
+        {
+            // Skill and autoattack montages own every authored bone. No standing
+            // pose is allowed to filter a swing, shield strike or roll.
+            if(KnightMontage){KnightPrevious.Reset();CelestBreathing::Apply(Output.Pose,Amount);return true;}
+            if(auto* Clip=KnightPoses[KnightState].Get())
+            {
+                FPoseContext Reference(Output);Reference.ResetToRefPose();FAnimationPoseData Data(Reference);
+                Clip->GetAnimationPose(Data,FAnimExtractContext(FMath::Fmod(Clock,FMath::Max(.001,double(Clip->GetPlayLength()))),false));
+                const auto& Bones=Output.Pose.GetBoneContainer();
+                const auto Root=Bones.GetCompactPoseIndexFromSkeletonIndex(Clip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(TEXT("root")));
+                if(Root.IsValid())
+                {
+                    FTransform Basis=Reference.Pose[Root];Basis.SetTranslation(FVector(0,0,Basis.GetTranslation().Z));
+                    for(int32 I=0;I<Output.Pose.GetNumBones();++I)
+                    {
+                        const FCompactPoseBoneIndex Index(I);
+                        if(Bones.GetParentBoneIndex(Index)==Root)Reference.Pose[Index]=Reference.Pose[Index]*Basis;
+                    }
+                }
+                const bool Initialize=KnightPrevious.Num()!=Output.Pose.GetNumBones();
+                if(Initialize)KnightPrevious.SetNum(Output.Pose.GetNumBones());
+                for(int32 I=0;I<Output.Pose.GetNumBones();++I)
+                {
+                    const FCompactPoseBoneIndex Index(I);
+                    const FString Name=Bones.GetReferenceSkeleton().GetBoneName(Bones.GetBoneIndicesArray()[I]).ToString();
+                    const bool Finger=Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"));
+                    // Moving arms and wrists come from locomotion. Only retain the
+                    // authored finger grip; equipment follows its hand/forearm dock.
+                    if(Index==Root||(Moving&&(KnightState==0||!Finger)))
+                    {KnightPrevious[I]=Output.Pose[Index];continue;}
+                    if(Initialize)KnightPrevious[I]=Output.Pose[Index];
+                    FTransform Blended;Blended.Blend(KnightPrevious[I],Reference.Pose[Index],1.-FMath::Exp(-12.*BowDelta));
+                    Output.Pose[Index]=Blended;KnightPrevious[I]=Blended;
+                }
+            }
+            CelestBreathing::Apply(Output.Pose,Amount);return true;
+        }
+        KnightPrevious.Reset();
         const int32 State=FMath::Clamp(int32(BowState),1,3)-1;
         UAnimSequence* WeaponPose=CrossbowState?CrossbowPoses[CrossbowState-1].Get():BowPoses[State].Get();
         if(BowWeight>.001&&WeaponPose)

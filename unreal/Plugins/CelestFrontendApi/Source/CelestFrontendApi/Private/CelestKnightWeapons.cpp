@@ -1,6 +1,8 @@
 #include "CelestKnightWeapons.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
+#include "CelestKnightPose.h"
+#include "Animation/AnimInstance.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -12,6 +14,9 @@ void UpdateKnightWeapons(ACelestCharacter* Character,const ACelestPlayerState* S
     const bool Knight=State->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase);
     auto* Body=Character->GetMesh();
     if(!Body||!Body->GetSkeletalMeshAsset())return;
+    uint8 Pose=FMath::Min<uint8>(Character->BowPresentation,3);
+    // Keep equipment in hand for the full authored attack recovery, even after damage.
+    if(const auto* Instance=Body->GetAnimInstance())if(Instance->IsAnyMontagePlaying())Pose=3;
     for(const TCHAR Side:{TCHAR('r'),TCHAR('l')})
     {
         const FName Name=Side=='r'?TEXT("KnightPrototypeSword"):TEXT("KnightPrototypeShield");
@@ -27,16 +32,9 @@ void UpdateKnightWeapons(ACelestCharacter* Character,const ACelestPlayerState* S
             Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);Part->SetGenerateOverlapEvents(false);Part->SetCanEverAffectNavigation(false);
             Part->RegisterComponent();Part->AttachToComponent(Body,FAttachmentTransformRules::SnapToTargetNotIncludingScale,FName(*FString::Printf(TEXT("hand_%c"),Side)));
         }
-        const FTransform Hand=Body->GetSocketTransform(FName(*FString::Printf(TEXT("hand_%c"),Side)),RTS_Component);
-        const FVector Index=Body->GetSocketTransform(FName(*FString::Printf(TEXT("index_01_%c"),Side)),RTS_Component).GetLocation();
-        const FVector Pinky=Body->GetSocketTransform(FName(*FString::Printf(TEXT("pinky_01_%c"),Side)),RTS_Component).GetLocation();
-        const FVector Center=(Index+Pinky)*.5;
-        const FVector Up=(Index-Pinky).GetSafeNormal(),Forward=(Center-Hand.GetLocation()).GetSafeNormal();
-        if(!Up.IsNearlyZero()&&!Forward.IsNearlyZero())
-        {
-            const FTransform Dock(FRotationMatrix::MakeFromZY(Up,Forward).ToQuat(),Center-(Center-Hand.GetLocation())*.18);
-            Part->SetRelativeTransform(Dock.GetRelativeTransform(Hand));
-        }
+        const FName Socket=CelestKnightPose::Socket(Pose,Side=='l');
+        if(Part->GetAttachSocketName()!=Socket)Part->AttachToComponent(Body,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);
+        Part->SetRelativeTransform(CelestKnightPose::Dock(Pose,Side=='l'));
         Part->SetVisibility(Body->IsVisible(),true);
     }
 }

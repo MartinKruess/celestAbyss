@@ -1,0 +1,44 @@
+{
+  "status": "red draft for user review",
+  "base": "GlassV5",
+  "color": "red only",
+  "runes": [
+    {
+      "name": "Algiz",
+      "positionCm": [
+        0,
+        60
+      ],
+      "scaleCm": 18
+    },
+    {
+      "name": "Uruz",
+      "positionCm": [
+        -40,
+        24
+      ],
+      "scaleCm": 11
+    },
+    {
+      "name": "Uruz",
+      "positionCm": [
+        40,
+        24
+      ],
+      "scaleCm": 11
+    },
+    {
+      "name": "Berkano",
+      "positionCm": [
+        0,
+        -62
+      ],
+      "scaleCm": 13
+    }
+  ],
+  "runeCircle": false,
+  "decorativeWhiteFilaments": false,
+  "runesOnFrontOnly": true,
+  "bowProfileCm": "12*(1-(y/70)^2)+2*(1-(z/100)^2)",
+  "gameplayBound": false
+}

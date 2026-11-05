@@ -1,5 +1,6 @@
 #include "CelestCharacter.h"
 #include "CelestShieldAnimation.h"
+#include "CelestBreakerVisual.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -63,7 +64,7 @@ void ACelestCharacter::StartShieldSkillCast(const FCelestSkillSummary& Skill,con
     // Cast time is a delay before the authored attack, never an animation rate.
     ShieldPhase=4;
     const double Delay=FMath::Max(0.,Rank.CastSeconds);
-    BeginSkillAction(Delay+(Rank.bCharge?StartSeconds+FVector::Dist2D(GetActorLocation(),ShieldGoal)/ChargeSpeed+FinishImpactSeconds:CelestShieldAnimation::ContactSeconds(Skill.Number)));
+    BeginSkillAction(Delay+(Rank.bCharge?StartSeconds+FVector::Dist2D(GetActorLocation(),ShieldGoal)/ChargeSpeed+FinishImpactSeconds:Skill.Number==19?CelestShieldAnimation::BreakerContact(2):CelestShieldAnimation::ContactSeconds(Skill.Number)));
     if(Delay>0)
         GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::BeginShieldAnimation,Delay,false);
     else BeginShieldAnimation();
@@ -152,11 +153,13 @@ void ACelestCharacter::FinishShieldCharge()
 
 void ACelestCharacter::CompleteShieldImpact()
 {
+    if(ShieldComboNext>0)return;
     if(!bShieldSkillActive||ShieldPhase!=3)return;
     // Charge acquisition range must never become a ranged damage check.
     if(CastingRank.bCharge)CastingRank.RangeCentimeters=ImpactRange;
     const bool Charge=CastingRank.bCharge;
     CompleteSkillCast();
+    if(ShieldComboNext>0)return;
     if(CastingSkill){CancelSkillCast();return;}
     ResetShieldSkill();
     // Keep the unmodified recovery movement, but do not permit another skill to
@@ -166,13 +169,43 @@ void ACelestCharacter::CompleteShieldImpact()
 
 void ACelestCharacter::ResetShieldSkill()
 {
+    if(ShieldComboNext>0)GetWorldTimerManager().ClearTimer(SkillCastTimer);
+    ShieldComboNext=0;ShieldComboLife=0;ShieldComboHit={};
     if(ShieldRootMotionId)
     {GetCharacterMovement()->RemoveRootMotionSourceByID(ShieldRootMotionId);GetCharacterMovement()->StopMovementImmediately();}
     ShieldRootMotionId=0;bShieldSkillActive=false;ShieldPhase=0;
 }
 
+void ACelestCharacter::ReleaseShieldComboHit()
+{
+    auto* S=GetPlayerState<ACelestPlayerState>();auto* Target=SkillTarget.Get();
+    if(!HasAuthority()||!bShieldSkillActive||CastingSkill!=19||ShieldComboNext<1||ShieldComboNext>3)return;
+    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->CombatLifeId!=ShieldComboLife
+        ||!ValidateSkillTarget(Target,CastingRank.RangeCentimeters)||GetCharacterMovement()->IsFalling()
+        ||GetVelocity().SizeSquared2D()>25||!GetCharacterMovement()->GetCurrentAcceleration().IsNearlyZero())
+    {CancelSkillCast();return;}
+    const int32 Index=ShieldComboNext-1;
+    auto Hit=ShieldComboHit;
+    const double Share=CelestShieldAnimation::BreakerShare(Index);
+    Hit.Parts.Physical*=Share;Hit.Parts.Magical*=Share;
+    Hit.HitEffects.HealFlat*=Share;Hit.HitEffects.CreatureBonusBase*=Share;
+    // The armor reduction belongs to the finishing strike, once per activation.
+    if(Index<2)Hit.Debuffs.Reset();
+    ++ShieldComboNext; // Fence reentrant callbacks before applying the hit.
+    MulticastShieldSkill(Target->GetActorLocation(),uint8(20+Index),0);
+    Target->TakeDamage(float(Hit.Parts.Total()),Hit,GetController(),this);
+    UE_LOG(LogTemp,Display,TEXT("[CelestShield] breaker hit=%d share=%.2f raw=%.3f"),Index+1,Share,Hit.Parts.Total());
+    if(CastingSkill!=19||!bShieldSkillActive)return;
+    if(Index==2){CastingSkill=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);ResetShieldSkill();return;}
+    GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::ReleaseShieldComboHit,
+        float(CelestShieldAnimation::BreakerContact(Index+1)-CelestShieldAnimation::BreakerContact(Index)),false);
+}
+
 void ACelestCharacter::MulticastShieldSkill_Implementation(FVector Aim,uint8 Phase,float PlayRate)
 {
+    if(Phase==24){CelestBreakerVisual::Cancel(this);return;}
+    if(Phase>=20&&Phase<=23){CelestBreakerVisual::Contact(this,Phase==23?1:int32(Phase)-19);return;}
+    if(Phase==5||Phase==6)CelestBreakerVisual::Start(this,Aim,Phase==6);
     if(!HasAuthority()&&IsLocallyControlled())
     {
         if(ShieldRootMotionId)ResetShieldSkill();

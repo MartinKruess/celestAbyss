@@ -8,6 +8,7 @@
 #include "CelestCombatRange.h"
 #include "CelestCombatDamage.h"
 #include "CelestCombatHit.h"
+#include "CelestShieldAnimation.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
@@ -83,6 +84,7 @@ void ACelestCharacter::CancelSkillCast()
     if(CastingSkill==113)ResetDeadlyDance();
     if(CastingSkill==53)ResetBoundShot();
     if(CastingSkill==90){bShadowChargeAuthorized=false;ShadowChargeLifeId=0;if(bDashActive)CancelDash(false);}
+    if(bShieldSkillActive&&(CastingSkill==19||CastingSkill==55))MulticastShieldSkill(FVector::ZeroVector,24,0);
     ResetShieldSkill();
     if(!CastingSkill)return;
     if(CelestArrow::IsSkill(CastingSkill))MulticastArrowCharge(0,false);
@@ -92,6 +94,7 @@ void ACelestCharacter::CancelSkillCast()
 }
 void ACelestCharacter::CompleteSkillCast()
 {
+    if(ShieldComboNext>0)return; // Only the scheduled contacts continue a paid breaker.
     if(CastingSkill==185||CastingSkill==186){CompleteSoulCast();return;}
     if(!CastingRank.AreaExecutionJson.IsEmpty()&&CastingSkill){CompleteBatchArea();return;}
     if(CastingSkill==113||CastingSkill==230)return;
@@ -161,6 +164,14 @@ void ACelestCharacter::CompleteSkillCast()
     {
         auto Event=CelestCombat::HitEvent(Raw,State->Progress.Level);Event.SkillNumber=Number;Event.Debuffs=Debuffs;Event.HitEffects=Rank.HitEffects;Event.HitEffects.ArmorIgnoreFraction=LowKunai?Rank.BurstArmorIgnore:0;
         Event.PassiveSource=State;Event.PassiveActionId=PassiveId;
+        if(Number==19&&bShieldSkillActive)
+        {
+            ShieldComboHit=Event;ShieldComboNext=1;ShieldComboLife=State->CombatLifeId;
+            CastingSkill=Number;SkillTarget=Target;
+            ReleaseShieldComboHit();
+            State->TriggerOwnAttackPassives();return;
+        }
+        if(Number==55&&bShieldSkillActive)MulticastShieldSkill(Target->GetActorLocation(),23,0);
         Target->TakeDamage(float(Damage),Event,GetController(),this);
         State->TriggerOwnAttackPassives();
         UE_LOG(LogTemp,Display,TEXT("[CelestSkill] direct physical nr=%d damage=%.3f mana=%.3f range=%.0fcm"),Number,Damage,Rank.Mana,Rank.RangeCentimeters);

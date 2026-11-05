@@ -1,0 +1,33 @@
+{
+  "assetPath": "/Game/Combat/VFX/ArmorBreak/GlassV5",
+  "countPerShield": 12,
+  "red": [
+    "Uruz",
+    "Berkano",
+    "Algiz",
+    "Uruz",
+    "Berkano",
+    "Algiz",
+    "Uruz",
+    "Berkano",
+    "Algiz",
+    "Uruz",
+    "Berkano",
+    "Algiz"
+  ],
+  "blue": [
+    "Ansuz",
+    "Kenaz",
+    "Algiz",
+    "Ansuz",
+    "Kenaz",
+    "Algiz",
+    "Ansuz",
+    "Kenaz",
+    "Algiz",
+    "Ansuz",
+    "Kenaz",
+    "Algiz"
+  ],
+  "bluePreviewTiming": "Material study only; gameplay contact binding remains open"
+}

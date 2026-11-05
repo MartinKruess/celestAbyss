@@ -3,6 +3,7 @@
 #include "GameFramework/Character.h"
 #include "CelestMagicFlight.h"
 #include "CelestSkills.h"
+#include "CelestCombatHit.h"
 #include "CelestCharacter.generated.h"
 
 UCLASS()
@@ -205,6 +206,11 @@ private:
     uint16 ShieldRootMotionId=0;
     FVector ShieldGoal=FVector::ZeroVector;
     double ShieldMoveStarted=0,ShieldMoveDuration=0;
+    // Dedicated execution state only; never added to the replicated skill catalog.
+    FCelestDamageEvent ShieldComboHit;
+    int32 ShieldComboNext=0;
+    uint64 ShieldComboLife=0;
+    void ReleaseShieldComboHit();
     void StartShieldSkillCast(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void BeginShieldAnimation();
     void BeginShieldCharge();
