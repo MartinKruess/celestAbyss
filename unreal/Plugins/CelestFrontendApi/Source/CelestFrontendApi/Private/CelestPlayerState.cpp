@@ -1,4 +1,6 @@
 #include "CelestPlayerState.h"
+#include "CelestClassIdentity.h"
+#include "CelestCooldownPersistence.h"
 #include "CelestLevelUpVisual.h"
 #include "GameFramework/PlayerController.h"
 #include "CelestStamina.h"
@@ -45,6 +47,9 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     UnbrokenCooldownUntil=GetWorld()->GetTimeSeconds()+Admission.State.UnbrokenCooldownRemaining;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
+    Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.CompletedSkillQuests.Contains(TEXT("specialization"))?40:Progress.CompletedSkillQuests.Contains(TEXT("foundation"))?10:1);
+    Character.ClassKey=CelestClasses::LineageKey(Character.ClassKey);
+    Character.bAdvancedClass=CelestClasses::IsAdvanced(Progress.HighestLevel,Progress.CompletedSkillQuests);
     bDead=Progress.bDead||(Progress.bHasVitals&&Progress.CurrentHealth<=0);
     Progress.bDead=bDead;DeathScreenAt=0;DeathExperienceLost=0;
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
@@ -52,6 +57,7 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     TargetPassiveActions.Reset();ElementalAttackCount=0;
     Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0; SkillCooldowns.Reset();
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); bHealthRegenerationPaused=false;
+    SkillCooldowns=CelestCooldowns::Restore(Admission.State.SavedSkillCooldowns,GetWorld()->GetTimeSeconds(),CelestCooldowns::UtcSeconds());
     BaseSkillCatalog=Admission.Skills;BonusSkillCatalog=Admission.BonusSkills;
     Skills.Empty(); PendingSkills=Admission.Skills; RevealSkills(); bSkillsLoaded = true;
     bCharacterLoaded = true;
@@ -85,9 +91,9 @@ void ACelestPlayerState::Deactivate()
 void ACelestPlayerState::ResumeHealthRegeneration() { bHealthRegenerationPaused=false; }
 bool ACelestPlayerState::RefreshLearnedStats()
 {
+    if (!HasAuthority() || !bCharacterLoaded) return false;
     ApplyForgottenSpellSelection();
     RefreshModifiedSkillNames();
-    if (!HasAuthority() || !bCharacterLoaded) return false;
     TArray<FCelestStatBonus> Bonuses;
     for (const auto& Skill:Skills) if (Skill.Type==TEXT("passive") && Skill.bLearnedLevelKnown && Skill.LearnedLevel>0)
         for (const auto& Column:Skill.PassiveStats) if (Column.Values.IsValidIndex(Skill.LearnedLevel-1))
@@ -139,6 +145,7 @@ FCelestPlayState ACelestPlayerState::Snapshot() const
     auto Result = Progress; Result.bHasVitals = Health.bReady && Mana.bReady;
     Result.ActiveBuffs.Reset();
     const double Now=GetWorld()->GetTimeSeconds();
+    Result.SavedSkillCooldowns=CelestCooldowns::Save(SkillCooldowns,Now,CelestCooldowns::UtcSeconds());
     Result.UnbrokenCooldownRemaining=FMath::Max(0.,UnbrokenCooldownUntil-Now);
     for(const auto& B:ActiveBuffs)if(B.Until>Now&&B.Number!=157)
     {auto Saved=B;if(B.Number==188){Saved.StealthDelayRemaining=FMath::Max(0.,B.StealthReadyAt-Now);Saved.StealthRevealRemaining=FMath::Min(B.Until-Now,FMath::Max(0.,B.StealthRevealUntil-Now));}Saved.RemainingSeconds=(B.Number==240||B.Number==158)?0:FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
@@ -248,7 +255,7 @@ bool ACelestPlayerState::GrantExperience(int64 Amount)
 void ACelestPlayerState::RevealSkills()
 {
     for (const auto& Skill:PendingSkills)
-        if (Skill.LearnedLevel>0 || (Skill.DiscoveryLevel>=1 && Progress.Level>=Skill.DiscoveryLevel)) Skills.Add(Skill);
+        if (Skill.LearnedLevel>0 || (Skill.DiscoveryLevel>=1 && FMath::Max(Progress.Level,Progress.HighestLevel)>=Skill.DiscoveryLevel)) Skills.Add(Skill);
     PendingSkills.RemoveAll([this](const auto& S){return Skills.ContainsByPredicate([&S](const auto& V){return V.Number==S.Number;});});
     Skills.Sort([](const auto& A,const auto& B){return A.Number<B.Number;});
     SkillCatalogCount=Skills.Num();
@@ -262,6 +269,8 @@ int32 ACelestPlayerState::CompleteTestSkillQuests()
         if (Progress.Level>=Quest.Key && !Progress.CompletedSkillQuests.Contains(Quest.Value))
         { Progress.CompletedSkillQuests.Add(Quest.Value);++Added; }
     if (!Added) return 0;
+    Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
+    Character.bAdvancedClass=CelestClasses::IsAdvanced(Progress.HighestLevel,Progress.CompletedSkillQuests);
     // Match discoveredSkill in services/skillTree.js. Quest completion reveals
     // definitions, never grants learned ranks, prerequisites or skill points.
     const bool Foundation=Progress.CompletedSkillQuests.Contains(TEXT("foundation"));
@@ -269,8 +278,8 @@ int32 ACelestPlayerState::CompleteTestSkillQuests()
     for (auto& S:PendingSkills)
     {
         if (S.MinimumCharacterLevel<1) continue;
-        if (Foundation && S.MinimumCharacterLevel<=40) S.DiscoveryLevel=1;
-        else if (Foundation && Specialization) S.DiscoveryLevel=S.MinimumCharacterLevel==42?1:S.MinimumCharacterLevel;
+        if (Foundation && S.MinimumCharacterLevel<40) S.DiscoveryLevel=1;
+        else if (Foundation && Specialization) S.DiscoveryLevel=S.MinimumCharacterLevel;
     }
     RevealSkills();OnStatsChanged();ForceNetUpdate();return Added;
 }

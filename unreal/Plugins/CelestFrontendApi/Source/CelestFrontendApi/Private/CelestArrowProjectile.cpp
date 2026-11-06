@@ -1,4 +1,5 @@
 #include "CelestArrowProjectile.h"
+#include "CelestProjectileCollision.h"
 #include "TimerManager.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
@@ -22,8 +23,7 @@ ACelestArrowProjectile::ACelestArrowProjectile()
     PrimaryActorTick.bCanEverTick=true;InitialLifeSpan=3;
     Tip=CreateDefaultSubobject<USphereComponent>(TEXT("ArrowTip"));SetRootComponent(Tip);
     Tip->InitSphereRadius(.6f);Tip->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-    Tip->SetCollisionObjectType(ECC_WorldDynamic);Tip->SetCollisionResponseToAllChannels(ECR_Ignore);
-    for(auto C:{ECC_WorldStatic,ECC_WorldDynamic,ECC_Pawn})Tip->SetCollisionResponseToChannel(C,ECR_Block);
+    CelestProjectileCollision::Configure(Tip);
     Mesh=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ArrowMesh"));Mesh->SetupAttachment(Tip);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Asset(TEXT("/Game/Combat/Projectiles/Arrow/Atlas/SM_Arrow_Atlas.SM_Arrow_Atlas"));
     if(Asset.Succeeded())Mesh->SetStaticMesh(Asset.Object);
@@ -55,15 +55,13 @@ FVector ACelestArrowProjectile::ChooseAim(AActor* Target,FVector From,int32 Sequ
 void ACelestArrowProjectile::Launch(AActor* Target,double Damage,int32 Sequence,bool bFire,uint8 Style)
 {
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12)return;
+    CombatSource.Capture(GetInstigator());
     TargetActor=Target;DamageSnapshot=Damage;
     if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
     ReleaseOrigin=GetActorLocation();ReleaseNormal=(ChooseAim(Target,ReleaseOrigin,Sequence)-ReleaseOrigin).GetSafeNormal();
     bFireArrow=bFire;OnRep_Fire();
     SkillVisualStyle=bFire?0:FMath::Min<uint8>(Style,3);OnRep_SkillStyle();
     if(GetInstigator())Tip->IgnoreActorWhenMoving(GetInstigator(),true);
-    // Arrows in a volley share their launch point and must never stop each other.
-    for(TActorIterator<ACelestArrowProjectile> It(GetWorld());It;++It)
-        if(*It!=this){Tip->IgnoreActorWhenMoving(*It,true);It->Tip->IgnoreActorWhenMoving(this,true);}
     const FVector Aim=ChooseAim(Target,GetActorLocation(),Sequence);
     LocalAim=Target->GetActorTransform().InverseTransformPosition(Aim);
     Direction=(Aim-GetActorLocation()).GetSafeNormal();SetActorRotation(Direction.Rotation());
@@ -104,22 +102,23 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     OnRep_Stuck();
     if(bFireArrow)MulticastFireImpact(Hit.ImpactPoint,Normal);
     if(SkillVisualStyle)MulticastSkillImpact(Hit.ImpactPoint,Normal,Hit.GetComponent(),Hit.BoneName,SkillVisualStyle);
-    TargetActor.Reset();SetLifeSpan(CelestArrow::Retention);ForceNetUpdate();
+    TargetActor.Reset();SetLifeSpan(FMath::Max(CelestArrow::Retention,ExplosionDelay+.1));ForceNetUpdate();
     double Applied=0;
     if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor());Creature&&!bGroundAnchor)
     {
         auto Event=CelestCombat::HitEvent({DamageSnapshot,0},AttackerLevelSnapshot);Event.HitEffects=HitEffects;Event.bGuaranteedCritical=Effects.bGuaranteedCritical||HitEffects.bGuaranteedCritical;Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;
         if(!bTriggeredArrow){Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;}
+        CombatSource.Apply(Event);
         if(SourceSkillNumber==185)
         {
             // Resolve accuracy/block once without applying damage or damage-triggered effects.
-            Event=CelestCombat::HitEvent({1.,0},AttackerLevelSnapshot);Event.SkillNumber=185;Event.HitEffects=HitEffects;
+            Event=CelestCombat::HitEvent({1.,0},AttackerLevelSnapshot);Event.SkillNumber=185;Event.HitEffects=HitEffects;CombatSource.Apply(Event);
             CelestCombat::FHitOutcome Outcome;
-            const double Probe=Creature->ResolveIncomingDamage(1.,Event,GetInstigatorController(),&Outcome);
+            const double Probe=Creature->ResolveIncomingDamage(1.,Event,CombatSource.ActiveController(),&Outcome);
             if(!Creature->bDead&&!Creature->bDamageImmune&&!Outcome.bMissed&&(Probe>0||Outcome.bBlocked))
-                if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->ConfirmSoulHit(Creature,SoulSession,true,Hit.ImpactPoint);
+                if(CombatSource.IsParticipationActive())if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->ConfirmSoulHit(Creature,SoulSession,true,Hit.ImpactPoint);
         }
-        else Applied=Creature->TakeDamage(float(DamageSnapshot),Event,GetInstigatorController(),this);
+        else Applied=Creature->TakeDamage(float(DamageSnapshot),Event,CombatSource.ActiveController(),this);
         bBoundTargetHit=Applied>0;
         if(Applied>0&&ExplosionDamage>0&&ExplosionDelay>0)
         {
@@ -131,14 +130,14 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
                 if(!Victim.IsValid()||Victim->bDead)return;
                 auto Explosion=CelestCombat::HitEvent({ExtraDamage,0},AttackerLevelSnapshot);
                 Explosion.SkillNumber=47;
-                Explosion.HitEffects.bGuaranteedHit=true; // The triggering arrow already landed.
-                const double AppliedExplosion=Victim->TakeDamage(float(ExtraDamage),Explosion,GetInstigatorController(),this);
+                CombatSource.Apply(Explosion);Explosion.HitEffects.bGuaranteedHit=true; // The triggering arrow already landed.
+                const double AppliedExplosion=Victim->TakeDamage(float(ExtraDamage),Explosion,CombatSource.ActiveController(),this);
                 UE_LOG(LogTemp,Display,TEXT("[CelestExplosiveArrow] delayed damage=%.3f"),AppliedExplosion);
             }),ExplosionDelay,false);
         }
-        if(Applied>0)if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
+        if(Applied>0&&CombatSource.IsParticipationActive())if(auto* C=Cast<ACelestCharacter>(GetInstigator()))C->OnSuccessfulArrow(Creature,Effects,SourceSkillNumber,bBasicAttack,bTriggeredArrow);
     }
-    if(bVanishOnHit)Destroy();
+    if(bVanishOnHit){if(Applied>0&&ExplosionDamage>0&&ExplosionDelay>0){SetActorHiddenInGame(true);SetLifeSpan(ExplosionDelay+.1);}else Destroy();}
     UE_LOG(LogTemp,Display,TEXT("[CelestArrow] impact actor=%s surface=%s tip=%s penetration=5cm retention=20s damage=%.3f"),*GetNameSafe(Hit.GetActor()),*Hit.ImpactPoint.ToString(),*GetActorLocation().ToString(),Applied);
 }
 void ACelestArrowProjectile::OnRep_SoulArrow()
@@ -194,7 +193,6 @@ void ACelestArrowProjectile::LaunchAnchor(FVector Point)
  bGroundAnchor=true;FlightSpeed=4000;ReleaseOrigin=GetActorLocation();ReleaseNormal=Direction=(Point-ReleaseOrigin).GetSafeNormal();
  TargetActor.Reset();bLaunched=true;SetActorRotation(Direction.Rotation());SetLifeSpan(3);UpdateMeshReveal();ForceNetUpdate();
  if(GetInstigator())Tip->IgnoreActorWhenMoving(GetInstigator(),true);
- for(TActorIterator<ACelestArrowProjectile> It(GetWorld());It;++It)if(*It!=this){Tip->IgnoreActorWhenMoving(*It,true);It->Tip->IgnoreActorWhenMoving(this,true);}
 }
 void ACelestArrowProjectile::AimAtLowestVisible(AActor* Target)
 {

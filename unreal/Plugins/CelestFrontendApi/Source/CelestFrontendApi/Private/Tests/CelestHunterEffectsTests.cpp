@@ -101,7 +101,7 @@ bool FCelestHunterEffectsTest::RunTest(const FString&)
     {
         FString Json;FJsonSerializer::Serialize(Case->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FCelestAdmission Admission;
         if(!TestTrue(TEXT("Real buff admission parses numeric arrow effects"),CelestPlayProtocol::ParseAdmission(Json,Admission)))continue;
-        S->Load(Admission);C->CastingSkill=0;C->CastingBuffLevel=0;C->GetCharacterMovement()->Velocity=FVector::ZeroVector;C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+        S->Load(Admission);C->CastingSkill=0;C->CastAction.BuffLevel=0;C->GetCharacterMovement()->Velocity=FVector::ZeroVector;C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
         const auto Skill=S->Skills[0];const double Mana=S->Mana.Current;
         C->ServerCastToolbarSkill_Implementation(1,0,Skill.Number==157?nullptr:A);C->CompleteSkillCast();
         TestTrue(TEXT("Real poison/ancestor buff activates through learned toolbar binding"),S->ActiveBuffs.ContainsByPredicate([&](const auto& V){return V.Number==Skill.Number;}));

@@ -9,7 +9,7 @@ const model=JSON.parse(fs.readFileSync(new URL('../data/balancing/attribute-mode
 const get=nr=>catalog.find(s=>s.nr===nr);
 function run(mana){
  const unrelated={nr:999,skillName_de:'Unrelated high-priority attack',maxSkillLv:1,patk:999999,cd:1,castTimeSeconds:0,resourceCosts:[]};
- return simulateClass({pre:{key:'summoner',name:'Fixture',weapons:[],includedSkills:[],stats:{maxHealth:1000,maxMana:mana,physicalAttack:100,magicalAttack:100,attackSpeed:1,healthRegen:0,manaRegen:0,criticalDamageBonus:.8}},skills:[...catalog,unrelated],model,attackNumbers:[186,229,999],config:{duration:6,targetHealth:1e9,recordActionTimeline:true,cacheCombatStats:true,skillPriorityScores:{999:1e12,185:-1e12,186:1,229:1}}});
+ return simulateClass({pre:{key:'summoner',name:'Fixture',weapons:[],includedSkills:[],stats:{maxHealth:1000,maxMana:mana,physicalAttack:100,magicalAttack:100,attackSpeed:1,healthRegen:0,manaRegen:0,criticalDamageBonus:.8}},skills:[...catalog,unrelated],model,attackNumbers:[186,229,999],config:{duration:8,targetHealth:1e9,recordActionTimeline:true,cacheCombatStats:true,skillPriorityScores:{999:1e12,185:-1e12,186:1,229:1}}});
 }
 test('Soulshot prepays 20 former collector costs per level, preserving progression beyond cap',()=>{
  const opener=get(185),collector=get(186),perAction=[2,7,12,17,22,28,33,38,43,48];

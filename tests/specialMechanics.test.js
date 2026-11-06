@@ -22,6 +22,6 @@ test('Kunai exports one-second inclusive burst, half-second interval and existin
 test('physical projectile ranks carry replay and individual hit rules without changing other shots',()=>{
  const r=buildProjectileRanks(get(184),'summoner').at(-1);assert.equal(r.delivery,'physicalProjectile');assert.equal(r.hitEffects.replayChance,.6);assert.equal(r.hitEffects.replaySeconds,15);assert.equal(r.hitEffects.replayFraction,.75);
  assert.equal(buildProjectileRanks(get(66),'summoner')[0].hitEffects.guaranteedCritical,true);
- assert.equal(buildProjectileRanks(get(130),'summoner')[0].hitEffects.guaranteedHit,true);
+ assert.equal(get(130),undefined,'Retired guaranteed-hit projectile is no longer exported');
  assert.equal(buildProjectileRanks(get(262),'summoner')[0].hitEffects.penetrationBonus,20);
 });

@@ -1,3 +1,4 @@
+import {withClassIdentity, classDefinitionNames, canonicalClassKey} from './classIdentity.js';
 import mongoose from 'mongoose';
 import { CharDataModel } from '../models/characterSchema.js';
 import { InventoryModel } from '../models/inventorySchema.js';
@@ -19,8 +20,8 @@ export function createCharacterService({ users = UserDataModel, characters = Cha
   };
   return trackService({
     // Character selection needs summaries, not populated inventory or skill documents.
-    list: ({ accountID }) => characters.find({ accountID })
-      .select('_id charName class race server level').sort({ _id: 1 }).lean(),
+    list: async ({ accountID }) => (await characters.find({ accountID })
+      .select('_id charName class race server level highestLevel completedSkillQuests').sort({ _id: 1 }).lean()).map(withClassIdentity),
     create: async ({ accountID, charName, class: charClass }) => {
       const race = characterRace(charClass);
       return transaction(async session => {
@@ -31,8 +32,8 @@ export function createCharacterService({ users = UserDataModel, characters = Cha
           $expr: { $lt: [{ $size: { $ifNull: ['$characters', []] } }, '$maxChars'] },
         }, { $push: { characters: characterID } }, { session, new: true });
         if (!reserved) throw characterError('CHARACTER_LIMIT_OR_ACCOUNT_UNAVAILABLE', 409);
-        // Existing skill documents use the legacy label Abenteuer for Adventurer.
-        const skillClass = charClass === 'Adventurer' ? 'Abenteuer' : charClass;
+        // Legacy and current names resolve shared definitions for one lineage.
+        const skillClass = { $in: classDefinitionNames[canonicalClassKey(charClass)] };
         const templates = await skills.find({ charClass: skillClass }).session(session);
         await characters.create([{ _id: characterID, accountID, charName, class: charClass,
           race, inventory: [inventoryID], skills: templates.map(skill => skill._id) }], { session });
@@ -50,7 +51,10 @@ export function createCharacterService({ users = UserDataModel, characters = Cha
     get: ({ accountID, characterID }) => characters.findOne({ _id: characterID, accountID })
       .populate({ path: 'inventory', populate: { path: 'items.itemID' } })
       .populate('skills'),
-    account: accountID => users.findById(accountID).select('_id username language maxChars characters').populate('characters'),
+    account: async accountID => {
+      const account=await users.findById(accountID).select('_id username language maxChars characters').populate('characters').lean();
+      return account?{...account,characters:account.characters.map(withClassIdentity)}:account;
+    },
   });
 }
 export const characterService = createCharacterService();

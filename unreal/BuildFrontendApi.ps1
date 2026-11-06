@@ -4,6 +4,8 @@ param(
     [switch]$RequireSigning
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'FrontendRelease.ps1')
+$buildSources=Get-FrontendSourceHashes
 $buildTool = Join-Path $EngineRoot 'Engine\Build\BatchFiles\Build.bat'
 $hostProject = Join-Path $PSScriptRoot 'FrontendApiHost\FrontendApiHost.uproject'
 if (-not (Test-Path -LiteralPath $buildTool)) { throw 'Unreal Build.bat was not found.' }
@@ -19,3 +21,6 @@ if($signBuild){
     & (Join-Path $PSScriptRoot 'SignFrontendApi.ps1') -ConfigPath $SigningConfig
     Write-Output 'Frontend API build and Authenticode verification succeeded. Run the native tests before installing.'
 }else{Write-Output 'Unsigned local development build succeeded. Run the native tests before installing.'}
+
+Assert-FrontendHashes $buildSources (Get-FrontendSourceHashes)
+@{hashes=(Get-FrontendReleaseHashes);builtAtUtc=[DateTime]::UtcNow.ToString("o")} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path (Split-Path $PSScriptRoot) "tmp/frontend-build-manifest.json")

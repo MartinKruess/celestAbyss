@@ -1,21 +1,21 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-03T12:54:35.815428+00:00",
+  "checkedAt": "2026-11-06T00:49:06.609421+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
-    "selectedSkills": 152,
-    "missingSelectedImage": 103,
-    "coveragePercent": 59.61,
+    "selectedSkills": 195,
+    "missingSelectedImage": 60,
+    "coveragePercent": 76.47,
     "skillsWithOnlyReworkReferences": 0,
     "imageCounts": {
-      "selected": 152,
+      "selected": 195,
       "reserve": 23,
       "unassigned": 8,
       "rework": 2,
       "alternative": 2
     },
-    "unrealMappedSkills": 152,
+    "unrealMappedSkills": 195,
     "gameImported": true,
     "pendingInstallation": [],
     "legacyDraftSkillCount": 17,
@@ -23,26 +23,26 @@
       {
         "category": "Passive",
         "total": 70,
-        "selected": 49,
-        "missing": 21
+        "selected": 69,
+        "missing": 1
       },
       {
         "category": "Aktive inklusive Heals und Bewegung",
         "total": 130,
-        "selected": 78,
-        "missing": 52
+        "selected": 84,
+        "missing": 46
       },
       {
         "category": "Buffs",
         "total": 14,
-        "selected": 12,
-        "missing": 2
+        "selected": 14,
+        "missing": 0
       },
       {
         "category": "Selbstbuffs",
         "total": 41,
-        "selected": 13,
-        "missing": 28
+        "selected": 28,
+        "missing": 13
       }
     ]
   },
@@ -89,13 +89,17 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 260,
+        "path": "SkillImages/Skills/002-uberleben/002-uberleben__bild-260.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling. Nutzer bestätigt ausdrücklich Überleben #2 trotz Dateiname Lebensessenz."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 3,
@@ -173,13 +177,17 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 259,
+        "path": "SkillImages/Skills/006-adrenalin/006-adrenalin__bild-259.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 7,
@@ -424,7 +432,7 @@
     },
     {
       "nr": 19,
-      "name": "Brecher der Deckung",
+      "name": "Rüstungsbrecher",
       "type": "skill",
       "classes": [
         "Knight",
@@ -450,13 +458,17 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 243,
+        "path": "SkillImages/Unzugeordnet/quelle-020-243.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 21,
@@ -508,13 +520,19 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 245,
+        "path": "SkillImages/Unzugeordnet/quelle-023-245.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
-      "uncertainCandidateNumbers": [],
+      "uncertainCandidateNumbers": [
+        244
+      ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 24,
@@ -709,13 +727,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 258,
+        "path": "SkillImages/Skills/033-energie-umwandler/033-energie-umwandler__bild-258.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 34,
@@ -785,13 +807,17 @@
         "Hunter",
         "Archer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 246,
+        "path": "SkillImages/Unzugeordnet/quelle-037-246.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 38,
@@ -866,13 +892,17 @@
         "Lightmage",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 247,
+        "path": "SkillImages/Unzugeordnet/quelle-041-247.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 42,
@@ -882,13 +912,17 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 221,
+        "path": "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 43,
@@ -1075,13 +1109,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 248,
+        "path": "SkillImages/Unzugeordnet/quelle-051-248.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 52,
@@ -1361,13 +1399,17 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 249,
+        "path": "SkillImages/Unzugeordnet/quelle-065-249.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 66,
@@ -1509,13 +1551,17 @@
       "name": "Lucky Strike",
       "type": "passive",
       "classes": [],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 226,
+        "path": "SkillImages/Skills/073-lucky-strike/073-lucky-strike__bild-226.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 74,
@@ -1525,13 +1571,17 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 235,
+        "path": "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 75,
@@ -1666,16 +1716,19 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 45,
+        "path": "SkillImages/Unzugeordnet/set3__06.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich bestätigt: Naturgewalt verwendet Kandidat 45."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
-        45,
         47
       ],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 82,
@@ -2335,13 +2388,17 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 220,
+        "path": "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 117,
@@ -2389,13 +2446,17 @@
         "Summoner",
         "Soulseeker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 222,
+        "path": "SkillImages/Skills/119-verbessertes-nachladen/119-verbessertes-nachladen__bild-222.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 120,
@@ -2445,13 +2506,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 219,
+        "path": "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 123,
@@ -2461,13 +2526,17 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 253,
+        "path": "SkillImages/Skills/123-wiederaufladung/123-wiederaufladung__bild-253.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 124,
@@ -2611,13 +2680,17 @@
         "Druide",
         "Alchemist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 257,
+        "path": "SkillImages/Skills/132-zweihaendiges-streitkolbentraining/132-zweihaendiges-streitkolbentraining__bild-257.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 133,
@@ -2960,13 +3033,17 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 224,
+        "path": "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 142,
@@ -3068,13 +3145,17 @@
         "Berserker",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 256,
+        "path": "SkillImages/Skills/145-durchhalten/145-durchhalten__bild-256.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 146,
@@ -3105,13 +3186,17 @@
         "Soulseeker",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 252,
+        "path": "SkillImages/Skills/147-erweckung-der-leidenschaft/147-erweckung-der-leidenschaft__bild-252.png",
+        "reason": "Nutzer korrigiert am 05.11.2026 die falsche Dateibenennung: Dieses Bild gehört zu Erweckung der Leidenschaft #147, nicht Erweiterung der Sinne #43."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 148,
@@ -3139,13 +3224,17 @@
         "High Elves",
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 234,
+        "path": "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 150,
@@ -3189,13 +3278,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 236,
+        "path": "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 153,
@@ -3234,13 +3327,17 @@
       "name": "Sechster Sinn",
       "type": "selfBuff",
       "classes": [],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 251,
+        "path": "SkillImages/Skills/155-sechster-sinn/155-sechster-sinn__bild-251.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 156,
@@ -3250,13 +3347,17 @@
         "Archer",
         "Hunter"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 231,
+        "path": "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 157,
@@ -3288,13 +3389,17 @@
         "Knight",
         "Templar"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 233,
+        "path": "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "existing-confirmed-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 159,
@@ -3387,13 +3492,17 @@
         "Herbalist",
         "Witcher"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 232,
+        "path": "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 165,
@@ -3405,13 +3514,17 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 237,
+        "path": "SkillImages/Skills/165-aura-unterdrueckung/165-aura-unterdrueckung__bild-237.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 166,
@@ -3497,13 +3610,17 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 242,
+        "path": "SkillImages/Skills/172-kampfinstinkt/172-kampfinstinkt__bild-242.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 173,
@@ -3529,13 +3646,17 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 241,
+        "path": "SkillImages/Skills/174-blutrausch/174-blutrausch__bild-241.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 175,
@@ -3561,13 +3682,17 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 255,
+        "path": "SkillImages/Skills/176-ewiger-sieger/176-ewiger-sieger__bild-255.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 177,
@@ -3577,13 +3702,17 @@
         "Butcher",
         "Destroyer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 254,
+        "path": "SkillImages/Skills/177-ungebrochen/177-ungebrochen__bild-254.png",
+        "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 178,
@@ -3593,13 +3722,17 @@
         "Bloodmage",
         "Ritualist"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 240,
+        "path": "SkillImages/Skills/178-geist-des-feuers/178-geist-des-feuers__bild-240.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 180,
@@ -3774,13 +3907,17 @@
         "Villian",
         "Shadowwarrior"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 230,
+        "path": "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 190,
@@ -3790,13 +3927,17 @@
         "Summoner",
         "Soulseeker"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 238,
+        "path": "SkillImages/Skills/190-keine-gnade/190-keine-gnade__bild-238.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 191,
@@ -4087,13 +4228,17 @@
         "Luminet",
         "Lightmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 225,
+        "path": "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 209,
@@ -4175,13 +4320,17 @@
         "Ritualist",
         "Bloodmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 228,
+        "path": "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 215,
@@ -4337,15 +4486,19 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 250,
+        "path": "SkillImages/Skills/223-geschwindigkeit-der-dox/223-geschwindigkeit-der-dox__bild-250.png",
+        "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [
         30
       ],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 224,
@@ -4583,13 +4736,17 @@
         "Ritualist",
         "Bloodmage"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 239,
+        "path": "SkillImages/Skills/236-teufelspakt/236-teufelspakt__bild-239.png",
+        "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 237,
@@ -4697,13 +4854,17 @@
         "Healer",
         "Priest"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 229,
+        "path": "SkillImages/Skills/242-assimilation/242-assimilation__bild-229.png",
+        "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 243,
@@ -4773,13 +4934,17 @@
       "classes": [
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 227,
+        "path": "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "possibly-existing-by-user",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 247,
@@ -4788,13 +4953,17 @@
       "classes": [
         "Abenteuer"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 261,
+        "path": "SkillImages/Skills/247-beharrlichkeit/247-beharrlichkeit__bild-261.png",
+        "reason": "Nutzer bestätigt am 06.11.2026 den durch Regen mit Wanderstock bergauf steigenden Wanderer als Beharrlichkeit #247; nicht den knienden Waldläufer."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 248,
@@ -4882,13 +5051,17 @@
         "Shamane",
         "High Elves"
       ],
-      "status": "missing",
-      "selectedImage": null,
+      "status": "selected",
+      "selectedImage": {
+        "reviewNumber": 223,
+        "path": "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png",
+        "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
       "draftImages": [],
       "uncertainCandidateNumbers": [],
       "legacyDrafts": [],
-      "availabilityReview": "unresolved",
-      "installationStatus": "no-current-selection"
+      "availabilityReview": "selected",
+      "installationStatus": "installed"
     },
     {
       "nr": 253,

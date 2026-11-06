@@ -1,3 +1,4 @@
+#include "CelestInteraction.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
 #include "CelestGameMode.h"
@@ -45,17 +46,7 @@ void ACelestPlayerController::RequestGoldTransfer(bool Deposit,int64 Amount)
 void ACelestPlayerController::RequestMoveItem(const FString& Id,int32 Slot,bool Storage)
 {const auto* PS=GetPlayerState<ACelestPlayerState>();if(bEnteredGame&&PS)ServerMoveItem(Id,Slot,PS->Progress.Inventory.Revision,Storage);}
 ACelestStorageAccess* ACelestPlayerController::FindNearbyStorage() const
-{
-    if(!bEnteredGame||!GetPawn())return nullptr;ACelestStorageAccess* Best=nullptr;double Distance=220.*220.;
-    for(TActorIterator<ACelestStorageAccess> It(GetWorld());It;++It)
-    {
-        const double D=FVector::DistSquared(GetPawn()->GetActorLocation(),It->GetActorLocation());if(D>Distance)continue;
-        FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(GetPawn());
-        if(GetWorld()->LineTraceSingleByChannel(Hit,GetPawn()->GetActorLocation(),It->GetActorLocation(),ECC_Visibility,Q)&&Hit.GetActor()!=*It)continue;
-        Best=*It;Distance=D;
-    }
-    return Best;
-}
+{return bEnteredGame?CelestInteraction::Nearest<ACelestStorageAccess>(GetPawn()):nullptr;}
 void ACelestPlayerController::ClientOpenStorage_Implementation()
 {
     if(!bEnteredGame)return;

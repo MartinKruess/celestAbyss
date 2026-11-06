@@ -25,6 +25,7 @@ bool FCelestStealthTest::RunTest(const FString&)
  FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;TMap<FString,FCelestAdmission> Admissions;
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission A;if(TestTrue(TEXT("Stealth catalogue parses"),CelestPlayProtocol::ParseAdmission(J,A)))Admissions.Add(A.Character.ClassKey,A);}
+ TestEqual(TEXT("All thirteen class catalogues are covered"),Admissions.Num(),13);
  // Serialize the complete catalogue of every class with Unreal's replication layout.
  auto Layout=FRepLayout::CreateFromStruct(FCelestSkillSummary::StaticStruct());
  for(auto& Pair:Admissions)

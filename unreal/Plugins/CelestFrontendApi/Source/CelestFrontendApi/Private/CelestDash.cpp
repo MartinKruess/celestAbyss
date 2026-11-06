@@ -12,7 +12,7 @@ double ACelestPlayerState::EffectiveDashStaminaCost(double BaseFraction) const
 {
     if(!FMath::IsFinite(BaseFraction)||BaseFraction<0||BaseFraction>1)return MAX_dbl;
     double Reduction=0;const double Now=GetWorld()->GetTimeSeconds();
-    for(const auto& B:ActiveBuffs)if(B.Until>Now)if(const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;}))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Reduction+=S->MovementBuffRanks[B.Level-1].DashStaminaReduction;
+    for(const auto& B:ActiveBuffs)if(B.Until>Now)if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Reduction+=S->MovementBuffRanks[B.Level-1].DashStaminaReduction;
     return FMath::Max(0.,BaseFraction-Reduction)*Stamina.Maximum;
 }
 bool ACelestPlayerState::SpendDashStamina(double BaseFraction)
@@ -38,19 +38,19 @@ void ACelestCharacter::StartDash(const FCelestSkillSummary& Skill)
     StopAutoAttack();CancelMeleeAutoAttack();CancelHealingAura();bWantsToRun=false;BeginSkillAction(Duration);
     if(Original){bDashActive=true;DashUntil=Now+Duration;MulticastBoundRoll(Direction,float(Duration),RollVariant);}
     else StartDashMotion(Goal,Duration);
-    S->SkillCooldowns.RemoveAll([=](const auto& CD){return CD.Number==Skill.Number||CD.Until<=Now;});FCelestSkillCooldown CD;CD.Number=Skill.Number;CD.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Skill.Number);CD.Until=Now+CD.Duration;S->SkillCooldowns.Add(CD);S->StatsChanged.Broadcast();S->ForceNetUpdate();
+    S->RecordSkillCooldown(Skill.Number,S->EffectiveSkillCooldown(R.CooldownSeconds,Skill.Number),Now);S->StatsChanged.Broadcast();S->ForceNetUpdate();
 }
 void ACelestCharacter::TickDash()
 {
     if(!bDashActive)return;const auto* S=GetPlayerState<ACelestPlayerState>();
-    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==230&&BreakthroughLife!=S->CombatLifeId)||(CastingSkill==113&&DanceLifeId!=S->CombatLifeId)||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)){CancelDash();return;}
-    if(CastingSkill==230)SetActorRotation(BreakthroughForward.Rotation());
+    if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||S->IsRooted()||GetCharacterMovement()->IsFalling()||(CastingSkill==230&&Breakthrough.Life!=S->CombatLifeId)||(CastingSkill==113&&Dance.LifeId!=S->CombatLifeId)||(CastingSkill==90&&ShadowChargeLifeId!=S->CombatLifeId)){CancelDash();return;}
+    if(CastingSkill==230)SetActorRotation(Breakthrough.Forward.Rotation());
     if(GetWorld()->GetTimeSeconds()>=DashUntil)
     {
-        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool Dance=CastingSkill==113;const bool Breakthrough=CastingSkill==230;CancelDash(false);
-        if(Breakthrough)FinishBreakthrough();
-        if(Dance)AdvanceDanceLeg();
-        if(Shadow){CastingRank.RangeCentimeters=130;CompleteSkillCast();if(CastingSkill==90)CancelSkillCast();bShadowChargeAuthorized=false;ShadowChargeLifeId=0;}
+        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool FinishDance=CastingSkill==113;const bool FinishPassage=CastingSkill==230;CancelDash(false);
+        if(FinishPassage)FinishBreakthrough();
+        if(FinishDance)AdvanceDanceLeg();
+        if(Shadow){CastAction.AttackRank.RangeCentimeters=130;CompleteSkillCast();if(CastingSkill==90)CancelSkillCast();bShadowChargeAuthorized=false;ShadowChargeLifeId=0;}
     }
 }
 void ACelestCharacter::CancelDash(bool bCancelShadow)

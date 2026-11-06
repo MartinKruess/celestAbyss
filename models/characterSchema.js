@@ -70,7 +70,12 @@ const characterSchema = mongoose.Schema({
     completedSkillQuests: { type: [{ type: String, enum: ['foundation', 'specialization'] }], default: () => [] },
     forgottenSpellTarget:{type:Number,min:0,max:263,default:0},
     unbrokenCooldownRemaining:{type:Number,min:0,max:86400,default:0},
+    skillCooldowns: { type: [new Schema({
+        number: {type:Number,required:true}, duration: {type:Number,required:true},
+        startsAtUtc: {type:Number,required:true}, untilUtc: {type:Number,required:true},
+    }, {_id:false})], default: () => [] },
     activeBuffs: { type: [new Schema({
+        bonusLevels: { type: Number, min: 0, max: 1 },
         number: { type: Number, min: 1, max: 263, required: true },
         level: { type: Number, min: 1, max: 1000, required: true },
         remainingSeconds: { type: Number, min: 0, max: 86400, required: true },
@@ -123,7 +128,7 @@ const characterSchema = mongoose.Schema({
     // Only the Dedicated API may set these fields; hidden from ordinary character replies.
     activePlay: { type: new Schema({
         leaseHash: String, serverID: String, instanceID: String, sessionID: String, expiresAt: Date, sequence: Number, closed: Boolean,
-        lastSaveId: String, lastSaveHash: String,
+        lastSaveId: String, lastSaveHash: String, admissionHash: String,
     }, { _id: false }), select: false },
 });
 

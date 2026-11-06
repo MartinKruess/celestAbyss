@@ -25,18 +25,26 @@ void AppendBuffBonuses(const FCelestActiveBuff& B,const FCelestMovementBuffRank&
     }
 }
 }
+const FCelestSkillSummary* ACelestPlayerState::BuffDefinition(const FCelestActiveBuff& Buff) const
+{
+    const auto& Catalog=Buff.bLevelBonus?BonusSkillCatalog:BaseSkillCatalog;
+    if(const auto* Definition=Catalog.FindByPredicate([&](const auto& S){return S.Number==Buff.Number;}))return Definition;
+    return Skills.FindByPredicate([&](const auto& S){return S.Number==Buff.Number&&S.bHasLevelBonus==Buff.bLevelBonus;});
+}
 bool ACelestPlayerState::ActivateMovementBuff(int32 Number,int32 Level,double DurationSeconds,bool bApply,const FCelestActiveBuff* Restored)
 {
     if(!HasAuthority()||!bCharacterLoaded||!FMath::IsFinite(DurationSeconds)||DurationSeconds<0||DurationSeconds>86400)return false;
     const auto* S=Skills.FindByPredicate([=](const auto& V){return V.Number==Number;});
     if(!S||!S->bLearnedLevelKnown||S->LearnedLevel<Level||Level<1||!S->MovementBuffRanks.IsValidIndex(Level-1))return false;
-    const auto& R=S->MovementBuffRanks[Level-1];
+    const auto* ActivationDefinition=Restored?BuffDefinition(*Restored):S;
+    if(!ActivationDefinition||!ActivationDefinition->MovementBuffRanks.IsValidIndex(Level-1))return false;
+    const auto& R=ActivationDefinition->MovementBuffRanks[Level-1];
     if((R.bToggle?DurationSeconds!=0:DurationSeconds<=0))return false;
     if(!FMath::IsFinite(R.MovementPoints)||R.MovementPoints<0||DurationSeconds>R.DurationSeconds+(Restored?Restored->StealthDelayRemaining:0))return false;
     const double Now=GetWorld()->GetTimeSeconds();
     auto ProposedBuffs=ActiveBuffs;ProposedBuffs.RemoveAll([=](const auto& B){return B.Number==Number||B.Until<=Now;});
     if(ProposedBuffs.Num()>=64)return false;
-    FCelestActiveBuff B;B.Number=Number;B.Level=Level;B.Until=R.bToggle?MAX_dbl:Now+DurationSeconds;
+    FCelestActiveBuff B;B.Number=Number;B.Level=Level;B.bLevelBonus=Restored?Restored->bLevelBonus:S->bHasLevelBonus;B.Until=R.bToggle?MAX_dbl:Now+DurationSeconds;
     if(R.bStealth){B.StealthReadyAt=Now+(Restored?Restored->StealthDelayRemaining:R.StealthDelaySeconds);B.StealthRevealUntil=Restored?Now+Restored->StealthRevealRemaining:0;if(!Restored)B.Until+=R.StealthDelaySeconds;}
     if(R.ShieldFraction>0){B.ShieldRemaining=Restored?FMath::Min(Restored->ShieldRemaining,Health.Maximum*R.ShieldFraction):Health.Maximum*R.ShieldFraction;B.bShieldSupport=Restored?Restored->bShieldSupport:true;}
     if(R.RandomDamageMaximum>0)B.RolledDamage=Restored?Restored->RolledDamage:bApply?FMath::RandRange(R.RandomDamageMinimum,R.RandomDamageMaximum):R.RandomDamageMinimum;
@@ -51,7 +59,7 @@ bool ACelestPlayerState::ActivateMovementBuff(int32 Number,int32 Level,double Du
     ProposedBuffs.Add(B);
     TArray<FCelestStatBonus> Bonuses;
     for(const auto& Buff:ProposedBuffs)
-        if(const auto* Definition=Skills.FindByPredicate([&](const auto& V){return V.Number==Buff.Number;}))
+        if(const auto* Definition=BuffDefinition(Buff))
             if(Definition->MovementBuffRanks.IsValidIndex(Buff.Level-1))AppendBuffBonuses(Buff,Definition->MovementBuffRanks[Buff.Level-1],Bonuses);
     auto ProposedSources=Sources;ProposedSources.Add(TEXT("active.buffs"),Bonuses);
     FCelestStatsSnapshot Check;if(!CelestStats::Calculate(Profile,Progress.Level,ProposedSources,Check))return false;
@@ -68,7 +76,7 @@ void ACelestPlayerState::RefreshMovementBuffs()
     TArray<FCelestStatBonus> Bonuses;
     for(const auto& B:ActiveBuffs)
     {
-        const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;});
+        const auto* S=BuffDefinition(B);
         if(S&&S->MovementBuffRanks.IsValidIndex(B.Level-1))
         {
             const auto& R=S->MovementBuffRanks[B.Level-1];if(R.bStealth&&B.StealthReadyAt>Now)continue;MovementBuffPoints+=R.MovementPoints;MovementBuffFraction+=R.MovementFraction;AppendBuffBonuses(B,R,Bonuses);
@@ -94,7 +102,7 @@ double ACelestPlayerState::BuffSkillDamageBonus(int32 Number,bool bPhysical) con
     double Amount=0;const double Now=GetWorld()->GetTimeSeconds();
     if(!bPhysical)Amount+=RandomSkillDamageBonus();
     for(const auto& B:ActiveBuffs)if(B.Until>Now)
-        if(const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;}))
+        if(const auto* S=BuffDefinition(B))
             if(S->MovementBuffRanks.IsValidIndex(B.Level-1))
                 for(const auto& D:S->MovementBuffRanks[B.Level-1].DamageBonuses)
                     if((bPhysical?D.bPhysical:D.bMagical)&&(D.SkillNumbers.IsEmpty()||D.SkillNumbers.Contains(Number)))Amount+=D.Amount;
@@ -114,10 +122,12 @@ void ACelestCharacter::StartMovementBuffCast(const FCelestSkillSummary& Skill,AC
     if(!S->Mana.bReady||S->Mana.Current+1e-9<Rank.Mana){Notice(TEXT("Nicht genug Mana."));return;}
     CancelHealingAura();
     if(Rank.bStealth){StopAutoAttack();CancelMeleeAutoAttack();}
-    CastingSkill=Skill.Number;CastingBuffRank=Rank;CastingBuffLevel=Skill.LearnedLevel;SkillTarget.Reset();bWantsToRun=false;
+    CastAction.AttackRank=FCelestProjectileRank{};
+    CastAction.HealingLevel=0;
+    CastingSkill=Skill.Number;CastAction.BuffLevel=Skill.LearnedLevel;CastAction.Target.Reset();bWantsToRun=false;
     BeginSkillAction(Rank.CastSeconds);
     if(Rank.CastSeconds<=0)CompleteSkillCast();
-    else GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::CompleteSkillCast,Rank.CastSeconds,false);
+    else GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::CompleteSkillCast,Rank.CastSeconds,false);
 }
 
 void ACelestCharacter::CompleteMovementBuffCast()
@@ -125,20 +135,20 @@ void ACelestCharacter::CompleteMovementBuffCast()
     auto* S=GetPlayerState<ACelestPlayerState>();auto* PC=Cast<ACelestPlayerController>(GetController());const int32 Number=CastingSkill;
     const auto* Skill=S?S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}):nullptr;
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->Health.Current<=0||!Skill||!Skill->bLearnedLevelKnown
-        ||!S->CanUseSkill(*Skill)||Skill->LearnedLevel!=CastingBuffLevel||!Skill->MovementBuffRanks.IsValidIndex(CastingBuffLevel-1)
+        ||!S->CanUseSkill(*Skill)||Skill->LearnedLevel!=CastAction.BuffLevel||!Skill->MovementBuffRanks.IsValidIndex(CastAction.BuffLevel-1)
         ||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()
         ||S->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0){CancelSkillCast();return;}
-    auto R=Skill->MovementBuffRanks[CastingBuffLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Number);
+    auto R=Skill->MovementBuffRanks[CastAction.BuffLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Number);
     if(!R.ArrowEffects.IsValid()){CancelSkillCast();return;}
     const bool bMovementVisual=CelestMovementVisual::Applies(*Skill,R);
     const auto BodyStyle=CelestBodyVisual::Select(*Skill,R);
     for(double V:{R.MovementPoints,R.MovementFraction,R.Mana,R.CastSeconds,R.CooldownSeconds,R.DurationSeconds})
         if(!FMath::IsFinite(V)||V<0||V>1e9){CancelSkillCast();return;}
-    if((R.bToggle?R.DurationSeconds!=0:R.DurationSeconds<=0)||R.DurationSeconds>86400||!S->ActivateMovementBuff(Number,CastingBuffLevel,R.DurationSeconds,false)){CancelSkillCast();return;}
+    if((R.bToggle?R.DurationSeconds!=0:R.DurationSeconds<=0)||R.DurationSeconds>86400||!S->ActivateMovementBuff(Number,CastAction.BuffLevel,R.DurationSeconds,false)){CancelSkillCast();return;}
     if(!S->Mana.bReady||S->Mana.Current+1e-9<R.Mana)
     {if(PC)PC->ClientInventoryNotice(TEXT("Buff abgebrochen: nicht genug Mana."));CancelSkillCast();return;}
     if(!S->SpendMana(R.Mana)){CancelSkillCast();return;}
-    S->ActivateMovementBuff(Number,CastingBuffLevel,R.DurationSeconds);
+    S->ActivateMovementBuff(Number,CastAction.BuffLevel,R.DurationSeconds);
     if(R.ArrowEffects.AncestorCount>0)
     {
         AncestorTarget.Reset();
@@ -150,9 +160,8 @@ void ACelestCharacter::CompleteMovementBuffCast()
     if(bMovementVisual)MulticastMovementBuffActivated();
     else if(BodyStyle!=ECelestBodyBuffStyle::None)MulticastBodyBuffActivated(uint8(BodyStyle));
     const double Now=GetWorld()->GetTimeSeconds();
-    S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
-    FCelestSkillCooldown C;C.Number=Number;C.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Number);C.Until=Now+C.Duration;S->SkillCooldowns.Add(C);
-    CastingSkill=0;CastingBuffLevel=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
+    S->RecordSkillCooldown(Number,S->EffectiveSkillCooldown(R.CooldownSeconds,Number),Now);
+    FinishSkillAction();
     S->StatsChanged.Broadcast();S->ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestBuff] nr=%d rank=%d mana=%g duration=%g"),Number,Skill->LearnedLevel,R.Mana,R.DurationSeconds);
 }

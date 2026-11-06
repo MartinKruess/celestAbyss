@@ -1,4 +1,5 @@
 import {buildRemainingBuffRanks} from './remainingSkillMechanics.js';
+import {canonicalClassKey} from './classIdentity.js';
 import { resolveSkillAtLevel } from './skillLevel.js';
 import { learnableSkillLevel } from './skillLearningLimits.js';
 import { characterError } from './characterPolicy.js';
@@ -76,18 +77,21 @@ export function normalizeActiveBuffs(value,learned=[]) {
   if(!Array.isArray(value)||value.length>64)throw characterError('INVALID_ACTIVE_BUFFS',400);
   const seen=new Set();
   return value.map(b=>{
-    const definition=supported.get(b?.number);
-    if(!b||Object.keys(b).some(k=>!['level','number','remainingSeconds','rolledDamage','exchangedVitality','shieldRemaining','shieldSupport','stealthDelayRemaining','stealthRevealRemaining'].includes(k))||!definition||seen.has(b.number)
+    let definition=supported.get(b?.number);
+    const bonus=b?.bonusLevels??0;
+    if(!Number.isInteger(bonus)||bonus<0||bonus>1||bonus&&(!learned.some(s=>s.number===222&&s.level>0)||!definition?.charClass?.some(c=>canonicalClassKey(c)==='druid')))throw characterError('INVALID_ACTIVE_BUFFS',400);
+    if(bonus)definition={...definition,_runtimeLevelBonus:bonus};
+    if(!b||Object.keys(b).some(k=>!['bonusLevels','level','number','remainingSeconds','rolledDamage','exchangedVitality','shieldRemaining','shieldSupport','stealthDelayRemaining','stealthRevealRemaining'].includes(k))||!definition||seen.has(b.number)
       ||!Number.isInteger(b.level)||b.level<1||b.level>definition.maxSkillLv
       ||!Number.isFinite(b.remainingSeconds)||([240,158].includes(b.number)?b.remainingSeconds!==0:b.remainingSeconds<=0)||b.remainingSeconds>86400
       ||!learned.some(s=>s.number===b.number&&s.level>=b.level))throw characterError('INVALID_ACTIVE_BUFFS',400);
-    const rank=buildMovementBuffRanks(definition)[b.level-1];
+    const rank=buildMovementBuffRanks(definition,bonus?'druid':undefined)[b.level-1];
     if(b.number===169?(!Number.isInteger(b.rolledDamage)||b.rolledDamage<rank.randomDamageMinimum||b.rolledDamage>rank.randomDamageMaximum):b.rolledDamage!=null)throw characterError('INVALID_ACTIVE_BUFFS',400);
     if(b.number===175?(!Number.isFinite(b.exchangedVitality)||b.exchangedVitality<0||b.exchangedVitality>1e9):b.exchangedVitality!=null)throw characterError('INVALID_ACTIVE_BUFFS',400);
     if(b.number===34?(!Number.isFinite(b.shieldRemaining)||b.shieldRemaining<=0||b.shieldRemaining>1e12||typeof b.shieldSupport!=='boolean'):b.shieldRemaining!=null||b.shieldSupport!=null)throw characterError('INVALID_ACTIVE_BUFFS',400);
     if(b.number===188?(!Number.isFinite(b.stealthDelayRemaining)||b.stealthDelayRemaining<0||b.stealthDelayRemaining>rank.stealthDelaySeconds||!Number.isFinite(b.stealthRevealRemaining)||b.stealthRevealRemaining<0||b.stealthRevealRemaining>1||b.stealthRevealRemaining>b.remainingSeconds||(b.stealthDelayRemaining>0&&b.stealthRevealRemaining>0)):b.stealthDelayRemaining!=null||b.stealthRevealRemaining!=null)throw characterError('INVALID_ACTIVE_BUFFS',400);
-    const duration=resolveSkillAtLevel(definition,b.level).dur+(b.number===188?b.stealthDelayRemaining:0);
+    const duration=rank.durationSeconds+(b.number===188?b.stealthDelayRemaining:0);
     if(![240,158].includes(b.number)&&b.remainingSeconds>duration)throw characterError('INVALID_ACTIVE_BUFFS',400);
-    seen.add(b.number);return {number:b.number,level:b.level,remainingSeconds:b.remainingSeconds,...(b.number===188?{stealthDelayRemaining:b.stealthDelayRemaining,stealthRevealRemaining:b.stealthRevealRemaining}:{}),...(b.number===34?{shieldRemaining:b.shieldRemaining,shieldSupport:b.shieldSupport}:{}),...(b.number===169?{rolledDamage:b.rolledDamage}:{}),...(b.number===175?{exchangedVitality:b.exchangedVitality}:{})};
+    seen.add(b.number);return {number:b.number,level:b.level,...(bonus?{bonusLevels:bonus}:{}),remainingSeconds:b.remainingSeconds,...(b.number===188?{stealthDelayRemaining:b.stealthDelayRemaining,stealthRevealRemaining:b.stealthRevealRemaining}:{}),...(b.number===34?{shieldRemaining:b.shieldRemaining,shieldSupport:b.shieldSupport}:{}),...(b.number===169?{rolledDamage:b.rolledDamage}:{}),...(b.number===175?{exchangedVitality:b.exchangedVitality}:{})};
   });
 }

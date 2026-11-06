@@ -1,4 +1,5 @@
 #include "CelestMagicProjectile.h"
+#include "CelestProjectileCollision.h"
 #include "CelestCometStyle.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
@@ -17,8 +18,7 @@ ACelestMagicProjectile::ACelestMagicProjectile()
     PrimaryActorTick.bCanEverTick=true;
     Sphere=CreateDefaultSubobject<USphereComponent>(TEXT("ProjectileCollision")); SetRootComponent(Sphere);
     Sphere->InitSphereRadius(8); Sphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-    Sphere->SetCollisionObjectType(ECC_WorldDynamic); Sphere->SetCollisionResponseToAllChannels(ECR_Ignore);
-    for(auto Channel:{ECC_WorldStatic,ECC_WorldDynamic,ECC_Pawn}) Sphere->SetCollisionResponseToChannel(Channel,ECR_Block);
+    CelestProjectileCollision::Configure(Sphere);
     Orb=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnergyOrb")); Orb->SetupAttachment(Sphere);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Mesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     if(Mesh.Succeeded()) Orb->SetStaticMesh(Mesh.Object);
@@ -67,6 +67,7 @@ void ACelestMagicProjectile::ApplyLaunch()
 void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 Variant,FVector SurfaceNormal)
 {
     if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<0 || Damage>1e12 || AimPoint.ContainsNaN() || SurfaceNormal.ContainsNaN()) return;
+    CombatSource.Capture(GetInstigator());
     DamageSnapshot=Damage; LaunchOrigin=GetActorLocation(); LaunchTime=GetWorld()->GetTimeSeconds();
     if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
     Flight.Origin=LaunchOrigin; Flight.End=AimPoint; Flight.SurfaceNormal=SurfaceNormal;
@@ -195,7 +196,8 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
     {
         auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;Event.HitEffects=HitEffects;
         Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;
-        Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,GetInstigatorController(),this);
+        CombatSource.Apply(Event);
+        Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,CombatSource.ActiveController(),this);
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     Destroy();

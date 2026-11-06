@@ -78,6 +78,21 @@ bool FCelestBuffCatalogTest::RunTest(const FString&)
         TestTrue(TEXT("Other buff keeps its attack bonus"),FMath::IsNearlyEqual(State->Stats.Get(TEXT("physicalAttack")),Baseline.Get(TEXT("physicalAttack"))+20.,1e-7));
         TestEqual(TEXT("Expiry restores original health maximum"),State->Health.Maximum,Baseline.Get(TEXT("maxHealth")));
     }
+    const TArray<TSharedPtr<FJsonValue>>* BonusCases=nullptr;
+    if(TestTrue(TEXT("Real backend bonus fixtures present"),Root->TryGetArrayField(TEXT("bonusCases"),BonusCases)))
+    for(const auto& Case:*BonusCases)
+    {
+        FString Json;FJsonSerializer::Serialize(Case->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
+        FCelestAdmission A;if(!TestTrue(TEXT("Boosted buff admission parses after target switch"),CelestPlayProtocol::ParseAdmission(Json,A)))continue;
+        State->Load(A);
+        if(!TestEqual(TEXT("Bonus buff survives full load"),State->ActiveBuffs.Num(),1))continue;
+        const auto& Buff=State->ActiveBuffs[0];TestTrue(TEXT("Activation bonus retained"),Buff.bLevelBonus);
+        const double Duration=State->BuffDefinition(Buff)->MovementBuffRanks[Buff.Level-1].DurationSeconds;
+        TestTrue(TEXT("Bonus duration survives rejoin"),FMath::IsNearlyEqual(Buff.Until-World->GetTimeSeconds(),Duration));
+        FString SavedJson;TestTrue(TEXT("Bonus buff serializes"),CelestPlayProtocol::SaveBody(FString::ChrN(43,'x'),1,TEXT("bonus-roundtrip-001"),false,State->Snapshot(),SavedJson));
+        TestTrue(TEXT("Activation basis is saved"),SavedJson.Contains(TEXT("bonusLevels")));
+        TestEqual(TEXT("Other skill remains selected"),State->Progress.ForgottenSpellTarget,29);
+    }
     World->DestroyWorld(false);return true;
 }
 #endif

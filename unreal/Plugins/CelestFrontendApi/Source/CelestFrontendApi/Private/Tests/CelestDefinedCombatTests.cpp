@@ -27,7 +27,10 @@ bool FCelestDefinedCombatTest::RunTest(const FString&)
  FCelestDebuffSpec Poison;Poison.Key=TEXT("test-poison");Poison.Kind=TEXT("dot");Poison.Status=TEXT("poison");Poison.DamageSchool=TEXT("poison");Poison.Value=10;Poison.Seconds=3;Poison.Interval=1;Poison.FirstTick=1;
  TestTrue(TEXT("Poison applies before protection"),S->ApplyDebuffEffect(152,PoisonSource,nullptr,Poison));const double PoisonUntil=S->Debuffs.Last().Until;
  TestTrue(TEXT("Detoxification activates"),S->ActivateMovementBuff(167,10,55));TestTrue(TEXT("Poison resistance succeeds below threshold"),S->ShouldResistStatus(TEXT("poison"),.749));TestFalse(TEXT("Poison threshold is exclusive"),S->ShouldResistStatus(TEXT("poison"),.75));TestFalse(TEXT("Detoxification does not block curses"),S->ShouldResistStatus(TEXT("curse"),0));
- Skill(167)->MovementBuffRanks.Last().PoisonResistance=1;TestFalse(TEXT("New poison rejected by resistance"),S->ApplyDebuffEffect(152,PoisonSource,nullptr,Poison));Near(TEXT("Existing poison not cleansed or refreshed"),S->Debuffs.Last().Until,PoisonUntil);Skill(167)->MovementBuffRanks.Last().PoisonResistance=.75;
+ // Buff execution uses the dedicated base catalog, not the visible skill copy.
+ auto* Detox=S->BaseSkillCatalog.FindByPredicate([](const auto& K){return K.Number==167;});
+ if(!TestNotNull(TEXT("Dedicated detoxification definition"),Detox)){W->DestroyWorld(false);return false;}
+ Detox->MovementBuffRanks.Last().PoisonResistance=1;TestFalse(TEXT("New poison rejected by resistance"),S->ApplyDebuffEffect(152,PoisonSource,nullptr,Poison));Near(TEXT("Existing poison not cleansed or refreshed"),S->Debuffs.Last().Until,PoisonUntil);Detox->MovementBuffRanks.Last().PoisonResistance=.75;
  W->TimeSeconds=66;S->RefreshMovementBuffs();TestFalse(TEXT("Expired poison resistance is gone"),S->ShouldResistStatus(TEXT("poison"),0));
  if(!Load(TEXT("luminet"),{260})){W->DestroyWorld(false);return false;}
  Near(TEXT("Poison reduction"),S->SchoolDamageReduction(TEXT("poison")),.1);Near(TEXT("Darkness reduction"),S->SchoolDamageReduction(TEXT("darkness")),.05);Near(TEXT("Fire unaffected"),S->SchoolDamageReduction(TEXT("fire")),0);TestTrue(TEXT("Curse resistance uses exact threshold"),S->ShouldResistStatus(TEXT("curse"),.049));TestFalse(TEXT("Purification does not prevent poison"),S->ShouldResistStatus(TEXT("poison"),0));

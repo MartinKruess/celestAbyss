@@ -34,6 +34,8 @@ struct CELESTFRONTENDAPI_API FCelestCharacterSummary
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") FString CharacterId;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") FString CharacterName;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") FString ClassKey;
+    // Current stage for roster/HUD presentation. ClassKey remains the stable lineage.
+    UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") bool bAdvancedClass=false;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") FString Race;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") FString Server;
     UPROPERTY(BlueprintReadOnly, Category="Celest|Frontend API") int32 Level = 1;

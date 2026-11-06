@@ -32,7 +32,7 @@ test('all common buffs export every class rank with bounded costs and explicit s
       assert.ok(r.bonuses.every(b=>Number.isFinite(b.amount)&&b.sourceAttribute===''));
     }
   }
-  assert.equal(supported,52);
+  assert.equal(supported,51);
   assert.equal(buffUnavailableReason(catalog.find(s=>s.nr===175)),'');
 });
 test('fractional attack speed stays additive; raw points are normalized exactly once; movement keeps its own units',()=>{

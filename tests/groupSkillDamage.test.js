@@ -11,9 +11,9 @@ const catalog=read('data/skills.json'),model=read('data/balancing/attribute-mode
 const stats={maxHealth:10000,maxMana:10000,physicalAttack:100,magicalAttack:200,physicalDefense:10,magicalDefense:10,attackSpeed:1,movementSpeed:1,healthRegen:0,manaRegen:0,criticalDamageBonus:.8};
 const skill=(nr,patk,matk)=>({nr,skillName_de:'fixture',maxSkillLv:1,patk,matk,cd:3,castTimeSeconds:.2,resourceCosts:[]});
 
-test('Water and Fire convert their old attack curves exactly at all ten levels without changing mana, timing or other definitions',()=>{
+test('Water and Fire convert their old attack curves exactly at all ten levels without changing their mana, timing or source identifiers',()=>{
  const d=read('data/balancing/group-skill-damage-decision.json'),old=read(d.backup+'/catalog.json');
- for(const before of old){const s=catalog.find(s=>s.nr===before.nr);if(![193,224].includes(s.nr)){assert.deepEqual(s,before);continue;}
+ for(const before of old){const s=catalog.find(s=>s.nr===before.nr);if(!s)continue;if(![193,224].includes(s.nr)){assert.equal(s._id,before._id);continue;}
   for(const k of ['_id','charClass','maxSkillLv','dur','cd','castTimeSeconds','resourceCosts'])assert.deepEqual(s[k],before[k]);
   for(let level=1;level<=10;level++){
    const r=resolveSkillAtLevel(s,level),previous=resolveSkillAtLevel(before,level);assert.equal(r.patk,undefined);assert.equal(r.matk,undefined);

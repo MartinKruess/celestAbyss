@@ -1,0 +1,27 @@
+Gemeinsamer Datenmigrationsablauf
+================================
+Historische update/apply-Programme sind keine laufende Synchronisation. Alte
+Balancingentscheidungen niemals erneut anwenden, um den aktuellen Stand zu laden.
+Die beiden im Audit konkret beanstandeten WaterSphere-Programme sind gesperrt;
+ihr historischer Inhalt bleibt zur Nachvollziehbarkeit im Repository erhalten.
+Weitere historische Programme werden bei erneutem Änderungsbedarf in den
+gemeinsamen Ablauf überführt, nicht pauschal neu ausgeführt.
+scripts/legacy-data-migrations.json kennzeichnet die erfassten historischen
+update/apply/migrate-DB-Programme samt Quellhash. Dies ist ausdrücklich keine
+Ausführungsliste. Ihre alte Implementierung bleibt historische Referenz;
+die Registrierung ersetzt keine fachliche Prüfung bei neuer Verwendung.
+
+Neue Skilländerungen: JSON-Spezifikation mit id (eindeutiger kebab-case Name),
+collection: "skills", filter (genau ein Dokument), set (vollständige geänderte
+Top-Level-Felder), expectedHash (SHA256 des geprüften Ausgangsdokuments).
+node scripts/runDataMigration.js <spec.json> --check
+Ohne expectedHash gibt die Prüfung den aktuellen Hash aus und schreibt nichts.
+Nach fachlicher Prüfung diesen Hash in der Spezifikation festhalten.
+node scripts/runDataMigration.js <spec.json> --apply
+Nur explizites --apply schreibt. Schema-Validierung erfolgt vor der Änderung;
+Ausgangsstand wird erneut innerhalb der Transaktion geprüft. Sicherungen unter
+data/migration-backups sind exklusiv erstellt und werden nicht überschrieben.
+Änderung, Readback und eindeutiger Ausführungsbeleg werden atomar gespeichert.
+Wiederholung derselben ID ist ein No-op; inzwischen weiterentwickelte Daten
+werden als superseded gemeldet und nicht auf einen historischen Stand gesetzt.
+Gleiche ID mit anderem Inhalt wird abgewiesen. Keine Produktionsfreigabe.

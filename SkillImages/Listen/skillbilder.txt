@@ -1,59 +1,33 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-03T12:54:35.815428+00:00
+Prüfung: 2026-11-06T00:49:06.609421+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.
-Asset-Dateien insgesamt im Ordner: 210.
-Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 152.
-Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 58.
-Ohne eigenes Bild in diesem Ordner: 103.
+Asset-Dateien insgesamt im Ordner: 257.
+Davon ausgewählte Bilder mit eindeutiger Skillzuordnung: 195.
+Davon zusätzliche Alternativen/Vorlagen/ungeklärte Bilder: 62.
+Ohne eigenes Bild in diesem Ordner: 60.
 Quelldateien, Alternativen und ältere Entwürfe außerhalb dieses Ordners erhöhen diese Zahl nicht.
 Nicht im Ordner bedeutet: Zuordnung/Import oder Bild noch zu erledigen; kein automatischer Auftrag zur Neuerstellung.
 
 KATEGORIE | SKILLS | IM ASSIGNED-ORDNER | NICHT IM ASSIGNED-ORDNER
-Passive | 70 | 49 | 21
-Aktive inklusive Heals und Bewegung | 130 | 78 | 52
-Buffs | 14 | 12 | 2
-Selbstbuffs | 41 | 13 | 28
+Passive | 70 | 69 | 1
+Aktive inklusive Heals und Bewegung | 130 | 84 | 46
+Buffs | 14 | 14 | 0
+Selbstbuffs | 41 | 28 | 13
 
-PASSIVE – NICHT IM ASSIGNED-ORDNER: 21
+PASSIVE – NICHT IM ASSIGNED-ORDNER: 1
 
-002 | Überleben | Klasse zugeordnet
-006 | Adrenalin | Klasse zugeordnet
-033 | Energie Umwandler | Klasse zugeordnet
-042 | Erwachen | Klasse zugeordnet
-073 | Lucky Strike | keine Klassenzuordnung
-081 | Naturgewalt | Klasse zugeordnet
-116 | Unerschöpfliche Hoffnung | Klasse zugeordnet
-119 | Verbessertes Nachladen | Klasse zugeordnet
-122 | Voll Durchziehen | Klasse zugeordnet
-123 | Wiederaufladung | Klasse zugeordnet
-132 | Zweihändiges Streitkolbentraining | Klasse zugeordnet
-141 | Eiserner Wille | Klasse zugeordnet
-145 | Durchhalten | Klasse zugeordnet
-176 | Ewiger Sieger | Klasse zugeordnet
-177 | Ungebrochen | Klasse zugeordnet
 182 | Macht der Seelen | keine Klassenzuordnung
-208 | Das ewige Wissen | Klasse zugeordnet
-214 | Ausbrennen | Klasse zugeordnet
-246 | Wilde Bindung | Klasse zugeordnet
-247 | Beharrlichkeit | Klasse zugeordnet
-252 | Streitkolbentraining | Klasse zugeordnet
 
-AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 52
+AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 46
 
 003 | Abräumer | Klasse zugeordnet
-020 | Brecher des Lichts | Klasse zugeordnet
-023 | Donnernde Lanze | Klasse zugeordnet
 027 | Dunkler Schlag | Klasse zugeordnet
-037 | Entzugspfeil | Klasse zugeordnet
-041 | Erste Hilfe | Klasse zugeordnet
 046 | Ewiges Eis | Klasse zugeordnet
 048 | Feuer der Verdammten | Klasse zugeordnet
-051 | Feuerpfeil | Klasse zugeordnet
 061 | Holzspalter | Klasse zugeordnet
-065 | Klingentornado | Klasse zugeordnet
 066 | Kopfschuss | Klasse zugeordnet
 071 | Lebensessenz | Klasse zugeordnet
 076 | Infernaler Kreuzschlag | Klasse zugeordnet
@@ -96,47 +70,32 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 52
 262 | Durchdringender Schuss | Klasse zugeordnet
 263 | Stoßgebet | Klasse zugeordnet
 
-BUFFS – NICHT IM ASSIGNED-ORDNER: 2
+BUFFS – NICHT IM ASSIGNED-ORDNER: 0
 
-147 | Erweckung der Leidenschaft | Klasse zugeordnet
-223 | Geschwindigkeit der Dox | Klasse zugeordnet
 
-SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 28
+SELBSTBUFFS – NICHT IM ASSIGNED-ORDNER: 13
 
 012 | Aufladung | Klasse zugeordnet
 034 | Energieausbruch | Klasse zugeordnet
-074 | Festigung des Glaubens | Klasse zugeordnet
 148 | Scharfer Instinkt | Klasse zugeordnet
-149 | Macht der Wildnis | Klasse zugeordnet
 151 | Für die Ehre | keine Klassenzuordnung
-152 | Giftpfeil | Klasse zugeordnet
 153 | Treffsicherheit | Klasse zugeordnet
 154 | Auge des Falken | Klasse zugeordnet
-155 | Sechster Sinn | keine Klassenzuordnung
-156 | Waldläufer | Klasse zugeordnet
-158 | Provozieren | Klasse zugeordnet
 159 | Kritische Schläge | keine Klassenzuordnung
 160 | Stolz des Kriegers | Klasse zugeordnet
 162 | Innere Kraft | Klasse zugeordnet
 163 | Volles Potential | Klasse zugeordnet
-164 | Natürlicher Schutz | Klasse zugeordnet
-165 | Aura Unterdrückung | Klasse zugeordnet
 169 | Innere Unruhe | Klasse zugeordnet
-172 | Kampfinstinkt | Klasse zugeordnet
 173 | Geist des Kriegers | Klasse zugeordnet
-174 | Blutrausch | Klasse zugeordnet
 175 | Bis in den Tot | Klasse zugeordnet
-178 | Geist des Feuers | Klasse zugeordnet
-189 | Herz des Verräters | Klasse zugeordnet
-190 | Keine Gnade | Klasse zugeordnet
-236 | Teufelspakt | Klasse zugeordnet
-242 | Assimilation | Klasse zugeordnet
 
 VOLLSTÄNDIGER INSTALLIERTER BESTAND
 ASSET | SKILL
 T_Skill_001 | Erleuchtung
+T_Skill_002 | Überleben
 T_Skill_004 | Abschöpfen
 T_Skill_005 | Adaption
+T_Skill_006 | Adrenalin
 T_Skill_007 | Armbrusttraining
 T_Skill_008 | Astralkörper
 T_Skill_009 | Ätherregen
@@ -148,9 +107,11 @@ T_Skill_015 | Beben
 T_Skill_016 | Wasserfesseln
 T_Skill_017 | Blutklinge
 T_Skill_018 | Bogenschießtraining
-T_Skill_019 | Brecher der Deckung
+T_Skill_019 | Rüstungsbrecher
+T_Skill_020 | Brecher des Lichts
 T_Skill_021 | Dash
 T_Skill_022 | Dolchtraining
+T_Skill_023 | Donnernde Lanze
 T_Skill_024 | Doppelschuss
 T_Skill_025 | Doppelsprung
 T_Skill_026 | Dual Axttraining
@@ -159,17 +120,22 @@ T_Skill_029 | Eislanze
 T_Skill_030 | Eisranken
 T_Skill_031 | Elektrisches Feld
 T_Skill_032 | Elementarenergie
+T_Skill_033 | Energie Umwandler
 T_Skill_035 | Energieentladung
 T_Skill_036 | Energieschlag
+T_Skill_037 | Entzugspfeil
 T_Skill_038_Old | Erdbeben | später überarbeiten
 T_Skill_039 | Erdbrecher
 T_Skill_040 | Erlösendes Feld
+T_Skill_041 | Erste Hilfe
+T_Skill_042 | Erwachen
 T_Skill_043_Old | Erweiterung der Sinne | später überarbeiten
 T_Skill_044_Old | Erweiterung des Geistes | später überarbeiten
 T_Skill_045 | Erweiterung des Körpers
 T_Skill_047 | Explosionspfeil
 T_Skill_049 | Feuerball
 T_Skill_050 | Feuerlanze
+T_Skill_051 | Feuerpfeil
 T_Skill_052 | Glück des Narrens
 T_Skill_053 | Gebundener Schuss
 T_Skill_054 | Gefrierbrand
@@ -182,16 +148,20 @@ T_Skill_060 | Hoffnungsschimmer
 T_Skill_062_Old | Infernal Zyklon | später überarbeiten
 T_Skill_063 | Kettenschuss
 T_Skill_064 | Heilung
+T_Skill_065 | Klingentornado
 T_Skill_067 | Körperbeherrschung
 T_Skill_068_Old | Kristallisierte Wasserspähre | später überarbeiten
 T_Skill_069 | Kugelblitz
 T_Skill_070 | Kunai Todesstoß
 T_Skill_072 | Lebenssauger
+T_Skill_073 | Lucky Strike
+T_Skill_074 | Festigung des Glaubens
 T_Skill_075 | Verstärkung des Körpers
 T_Skill_077 | Mächtiger Hieb
 T_Skill_078 | Göttliche Heilung
 T_Skill_079 | Mentale Erweiterung
 T_Skill_080 | Beweglichkeit
+T_Skill_081 | Naturgewalt
 T_Skill_082 | Schutz Aura
 T_Skill_083 | Opfergabe
 T_Skill_084 | Lähmung
@@ -212,15 +182,20 @@ T_Skill_109 | Sturm der Wut
 T_Skill_113 | Tödlicher Tanz
 T_Skill_114 | Überlebenswille
 T_Skill_115 | Überschallklinge
+T_Skill_116 | Unerschöpfliche Hoffnung
 T_Skill_118_Old | Vakuumimpuls | später überarbeiten
+T_Skill_119 | Verbessertes Nachladen
 T_Skill_120 | Reaper
 T_Skill_121 | Verstärkter Pfeil
+T_Skill_122 | Voll Durchziehen
+T_Skill_123 | Wiederaufladung
 T_Skill_124 | Wiederherstellung
 T_Skill_125 | Windfesseln
 T_Skill_126 | Wirbelnde Klinge
 T_Skill_128 | Wutklinge
 T_Skill_129 | Ewige Verderbnis
 T_Skill_131 | Zweihändiges Axttraining
+T_Skill_132 | Zweihändiges Streitkolbentraining
 T_Skill_133_Old | Tamen | später überarbeiten
 T_Skill_134_Old | Bindung | später überarbeiten
 T_Skill_135_Old | Kontrolle | später überarbeiten
@@ -229,22 +204,39 @@ T_Skill_137 | Zurückrufen
 T_Skill_138 | Zucht
 T_Skill_139_Old | Ausdauertraining | später überarbeiten
 T_Skill_140 | Standhaft
+T_Skill_141 | Eiserner Wille
 T_Skill_142 | Ausweichtraining
 T_Skill_143 | Immunität
 T_Skill_144 | Rüstungstraining
+T_Skill_145 | Durchhalten
 T_Skill_146 | List des Schurken
+T_Skill_147 | Erweckung der Leidenschaft
+T_Skill_149 | Macht der Wildnis
 T_Skill_150 | Macht des Begleiters
+T_Skill_152 | Giftpfeil
+T_Skill_155 | Sechster Sinn
+T_Skill_156 | Waldläufer
 T_Skill_157 | Pfeil der Vorfahren
+T_Skill_158 | Provozieren
 T_Skill_161 | Energie der Wut
+T_Skill_164 | Natürlicher Schutz
+T_Skill_165 | Aura Unterdrückung
 T_Skill_166 | Alles im Fluss
 T_Skill_167 | Entgiftung
 T_Skill_171 | Aktive Deckung
+T_Skill_172 | Kampfinstinkt
+T_Skill_174 | Blutrausch
+T_Skill_176 | Ewiger Sieger
+T_Skill_177 | Ungebrochen
+T_Skill_178 | Geist des Feuers
 T_Skill_181 | Arkane Aufladung
 T_Skill_183 | Gute Reflexe
 T_Skill_184 | Hinterhältiger Pfeil
 T_Skill_186 | Seelensammler
 T_Skill_187 | Hartes Training
 T_Skill_188 | Dunkler Schleier
+T_Skill_189 | Herz des Verräters
+T_Skill_190 | Keine Gnade
 T_Skill_191 | Flinke Füße
 T_Skill_192 | Macht des Felsens
 T_Skill_193 | Macht des Wassers
@@ -254,11 +246,14 @@ T_Skill_196 | Strahlende Rüstung
 T_Skill_197 | Aurora-Segen
 T_Skill_201_Old | Waffentraining | später überarbeiten
 T_Skill_203 | Kanalisierung
+T_Skill_208 | Das ewige Wissen
 T_Skill_209 | Verloren in der Dunkelheit
 T_Skill_212 | Himmelsbrecher
+T_Skill_214 | Ausbrennen
 T_Skill_220_Old | Bannmagie | später überarbeiten
 T_Skill_221_Old | Windschlitzer | später überarbeiten
 T_Skill_222 | Vergessener Zauber
+T_Skill_223 | Geschwindigkeit der Dox
 T_Skill_224 | Macht des Feuers
 T_Skill_225 | Macht des Geistes
 T_Skill_226 | Seelenbegleiter
@@ -267,16 +262,21 @@ T_Skill_230 | Blutiger Durchbruch
 T_Skill_231 | Luminus
 T_Skill_234_Old | Zorn des Henkers | später überarbeiten
 T_Skill_235 | Meteoritenschauer
+T_Skill_236 | Teufelspakt
 T_Skill_237 | Morrak´s Meister
 T_Skill_238 | Attentäter
 T_Skill_240 | Permafrost
 T_Skill_241 | Zahl der Opfer
+T_Skill_242 | Assimilation
 T_Skill_243 | Technische Perfektion
 T_Skill_244 | Naturgeist
 T_Skill_245_Old | Breitschwert-Training | später überarbeiten
+T_Skill_246 | Wilde Bindung
+T_Skill_247 | Beharrlichkeit
 T_Skill_249 | Rudelangriff
 T_Skill_250 | Lebenstransfer
 T_Skill_251 | Blutender Schnitt
+T_Skill_252 | Streitkolbentraining
 T_Skill_253 | Gunst der Sylphen
 T_Skill_254 | Weisheit des Salamanders
 T_Skill_255 | Felszähne
@@ -295,11 +295,14 @@ T_SkillRef_000_1ba40ae6dca7_V | reserve | Zuordnung offen
 T_SkillRef_000_1ed312f744cb_Old | legacy | Zuordnung offen
 T_SkillRef_000_21b98825015a_Old | legacy | Zuordnung offen
 T_SkillRef_000_26b152ba0f9a_Old | legacy | Zuordnung offen
+T_SkillRef_000_280352b02a29_V | reserve | Zuordnung offen
 T_SkillRef_000_2d2f83e44838_Old | legacy | Zuordnung offen
 T_SkillRef_000_3bef5ef53689_V | reserve | Zuordnung offen
 T_SkillRef_000_3c5072ad7ea0_V | reserve | Zuordnung offen
 T_SkillRef_000_3ce0d2375b86_Old | legacy | Zuordnung offen
+T_SkillRef_000_3dc21534db68_V | unassigned | Zuordnung offen
 T_SkillRef_000_3f8a664237bc_Old | legacy | Zuordnung offen
+T_SkillRef_000_40a8ce713d61_V | reserve | Zuordnung offen
 T_SkillRef_000_445824c770c9_Old | legacy | Zuordnung offen
 T_SkillRef_000_48ce4e776dd8_V | reserve | Zuordnung offen
 T_SkillRef_000_4b151953fbcb_V | reserve | Zuordnung offen
@@ -320,18 +323,19 @@ T_SkillRef_000_8240614dc8c3_V | reserve | Zuordnung offen
 T_SkillRef_000_8af507a154ca_Old | legacy | Zuordnung offen
 T_SkillRef_000_8cf90635fe3b_Old | legacy | Zuordnung offen
 T_SkillRef_000_8d199dd1290c_Old | legacy | Zuordnung offen
+T_SkillRef_000_90d67e128065_V | reserve | Zuordnung offen
 T_SkillRef_000_9cde5c2a3b0a_V | reserve | Zuordnung offen
 T_SkillRef_000_9fc9ceffae61_V | reserve | Zuordnung offen
 T_SkillRef_000_b294fa902215_Old | legacy | Zuordnung offen
 T_SkillRef_000_b3e5dfd9aeb7_V | unassigned | Zuordnung offen
 T_SkillRef_000_b50bacc0513f_V | unassigned | Zuordnung offen
 T_SkillRef_000_b70a2e60e639_Old | legacy | Zuordnung offen
+T_SkillRef_000_b8090ef588ea_V | reserve | Zuordnung offen
 T_SkillRef_000_c4478f057ca7_V | reserve | Zuordnung offen
 T_SkillRef_000_cb9357d1abeb_V | reserve | Zuordnung offen
 T_SkillRef_000_cd5eff4f14a0_V | unassigned | Zuordnung offen
 T_SkillRef_249_ce203446c157_V | rework | Rudelangriff
 T_SkillRef_054_d78ba1c2891d_V | alternative | Gefrierbrand
-T_SkillRef_000_d9d0539dc9a4_V | unassigned | Zuordnung offen
 T_SkillRef_000_dae5c49d959d_V | reserve | Zuordnung offen
 T_SkillRef_087_dbc3b0ed4691_V | rework | Rotier Schlag
 T_SkillRef_000_e42745a99c7b_V | unassigned | Zuordnung offen

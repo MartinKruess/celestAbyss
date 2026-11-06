@@ -1,0 +1,22 @@
+Gemeinsame Plugin-Freigabe
+=========================
+1. unreal/BuildFrontendApi.ps1 erstellt nach erfolgreichem Build ein Manifest
+   aller Plugin-Quellen, des Kollisionsvertrags und der fertigen Binaries.
+   Quellen müssen vor und nach dem Build identisch sein.
+2. unreal/TestCombatReuse.ps1 und unreal/TestFrontendApi.ps1 prüfen diesen Stand
+   und schreiben getrennte Hash-Nachweise erst nach vollständigem Erfolg.
+3. unreal/InstallFrontendPlugin.ps1 verlangt beide Nachweise für genau denselben
+   Stand. Prozessprüfung, Zielpfadgrenzen, Backup und installierte Hashes werden
+   zentral geprüft. Es wird immer der vollständige Plugin-Quellstand übertragen.
+   Der reservierte Projectile-Kanal 18 wird nur ergänzt, wenn er frei ist;
+   eine fremde Belegung führt vor dem Schreiben zum Abbruch.
+
+InstallCombatReuse und zwölf reine Code-Paketinstaller delegieren an diesen
+Ablauf. Alte Testskripte bleiben für gezielte Diagnose verfügbar, ersetzen aber
+die beiden Freigaben nicht. Asset-/Animationsinstaller bleiben eigenständige
+Werkzeuge: Sie haben zusätzliche fachliche Schritte und werden hier nicht
+pauschal ersetzt. Keine automatische Ausführung historischer Assetimporte.
+
+Nach Änderungen an Eintritt/Replikation bleibt zusätzlich der normale Beitritt
+zum Dedicated mit geladenem Charakter, Werten, vollständigem Katalog und HUD
+erforderlich; die Hash-Nachweise ersetzen diesen Live-Test nicht.

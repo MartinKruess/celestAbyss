@@ -131,7 +131,7 @@ void ACelestGameMode::Pickup(ACelestPlayerController* Controller, ACelestWorldPi
         if(!Copy.AddItem(Item->DefinitionId,Item->Amount)){Controller->ClientInventoryNotice(TEXT("Nicht genug Platz für die gesamte Itemmenge oder Item unbekannt."));return;}
         if(!Item->Claim())return;
         ++Copy.Revision;PS->Progress.Inventory=MoveTemp(Copy);
-        Item->Destroy();PS->StatsChanged.Broadcast();PS->ForceNetUpdate();SaveInventoryChange(Controller);return;
+        Item->Destroy();CompleteInventoryMutation(Controller,false);return;
     }
     if (Item->bExperienceReward)
     {
@@ -154,7 +154,7 @@ void ACelestGameMode::AssignToolbarItem(ACelestPlayerController* Controller, con
     if (!PS->Progress.Inventory.AssignItem(Id,Bar,Index,PS->Progress.ToolbarSettings.bIsLocked))
     { Controller->ClientInventoryNotice(TEXT("Nicht möglich: Leiste gesperrt oder dieser Platz akzeptiert keine Items.")); return; }
     PS->Progress.ToolbarSkills.RemoveAll([=](const auto& B){return B.Bar==Bar && B.Index==Index;});
-    PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
+    CompleteInventoryMutation(Controller,false);
 }
 void ACelestGameMode::CompactInventory(ACelestPlayerController* Controller)
 {
@@ -162,7 +162,7 @@ void ACelestGameMode::CompactInventory(ACelestPlayerController* Controller)
     if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded) return;
     if (!PS->Progress.Inventory.Compact()) return;
     ++PS->Progress.Inventory.Revision;
-    PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
+    CompleteInventoryMutation(Controller,false);
 }
 void ACelestGameMode::SaveInventoryChange(ACelestPlayerController* Controller)
 {
@@ -198,7 +198,7 @@ void ACelestGameMode::EndParticipation(ACelestPlayerController* Controller,bool 
     if (auto* PS=Controller->GetPlayerState<ACelestPlayerState>()) PS->Deactivate();
     if (APawn* Pawn=Controller->GetPawn())
     {
-        for (TActorIterator<ACelestMagicProjectile> It(GetWorld());It;++It) if (It->GetOwner()==Pawn) It->Destroy();
+        // Already launched projectiles expire naturally using their captured combat source.
         Controller->UnPossess(); Pawn->Destroy();
     }
     // The client cannot prolong participation by ignoring this RPC. It has no
@@ -327,12 +327,12 @@ void ACelestGameMode::AssignToolbarSkill(ACelestPlayerController* Controller,int
     if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded) return;
     if (!CelestToolbarSkills::Assign(PS->Progress,PS->Skills,Number,Bar,Index))
     { Controller->ClientInventoryNotice(TEXT("Nicht möglich: Skill nicht gelernt, passiv oder Leiste gesperrt.")); return; }
-    PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
+    CompleteInventoryMutation(Controller,false);
 }
 
 void ACelestGameMode::RemoveToolbarBinding(ACelestPlayerController* Controller,int32 Bar,int32 Index,int32 Number,const FString& InstanceId)
 {
     auto* Record=Connections.Find(Controller); auto* PS=Controller?Controller->GetPlayerState<ACelestPlayerState>():nullptr;
     if (!Record || Record->bLeaving || !PS || !PS->bCharacterLoaded || !CelestToolbarSkills::Remove(PS->Progress,Bar,Index,Number,InstanceId)) return;
-    PS->StatsChanged.Broadcast(); PS->ForceNetUpdate(); SaveInventoryChange(Controller);
+    CompleteInventoryMutation(Controller,false);
 }

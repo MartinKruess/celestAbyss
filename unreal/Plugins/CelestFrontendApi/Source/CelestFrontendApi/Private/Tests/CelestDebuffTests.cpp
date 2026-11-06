@@ -30,11 +30,16 @@ bool FCelestDebuffTest::RunTest(const FString&)
     TSet<FName> BuffClientFields={TEXT("DashStaminaReduction"),TEXT("MinimumIceCooldownSeconds"),TEXT("IceCooldownReduction"),TEXT("bToggle"),TEXT("Mana"),TEXT("CastSeconds"),TEXT("CooldownSeconds"),TEXT("DurationSeconds")};
     for(TFieldIterator<FProperty> It(FCelestMovementBuffRank::StaticStruct());It;++It)
         TestEqual(*FString::Printf(TEXT("Buff rank replication contract: %s"),*It->GetName()),It->HasAnyPropertyFlags(CPF_RepSkip),!BuffClientFields.Contains(It->GetFName()));
-    for(const TCHAR* Name:{TEXT("PassiveStats"),TEXT("SacrificeHealthFractions"),TEXT("SacrificeDamageFractions"),TEXT("PassiveHealthDrainRanks"),TEXT("AttackTriggerRanks"),TEXT("TargetProcRanks"),TEXT("SuccessfulAttackRanks"),TEXT("ReactiveCritRanks"),TEXT("ProtectionRanks")})
+    for(const TCHAR* Name:{TEXT("PassiveStats"),TEXT("SacrificeHealthFractions"),TEXT("SacrificeDamageFractions"),TEXT("PassiveHealthDrainRanks"),TEXT("AttackTriggerRanks"),TEXT("TargetProcRanks"),TEXT("SuccessfulAttackRanks"),TEXT("ReactiveCritRanks"),TEXT("ProtectionRanks"),TEXT("TargetedModifierRanks"),TEXT("CatalogName")})
     {
         const auto* Field=FindFProperty<FProperty>(FCelestSkillSummary::StaticStruct(),Name);
         TestTrue(*FString::Printf(TEXT("Dedicated-only catalogue field: %s"),Name),Field&&Field->HasAnyPropertyFlags(CPF_RepSkip));
     }
+    // Explicit client consumers: identity/tree/tooltip data, input costs and current modifier results.
+    const TSet<FName> SummaryClientFields={TEXT("Number"),TEXT("Name"),TEXT("Type"),TEXT("bMagicalAction"),TEXT("Description"),TEXT("TooltipCategory"),TEXT("TooltipRows"),TEXT("PassiveCooldownReductions"),TEXT("bIceAttack"),TEXT("bElectricAttack"),TEXT("DisplayManaMultiplier"),TEXT("DisplayCooldownReduction"),TEXT("DisplayCastReduction"),TEXT("bCanReceiveLevelBonus"),TEXT("bHasLevelBonus"),TEXT("DashRanks"),TEXT("ProjectileRanks"),TEXT("MovementBuffRanks"),TEXT("HealingRanks"),TEXT("BuffUnavailableReason"),TEXT("MaximumLevel"),TEXT("MinimumCharacterLevel"),TEXT("FirstPointCost"),TEXT("LearnedLevel"),TEXT("bLearnedLevelKnown"),TEXT("RankCosts"),TEXT("bFurtherLevelsDefined"),TEXT("bRaceCore"),TEXT("Requirements"),TEXT("TreeBranch"),TEXT("DefinedLearningRanks"),TEXT("FurtherPrerequisiteLevel"),TEXT("bFractionalPrerequisites"),TEXT("DiscoveryLevel")};
+    for(TFieldIterator<FProperty> It(FCelestSkillSummary::StaticStruct());It;++It)
+        TestEqual(*FString::Printf(TEXT("Summary replication contract: %s"),*It->GetName()),
+            It->HasAnyPropertyFlags(CPF_RepSkip),!SummaryClientFields.Contains(It->GetFName()));
     auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
     auto* SourcePC=W->SpawnActor<ACelestPlayerController>();auto* Source=W->SpawnActor<ACelestPlayerState>();SourcePC->SetPlayerState(Source);Source->bCharacterLoaded=true;Source->Progress.Level=1;
     auto* Monster=W->SpawnActor<ACelestCreature>(FVector(600,0,150),FRotator::ZeroRotator);Monster->InitializeCreature(1,10000,0,0);Monster->PhysicalDefense=1000;Monster->MagicalDefense=1000;

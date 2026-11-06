@@ -1,5 +1,7 @@
 param([string]$EngineRoot = 'E:\Unreal_Engine_5.8\UE_5.8', [string]$StatProfilePath = '')
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'FrontendRelease.ps1')
+$testedBuild=Assert-FrontendBuild
 $repoRoot = Split-Path $PSScriptRoot
 $testOutput = Join-Path $repoRoot 'tmp'
 New-Item -ItemType Directory -Path $testOutput -Force | Out-Null
@@ -31,8 +33,9 @@ try {
     # Unreal's TestExit may return zero even when an automation assertion fails.
     $automationLog = Get-Content -LiteralPath (Join-Path $testOutput 'frontend-api-tests.log')
     if (($automationLog | Select-String 'Test Completed. Result=\{Fail\}').Count -gt 0 -or ($automationLog | Select-String 'Test Completed. Result=\{Success\}').Count -ne 14) { throw 'Native automation results contain a failure or missing test.' }
-    if ($report.calls -ne 22 -or $report.failures.Count -ne 0 -or $report.rosterCount -ne 0 -or -not $report.released -or $report.saveSequence -ne 3) { throw 'Synthetic HTTP contract did not pass all expected requests.' }
-    Write-Output 'Fourteen native tests passed; 22 isolated HTTP requests including live bans, acknowledged logout, save retry and the storage watchdog. No live game or database used.'
+    if ($report.calls -ne 29 -or $report.failures.Count -ne 0 -or $report.rosterCount -ne 0 -or -not $report.released -or $report.saveSequence -ne 3) { throw 'Synthetic HTTP contract did not pass all expected requests.' }
+    Write-FrontendTestProof 'http' $testedBuild
+    Write-Output 'Fourteen native tests passed; 29 isolated HTTP requests including lost/malformed admission recovery, save coalescing/backpressure, permanent rejection, live bans, acknowledged logout, retry and the storage watchdog. No live game or database used.'
 }
 finally {
     $env:CELEST_DEDICATED_API_KEY = $previousDedicatedKey

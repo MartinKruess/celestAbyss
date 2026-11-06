@@ -18,7 +18,7 @@ test('Water Chains has ten damaging levels and derives rounded Mana from base da
 });
 test('Force of Nature halves former maximum stats and Herbalist reaches 280 points',()=>{
  const skill=catalog.find(s=>s.nr===81),r=resolveSkillAtLevel(skill,1);
- assert.equal(skill.maxSkillLv,1);assert.equal(r.int,7);assert.equal(r.wis,2.5);assert.equal(r.vita,2.5);
+ assert.equal(skill.maxSkillLv,1);assert.equal(r.int,5);assert.equal(r.wis??0,0);assert.equal(r.vita,5);
  assert.throws(()=>resolveSkillAtLevel(skill,2),/exceeds/);
  assert.deepEqual(catalog.find(s=>s.nr===46).charClass,['Herbalist','Witcher']);assert.equal(catalog.find(s=>s.nr===46).maxSkillLv,15);
  const points=JSON.parse(fs.readFileSync('data/balancing/class-skill-points.json')).classes.find(c=>c.key==='herbalist');assert.equal(points.sp,280);assert.equal(points.skillCount,32);

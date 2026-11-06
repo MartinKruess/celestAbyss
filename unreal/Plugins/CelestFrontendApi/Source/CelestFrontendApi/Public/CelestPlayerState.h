@@ -109,6 +109,7 @@ public:
     double EffectiveSkillCooldown(double BaseSeconds,int32 Number=0) const;
     FCelestSkillModifiers SkillModifiers(int32 Number) const;
     double EffectiveSkillMana(double BaseMana,int32 Number) const;
+    bool CanAffordSkillMana(double BaseMana,int32 Number) const;
     double EffectiveSkillCast(double BaseSeconds,int32 Number) const;
     void RefreshModifiedSkillNames();
     void TriggerOwnAttackPassives();
@@ -118,7 +119,11 @@ public:
     void OnTargetPassiveHit(uint64 ActionId,class ACelestCreature* Target,AController* Controller,int32 SkillNumber);
     double TargetPassiveSkillMultiplier(int32 SkillNumber) const;
     bool ActivateMovementBuff(int32 Number,int32 Level,double DurationSeconds,bool bApply=true,const FCelestActiveBuff* Restored=nullptr);
+    const FCelestSkillSummary* BuffDefinition(const FCelestActiveBuff& Buff) const;
     void RefreshMovementBuffs();
+    // Duration is already resolved by the caller (including fixed/burst policies).
+    // Notification remains with the enclosing action so payment and effects publish together.
+    void RecordSkillCooldown(int32 Number,double Duration,double Now,double StartsAt=0);
     double SkillCooldownRemaining(int32 Number,double ServerNow) const
     {
         const auto* C=SkillCooldowns.FindByPredicate([=](const auto& V){return V.Number==Number;});

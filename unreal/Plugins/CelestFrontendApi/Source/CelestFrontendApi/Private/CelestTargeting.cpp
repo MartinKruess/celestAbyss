@@ -2,6 +2,7 @@
 #include "CelestPlayerController.h"
 #include "CelestCombatRange.h"
 #include "CelestCharacter.h"
+#include "CelestSpatialTargets.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
 #include "CelestGameMenu.h"
@@ -21,16 +22,16 @@ void ACelestPlayerController::GatherTrainingTargets(TArray<ACelestCreature*>& Ou
     FVector View;FRotator Facing;GetPlayerViewPoint(View,Facing);
     int32 Width=0,Height=0;GetViewportSize(Width,Height);
     struct FCandidate{ACelestCreature* Target;double Center,Distance;};TArray<FCandidate> Found;
-    for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)
+    for(auto* Target:CelestSpatialTargets::Gather(GetWorld(),GetPawn()->GetActorLocation(),CelestTargeting::AcquireRange))
     {
         FVector Surface;
-        if(It->bDead||!CelestCombatRange::FacingSurface(*It,GetPawn()->GetActorLocation(),Surface)
-            ||!CelestCombatRange::VisibleWithin(GetPawn(),*It,CelestTargeting::AcquireRange)
+        if(Target->bDead||!CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)
+            ||!CelestCombatRange::VisibleWithin(GetPawn(),Target,CelestTargeting::AcquireRange)
             ||FVector::DotProduct((Surface-View).GetSafeNormal(),Facing.Vector())<=0)continue;
         FVector2D Screen;if(!ProjectWorldLocationToScreen(Surface,Screen)||!CelestTargeting::InsideViewport(Screen,Width,Height))continue;
         FHitResult Hit;FCollisionQueryParams Query;Query.AddIgnoredActor(GetPawn());
-        if(GetWorld()->LineTraceSingleByChannel(Hit,View,Surface,ECC_Visibility,Query)&&Hit.GetActor()!=*It)continue;
-        Found.Add({*It,CelestTargeting::CenterScore(Screen,Width,Height),FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)});
+        if(GetWorld()->LineTraceSingleByChannel(Hit,View,Surface,ECC_Visibility,Query)&&Hit.GetActor()!=Target)continue;
+        Found.Add({Target,CelestTargeting::CenterScore(Screen,Width,Height),FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)});
     }
     Found.Sort([](const FCandidate& A,const FCandidate& B)
     {
@@ -80,7 +81,7 @@ void ACelestPlayerController::TickAttackApproach()
         const auto* Skill=S->Skills.FindByPredicate([&](const auto& V){return V.Number==ApproachNumber;});
         const double ServerNow=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():Now;
         if(!Binding||!Skill||!Skill->bLearnedLevelKnown||Skill->LearnedLevel<1||!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1)
-            ||S->SkillCooldownRemaining(ApproachNumber,ServerNow)>0||!S->Mana.bReady||S->Mana.Current+1e-9<Skill->ProjectileRanks[Skill->LearnedLevel-1].Mana)
+            ||S->SkillCooldownRemaining(ApproachNumber,ServerNow)>0||!S->CanAffordSkillMana(Skill->ProjectileRanks[Skill->LearnedLevel-1].Mana,ApproachNumber))
         {CancelAttackApproach();return;}
     }
     FVector Surface;if(!CelestCombatRange::FacingSurface(Target,C->GetActorLocation(),Surface)){CancelAttackApproach();return;}

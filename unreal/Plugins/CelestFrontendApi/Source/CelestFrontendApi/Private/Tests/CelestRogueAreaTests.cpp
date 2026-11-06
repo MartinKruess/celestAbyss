@@ -4,7 +4,7 @@
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
-#include "CelestPhysicalSkillDamage.h"
+#include "CelestSkillDamage.h"
 #include "CelestCombatHit.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
@@ -30,8 +30,8 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
   const FVector Center(3000+Count*1800,0,100);C->SetActorLocation(Center);Bind(65);TArray<ACelestCreature*> Targets;
   for(int32 I=0;I<Count;++I){const double Angle=2*PI*I/Count;Targets.Add(Spawn(Center+FVector(FMath::Cos(Angle)*300,FMath::Sin(Angle)*300,0)));}
   if(Count==1)Targets[0]->bBoss=true;
-  const double Mana=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Close(TEXT("Sequence pays mana once at start"),S->Mana.Current,Mana-482);Close(TEXT("Speed one distributes slots over four seconds"),C->AreaSequenceInterval,.8);
-  int32 Guard=0;while(C->CastingSkill==65&&Guard++<10){W->TimeSeconds+=C->AreaSequenceInterval;C->TickAreaHitSequence();}TestTrue(TEXT("Six-slot sequence terminates"),Guard<10);Close(TEXT("No payment for later slots"),S->Mana.Current,Mana-482);TestEqual(TEXT("One cooldown for whole sequence"),S->SkillCooldowns.Num(),1);
+  const double Mana=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Close(TEXT("Sequence pays mana once at start"),S->Mana.Current,Mana-482);Close(TEXT("Speed one distributes slots over four seconds"),C->AreaSequence.Interval,.8);
+  int32 Guard=0;while(C->CastingSkill==65&&Guard++<10){W->TimeSeconds+=C->AreaSequence.Interval;C->TickAreaHitSequence();}TestTrue(TEXT("Six-slot sequence terminates"),Guard<10);Close(TEXT("No payment for later slots"),S->Mana.Current,Mana-482);TestEqual(TEXT("One cooldown for whole sequence"),S->SkillCooldowns.Num(),1);
   TArray<int32> Hits;int32 Total=0;for(auto* T:Targets){const double Loss=1e6-T->Health;const int32 H=FMath::RoundToInt(Loss/Unit);Close(TEXT("Each attempt delivers one full single-hit amount"),Loss,H*Unit);TestTrue(TEXT("No target receives more than three"),H<=3);Hits.Add(H);Total+=H;}Hits.Sort();TestEqual(TEXT("Six TOTAL hits, or three when only one target exists"),Total,Count==0?0:Count==1?3:6);
   if(Count==6)for(int32 H:Hits)TestEqual(TEXT("Six enemies receive one hit each"),H,1);
   if(Count==3)for(int32 H:Hits)TestEqual(TEXT("Three enemies receive two hits each"),H,2);
@@ -41,7 +41,7 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
   if(Count==7)TestEqual(TEXT("Seventh enemy excluded from six total slots"),Hits[0],0);
  }
  C->SetActorLocation({5000,5000,100});Bind(126);auto* Front=Spawn({5300,5000,100});auto* Rear=Spawn({4700,5000,100});auto* Out=Spawn({5500,5000,100});const double Unit126=UnitDamage(126),BeforeMana=S->Mana.Current;const FVector Before=C->GetActorLocation();C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Close(TEXT("Bladestorm hits front once"),1e6-Front->Health,Unit126);Close(TEXT("Bladestorm hits rear once"),1e6-Rear->Health,Unit126);Close(TEXT("Bladestorm radius four excludes outside"),Out->Health,1e6);Close(TEXT("Bladestorm preserves one Mana cost"),S->Mana.Current,BeforeMana-742);TestTrue(TEXT("Bladestorm B has no forward movement"),C->GetActorLocation().Equals(Before));C->CompleteSkillCast();Close(TEXT("No old five-hit followup"),1e6-Front->Health,Unit126);
- C->SetActorLocation({8000,5000,100});auto* TempoTarget=Spawn({8300,5000,100});for(double Speed:{2.,10.,.5}){Bind(65);SetSpeed(Speed);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Close(TEXT("Confirmed attack-speed formula with one/four-second clamp"),C->AreaSequenceInterval,FMath::Clamp(4/Speed,1.,4.)/5);C->CancelSkillCast();}SetSpeed(1);
+ C->SetActorLocation({8000,5000,100});auto* TempoTarget=Spawn({8300,5000,100});for(double Speed:{2.,10.,.5}){Bind(65);SetSpeed(Speed);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();Close(TEXT("Confirmed attack-speed formula with one/four-second clamp"),C->AreaSequence.Interval,FMath::Clamp(4/Speed,1.,4.)/5);C->CancelSkillCast();}SetSpeed(1);
  Bind(65);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();const double AfterFirst=TempoTarget->Health;const double Paid=S->Mana.Current;C->CancelSkillCast();C->TickAreaHitSequence();Close(TEXT("Cancel prevents remaining hits"),TempoTarget->Health,AfterFirst);Close(TEXT("Cancel does not refund paid cost"),S->Mana.Current,Paid);
  Bind(65);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();const double BeforeLife=TempoTarget->Health;S->CombatLifeId++;C->TickAreaHitSequence();Close(TEXT("Life change prevents late slots"),TempoTarget->Health,BeforeLife);TestEqual(TEXT("Life change clears sequence"),C->CastingSkill,0);
  C->SetActorLocation({10000,5000,100});Bind(65);SetSpeed(1);auto* InitiallyAlone=Spawn({10300,5000,100});auto* Entering=Spawn({11000,5000,100});C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();C->TickAreaHitSequence();C->TickAreaHitSequence();Entering->SetActorLocation({10300,5300,100});while(C->CastingSkill==65)C->TickAreaHitSequence();Close(TEXT("Initial enemy stays capped at three"),1e6-InitiallyAlone->Health,3*Unit);Close(TEXT("Newly entered enemy receives remaining slots"),1e6-Entering->Health,3*Unit);

@@ -35,7 +35,7 @@ void ACelestGameMode::UseSkillQuestCube(ACelestPlayerController* Controller,ACel
     {
         if(!PC.IsValid())return;
         PC->ClientInventoryNotice(Error.Code.IsEmpty()
-            ? (Both?TEXT("Level-10- und Level-40-Skillquest abgeschlossen und gespeichert."):TEXT("Level-10-Skillquest abgeschlossen und gespeichert. Zweite Quest ab Level 40."))
+            ? (Both?TEXT("Klassenaufstieg abgeschlossen und gespeichert. Neue Skills erscheinen beim Erreichen ihres erforderlichen Levels."):TEXT("Level-10-Skillquest abgeschlossen und gespeichert. Klassenaufstiegsquest ab Level 40."))
             : TEXT("Questfreigabe aktiv, Speicherung noch nicht bestätigt. Autosave versucht es erneut; Questwürfel kann erneut benutzt werden."));
     });
 }

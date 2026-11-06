@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "CelestMagicFlight.h"
 #include "CelestDebuffs.h"
+#include "CelestCombatSource.h"
 #include "CelestMagicProjectile.generated.h"
 
 USTRUCT()
@@ -43,6 +44,7 @@ protected:
     // Constructor only: all dimensions must be set before components register.
     void ConfigureLargeSkillVisual();
 private:
+    FCelestCombatSource CombatSource;
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestCatalogModifierTest;
     friend class FCelestTargetPassivesTest;

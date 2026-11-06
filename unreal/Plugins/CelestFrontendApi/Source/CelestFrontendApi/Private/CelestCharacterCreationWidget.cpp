@@ -1,4 +1,5 @@
 #include "CelestCharacterCreationWidget.h"
+#include "CelestClassIdentity.h"
 #include "CelestChoiceButton.h"
 #include "Components/Button.h"
 #include "CelestUiStyle.h"
@@ -228,4 +229,4 @@ void UCelestCharacterCreationWidget::Submit()
 }
 void UCelestCharacterCreationWidget::GoBack() { if (bInteractionEnabled) Back.Broadcast(); }
 FString UCelestCharacterCreationWidget::ClassDisplayName(const FString& Key)
-{ const auto* Info = ClassInfo(Key); return Info ? Info->Name : Key; }
+{ return CelestClasses::DisplayName(Key); }

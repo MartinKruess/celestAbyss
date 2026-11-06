@@ -3,10 +3,12 @@
 #include "Dom/JsonObject.h"
 #include "GameFramework/Actor.h"
 #include "CelestSkills.h"
+#include "CelestAreaPlan.h"
 #include "CelestBatchArea.generated.h"
 namespace CelestBatchArea
 {
  CELESTFRONTENDAPI_API bool Validate(const TSharedPtr<FJsonObject>& Plan,int32 Number);
+ CELESTFRONTENDAPI_API bool Contains(const FCelestAreaPlan& Plan,FVector Center,FVector Forward,FVector Position);
  CELESTFRONTENDAPI_API bool Contains(const TSharedPtr<FJsonObject>& Plan,FVector Center,FVector Forward,FVector Position);
 }
 UCLASS()
@@ -25,8 +27,8 @@ public:
  FVector AreaCenter() const { return bPlatform?EffectCenter:GetActorLocation(); }
  double LastRise=0;
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
- void Pulse(const TSharedPtr<FJsonObject>& Phase);
- TSharedPtr<FJsonObject> Plan;
+ void Pulse(const FCelestAreaPhase& Phase);
+ FCelestAreaPlan Execution;
  TWeakObjectPtr<class ACelestCharacter> Caster;
  TWeakObjectPtr<class ACelestCreature> Primary;
  FCelestProjectileRank Rank;

@@ -6,7 +6,7 @@
 #include "CelestCreature.h"
 #include "CelestCombatDamage.h"
 #include "CelestCombatHit.h"
-#include "CelestPhysicalSkillDamage.h"
+#include "CelestSkillDamage.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"

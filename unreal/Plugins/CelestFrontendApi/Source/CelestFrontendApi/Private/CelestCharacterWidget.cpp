@@ -1,4 +1,5 @@
 #include "CelestCharacterWidget.h"
+#include "CelestClassIdentity.h"
 #include "CelestPlayerState.h"
 #include "CelestCloseButton.h"
 #include "Components/HorizontalBox.h"
@@ -198,7 +199,7 @@ void UCelestCharacterWidget::Refresh()
     if (Title && HPText && MPText && HPBar && MPBar)
     {
         const bool Ready = State.IsValid() && State->bCharacterLoaded && State->Stats.Revision > 0 && State->Health.bReady && State->Mana.bReady;
-        Title->SetText(FText::FromString(Ready ? (Detailed() ? FString::Printf(TEXT("%s | %s | Level %d | SP %d"), *State->Character.CharacterName, *State->Character.ClassKey, State->Progress.Level, State->Progress.Skillpoints) :
+        Title->SetText(FText::FromString(Ready ? (Detailed() ? FString::Printf(TEXT("%s | %s | Level %d | SP %d"), *State->Character.CharacterName, *CelestClasses::DisplayName(State->Character.ClassKey,State->Character.bAdvancedClass), State->Progress.Level, State->Progress.Skillpoints) :
             State->Character.CharacterName) : TEXT("Charakterwerte werden geladen …")));
         if(HUDLevel) HUDLevel->SetText(Ready?FText::AsNumber(State->Progress.Level):FText::GetEmpty());
         const FString ClassKey=Ready?State->Character.ClassKey:FString();

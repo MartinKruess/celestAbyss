@@ -8,7 +8,7 @@ bool ACelestPlayerState::ShouldResistStatus(FName Status,double Roll) const
     for(const auto& S:Skills)
     {
         if(S.Type==TEXT("passive")&&S.bLearnedLevelKnown&&S.LearnedLevel>0&&S.ProtectionRanks.IsValidIndex(S.LearnedLevel-1)&&Status==TEXT("curse"))Chance+=S.ProtectionRanks[S.LearnedLevel-1].CurseResistance;
-        if(Status==TEXT("poison"))for(const auto& B:ActiveBuffs)if(B.Number==S.Number&&B.Until>Now&&S.MovementBuffRanks.IsValidIndex(B.Level-1))Chance+=S.MovementBuffRanks[B.Level-1].PoisonResistance;
+        if(Status==TEXT("poison"))for(const auto& B:ActiveBuffs)if(B.Number==S.Number&&B.Until>Now)if(const auto* D=BuffDefinition(B))if(D->MovementBuffRanks.IsValidIndex(B.Level-1))Chance+=D->MovementBuffRanks[B.Level-1].PoisonResistance;
     }
     return Roll<FMath::Clamp(Chance,0.,1.);
 }

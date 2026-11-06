@@ -164,7 +164,7 @@ def select_image(value, number, filename, reason):
 
 def report(value, catalog):
     index = {s['nr']: s for s in read(IMAGES / 'skill-image-index.json')['skills']}
-    labels = {'installed':'Installierte Bilder', 'pending':'Importe offen', 'open':'Offene Skills ohne Bilder'}
+    labels = {'installed':'Installierte Bilder', 'pending':'Importe offen', 'open':'Zuordnung offen'}
     rows, counts = [], Counter()
     names = {'passive':'Passive', 'selfBuff':'Selbstbuffs', 'buff':'Buffs', 'skill':'Aktive', 'movement':'Aktive'}
     for s in catalog:
@@ -188,7 +188,16 @@ def report(value, catalog):
             if key not in seen:
                 unique.append((label,raw)); seen.add(key)
         previews=unique
+        description = ' '.join(s.get('description_de', '').split())
+        # Keep the catalog wording; omit repetitive introductory text from the preview.
+        brief = description.removeprefix('Dauerhafter Attributanteil: ')
+        brief = brief.replace('Dieser Anteil gilt ständig, unabhängig von zusätzlichen Auslöseeffekten. ', '')
+        sentences = re.split(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ])', brief)
+        brief = ' '.join(sentences[:3])
+        if len(brief) > 480:
+            brief = brief[:477].rsplit(' ', 1)[0] + '…'
         rows.append(dict(number=nr, name=s['skillName_de'], category=names[s['type']], assigned=bool(s.get('charClass')),
+                         description=description, shortDescription=brief,
                          status=status, statusLabel=labels[status], evidence=current['availabilityReview'], previews=previews, selectionNote=record.get('selectionNote','')))
     write(IMAGES / 'status.json', dict(generatedFrom='SkillImages/registry.json', counts=dict(counts), skills=rows))
     lines=['VERBINDLICHER SKILLBILD-STATUS', '', 'Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.',
@@ -197,8 +206,12 @@ def report(value, catalog):
     lines += [f'{s["number"]:03d} | {s["name"]} | {s["category"]} | {s["statusLabel"]} | '+('zugeordnet' if s['assigned'] else 'keine Klassenzuordnung') for s in rows]
     (IMAGES / 'Listen/status-aller-skills.txt').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     e=html.escape
+    # The image work page excludes unused reserve skills without an image.
+    # Keep the full catalog and authoritative inventory reports above unchanged.
+    visible_rows = [s for s in rows if s['assigned'] or s['status'] != 'open']
+    visible_counts = Counter(s['status'] for s in visible_rows)
     preview_paths=set()
-    for s in rows:
+    for s in visible_rows:
         for _,raw in s['previews']:
             p=Path(raw); preview_paths.add(str(p if p.is_absolute() else ROOT/p))
     runtime=Path(os.environ.get('CELEST_IMAGE_PYTHON',str(Path(os.environ.get('USERPROFILE',str(Path.home())))/'.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')))
@@ -206,7 +219,7 @@ def report(value, catalog):
                                     input=json.dumps(sorted(preview_paths)),text=True,encoding='utf-8',capture_output=True,check=True)
     thumbnails=json.loads(thumbnail_result.stdout)
     cards=[]
-    for s in rows:
+    for s in visible_rows:
         pictures=[]; references=[]; candidate_count=0; variant_count=0
         for label,raw in s['previews']:
             p=Path(raw); p=p if p.is_absolute() else ROOT/p
@@ -217,10 +230,19 @@ def report(value, catalog):
                 if label.startswith('Kandidat'):candidate_count+=1
                 else:variant_count+=1
         details=(f'<details><summary>{variant_count} Varianten/Vorlagen · {candidate_count} ungeklärte Kandidaten</summary><p>Kandidaten sind keine bestätigten Bildzuordnungen zu diesem Skill.</p><div class="pictures">'+''.join(references)+'</div></details>') if references else ''
+        effect = ''
+        if s['status'] != 'installed' and s['description']:
+            effect = '<p class="effect"><strong>Wirkung:</strong> '+e(s['shortDescription'])+'</p>'
+            if s['shortDescription'] != s['description']:
+                effect += '<details><summary>Vollständige Skillbeschreibung</summary><p>'+e(s['description'])+'</p></details>'
         cards.append(f'<article data-selected="{str(bool(s["previews"] and s["previews"][0][0]=="Ausgewählt")).lower()}" data-category="{e(s["category"])}" data-status="{s["status"]}" data-search="{e(str(s["number"])+" "+s["name"].lower())}"><h2>{s["number"]:03d} · {e(s["name"])}</h2><p>{e(s["category"])} · {e(s["statusLabel"])}</p><p>{"Klasse zugeordnet" if s["assigned"] else "Keine Klassenzuordnung"}</p><p>{"1 fest zugeordnetes Bild" if pictures else "Kein fest zugeordnetes Bild"}</p><div class="pictures">'+''.join(pictures)+'</div>'+('<p>'+e(s['selectionNote'])+'</p>' if s['selectionNote'] else '')+details+('<p>Bild vorhanden laut Nutzer; konkrete Datei noch abgleichen.</p>' if s['evidence']=='existing-confirmed-by-user' and not pictures else '')+'</article>')
-    summary=' · '.join(f'{labels[k]}: {counts[k]}' for k in labels)
+        cards[-1] = cards[-1].replace('<div class="pictures">', effect+'<div class="pictures">', 1)
+    summary=' · '.join(f'{labels[k]}: {visible_counts[k]}' for k in labels)
     document='''<!doctype html><html lang="de"><meta charset="utf-8"><title>Skillbilder – verbindlicher Status</title><style>body{background:#171b24;color:#eee;font:16px system-ui;margin:28px}header{position:sticky;top:0;background:#171b24;padding:12px 0}input,select{padding:10px;margin:4px;background:#293142;color:white;border:1px solid #64748b}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}article{padding:18px;background:#242c3a;border-radius:8px}h2{font-size:20px}.pictures{display:flex;flex-wrap:wrap;gap:10px}figure{margin:0;width:145px}img{width:145px;height:145px;object-fit:contain}figcaption{font-size:12px;color:#cbd5e1}[hidden]{display:none}</style><header><h1>Skillbilder</h1><p>Installierte Bilder sind in Unreal zugeordnet. Importe offen: Bild ausgewählt, Übernahme in Unreal steht aus. Offene Skills ohne Bilder: noch kein Bild ausgewählt.</p><p>SUMMARY</p><input id="search" placeholder="Skillname oder Nummer"><select id="category"><option value="">Alle Kategorien</option><option>Aktive</option><option>Buffs</option><option>Selbstbuffs</option><option>Passive</option></select><select id="status"><option value="">Alle Zustände</option>OPTIONS</select><span id="count"></span></header><main>CARDS</main><script>const search=document.getElementById('search'),category=document.getElementById('category'),statusFilter=document.getElementById('status');function filter(){let n=0;document.querySelectorAll('article').forEach(a=>{a.hidden=!(a.dataset.search.includes(search.value.toLowerCase())&&(!category.value||a.dataset.category===category.value)&&(!statusFilter.value||a.dataset.status===statusFilter.value));if(!a.hidden)n++});document.getElementById('count').textContent=n+' Skills'}document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',filter));filter()</script></html>'''
     document=document.replace('SUMMARY',e(summary)).replace('OPTIONS',''.join(f'<option value="{k}">{e(v)}</option>' for k,v in labels.items())).replace('CARDS',''.join(cards))
+    document=document.replace('Offene Skills ohne Bilder: noch kein Bild ausgewählt.', 'Zuordnung offen: noch keine feste Auswahl. Vorhandene Quellen, Kandidaten und ältere Bilder darunter prüfen; dies bedeutet nicht automatisch, dass ein neues Bild erstellt werden muss.')
+    if len(visible_rows) != len(rows):
+        document=document.replace('<input id="search"', f'<p>{len(rows)-len(visible_rows)} Reserve-Skills ohne Klassenzuordnung und ohne ausgewähltes Bild sind hier ausgeblendet.</p><input id="search"')
     (IMAGES/'status.html').write_text(document,encoding='utf-8')
     print(json.dumps(dict(counts),ensure_ascii=False))
 

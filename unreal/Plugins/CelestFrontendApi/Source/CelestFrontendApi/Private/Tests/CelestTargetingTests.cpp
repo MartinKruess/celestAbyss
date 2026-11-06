@@ -83,6 +83,22 @@ bool FCelestTargetingTest::RunTest(const FString&)
     PC->QueueAttackApproach(T,200,1,0,11);T->bDead=true;PC->TickAttackApproach();
     TestEqual(TEXT("A dead target cancels approach"),PC->ApproachRange,0.);
     TestEqual(TEXT("Target loss spends no extra mana"),S->Mana.Current,95.);
+    // Input, approach and authoritative release must agree on passive-adjusted costs.
+    T->bDead=false;T->SetActorLocation({1000,0,100});C->SetActorLocation({0,0,100});
+    S->SkillCooldowns.Reset();S->Skills[0].ProjectileRanks[0].Mana=159;
+    S->Mana=CelestStats::ClampVital(155,1000);
+    FCelestSkillSummary Passive;Passive.Number=254;Passive.Type=TEXT("passive");Passive.LearnedLevel=1;Passive.bLearnedLevelKnown=true;
+    FCelestTargetedModifierRank PassiveRank;FCelestTargetedModifier Discount;Discount.Kind=TEXT("manaFraction");Discount.SkillNumber=0;Discount.Value=.03;PassiveRank.Effects.Add(Discount);Passive.TargetedModifierRanks.Add(PassiveRank);S->Skills.Add(Passive);
+    PC->SetTrainingTarget(T);PC->RequestActivateSkill(1,0);
+    TestEqual(TEXT("155 mana permits toolbar request for discounted 159 base cost"),PC->ApproachRange,200.);
+    PC->TickAttackApproach();TestEqual(TEXT("Approach preserves affordable discounted skill"),PC->ApproachRange,200.);
+    C->SetActorLocation({800,0,100});PC->ApproachSettled=W->GetTimeSeconds()-SettleSeconds-1;PC->TickAttackApproach();
+    TestEqual(TEXT("Discounted request reaches authoritative cast"),C->CastingSkill,11);
+    C->CompleteSkillCast();TestTrue(TEXT("Release charges 154.23 exactly once"),FMath::IsNearlyEqual(S->Mana.Current,.77,1e-6));
+    S->RefreshModifiedSkillNames();S->Skills[0].TargetedModifierRanks.Reset();S->Skills.Pop();S->SetRole(ROLE_SimulatedProxy);
+    S->Mana.Current=155;TestTrue(TEXT("Client display modifier alone supports affordability"),S->CanAffordSkillMana(159,11));
+    S->Mana.Current=154;TestFalse(TEXT("Client still rejects insufficient effective mana"),S->CanAffordSkillMana(159,11));
+    S->SetRole(ROLE_Authority);
     W->DestroyWorld(false);return true;
 }
 #endif

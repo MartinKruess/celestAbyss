@@ -21,7 +21,7 @@ test('resolving current learned ranks preserves the source catalog and produces 
 });
 test('changing only maximum level extends Recovery and Earth Pillar including derived Mana',()=>{
  const recovery=resolveSkillAtLevel({...get(124),maxSkillLv:30},30);
- assert.equal(recovery.health,1200);assert.equal(recovery.mana,1680);assert.equal(recovery.cd,12);assert.equal(recovery.dur,4);
+ assert.equal(recovery.health,1200);assert.equal(recovery.mana,2100);assert.equal(recovery.cd,12);assert.equal(recovery.dur,15);
  const pillar=resolveSkillAtLevel({...get(258),maxSkillLv:15},15);
  assert.equal(pillar.patk,1757);assert.equal(pillar.mana,508);assert.equal(pillar.cd,24);
  const edited=structuredClone(get(258));edited.levelProgression.rules.find(e=>e.path.join('.')==='statScaling.patk').rule.perLevel=200;
@@ -45,7 +45,7 @@ test('Forgotten Spell grants one active or passive level with six explicit attri
  assert.throws(()=>resolveCharacterSkillLevels({catalog,classKey:'druid',learnedSkills:[{skillId:get(258)._id,level:1}]}),/not allowed/);
 });
 test('special progression never invents table values and cooldowns have an explicit lower bound',()=>{
- assert.throws(()=>resolveSkillAtLevel({...get(36),maxSkillLv:11},11),UndefinedProgressionError);
+ assert.throws(()=>evaluateProgression({kind:'legacyTable',values:[1,2],beyond:'requiresDefinition'},3),UndefinedProgressionError);
  assert.throws(()=>resolveSkillAtLevel({...get(88),maxSkillLv:6},6),UndefinedProgressionError);
  assert.equal(resolveSkillAtLevel({...get(258),maxSkillLv:100},100).cd,.1);
  assert.equal(evaluateProgression({kind:'exponential',base:10,factor:1.25},3),15.625);

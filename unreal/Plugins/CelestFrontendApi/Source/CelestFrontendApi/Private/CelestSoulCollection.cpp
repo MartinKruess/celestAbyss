@@ -26,33 +26,31 @@ void ACelestCharacter::StartSoulCast(const FCelestSkillSummary& Skill,const FCel
         if(bSoulMarkPending||S->SkillCooldownRemaining(185,Now)>0||!S->CanPayAttackSkill(Rank.Mana))return;
     }
     else if(SoulMarkedTarget!=Target||SoulLifeId!=S->CombatLifeId||Now>=SoulMarkUntil||SoulApplications>=25||Now+1e-6<SoulNextRelease)return;
-    CancelHealingAura();CastingSkill=Skill.Number;CastingRank=Rank;SkillTarget=Target;bWantsToRun=false;
+    CancelHealingAura();CastingSkill=Skill.Number;CastAction.AttackRank=Rank;CastAction.Target=Target;bWantsToRun=false;
     // Immediate release followed by one inclusive recovery period, never cast + cooldown.
     bSoulWeaponPose=true;BeginSkillAction(Skill.Number==186?.25:0.);
-    MulticastSoulFacing(Target->GetActorLocation());
     CompleteSoulCast();
 }
 void ACelestCharacter::CompleteSoulCast()
 {
-    auto* S=GetPlayerState<ACelestPlayerState>();auto* T=SkillTarget.Get();const int32 Number=CastingSkill;
+    auto* S=GetPlayerState<ACelestPlayerState>();auto* T=CastAction.Target.Get();const int32 Number=CastingSkill;
     const double Now=GetWorld()->GetTimeSeconds();
     const auto* Skill=S?S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}):nullptr;
     if(!HasAuthority()||!S||!Skill||Skill->LearnedLevel<1||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||!S->CanUseSkill(*Skill)
-        ||!ValidateSkillTarget(T,CastingRank.RangeCentimeters)||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())
+        ||!ValidateSkillTarget(T,CastAction.AttackRank.RangeCentimeters)||GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling())
     {CancelSkillCast();return;}
     if(Number==186&&(SoulMarkedTarget!=T||SoulLifeId!=S->CombatLifeId||Now>=SoulMarkUntil||Now<SoulNextRelease-1e-6||SoulApplications>=25))
     {CancelSkillCast();return;}
-    if(Number==185&&(bSoulMarkPending||S->SkillCooldownRemaining(185,Now)>0||!S->CanPayAttackSkill(CastingRank.Mana))){CancelSkillCast();return;}
-    const double Damage=Number==185?0.:(S->CombatStat(TEXT("physicalAttack"))+CastingRank.BaseDamage+S->BuffSkillDamageBonus(186,true)+S->SkillModifiers(186).FlatPhysical)*S->SkillModifiers(186).PhysicalMultiplier;
+    if(Number==185&&(bSoulMarkPending||S->SkillCooldownRemaining(185,Now)>0||!S->CanPayAttackSkill(CastAction.AttackRank.Mana))){CancelSkillCast();return;}
+    const double Damage=Number==185?0.:(S->CombatStat(TEXT("physicalAttack"))+CastAction.AttackRank.BaseDamage+S->BuffSkillDamageBonus(186,true)+S->SkillModifiers(186).FlatPhysical)*S->SkillModifiers(186).PhysicalMultiplier;
     if(!FMath::IsFinite(Damage)||Damage<0){CancelSkillCast();return;}
     MulticastSoulFacing(T->GetActorLocation());
     auto* A=SpawnArrow(T,Damage);if(!A){CancelSkillCast();return;}
     if(Number==185)
     {
-        if(!S->PayAttackSkill(CastingRank.Mana)){A->Destroy();CancelSkillCast();return;}
+        if(!S->PayAttackSkill(CastAction.AttackRank.Mana)){A->Destroy();CancelSkillCast();return;}
         ResetSoulCollection();bSoulMarkPending=true;SoulLifeId=S->CombatLifeId;
-        FCelestSkillCooldown C;C.Number=185;C.Duration=S->EffectiveSkillCooldown(CastingRank.CooldownSeconds,185);C.Until=Now+C.Duration;
-        S->SkillCooldowns.RemoveAll([Now](const auto& V){return V.Number==185||V.Until<=Now;});S->SkillCooldowns.Add(C);S->StatsChanged.Broadcast();S->ForceNetUpdate();
+        S->RecordSkillCooldown(185,S->EffectiveSkillCooldown(CastAction.AttackRank.CooldownSeconds,185),Now);S->StatsChanged.Broadcast();S->ForceNetUpdate();
         // A miss or collision still consumes the paid shot, but never opens collection.
         const uint32 Session=SoulSession;FTimerHandle Timeout;
         GetWorldTimerManager().SetTimer(Timeout,FTimerDelegate::CreateWeakLambda(this,[this,Session](){if(SoulSession==Session)bSoulMarkPending=false;}),3.,false);
@@ -62,13 +60,12 @@ void ACelestCharacter::CompleteSoulCast()
         ++SoulApplications;
         // Every released shot receives the full fixed cooldown, including held fire.
         SoulNextRelease=Now+.25;
-        FCelestSkillCooldown C;C.Number=186;C.Duration=.25;C.Until=SoulNextRelease;
-        S->SkillCooldowns.RemoveAll([Now](const auto& V){return V.Number==186||V.Until<=Now;});S->SkillCooldowns.Add(C);S->ForceNetUpdate();
+        S->RecordSkillCooldown(186,.25,Now);S->ForceNetUpdate();
     }
-    A->SourceSkillNumber=Number;A->SoulSession=SoulSession;A->bSoulArrow=true;A->bVanishOnHit=true;A->HitEffects=CastingRank.HitEffects;
+    A->SourceSkillNumber=Number;A->SoulSession=SoulSession;A->bSoulArrow=true;A->bVanishOnHit=true;A->HitEffects=CastAction.AttackRank.HitEffects;
     if(Number==186){A->PassiveSource=S;A->PassiveActionId=S->BeginTargetPassiveAction(186);S->TriggerOwnAttackPassives();}
     A->OnRep_SoulArrow();A->ForceNetUpdate();
-    CastingSkill=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);ForceNetUpdate();
+    FinishSkillAction();ForceNetUpdate();
     if(Number==186&&bSoulCollectorHeld&&SoulApplications<25&&SoulNextRelease<SoulMarkUntil)
     {
         GetWorldTimerManager().SetTimer(SoulRepeatTimer,FTimerDelegate::CreateWeakLambda(this,[this]()

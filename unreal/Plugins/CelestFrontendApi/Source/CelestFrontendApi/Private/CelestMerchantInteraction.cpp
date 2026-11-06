@@ -1,3 +1,4 @@
+#include "CelestInteraction.h"
 #include "CelestMerchant.h"
 #include "CelestMerchantWidget.h"
 #include "CelestGameMode.h"
@@ -10,18 +11,7 @@ void ACelestPlayerController::ServerOpenMerchant_Implementation(ACelestMerchant*
 void ACelestPlayerController::ServerSellItem_Implementation(const FString& Id,int32 Amount,int32 Revision)
 {if(Id.Len()==32)if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->SellItem(this,Id,Amount,Revision);}
 ACelestMerchant* ACelestPlayerController::FindNearbyMerchant() const
-{
-    if(!bEnteredGame||!GetPawn())return nullptr;
-    ACelestMerchant* Best=nullptr;double Distance=220.*220.;
-    for(TActorIterator<ACelestMerchant> It(GetWorld());It;++It)
-    {
-        const double D=FVector::DistSquared(GetPawn()->GetActorLocation(),It->GetActorLocation());if(D>Distance)continue;
-        FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(GetPawn());
-        if(GetWorld()->LineTraceSingleByChannel(Hit,GetPawn()->GetActorLocation(),It->GetActorLocation(),ECC_Visibility,Q)&&Hit.GetActor()!=*It)continue;
-        Best=*It;Distance=D;
-    }
-    return Best;
-}
+{return bEnteredGame?CelestInteraction::Nearest<ACelestMerchant>(GetPawn()):nullptr;}
 bool ACelestPlayerController::IsMerchantOpen() const{return MerchantWindow&&MerchantWindow->IsInViewport();}
 bool ACelestPlayerController::IsMerchantNearby() const
 {return ActiveMerchant.IsValid()&&GetPawn()&&FVector::DistSquared(GetPawn()->GetActorLocation(),ActiveMerchant->GetActorLocation())<=FMath::Square(250.);}
@@ -42,11 +32,8 @@ void ACelestGameMode::OpenMerchant(ACelestPlayerController* PC,ACelestMerchant* 
 }
 bool ACelestGameMode::CanUseMerchant(ACelestPlayerController* PC) const
 {
-    const auto* Record=Connections.Find(PC);const auto* Entry=OpenMerchants.Find(PC);const auto* S=IsValid(PC)?PC->GetPlayerState<ACelestPlayerState>():nullptr;
-    if(!Record||Record->bLeaving||!S||!S->bCharacterLoaded||S->Health.Current<=0||!PC->GetPawn()||!Entry||!Entry->IsValid())return false;
-    const auto* Merchant=Entry->Get();if(FVector::DistSquared(PC->GetPawn()->GetActorLocation(),Merchant->GetActorLocation())>FMath::Square(220.))return false;
-    FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(PC->GetPawn());
-    return !GetWorld()->LineTraceSingleByChannel(Hit,PC->GetPawn()->GetActorLocation(),Merchant->GetActorLocation(),ECC_Visibility,Q)||Hit.GetActor()==Merchant;
+    const auto* Entry=OpenMerchants.Find(PC);
+    return InteractionPlayer(PC)&&Entry&&Entry->IsValid()&&CelestInteraction::Reachable(PC->GetPawn(),Entry->Get());
 }
 void ACelestGameMode::SellItem(ACelestPlayerController* PC,const FString& Id,int32 Amount,int32 Revision)
 {
@@ -54,6 +41,6 @@ void ACelestGameMode::SellItem(ACelestPlayerController* PC,const FString& Id,int
     auto* S=PC->GetPlayerState<ACelestPlayerState>();auto& Bag=S->Progress.Inventory;
     if(Revision!=Bag.Revision)return;
     if(!Bag.Sell(Id,Amount)){PC->ClientInventoryNotice(TEXT("Dieser Gegenstand oder diese Menge kann nicht verkauft werden."));return;}
-    ++Bag.Revision;S->StatsChanged.Broadcast();S->ForceNetUpdate();SaveInventoryChange(PC);
+    CompleteInventoryMutation(PC);
     PC->ClientInventoryNotice(TEXT("Gegenstand verkauft. Gold wurde gutgeschrieben."));
 }

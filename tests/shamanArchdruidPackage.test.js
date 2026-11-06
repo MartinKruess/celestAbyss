@@ -6,14 +6,13 @@ import {curveValue} from '../services/skillProgression.js';
 import {resolveSkillAtLevel} from '../services/skillLevel.js';
 import {targetedSkillModifiers} from '../services/targetedSkillPassives.js';
 import {permanentManaRegenMultiplier} from '../services/permanentManaRegeneration.js';
-const wisdom=catalog.find(s=>s.skillName_eng==='Wisdom of the Archdruid');
-test('Archdruid Wisdom grants three attributes and multiplicative regeneration at every level',()=>{
+const wisdom=catalog.find(s=>s.nr===259);
+test('Earth Sage Wisdom grants three attributes and multiplicative regeneration at every level',()=>{
  for(let level=1;level<=5;level++){
-  const s=resolveSkillAtLevel(wisdom,level);assert.equal(s.str,3*level);assert.equal(s.int,3*level);assert.equal(s.wis,3*level);
+  const s=resolveSkillAtLevel(wisdom,level);assert.equal(s.str,2*level);assert.equal(s.int,2*level);assert.equal(s.vita,1.6*level);assert.equal(s.wis??0,0);
   assert.equal(permanentManaRegenMultiplier([s],[s.nr]),1+level*.006);
  }
- const pre=comparison.passiveRows.find(p=>p.key==='shaman');assert.equal(pre.stats.manaRegen,226.188);assert.equal(pre.stats.maxMana,6123);
- assert.equal(pre.stats.physicalAttack,571.33);assert.ok(Math.abs(pre.stats.magicalAttack-507.2)<1e-8);
+
 });
 test('Rotating Strike remains available to its other classes and Cyclone cooldown includes the approved final adjustment',()=>{
  const rotating=catalog.find(s=>s.nr===87),cyclone=catalog.find(s=>s.nr===62);

@@ -82,6 +82,7 @@ void UCelestDedicatedApiSubsystem::EndSession(const FGuid& Handle, const FCelest
 
 void UCelestDedicatedApiSubsystem::RetryDepartures()
 {
+    RetryAdmissionAborts();
     TArray<FGuid> Handles; Departures.GetKeys(Handles);
     for (const auto& Handle:Handles)
     {
@@ -143,7 +144,7 @@ void UCelestDedicatedApiSubsystem::DiscardForRollback()
     UE_LOG(LogTemp,Error,TEXT("[CelestStorage] Controlled shutdown with rollback: %d final saves and %d unconfirmed requests. Last committed database state will be loaded."),Departures.Num(),Requests.Num());
     bAbandoned=true; bRuntimeReady=false;
     for (auto& Request:Requests) { Request->OnProcessRequestComplete().Unbind(); Request->CancelRequest(); Request->SetContentAsString(TEXT("")); Request->SetHeader(TEXT("Authorization"),TEXT("")); }
-    Requests.Reset(); Departures.Reset(); Leases.Reset();
+    Requests.Reset(); Departures.Reset(); AdmissionAborts.Reset(); Leases.Reset();
 }
 
 void UCelestDedicatedApiSubsystem::CheckSessions(FChecked Done)
@@ -222,16 +223,48 @@ void UCelestDedicatedApiSubsystem::Admit(const FString& Ticket, FAdmit Done)
 {
     auto Object = MakeShared<FJsonObject>(); Object->SetStringField(TEXT("ticket"), Ticket);
     FString Json; FJsonSerializer::Serialize(Object, TJsonWriterFactory<>::Create(&Json));
-    Request(TEXT("POST"), TEXT("/dedicated/admit"), Json, [this, Done = MoveTemp(Done)](const FString& Reply, const FCelestFrontendError& Error)
+    Request(TEXT("POST"), TEXT("/dedicated/admit"), Json, [this, Ticket, Done = MoveTemp(Done)](const FString& Reply, const FCelestFrontendError& Error)
     {
         FCelestAdmission Admission;
-        if (!Error.Code.IsEmpty()) { Done(FGuid(), Admission, Error); return; }
-        if (!CelestPlayProtocol::ParseAdmission(Reply, Admission)) { Done(FGuid(), Admission, CelestFrontendProtocol::Error(TEXT("INVALID_RESPONSE"))); return; }
+        if (!Error.Code.IsEmpty())
+        {
+            if (Error.HttpStatus>=500 || Error.Code==TEXT("NETWORK_ERROR")) AbortAdmission(Ticket);
+            Done(FGuid(), Admission, Error); return;
+        }
+        if (!CelestPlayProtocol::ParseAdmission(Reply, Admission))
+        { AbortAdmission(Ticket); Done(FGuid(), Admission, CelestFrontendProtocol::Error(TEXT("INVALID_RESPONSE"))); return; }
         const FGuid Handle = FGuid::NewGuid();
         FCelestServerLease Lease; Lease.CharacterId = Admission.Character.CharacterId; Lease.Secret = Admission.PlaySessionId;
         Leases.Add(Handle, MoveTemp(Lease));
         Done(Handle, Admission, FCelestFrontendError());
     });
+}
+void UCelestDedicatedApiSubsystem::AbortAdmission(const FString& Ticket)
+{
+    AdmissionAborts.FindOrAdd(Ticket)=false;
+    if (!RetryTicker.IsValid()) RetryTicker=FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this,[this](float)
+    { RetryDepartures(); return true; }),2.f);
+    RetryAdmissionAborts();
+}
+void UCelestDedicatedApiSubsystem::RetryAdmissionAborts()
+{
+    TArray<FString> Tickets; AdmissionAborts.GetKeys(Tickets);
+    for (const auto& Ticket:Tickets)
+    {
+        auto* Busy=AdmissionAborts.Find(Ticket); if (!Busy || *Busy) continue;
+        *Busy=true;
+        auto Body=MakeShared<FJsonObject>();Body->SetStringField(TEXT("ticket"),Ticket);
+        FString Json;FJsonSerializer::Serialize(Body,TJsonWriterFactory<>::Create(&Json));
+        Request(TEXT("POST"),TEXT("/dedicated/admit/abort"),Json,[this,Ticket](const FString& Reply,const FCelestFrontendError& Error)
+        {
+            TSharedPtr<FJsonObject> Body;bool Cancelled=false;
+            const bool Confirmed=Error.Code.IsEmpty() && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Reply),Body)
+                && Body && Body->TryGetBoolField(TEXT("cancelled"),Cancelled) && Cancelled;
+            // A fenced predecessor was already released by the supervisor transaction.
+            if (Confirmed || Error.Code==TEXT("SERVER_INSTANCE_CHANGED")) AdmissionAborts.Remove(Ticket);
+            else if (auto* Busy=AdmissionAborts.Find(Ticket)) *Busy=false;
+        });
+    }
 }
 void UCelestDedicatedApiSubsystem::SendPending(const FGuid& Handle, FSaved Done)
 {
@@ -243,42 +276,76 @@ void UCelestDedicatedApiSubsystem::SendPending(const FGuid& Handle, FSaved Done)
     {
         auto* Current = Leases.Find(Handle); if (!Current) return;
         Current->bBusy = false;
-        auto Waiters = MoveTemp(Current->Waiters);
         FCelestFrontendError Failure = Error;
         if (Failure.Code.IsEmpty() && !CelestPlayProtocol::ParseSave(Reply, Current->Sequence + 1, Current->bPendingRelease)) Failure = CelestFrontendProtocol::Error(TEXT("INVALID_RESPONSE"));
         RecordWrite(Handle,Failure);
+        if (!Failure.Code.IsEmpty() && Failure.HttpStatus>=400 && Failure.HttpStatus<500)
+            Current->PermanentFailure=Failure;
         if (Failure.Code.IsEmpty())
         {
             Current->Sequence++; Current->PendingBody.Reset();
             if (Current->bPendingRelease) Leases.Remove(Handle);
         }
         Done(Failure);
-        for (auto& Waiting : Waiters) Waiting();
     });
 }
 void UCelestDedicatedApiSubsystem::Save(const FGuid& Handle, const FCelestPlayState& State, bool bRelease, FSaved Done)
 {
     auto* Lease = Leases.Find(Handle);
     if (!Lease) { Done(CelestFrontendProtocol::Error(TEXT("INVALID_PLAY_SESSION"))); return; }
-    if (Lease->bBusy)
+    if (!Lease->PermanentFailure.Code.IsEmpty()) { Done(Lease->PermanentFailure); return; }
+    if ((Lease->bQueuedRelease || Lease->bPendingRelease) && !bRelease)
+    { Done(CelestFrontendProtocol::Error(TEXT("PLAY_SESSION_ENDING"))); return; }
+    // Bounded callback storage as well as bounded snapshots. Reject before
+    // changing the queued state so rejected operations never receive success.
+    if (Lease->QueuedCallbacks.Num()>=64)
+    { Done(CelestFrontendProtocol::Error(TEXT("SAVE_BACKPRESSURE"))); return; }
+    Lease->QueuedState=State;
+    Lease->bQueuedRelease=bRelease;
+    Lease->QueuedCallbacks.Add(MoveTemp(Done));
+    PumpSave(Handle);
+}
+
+void UCelestDedicatedApiSubsystem::PumpSave(const FGuid& Handle)
+{
+    auto* Lease=Leases.Find(Handle);
+    if (!Lease || Lease->bBusy || !Lease->QueuedState.IsSet()) return;
+    TArray<FSaved> Callbacks;
+    // An unacknowledged request must be replayed byte-for-byte before the newest
+    // state is sent. Its acknowledgement alone does not confirm the successor.
+    if (Lease->PendingBody.IsEmpty())
     {
-        TWeakObjectPtr<UCelestDedicatedApiSubsystem> Weak(this);
-        Lease->Waiters.Add([Weak, Handle, State, bRelease, Done = MoveTemp(Done)]() mutable
-        { if (Weak.IsValid()) Weak->Save(Handle, State, bRelease, MoveTemp(Done)); });
-        return;
-    }
-    if (!Lease->PendingBody.IsEmpty())
-    {
-        const bool bWasFinal = Lease->bPendingRelease;
-        SendPending(Handle, [this, Handle, State, bRelease, bWasFinal, Done = MoveTemp(Done)](const FCelestFrontendError& Error) mutable
+        const bool Valid=CelestPlayProtocol::SaveBody(Lease->Secret,Lease->Sequence+1,
+            FGuid::NewGuid().ToString(EGuidFormats::DigitsWithHyphens),Lease->bQueuedRelease,
+            Lease->QueuedState.GetValue(),Lease->PendingBody);
+        Callbacks=MoveTemp(Lease->QueuedCallbacks);
+        Lease->QueuedState.Reset();
+        if (!Valid)
         {
-            if (!Error.Code.IsEmpty() || bWasFinal) { Done(Error); return; }
-            Save(Handle, State, bRelease, MoveTemp(Done));
-        });
-        return;
+            const auto Error=CelestFrontendProtocol::Error(TEXT("INVALID_SAVE_STATE"));
+            Lease->PermanentFailure=Error;RecordWrite(Handle,Error);
+            for(auto& Callback:Callbacks) Callback(Error);
+            return;
+        }
+        Lease->bPendingRelease=Lease->bQueuedRelease;
+        Lease->bQueuedRelease=false;
     }
-    if (!CelestPlayProtocol::SaveBody(Lease->Secret, Lease->Sequence + 1, FGuid::NewGuid().ToString(EGuidFormats::DigitsWithHyphens), bRelease, State, Lease->PendingBody))
-    { Done(CelestFrontendProtocol::Error(TEXT("INVALID_SAVE_STATE"))); return; }
-    Lease->bPendingRelease = bRelease;
-    SendPending(Handle, MoveTemp(Done));
+    const bool Final=Lease->bPendingRelease;
+    if (Final && !Lease->QueuedCallbacks.IsEmpty())
+    {
+        Callbacks.Append(MoveTemp(Lease->QueuedCallbacks));
+        Lease->QueuedState.Reset();Lease->bQueuedRelease=false;
+    }
+    SendPending(Handle,[this,Handle,Final,Callbacks=MoveTemp(Callbacks)](const FCelestFrontendError& Error) mutable
+    {
+        // Failed queued work is explicitly unconfirmed. The caller's live state
+        // remains available for autosave; the immutable PendingBody is retained.
+        if (auto* Current=Leases.Find(Handle); Current && !Error.Code.IsEmpty())
+        {
+            Callbacks.Append(MoveTemp(Current->QueuedCallbacks));
+            Current->QueuedState.Reset();Current->bQueuedRelease=false;
+        }
+        for(auto& Callback:Callbacks) Callback(Error);
+        if (!Final && Error.Code.IsEmpty()) PumpSave(Handle);
+    });
 }

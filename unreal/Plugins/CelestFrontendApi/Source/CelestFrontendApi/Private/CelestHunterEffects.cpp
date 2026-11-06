@@ -1,3 +1,4 @@
+#include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
@@ -14,8 +15,8 @@ TArray<ACelestCreature*> ACelestCharacter::ArrowCandidates(ACelestCreature* Main
     if(Radius<=0)return Result;
     const FVector Center=IsValid(Main)&&!Main->bDead?Main->GetActorLocation():ArrowAreaCenter;
     TArray<ACelestCreature*> Others;
-    for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)
-        if(*It!=Main&&Eligible(*It)&&FVector::DistSquared2D(Center,It->GetActorLocation())<=FMath::Square(Radius))Others.Add(*It);
+    for(auto* Target:CelestSpatialTargets::Gather(GetWorld(),Center,Radius,CelestCombatRange::ForClass(GetPlayerState<ACelestPlayerState>()->Character.ClassKey)+FMath::Abs(Center.Z-GetActorLocation().Z)))
+        if(Target!=Main&&Eligible(Target)&&FVector::DistSquared2D(Center,Target->GetActorLocation())<=FMath::Square(Radius))Others.Add(Target);
     Others.Sort([&](const ACelestCreature& A,const ACelestCreature& B)
     {const double DA=FVector::DistSquared2D(Center,A.GetActorLocation()),DB=FVector::DistSquared2D(Center,B.GetActorLocation());return DA!=DB?DA<DB:A.GetUniqueID()<B.GetUniqueID();});
     Result.Append(Others);return Result;
@@ -56,7 +57,7 @@ void ACelestCharacter::OnSuccessfulArrow(ACelestCreature* Target,const FCelestAr
     auto ActiveRank=[&](int32 Nr)->const FCelestMovementBuffRank*
     {
         const auto* B=State->ActiveBuffs.FindByPredicate([&](const auto& V){return V.Number==Nr&&V.Until>Now;});
-        const auto* S=B?State->Skills.FindByPredicate([&](const auto& V){return V.Number==Nr;}):nullptr;
+        const auto* S=B?State->BuffDefinition(*B):nullptr;
         return S&&S->MovementBuffRanks.IsValidIndex(B->Level-1)?&S->MovementBuffRanks[B->Level-1]:nullptr;
     };
     if(const auto* R=ActiveRank(152))

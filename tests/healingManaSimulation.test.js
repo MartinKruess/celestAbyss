@@ -4,13 +4,13 @@ const skills=JSON.parse(fs.readFileSync(new URL('../data/skills.json',import.met
 const pre=JSON.parse(fs.readFileSync(new URL('../data/balancing/class-comparison-level60.json',import.meta.url))).passiveRows.find(r=>r.key==='healer');
 test('two-minute healing stress test reconciles pool, regeneration and per-skill costs',()=>{
  const r=simulateHealingMana({pre,skills});
- assert.equal(r.manaSpent,13491);
+ assert.equal(r.manaSpent,11410);
  assert.equal(r.manaSpent,r.skills.reduce((sum,s)=>sum+s.spent,0));
  assert(Math.abs(r.finalMana-(r.initialMana-r.manaSpent+r.actualRegenerated))<1e-8);
- assert(Math.abs(r.finalMana-4465)<1e-8);
+ assert(Math.abs(r.finalMana-488)<1e-8);
  assert.equal(r.potentialRegen,pre.stats.manaRegen*40);
- assert.equal(r.minimumMana,3511);
- assert.equal(r.unaffordableFrames,0);
+ assert(Math.abs(r.minimumMana-91.2)<1e-8);
+ assert(r.unaffordableFrames>0,'Current costs exhaust the pool; wait for regeneration without overspending');
  assert(!r.skills.some(s=>s.nr===207));
 });
 test('healing obeys cast-end cooldowns and blocks overlapping casts',()=>{

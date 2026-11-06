@@ -1,3 +1,5 @@
+#include "CelestCooldownPersistence.h"
+#include "CelestClassIdentity.h"
 #include "CelestArrowProjectile.h"
 #include "CelestBatchArea.h"
 #include "CelestPlayTypes.h"
@@ -7,6 +9,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonWriter.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
 
 namespace
 {
@@ -72,6 +75,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         || !Integer(*Character, TEXT("skillpoints"), 0, MAX_int32, Points)
         || !Integer(*Character, TEXT("moral"), MIN_int32, MAX_int32, Moral)) return false;
     Parsed.Character = Summary.Characters[0];
+    Parsed.Character.ClassKey = CelestClasses::LineageKey(Parsed.Character.ClassKey);
     Parsed.State.Level = static_cast<int32>(Level); Parsed.State.Experience = static_cast<int64>(Xp);
     Parsed.State.Skillpoints = static_cast<int32>(Points); Parsed.State.Moral = static_cast<int32>(Moral);
     Parsed.State.HighestLevel=Parsed.State.Level;
@@ -567,6 +571,26 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         }
     }
     if((*Character)->HasField(TEXT("unbrokenCooldownRemaining"))&&(!(*Character)->TryGetNumberField(TEXT("unbrokenCooldownRemaining"),Parsed.State.UnbrokenCooldownRemaining)||!FMath::IsFinite(Parsed.State.UnbrokenCooldownRemaining)||Parsed.State.UnbrokenCooldownRemaining<0||Parsed.State.UnbrokenCooldownRemaining>86400))return false;
+    if(Root->HasField(TEXT("skillBonusCatalog")))
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Bonus;if(!Root->TryGetArrayField(TEXT("skillBonusCatalog"),Bonus))return false;
+        if(!Bonus->IsEmpty()){auto Alternative=MakeShared<FJsonObject>(*Root);Alternative->RemoveField(TEXT("skillBonusCatalog"));auto BareCharacter=MakeShared<FJsonObject>(**Character);BareCharacter->RemoveField(TEXT("activeBuffs"));Alternative->SetObjectField(TEXT("character"),BareCharacter);Alternative->SetArrayField(TEXT("skillCatalog"),*Bonus);FString AlternativeJson;FJsonSerializer::Serialize(Alternative,TJsonWriterFactory<>::Create(&AlternativeJson));FCelestAdmission Extra;if(!ParseAdmission(AlternativeJson,Extra))return false;Parsed.BonusSkills=MoveTemp(Extra.Skills);}
+    }
+    if((*Character)->HasField(TEXT("skillCooldowns")))
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Entries;TSet<int32> Seen;
+        if(!(*Character)->TryGetArrayField(TEXT("skillCooldowns"),Entries)||Entries->Num()>512)return false;
+        for(const auto& V:*Entries)
+        {
+            const TSharedPtr<FJsonObject>* O;double Number;FCelestSkillCooldown C;
+            if(!V->TryGetObject(O)||!Integer(*O,TEXT("number"),1,MAX_int32,Number))return false;
+            C.Number=int32(Number);
+            if(Seen.Contains(C.Number)||!(*O)->TryGetNumberField(TEXT("duration"),C.Duration)
+                ||!(*O)->TryGetNumberField(TEXT("startsAtUtc"),C.StartsAt)||!(*O)->TryGetNumberField(TEXT("untilUtc"),C.Until)
+                ||!CelestCooldowns::ValidSaved(C))return false;
+            Seen.Add(C.Number);Parsed.State.SavedSkillCooldowns.Add(C);
+        }
+    }
     if ((*Character)->HasField(TEXT("activeBuffs")))
     {
         const TArray<TSharedPtr<FJsonValue>>* Buffs;
@@ -578,9 +602,12 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
             if(!V->TryGetObject(B)||!Integer(*B,TEXT("number"),1,MAX_int32,Number)||!Integer(*B,TEXT("level"),1,1000,BuffLevel)||SeenBuffs.Contains(int32(Number))
                 ||!(*B)->TryGetNumberField(TEXT("remainingSeconds"),Remaining)||!FMath::IsFinite(Remaining)||((Number==240||Number==158)?Remaining!=0:Remaining<=0)||Remaining>86400
                 ||!Parsed.State.LearnedSkills.ContainsByPredicate([=](const auto& R){return R.Number==Number&&R.Level>=BuffLevel;}))return false;
-            const auto* Definition=Parsed.Skills.FindByPredicate([=](const auto& V){return V.Number==Number;});
+            double Bonus=0;if((*B)->HasField(TEXT("bonusLevels"))&&!Integer(*B,TEXT("bonusLevels"),0,1,Bonus))return false;
+            if(Bonus>0&&!Parsed.State.LearnedSkills.ContainsByPredicate([](const auto& R){return R.Number==222&&R.Level>0;}))return false;
+            const auto& BuffCatalog=Bonus>0?Parsed.BonusSkills:Parsed.Skills;
+            const auto* Definition=BuffCatalog.FindByPredicate([=](const auto& V){return V.Number==Number;});
             if(!Definition||!Definition->MovementBuffRanks.IsValidIndex(int32(BuffLevel)-1))return false;
-            FCelestActiveBuff Buff;Buff.Number=Number;Buff.Level=BuffLevel;Buff.RemainingSeconds=Remaining;
+            FCelestActiveBuff Buff;Buff.Number=Number;Buff.Level=BuffLevel;Buff.bLevelBonus=Bonus>0;Buff.RemainingSeconds=Remaining;
             const auto& Rank=Definition->MovementBuffRanks[int32(BuffLevel)-1];
             if(Number==188){if(!(*B)->TryGetNumberField(TEXT("stealthDelayRemaining"),Buff.StealthDelayRemaining)||!(*B)->TryGetNumberField(TEXT("stealthRevealRemaining"),Buff.StealthRevealRemaining)||!FMath::IsFinite(Buff.StealthDelayRemaining)||!FMath::IsFinite(Buff.StealthRevealRemaining)||Buff.StealthDelayRemaining<0||Buff.StealthDelayRemaining>Rank.StealthDelaySeconds||Buff.StealthRevealRemaining<0||Buff.StealthRevealRemaining>1||Buff.StealthRevealRemaining>Remaining||(Buff.StealthDelayRemaining>0&&Buff.StealthRevealRemaining>0))return false;}
             else if((*B)->HasField(TEXT("stealthDelayRemaining"))||(*B)->HasField(TEXT("stealthRevealRemaining")))return false;
@@ -619,11 +646,6 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
     Parsed.bHasSavedPosition = (*Character)->TryGetStringField(TEXT("lastSavedAt"), LastSaved) || !Parsed.State.Position.IsNearlyZero();
     if(Parsed.State.bDead&&(!Parsed.State.bHasVitals||Parsed.State.CurrentHealth!=0||!Parsed.State.ActiveBuffs.IsEmpty()))return false;
     if((*Character)->HasField(TEXT("forgottenSpellTarget"))){double TargetNumber;if(!Integer(*Character,TEXT("forgottenSpellTarget"),0,263,TargetNumber)||TargetNumber==222)return false;Parsed.State.ForgottenSpellTarget=int32(TargetNumber);if(TargetNumber>0&&(!Parsed.State.LearnedSkills.ContainsByPredicate([](const auto& R){return R.Number==222;})||!Parsed.State.LearnedSkills.ContainsByPredicate([=](const auto& R){return R.Number==TargetNumber;})))return false;}
-    if(Root->HasField(TEXT("skillBonusCatalog")))
-    {
-        const TArray<TSharedPtr<FJsonValue>>* Bonus;if(!Root->TryGetArrayField(TEXT("skillBonusCatalog"),Bonus))return false;
-        if(!Bonus->IsEmpty()){auto Alternative=MakeShared<FJsonObject>(*Root);Alternative->RemoveField(TEXT("skillBonusCatalog"));Alternative->SetArrayField(TEXT("skillCatalog"),*Bonus);FString AlternativeJson;FJsonSerializer::Serialize(Alternative,TJsonWriterFactory<>::Create(&AlternativeJson));FCelestAdmission Extra;if(!ParseAdmission(AlternativeJson,Extra))return false;Parsed.BonusSkills=MoveTemp(Extra.Skills);}
-    }
     for(auto& Skill:Parsed.Skills)Skill.bCanReceiveLevelBonus=Parsed.BonusSkills.ContainsByPredicate([&](const auto& V){return V.Number==Skill.Number;});
     Out = MoveTemp(Parsed); return true;
 }
@@ -647,6 +669,17 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
         Ranks.Add(MakeShared<FJsonValueObject>(Object));
     }
     Body->SetArrayField(TEXT("learnedSkills"),Ranks);
+    TArray<TSharedPtr<FJsonValue>> Cooldowns;TSet<int32> CooldownNumbers;
+    if(State.SavedSkillCooldowns.Num()>512)return false;
+    for(const auto& C:State.SavedSkillCooldowns)
+    {
+        if(!CelestCooldowns::ValidSaved(C)||CooldownNumbers.Contains(C.Number))return false;
+        CooldownNumbers.Add(C.Number);auto O=MakeShared<FJsonObject>();
+        O->SetNumberField(TEXT("number"),C.Number);O->SetNumberField(TEXT("duration"),C.Duration);
+        O->SetNumberField(TEXT("startsAtUtc"),C.StartsAt);O->SetNumberField(TEXT("untilUtc"),C.Until);
+        Cooldowns.Add(MakeShared<FJsonValueObject>(O));
+    }
+    Body->SetArrayField(TEXT("skillCooldowns"),Cooldowns);
     TArray<TSharedPtr<FJsonValue>> Buffs;
     if(State.ActiveBuffs.Num()>64)return false;
     TSet<int32> SeenSavedBuffs;
@@ -656,7 +689,7 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
             ||!State.LearnedSkills.ContainsByPredicate([&](const auto& R){return R.Number==B.Number&&R.Level>=B.Level;}))return false;
         SeenSavedBuffs.Add(B.Number);
         auto J=MakeShared<FJsonObject>();J->SetNumberField(TEXT("number"),B.Number);J->SetNumberField(TEXT("level"),B.Level);
-        J->SetNumberField(TEXT("remainingSeconds"),B.RemainingSeconds);
+        J->SetNumberField(TEXT("remainingSeconds"),B.RemainingSeconds);if(B.bLevelBonus)J->SetNumberField(TEXT("bonusLevels"),1);
         if(B.Number==188){if(!FMath::IsFinite(B.StealthDelayRemaining)||!FMath::IsFinite(B.StealthRevealRemaining)||B.StealthDelayRemaining<0||B.StealthDelayRemaining>10||B.StealthRevealRemaining<0||B.StealthRevealRemaining>1)return false;J->SetNumberField(TEXT("stealthDelayRemaining"),B.StealthDelayRemaining);J->SetNumberField(TEXT("stealthRevealRemaining"),B.StealthRevealRemaining);}
         if(B.Number==34){if(!FMath::IsFinite(B.ShieldRemaining)||B.ShieldRemaining<=0||B.ShieldRemaining>1e12)return false;J->SetNumberField(TEXT("shieldRemaining"),B.ShieldRemaining);J->SetBoolField(TEXT("shieldSupport"),B.bShieldSupport);}
         if(B.Number==169)J->SetNumberField(TEXT("rolledDamage"),B.RolledDamage);
@@ -707,7 +740,7 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
     }
     Root->SetStringField(TEXT("playSessionId"), Lease); Root->SetNumberField(TEXT("sequence"), Sequence);
     Root->SetStringField(TEXT("saveId"), SaveId); Root->SetBoolField(TEXT("release"), bRelease); Root->SetObjectField(TEXT("state"), Body);
-    return FJsonSerializer::Serialize(Root, TJsonWriterFactory<>::Create(&Out));
+    return FJsonSerializer::Serialize(Root, TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&Out));
 }
 bool CelestPlayProtocol::ParseSave(const FString& Json, int32 Sequence, bool bRelease)
 {

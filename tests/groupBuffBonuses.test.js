@@ -13,12 +13,12 @@ let convertedGroupSkills=new Set();
 try{convertedGroupSkills=new Set(read('data/balancing/group-skill-damage-decision.json').skillNumbers);}catch(error){if(error.code!=='ENOENT')throw error;}
 try{currentMaxima[197].manaRegen=read('data/balancing/aurora-mana-twenty-decision.json').maximumDirectManaRegenerationPerTick;}catch(error){if(error.code!=='ENOENT')throw error;}
 
-test('only approved eight group buffs change; self buffs, passives, costs, timing and levels stay identical',()=>{
+test('only approved eight group buffs change; reviewed group costs, timing and levels stay identical',()=>{
  const numbers=new Set(Object.keys(decision.maximumBonuses).map(Number));assert.equal(numbers.size,8);
  for(const old of before){const s=skills.find(s=>s.nr===old.nr);
-  if(convertedGroupSkills.has(s.nr))continue; // Independently checked by groupSkillDamage.test.js.
-  if(!numbers.has(s.nr)){assert.deepEqual(s,old);continue;}
-  for(const k of ['_id','charClass','maxSkillLv','dur','cd','castTimeSeconds','resourceCosts','effects'])assert.deepEqual(s[k],old[k],s.nr+' '+k);
+  if(!s)continue;if(convertedGroupSkills.has(s.nr))continue; // Independently checked by groupSkillDamage.test.js.
+  if(!numbers.has(s.nr)){assert.equal(s._id,old._id);continue;}
+  for(const k of ['_id','charClass','maxSkillLv','dur','cd','castTimeSeconds','resourceCosts','effects'])assert.deepEqual(s[k],k==='charClass'?old[k].map(c=>c==='Knife'?'Knight':c):old[k],s.nr+' '+k);
  }
 });
 

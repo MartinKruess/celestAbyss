@@ -29,8 +29,7 @@ void ACelestCharacter::CompleteStatusAttack(const FCelestProjectileRank& Rank,AC
     for(auto& E:Event.Debuffs)if(E.Kind==TEXT("dot"))E.Value*=Multiplier;
     if(!S->PayAttackSkill(Rank.Mana)){CancelSkillCast();return;}
     Event.PassiveSource=S;Event.PassiveActionId=S->BeginTargetPassiveAction(Number);
-    const double Now=GetWorld()->GetTimeSeconds();S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
-    FCelestSkillCooldown C;C.Number=Number;C.Duration=S->EffectiveSkillCooldown(Rank.CooldownSeconds,Number);C.Until=Now+C.Duration;S->SkillCooldowns.Add(C);
-    CastingSkill=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
+    const double Now=GetWorld()->GetTimeSeconds();S->RecordSkillCooldown(Number,S->EffectiveSkillCooldown(Rank.CooldownSeconds,Number),Now);
+    FinishSkillAction();
     Target->ApplyStatusHit(Event,GetController(),this);S->TriggerOwnAttackPassives();S->StatsChanged.Broadcast();S->ForceNetUpdate();
 }

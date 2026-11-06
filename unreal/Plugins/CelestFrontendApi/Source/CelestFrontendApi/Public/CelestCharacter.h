@@ -4,7 +4,20 @@
 #include "CelestMagicFlight.h"
 #include "CelestSkills.h"
 #include "CelestCombatHit.h"
+#include "CelestCombatActionState.h"
 #include "CelestCharacter.generated.h"
+
+// One active cast owns its rank snapshot, target and timer. Never replicated.
+enum class ECelestCastKind : uint8 { None, Attack, Healing, Buff };
+struct FCelestCastContext
+{
+    ECelestCastKind Kind=ECelestCastKind::None;
+    FCelestProjectileRank AttackRank;
+    int32 BuffLevel=0;
+    int32 HealingLevel=0;
+    TWeakObjectPtr<class ACelestCreature> Target;
+    FTimerHandle Timer;
+};
 
 UCLASS()
 class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
@@ -12,6 +25,7 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     GENERATED_BODY()
     friend class ACelestBatchArea;
 #if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestBatchAreaTest;
     friend class FCelestStealthTest;
     friend class FCelestBoundShotTest;
     friend class FCelestPhysicalAreaTest;
@@ -42,7 +56,7 @@ public:
     void UpdateSoulPresentation(float Seconds);
     void ResetSoulCollection();
     UFUNCTION(Client,Reliable) void ClientSoulReturned(FVector Position,uint32 Session);
-    UFUNCTION(NetMulticast,Reliable) void MulticastSoulFacing(FVector Aim);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastSoulFacing(FVector Aim);
     UPROPERTY(Transient) TObjectPtr<class ACelestSoulVisual> SoulVisual;
     void OnSuccessfulArrow(class ACelestCreature* Target,const FCelestArrowEffects& Effects,int32 SkillNumber,bool bBasic,bool bTriggered);
     TWeakObjectPtr<class ACelestCreature> AncestorTarget;
@@ -56,7 +70,7 @@ public:
     UFUNCTION(Server,Reliable) void ServerPreviewWindGesture();
     UFUNCTION(NetMulticast,Reliable) void MulticastPreviewWindGesture();
     UFUNCTION(Server,Reliable) void ServerCastUnarmedMagic(class ACelestCreature* Target);
-    UFUNCTION(NetMulticast,Reliable) void MulticastMagicWindup(FVector Aim,uint8 Variant,float PlayRate);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastMagicWindup(FVector Aim,uint8 Variant,float PlayRate);
     UFUNCTION(NetMulticast,Reliable) void MulticastCancelMagicWindup();
     void UpdateStealthVisibility();
     void StartShadowCharge(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
@@ -67,12 +81,8 @@ public:
     void CompleteDanceHit();
     void ResetDeadlyDance();
     bool PlanDancePath(class ACelestCreature* Target,bool bOpposite,TArray<FVector>& Path) const;
-    uint64 DanceLifeId=0,DanceActionId=0;
-    int32 DanceHitsDone=0,DanceLegIndex=0;
-    bool bDancePaid=false;
-    FVector DanceStart=FVector::ZeroVector;
-    TArray<FVector> DancePath;
-    TMap<TWeakObjectPtr<class ACelestCreature>,int32> DanceHitCounts;
+    FCelestDanceState Dance;
+
     bool MovementPathSafe(const FVector& From,const FVector& Goal,bool bIgnoreCreatures=false) const;
 
     void StartBatchArea(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
@@ -83,18 +93,14 @@ public:
     bool StartAreaHitSequence();
     void TickAreaHitSequence();
     void ResetAreaHitSequence();
-    int32 AreaSlotsDone=0;
-    uint64 AreaSequenceLifeId=0,AreaSequenceActionId=0;
-    double AreaSequenceInterval=0;
-    bool bAreaSequencePaid=false;
-    TMap<TWeakObjectPtr<class ACelestCreature>,int32> AreaSequenceCounts;
+    FCelestAreaSequenceState AreaSequence;
+
     void StartBoundShot(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void ReleaseBoundShot();
     void ResetBoundShot();
     UFUNCTION(NetMulticast,Reliable) void MulticastBoundRoll(FVector Direction,float Duration,uint8 Variant=0);
-    double BoundShotDamage=0;
-    uint64 BoundShotActionId=0;
-    FVector BoundAnchorPoint=FVector::ZeroVector;
+    FCelestBoundShotState BoundShot;
+
     FVector PendingDashDirection=FVector::ZeroVector;
     void TickOriginalRoll();
     void FinishOriginalRoll();
@@ -112,8 +118,6 @@ public:
     uint8 OriginalRollVariant=0;
     FVector RollMeshLocation=FVector::ZeroVector;
     UPROPERTY(Transient) TSubclassOf<class UAnimInstance> RollAnimClass;
-
-    bool bBoundFirstReleased=false;
 
     void StartDashMotion(FVector Goal,double Duration);
     bool bShadowChargeAuthorized=false;
@@ -138,9 +142,9 @@ public:
     UPROPERTY(Replicated) bool bCombatActionActive=false;
     UPROPERTY(Replicated) bool bAutoAttackActive=false;
     UFUNCTION(Server,Reliable) void ServerCastToolbarSkill(int32 Bar,int32 Index,class ACelestCreature* Target);
-    UFUNCTION(NetMulticast,Reliable) void MulticastSkillWindup(FVector Aim,float CastSeconds);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastSkillWindup(FVector Aim,float CastSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastShieldSkill(FVector Aim,uint8 Phase,float PlayRate);
-    UFUNCTION(NetMulticast,Reliable) void MulticastArrowFacing(FVector Aim);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastArrowFacing(FVector Aim);
     // Observer-facing weapon/upper-body state only; no execution data.
     UPROPERTY(Replicated) uint8 BowPresentation=0; // idle, ready, prepare, fight
     UFUNCTION(Server,Reliable) void ServerSetBowReady(bool Selected);
@@ -149,12 +153,12 @@ public:
     // Local turn target comes from the existing multicast; no additional replicated data.
     bool bArrowFacingActive=false;
     double ArrowFacingYaw=0;
-    UFUNCTION(NetMulticast,Reliable) void MulticastMeleeWindup(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastMeleeWindup(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds);
     // Animation family may bind here without owning gameplay hit timing or damage.
     UFUNCTION(BlueprintImplementableEvent,Category="Celest|Animation") void MeleeAutoAttackSwing(bool bOffHand,float HitDelay,float CycleSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastArrowCharge(uint8 Style,bool bStart);
-    UFUNCTION(NetMulticast,Reliable) void MulticastMovementBuffActivated();
-    UFUNCTION(NetMulticast,Reliable) void MulticastBodyBuffActivated(uint8 Style);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastMovementBuffActivated();
+    UFUNCTION(NetMulticast,Unreliable) void MulticastBodyBuffActivated(uint8 Style);
     virtual bool CanJumpInternal_Implementation() const override;
     virtual void OnJumped_Implementation() override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
@@ -194,22 +198,13 @@ private:
     void ResetBreakthrough();
     TArray<class ACelestCreature*> BreakthroughTargets(const FVector& Center,int32 Maximum,bool bExcludeFirst) const;
     bool BreakthroughHit(class ACelestCreature* Target,double Fraction);
-    UFUNCTION(NetMulticast,Reliable) void MulticastBreakthroughPassage(bool bEnabled);
-    TArray<TWeakObjectPtr<AActor>> BreakthroughIgnored;
-    TWeakObjectPtr<class ACelestCreature> BreakthroughFirst;
-    FVector BreakthroughForward=FVector::ForwardVector,BreakthroughGoal=FVector::ZeroVector;
-    uint64 BreakthroughLife=0,BreakthroughAction=0;
-    bool bBreakthroughPaid=false;
-    FTimerHandle SkillCastTimer;
-    bool bShieldSkillActive=false;
-    uint8 ShieldPhase=0;
-    uint16 ShieldRootMotionId=0;
-    FVector ShieldGoal=FVector::ZeroVector;
-    double ShieldMoveStarted=0,ShieldMoveDuration=0;
+    UFUNCTION(NetMulticast,Reliable) void MulticastBreakthroughPassage(bool bEnabled,FVector Goal=FVector::ZeroVector);
+    FCelestBreakthroughState Breakthrough;
+
+    FCelestShieldState Shield;
+
     // Dedicated execution state only; never added to the replicated skill catalog.
-    FCelestDamageEvent ShieldComboHit;
-    int32 ShieldComboNext=0;
-    uint64 ShieldComboLife=0;
+
     void ReleaseShieldComboHit();
     void StartShieldSkillCast(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void BeginShieldAnimation();
@@ -220,12 +215,11 @@ private:
     void ResetShieldSkill();
     bool ShieldPathSafe(const FVector& Goal) const;
     UPROPERTY(Replicated) int32 CastingSkill=0;
-    FCelestProjectileRank CastingRank;
-    FCelestMovementBuffRank CastingBuffRank;
-    int32 CastingBuffLevel=0;
+    // The replicated skill number is presentation; this context is Dedicated-only.
+    FCelestCastContext CastAction;
+    void FinishSkillAction();
     void StartMovementBuffCast(const FCelestSkillSummary& Skill,class ACelestCreature* Target=nullptr);
     void CompleteMovementBuffCast();
-    int32 CastingHealingLevel=0;
     void StartHealingCast(const FCelestSkillSummary& Skill);
     void CompleteHealingCast();
     struct FPendingHeal { int32 Number=0; double At=0; double Amount=0; bool bAura=false; };
@@ -234,7 +228,6 @@ private:
     TWeakObjectPtr<class ACelestHealingVisual> RecoveryVisual;
     void ProcessHealing();
     void CancelHealingAura();
-    TWeakObjectPtr<class ACelestCreature> SkillTarget;
     void CompleteStatusAttack(const FCelestProjectileRank& Rank,class ACelestCreature* Target,int32 Number);
     void CompleteSkillCast();
     void CancelSkillCast();
@@ -267,6 +260,7 @@ private:
     TWeakObjectPtr<class ACelestCreature> MeleeHitTarget;
     int32 PendingMeleeHand=INDEX_NONE;
     double MeleeCycleSeconds=0;
+    bool CanStartAutoAttack() const;
     bool TryMeleeAutoAttack(class ACelestCreature* Target,bool bSilent);
     void ReleaseMeleeAutoAttack();
     void CancelMeleeAutoAttack();

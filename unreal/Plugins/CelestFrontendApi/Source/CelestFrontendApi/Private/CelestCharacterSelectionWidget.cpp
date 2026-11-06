@@ -1,4 +1,5 @@
 #include "CelestCharacterSelectionWidget.h"
+#include "CelestClassIdentity.h"
 #include "CelestCharacterCreationWidget.h"
 #include "CelestChoiceButton.h"
 #include "CelestUiStyle.h"
@@ -76,7 +77,7 @@ void UCelestCharacterSelectionWidget::Configure(const TArray<FCelestCharacterSum
         Column->AddChildToVerticalBox(Preview)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
         Add(C.CharacterName, 20, CelestUi::Ink(), true);
         Add(FString::Printf(TEXT("Level %d"), C.Level), 13, CelestUi::Color(TEXT("D8B77D")), false);
-        Add(UCelestCharacterCreationWidget::ClassDisplayName(C.ClassKey), 16, CelestUi::Accent(), true);
+        Add(CelestClasses::DisplayName(C.ClassKey,C.bAdvancedClass), 16, CelestUi::Accent(), true);
         Add(C.Race, 12, CelestUi::Muted(), false);
         if(auto* Texture=CelestClassEmblem(C.ClassKey))
         {

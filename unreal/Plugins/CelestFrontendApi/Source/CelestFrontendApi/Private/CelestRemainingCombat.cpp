@@ -23,12 +23,12 @@ bool ACelestPlayerState::TryBeginLastStand()
 double ACelestPlayerState::DamageThreatMultiplier() const
 {
     double Multiplier=1;const double Now=GetWorld()->GetTimeSeconds();
-    for(const auto& B:ActiveBuffs)if(B.Until>Now)if(const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;}))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Multiplier*=S->MovementBuffRanks[B.Level-1].ThreatMultiplier;
+    for(const auto& B:ActiveBuffs)if(B.Until>Now)if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Multiplier*=S->MovementBuffRanks[B.Level-1].ThreatMultiplier;
     return Multiplier;
 }
 double ACelestPlayerState::BasicAttackDamageMultiplier() const
 {
     double Multiplier=1;const double Now=GetWorld()->GetTimeSeconds();
-    for(const auto& B:ActiveBuffs)if(B.Until>Now&&B.ShieldRemaining>0&&B.bShieldSupport)if(const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==B.Number;}))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Multiplier*=S->MovementBuffRanks[B.Level-1].BasicAttackMultiplier;
+    for(const auto& B:ActiveBuffs)if(B.Until>Now&&B.ShieldRemaining>0&&B.bShieldSupport)if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))Multiplier*=S->MovementBuffRanks[B.Level-1].BasicAttackMultiplier;
     return Multiplier;
 }

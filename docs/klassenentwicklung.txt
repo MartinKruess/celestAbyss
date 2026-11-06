@@ -1,0 +1,54 @@
+Klassenentwicklung – 06.11.2026
+
+Verbindliche Zuordnung: data/class-lineages.json. Backend nutzt services/classIdentity.js;
+Unreal erhält dieselben Namen/Aliase über scripts/exportClassLineages.js.
+Bei einer Änderung außerdem scripts/exportCharacterCreationCatalog.js ausführen.
+
+Druide -> Erzdruide
+Heiler-Adept -> Erzbischof
+Luminet -> Lichtmagier
+Schamane -> Hochelfe
+Schlächter -> Zerstörer
+Ritualist -> Blutmagier
+Schattenjäger -> Seelenjäger
+Schurke -> Schattenklinge
+Abenteurer -> Späher
+Gladiator -> Berserker
+Kräuterkundler -> Hexer
+Ritter -> Templer
+Jäger -> Schütze
+
+Die technische Klassenlinie bleibt stabil. Charaktere werden ausschließlich in
+der Grundstufe erstellt. Historische Namen sind Suchaliase für gemeinsame
+Definitionen; ein fortgeschrittener Alias allein verleiht keinen Aufstieg.
+Gelernte Ränge bleiben immer charakterbezogen.
+
+Die bestehende Mini-Quest ab aktuellem Level 40 setzt specialization. Zusammen
+mit foundation ist das der dauerhafte Aufstiegsnachweis. Ein späteres echtes
+Questsystem verwendet denselben Abschlussmarker. Bestehende Abschlüsse gelten
+weiter, auch nach Levelverlust. Für alte Speicherstände ohne höchsten Level
+belegen die Abschlussmarker mindestens Level 10 beziehungsweise 40.
+Es gibt keine zweite, unabhängig gespeicherte Stufenvariable und deshalb keinen
+Datenbank-Migrationslauf, der bestehende Charakterklassen überschreibt.
+
+Sichtbarkeit: bisheriges Grundangebot und foundation-Stufe unter Level 40 bleiben
+erhalten. Skills ab Level 40 benötigen den Klassenaufstieg und ihr jeweils einmal
+erreichtes Mindestlevel. Die frühere Ausnahme für Level 42 entfällt. Ein Level-60-
+Skill ist bis zum ersten Erreichen von 60 unsichtbar, bleibt danach auch bei
+Levelverlust sichtbar. Bereits gelernte Skills bleiben erhalten. Sichtbarkeit
+ersetzt keine Prüfung von Lernvoraussetzungen, Skillpunkten oder Ausführungskosten.
+
+Backend: Definitionen, persistierte Questmarker und höchster Level; daraus
+abgeleitete classProgression für Charakterauswahl und Einzelcharakterabfrage.
+Dedicated: verbindliche Questprüfung, Skillentdeckung und Spielzustand. Die
+vollständigen zukünftigen Skilldefinitionen bleiben auf dem Dedicated.
+Client: stabile Linie und ein boolescher Aufstiegsstatus für Anzeigenamen;
+keine neuen replizierten Ausführungskataloge. HUD und Charakterauswahl zeigen
+den passenden deutschen Namen. Klassen-Icons bleiben an die Linie gebunden.
+
+Regressionen: tests/classIdentity.test.js, tests/characters.test.js,
+Celest.SkillQuests.Completion (im normalen TestCombatReuse enthalten).
+scripts/checkClassAdvancementLive.js stellt fünf isolierte Fälle für normale
+Beitritte bereit: 40 ohne Aufstieg, 40/59/60 mit Aufstieg, aktueller Level 39 nach
+erreichtem Level 60. ReviewCharacterEntries prüft Roster und replizierten Zustand
+sowie sichtbare/unsichtbare Skills. Fixture danach mit cleanup entfernen.

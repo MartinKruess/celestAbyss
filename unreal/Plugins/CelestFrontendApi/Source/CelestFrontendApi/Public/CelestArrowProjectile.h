@@ -3,6 +3,7 @@
 #include "GameFramework/Actor.h"
 #include "CelestCombatRange.h"
 #include "CelestSkills.h"
+#include "CelestCombatSource.h"
 #include "CelestArrowProjectile.generated.h"
 
 namespace CelestArrow
@@ -51,6 +52,7 @@ public:
     static FVector ChooseAim(AActor* Target,FVector From,int32 Sequence);
     bool GetReleasePlane(FVector& Origin,FVector& Normal)const;
 private:
+    FCelestCombatSource CombatSource;
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestSoulCollectionTest;
     friend class FCelestSpecialMechanicsTest;

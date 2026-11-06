@@ -13,7 +13,7 @@
       "explicitlyMissing": false
     },
     "2": {
-      "selectedImageId": null,
+      "selectedImageId": "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -33,7 +33,7 @@
       "explicitlyMissing": false
     },
     "6": {
-      "selectedImageId": null,
+      "selectedImageId": "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -104,7 +104,7 @@
       "explicitlyMissing": false
     },
     "20": {
-      "selectedImageId": null,
+      "selectedImageId": "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -120,7 +120,7 @@
       "explicitlyMissing": false
     },
     "23": {
-      "selectedImageId": null,
+      "selectedImageId": "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -142,7 +142,8 @@
     "27": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Dunkler Schlag: keine bestätigte Quelle gefunden; Dunkler Schleier und Dunkler Impuls sind andere Skills."
     },
     "28": {
       "selectedImageId": "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a",
@@ -170,7 +171,7 @@
       "explicitlyMissing": false
     },
     "33": {
-      "selectedImageId": null,
+      "selectedImageId": "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -190,7 +191,7 @@
       "explicitlyMissing": false
     },
     "37": {
-      "selectedImageId": null,
+      "selectedImageId": "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -214,12 +215,12 @@
       "explicitlyMissing": false
     },
     "41": {
-      "selectedImageId": null,
+      "selectedImageId": "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "42": {
-      "selectedImageId": null,
+      "selectedImageId": "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -247,7 +248,8 @@
     "46": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Ewiges Eis: keine eindeutige bestätigte Quelle gefunden; nicht mit Permafrost oder Eiskreuz gleichsetzen."
     },
     "47": {
       "selectedImageId": "76ee6b0211e7ac4d61eabadc0c9af9b69c03b2ce8b25b67c4c154793918939a3",
@@ -257,7 +259,8 @@
     "48": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Feuer der Verdammten: keine feste Zuordnung gefunden. Allgemeine Flammen-/Verdammten-Vorlage ist noch kein bestätigtes Skillbild."
     },
     "49": {
       "selectedImageId": "4c26bbe2e6b7f768d272786871eedd0175e570a43dbdd2a6988cc14b110fd30f",
@@ -271,7 +274,7 @@
       "explicitlyMissing": false
     },
     "51": {
-      "selectedImageId": null,
+      "selectedImageId": "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -347,7 +350,7 @@
       "explicitlyMissing": false
     },
     "65": {
-      "selectedImageId": null,
+      "selectedImageId": "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -390,12 +393,12 @@
       "explicitlyMissing": false
     },
     "73": {
-      "selectedImageId": null,
+      "selectedImageId": "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "74": {
-      "selectedImageId": null,
+      "selectedImageId": "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -430,7 +433,7 @@
       "explicitlyMissing": false
     },
     "81": {
-      "selectedImageId": null,
+      "selectedImageId": "d9d0539dc9a4c399af61d62c752fcd67fdf3ef689d4d98e037b21eb7dd82f148",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -504,7 +507,8 @@
     "95": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Schildsturm: gezielter Quellen- und Zuordnungsabgleich am 05.11.2026 ohne eindeutig bestätigtes Bild. Nutzer erinnert sich möglicherweise an eine vorhandene Fassung; keine Neuerstellung beauftragt."
     },
     "96": {
       "selectedImageId": "2264ea7399be5f58b44cbaf9942a2a9e1bedafff21c9e640aa3f219b8f8885fa",
@@ -534,7 +538,8 @@
     "101": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Schwerter des Lichtes: keine bestätigte Quelle gefunden; Nutzer nennt den Skill auch Schwert des Lichts."
     },
     "102": {
       "selectedImageId": "9bac4a03e084fc5a1aafe446e7146ac1d7c3956a9de82aa15636acef64f51f23",
@@ -568,7 +573,8 @@
     "106": {
       "selectedImageId": null,
       "legacyImages": [],
-      "explicitlyMissing": false
+      "explicitlyMissing": false,
+      "selectionNote": "Sprungschlag: keine bestätigte Quelle gefunden; Doppelsprung ist separat und zählt dafür nicht."
     },
     "107": {
       "selectedImageId": "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04",
@@ -620,7 +626,7 @@
       "explicitlyMissing": false
     },
     "116": {
-      "selectedImageId": null,
+      "selectedImageId": "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -638,7 +644,7 @@
       "needsVisualUpdate": true
     },
     "119": {
-      "selectedImageId": null,
+      "selectedImageId": "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -653,12 +659,12 @@
       "explicitlyMissing": false
     },
     "122": {
-      "selectedImageId": null,
+      "selectedImageId": "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "123": {
-      "selectedImageId": null,
+      "selectedImageId": "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -698,7 +704,7 @@
       "explicitlyMissing": false
     },
     "132": {
-      "selectedImageId": null,
+      "selectedImageId": "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -755,7 +761,7 @@
       "explicitlyMissing": false
     },
     "141": {
-      "selectedImageId": null,
+      "selectedImageId": "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -775,7 +781,7 @@
       "explicitlyMissing": false
     },
     "145": {
-      "selectedImageId": null,
+      "selectedImageId": "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -785,7 +791,7 @@
       "explicitlyMissing": false
     },
     "147": {
-      "selectedImageId": null,
+      "selectedImageId": "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -795,7 +801,7 @@
       "explicitlyMissing": false
     },
     "149": {
-      "selectedImageId": null,
+      "selectedImageId": "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -810,7 +816,7 @@
       "explicitlyMissing": false
     },
     "152": {
-      "selectedImageId": null,
+      "selectedImageId": "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -825,12 +831,12 @@
       "explicitlyMissing": false
     },
     "155": {
-      "selectedImageId": null,
+      "selectedImageId": "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "156": {
-      "selectedImageId": null,
+      "selectedImageId": "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -840,7 +846,7 @@
       "explicitlyMissing": false
     },
     "158": {
-      "selectedImageId": null,
+      "selectedImageId": "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -870,12 +876,12 @@
       "explicitlyMissing": false
     },
     "164": {
-      "selectedImageId": null,
+      "selectedImageId": "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "165": {
-      "selectedImageId": null,
+      "selectedImageId": "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -900,7 +906,7 @@
       "explicitlyMissing": false
     },
     "172": {
-      "selectedImageId": null,
+      "selectedImageId": "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -910,7 +916,7 @@
       "explicitlyMissing": false
     },
     "174": {
-      "selectedImageId": null,
+      "selectedImageId": "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -920,17 +926,17 @@
       "explicitlyMissing": false
     },
     "176": {
-      "selectedImageId": null,
+      "selectedImageId": "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "177": {
-      "selectedImageId": null,
+      "selectedImageId": "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "178": {
-      "selectedImageId": null,
+      "selectedImageId": "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -980,12 +986,12 @@
       "explicitlyMissing": false
     },
     "189": {
-      "selectedImageId": null,
+      "selectedImageId": "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "190": {
-      "selectedImageId": null,
+      "selectedImageId": "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1062,7 +1068,7 @@
       "explicitlyMissing": false
     },
     "208": {
-      "selectedImageId": null,
+      "selectedImageId": "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1087,7 +1093,7 @@
       "explicitlyMissing": false
     },
     "214": {
-      "selectedImageId": null,
+      "selectedImageId": "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1136,7 +1142,7 @@
       "explicitlyMissing": false
     },
     "223": {
-      "selectedImageId": null,
+      "selectedImageId": "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1204,7 +1210,7 @@
       "explicitlyMissing": false
     },
     "236": {
-      "selectedImageId": null,
+      "selectedImageId": "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1234,7 +1240,7 @@
       "explicitlyMissing": false
     },
     "242": {
-      "selectedImageId": null,
+      "selectedImageId": "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1257,12 +1263,12 @@
       "needsVisualUpdate": true
     },
     "246": {
-      "selectedImageId": null,
+      "selectedImageId": "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99",
       "legacyImages": [],
       "explicitlyMissing": false
     },
     "247": {
-      "selectedImageId": null,
+      "selectedImageId": "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -1288,7 +1294,7 @@
       "explicitlyMissing": false
     },
     "252": {
-      "selectedImageId": null,
+      "selectedImageId": "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a",
       "legacyImages": [],
       "explicitlyMissing": false
     },
@@ -3064,7 +3070,8 @@
     "3dc21534db6835a5ab90f1e503212b2e4eb3b2cfc81568ca36cf225dd818737b": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png"
+        "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png",
+        "SkillImages/Unzugeordnet/quelle-023-244.png"
       ]
     },
     "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7": {
@@ -3279,13 +3286,344 @@
     "90d67e128065cf874d5e313db19b9695feee4660c68f1ebc9499eaf0cbb8ea3b": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png"
+        "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
+        "SkillImages/Quellen/Kniender Waldläufer im goldenen Abendlicht.png"
       ]
     },
     "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8": {
       "path": "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png"
+        "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+        "SkillImages/Skills/119-verbessertes-nachladen/119-verbessertes-nachladen__bild-222.png"
+      ]
+    },
+    "fa08b4b4e7084c63b667441833a642d20df13afffe27d1e59cccb47e6ef23788": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png"
+      ]
+    },
+    "551b5841b2f0a6f50853f98a84985af92f97394c20cfd089916733b8856fd3c6": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png"
+      ]
+    },
+    "a4c58f5aeaba729ad68471ad22a304d120a7619485622371320b9deeb59aee1b": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Zerbrochener Purpur-Magieschild.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Zerbrochener Purpur-Magieschild.png"
+      ]
+    },
+    "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e": {
+      "path": "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Voll durchziehen.png",
+        "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png"
+      ]
+    },
+    "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de": {
+      "path": "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Unerschöpfliche Hoffnung.png",
+        "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png"
+      ]
+    },
+    "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4": {
+      "path": "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/erwachen.png",
+        "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png"
+      ]
+    },
+    "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+        "SkillImages/Skills/073-lucky-strike/073-lucky-strike__bild-226.png"
+      ]
+    },
+    "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a": {
+      "path": "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Streitkobeltraining.png",
+        "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png"
+      ]
+    },
+    "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564": {
+      "path": "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Eiserner Wille.png",
+        "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png"
+      ]
+    },
+    "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed": {
+      "path": "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Das ewige wissen.png",
+        "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png"
+      ]
+    },
+    "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99": {
+      "path": "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Wilde bindung.png",
+        "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png"
+      ]
+    },
+    "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4": {
+      "path": "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ausbrennen.png",
+        "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png"
+      ]
+    },
+    "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360": {
+      "path": "SkillImages/Quellen/Leuchtender Arkaner Kristall-1.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Assimilation.png",
+        "C:/Users/Nitram-PC/Downloads/skills/Leuchtender Arkaner Kristall-1.png",
+        "SkillImages/Quellen/Leuchtender Arkaner Kristall-1.png",
+        "SkillImages/Skills/242-assimilation/242-assimilation__bild-229.png"
+      ]
+    },
+    "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e": {
+      "path": "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Herz des Verräters.png",
+        "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png"
+      ]
+    },
+    "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c": {
+      "path": "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Waldläufer.png",
+        "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png"
+      ]
+    },
+    "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d": {
+      "path": "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Natürlicher Schutz.png",
+        "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png"
+      ]
+    },
+    "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585": {
+      "path": "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Provokation.png",
+        "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png"
+      ]
+    },
+    "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31": {
+      "path": "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Macht der Wildnis.png",
+        "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png"
+      ]
+    },
+    "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba": {
+      "path": "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Festung des Glaubens.png",
+        "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png"
+      ]
+    },
+    "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47": {
+      "path": "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Giftpfeil.png",
+        "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png"
+      ]
+    },
+    "40a8ce713d6125427825eb3138d34eebb7f4c58ef24ba4ac32db6d6ae990c9c7": {
+      "path": "SkillImages/Quellen/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
+        "SkillImages/Quellen/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png"
+      ]
+    },
+    "280352b02a29b68462dbd735044533bce5787a5e73c6277af477279b5e67d286": {
+      "path": "SkillImages/Quellen/Mystischer Magier mit blauem Kristall-2.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Mystischer Magier mit blauem Kristall-2.png",
+        "SkillImages/Quellen/Mystischer Magier mit blauem Kristall-2.png"
+      ]
+    },
+    "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+        "SkillImages/Skills/165-aura-unterdrueckung/165-aura-unterdrueckung__bild-237.png"
+      ]
+    },
+    "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+        "SkillImages/Skills/174-blutrausch/174-blutrausch__bild-241.png"
+      ]
+    },
+    "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+        "SkillImages/Skills/178-geist-des-feuers/178-geist-des-feuers__bild-240.png"
+      ]
+    },
+    "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+        "SkillImages/Skills/172-kampfinstinkt/172-kampfinstinkt__bild-242.png"
+      ]
+    },
+    "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+        "SkillImages/Skills/190-keine-gnade/190-keine-gnade__bild-238.png"
+      ]
+    },
+    "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+        "SkillImages/Skills/236-teufelspakt/236-teufelspakt__bild-239.png"
+      ]
+    },
+    "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+        "SkillImages/Skills/155-sechster-sinn/155-sechster-sinn__bild-251.png"
+      ]
+    },
+    "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+        "SkillImages/Skills/223-geschwindigkeit-der-dox/223-geschwindigkeit-der-dox__bild-250.png"
+      ]
+    },
+    "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+        "SkillImages/Quellen/Erweiterung der Sinne.png",
+        "SkillImages/Skills/147-erweckung-der-leidenschaft/147-erweckung-der-leidenschaft__bild-252.png"
+      ]
+    },
+    "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+        "SkillImages/Unzugeordnet/quelle-020-243.png"
+      ]
+    },
+    "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+        "SkillImages/Unzugeordnet/quelle-023-245.png"
+      ]
+    },
+    "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+        "SkillImages/Unzugeordnet/quelle-037-246.png"
+      ]
+    },
+    "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+        "SkillImages/Unzugeordnet/quelle-041-247.png"
+      ]
+    },
+    "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+        "SkillImages/Unzugeordnet/quelle-051-248.png"
+      ]
+    },
+    "b8090ef588eac6db2d06c6c2fc8870594e0d6f6f489f1e01968b66ee55def37d": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Kleine Heilung.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Kleine Heilung.png",
+        "SkillImages/Quellen/Kleine Heilung.png"
+      ]
+    },
+    "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+        "SkillImages/Unzugeordnet/quelle-065-249.png"
+      ]
+    },
+    "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+        "SkillImages/Skills/006-adrenalin/006-adrenalin__bild-259.png"
+      ]
+    },
+    "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+        "SkillImages/Skills/033-energie-umwandler/033-energie-umwandler__bild-258.png"
+      ]
+    },
+    "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+        "SkillImages/Skills/123-wiederaufladung/123-wiederaufladung__bild-253.png"
+      ]
+    },
+    "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+        "SkillImages/Skills/132-zweihaendiges-streitkolbentraining/132-zweihaendiges-streitkolbentraining__bild-257.png"
+      ]
+    },
+    "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+        "SkillImages/Skills/145-durchhalten/145-durchhalten__bild-256.png"
+      ]
+    },
+    "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+        "SkillImages/Skills/176-ewiger-sieger/176-ewiger-sieger__bild-255.png"
+      ]
+    },
+    "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+        "SkillImages/Skills/177-ungebrochen/177-ungebrochen__bild-254.png"
+      ]
+    },
+    "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+        "SkillImages/Skills/247-beharrlichkeit/247-beharrlichkeit__bild-261.png"
+      ]
+    },
+    "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870": {
+      "path": "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+      "locations": [
+        "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+        "SkillImages/Skills/002-uberleben/002-uberleben__bild-260.png"
       ]
     }
   },
@@ -3505,12 +3843,11 @@
     },
     {
       "reviewNumber": 45,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        81
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht."
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich bestätigt: Naturgewalt verwendet Kandidat 45.",
+      "skillNumber": 81
     },
     {
       "reviewNumber": 46,
@@ -4538,6 +4875,308 @@
       "category": "selected",
       "skillNumber": 186,
       "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 219,
+      "category": "selected",
+      "skillNumber": 122,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 220,
+      "category": "selected",
+      "skillNumber": 116,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 221,
+      "category": "selected",
+      "skillNumber": 42,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 222,
+      "category": "selected",
+      "skillNumber": 119,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 223,
+      "category": "selected",
+      "skillNumber": 252,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 224,
+      "category": "selected",
+      "skillNumber": 141,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 225,
+      "category": "selected",
+      "skillNumber": 208,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 226,
+      "category": "selected",
+      "skillNumber": 73,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 227,
+      "category": "selected",
+      "skillNumber": 246,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 228,
+      "category": "selected",
+      "skillNumber": 214,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 229,
+      "category": "selected",
+      "skillNumber": 242,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 230,
+      "category": "selected",
+      "skillNumber": 189,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 231,
+      "category": "selected",
+      "skillNumber": 156,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 232,
+      "category": "selected",
+      "skillNumber": 164,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 233,
+      "category": "selected",
+      "skillNumber": 158,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 234,
+      "category": "selected",
+      "skillNumber": 149,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 235,
+      "category": "selected",
+      "skillNumber": 74,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 236,
+      "category": "selected",
+      "skillNumber": 152,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 237,
+      "category": "selected",
+      "skillNumber": 165,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 238,
+      "category": "selected",
+      "skillNumber": 190,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 239,
+      "category": "selected",
+      "skillNumber": 236,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 240,
+      "category": "selected",
+      "skillNumber": 178,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 241,
+      "category": "selected",
+      "skillNumber": 174,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 242,
+      "category": "selected",
+      "skillNumber": 172,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 243,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 20
+    },
+    {
+      "reviewNumber": 244,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        23
+      ],
+      "reason": "Quellprüfung am 05.11.2026: passend benannte vorhandene Datei gefunden. Nur als Kandidat erfasst; keine feste Zuordnung allein aus Dateinamen."
+    },
+    {
+      "reviewNumber": 245,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 23
+    },
+    {
+      "reviewNumber": 246,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 37
+    },
+    {
+      "reviewNumber": 247,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 41
+    },
+    {
+      "reviewNumber": 248,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 51
+    },
+    {
+      "reviewNumber": 249,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 65
+    },
+    {
+      "reviewNumber": 250,
+      "category": "selected",
+      "skillNumber": 223,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 251,
+      "category": "selected",
+      "skillNumber": 155,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 252,
+      "category": "selected",
+      "skillNumber": 147,
+      "reason": "Nutzer korrigiert am 05.11.2026 die falsche Dateibenennung: Dieses Bild gehört zu Erweckung der Leidenschaft #147, nicht Erweiterung der Sinne #43.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 253,
+      "category": "selected",
+      "skillNumber": 123,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 254,
+      "category": "selected",
+      "skillNumber": 177,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 255,
+      "category": "selected",
+      "skillNumber": 176,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 256,
+      "category": "selected",
+      "skillNumber": 145,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 257,
+      "category": "selected",
+      "skillNumber": 132,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 258,
+      "category": "selected",
+      "skillNumber": 33,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 259,
+      "category": "selected",
+      "skillNumber": 6,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 260,
+      "category": "selected",
+      "skillNumber": 2,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling. Nutzer bestätigt ausdrücklich Überleben #2 trotz Dateiname Lebensessenz.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 261,
+      "category": "selected",
+      "skillNumber": 247,
+      "reason": "Nutzer bestätigt am 06.11.2026 den durch Regen mit Wanderstock bergauf steigenden Wanderer als Beharrlichkeit #247; nicht den knienden Waldläufer.",
       "candidateSkillNumbers": []
     }
   ],
@@ -5983,18 +6622,17 @@
         ],
         "method": "Exact panel crop; centred black padding; no resampling",
         "sha256": "d9d0539dc9a4c399af61d62c752fcd67fdf3ef689d4d98e037b21eb7dd82f148",
-        "status": "unassigned",
-        "skillNumber": null,
+        "status": "selected",
+        "skillNumber": 81,
         "reviewNumber": 45,
         "originalCandidateFile": "set3__06.png",
         "folder": "Unzugeordnet",
-        "classification": "unassigned",
-        "reviewDecision": "unassigned",
-        "assignmentReason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht.",
-        "candidateSkillNumbers": [
-          81
-        ],
-        "styleAssessment": "compatible"
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich bestätigt: Naturgewalt verwendet Kandidat 45.",
+        "candidateSkillNumbers": [],
+        "styleAssessment": "compatible",
+        "skillName": "Naturgewalt"
       },
       {
         "file": "set4__01.png",
@@ -10884,6 +11522,692 @@
         "reviewDecision": "selected",
         "skillName": "Seelensammler",
         "assignmentReason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105."
+      },
+      {
+        "reviewNumber": 219,
+        "file": "122-voll-durchziehen__bild-219.png",
+        "folder": "Skills/122-voll-durchziehen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Voll durchziehen.png",
+        "sha256": "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e",
+        "sourceSha256": "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 122,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Voll Durchziehen",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 220,
+        "file": "116-unerschoepfliche-hoffnung__bild-220.png",
+        "folder": "Skills/116-unerschoepfliche-hoffnung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Unerschöpfliche Hoffnung.png",
+        "sha256": "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de",
+        "sourceSha256": "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 116,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Unerschöpfliche Hoffnung",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 221,
+        "file": "042-erwachen__bild-221.png",
+        "folder": "Skills/042-erwachen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/erwachen.png",
+        "sha256": "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4",
+        "sourceSha256": "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 42,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Erwachen",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 222,
+        "file": "119-verbessertes-nachladen__bild-222.png",
+        "folder": "Skills/119-verbessertes-nachladen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+        "sha256": "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8",
+        "sourceSha256": "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 119,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Verbessertes Nachladen",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 223,
+        "file": "252-streitkolbentraining__bild-223.png",
+        "folder": "Skills/252-streitkolbentraining",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Streitkobeltraining.png",
+        "sha256": "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a",
+        "sourceSha256": "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 252,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Streitkolbentraining",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 224,
+        "file": "141-eiserner-wille__bild-224.png",
+        "folder": "Skills/141-eiserner-wille",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Eiserner Wille.png",
+        "sha256": "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564",
+        "sourceSha256": "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 141,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Eiserner Wille",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 225,
+        "file": "208-das-ewige-wissen__bild-225.png",
+        "folder": "Skills/208-das-ewige-wissen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Das ewige wissen.png",
+        "sha256": "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed",
+        "sourceSha256": "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 208,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Das ewige Wissen",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 226,
+        "file": "073-lucky-strike__bild-226.png",
+        "folder": "Skills/073-lucky-strike",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+        "sha256": "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da",
+        "sourceSha256": "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 73,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Lucky Strike",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet."
+      },
+      {
+        "reviewNumber": 227,
+        "file": "246-wilde-bindung__bild-227.png",
+        "folder": "Skills/246-wilde-bindung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Wilde bindung.png",
+        "sha256": "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99",
+        "sourceSha256": "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 246,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Wilde Bindung",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt."
+      },
+      {
+        "reviewNumber": 228,
+        "file": "214-ausbrennen__bild-228.png",
+        "folder": "Skills/214-ausbrennen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ausbrennen.png",
+        "sha256": "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4",
+        "sourceSha256": "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 214,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ausbrennen",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt."
+      },
+      {
+        "reviewNumber": 229,
+        "file": "242-assimilation__bild-229.png",
+        "folder": "Skills/242-assimilation",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Assimilation.png",
+        "sha256": "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360",
+        "sourceSha256": "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 242,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Assimilation",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 230,
+        "file": "189-herz-des-verraeters__bild-230.png",
+        "folder": "Skills/189-herz-des-verraeters",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Herz des Verräters.png",
+        "sha256": "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e",
+        "sourceSha256": "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 189,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Herz des Verräters",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 231,
+        "file": "156-waldlaeufer__bild-231.png",
+        "folder": "Skills/156-waldlaeufer",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Waldläufer.png",
+        "sha256": "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c",
+        "sourceSha256": "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 156,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Waldläufer",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 232,
+        "file": "164-natuerlicher-schutz__bild-232.png",
+        "folder": "Skills/164-natuerlicher-schutz",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Natürlicher Schutz.png",
+        "sha256": "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d",
+        "sourceSha256": "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 164,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Natürlicher Schutz",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 233,
+        "file": "158-provozieren__bild-233.png",
+        "folder": "Skills/158-provozieren",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Provokation.png",
+        "sha256": "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585",
+        "sourceSha256": "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 158,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Provozieren",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 234,
+        "file": "149-macht-der-wildnis__bild-234.png",
+        "folder": "Skills/149-macht-der-wildnis",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Macht der Wildnis.png",
+        "sha256": "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31",
+        "sourceSha256": "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 149,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Macht der Wildnis",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 235,
+        "file": "074-festigung-des-glaubens__bild-235.png",
+        "folder": "Skills/074-festigung-des-glaubens",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Festung des Glaubens.png",
+        "sha256": "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba",
+        "sourceSha256": "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 74,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Festigung des Glaubens",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 236,
+        "file": "152-giftpfeil__bild-236.png",
+        "folder": "Skills/152-giftpfeil",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Giftpfeil.png",
+        "sha256": "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47",
+        "sourceSha256": "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 152,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Giftpfeil",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt."
+      },
+      {
+        "reviewNumber": 237,
+        "file": "165-aura-unterdrueckung__bild-237.png",
+        "folder": "Skills/165-aura-unterdrueckung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+        "sha256": "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663",
+        "sourceSha256": "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 165,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Aura Unterdrückung",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 238,
+        "file": "190-keine-gnade__bild-238.png",
+        "folder": "Skills/190-keine-gnade",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+        "sha256": "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939",
+        "sourceSha256": "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 190,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Keine Gnade",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 239,
+        "file": "236-teufelspakt__bild-239.png",
+        "folder": "Skills/236-teufelspakt",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+        "sha256": "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0",
+        "sourceSha256": "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 236,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Teufelspakt",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 240,
+        "file": "178-geist-des-feuers__bild-240.png",
+        "folder": "Skills/178-geist-des-feuers",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+        "sha256": "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0",
+        "sourceSha256": "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 178,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Geist des Feuers",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 241,
+        "file": "174-blutrausch__bild-241.png",
+        "folder": "Skills/174-blutrausch",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+        "sha256": "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5",
+        "sourceSha256": "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 174,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Blutrausch",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 242,
+        "file": "172-kampfinstinkt__bild-242.png",
+        "folder": "Skills/172-kampfinstinkt",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+        "sha256": "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9",
+        "sourceSha256": "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 172,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Kampfinstinkt",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog."
+      },
+      {
+        "reviewNumber": 243,
+        "file": "quelle-020-243.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+        "sha256": "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207",
+        "sourceSha256": "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 20,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Brecher des Lichts",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 244,
+        "file": "quelle-023-244.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png",
+        "sha256": "3dc21534db6835a5ab90f1e503212b2e4eb3b2cfc81568ca36cf225dd818737b",
+        "sourceSha256": "3dc21534db6835a5ab90f1e503212b2e4eb3b2cfc81568ca36cf225dd818737b",
+        "position": 1,
+        "status": "unassigned",
+        "skillNumber": null,
+        "candidateSkillNumbers": [
+          23
+        ]
+      },
+      {
+        "reviewNumber": 245,
+        "file": "quelle-023-245.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+        "sha256": "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53",
+        "sourceSha256": "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 23,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Donnernde Lanze",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 246,
+        "file": "quelle-037-246.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+        "sha256": "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b",
+        "sourceSha256": "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 37,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Entzugspfeil",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 247,
+        "file": "quelle-041-247.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+        "sha256": "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2",
+        "sourceSha256": "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 41,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Erste Hilfe",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 248,
+        "file": "quelle-051-248.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+        "sha256": "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9",
+        "sourceSha256": "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 51,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Feuerpfeil",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 249,
+        "file": "quelle-065-249.png",
+        "folder": "Unzugeordnet",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+        "sha256": "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61",
+        "sourceSha256": "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 65,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Klingentornado",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 250,
+        "file": "223-geschwindigkeit-der-dox__bild-250.png",
+        "folder": "Skills/223-geschwindigkeit-der-dox",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+        "sha256": "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9",
+        "sourceSha256": "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 223,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Geschwindigkeit der Dox",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 251,
+        "file": "155-sechster-sinn__bild-251.png",
+        "folder": "Skills/155-sechster-sinn",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+        "sha256": "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c",
+        "sourceSha256": "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 155,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Sechster Sinn",
+        "assignmentReason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen."
+      },
+      {
+        "reviewNumber": 252,
+        "file": "147-erweckung-der-leidenschaft__bild-252.png",
+        "folder": "Skills/147-erweckung-der-leidenschaft",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+        "sha256": "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d",
+        "sourceSha256": "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 147,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Erweckung der Leidenschaft",
+        "assignmentReason": "Nutzer korrigiert am 05.11.2026 die falsche Dateibenennung: Dieses Bild gehört zu Erweckung der Leidenschaft #147, nicht Erweiterung der Sinne #43."
+      },
+      {
+        "reviewNumber": 253,
+        "file": "123-wiederaufladung__bild-253.png",
+        "folder": "Skills/123-wiederaufladung",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+        "sha256": "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d",
+        "sourceSha256": "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 123,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Wiederaufladung",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 254,
+        "file": "177-ungebrochen__bild-254.png",
+        "folder": "Skills/177-ungebrochen",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+        "sha256": "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2",
+        "sourceSha256": "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 177,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ungebrochen",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 255,
+        "file": "176-ewiger-sieger__bild-255.png",
+        "folder": "Skills/176-ewiger-sieger",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+        "sha256": "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913",
+        "sourceSha256": "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 176,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Ewiger Sieger",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 256,
+        "file": "145-durchhalten__bild-256.png",
+        "folder": "Skills/145-durchhalten",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+        "sha256": "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1",
+        "sourceSha256": "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 145,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Durchhalten",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 257,
+        "file": "132-zweihaendiges-streitkolbentraining__bild-257.png",
+        "folder": "Skills/132-zweihaendiges-streitkolbentraining",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+        "sha256": "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d",
+        "sourceSha256": "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 132,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Zweihändiges Streitkolbentraining",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 258,
+        "file": "033-energie-umwandler__bild-258.png",
+        "folder": "Skills/033-energie-umwandler",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+        "sha256": "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b",
+        "sourceSha256": "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 33,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Energie Umwandler",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 259,
+        "file": "006-adrenalin__bild-259.png",
+        "folder": "Skills/006-adrenalin",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+        "sha256": "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751",
+        "sourceSha256": "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 6,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Adrenalin",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling."
+      },
+      {
+        "reviewNumber": 260,
+        "file": "002-uberleben__bild-260.png",
+        "folder": "Skills/002-uberleben",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+        "sha256": "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870",
+        "sourceSha256": "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 2,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Überleben",
+        "assignmentReason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling. Nutzer bestätigt ausdrücklich Überleben #2 trotz Dateiname Lebensessenz."
+      },
+      {
+        "reviewNumber": 261,
+        "file": "247-beharrlichkeit__bild-261.png",
+        "folder": "Skills/247-beharrlichkeit",
+        "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+        "sha256": "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9",
+        "sourceSha256": "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9",
+        "position": 1,
+        "status": "selected",
+        "skillNumber": 247,
+        "candidateSkillNumbers": [],
+        "classification": "selected",
+        "reviewDecision": "selected",
+        "skillName": "Beharrlichkeit",
+        "assignmentReason": "Nutzer bestätigt am 06.11.2026 den durch Regen mit Wanderstock bergauf steigenden Wanderer als Beharrlichkeit #247; nicht den knienden Waldläufer."
       }
     ],
     "reviewNotes": [
@@ -10994,6 +12318,11 @@
         "number": 248,
         "name": "Kreuzhieb",
         "note": "Möglicherweise mit Kreuzi gemeint; exakten Skill noch abgleichen."
+      },
+      {
+        "number": 141,
+        "name": "Eiserner Wille",
+        "note": "Nutzer erinnert sich möglicherweise an ein bereits erstelltes Bild; Quelle und Zuordnung noch ungeklärt."
       }
     ]
   },
@@ -11046,7 +12375,11 @@
     "04d9f6bc3c4933211fc8617bd4463c9130e984276a515bd4042823802f991683": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
     "4f38bfcd5cbd3e52d87b80b9f281749458bb43c734b96ecb95818fb6fb1fee8f": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
     "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a": "Nutzer wählt für Morrak-Meister ausschließlich den violetten Kopf; anderes Bild als Reserve behalten.",
-    "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten."
+    "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten.",
+    "90d67e128065cf874d5e313db19b9695feee4660c68f1ebc9499eaf0cbb8ea3b": "Vom Nutzer eingereichte unzugeordnete Waldläufer-Vorlage; mögliche Verwendung für Waldläufer #156 prüfen, noch keine Auswahl.",
+    "40a8ce713d6125427825eb3138d34eebb7f4c58ef24ba4ac32db6d6ae990c9c7": "Vom Nutzer zur gemeinsamen späteren Skillzuordnung eingereichte Vorlage; noch keine feste Zuordnung.",
+    "280352b02a29b68462dbd735044533bce5787a5e73c6277af477279b5e67d286": "Vom Nutzer zur gemeinsamen späteren Skillzuordnung eingereichte Vorlage; noch keine feste Zuordnung.",
+    "b8090ef588eac6db2d06c6c2fc8870594e0d6f6f489f1e01968b66ee55def37d": "05.11.2026: mögliche Alternative zu Skill 64; vorhandene Auswahl bleibt auf Nutzerwunsch zunächst bestehen. Kleine Heilung ist nur Kandidat für Heilung #64."
   },
   "reviewBatches": [
     "2026-11-01-first-visual-review",

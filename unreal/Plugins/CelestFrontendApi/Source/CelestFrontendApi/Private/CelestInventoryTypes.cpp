@@ -103,7 +103,7 @@ bool FCelestInventoryState::Move(const FString& Id,int32 Slot,bool bStorage)
     auto Copy=*this;auto& Items=bStorage?Copy.StorageEntries:Copy.Entries;
     auto* E=Items.FindByPredicate([&](const auto& V){return V.InstanceId==Id;});if(!E)return false;
     auto* Other=Items.FindByPredicate([&](const auto& V){return V.Slot==Slot;});
-    if(Other==E)return true;
+    if(Other==E)return false;
     if(Other&&Other->DefinitionId==E->DefinitionId)
     {
         const int32 Count=FMath::Min(E->Amount,Copy.Definition(E->DefinitionId)->StackLimit-Other->Amount);

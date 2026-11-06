@@ -42,6 +42,7 @@ struct CELESTFRONTENDAPI_API FCelestPlayState
     UPROPERTY() TArray<FCelestToolbarSkill> ToolbarSkills;
     UPROPERTY() TArray<FString> CompletedSkillQuests;
     UPROPERTY() TArray<FCelestActiveBuff> ActiveBuffs;
+    UPROPERTY(NotReplicated) TArray<FCelestSkillCooldown> SavedSkillCooldowns; // UTC; runtime SkillCooldowns supplies owner HUD.
     bool bHasVitals = false;
     UPROPERTY() int32 ForgottenSpellTarget=0;
     double UnbrokenCooldownRemaining=0;

@@ -44,13 +44,20 @@ struct FCelestCreatureDebuff
     UPROPERTY() double MovementSlow=0;
     UPROPERTY() bool bStun=false;
     double NextTick=0;
+    // Runtime identity survives array moves, but is never sent to clients.
+    uint64 PeriodicId=0;
     double Interval=1;
     int32 SourceLevel=1;
+    uint64 SourceLifeId=0;
     TWeakObjectPtr<AController> Instigator;
 };
 
 namespace CelestDebuffs
 {
+    double CurrentRandomDamageBonus(const FCelestCreatureDebuff& Effect);
+    // Callback returns false when a hit ended the target's lifecycle.
+    bool ProcessPeriodic(TArray<FCelestCreatureDebuff>& List,double Now,
+        TFunctionRef<bool(const FCelestCreatureDebuff&)> ApplyTick);
     double Now(const AActor* Actor);
     void TrimDependentEffects(TArray<FCelestCreatureDebuff>& List);
     bool Apply(TArray<FCelestCreatureDebuff>& List,int32 Number,AActor* Source,AController* Instigator,

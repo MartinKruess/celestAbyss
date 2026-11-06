@@ -21,13 +21,14 @@ public:
     }
     virtual ~FCelestPlaySequence()
     {
+        if (Dedicated->HasPendingWork()) Dedicated->DiscardForRollback();
         Front->Deinitialize(); Dedicated->Deinitialize(); Front->RemoveFromRoot(); Dedicated->RemoveFromRoot(); Owner->RemoveFromRoot();
         GetMutableDefault<UCelestFrontendApiSettings>()->BackendBaseUrl = OldUrl;
     }
     virtual bool Update() override
     {
         if (bWaiting) { if (FPlatformTime::Seconds() - Started < 25) return false; Test->AddError(TEXT("Play HTTP sequence timeout")); return true; }
-        if (Step >= 9) return true;
+        if (Step >= 15) return true;
         bWaiting = true; Started = FPlatformTime::Seconds();
         const TWeakPtr<FCelestPlaySequence> Weak = StaticCastSharedRef<FCelestPlaySequence>(AsShared());
         if (Step < 3)
@@ -62,6 +63,45 @@ public:
                 }
             });
         }
+        else if (Step==11 || Step==13)
+        {
+            Dedicated->Admit(Ticket,[Weak](const FGuid& Handle,const FCelestAdmission&,const FCelestFrontendError& Error)
+            {
+                if(auto Self=Weak.Pin())
+                {
+                    Self->Test->TestFalse(TEXT("Failed admission never exposes a handle"),Handle.IsValid());
+                    Self->Test->TestEqual(TEXT("Admission failure reaches caller"),Error.Code,FString(Self->Step==11?TEXT("NETWORK_ERROR"):TEXT("INVALID_RESPONSE")));
+                    Self->Next();
+                }
+            });
+        }
+        else if (Step==12 || Step==14)
+        {
+            Test->TestTrue(TEXT("Lost or malformed admission is cancelled, retrying transient abort failure"),Dedicated->Drain(25));
+            Test->TestFalse(TEXT("Admission recovery does not remain pending"),Dedicated->HasPendingWork());
+            Next();
+        }
+        else if (Step==9)
+        {
+            Dedicated->Admit(Ticket,[Weak](const FGuid& Handle,const FCelestAdmission&,const FCelestFrontendError& Error)
+            {
+                if(auto Self=Weak.Pin()){Self->Test->TestTrue(TEXT("Second fixture lease admitted"),Error.Code.IsEmpty());Self->Handle=Handle;Self->Next();}
+            });
+        }
+        else if (Step==10)
+        {
+            Dedicated->Save(Handle,Snapshot,false,[Weak](const FCelestFrontendError& Error)
+            {
+                if(auto Self=Weak.Pin())
+                {
+                    Self->Test->TestEqual(TEXT("Permanent rejection reaches caller"),Error.HttpStatus,413);
+                    Self->Dedicated->Save(Self->Handle,Self->Snapshot,false,[Weak](const FCelestFrontendError& Again)
+                    {
+                        if(auto Current=Weak.Pin()){Current->Test->TestEqual(TEXT("Permanent rejection is retained without HTTP retry"),Again.HttpStatus,413);Current->Next();}
+                    });
+                }
+            });
+        }
         else if (Step==6 || Step==7)
         {
             Dedicated->CheckSessions([Weak](const TArray<FCelestSessionDecision>& Decisions)
@@ -84,12 +124,31 @@ public:
             bool Confirmed=false;
             Dedicated->EndSession(Handle,Snapshot,true,[&Confirmed](){Confirmed=true;});
             Test->TestFalse(TEXT("Client completion cannot precede the acknowledged final save"),Confirmed);
-            Dedicated->Drain();
+            Test->TestTrue(TEXT("Final save drains within test deadline"),Dedicated->Drain(25));
             Test->TestTrue(TEXT("Client completion follows successful revocation and final-save retry"),Confirmed);
             Test->TestFalse(TEXT("Shutdown waits until revocation and failed final save recover"),Dedicated->HasPendingWork());
             Front->InvalidateSession();
             Test->TestFalse(TEXT("Server logout clears both frontend credentials"),Front->CanResumeSession());
             Next();
+        }
+        else if (Step==5)
+        {
+            // Retry of the lost acknowledgement is in flight while 100 callers
+            // submit successors. Only the newest accepted snapshot is sent.
+            Snapshot.Experience=88;
+            for(int32 I=0;I<100;++I)
+            {
+                auto State=Snapshot;State.Experience=25+I;
+                Dedicated->Save(Handle,State,false,[Weak,I](const FCelestFrontendError& Error)
+                {
+                    if(auto Self=Weak.Pin())
+                    {
+                        if(I<64)Self->Test->TestTrue(TEXT("Accepted coalesced save confirmed"),Error.Code.IsEmpty());
+                        else Self->Test->TestEqual(TEXT("Excess callbacks receive bounded backpressure"),Error.Code,FString(TEXT("SAVE_BACKPRESSURE")));
+                        if(++Self->SaveCallbacks==100)Self->Next();
+                    }
+                });
+            }
         }
         else Dedicated->Save(Handle, Snapshot, false, [Weak](const FCelestFrontendError& Error)
         {
@@ -112,6 +171,7 @@ private:
     FGuid Handle;
     FCelestPlayState Snapshot;
     int32 Step = 0;
+    int32 SaveCallbacks = 0;
     bool bWaiting = false;
     double Started = 0;
 };

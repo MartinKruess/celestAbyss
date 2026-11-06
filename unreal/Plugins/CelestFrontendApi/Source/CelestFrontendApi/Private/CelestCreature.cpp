@@ -243,5 +243,12 @@ void ACelestCreature::ApplyLandedDebuffs(const FDamageEvent& Event,AController* 
     AActor* Source=EventInstigator?EventInstigator->GetPlayerState<ACelestPlayerState>():nullptr;
     if(E.PassiveSource.IsValid())Source=E.PassiveSource.Get();
     if(!Source)Source=Causer;
-    if(!E.bPeriodic||E.PassiveActionId>0)CelestDebuffs::ApplyHitEffects(this,Source,EventInstigator,E.SkillNumber,E.Debuffs);
+    if(!E.bPeriodic||E.PassiveActionId>0)
+    {
+        CelestDebuffs::ApplyHitEffects(this,Source,EventInstigator,E.SkillNumber,E.Debuffs);
+        // A disconnected projectile remains a valid source until impact; its
+        // level must survive after that temporary actor is destroyed as well.
+        if(E.bHasAttackerRatings&&!EventInstigator&&Source==Causer)
+            for(auto& D:Debuffs)if(D.SourceActor==Source)D.SourceLevel=E.AttackerLevel;
+    }
 }

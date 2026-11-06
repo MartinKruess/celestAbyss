@@ -17,11 +17,16 @@ test('enemy modifiers and controls retain resolved rank values and durations',()
  const root=buildProjectileRanks(get(16),'herbalist').at(-1).debuffs[0];assert.equal(root.kind,'root');assert.equal(root.seconds,3);
  const slow=buildProjectileRanks(get(125),'herbalist').at(-1).debuffs[0];assert.ok(Math.abs(slow.value-.1)<1e-9);assert.equal(slow.seconds,5);
 });
-test('single target root plus dot and silence use catalog delivery; specials and areas stay gated',()=>{
+test('single target debuffs and implemented areas use catalog delivery; deferred mechanics stay gated',()=>{
  const ice=buildProjectileRanks(get(30),'healer').at(-1);assert.equal(ice.debuffs.length,2);assert.equal(ice.debuffs[1].value,44);assert.equal(ice.debuffs[1].seconds,4);
  assert.equal(buildProjectileRanks(get(220),'druid').at(-1).debuffs[0].kind,'spellSuppression');
  assert.equal(buildProjectileRanks(get(61),'gladiator')[0].rangeCentimeters,200);
- for(const n of [9,31,100,103,112])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
+ for(const n of [9,100,103])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
+ for(const n of [31,112]){
+  const ranks=buildProjectileRanks(get(n),'herbalist');
+  assert.equal(ranks.length,get(n).maxSkillLv);
+  for(const rank of ranks){assert.equal(rank.areaExecution.number,n);assert.ok(rank.areaExecution.phases.length>0);}
+ }
 });
 test('freeze protection shares the successful freeze roll and never applies independently',()=>{
  const d=buildProjectileRanks(get(46),'herbalist')[0].debuffs;assert.equal(d.length,2);

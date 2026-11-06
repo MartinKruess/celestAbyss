@@ -1,6 +1,5 @@
 import {buildDashRanks} from './dashSkills.js';
 import { SkillDataModel } from '../models/skillSchema.js';
-import { ClassTemplateModel } from '../models/classTemplateSchema.js';
 import { canonicalStatClass } from './characterStats.js';
 import { skillClassVariant } from './skillClassVariant.js';
 import { learnableSkillLevel } from './skillLearningLimits.js';
@@ -19,11 +18,8 @@ import { buildAttackTriggeredPassiveRanks } from './attackTriggeredPassives.js';
 import { buildTargetProcRanks,targetPassiveSchools } from './targetPassives.js';
 const text = (value, max) => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, max);
 const integer = (n, min = 0) => Number.isSafeInteger(n) && n >= min;
-// Same legacy class/advancement names used by the existing skill-level resolver.
-export const namesByClass = { druid: ['Druide','Alchemist'], shaman: ['Shamane','High Elves'], healer: ['Healer','Priest'],
-  gladiator: ['Gladiator','Berserker'], butcher: ['Butcher','Destroyer'], knight: ['Knight','Templar','Ritter','Tempelritter'],
-  adventurer: ['Adventure','Adventurer','Abenteuer','Scout'], hunter: ['Hunter','Archer'], summoner: ['Summoner','Soulseeker'],
-  villian: ['Villian','Shadowwarrior'], herbalist: ['Herbalist','Witcher'], luminet: ['Luminet','Lightmage'], ritualist: ['Ritualist','Bloodmage','Ritualiost'] };
+import {classDefinitionNames, classLineage} from './classIdentity.js';
+export const namesByClass=classDefinitionNames;
 const raceByClass=Object.fromEntries(Object.entries(classRaces).map(([key,race])=>[canonicalStatClass(key),race]));
 export function buildCharacterSkills(definitions, classKey, learned = [], race = raceByClass[classKey]) {
   // Historical class aliases can match multiple race cores; use the character's
@@ -68,9 +64,8 @@ export function buildCharacterSkills(definitions, classKey, learned = [], race =
 }
 export async function loadCharacterSkills(character, { includeUndiscovered = false, includeFuture = false } = {}) {
   const key = canonicalStatClass(character.class);
-  const template = await ClassTemplateModel.findOne({ key }).select('displayName advancementName').lean();
-  if (!template) throw characterError('CLASS_STATS_NOT_CONFIGURED', 503);
-  const names = [...new Set([character.class, template.displayName, template.advancementName, ...(namesByClass[key] ?? [])].filter(Boolean))];
+  if(!classLineage(key))throw characterError('CLASS_STATS_NOT_CONFIGURED',503);
+  const names=namesByClass[key];
   const definitions = await SkillDataModel.find({ charClass: { $in: names } }).lean();
   const catalog=buildCharacterSkills(definitions, key, character.learnedSkills ?? [],character.race??raceByClass[key]);
   return includeFuture ? dedicatedSkillCatalog(catalog,character) : includeUndiscovered?catalog:catalog.filter(s=>discoveredSkill(s,character));

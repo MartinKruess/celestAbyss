@@ -22,9 +22,15 @@ bool FCelestStorageWatchdogTest::RunTest(const FString&)
     FCelestStorageWatchdog Recovery; Recovery.Probe(false,0);Recovery.Probe(true,119);
     TestEqual(TEXT("Recovery before the threshold avoids a restart"),Recovery.Tick(240),-1);
     FCelestStorageWatchdog Partial;const FGuid Bad=FGuid::NewGuid(),Good=FGuid::NewGuid();Partial.Save(Bad,false,true,0);
-    for (int32 Now=30;Now<=600;Now+=30) { Partial.Save(Good,true,false,Now);TestEqual(TEXT("Other successful character saves prevent a global restart"),Partial.Tick(Now),-1); }
+    for (int32 Now=30;Now<=90;Now+=30) { Partial.Save(Good,true,false,Now);TestEqual(TEXT("Transient per-character failure gets a grace period"),Partial.Tick(Now),-1); }
+    Partial.Save(Good,true,false,120);
+    TestEqual(TEXT("Other character saves cannot hide a persistent failure"),Partial.Tick(120),120);
+    TestEqual(TEXT("Per-character failure reaches controlled shutdown"),Partial.Tick(240),0);
+    FCelestStorageWatchdog Healed;Healed.Save(Bad,false,true,0);Healed.Save(Bad,true,false,119);
+    TestEqual(TEXT("Only the affected character success clears its failure"),Healed.Tick(240),-1);
     FCelestStorageWatchdog Invalid;Invalid.Save(Bad,false,false,0);
-    TestEqual(TEXT("A validation error does not restart the world"),Invalid.Tick(600),-1);
+    TestEqual(TEXT("Permanent save rejection starts bounded shutdown immediately"),Invalid.Tick(0),120);
+    TestEqual(TEXT("Permanent rejection never hangs departure indefinitely"),Invalid.Tick(120),0);
     return true;
 }
 
@@ -44,7 +50,7 @@ bool FCelestLifecycleTest::RunTest(const FString&)
     Mode->EndParticipation(Controller,true,false,TEXT(""),false);
     TestNull(TEXT("Server has unpossessed the pawn without client cooperation"),Controller->GetPawn());
     TestTrue(TEXT("World pawn is destroyed on the server"),Pawn->IsActorBeingDestroyed());
-    TestTrue(TEXT("Outstanding player projectile cannot hit after despawn"),Projectile->IsActorBeingDestroyed());
+    TestFalse(TEXT("Already launched projectile may finish after departure"),Projectile->IsActorBeingDestroyed());
     TestFalse(TEXT("Player state no longer authorizes gameplay"),State->bCharacterLoaded);
     TestTrue(TEXT("This connection cannot submit a new admission"),Controller->HasEndedGameSession());
     TestFalse(TEXT("Game connection removed immediately"),Mode->Connections.Contains(Controller));

@@ -6,7 +6,7 @@
 #include "CelestMagicProjectile.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCombatRange.h"
-#include "CelestCombatDamage.h"
+#include "CelestSkillDamage.h"
 #include "CelestCombatHit.h"
 #include "CelestShieldAnimation.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -16,174 +16,420 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TimerManager.h"
 
-bool ACelestCharacter::ValidateSkillTarget(ACelestCreature* Target,double Range) const
+bool ACelestCharacter::ValidateSkillTarget(ACelestCreature *Target, double Range) const
 {
-    const auto* S=GetPlayerState<ACelestPlayerState>();
-    return (!S||!S->ForcedAttackTarget()||S->ForcedAttackTarget()==Target)&&IsValid(Target)&&!Target->bDead&&CelestCombatRange::VisibleWithin(const_cast<ACelestCharacter*>(this),Target,Range>0?Range:S?CelestCombatRange::ForClass(S->Character.ClassKey):CelestCombatRange::Magic);
+    const auto *S = GetPlayerState<ACelestPlayerState>();
+    return (!S || !S->ForcedAttackTarget() || S->ForcedAttackTarget() == Target) && IsValid(Target) && !Target->bDead &&
+           CelestCombatRange::VisibleWithin(const_cast<ACelestCharacter *>(this), Target,
+                                            Range > 0 ? Range
+                                            : S       ? CelestCombatRange::ForClass(S->Character.ClassKey)
+                                                      : CelestCombatRange::Magic);
 }
-void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar,int32 Index,ACelestCreature* Target)
+void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 Index, ACelestCreature *Target)
 {
-    auto* State=GetPlayerState<ACelestPlayerState>();
-    auto* PC=Cast<ACelestPlayerController>(GetController());
-    if(bDashActive||!HasAuthority() || !State || !State->bCharacterLoaded || State->Health.Current<=0 || CastingSkill!=0||GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))return;
-    const auto* Binding=State->Progress.ToolbarSkills.FindByPredicate([=](const auto& B){return B.Bar==Bar && B.Index==Index;});
-    if(!Binding)return;
-    const auto* Skill=State->Skills.FindByPredicate([&](const auto& S){return S.Number==Binding->Number;});
-    auto Notice=[&](const TCHAR* Message){if(PC)PC->ClientInventoryNotice(Message);};
-    if(!Skill || !Skill->bLearnedLevelKnown || Skill->LearnedLevel<1)return;
-    if(Skill->Type==TEXT("passive")){Notice(TEXT("Passive Faehigkeiten werden automatisch ausgeloest."));return;}
-    if(!State->CanUseSkill(*Skill)){Notice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
-    if(!Skill->DashRanks.IsEmpty()){StartDash(*Skill);return;}
-    if(!Skill->HealingRanks.IsEmpty()){StartHealingCast(*Skill);return;}
-    if(!Skill->MovementBuffRanks.IsEmpty()){StartMovementBuffCast(*Skill,Target);return;}
-    if(!Skill->BuffUnavailableReason.IsEmpty()){Notice(*Skill->BuffUnavailableReason);return;}
-    if(CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)){StartArrowSkillCast(*Skill,Target);return;}
-    if(!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))
-    {Notice(TEXT("Dieser Skill hat noch keine Spielausfuehrung."));return;}
-    auto Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];Rank.Mana=State->EffectiveSkillMana(Rank.Mana,Skill->Number);Rank.CastSeconds=Skill->Number==186?0.:State->EffectiveSkillCast(Rank.CastSeconds,Skill->Number);
-    if(Skill->Number==185||Skill->Number==186){StartSoulCast(*Skill,Rank,Target);return;}
-    const double Now=GetWorld()->GetTimeSeconds();
-    if(Rank.BurstWindowSeconds>0?!State->CanUseKunai(Rank,Now):State->SkillCooldownRemaining(Skill->Number,Now)>0)
-    {Notice(TEXT("Skill ist noch in der Abklingzeit."));return;}
-    if(Rank.bRequiresStealth&&!State->IsStealthed()){Notice(TEXT("Dieser Angriff braucht aktive Tarnung."));return;}
-    if(!Rank.AreaExecutionJson.IsEmpty()){StartBatchArea(*Skill,Rank,Target);return;}
-    if(Skill->Number==230){StartBreakthrough(*Skill,Rank);return;}
-    if(Rank.AreaRadiusCentimeters>0){StartPhysicalArea(*Skill,Rank);return;}
-    if(Rank.DanceHitCount>0){StartDeadlyDance(*Skill,Rank,Target);return;}
-    if(!ValidateSkillTarget(Target,Rank.RangeCentimeters)){Notice(Rank.bPhysicalDirect?TEXT("Nahkampfangriff: lebendes Ziel, freie Sicht und hoechstens 2 Meter bis zur Zieloberflaeche erforderlich."):TEXT("Skill: lebendes Ziel, freie Sicht und hoechstens 10 Meter Abstand erforderlich."));return;}
-    if(GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling())
-    {Notice(TEXT("Zum Zaubern bitte stehen bleiben."));return;}
-    if(!State->Mana.bReady || State->Mana.Current+1e-9<Rank.Mana){Notice(TEXT("Nicht genug Mana."));return;}
-    if(!State->CanPayAttackSkill(Rank.Mana)){Notice(TEXT("Nicht genug Leben fuer Opfergabe."));return;}
-    if(Skill->Number==53){StartBoundShot(*Skill,Rank,Target);return;}
-    if(Rank.ShadowChargeMinSeconds>0){StartShadowCharge(*Skill,Rank,Target);return;}
-    if(Rank.bPhysicalDirect&&(Skill->Number==19||Skill->Number==55||Skill->Number==94||Skill->Number==23||Skill->Number==95))
-    {StartShieldSkillCast(*Skill,Rank,Target);return;}
+    auto *State = GetPlayerState<ACelestPlayerState>();
+    auto *PC = Cast<ACelestPlayerController>(GetController());
+    if (bDashActive || !HasAuthority() || !State || !State->bCharacterLoaded || State->Health.Current <= 0 ||
+        CastingSkill != 0 || GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))
+        return;
+    const auto *Binding =
+        State->Progress.ToolbarSkills.FindByPredicate([=](const auto &B) { return B.Bar == Bar && B.Index == Index; });
+    if (!Binding)
+        return;
+    const auto *Skill = State->Skills.FindByPredicate([&](const auto &S) { return S.Number == Binding->Number; });
+    auto Notice = [&](const TCHAR *Message) {
+        if (PC)
+            PC->ClientInventoryNotice(Message);
+    };
+    if (!Skill || !Skill->bLearnedLevelKnown || Skill->LearnedLevel < 1)
+        return;
+    if (Skill->Type == TEXT("passive"))
+    {
+        Notice(TEXT("Passive Faehigkeiten werden automatisch ausgeloest."));
+        return;
+    }
+    if (!State->CanUseSkill(*Skill))
+    {
+        Notice(TEXT("Durch Debuff gerade nicht einsetzbar."));
+        return;
+    }
+    if (!Skill->DashRanks.IsEmpty())
+    {
+        StartDash(*Skill);
+        return;
+    }
+    if (!Skill->HealingRanks.IsEmpty())
+    {
+        StartHealingCast(*Skill);
+        return;
+    }
+    if (!Skill->MovementBuffRanks.IsEmpty())
+    {
+        StartMovementBuffCast(*Skill, Target);
+        return;
+    }
+    if (!Skill->BuffUnavailableReason.IsEmpty())
+    {
+        Notice(*Skill->BuffUnavailableReason);
+        return;
+    }
+    if (CelestArrow::CanUseSkill(State->Character.ClassKey, Skill->Number))
+    {
+        StartArrowSkillCast(*Skill, Target);
+        return;
+    }
+    if (!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel - 1))
+    {
+        Notice(TEXT("Dieser Skill hat noch keine Spielausfuehrung."));
+        return;
+    }
+    auto Rank = Skill->ProjectileRanks[Skill->LearnedLevel - 1];
+    Rank.Mana = State->EffectiveSkillMana(Rank.Mana, Skill->Number);
+    Rank.CastSeconds = Skill->Number == 186 ? 0. : State->EffectiveSkillCast(Rank.CastSeconds, Skill->Number);
+    if (Skill->Number == 185 || Skill->Number == 186)
+    {
+        StartSoulCast(*Skill, Rank, Target);
+        return;
+    }
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (Rank.BurstWindowSeconds > 0 ? !State->CanUseKunai(Rank, Now)
+                                    : State->SkillCooldownRemaining(Skill->Number, Now) > 0)
+    {
+        Notice(TEXT("Skill ist noch in der Abklingzeit."));
+        return;
+    }
+    if (Rank.bRequiresStealth && !State->IsStealthed())
+    {
+        Notice(TEXT("Dieser Angriff braucht aktive Tarnung."));
+        return;
+    }
+    if (!Rank.AreaExecutionJson.IsEmpty())
+    {
+        StartBatchArea(*Skill, Rank, Target);
+        return;
+    }
+    if (Skill->Number == 230)
+    {
+        StartBreakthrough(*Skill, Rank);
+        return;
+    }
+    if (Rank.AreaRadiusCentimeters > 0)
+    {
+        StartPhysicalArea(*Skill, Rank);
+        return;
+    }
+    if (Rank.DanceHitCount > 0)
+    {
+        StartDeadlyDance(*Skill, Rank, Target);
+        return;
+    }
+    if (!ValidateSkillTarget(Target, Rank.RangeCentimeters))
+    {
+        Notice(Rank.bPhysicalDirect
+                   ? TEXT("Nahkampfangriff: lebendes Ziel, freie Sicht und hoechstens 2 Meter bis zur Zieloberflaeche "
+                          "erforderlich.")
+                   : TEXT("Skill: lebendes Ziel, freie Sicht und hoechstens 10 Meter Abstand erforderlich."));
+        return;
+    }
+    if (GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
+    {
+        Notice(TEXT("Zum Zaubern bitte stehen bleiben."));
+        return;
+    }
+    if (!State->Mana.bReady || State->Mana.Current + 1e-9 < Rank.Mana)
+    {
+        Notice(TEXT("Nicht genug Mana."));
+        return;
+    }
+    if (!State->CanPayAttackSkill(Rank.Mana))
+    {
+        Notice(TEXT("Nicht genug Leben fuer Opfergabe."));
+        return;
+    }
+    if (Skill->Number == 53)
+    {
+        StartBoundShot(*Skill, Rank, Target);
+        return;
+    }
+    if (Rank.ShadowChargeMinSeconds > 0)
+    {
+        StartShadowCharge(*Skill, Rank, Target);
+        return;
+    }
+    if (Rank.bPhysicalDirect && (Skill->Number == 19 || Skill->Number == 55 || Skill->Number == 94 ||
+                                 Skill->Number == 23 || Skill->Number == 95))
+    {
+        StartShieldSkillCast(*Skill, Rank, Target);
+        return;
+    }
     // No payment or cooldown yet. The server revalidates on successful release.
     CancelHealingAura();
-    CastingSkill=Skill->Number;CastingRank=Rank;SkillTarget=Target;bWantsToRun=false;
+    CastingSkill = Skill->Number;
+    CastAction.AttackRank = Rank;
+    CastAction.Target = Target;
+    bWantsToRun = false;
     BeginSkillAction(Rank.CastSeconds);
-    if(Rank.bPhysicalDirect||Rank.bPhysicalProjectile)MulticastArrowFacing(Target->GetActorLocation());
-    else MulticastSkillWindup(Target->GetActorLocation(),float(Rank.CastSeconds));
-    if(Rank.CastSeconds<=0)CompleteSkillCast();
-    else GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::CompleteSkillCast,Rank.CastSeconds,false);
+    if (Rank.bPhysicalDirect || Rank.bPhysicalProjectile)
+        MulticastArrowFacing(Target->GetActorLocation());
+    else
+        MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
+    if (Rank.CastSeconds <= 0)
+        CompleteSkillCast();
+    else
+        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, Rank.CastSeconds,
+                                        false);
 }
-void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim,float CastSeconds)
+void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float CastSeconds)
 {
-    FRotator Facing=(Aim-GetActorLocation()).Rotation();Facing.Pitch=0;Facing.Roll=0;SetActorRotation(Facing);
+    FRotator Facing = (Aim - GetActorLocation()).Rotation();
+    Facing.Pitch = 0;
+    Facing.Roll = 0;
+    SetActorRotation(Facing);
     // Reuse the approved orb gesture without editing its asset. Frame 39 releases.
-    if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft.A_OrbPalmDrive_Draft")))
-        if(auto* Instance=GetMesh()->GetAnimInstance())
-            AttackMontage=Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.01f,.06f,.65f/FMath::Max(.01f,CastSeconds));
+    if (auto *Animation = LoadObject<UAnimSequence>(
+            nullptr, TEXT("/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft.A_OrbPalmDrive_Draft")))
+        if (auto *Instance = GetMesh()->GetAnimInstance())
+            AttackMontage = Instance->PlaySlotAnimationAsDynamicMontage(Animation, TEXT("DefaultSlot"), .01f, .06f,
+                                                                        .65f / FMath::Max(.01f, CastSeconds));
 }
 void ACelestCharacter::CancelSkillCast()
 {
-    if(bBatchEnergyActive){auto* State=GetPlayerState<ACelestPlayerState>();if(State&&State->Health.Current>0&&!State->bDead)return;bBatchEnergyActive=false;}
-    if(CastingSkill==230){ResetBreakthrough();if(bDashActive)CancelDash(false);}
+    if (bBatchEnergyActive)
+    {
+        auto *State = GetPlayerState<ACelestPlayerState>();
+        if (State && State->Health.Current > 0 && !State->bDead)
+            return;
+        bBatchEnergyActive = false;
+    }
+    if (CastingSkill == 230)
+    {
+        ResetBreakthrough();
+        if (bDashActive)
+            CancelDash(false);
+    }
     ResetAreaHitSequence();
-    if(CastingSkill==113)ResetDeadlyDance();
-    if(CastingSkill==53)ResetBoundShot();
-    if(CastingSkill==90){bShadowChargeAuthorized=false;ShadowChargeLifeId=0;if(bDashActive)CancelDash(false);}
-    if(bShieldSkillActive&&(CastingSkill==19||CastingSkill==55))MulticastShieldSkill(FVector::ZeroVector,24,0);
+    if (CastingSkill == 113)
+        ResetDeadlyDance();
+    if (CastingSkill == 53)
+        ResetBoundShot();
+    if (CastingSkill == 90)
+    {
+        bShadowChargeAuthorized = false;
+        ShadowChargeLifeId = 0;
+        if (bDashActive)
+            CancelDash(false);
+    }
+    if (Shield.bActive && (CastingSkill == 19 || CastingSkill == 55))
+        MulticastShieldSkill(FVector::ZeroVector, 24, 0);
     ResetShieldSkill();
-    if(!CastingSkill)return;
-    if(CelestArrow::IsSkill(CastingSkill))MulticastArrowCharge(0,false);
-    GetWorldTimerManager().ClearTimer(SkillCastTimer);CastingSkill=0;CastingBuffLevel=0;CastingHealingLevel=0;SkillTarget.Reset();
-    AutoAttack.SkillUntil=GetWorld()->GetTimeSeconds()+CelestMagic::SkillRecoverySeconds;
+    if (!CastingSkill)
+    {
+        FinishSkillAction();
+        return;
+    }
+    if (CelestArrow::IsSkill(CastingSkill))
+        MulticastArrowCharge(0, false);
+    FinishSkillAction();
+    AutoAttack.SkillUntil = GetWorld()->GetTimeSeconds() + CelestMagic::SkillRecoverySeconds;
     MulticastCancelMagicWindup();
 }
 void ACelestCharacter::CompleteSkillCast()
 {
-    if(ShieldComboNext>0)return; // Only the scheduled contacts continue a paid breaker.
-    if(CastingSkill==185||CastingSkill==186){CompleteSoulCast();return;}
-    if(!CastingRank.AreaExecutionJson.IsEmpty()&&CastingSkill){CompleteBatchArea();return;}
-    if(CastingSkill==113||CastingSkill==230)return;
-    if(CastingSkill&&CastingRank.AreaRadiusCentimeters>0){CompletePhysicalArea();return;}
-    if(CastingSkill==53)return; // Only the authorized shot/roll sequence releases these arrows.
-    if(CastingSkill==90&&(!bShadowChargeAuthorized||bDashActive))return;
-    if(CastingHealingLevel>0){CompleteHealingCast();return;}
-    if(CastingBuffLevel>0){CompleteMovementBuffCast();return;}
-    if(auto* S=GetPlayerState<ACelestPlayerState>())if(CelestArrow::CanUseSkill(S->Character.ClassKey,CastingSkill)){CompleteArrowSkillCast();return;}
-    const int32 Number=CastingSkill;const auto Rank=CastingRank;auto* Target=SkillTarget.Get();
-    auto* State=GetPlayerState<ACelestPlayerState>();
-    const auto* Skill=State?State->Skills.FindByPredicate([=](const auto& S){return S.Number==Number;}):nullptr;
-    if(!Number || !State || !State->bCharacterLoaded || State->Health.Current<=0 || !Skill || Skill->LearnedLevel<1
-        || !State->CanUseSkill(*Skill)|| !ValidateSkillTarget(Target,Rank.RangeCentimeters) || GetVelocity().SizeSquared2D()>25 || GetCharacterMovement()->IsFalling())
-    {CancelSkillCast();return;}
-    if(Rank.bRequiresStealth&&!State->IsStealthed()&&!(Number==90&&bShadowChargeAuthorized&&ShadowChargeLifeId==State->CombatLifeId)){CancelSkillCast();return;}
-    if(!State->Mana.bReady || State->Mana.Current+1e-9<Rank.Mana)
-    {if(auto* PC=Cast<ACelestPlayerController>(GetController()))PC->ClientInventoryNotice(TEXT("Zauber abgebrochen: nicht genug Mana."));CancelSkillCast();return;}
-    if(Rank.bStatusOnly){CompleteStatusAttack(Rank,Target,Number);return;}
-    CelestCombat::FDamageParts Raw;
-    if(Rank.BurstWindowSeconds>0&&!State->CanUseKunai(Rank,GetWorld()->GetTimeSeconds())){CancelSkillCast();return;}
-    const double TargetHealthFraction=Target->Health/Target->MaxHealth;
-    const bool LowKunai=Rank.BurstWindowSeconds>0&&TargetHealthFraction<Rank.BurstThreshold;
-    const bool Physical=Rank.bPhysicalDirect||Rank.bPhysicalProjectile;
-    const double Attack=State->CombatStat(Physical?TEXT("physicalAttack"):TEXT("magicalAttack"));
-    const auto Modifiers=State->SkillModifiers(Number);
-    const double Bonus=State->BuffSkillDamageBonus(Number,Physical)+(Physical?Modifiers.FlatPhysical:Modifiers.FlatMagical);
-    if(!CelestCombat::BuildAttack(Physical?CelestCombat::FDamageParts{Rank.BaseDamage,0}:CelestCombat::FDamageParts{0,Rank.BaseDamage},
-        Physical?CelestCombat::FDamageParts{Attack,0}:CelestCombat::FDamageParts{0,Attack},
-        Physical?CelestCombat::FDamageParts{1,0}:CelestCombat::FDamageParts{0,1},
-        Physical?CelestCombat::FDamageParts{Bonus,0}:CelestCombat::FDamageParts{0,Bonus},Raw))
-    {CancelSkillCast();return;}
-    double HealthCost,DamageMultiplier;
-    if(!State->AttackSkillModifier(HealthCost,DamageMultiplier)||!State->CanPayAttackSkill(Rank.Mana)){CancelSkillCast();return;}
-    DamageMultiplier*=State->TargetPassiveSkillMultiplier(Number);
-    DamageMultiplier*=Physical?Modifiers.PhysicalMultiplier:Modifiers.MagicalMultiplier;
-    if(LowKunai)DamageMultiplier*=Rank.BurstMultiplier;
-    Raw.Physical*=DamageMultiplier;Raw.Magical*=DamageMultiplier;
-    auto Debuffs=Rank.Debuffs;
-    for(auto& Effect:Debuffs)if(Effect.Kind==TEXT("dot"))Effect.Value*=DamageMultiplier;
-    const double Damage=Raw.Total();
-    if(!FMath::IsFinite(Damage)||Damage<=0){CancelSkillCast();return;}
-    const FVector Origin=GetMesh()->DoesSocketExist(TEXT("hand_r"))?GetMesh()->GetSocketLocation(TEXT("hand_r")):GetActorLocation()+FVector(0,0,30);
-    FVector Aim=Target->GetActorLocation();CelestCombatRange::FacingSurface(Target,Origin,Aim);
-    FActorSpawnParameters Params;Params.Owner=this;Params.Instigator=this;Params.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-    auto* Projectile=Physical?nullptr:GetWorld()->SpawnActor<ACelestSkillProjectile>(Origin,(Aim-Origin).Rotation(),Params);
-    auto* Arrow=Rank.bPhysicalProjectile?SpawnArrow(Target,Damage):nullptr;
-    if((!Physical&&!Projectile)||(Rank.bPhysicalProjectile&&!Arrow)){CancelSkillCast();return;}
-    if(!State->PayAttackSkill(Rank.Mana)){if(Projectile)Projectile->Destroy();if(Arrow)Arrow->Destroy();CancelSkillCast();return;}
-    if(Rank.ActivationThreat>0)Target->AddThreat(GetController(),Rank.ActivationThreat,false);
-    const uint64 PassiveId=State->BeginTargetPassiveAction(Number);
-    const double Now=GetWorld()->GetTimeSeconds();
-    if(Rank.BurstWindowSeconds>0)State->CommitKunai(Rank,TargetHealthFraction,Now);
-    else
+    // These casts have their own rank data. Never dispatch them using a previous attack.
+    if (CastAction.Kind == ECelestCastKind::Healing)
     {
-    State->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number || C.Until<=Now;});
-    FCelestSkillCooldown Cooldown;Cooldown.Number=Number;Cooldown.Duration=State->EffectiveSkillCooldown(Rank.CooldownSeconds,Number);Cooldown.Until=Now+Cooldown.Duration;
-    State->SkillCooldowns.Add(Cooldown);State->StatsChanged.Broadcast();State->ForceNetUpdate();
-    }
-    CastingSkill=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
-    if(Arrow)
-    {
-        Arrow->SourceSkillNumber=Number;Arrow->HitEffects=Rank.HitEffects;Arrow->DebuffEffects=Debuffs;
-        Arrow->PassiveSource=State;Arrow->PassiveActionId=PassiveId;State->TriggerOwnAttackPassives();return;
-    }
-    if(Physical)
-    {
-        auto Event=CelestCombat::HitEvent(Raw,State->Progress.Level);Event.SkillNumber=Number;Event.Debuffs=Debuffs;Event.HitEffects=Rank.HitEffects;Event.HitEffects.ArmorIgnoreFraction=LowKunai?Rank.BurstArmorIgnore:0;
-        Event.PassiveSource=State;Event.PassiveActionId=PassiveId;
-        if(Number==19&&bShieldSkillActive)
-        {
-            ShieldComboHit=Event;ShieldComboNext=1;ShieldComboLife=State->CombatLifeId;
-            CastingSkill=Number;SkillTarget=Target;
-            ReleaseShieldComboHit();
-            State->TriggerOwnAttackPassives();return;
-        }
-        if(Number==55&&bShieldSkillActive)MulticastShieldSkill(Target->GetActorLocation(),23,0);
-        Target->TakeDamage(float(Damage),Event,GetController(),this);
-        State->TriggerOwnAttackPassives();
-        UE_LOG(LogTemp,Display,TEXT("[CelestSkill] direct physical nr=%d damage=%.3f mana=%.3f range=%.0fcm"),Number,Damage,Rank.Mana,Rank.RangeCentimeters);
+        CompleteHealingCast();
         return;
     }
-    const uint8 Style=CelestMagic::SkillCometStyle(Number,State->Character.ClassKey);
-    Projectile->HitEffects=Rank.HitEffects;
-    Projectile->HitEffects.CreatureBonusBase*=DamageMultiplier;
-    Projectile->SourceSkillNumber=Number;Projectile->DebuffEffects=Debuffs;
-    Projectile->PassiveSource=State;Projectile->PassiveActionId=PassiveId;
-    Projectile->LaunchHoming(Aim,Target,Damage,CelestMagic::AttackRange,0,FVector::ZeroVector,Style);
+    if (CastAction.Kind == ECelestCastKind::Buff)
+    {
+        CompleteMovementBuffCast();
+        return;
+    }
+    if (Shield.ComboNext > 0)
+        return; // Only the scheduled contacts continue a paid breaker.
+    if (CastingSkill == 185 || CastingSkill == 186)
+    {
+        CompleteSoulCast();
+        return;
+    }
+    if (!CastAction.AttackRank.AreaExecutionJson.IsEmpty() && CastingSkill)
+    {
+        CompleteBatchArea();
+        return;
+    }
+    if (CastingSkill == 113 || CastingSkill == 230)
+        return;
+    if (CastingSkill && CastAction.AttackRank.AreaRadiusCentimeters > 0)
+    {
+        CompletePhysicalArea();
+        return;
+    }
+    if (CastingSkill == 53)
+        return; // Only the authorized shot/roll sequence releases these arrows.
+    if (CastingSkill == 90 && (!bShadowChargeAuthorized || bDashActive))
+        return;
+    if (auto *S = GetPlayerState<ACelestPlayerState>())
+        if (CelestArrow::CanUseSkill(S->Character.ClassKey, CastingSkill))
+        {
+            CompleteArrowSkillCast();
+            return;
+        }
+    const int32 Number = CastingSkill;
+    const auto Rank = CastAction.AttackRank;
+    auto *Target = CastAction.Target.Get();
+    auto *State = GetPlayerState<ACelestPlayerState>();
+    const auto *Skill =
+        State ? State->Skills.FindByPredicate([=](const auto &S) { return S.Number == Number; }) : nullptr;
+    if (!Number || !State || !State->bCharacterLoaded || State->Health.Current <= 0 || !Skill ||
+        Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) || !ValidateSkillTarget(Target, Rank.RangeCentimeters) ||
+        GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
+    {
+        CancelSkillCast();
+        return;
+    }
+    if (Rank.bRequiresStealth && !State->IsStealthed() &&
+        !(Number == 90 && bShadowChargeAuthorized && ShadowChargeLifeId == State->CombatLifeId))
+    {
+        CancelSkillCast();
+        return;
+    }
+    if (!State->Mana.bReady || State->Mana.Current + 1e-9 < Rank.Mana)
+    {
+        if (auto *PC = Cast<ACelestPlayerController>(GetController()))
+            PC->ClientInventoryNotice(TEXT("Zauber abgebrochen: nicht genug Mana."));
+        CancelSkillCast();
+        return;
+    }
+    if (Rank.bStatusOnly)
+    {
+        CompleteStatusAttack(Rank, Target, Number);
+        return;
+    }
+    CelestCombat::FDamageParts Raw;
+    if (Rank.BurstWindowSeconds > 0 && !State->CanUseKunai(Rank, GetWorld()->GetTimeSeconds()))
+    {
+        CancelSkillCast();
+        return;
+    }
+    const double TargetHealthFraction = Target->Health / Target->MaxHealth;
+    const bool LowKunai = Rank.BurstWindowSeconds > 0 && TargetHealthFraction < Rank.BurstThreshold;
+    const bool Physical = Rank.bPhysicalDirect || Rank.bPhysicalProjectile;
+    const double Attack = State->CombatStat(Physical ? TEXT("physicalAttack") : TEXT("magicalAttack"));
+    double DamageMultiplier;
+    if (!State->CanPayAttackSkill(Rank.Mana) ||
+        !CelestSkillDamage::Channel(State, Number, Rank.BaseDamage, Attack, Physical, Raw, DamageMultiplier,
+                                   LowKunai ? Rank.BurstMultiplier : 1.))
+    {
+        CancelSkillCast();
+        return;
+    }
+    auto Debuffs = Rank.Debuffs;
+    for (auto &Effect : Debuffs)
+        if (Effect.Kind == TEXT("dot"))
+            Effect.Value *= DamageMultiplier;
+    const double Damage = Raw.Total();
+    if (!FMath::IsFinite(Damage) || Damage <= 0)
+    {
+        CancelSkillCast();
+        return;
+    }
+    const FVector Origin = GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
+                                                                      : GetActorLocation() + FVector(0, 0, 30);
+    FVector Aim = Target->GetActorLocation();
+    CelestCombatRange::FacingSurface(Target, Origin, Aim);
+    FActorSpawnParameters Params;
+    Params.Owner = this;
+    Params.Instigator = this;
+    Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+    auto *Projectile =
+        Physical ? nullptr : GetWorld()->SpawnActor<ACelestSkillProjectile>(Origin, (Aim - Origin).Rotation(), Params);
+    auto *Arrow = Rank.bPhysicalProjectile ? SpawnArrow(Target, Damage) : nullptr;
+    if ((!Physical && !Projectile) || (Rank.bPhysicalProjectile && !Arrow))
+    {
+        CancelSkillCast();
+        return;
+    }
+    if (!State->PayAttackSkill(Rank.Mana))
+    {
+        if (Projectile)
+            Projectile->Destroy();
+        if (Arrow)
+            Arrow->Destroy();
+        CancelSkillCast();
+        return;
+    }
+    if (Rank.ActivationThreat > 0)
+        Target->AddThreat(GetController(), Rank.ActivationThreat, false);
+    const uint64 PassiveId = State->BeginTargetPassiveAction(Number);
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (Rank.BurstWindowSeconds > 0)
+        State->CommitKunai(Rank, TargetHealthFraction, Now);
+    else
+    {
+        State->RecordSkillCooldown(Number, State->EffectiveSkillCooldown(Rank.CooldownSeconds, Number), Now);
+        State->StatsChanged.Broadcast();
+        State->ForceNetUpdate();
+    }
+    FinishSkillAction();
+    if (Arrow)
+    {
+        Arrow->SourceSkillNumber = Number;
+        Arrow->HitEffects = Rank.HitEffects;
+        Arrow->DebuffEffects = Debuffs;
+        Arrow->PassiveSource = State;
+        Arrow->PassiveActionId = PassiveId;
+        State->TriggerOwnAttackPassives();
+        return;
+    }
+    if (Physical)
+    {
+        auto Event = CelestCombat::HitEvent(Raw, State->Progress.Level);
+        Event.SkillNumber = Number;
+        Event.Debuffs = Debuffs;
+        Event.HitEffects = Rank.HitEffects;
+        Event.HitEffects.ArmorIgnoreFraction = LowKunai ? Rank.BurstArmorIgnore : 0;
+        Event.PassiveSource = State;
+        Event.PassiveActionId = PassiveId;
+        if (Number == 19 && Shield.bActive)
+        {
+            Shield.ComboHit = Event;
+            Shield.ComboNext = 1;
+            Shield.ComboLife = State->CombatLifeId;
+            CastingSkill = Number;
+            CastAction.Kind = ECelestCastKind::Attack;
+            CastAction.AttackRank = Rank;
+            CastAction.Target = Target;
+            ReleaseShieldComboHit();
+            State->TriggerOwnAttackPassives();
+            return;
+        }
+        if (Number == 55 && Shield.bActive)
+            MulticastShieldSkill(Target->GetActorLocation(), 23, 0);
+        Target->TakeDamage(float(Damage), Event, GetController(), this);
+        State->TriggerOwnAttackPassives();
+        UE_LOG(LogTemp, Display, TEXT("[CelestSkill] direct physical nr=%d damage=%.3f mana=%.3f range=%.0fcm"), Number,
+               Damage, Rank.Mana, Rank.RangeCentimeters);
+        return;
+    }
+    const uint8 Style = CelestMagic::SkillCometStyle(Number, State->Character.ClassKey);
+    Projectile->HitEffects = Rank.HitEffects;
+    Projectile->HitEffects.CreatureBonusBase *= DamageMultiplier;
+    Projectile->SourceSkillNumber = Number;
+    Projectile->DebuffEffects = Debuffs;
+    Projectile->PassiveSource = State;
+    Projectile->PassiveActionId = PassiveId;
+    Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, 0, FVector::ZeroVector, Style);
     State->TriggerOwnAttackPassives();
-    if(auto* Training=Cast<ACelestTrainingTarget>(Target))Training->OnProjectileLaunchedFrom(GetActorLocation());
-    UE_LOG(LogTemp,Display,TEXT("[CelestSkill] released nr=%d damage=%.3f mana=%.3f cooldown=%.3f cast=%.3f"),Number,Damage,Rank.Mana,Rank.CooldownSeconds,Rank.CastSeconds);
+    if (auto *Training = Cast<ACelestTrainingTarget>(Target))
+        Training->OnProjectileLaunchedFrom(GetActorLocation());
+    UE_LOG(LogTemp, Display, TEXT("[CelestSkill] released nr=%d damage=%.3f mana=%.3f cooldown=%.3f cast=%.3f"), Number,
+           Damage, Rank.Mana, Rank.CooldownSeconds, Rank.CastSeconds);
+}
+
+void ACelestCharacter::FinishSkillAction()
+{
+    GetWorldTimerManager().ClearTimer(CastAction.Timer);
+    CastingSkill = 0;
+    CastAction = FCelestCastContext{};
 }

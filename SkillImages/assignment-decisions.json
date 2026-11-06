@@ -216,12 +216,11 @@
     },
     {
       "reviewNumber": 45,
-      "category": "unassigned",
-      "candidateSkillNumbers": [
-        81
-      ],
+      "category": "selected",
+      "candidateSkillNumbers": [],
       "styleAssessment": "compatible",
-      "reason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht."
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich bestätigt: Naturgewalt verwendet Kandidat 45.",
+      "skillNumber": 81
     },
     {
       "reviewNumber": 46,
@@ -1249,6 +1248,308 @@
       "category": "selected",
       "skillNumber": 186,
       "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 219,
+      "category": "selected",
+      "skillNumber": 122,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 220,
+      "category": "selected",
+      "skillNumber": 116,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 221,
+      "category": "selected",
+      "skillNumber": 42,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 222,
+      "category": "selected",
+      "skillNumber": 119,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 223,
+      "category": "selected",
+      "skillNumber": 252,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 224,
+      "category": "selected",
+      "skillNumber": 141,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 225,
+      "category": "selected",
+      "skillNumber": 208,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 226,
+      "category": "selected",
+      "skillNumber": 73,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 227,
+      "category": "selected",
+      "skillNumber": 246,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 228,
+      "category": "selected",
+      "skillNumber": 214,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 229,
+      "category": "selected",
+      "skillNumber": 242,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 230,
+      "category": "selected",
+      "skillNumber": 189,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 231,
+      "category": "selected",
+      "skillNumber": 156,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 232,
+      "category": "selected",
+      "skillNumber": 164,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 233,
+      "category": "selected",
+      "skillNumber": 158,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 234,
+      "category": "selected",
+      "skillNumber": 149,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 235,
+      "category": "selected",
+      "skillNumber": 74,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 236,
+      "category": "selected",
+      "skillNumber": 152,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 237,
+      "category": "selected",
+      "skillNumber": 165,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 238,
+      "category": "selected",
+      "skillNumber": 190,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 239,
+      "category": "selected",
+      "skillNumber": 236,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 240,
+      "category": "selected",
+      "skillNumber": 178,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 241,
+      "category": "selected",
+      "skillNumber": 174,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 242,
+      "category": "selected",
+      "skillNumber": 172,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 243,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 20
+    },
+    {
+      "reviewNumber": 244,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        23
+      ],
+      "reason": "Quellprüfung am 05.11.2026: passend benannte vorhandene Datei gefunden. Nur als Kandidat erfasst; keine feste Zuordnung allein aus Dateinamen."
+    },
+    {
+      "reviewNumber": 245,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 23
+    },
+    {
+      "reviewNumber": 246,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 37
+    },
+    {
+      "reviewNumber": 247,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 41
+    },
+    {
+      "reviewNumber": 248,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 51
+    },
+    {
+      "reviewNumber": 249,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 65
+    },
+    {
+      "reviewNumber": 250,
+      "category": "selected",
+      "skillNumber": 223,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 251,
+      "category": "selected",
+      "skillNumber": 155,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 252,
+      "category": "selected",
+      "skillNumber": 147,
+      "reason": "Nutzer korrigiert am 05.11.2026 die falsche Dateibenennung: Dieses Bild gehört zu Erweckung der Leidenschaft #147, nicht Erweiterung der Sinne #43.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 253,
+      "category": "selected",
+      "skillNumber": 123,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 254,
+      "category": "selected",
+      "skillNumber": 177,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 255,
+      "category": "selected",
+      "skillNumber": 176,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 256,
+      "category": "selected",
+      "skillNumber": 145,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 257,
+      "category": "selected",
+      "skillNumber": 132,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 258,
+      "category": "selected",
+      "skillNumber": 33,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 259,
+      "category": "selected",
+      "skillNumber": 6,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 260,
+      "category": "selected",
+      "skillNumber": 2,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling. Nutzer bestätigt ausdrücklich Überleben #2 trotz Dateiname Lebensessenz.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 261,
+      "category": "selected",
+      "skillNumber": 247,
+      "reason": "Nutzer bestätigt am 06.11.2026 den durch Regen mit Wanderstock bergauf steigenden Wanderer als Beharrlichkeit #247; nicht den knienden Waldläufer.",
       "candidateSkillNumbers": []
     }
   ]

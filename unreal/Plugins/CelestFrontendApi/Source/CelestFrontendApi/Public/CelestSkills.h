@@ -208,6 +208,7 @@ USTRUCT()
 struct FCelestActiveBuff
 {
     GENERATED_BODY()
+    UPROPERTY(NotReplicated) bool bLevelBonus=false; // Activation basis, retained across selection changes and saves.
     UPROPERTY() int32 Number=0;
     UPROPERTY() int32 Level=0;
     UPROPERTY() double StealthReadyAt=0;
@@ -304,10 +305,14 @@ struct CELESTFRONTENDAPI_API FCelestSkillSummary
     UPROPERTY(NotReplicated) TArray<FCelestSuccessfulAttackRank> SuccessfulAttackRanks;
     UPROPERTY(NotReplicated) TArray<FCelestReactiveCritRank> ReactiveCritRanks;
     UPROPERTY(NotReplicated) TArray<FCelestProtectionRank> ProtectionRanks;
-    UPROPERTY() TArray<FCelestTargetedModifierRank> TargetedModifierRanks;
+    UPROPERTY(NotReplicated) TArray<FCelestTargetedModifierRank> TargetedModifierRanks;
+    // Current learned modifiers needed by input/tooltips, not every passive execution rank.
+    UPROPERTY() double DisplayManaMultiplier=1;
+    UPROPERTY() double DisplayCooldownReduction=0;
+    UPROPERTY() double DisplayCastReduction=0;
     UPROPERTY() bool bCanReceiveLevelBonus=false;
     UPROPERTY() bool bHasLevelBonus=false;
-    UPROPERTY() FString CatalogName;
+    UPROPERTY(NotReplicated) FString CatalogName;
     UPROPERTY() TArray<FCelestDashRank> DashRanks;
     UPROPERTY() TArray<FCelestProjectileRank> ProjectileRanks;
     UPROPERTY() TArray<FCelestMovementBuffRank> MovementBuffRanks;

@@ -1,0 +1,204 @@
+Systemweiter Code-Audit – 06.11.2026
+
+Behebungsstand nach Umsetzung am 06.11.2026
+Die vier unten historisch beschriebenen Befunde sind im Code behoben.
+Der ursprüngliche Befundtext bleibt als Nachweis erhalten.
+
+- Dedicated authentifiziert vor dem JSON-Parser. Save-Routen erlauben begrenzt
+  1 MiB, andere Dedicated-Anfragen 32 KiB und öffentliche Anfragen 16 KiB.
+  Die Reserve umfasst auch die im Unreal-Protokoll erlaubten bis zu 4096
+  Itemdefinitionen/Cooldowns, 512 Skillränge, 64 Buffs und 128 Inventar-/Lagerstapel.
+  SaveBody schreibt kompaktes JSON. Ein dauerhaft mit 4xx abgewiesener Body wird
+  nicht endlos neu gesendet; der Fehler bleibt sichtbar und startet den vorhandenen
+  kontrollierten Wartungs-/Rollback-Pfad mit 120 Sekunden Vorwarnung.
+- Der Watchdog beendet einen Fehlerzustand nur durch einen erfolgreichen Save
+  desselben Handles. Erfolgreiche Saves anderer Charaktere verdecken ihn nicht.
+- Pro Lease bleiben nur der unveränderte unbestätigte Request und der neueste
+  Folgezustand erhalten. Maximal 64 wartende Rückmeldungen pro Folgezustand;
+  weitere Aufrufer erhalten SAVE_BACKPRESSURE. Kein alter Zustand erhält eine
+  vorzeitige Erfolgsbestätigung. Finale Releases und verlorene Bestätigungen
+  behalten ihre Idempotenz. Verschieben auf den eigenen Platz erzeugt keinen Save.
+- npm test sucht ausschließlich tests/*.test.js. Alle 734 Tests bestehen ohne
+  Überspringen. Historische Vergleiche gegen komplette alte Kataloge wurden auf
+  ihren tatsächlich stabilen Vertrag begrenzt; aktuelle Zahlen und Mechaniken
+  wurden anhand der vorhandenen Katalogbeschreibungen und Entscheidungen geprüft.
+  Insbesondere aktuelle Kosten-Ausnahmen, Skillentfernungen, Knight-Alias,
+  Begleitervererbung, Flächenformen und spätere Attributänderungen berücksichtigt.
+  Es wurden keine Skillwerte oder Datenbankdefinitionen zum Bestehen alter Tests
+  zurückgesetzt. Historische Befunde sind nicht als 81 Gameplayfehler gewertet.
+
+Zwei zusätzliche echte Fehler aus dieser Testbereinigung ebenfalls behoben:
+- Der Node-Balancing-Simulator verwendet für Seelensammlung die gespeicherten
+  sieben Sekunden und den aktuellen Schusstakt. Er wartet während der Schusspause,
+  statt bereits nach einem Schuss den Abschluss zu aktivieren. 25 Schüsse und
+  getrennt bezahlter Abschluss sind geprüft. Die Dedicated-Ausführung war bereits
+  korrekt; diese Änderung betrifft den Simulator.
+- Im Summoner-Skillbaum zeigte Nr. 63 noch auf den ersetzten Dash Nr. 21. Die
+  Voraussetzung zeigt jetzt auf Ausweichrolle Nr. 14; deren Verbindung zu Nr. 139
+  bleibt bestehen. Der zugehörige historische Klassenpunktbericht ist synchronisiert.
+
+Aktuelle Nachweise
+- tmp/full-audit-fixes-tests.log: 734/734 Node-Tests bestanden, 0 übersprungen.
+- tmp/full-audit-fixes-build.log: Unreal-Build erfolgreich.
+- tmp/full-audit-fixes-frontend.log: 14 native Tests, 24 isolierte HTTP-Anfragen.
+  Einschließlich 100 konkurrierender Save-Aufrufe, Zusammenfassen, Backpressure,
+  verlorener Bestätigung, finalem Release, dauerhaftem 413 und Watchdog.
+- tmp/full-audit-fixes-combat.log: alle 40 nativen Kampf-/Kataloggruppen bestanden,
+  einschließlich Reflection-Verträgen und Paketgrenzen für alle 13 Klassen.
+- tmp/full-audit-fixes-inventory.log: Inventarregression bestanden.
+- tmp/full-audit-fixes-installed.json: 9 Dateien mit SHA256-Prüfung installiert;
+  Sicherung E:/CelestAbyss_UE/CelestAbyss/Saved/CombatReuseBackup/20261106-162208-006.
+- tmp/full-audit-fixes-live.log und tmp/all-classes-live-entries.json: 6/6 normale
+  Logins und Dedicated-Beitritte erfolgreich; Pawn, Vitals, Werte, vollständiger
+  Skillkatalog und HUD bestätigt. Einschließlich Summoner mit 32 Skills.
+
+Die unten genannten Grenzen (kein Produktions-Lasttest, kein CVE-Scan usw.)
+gelten weiterhin. Die Tests ersetzen keine solche Produktionsfreigabe.
+
+Umfang und Ergebnis
+Prüfung der zentralen aktiven Systempfade über den bisherigen Kampf-/Skillbereich
+hinaus. Keine Änderung an Laufzeitcode oder Live-Daten. Dies ist keine Behauptung,
+dass jede Zeile, jedes Hilfsskript oder sämtliche Assets einzeln geprüft wurden.
+Die vier früheren Befunde aus abschluss-audit-2026-11-06.txt bleiben erledigt;
+die nachfolgenden Befunde sind zusätzliche Ergebnisse dieser erweiterten Prüfung.
+
+1. P1 – Gültige Charakterstände überschreiten das Dedicated-HTTP-Limit
+Quelle: app.js:24; Private/CelestPlayProtocol.cpp:630–710;
+Private/CelestDedicatedApiSubsystem.cpp:258–284.
+Alle /dedicated-Anfragen laufen durch einen JSON-Parser mit 16.384 Byte Limit.
+Unreal serialisiert den vollständigen Zustand mit TJsonWriterFactory<>; dessen
+Standard ist laut installiertem Engine-Header TPrettyJsonPrintPolicy.
+Ein gültiger synthetischer Zustand mit jeweils 64 belegten Inventar-/Lagerplätzen
+und vorhandener Definition test-small-heal-potion benötigt mit Tab-Formatierung
+19.516 Byte (kompakt 14.510 Byte), noch ohne die vollständigen zusätzlichen
+HUD-/Skill-/Bufffelder. normalizePlayState akzeptiert diesen Zustand. Die echte
+Express-App beantwortet denselben formatierten Request mit HTTP 413,
+PAYLOAD_TOO_LARGE. Reproduktion ohne Datenbank und ohne echte Zugangsdaten.
+Folge: Inventaränderungen und weitere Fortschritte werden nicht mehr gespeichert.
+PendingBody bleibt erhalten und wird identisch erneut gesendet; auch ein später
+kleinerer Zustand verdrängt diese unbestätigte Anfrage nicht. Beim Verlassen kann
+der Charakter im Speichern hängen. RecordWrite zählt 413 nicht als wiederholbaren
+Speicherfehler; erfolgreiche Probes lösen das Problem ebenfalls nicht.
+Empfehlung: separates, anhand maximaler gültiger Zustände bemessenes Save-Limit,
+kompakte Serialisierung und explizite Behandlung dauerhaft abgewiesener Saves.
+Die Idempotenz unbestätigter Writes dabei erhalten. Den globalen 50-MB-Fallback
+für gewöhnliche, noch nicht authentifizierte Anfragen zugleich begrenzen; ihn
+nicht einfach pauschal für sämtliche Dedicated-Routen übernehmen.
+Nachweis: tmp/full-audit-save-probe.mjs und tmp/full-audit-save-probe.log.
+Der HTTP-Nachweis nutzt äquivalentes formatiertes JSON, keinen neuen Unreal-Build.
+
+2. P2 – Erfolgreiche Saves anderer Charaktere verdecken einen Dauerausfall
+Quelle: Private/CelestStorageWatchdog.h:7–25.
+SaveFailures wird pro Handle geführt, LastSaveSucceededAt jedoch global.
+Tick vergleicht den ältesten Fehler mit MAX(Oldest, LastSaveSucceededAt).
+Beispiel aus der Zustandsmaschine: Charakter A schlägt ab t=0 dauerhaft fehl;
+Charakter B speichert alle 30 Sekunden erfolgreich. Auch bei t=600 liegt der
+maßgebliche Erfolg weniger als 120 Sekunden zurück. Kein Countdown beginnt,
+obwohl A seit zehn Minuten keinen bestätigten Stand hat. Ein erfolgreicher
+Schreibzugriff für B heilt den Fehler von A nicht.
+Empfehlung: Fehlerdauer und Erholung pro Handle auswerten; separat entscheiden,
+ob die Konsequenz nur die betroffene Sitzung oder den gesamten Dedicated betrifft.
+Nachweis: statische Zustands-/Zeitablaufanalyse des tatsächlichen Headers;
+kein neuer nativer Mehrcharakter-Fehlertest in dieser Runde.
+
+3. P2 – Unbegrenzte Warteschlange vollständiger Speicherstände
+Quelle: Private/CelestDedicatedApiSubsystem.cpp:240–268;
+Private/CelestGameMode.cpp:167–174; Private/CelestInventoryActions.cpp:79–85.
+Während eines HTTP-Saves fügt jede weitere Save-Anforderung eine Closure mit
+vollständiger State-Kopie zu Waiters hinzu. Es gibt keine Grenze und kein
+Zusammenfassen überholter Zwischenstände. Nach Abschluss wird ein weiterer Save
+gestartet; die übrigen Waiters werden bei erneut bBusy wieder eingereiht.
+Inventaraktionen lösen unmittelbar Saves aus. Werden solche Aktionen schneller
+ausgeführt, als das Backend sie bestätigt, wachsen Speicherbedarf und Rückstand.
+Auch Move auf den bereits belegten eigenen Platz meldet Erfolg und kann so
+weitere Saves ohne tatsächliche Inventaränderung erzeugen.
+Empfehlung: genau einen unveränderlichen, unbestätigten Request behalten und
+zusätzlich den neuesten noch nicht versendeten Zustand zusammenfassen. Abschluss-
+Callbacks und finalen Release ausdrücklich korrekt abarbeiten. Obergrenzen und
+Backpressure vorsehen; No-op-Aktionen nicht als Änderungen speichern.
+Nachweis: statischer Kontrollfluss; kein Last-/Speichermesslauf durchgeführt.
+
+4. P2 – Der projektweite Regressionsnachweis ist nicht verlässlich grün
+Quelle: package.json:29; tests/; unreal/TestFrontendFixture.mjs:50;
+unreal/TestFrontendApi.ps1:27–35.
+Regulärer Lauf: node --test "tests/*.test.js", außerhalb der Sandbox-Portlimits:
+733 Tests, 652 erfolgreich, 81 fehlgeschlagen. Keine übersprungenen Tests.
+Viele Fehler prüfen frühere Katalogstände, Skillzahlen, Kosten oder Levelgrenzen.
+Beispiel: buffSkills.test.js erwartet weiterhin exakt 52 unterstützte Buffs.
+Weitere Fehler betreffen Simulationen und Berechnungen. Die 81 Fehler sind nicht
+pauschal als veraltete Tests oder als 81 Gameplayfehler einzuordnen; dafür müssen
+die einzelnen Erwartungen gegen die aktuell beschlossenen Regeln abgeglichen werden.
+Der npm-Standardbefehl node --test sammelt zusätzlich alte *.test.js-Kopien unter
+tmp ein und produziert weitere irrelevante Fehler.
+Der native Frontend-HTTP-Test erwartet einen alten Save-Body ohne activeBuffs,
+completedSkillQuests, highestLevel, isDead, forgottenSpellTarget und
+unbrokenCooldownRemaining. Seine Fixture lehnt aktuelle Saves mit HTTP 500 ab;
+der isolierte Testhost blieb bei SyntheticPlayHttp im finalen Save-Retry hängen
+und wurde nach Sicherung des Fixture-Berichts gezielt beendet.
+Empfehlung: verbindlichen Testsuchbereich festlegen, historische Änderungs-Snapshots
+von heutigen Invarianten trennen, Fehler einzeln abgleichen und HTTP-Fixture
+aktualisieren. Tests nicht durch pauschales Löschen oder Überspringen grün machen.
+Nachweise: tmp/full-audit-regular-tests-unrestricted.log,
+tmp/full-audit-frontend-fixture-report.json, tmp/frontend-api-tests.log.
+
+Prüfabdeckung
+- Anmeldung/Rechte: aktive Express-Routen, JWT-/Session-Zuordnung, Refreshrotation,
+  eigene Charaktere, Registrierungsfelder, Moderationsrollen und Dedicated-Key.
+- Charakterverwaltung: Transaktionen, Charakterlimit, Besitzprüfung, Löschschutz
+  während aktiver Spielsitzung; Auswahl/Frontend-Sitzungsablauf gelesen.
+- Dedicated/Backend: Einmal-Tickets, Admission, Instanz-Fencing, Sequenzen,
+  Save-Idempotenz, finaler Release, Logout/Bans, Autosave, Retry, Watchdog,
+  Start/Shutdown und Readiness. Befunde 1–3 in diesem Bereich.
+- Inventar/Lager/Verkauf: serverseitige Revisionen, Entfernung/Sichtlinie,
+  Mengen-/Goldgrenzen, atomare Kopie vor Commit, Stapeln/Teilen/Toolbar,
+  Verbrauch und Cooldown. Nativer Inventartest erfolgreich.
+- Fortschritt/Tod/Skillquests: XP, bereits erreichte Höchststufe gegen erneute
+  Skillpunktvergabe, Todesabzug, Respawn und Testquest-Freigabe gelesen;
+  Charakterwerte/Levelaufstieg/Heilung zusätzlich nativ geprüft.
+- Chat/Moderation: Authentifizierung/Revalidierung, Limits, private Originaltexte,
+  transaktionale Veröffentlichung, Wiederholung und History-Grenzen gelesen;
+  reguläre HTTP-/Chat-/Security-/Persistenztests liefen in der Gesamtsuite.
+- Kampf/Skills/Replikation: bereits geprüfte gemeinsame Laufzeit bleibt Grundlage;
+  Schnittstellen zu PlayerState, Ressourcen, Inventar und Persistenz einbezogen.
+  Keine neuen Änderungen an Replikation und kein erneuter Live-Charakterbeitritt.
+
+Positive Architekturbeobachtungen
+Die verbindlichen Gameplayaktionen liegen in den gelesenen aktiven Pfaden auf dem
+Unreal Dedicated. Das Backend authentifiziert und persistiert; der Client
+übermittelt Aktionen und stellt Daten dar. Inventartransaktionen und Spiel-Saves
+haben bereits Schutz gegen fremde Zustände und doppelte Anfragen. Eine pauschale
+Neuentwicklung oder Verlagerung der Kampflogik auf Node ist nicht begründet.
+Das größte neue Problem ist die Abstimmung zwischen ansonsten getrennten Systemen:
+zulässige Zustandsgröße, Transportgrenze und Fehlerbehandlung passen nicht zusammen.
+
+Ausgeführte zusätzliche Prüfungen
+- Reguläre Node-Suite: 652/733 erfolgreich, 81 Fehler (siehe oben).
+- Celest.InventorySlice.Core: erfolgreich.
+- TestLevelUp.ps1: fünf erfolgreiche Gruppen/Tests: CharacterStats,
+  Healing.Execution, Healing.Visuals, InventorySlice.Core, LevelUp.Threshold.
+- Frontend-Testlauf: zwölf erfolgreiche Einzeltests bis zum hängenden
+  SyntheticPlayHttp. Kein erfolgreicher Gesamtlauf; nicht als bestanden gewertet.
+- HTTP-413-Reproduktion: erfolgreich, ausschließlich synthetische Daten.
+
+Bewusst offen / nicht als Fehler gewertet
+Gruppen, Fremdheilung/-buffs, Beobachtereffekte und noch nicht implementierte
+Sonderressourcen bleiben gemäß Projektplanung deaktiviert. Alte /skills-,
+/inventory-, /upgrade-, /trader- und /creatures-Routen sind gesperrt; deren alte
+Controller gelten nicht als aktive Angriffsfläche. Die implementierte
+Dedicated-Verkaufsfunktion wurde davon getrennt betrachtet. Der Skillquestwürfel
+ist ein explizites Entwicklungswerkzeug, kein fertiges allgemeines Questsystem.
+
+Grenzen
+Kein produktiver Penetrationstest, kein Abhängigkeits-/CVE-Scan, kein Lasttest,
+kein neuer Datenbank-Ausfall-/Backup-Restore-Test, keine Prüfung sämtlicher
+Build-/Import-/Migrationsskripte und keine vollständige Asset-/Blueprintprüfung.
+Kein neues Live-Spiel mit mehreren Nutzern. Bestehende erfolgreiche Live-Beitritte
+aus dem vorigen Audit ersetzen diese fehlenden Szenarien nicht. Diese Prüfung
+liefert eine systemweite Struktur-/Schnittstellenbewertung mit Regressionen,
+keine uneingeschränkte Produktionsfreigabe.
+
+Empfohlene Reihenfolge
+Zuerst Speichergrenze und dauerhafte Save-Ablehnung, anschließend Watchdog und
+Save-Warteschlange gemeinsam korrigieren. Parallel im selben Arbeitspaket die
+betroffenen HTTP-Regressionen wieder verlässlich machen; danach übrige 81
+Node-Testfehler gegen die aktuellen Regeln sortieren und beheben.

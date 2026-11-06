@@ -141,8 +141,8 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if([109,127,128].includes(n))return active(13);
  if(n===104)return state.time<state.shackleEnd-1e-8&&state.torments<15;
  if(n===105)return state.harvestPending&&state.time<=state.shackleEnd+1.5+1e-8;
- if(n===186)return state.time+0.2<=state.markEnd+1e-8&&state.points<25;
- if(n===229)return state.chainPending&&state.time<=state.markEnd+1.5+1e-8;
+ if(n===186)return state.time+(get(186)?.cd??.25)<=state.markEnd+1e-8&&state.points<25;
+ if(n===229)return state.chainPending&&state.time<=state.markEnd+1.7+1e-8;
  if([90,91,92].includes(n))return state.time<state.stealthEnd&&state.time>=state.revealEnd&&(n!==91||!state.trapUsed);
  return true;}
  function totalMultiplier(s){let m=key==='ritualist'?1.01:1;
@@ -173,7 +173,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  state.nextAutoAllowed=cfg.skillToAutoSeconds==='attackInterval'?0:round(state.time+cfg.skillToAutoSeconds);
  if(![104,185,186].includes(s.nr))state.nextSkill=round(state.time+cfg.reactionSeconds);
  if(s.nr===161){state.rage=Math.min(100,state.rage+cfg.initialRageOnEnergyActivation);applyBuff(s,cfg.energyOfWrathDurationSeconds??end(s));return;}
- if(s.nr===185){state.markEnd=round(state.time+5);state.points=0;state.chainPending=true;result.burstCounts.soulCollectionWindows=(result.burstCounts.soulCollectionWindows??0)+1;return;}
+ if(s.nr===185){state.markEnd=round(state.time+(s.dur??7));state.points=0;state.chainPending=true;result.burstCounts.soulCollectionWindows=(result.burstCounts.soulCollectionWindows??0)+1;return;}
  if(s.nr===188){state.stealthEnd=state.time+end(s);state.revealEnd=-1;state.trapUsed=false;return;}
  if(cfg.enableOwnBuffs&&ownBuffNumbers.has(s.nr)){installOwnBuff(s);return;}
  if(cfg.encounter?.selfHealNumbers?.includes(s.nr)||cfg.party?.healingNumbers?.[key]?.includes(s.nr)){
@@ -250,11 +250,11 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if(key==='summoner'){
   // The mark prepays collection. Finish its free collector sequence before
   // considering unrelated attacks; direct-damage ranking must not reject the opener.
-  if(state.chainPending&&state.time<=state.markEnd+1.5){const a=get(186),f=get(229);if(legal(a))return [a];if(legal(f))return [f];}
+  if(state.chainPending&&state.time<=state.markEnd+1.7){const a=get(186),f=get(229);if(legal(a))return [a];if(state.points<25&&state.time+(a.cd??.25)<=state.markEnd+1e-8)return [];if(legal(f))return [f];}
  }
  if(key==='villian'&&state.time<state.stealthEnd){if(state.time<state.revealEnd)return [];
  const special=[91,92,90].map(get).filter(s=>legal(s));if(special.length)return special;}
- const setups=setupNumbers.map(get).filter(s=>ready(s)&&([226,237,244].includes(s.nr)?!state.summons.some(p=>p.nr===s.nr&&p.until>state.time):s.nr===185?!state.chainPending||state.time>state.markEnd+1.5:s.nr===188?state.time>=state.stealthEnd&&[90,91,92].some(n=>ready(get(n))):cfg.maintainEnergyOfWrath||(!active(161)&&state.rage<55)));
+ const setups=setupNumbers.map(get).filter(s=>ready(s)&&([226,237,244].includes(s.nr)?!state.summons.some(p=>p.nr===s.nr&&p.until>state.time):s.nr===185?!state.chainPending||state.time>state.markEnd+1.7:s.nr===188?state.time>=state.stealthEnd&&[90,91,92].some(n=>ready(get(n))):cfg.maintainEnergyOfWrath||(!active(161)&&state.rage<55)));
  const pets=setups.filter(s=>[226,237,244].includes(s.nr));const marks=setups.filter(s=>[185,188].includes(s.nr));
  const ownBuffs=cfg.enableOwnBuffs?[...ownBuffNumbers].map(get).filter(s=>{if(!s||!ready(s)||active(s.nr)||(s.nr===150&&!state.summons.some(p=>p.nr!==237&&p.until>state.time)))return false;if([158,240].includes(s.nr)){const drain=s.effects.find(e=>e.type==='resourceDrain');return state.mana>=(val(drain.valueScaling,s.maxSkillLv)??drain.value);}return true;}).sort((a,b)=>{const score=s=>(skillValue(s,'manaRegen')>0?100000:0)+(skillValue(s,'wis')>0?10000:0)+Math.min(end(s),1800);return score(b)-score(a)||a.nr-b.nr;}):[];
  return [...heals,...support,...ownBuffs,...pets,...marks,...(cfg.maintainEnergyOfWrath?setups.filter(s=>s.nr===161):[]),...allowed,...(cfg.maintainEnergyOfWrath?[]:setups.filter(s=>s.nr===161))];
@@ -338,7 +338,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if(cfg.attackMode==='skillsPreferred'&&!reacting&&state.time+1e-8>=autoAllowedAt&&state.time>=state.nextAuto){
   autoWouldDelaySkill=autoRecovering;
   const nextManaTick=(Math.floor((state.time+1e-8)/manaTick)+1)*manaTick;
-  const imminentSetups=setupNumbers.map(get).filter(s=>s&&([226,237,244].includes(s.nr)?!state.summons.some(p=>p.nr===s.nr&&p.until>state.time+recovery):s.nr===185?!state.chainPending||state.time>state.markEnd+1.5:s.nr===188?state.time>=state.stealthEnd&&[90,91,92].some(n=>ready(get(n))):cfg.maintainEnergyOfWrath||(!active(161)&&state.rage<55)));
+  const imminentSetups=setupNumbers.map(get).filter(s=>s&&([226,237,244].includes(s.nr)?!state.summons.some(p=>p.nr===s.nr&&p.until>state.time+recovery):s.nr===185?!state.chainPending||state.time>state.markEnd+1.7:s.nr===188?state.time>=state.stealthEnd&&[90,91,92].some(n=>ready(get(n))):cfg.maintainEnergyOfWrath||(!active(161)&&state.rage<55)));
   for(const s of [...attacks,...imminentSetups]){
    if(autoWouldDelaySkill)break;
    if(!legal(s,true))continue;

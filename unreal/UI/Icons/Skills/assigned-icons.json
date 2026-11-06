@@ -10,6 +10,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_001.T_Skill_001"
     },
     {
+      "number": 2,
+      "name": "Überleben",
+      "reviewNumber": 260,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+      "sha256": "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870",
+      "assetName": "T_Skill_002",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_002.T_Skill_002"
+    },
+    {
       "number": 4,
       "name": "Abschöpfen",
       "reviewNumber": 200,
@@ -26,6 +35,15 @@
       "sha256": "8eb9c287f686e33c84a8f38f833589b7032058d7b721eafd5d066244a4c9a8f7",
       "assetName": "T_Skill_005",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_005.T_Skill_005"
+    },
+    {
+      "number": 6,
+      "name": "Adrenalin",
+      "reviewNumber": 259,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+      "sha256": "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751",
+      "assetName": "T_Skill_006",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_006.T_Skill_006"
     },
     {
       "number": 7,
@@ -128,12 +146,21 @@
     },
     {
       "number": 19,
-      "name": "Brecher der Deckung",
+      "name": "Rüstungsbrecher",
       "reviewNumber": 108,
       "source": "SkillImages/Skills/019-brecher-der-deckung/019-brecher-der-deckung__bild-108.png",
       "sha256": "2a650757344e204c3f107146155c2cb71d64a16df6bcd8356770ded6417a314c",
       "assetName": "T_Skill_019",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_019.T_Skill_019"
+    },
+    {
+      "number": 20,
+      "name": "Brecher des Lichts",
+      "reviewNumber": 243,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+      "sha256": "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207",
+      "assetName": "T_Skill_020",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_020.T_Skill_020"
     },
     {
       "number": 21,
@@ -152,6 +179,15 @@
       "sha256": "9cda0055ad0d6e88ac7de307d2e2a9f9e54e263cb2767a7c814dc377f4998bc7",
       "assetName": "T_Skill_022",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_022.T_Skill_022"
+    },
+    {
+      "number": 23,
+      "name": "Donnernde Lanze",
+      "reviewNumber": 245,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+      "sha256": "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53",
+      "assetName": "T_Skill_023",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_023.T_Skill_023"
     },
     {
       "number": 24,
@@ -226,6 +262,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_032.T_Skill_032"
     },
     {
+      "number": 33,
+      "name": "Energie Umwandler",
+      "reviewNumber": 258,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+      "sha256": "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b",
+      "assetName": "T_Skill_033",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_033.T_Skill_033"
+    },
+    {
       "number": 35,
       "name": "Energieentladung",
       "reviewNumber": 87,
@@ -242,6 +287,15 @@
       "sha256": "6a8ed8a12fd6d6c7f056816d962398f9150657140183f6bc41e4e0965afc58f4",
       "assetName": "T_Skill_036",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_036.T_Skill_036"
+    },
+    {
+      "number": 37,
+      "name": "Entzugspfeil",
+      "reviewNumber": 246,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+      "sha256": "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b",
+      "assetName": "T_Skill_037",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_037.T_Skill_037"
     },
     {
       "number": 38,
@@ -269,6 +323,24 @@
       "sha256": "229fa16a2a7474012f1d3877ba521d223a25d70e5a5b17c59997e504a2ccbd56",
       "assetName": "T_Skill_040",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_040.T_Skill_040"
+    },
+    {
+      "number": 41,
+      "name": "Erste Hilfe",
+      "reviewNumber": 247,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+      "sha256": "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2",
+      "assetName": "T_Skill_041",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_041.T_Skill_041"
+    },
+    {
+      "number": 42,
+      "name": "Erwachen",
+      "reviewNumber": 221,
+      "source": "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png",
+      "sha256": "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4",
+      "assetName": "T_Skill_042",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_042.T_Skill_042"
     },
     {
       "number": 43,
@@ -323,6 +395,15 @@
       "sha256": "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7",
       "assetName": "T_Skill_050",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_050.T_Skill_050"
+    },
+    {
+      "number": 51,
+      "name": "Feuerpfeil",
+      "reviewNumber": 248,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+      "sha256": "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9",
+      "assetName": "T_Skill_051",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_051.T_Skill_051"
     },
     {
       "number": 52,
@@ -433,6 +514,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_064.T_Skill_064"
     },
     {
+      "number": 65,
+      "name": "Klingentornado",
+      "reviewNumber": 249,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+      "sha256": "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61",
+      "assetName": "T_Skill_065",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_065.T_Skill_065"
+    },
+    {
       "number": 67,
       "name": "Körperbeherrschung",
       "reviewNumber": 213,
@@ -478,6 +568,24 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_072.T_Skill_072"
     },
     {
+      "number": 73,
+      "name": "Lucky Strike",
+      "reviewNumber": 226,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+      "sha256": "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da",
+      "assetName": "T_Skill_073",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_073.T_Skill_073"
+    },
+    {
+      "number": 74,
+      "name": "Festigung des Glaubens",
+      "reviewNumber": 235,
+      "source": "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png",
+      "sha256": "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba",
+      "assetName": "T_Skill_074",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_074.T_Skill_074"
+    },
+    {
       "number": 75,
       "name": "Verstärkung des Körpers",
       "reviewNumber": 170,
@@ -521,6 +629,15 @@
       "sha256": "35ff4dff94e6d6fb8e6952f887cdb138ea7a93aa3b4746c2ea0cad0aa8d133cf",
       "assetName": "T_Skill_080",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_080.T_Skill_080"
+    },
+    {
+      "number": 81,
+      "name": "Naturgewalt",
+      "reviewNumber": 45,
+      "source": "SkillImages/Unzugeordnet/set3__06.png",
+      "sha256": "d9d0539dc9a4c399af61d62c752fcd67fdf3ef689d4d98e037b21eb7dd82f148",
+      "assetName": "T_Skill_081",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_081.T_Skill_081"
     },
     {
       "number": 82,
@@ -703,6 +820,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_115.T_Skill_115"
     },
     {
+      "number": 116,
+      "name": "Unerschöpfliche Hoffnung",
+      "reviewNumber": 220,
+      "source": "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png",
+      "sha256": "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de",
+      "assetName": "T_Skill_116",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_116.T_Skill_116"
+    },
+    {
       "number": 118,
       "name": "Vakuumimpuls",
       "reviewNumber": 183,
@@ -710,6 +836,15 @@
       "sha256": "2f0fc5aa97b7ee024743133392e3064cb62b3a7427d60ecb5d2d2d95ff60c4b1",
       "assetName": "T_Skill_118_Old",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_118_Old.T_Skill_118_Old"
+    },
+    {
+      "number": 119,
+      "name": "Verbessertes Nachladen",
+      "reviewNumber": 222,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+      "sha256": "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8",
+      "assetName": "T_Skill_119",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_119.T_Skill_119"
     },
     {
       "number": 120,
@@ -728,6 +863,24 @@
       "sha256": "5e81a79b5b77db71afc9e1d95e347b9556af739de715267813bdc33784ba28c1",
       "assetName": "T_Skill_121",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_121.T_Skill_121"
+    },
+    {
+      "number": 122,
+      "name": "Voll Durchziehen",
+      "reviewNumber": 219,
+      "source": "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png",
+      "sha256": "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e",
+      "assetName": "T_Skill_122",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_122.T_Skill_122"
+    },
+    {
+      "number": 123,
+      "name": "Wiederaufladung",
+      "reviewNumber": 253,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+      "sha256": "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d",
+      "assetName": "T_Skill_123",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_123.T_Skill_123"
     },
     {
       "number": 124,
@@ -782,6 +935,15 @@
       "sha256": "ef6a7593bdcce0c6941e6a7bfd3d2c0f8f76a53e7fd0ff16d454c47d8d9ea03a",
       "assetName": "T_Skill_131",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_131.T_Skill_131"
+    },
+    {
+      "number": 132,
+      "name": "Zweihändiges Streitkolbentraining",
+      "reviewNumber": 257,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+      "sha256": "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d",
+      "assetName": "T_Skill_132",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_132.T_Skill_132"
     },
     {
       "number": 133,
@@ -856,6 +1018,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_140.T_Skill_140"
     },
     {
+      "number": 141,
+      "name": "Eiserner Wille",
+      "reviewNumber": 224,
+      "source": "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png",
+      "sha256": "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564",
+      "assetName": "T_Skill_141",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_141.T_Skill_141"
+    },
+    {
       "number": 142,
       "name": "Ausweichtraining",
       "reviewNumber": 211,
@@ -883,6 +1054,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_144.T_Skill_144"
     },
     {
+      "number": 145,
+      "name": "Durchhalten",
+      "reviewNumber": 256,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+      "sha256": "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1",
+      "assetName": "T_Skill_145",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_145.T_Skill_145"
+    },
+    {
       "number": 146,
       "name": "List des Schurken",
       "reviewNumber": 148,
@@ -890,6 +1070,24 @@
       "sha256": "8fb865ae37e0363e87bea95d0ec13f7afdbee3a2411edd6ca96ee059c899ab33",
       "assetName": "T_Skill_146",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_146.T_Skill_146"
+    },
+    {
+      "number": 147,
+      "name": "Erweckung der Leidenschaft",
+      "reviewNumber": 252,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+      "sha256": "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d",
+      "assetName": "T_Skill_147",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_147.T_Skill_147"
+    },
+    {
+      "number": 149,
+      "name": "Macht der Wildnis",
+      "reviewNumber": 234,
+      "source": "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png",
+      "sha256": "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31",
+      "assetName": "T_Skill_149",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_149.T_Skill_149"
     },
     {
       "number": 150,
@@ -901,6 +1099,33 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_150.T_Skill_150"
     },
     {
+      "number": 152,
+      "name": "Giftpfeil",
+      "reviewNumber": 236,
+      "source": "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png",
+      "sha256": "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47",
+      "assetName": "T_Skill_152",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_152.T_Skill_152"
+    },
+    {
+      "number": 155,
+      "name": "Sechster Sinn",
+      "reviewNumber": 251,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+      "sha256": "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c",
+      "assetName": "T_Skill_155",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_155.T_Skill_155"
+    },
+    {
+      "number": 156,
+      "name": "Waldläufer",
+      "reviewNumber": 231,
+      "source": "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png",
+      "sha256": "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c",
+      "assetName": "T_Skill_156",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_156.T_Skill_156"
+    },
+    {
       "number": 157,
       "name": "Pfeil der Vorfahren",
       "reviewNumber": 125,
@@ -910,6 +1135,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_157.T_Skill_157"
     },
     {
+      "number": 158,
+      "name": "Provozieren",
+      "reviewNumber": 233,
+      "source": "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png",
+      "sha256": "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585",
+      "assetName": "T_Skill_158",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_158.T_Skill_158"
+    },
+    {
       "number": 161,
       "name": "Energie der Wut",
       "reviewNumber": 160,
@@ -917,6 +1151,24 @@
       "sha256": "0d530a22417dcf58ca2b75b5802c94c64283401f0f60f8c56da7fcfb632338bf",
       "assetName": "T_Skill_161",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_161.T_Skill_161"
+    },
+    {
+      "number": 164,
+      "name": "Natürlicher Schutz",
+      "reviewNumber": 232,
+      "source": "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png",
+      "sha256": "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d",
+      "assetName": "T_Skill_164",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_164.T_Skill_164"
+    },
+    {
+      "number": 165,
+      "name": "Aura Unterdrückung",
+      "reviewNumber": 237,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+      "sha256": "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663",
+      "assetName": "T_Skill_165",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_165.T_Skill_165"
     },
     {
       "number": 166,
@@ -944,6 +1196,51 @@
       "sha256": "a0fef5fd50cf7bd9afb82366ee3cc795a281b8e6d086bb71bcc7df21ea784c1b",
       "assetName": "T_Skill_171",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_171.T_Skill_171"
+    },
+    {
+      "number": 172,
+      "name": "Kampfinstinkt",
+      "reviewNumber": 242,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+      "sha256": "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9",
+      "assetName": "T_Skill_172",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_172.T_Skill_172"
+    },
+    {
+      "number": 174,
+      "name": "Blutrausch",
+      "reviewNumber": 241,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+      "sha256": "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5",
+      "assetName": "T_Skill_174",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_174.T_Skill_174"
+    },
+    {
+      "number": 176,
+      "name": "Ewiger Sieger",
+      "reviewNumber": 255,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+      "sha256": "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913",
+      "assetName": "T_Skill_176",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_176.T_Skill_176"
+    },
+    {
+      "number": 177,
+      "name": "Ungebrochen",
+      "reviewNumber": 254,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+      "sha256": "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2",
+      "assetName": "T_Skill_177",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_177.T_Skill_177"
+    },
+    {
+      "number": 178,
+      "name": "Geist des Feuers",
+      "reviewNumber": 240,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+      "sha256": "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0",
+      "assetName": "T_Skill_178",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_178.T_Skill_178"
     },
     {
       "number": 181,
@@ -998,6 +1295,24 @@
       "sha256": "b2135acec3eb0800c7cc868d40c009dded13c294614b934b1cf58b26b241a56d",
       "assetName": "T_Skill_188",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_188.T_Skill_188"
+    },
+    {
+      "number": 189,
+      "name": "Herz des Verräters",
+      "reviewNumber": 230,
+      "source": "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png",
+      "sha256": "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e",
+      "assetName": "T_Skill_189",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_189.T_Skill_189"
+    },
+    {
+      "number": 190,
+      "name": "Keine Gnade",
+      "reviewNumber": 238,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+      "sha256": "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939",
+      "assetName": "T_Skill_190",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_190.T_Skill_190"
     },
     {
       "number": 191,
@@ -1081,6 +1396,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_203.T_Skill_203"
     },
     {
+      "number": 208,
+      "name": "Das ewige Wissen",
+      "reviewNumber": 225,
+      "source": "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png",
+      "sha256": "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed",
+      "assetName": "T_Skill_208",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_208.T_Skill_208"
+    },
+    {
       "number": 209,
       "name": "Verloren in der Dunkelheit",
       "reviewNumber": 196,
@@ -1097,6 +1421,15 @@
       "sha256": "3b64cb0b1964b7b7ed263c0a9c29b5747b5c04ac02b4556693e5a93cfc172d36",
       "assetName": "T_Skill_212",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_212.T_Skill_212"
+    },
+    {
+      "number": 214,
+      "name": "Ausbrennen",
+      "reviewNumber": 228,
+      "source": "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png",
+      "sha256": "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4",
+      "assetName": "T_Skill_214",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_214.T_Skill_214"
     },
     {
       "number": 220,
@@ -1124,6 +1457,15 @@
       "sha256": "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863",
       "assetName": "T_Skill_222",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_222.T_Skill_222"
+    },
+    {
+      "number": 223,
+      "name": "Geschwindigkeit der Dox",
+      "reviewNumber": 250,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+      "sha256": "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9",
+      "assetName": "T_Skill_223",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_223.T_Skill_223"
     },
     {
       "number": 224,
@@ -1198,6 +1540,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_235.T_Skill_235"
     },
     {
+      "number": 236,
+      "name": "Teufelspakt",
+      "reviewNumber": 239,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+      "sha256": "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0",
+      "assetName": "T_Skill_236",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_236.T_Skill_236"
+    },
+    {
       "number": 237,
       "name": "Morrak´s Meister",
       "reviewNumber": 37,
@@ -1234,6 +1585,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_241.T_Skill_241"
     },
     {
+      "number": 242,
+      "name": "Assimilation",
+      "reviewNumber": 229,
+      "source": "SkillImages/Quellen/Leuchtender Arkaner Kristall-1.png",
+      "sha256": "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360",
+      "assetName": "T_Skill_242",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_242.T_Skill_242"
+    },
+    {
       "number": 243,
       "name": "Technische Perfektion",
       "reviewNumber": 201,
@@ -1261,6 +1621,24 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_245_Old.T_Skill_245_Old"
     },
     {
+      "number": 246,
+      "name": "Wilde Bindung",
+      "reviewNumber": 227,
+      "source": "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png",
+      "sha256": "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99",
+      "assetName": "T_Skill_246",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_246.T_Skill_246"
+    },
+    {
+      "number": 247,
+      "name": "Beharrlichkeit",
+      "reviewNumber": 261,
+      "source": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+      "sha256": "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9",
+      "assetName": "T_Skill_247",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_247.T_Skill_247"
+    },
+    {
       "number": 249,
       "name": "Rudelangriff",
       "reviewNumber": 114,
@@ -1286,6 +1664,15 @@
       "sha256": "c483e7448397c054485dad3830397753f8b4aebe1d3e270abdea1470b69a2c70",
       "assetName": "T_Skill_251",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_251.T_Skill_251"
+    },
+    {
+      "number": 252,
+      "name": "Streitkolbentraining",
+      "reviewNumber": 223,
+      "source": "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png",
+      "sha256": "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a",
+      "assetName": "T_Skill_252",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_Skill_252.T_Skill_252"
     },
     {
       "number": 253,
@@ -1434,6 +1821,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_26b152ba0f9a_Old.T_SkillRef_000_26b152ba0f9a_Old"
     },
     {
+      "source": "SkillImages/Quellen/Mystischer Magier mit blauem Kristall-2.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 0,
+      "sha256": "280352b02a29b68462dbd735044533bce5787a5e73c6277af477279b5e67d286",
+      "assetName": "T_SkillRef_000_280352b02a29_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_280352b02a29_V.T_SkillRef_000_280352b02a29_V"
+    },
+    {
       "source": "unreal/UI/Icons/Skills/SpellSet08/zweihaendiges-axtraining-131.png",
       "number": 0,
       "category": "legacy",
@@ -1470,6 +1866,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_3ce0d2375b86_Old.T_SkillRef_000_3ce0d2375b86_Old"
     },
     {
+      "source": "SkillImages/Unzugeordnet/quelle-023-244.png",
+      "number": 0,
+      "category": "unassigned",
+      "reviewNumber": 244,
+      "sha256": "3dc21534db6835a5ab90f1e503212b2e4eb3b2cfc81568ca36cf225dd818737b",
+      "assetName": "T_SkillRef_000_3dc21534db68_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_3dc21534db68_V.T_SkillRef_000_3dc21534db68_V"
+    },
+    {
       "source": "unreal/UI/Icons/Skills/SpellSet10/zucht-138.png",
       "number": 0,
       "category": "legacy",
@@ -1477,6 +1882,15 @@
       "sha256": "3f8a664237bceedba3a66a685c8b15a8238fd791610017d8b5d7b90ddb1abd31",
       "assetName": "T_SkillRef_000_3f8a664237bc_Old",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_3f8a664237bc_Old.T_SkillRef_000_3f8a664237bc_Old"
+    },
+    {
+      "source": "SkillImages/Quellen/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 0,
+      "sha256": "40a8ce713d6125427825eb3138d34eebb7f4c58ef24ba4ac32db6d6ae990c9c7",
+      "assetName": "T_SkillRef_000_40a8ce713d61_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_40a8ce713d61_V.T_SkillRef_000_40a8ce713d61_V"
     },
     {
       "source": "unreal/UI/Icons/Skills/SpellSet02/elektrisches-feld-031.png",
@@ -1659,6 +2073,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_8d199dd1290c_Old.T_SkillRef_000_8d199dd1290c_Old"
     },
     {
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 0,
+      "sha256": "90d67e128065cf874d5e313db19b9695feee4660c68f1ebc9499eaf0cbb8ea3b",
+      "assetName": "T_SkillRef_000_90d67e128065_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_90d67e128065_V.T_SkillRef_000_90d67e128065_V"
+    },
+    {
       "source": "SkillImages/Unzugeordnet/125-windfesseln__bild-101.png",
       "number": 0,
       "category": "reserve",
@@ -1713,6 +2136,15 @@
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b70a2e60e639_Old.T_SkillRef_000_b70a2e60e639_Old"
     },
     {
+      "source": "C:/Users/Nitram-PC/Downloads/skills/Kleine Heilung.png",
+      "number": 0,
+      "category": "reserve",
+      "reviewNumber": 0,
+      "sha256": "b8090ef588eac6db2d06c6c2fc8870594e0d6f6f489f1e01968b66ee55def37d",
+      "assetName": "T_SkillRef_000_b8090ef588ea_V",
+      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_b8090ef588ea_V.T_SkillRef_000_b8090ef588ea_V"
+    },
+    {
       "source": "SkillImages/Unzugeordnet/set2__03.png",
       "number": 0,
       "category": "reserve",
@@ -1756,15 +2188,6 @@
       "sha256": "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec",
       "assetName": "T_SkillRef_054_d78ba1c2891d_V",
       "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_054_d78ba1c2891d_V.T_SkillRef_054_d78ba1c2891d_V"
-    },
-    {
-      "source": "SkillImages/Unzugeordnet/set3__06.png",
-      "number": 0,
-      "category": "unassigned",
-      "reviewNumber": 45,
-      "sha256": "d9d0539dc9a4c399af61d62c752fcd67fdf3ef689d4d98e037b21eb7dd82f148",
-      "assetName": "T_SkillRef_000_d9d0539dc9a4_V",
-      "assetPath": "/Game/UI/Icons/Skills/Assigned/T_SkillRef_000_d9d0539dc9a4_V.T_SkillRef_000_d9d0539dc9a4_V"
     },
     {
       "source": "SkillImages/Unzugeordnet/171-aktive-deckung__bild-052.png",

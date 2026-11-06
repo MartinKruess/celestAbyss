@@ -22,10 +22,12 @@ void ACelestCharacter::StartHealingCast(const FCelestSkillSummary& Skill)
     CancelHealingAura();
     // Healing never acquires or replaces an enemy target. Cast delay is separate
     // from the future animation; no attack montage is borrowed for healing.
-    CastingSkill=Skill.Number;CastingHealingLevel=Skill.LearnedLevel;SkillTarget.Reset();bWantsToRun=false;
+    CastAction.AttackRank=FCelestProjectileRank{};
+    CastAction.BuffLevel=0;
+    CastingSkill=Skill.Number;CastAction.HealingLevel=Skill.LearnedLevel;CastAction.Target.Reset();bWantsToRun=false;
     BeginSkillAction(R.CastSeconds);
     if(R.CastSeconds<=0)CompleteSkillCast();
-    else GetWorldTimerManager().SetTimer(SkillCastTimer,this,&ACelestCharacter::CompleteSkillCast,R.CastSeconds,false);
+    else GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::CompleteSkillCast,R.CastSeconds,false);
 }
 
 void ACelestCharacter::CompleteHealingCast()
@@ -33,9 +35,9 @@ void ACelestCharacter::CompleteHealingCast()
     auto* S=GetPlayerState<ACelestPlayerState>();const int32 Number=CastingSkill;
     const auto* Skill=S?S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}):nullptr;
     if(!HasAuthority()||!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0||!Skill||!S->CanUseSkill(*Skill)
-        ||Skill->LearnedLevel!=CastingHealingLevel||!Skill->HealingRanks.IsValidIndex(CastingHealingLevel-1))
+        ||Skill->LearnedLevel!=CastAction.HealingLevel||!Skill->HealingRanks.IsValidIndex(CastAction.HealingLevel-1))
     {CancelSkillCast();return;}
-    auto R=Skill->HealingRanks[CastingHealingLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Number);
+    auto R=Skill->HealingRanks[CastAction.HealingLevel-1];R.Mana=S->EffectiveSkillMana(R.Mana,Number);
     if((R.CastSeconds>0&&(GetVelocity().SizeSquared2D()>25||GetCharacterMovement()->IsFalling()))||S->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0||R.Pulses.IsEmpty())
     {CancelSkillCast();return;}
     for(double V:{R.Mana,R.CastSeconds,R.CooldownSeconds})if(!FMath::IsFinite(V)||V<0||V>1e9){CancelSkillCast();return;}
@@ -57,9 +59,8 @@ void ACelestCharacter::CompleteHealingCast()
         RecoveryVisual=GetWorld()->SpawnActor<ACelestHealingVisual>(GetActorLocation(),FRotator::ZeroRotator,Params);
         if(RecoveryVisual.IsValid())RecoveryVisual->StartForOwner(this,3,Viewer,Duration);
     }
-    S->SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
-    FCelestSkillCooldown C;C.Number=Number;C.Duration=S->EffectiveSkillCooldown(R.CooldownSeconds,Number);C.Until=Now+C.Duration;S->SkillCooldowns.Add(C);
-    CastingSkill=0;CastingHealingLevel=0;SkillTarget.Reset();GetWorldTimerManager().ClearTimer(SkillCastTimer);
+    S->RecordSkillCooldown(Number,S->EffectiveSkillCooldown(R.CooldownSeconds,Number),Now);
+    FinishSkillAction();
     ProcessHealing();
     if(!PendingHeals.IsEmpty())GetWorldTimerManager().SetTimer(HealingTimer,this,&ACelestCharacter::ProcessHealing,.05f,true);
     S->StatsChanged.Broadcast();S->ForceNetUpdate();

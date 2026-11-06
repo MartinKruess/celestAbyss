@@ -15,6 +15,10 @@ export function createPlayRouters({ service = playService, control = playControl
   };
   player.post('/:id/play', playerAuth, route(req => service.issue({ ...req.auth, characterID: req.params.id })));
   dedicated.use(serverAuth);
+  // 128 session checks fit in 32 KiB, including formatted JSON. A full save
+  // also carries 128 stacks, up to 512 ranks, 64 buffs and item cooldowns.
+  dedicated.use('/characters/:id/state', express.json({ limit: '1mb' }));
+  dedicated.use(express.json({ limit: '32kb' }));
   const identity = req => ({ serverID: req.dedicated.serverID, instanceID: req.get('x-celest-instance') });
   dedicated.get('/runtime', route(req => runtime.status(req.dedicated.serverID)));
   dedicated.post('/runtime/start', route(req => runtime.start({ ...identity(req), expectedInstanceID: req.body?.expectedInstanceID })));
@@ -25,6 +29,7 @@ export function createPlayRouters({ service = playService, control = playControl
     catch (error) { res.status(error.status || 503).json({ error: error.status ? error.message : 'SERVER_NOT_READY' }); }
   }));
   dedicated.post('/admit', route(req => service.admit({ ...identity(req), ticket: req.body?.ticket })));
+  dedicated.post('/admit/abort', route(req => service.abortAdmission({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/sessions/check', route(req => control.check({ serverID: req.dedicated.serverID, leases: req.body?.leases })));
   dedicated.post('/characters/:id/leave', route(req => control.leave({ serverID: req.dedicated.serverID, characterID: req.params.id, body: req.body })));
   dedicated.patch('/characters/:id/state', route(req => service.save({ serverID: req.dedicated.serverID, characterID: req.params.id, body: req.body })));

@@ -1,6 +1,7 @@
 #include "CelestPlayerController.h"
 #include "CelestMerchantWidget.h"
 #include "CelestCharacter.h"
+#include "CelestSpatialTargets.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCombatRange.h"
 #include "CelestTargeting.h"
@@ -138,7 +139,7 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     if(Skill->Number==8||Skill->Number==40||Skill->Number==99||Skill->Number==106||Skill->Number==109||Skill->Number==127||Skill->Number==180||Skill->Number==227||Skill->Number==258){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
     if(Skill->Number==230){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
     if(Rank.AreaRadiusCentimeters>0){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
-    if(!State->Mana.bReady||State->Mana.Current+1e-9<Rank.Mana){ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
+    if(!State->CanAffordSkillMana(Rank.Mana,Skill->Number)){ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
     if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
@@ -570,12 +571,12 @@ void ACelestPlayerController::ServerTrainingAttack_Implementation(ACelestCreatur
     if(!FMath::IsFinite(Damage)||Damage<=0){ClientInventoryNotice(TEXT("Kein physischer Angriff verfügbar."));return;}
     NextTrainingAttackTime=GetWorld()->GetTimeSeconds()+1./FMath::Max(.1,State->Stats.Get(TEXT("attackSpeed")));
     int32 Count=0;
-    for(TActorIterator<ACelestCreature> It(GetWorld());It;++It)
+    for(auto* Candidate:CelestSpatialTargets::Gather(GetWorld(),Target->GetActorLocation(),350.))
     {
-        if(*It!=Target && (!bArea || FVector::DistSquared(Target->GetActorLocation(),It->GetActorLocation())>FMath::Square(350.)
-            || !ClearLine(Target->GetActorLocation(),*It,Target))) continue;
-        if(It->bDead)continue;
-        (*It)->TakeDamage(static_cast<float>(Damage),FDamageEvent(),this,GetPawn()); ++Count;
+        if(Candidate!=Target && (!bArea || FVector::DistSquared(Target->GetActorLocation(),Candidate->GetActorLocation())>FMath::Square(350.)
+            || !ClearLine(Target->GetActorLocation(),Candidate,Target))) continue;
+        if(Candidate->bDead)continue;
+        (Candidate)->TakeDamage(static_cast<float>(Damage),FDamageEvent(),this,GetPawn()); ++Count;
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestTrainingAttack] mode=%s targets=%d physicalAttack=%.4f"),bArea?TEXT("area"):TEXT("single"),Count,Damage);
 }

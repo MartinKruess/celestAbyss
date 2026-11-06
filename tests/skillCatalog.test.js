@@ -29,13 +29,13 @@ test('Healer trades five Energy Strike levels for five Recovery levels without a
  const energy=catalog.find(s=>s.nr===36),recovery=catalog.find(s=>s.nr===124);
  assert.equal(skillForClass(energy,'healer').maxSkillLv,5);
  assert.equal(skillForClass(energy,'druid').maxSkillLv,5);
- for(const key of ['luminet','shaman'])assert.equal(skillForClass(energy,key).maxSkillLv,10);
- assert.equal(energy.maxSkillLv,10);
+ assert.equal(skillForClass(energy,'luminet').maxSkillLv,20);assert.equal(skillForClass(energy,'shaman').maxSkillLv,5);
+ assert.equal(energy.maxSkillLv,20);
  assert.equal(recovery.maxSkillLv,20);
  assert.equal(recovery.statScaling.health.values.length,20);
  assert.equal(recovery.statScaling.health.values[19],600);
  assert.equal(recovery.effects[0].valueScaling.values[19],600);
- assert.equal(recovery.durationScaling.values[19],4);
+ assert.equal(recovery.durationScaling.values[19],15);
 });
 test('every exported skill survives seed mapping with its ID and complete definition',()=>{
 const {groups,errors}=prepareSeed();assert.deepEqual(errors,[]);const group=groups.find(g=>g.model===SkillDataModel);assert.equal(group.documents.length,catalog.length);

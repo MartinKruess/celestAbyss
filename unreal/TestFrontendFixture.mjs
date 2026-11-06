@@ -11,7 +11,7 @@ let roster = [], loginCount = 0, calls = 0, failures = [];
 let token = 'fixture-access', refreshToken = 'fixture-refresh';
 const playTicket = 't'.repeat(43), playLease = 'l'.repeat(43);
 let playing = false, released = false, saveSequence = 0, lastSave, lostAcknowledgement = false;
-let checks=0,leaveAttempts=0,finalAttempts=0,revoked=false;
+let checks=0,leaveAttempts=0,finalAttempts=0,revoked=false,admissions=0,abortAttempts=0;
 const session = () => ({ token, tokenType: 'Bearer', expiresIn: 900, refreshToken,
   refreshExpiresAt: '2035-01-01T00:00:00Z' });
 const server = http.createServer(async (req, res) => {
@@ -29,8 +29,16 @@ const server = http.createServer(async (req, res) => {
     if (req.url.startsWith('/dedicated/')) {
       assert.equal(req.headers.authorization, 'Bearer fixture-dedicated-service-key-123456789');
       assert.equal(req.headers['x-celest-instance'],'00000000-0000-4000-8000-000000000001');
+      if (req.url === '/dedicated/admit/abort') {
+        assert.equal(req.method,'POST');assert.deepEqual(body,{ticket:playTicket});
+        if(++abortAttempts===1)return reply(503,{error:'SERVICE_UNAVAILABLE'});
+        return reply(200,{cancelled:true});
+      }
       if (req.url === '/dedicated/admit') {
+        admissions++;
         assert.equal(req.method, 'POST'); assert.deepEqual(body, { ticket: playTicket });
+        if(admissions===3){res.destroy();return;}
+        if(admissions===4)return reply(200,{malformed:true});
         return reply(200, { playSessionId: playLease, sequence: 0, statProfile, skillCatalog: [{ number: 1, name: 'Fixture Skill', type: 'skill', description: 'Read only', maximumLevel: 3, minimumCharacterLevel: 1, firstPointCost: 10, learnedLevel: 0, learnedLevelKnown: false }], leaseExpiresAt: '2035-01-01T00:00:00Z',
           character: { ...character, experience: 25, skillpoints: 3, moral: -2, position: '12,34,56' } });
       }
@@ -45,11 +53,13 @@ const server = http.createServer(async (req, res) => {
         revoked=true;roster=[];return reply(200,{ended:true,loggedOut:true});
       }
       assert.equal(req.url, `/dedicated/characters/${character._id}/state`); assert.equal(req.method, 'PATCH');
+      if(admissions===2) return reply(413,{error:'PAYLOAD_TOO_LARGE'});
       assert.equal(body.playSessionId, playLease);
       assert.deepEqual(Object.keys(body).sort(), ['playSessionId', 'release', 'saveId', 'sequence', 'state']);
-      assert.deepEqual(body.state, { position: [100, 200, 300], level: 1, experience: 25, skillpoints: 3, moral: -2, currentHealth: 18.5, currentMana: 3.25,
+      assert.deepEqual(body.state, { position: [100, 200, 300], level: 1, experience: body.sequence===1?25:88, skillpoints: 3, moral: -2, currentHealth: 18.5, currentMana: 3.25,
         hudProfile: { fastSettings: { toolbar: { mode: 0, isLocked: false } }, settings: {} },
-        inventoryState: { capacity: 64, entries: [], storageEntries: [], gold: 0, storageGold: 0, cooldowns: [], toolbar: Array(10).fill('') }, learnedSkills: [], toolbarSkills: [] });
+        inventoryState: { capacity: 64, entries: [], storageEntries: [], gold: 0, storageGold: 0, cooldowns: [], toolbar: Array(10).fill('') }, learnedSkills: [], toolbarSkills: [],
+        activeBuffs: [], skillCooldowns: [], completedSkillQuests: [], highestLevel: 1, isDead: false, forgottenSpellTarget: 0, unbrokenCooldownRemaining: 0 });
       if (body.sequence === saveSequence) assert.deepEqual(body, lastSave, 'Recovery must resend exactly the unacknowledged save');
       else { assert.equal(body.sequence, saveSequence + 1); saveSequence++; lastSave = body; }
       released = body.release;

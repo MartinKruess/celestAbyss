@@ -24,8 +24,8 @@ uint64 ACelestPlayerState::BeginTargetPassiveAction(int32 Number)
         if(D->ProjectileRanks.IsValidIndex(D->LearnedLevel-1)&&D->ProjectileRanks[D->LearnedLevel-1].bStatusOnly)A.bCanTriggerSuccessfulProc=false;
     const auto* Passion=Skills.FindByPredicate([](const auto& V){return V.Number==257;});
     const bool HasSuccessfulProc=Passion&&Passion->bLearnedLevelKnown&&Passion->LearnedLevel>0&&Passion->SuccessfulAttackRanks.IsValidIndex(Passion->LearnedLevel-1)&&A.bCanTriggerSuccessfulProc;
-    if(Number==0)for(const auto& B:ActiveBuffs)if(B.Number==257&&B.Until>A.Created&&Passion&&Passion->MovementBuffRanks.IsValidIndex(B.Level-1))
-    {A.BasicMagicDamage=Passion->MovementBuffRanks[B.Level-1].SuccessfulBasicMagicDamage;A.BasicManaGain=Passion->MovementBuffRanks[B.Level-1].SuccessfulBasicManaGain;}
+    if(Number==0)for(const auto& B:ActiveBuffs)if(B.Number==257&&B.Until>A.Created)if(const auto* D=BuffDefinition(B))if(D->MovementBuffRanks.IsValidIndex(B.Level-1))
+    {A.BasicMagicDamage=D->MovementBuffRanks[B.Level-1].SuccessfulBasicMagicDamage;A.BasicManaGain=D->MovementBuffRanks[B.Level-1].SuccessfulBasicManaGain;}
     const bool Elemental=ProcRank(this,32,A.Elemental),Frost=A.bIce&&ProcRank(this,54,A.Frostburn),Electric=A.bElectric&&ProcRank(this,84,A.Paralysis);
     if(!Elemental&&!Frost&&!Electric&&A.ExtraFreezeChance<=0&&!HasSuccessfulProc&&A.BasicMagicDamage<=0&&A.BasicManaGain<=0&&A.BasicDamageMultiplier==1)return 0;
     if(Elemental){ElementalAttackCount=(ElementalAttackCount+1)%FMath::Max(1,A.Elemental.EveryAttackActions);A.bElementalEligible=ElementalAttackCount==0&&SkillCooldownRemaining(32,A.Created)<=0;}
@@ -73,10 +73,10 @@ void ACelestPlayerState::OnTargetPassiveHit(uint64 Id,ACelestCreature* Target,AC
         {
             const auto R=P->SuccessfulAttackRanks[P->LearnedLevel-1];const auto B=P->MovementBuffRanks[P->LearnedLevel-1];
             if(Mana.bReady&&Mana.Maximum>0&&Mana.Current<Mana.Maximum*R.ManaBelowFraction&&CelestCombat::RandomRoll()<R.Chance&&ActivateMovementBuff(257,P->LearnedLevel,B.DurationSeconds))
-            {FCelestSkillCooldown CD;CD.Number=257;CD.Duration=EffectiveSkillCooldown(B.CooldownSeconds,257);CD.Until=Now+CD.Duration;SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==257||C.Until<=Now;});SkillCooldowns.Add(CD);}
+            {RecordSkillCooldown(257,EffectiveSkillCooldown(B.CooldownSeconds,257),Now);}
         }
     }
-    auto StartCooldown=[&](int32 N,double Seconds){SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==N||C.Until<=Now;});FCelestSkillCooldown C;C.Number=N;C.Duration=EffectiveSkillCooldown(Seconds);C.Until=Now+C.Duration;SkillCooldowns.Add(C);};
+    auto StartCooldown=[&](int32 N,double Seconds){RecordSkillCooldown(N,EffectiveSkillCooldown(Seconds),Now);};
     if(A->bElementalEligible&&!A->bElementalRolled)
     {
         A->bElementalRolled=true;

@@ -30,8 +30,8 @@ test('Tame uses a relative creature chance multiplier and retains class learning
 test('Tame changes only the approved chance rule and descriptions, retaining costs and timing at every level', () => {
   const normalized = value => JSON.parse(JSON.stringify(value));
   const actual = normalized(skill), old = normalized(before);
-  delete old.__v;
-  for (const key of ['taming', 'description_de', 'description_eng']) {delete actual[key]; delete old[key];}
+  delete old.__v;old.charClass=old.charClass.map(c=>c==='Knife'?'Knight':c);
+  for (const key of ['taming', 'description_de', 'description_eng', 'learningRequirements', 'skillPointCosts']) {delete actual[key]; delete old[key];}
   for (const value of [actual, old]) value.levelProgression.rules = value.levelProgression.rules.filter(r => r.path[0] !== 'taming');
   assert.deepEqual(actual, old);
   for (let level = 1; level <= 3; level++) {

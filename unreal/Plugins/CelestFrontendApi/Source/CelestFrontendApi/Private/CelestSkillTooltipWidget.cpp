@@ -79,7 +79,10 @@ void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32
     else if(Skill.HealingRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.HealingRanks[Rank-1].CooldownSeconds;
     else if(Skill.MovementBuffRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.MovementBuffRanks[Rank-1].CooldownSeconds;
     else if(Skill.DashRanks.IsValidIndex(Rank-1))BaseCooldown=Skill.DashRanks[Rank-1].CooldownSeconds;
-    const auto Modifiers=CelestSkillModifiers::Calculate(Skill.Number,Catalog);
+    FCelestSkillModifiers Modifiers;
+    Modifiers.ManaMultiplier=Skill.DisplayManaMultiplier;
+    Modifiers.CooldownSeconds=Skill.DisplayCooldownReduction;
+    Modifiers.CastSeconds=Skill.DisplayCastReduction;
     double EffectiveCooldown=BaseCooldown>=0?CelestPassiveMechanics::Cooldown(FMath::Max(0.,BaseCooldown-Modifiers.CooldownSeconds),Catalog):-1;
     if(BaseCooldown>=0)if(auto* Owner=GetOwningPlayer())if(auto* State=Owner->GetPlayerState<ACelestPlayerState>())EffectiveCooldown=State->EffectiveSkillCooldown(BaseCooldown,Skill.Number);
     double BaseMana=-1,BaseCast=-1;

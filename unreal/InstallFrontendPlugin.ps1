@@ -1,0 +1,57 @@
+param([string]$TargetRoot='E:/CelestAbyss_UE/CelestAbyss')
+$ErrorActionPreference='Stop'
+$repoRoot=Split-Path $PSScriptRoot
+$targetRoot=[IO.Path]::GetFullPath($TargetRoot)
+if(!(Test-Path -LiteralPath (Join-Path $targetRoot 'CelestAbyss.uproject'))){throw 'Unexpected target'}
+$running=@(Get-CimInstance Win32_Process -Filter "Name = 'UnrealEditor.exe' OR Name = 'UnrealEditor-Cmd.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Replace('/','\').Contains($targetRoot)})
+if($running.Count){throw 'Target project is running'}
+. (Join-Path $PSScriptRoot 'FrontendRelease.ps1')
+Assert-FrontendRelease
+$sourceRoot=[IO.Path]::GetFullPath((Join-Path $repoRoot 'unreal/Plugins/CelestFrontendApi/Source'))
+$jobs=@()
+foreach($file in Get-ChildItem -LiteralPath $sourceRoot -File -Recurse){
+ $relative='Plugins/CelestFrontendApi/Source/'+[IO.Path]::GetRelativePath($sourceRoot,$file.FullName)
+ $jobs+=@{source=$file.FullName;relative=$relative}
+}
+foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFrontendApi.pdb','UnrealEditor.modules')){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Binaries/Win64/'+$name));relative=('Plugins/CelestFrontendApi/Binaries/Win64/'+$name)}
+}
+$changed=@()
+foreach($job in $jobs){
+ $source=Get-Item -LiteralPath $job.source
+ $job.target=[IO.Path]::GetFullPath((Join-Path $targetRoot $job.relative))
+ if(!$job.target.StartsWith($targetRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Target outside project'}
+ $job.sha256=(Get-FileHash -LiteralPath $job.source).Hash
+ if(!(Test-Path -LiteralPath $job.target) -or (Get-FileHash -LiteralPath $job.target).Hash -ne $job.sha256){$changed+=$job}
+}
+$engineConfig=Join-Path $targetRoot 'Config/DefaultEngine.ini'
+$configText=Get-Content -LiteralPath $engineConfig -Raw
+$collisionLine=(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Config/CelestProjectileCollision.ini'))[1]
+$existingChannels=@($configText -split "`r?`n" | Where-Object {$_ -match '^\+DefaultChannelResponses=.*Channel=ECC_GameTraceChannel18[,)]'})
+if(@($existingChannels | Where-Object {$_.Trim() -cne $collisionLine.Trim()}).Count){throw 'Projectile collision channel is already assigned differently.'}
+$backup=Join-Path $targetRoot ('Saved/CombatReuseBackup/'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+if(!$existingChannels.Count){
+    $configBackup=Join-Path $backup 'Config/DefaultEngine.ini'
+    New-Item -ItemType Directory -Path (Split-Path $configBackup) -Force | Out-Null
+    Copy-Item -LiteralPath $engineConfig -Destination $configBackup
+    Add-Content -LiteralPath $engineConfig -Value ("`n[/Script/Engine.CollisionProfile]`n"+$collisionLine)
+}
+foreach($job in $changed){
+ if(Test-Path -LiteralPath $job.target){$saved=Join-Path $backup $job.relative;New-Item -ItemType Directory -Path (Split-Path $saved) -Force | Out-Null;Copy-Item -LiteralPath $job.target -Destination $saved}
+}
+foreach($job in $changed){
+ New-Item -ItemType Directory -Path (Split-Path $job.target) -Force | Out-Null
+ Copy-Item -LiteralPath $job.source -Destination $job.target -Force
+ if((Get-FileHash -LiteralPath $job.target).Hash -ne $job.sha256){throw 'Installed hash differs'}
+}
+$obsoleteRelative='Plugins/CelestFrontendApi/Source/CelestFrontendApi/Public/CelestPhysicalSkillDamage.h'
+$obsolete=[IO.Path]::GetFullPath((Join-Path $targetRoot $obsoleteRelative))
+if(!$obsolete.StartsWith($targetRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Obsolete target outside project'}
+if(!(Test-Path (Join-Path $repoRoot ('unreal/'+$obsoleteRelative))) -and (Test-Path -LiteralPath $obsolete)){
+ $saved=Join-Path $backup $obsoleteRelative
+ New-Item -ItemType Directory -Path (Split-Path $saved) -Force | Out-Null
+ Copy-Item -LiteralPath $obsolete -Destination $saved
+ Remove-Item -LiteralPath $obsolete
+}
+@{backup=$backup;files=$changed;retiredHeader=$obsoleteRelative;installedAtUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $repoRoot 'tmp/combat-reuse-installed.json') -Encoding utf8
+Write-Output ('Verified '+$changed.Count+' installed files. Backup: '+$backup)

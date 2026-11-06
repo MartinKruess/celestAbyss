@@ -28,13 +28,19 @@ function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async ()
   });
   const chain = promise => ({ select() { return this; }, populate() { return this; }, then: (...args) => promise.then(...args) });
   const receipts = new Map();
+  const admissions = new Map();
   const service = createPlayService({ configuration: () => config, now: () => time, loadStats, loadSkills,
     runtime: { admit: async () => {} },
     transaction: async work => {
-      const before=structuredClone(doc), beforeReceipts=structuredClone(receipts);
+      const before=structuredClone(doc), beforeReceipts=structuredClone(receipts), beforeAdmissions=structuredClone(admissions), beforeTicket=structuredClone(ticketDoc);
       try { return await work(null); }
-      catch(error) { for(const key of Object.keys(doc)) delete doc[key];Object.assign(doc,before);receipts.clear();for(const [key,value] of beforeReceipts) receipts.set(key,value);throw error; }
+      catch(error) { for(const key of Object.keys(doc)) delete doc[key];Object.assign(doc,before);receipts.clear();for(const [key,value] of beforeReceipts) receipts.set(key,value);admissions.clear();for(const [key,value] of beforeAdmissions) admissions.set(key,value);ticketDoc=beforeTicket;throw error; }
     },
+    admissions: { findOneAndUpdate: async (filter,update) => {
+      const previous=admissions.get(filter._id);
+      if(previous && (previous.serverID!==filter.serverID || previous.instanceID!==filter.instanceID)) throw Object.assign(new Error('Admission belongs to another server'),{code:11000});
+      const value={...(previous??{...filter,...update.$setOnInsert}),...update.$set};admissions.set(filter._id,value);return value;
+    } },
     receipts: {
       exists: async filter => Object.entries(filter).every(([k,v])=>receipts.get(filter._id)?.[k]===v),
       updateOne: async (filter,update) => receipts.set(filter._id,structuredClone(update.$set)),
@@ -50,6 +56,11 @@ function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async ()
     users: { findById: () => ({ select: async () => ({ _id: accountID, isBanned: banned }) }) },
     sessions: { active: async () => active },
     characters: {
+      updateOne: async (query,update) => {
+        if(!matches(query))return {matchedCount:0};
+        for(const [path,value]of Object.entries(update.$set)){const parts=path.split('.');let target=doc;for(const part of parts.slice(0,-1))target=target[part];target[parts.at(-1)]=value;}
+        return {matchedCount:1};
+      },
       findOne: query => ({ select: () => ({ lean: async () => matches(query) ? { class: 'Hunter', level: 1 } : null }) }),
       exists: async query => matches(query),
       findOneAndUpdate: (query, update) => {
@@ -340,4 +351,37 @@ test('skill loading starts only after exclusive ownership and uses the exact sav
   await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,skillpoints:17,learnedSkills}})});
   const next=await admit(f);assert.deepEqual(next.skillCatalog,learnedSkills);
   assert.deepEqual(next.character.learnedSkills,learnedSkills);assert.equal(next.character.skillpoints,17);
+});
+
+test('lost admission response can be cancelled repeatedly without touching a newer lease', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.admit({serverID:'local',ticket});
+  await f.service.abortAdmission({serverID:'local',ticket});
+  assert.equal(f.doc.activePlay.closed,true);
+  const next=await admit(f), hash=f.doc.activePlay.leaseHash;
+  await f.service.abortAdmission({serverID:'local',ticket});
+  assert.equal(f.doc.activePlay.closed,false);
+  assert.equal(f.doc.activePlay.leaseHash,hash);
+  await assert.rejects(f.service.admit({serverID:'local',ticket}),/ADMISSION_CANCELLED/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(next,{release:true})});
+});
+
+test('abort before late admission prevents any later commit; accepted gameplay cannot be cancelled', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.abortAdmission({serverID:'local',ticket});
+  await assert.rejects(f.service.admit({serverID:'local',ticket}),/ADMISSION_CANCELLED/);
+  assert.equal(f.doc.activePlay,undefined);
+  const nextTicket=(await issue(f)).ticket;
+  const play=await f.service.admit({serverID:'local',ticket:nextTicket});
+  await f.service.save({serverID:'local',characterID,body:saveBody(play)});
+  await f.service.abortAdmission({serverID:'local',ticket:nextTicket});
+  assert.equal(f.doc.activePlay.closed,false);
+  assert.equal(f.doc.activePlay.sequence,1);
+});
+
+test('another server instance cannot cancel an admission', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.admit({serverID:'local',instanceID:'first',ticket});
+  await assert.rejects(f.service.abortAdmission({serverID:'local',instanceID:'other',ticket}));
+  assert.equal(f.doc.activePlay.closed,false);
 });

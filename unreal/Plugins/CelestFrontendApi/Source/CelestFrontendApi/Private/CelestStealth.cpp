@@ -13,7 +13,7 @@ void ACelestPlayerState::UpdateStealthPresentation()
 {
  StealthActiveUntil=StealthFullAt=StealthRevealEnd=StealthWarmup=0;
  for(const auto& B:ActiveBuffs)if(B.Number==188&&B.Until>GetWorld()->GetTimeSeconds())
- {StealthActiveUntil=B.Until;StealthFullAt=B.StealthReadyAt;StealthRevealEnd=B.StealthRevealUntil;if(const auto* S=Skills.FindByPredicate([](const auto& V){return V.Number==188;}))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))StealthWarmup=S->MovementBuffRanks[B.Level-1].StealthDelaySeconds;break;}
+ {StealthActiveUntil=B.Until;StealthFullAt=B.StealthReadyAt;StealthRevealEnd=B.StealthRevealUntil;if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))StealthWarmup=S->MovementBuffRanks[B.Level-1].StealthDelaySeconds;break;}
 }
 bool ACelestPlayerState::IsStealthed() const
 {

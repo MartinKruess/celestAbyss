@@ -15,7 +15,11 @@ struct FCelestServerLease
     FString PendingBody;
     bool bPendingRelease = false;
     bool bBusy = false;
-    TArray<TFunction<void()>> Waiters;
+    // At most one successor snapshot; never retain one full copy per action.
+    TOptional<FCelestPlayState> QueuedState;
+    bool bQueuedRelease = false;
+    TArray<TFunction<void(const FCelestFrontendError&)>> QueuedCallbacks;
+    FCelestFrontendError PermanentFailure;
 };
 
 struct FCelestSessionDecision
@@ -51,8 +55,11 @@ public:
     void DiscardForRollback();
     bool IsRuntimeReady() const { return bRuntimeReady && LastCountdown<0; }
     FCelestStorageCountdown StorageCountdown;
-    bool HasPendingWork() const { return !Departures.IsEmpty() || !Requests.IsEmpty(); }
+    bool HasPendingWork() const { return !Departures.IsEmpty() || !AdmissionAborts.IsEmpty() || !Requests.IsEmpty(); }
 private:
+    void AbortAdmission(const FString& Ticket);
+    void RetryAdmissionAborts();
+    TMap<FString,bool> AdmissionAborts;
     void RetryDepartures();
     void MonitorStorage();
     void ProbeStorage();
@@ -70,6 +77,7 @@ private:
     using FHttpDone = TFunction<void(const FString&, const FCelestFrontendError&)>;
     void Request(const FString& Verb, const FString& Path, const FString& Body, FHttpDone Done);
     void SendPending(const FGuid& Handle, FSaved Done);
+    void PumpSave(const FGuid& Handle);
     TMap<FGuid, FCelestServerLease> Leases;
     TArray<TSharedPtr<IHttpRequest, ESPMode::ThreadSafe>> Requests;
 };

@@ -25,8 +25,7 @@ void ACelestPlayerState::EvaluateOwnAttackPassives(TFunctionRef<double()> Roll)
         if(Chance<=0)continue;const double R=Roll();if(!FMath::IsFinite(R)||R<0||R>=1||R>=Chance)continue;
         const int32 Number=Skill.Number,Level=Skill.LearnedLevel;const auto Buff=Skill.MovementBuffRanks[Level-1];
         if(!ActivateMovementBuff(Number,Level,Buff.DurationSeconds))continue;
-        SkillCooldowns.RemoveAll([=](const auto& C){return C.Number==Number||C.Until<=Now;});
-        FCelestSkillCooldown CD;CD.Number=Number;CD.Duration=EffectiveSkillCooldown(Buff.CooldownSeconds);CD.Until=Now+CD.Duration;SkillCooldowns.Add(CD);
+        RecordSkillCooldown(Number,EffectiveSkillCooldown(Buff.CooldownSeconds),Now);
         Changed=true;
     }
     if(Changed){OnStatsChanged();ForceNetUpdate();}
@@ -35,7 +34,7 @@ double ACelestPlayerState::IncomingBuffDamageReduction() const
 {
     const double Now=GetWorld()->GetTimeSeconds();double Amount=0;
     for(const auto& Buff:ActiveBuffs)if(Buff.Until>Now)
-        if(const auto* S=Skills.FindByPredicate([&](const auto& V){return V.Number==Buff.Number;}))
+        if(const auto* S=BuffDefinition(Buff))
             if(S->MovementBuffRanks.IsValidIndex(Buff.Level-1))Amount+=S->MovementBuffRanks[Buff.Level-1].IncomingDamageReduction;
     return FMath::Clamp(Amount,0.,1.);
 }

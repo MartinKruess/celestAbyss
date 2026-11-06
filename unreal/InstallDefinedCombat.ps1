@@ -1,37 +1,3 @@
+# Legacy entry point: the plugin is released as one tested unit.
 param([string]$TargetRoot='E:/CelestAbyss_UE/CelestAbyss')
-$ErrorActionPreference='Stop'
-$repoRoot=Split-Path $PSScriptRoot
-$targetRoot=[IO.Path]::GetFullPath($TargetRoot)
-if(!(Test-Path -LiteralPath (Join-Path $targetRoot 'CelestAbyss.uproject'))){throw 'Unexpected project root'}
-$running=@(Get-CimInstance Win32_Process -Filter "Name = 'UnrealEditor.exe' OR Name = 'UnrealEditor-Cmd.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Replace('/','\').Contains($targetRoot)})
-if($running.Count){throw 'Save and close editor and dedicated before installing'}
-$testLog=Get-Item (Join-Path $repoRoot 'tmp/defined-combat-native.log')
-$text=Get-Content -LiteralPath $testLog.FullName -Raw
-if($text -match 'Result=\{Fail\}' -or $text -notmatch 'Result=\{Success\}[^\r\n]*Path=\{Celest.Skills.DefinedCombat\}'){throw 'Successful native tests required'}
-$sources=@('Public/CelestSkills.h','Public/CelestPlayerState.h','Public/CelestCharacter.h','Public/CelestPassiveMechanics.h','Private/CelestPermanentPassives.cpp','Private/CelestPlayerState.cpp','Private/CelestPlayerDeath.cpp','Private/CelestPlayProtocol.cpp','Private/CelestProjectileSkills.cpp','Private/CelestArrowAttacks.cpp','Private/CelestHealingSkills.cpp','Private/CelestMovementBuff.cpp','Private/CelestSkillTooltipWidget.cpp','Private/Tests/CelestPermanentPassivesTests.cpp')
-$sources+=@('Private/CelestTriggeredPassives.cpp','Private/CelestMeleeAutoAttack.cpp','Private/CelestCharacter.cpp','Private/Tests/CelestTriggeredPassivesTests.cpp')
-
-$sources+=@('Public/CelestDebuffs.h','Public/CelestCombatHit.h','Public/CelestMagicProjectile.h','Public/CelestArrowProjectile.h','Private/CelestTargetPassives.cpp','Private/CelestDebuffs.cpp','Private/CelestCreature.cpp','Private/CelestCreatureDebuffs.cpp','Private/CelestPlayerDebuffs.cpp','Private/CelestMagicProjectile.cpp','Private/CelestArrowProjectile.cpp','Private/CelestHunterEffects.cpp','Private/Tests/CelestTargetPassivesTests.cpp')
-$sources+=@('Public/CelestSingleHitEffects.h','Public/CelestCreature.h','Private/CelestTrainingTarget.cpp','Private/Tests/CelestSingleHitEffectsTests.cpp')
-$sources+=@('Public/CelestCombatDamage.h','Private/CelestKunai.cpp','Private/CelestDamageReplay.cpp','Private/Tests/CelestSpecialMechanicsTests.cpp')
-$sources+=@('Public/CelestSkillModifiers.h','Private/CelestSkillModifiers.cpp','Private/CelestStatusAttack.cpp','Private/CelestItemSlotWidget.cpp','Private/Tests/CelestCatalogModifierTests.cpp')
-$sources+=@('Private/CelestCombatProtection.cpp','Private/CelestReactiveCombat.cpp','Private/CelestCombatToggles.cpp','Private/CelestBuffStrip.cpp','Private/Tests/CelestDefinedCombatTests.cpp')
-$jobs=@()
-foreach($source in $sources){$relative='Plugins/CelestFrontendApi/Source/CelestFrontendApi/'+$source;$jobs+=@{source=(Join-Path $PSScriptRoot $relative);relative=$relative}}
-foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFrontendApi.pdb','UnrealEditor.modules')){$jobs+=@{source=(Join-Path $PSScriptRoot ('FrontendApiHost/Binaries/Win64/'+$name));relative=('Plugins/CelestFrontendApi/Binaries/Win64/'+$name)}}
-foreach($job in $jobs){
- if(!(Test-Path -LiteralPath $job.source)){throw ('Source missing: '+$job.source)}
- if((Get-Item -LiteralPath $job.source).LastWriteTimeUtc -gt $testLog.LastWriteTimeUtc){throw ('Source changed after tests: '+$job.source)}
- $job.target=[IO.Path]::GetFullPath((Join-Path $targetRoot $job.relative))
- if(!$job.target.StartsWith($targetRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Target outside project'}
-}
-$backup=Join-Path $targetRoot ('Saved/DefinedCombatBackup/'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
-$files=@()
-foreach($job in $jobs){
- if(Test-Path -LiteralPath $job.target){$saved=Join-Path $backup $job.relative;New-Item -ItemType Directory -Path (Split-Path $saved) -Force | Out-Null;Copy-Item -LiteralPath $job.target -Destination $saved}
- New-Item -ItemType Directory -Path (Split-Path $job.target) -Force | Out-Null;Copy-Item -LiteralPath $job.source -Destination $job.target -Force
- $hash=(Get-FileHash -LiteralPath $job.source).Hash;if((Get-FileHash -LiteralPath $job.target).Hash -ne $hash){throw 'Installed hash differs'}
- $files+=@{path=$job.target;sha256=$hash}
-}
-@{backup=$backup;files=$files;installedAtUtc=[DateTime]::UtcNow.ToString('o');personalReview='pending'} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $repoRoot 'tmp/defined-combat-installed.json') -Encoding utf8
-Write-Output "Defined combat installed; backup: $backup"
+& (Join-Path $PSScriptRoot 'InstallFrontendPlugin.ps1') -TargetRoot $TargetRoot

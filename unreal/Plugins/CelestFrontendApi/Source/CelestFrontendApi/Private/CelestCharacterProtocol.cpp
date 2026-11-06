@@ -1,3 +1,4 @@
+#include "CelestClassIdentity.h"
 #include "CelestFrontendProtocol.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
@@ -57,6 +58,16 @@ namespace
             || !Object->TryGetNumberField(TEXT("level"), Level)
             || !FMath::IsFinite(Level) || Level < 1 || Level > MAX_int32 || FMath::FloorToDouble(Level) != Level) return false;
         Summary.Level = static_cast<int32>(Level);
+        const TSharedPtr<FJsonObject>* Progression;
+        if(Object->HasField(TEXT("classProgression")))
+        {
+            FString Lineage,Stage;
+            if(!Object->TryGetObjectField(TEXT("classProgression"),Progression)
+                ||!(*Progression)->TryGetStringField(TEXT("lineageId"),Lineage)||Lineage!=CelestClasses::LineageKey(Summary.ClassKey)
+                ||!(*Progression)->TryGetStringField(TEXT("stage"),Stage)||(Stage!=TEXT("base")&&Stage!=TEXT("advanced")))return false;
+            Summary.bAdvancedClass=Stage==TEXT("advanced");
+        }
+
         return true;
     }
 }

@@ -52,6 +52,8 @@ private:
     friend class FCelestInventorySliceTest;
 #endif
     void SaveInventoryChange(ACelestPlayerController* Controller);
+    class ACelestPlayerState* InteractionPlayer(ACelestPlayerController* Controller,bool bRequireAlive=true) const;
+    void CompleteInventoryMutation(ACelestPlayerController* Controller,bool bIncrementRevision=true);
     void SpawnInventoryTestItems(APawn* Pawn);
     void SpawnDevMapFixtures();
     bool bTestItemsSpawned = false;

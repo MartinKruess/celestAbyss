@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import { ClassTemplateModel } from '../models/classTemplateSchema.js';
 import { PlayerExperienceLevelModel } from '../models/experienceLevelSchema.js';
 import { characterError } from './characterPolicy.js';
+import { canonicalClassKey } from './classIdentity.js';
 
 const growth = JSON.parse(fs.readFileSync(new URL('../data/balancing/class-base-growth.json', import.meta.url), 'utf8'));
 const experience = JSON.parse(fs.readFileSync(new URL('../data/balancing/player-experience-levels.json', import.meta.url), 'utf8'));
 const skillPointAwards = JSON.parse(fs.readFileSync(new URL('../data/balancing/skill-point-level-awards.json', import.meta.url), 'utf8')).awardsByLevel;
 // Read compatibility for the retired Knife typo; new characters use Knight.
-const aliases = { Druide: 'druid', Shamane: 'shaman', Knife: 'knight', knife: 'knight' };
-export const canonicalStatClass = key => aliases[key] || String(key).toLowerCase();
+export const canonicalStatClass = canonicalClassKey;
 const primary = ['vitality', 'strength', 'intelligence', 'wisdom', 'dexterity', 'agility', 'luck'];
 const labels = { vitality: 'Vitalität', strength: 'Stärke', intelligence: 'Intelligenz', wisdom: 'Willenskraft',
   dexterity: 'Geschicklichkeit', agility: 'Agilität', luck: 'Glück', maxHealth: 'Max HP', maxMana: 'Max Mana',
