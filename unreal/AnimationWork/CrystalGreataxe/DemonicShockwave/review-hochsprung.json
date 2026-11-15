@@ -1,0 +1,27 @@
+{
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Skill227HighJumpPreview/A_DemonischeSchockwelle_Hochsprung",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Skill227HighJumpPreview/L_DemonischeSchockwelle_Hochsprung",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Skill227HighJumpPreview/LS_DemonischeSchockwelle_Hochsprung",
+  "fps": 60,
+  "sourceJumpPeakCm": 146.22062301635742,
+  "extraPeakCm": 65.0,
+  "duration": 1.9,
+  "rightRelease": 17,
+  "axeFree": 30,
+  "catch": 62,
+  "impact": 81,
+  "wave": 85,
+  "waveHeightCm": 60.645162181359154,
+  "rotationDegrees": 600,
+  "stanceReturn": 114,
+  "leftGripErrorCmAtDip": 7.105427357601002e-15,
+  "gripErrorCmAtCatch": [
+    1.5888218580782548e-14,
+    2.3832327871173822e-14
+  ],
+  "gripErrorCmAtImpact": [
+    2.5618982671915014e-14,
+    1.7763568394002505e-14
+  ],
+  "axeMinimumHeightCm": -2.5
+}

@@ -12,6 +12,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
 #include "Serialization/JsonSerializer.h"
+#include "TimerManager.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBatchAreaTest,"Celest.Skills.BatchArea",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestBatchAreaTest::RunTest(const FString&)
 {
@@ -22,7 +23,15 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  TestEqual(TEXT("All twenty-one defined plans cross real admission protocol"),Skills.Num(),21);
  auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
  const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
- const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestFalse(TEXT("Cone excludes beyond forty-five degrees"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{100,200,0}));
+ const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestTrue(TEXT("Cone includes its widened side"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{150,200,0}));
+ TestFalse(TEXT("Cone excludes beyond sixty degrees"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{100,200,0}));
+ TestTrue(TEXT("Cone includes extended range"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{349,0,0}));
+ TestFalse(TEXT("Cone excludes beyond 3.5 meters"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{351,0,0}));
+ TestEqual(TEXT("High rank exports the magic channel"),Cone->GetNumberField(TEXT("magicalBaseDamage")),373.);
+ const auto& LowRank=Skills[227].ProjectileRanks[3];
+ TSharedPtr<FJsonObject> LowCone;
+ FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(LowRank.AreaExecutionJson),LowCone);
+ TestEqual(TEXT("Rank four has no magic channel"),LowCone->GetNumberField(TEXT("magicalBaseDamage")),0.);
  auto Invalid=Parse(31);Invalid->SetNumberField(TEXT("radius"),-1);TestFalse(TEXT("Negative radius rejected"),CelestBatchArea::Validate(Invalid,31));TestFalse(TEXT("Plan cannot substitute another skill"),CelestBatchArea::Validate(Rect,31));
  auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);auto* State=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(State);PC->Possess(C);C->SetPlayerState(State);State->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
@@ -30,6 +39,35 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
  auto* First=Spawn({3200,0,100});auto* Second=Spawn({3300,0,100});auto* Behind=Spawn({2900,0,100});auto Rank=Skills[8].ProjectileRanks.Last();Rank.CastSeconds=0;const double ManaBefore=State->Mana.Current;FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=8;State->Progress.ToolbarSkills={Binding};State->Skills.FindByPredicate([](const auto& X){return X.Number==8;})->ProjectileRanks.Last().CastSeconds=0;
  C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestTrue(TEXT("Real toolbar cast hits all rectangle recipients"),First->Health<1e7&&Second->Health<1e7);TestEqual(TEXT("Behind enemy is outside rectangle"),Behind->Health,1e7);TestTrue(TEXT("Activation pays mana once"),FMath::IsNearlyEqual(State->Mana.Current,ManaBefore-Rank.Mana,.01));TestTrue(TEXT("One shared cooldown starts"),State->SkillCooldownRemaining(8,W->TimeSeconds)>0);const double After=First->Health;C->CompleteBatchArea();TestEqual(TEXT("Repeated completion does not hit again"),First->Health,After);
+ const FString OriginalClass = State->Character.ClassKey;
+ State->Character.ClassKey = TEXT("butcher");
+ State->Mana.Current = State->Mana.Maximum;
+ auto ShockwaveRank = Skills[227].ProjectileRanks.Last();
+ ShockwaveRank.CastSeconds = .2; // An older admission must still match the approved release frame.
+ const double BeforeShockwave = State->Mana.Current;
+ C->StartBatchArea(Skills[227], ShockwaveRank, nullptr);
+ TestEqual(TEXT("Butcher shockwave uses the authored release time"),
+           W->GetTimerManager().GetTimerRate(C->CastAction.Timer), 1.5f);
+ TestEqual(TEXT("Windup does not spend mana"), State->Mana.Current, BeforeShockwave);
+ C->CancelSkillCast();
+ TestEqual(TEXT("Cancelling the windup clears the cast"), C->CastingSkill, 0);
+ TestEqual(TEXT("Cancelled shockwave does not spend mana"), State->Mana.Current, BeforeShockwave);
+ C->SetActorLocation({5000,0,100});
+ auto* MixedTarget=Spawn({5200,0,100});
+ ShockwaveRank.HitEffects.bGuaranteedCritical=true;
+ auto* MixedPulse=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Mixed shockwave initializes"),MixedPulse->Initialize(C,nullptr,227,ShockwaveRank,Cone,0));
+ const double MixedHealth=MixedTarget->Health;
+ MixedPulse->Destroy();
+ MixedTarget->Destroy();
+ auto* PhysicalTarget=Spawn({5200,0,100});
+ auto PhysicalCone=Parse(227);PhysicalCone->SetNumberField(TEXT("magicalBaseDamage"),0);
+ auto* PhysicalPulse=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Physical-only shockwave initializes"),PhysicalPulse->Initialize(C,nullptr,227,ShockwaveRank,PhysicalCone,0));
+ TestTrue(TEXT("The same shockwave pulse deals its magical component"),MixedHealth<PhysicalTarget->Health);
+ PhysicalPulse->Destroy();
+ PhysicalTarget->Destroy();
+ State->Character.ClassKey = OriginalClass;
  C->SetActorLocation({10000,0,100});auto* Center=Spawn({10100,0,100});auto* Other=Spawn({10200,0,100});auto* Leaving=Spawn({10000,100,100});auto* Entering=Spawn({11000,0,100});auto Electric=Parse(31);auto ElectricRank=Skills[31].ProjectileRanks.Last();auto* Field=W->SpawnActor<ACelestBatchArea>();Field->Initialize(C,Center,31,ElectricRank,Electric,0);TestTrue(TEXT("Field origin captures selected target"),Field->GetActorLocation().Equals(Center->GetActorLocation(),.01));const double OtherInitial=Other->Health,LeaveInitial=Leaving->Health;Leaving->SetActorLocation({11000,100,100});Entering->SetActorLocation({10100,100,100});Center->SetActorLocation({12000,0,100});W->TimeSeconds+=2;Field->Tick(.02f);TestTrue(TEXT("Stationary field does not follow initial target"),FMath::IsNearlyEqual(Field->GetActorLocation().X,10100.,.01));TestTrue(TEXT("New entrant receives next tick"),Entering->Health<1e7);TestEqual(TEXT("Leaver receives no further tick"),Leaving->Health,LeaveInitial);TestTrue(TEXT("Remaining target receives next tick"),Other->Health<OtherInitial);Field->Destroy();
  C->SetActorLocation({20000,0,100});auto* HealTarget=Spawn({20100,0,100});auto Ether=Parse(9);auto EtherRank=Skills[9].ProjectileRanks.Last();auto* Rain=W->SpawnActor<ACelestBatchArea>();Rain->Initialize(C,HealTarget,9,EtherRank,Ether,0);State->Health.Current=State->Health.Maximum*.25;const double HP=State->Health.Current,TargetHP=HealTarget->Health;TestEqual(TEXT("No initial rain hit"),TargetHP,1e7);W->TimeSeconds+=2;Rain->Tick(.02f);const double Damage=TargetHP-HealTarget->Health;TestTrue(TEXT("Rain deals damage after two seconds"),Damage>0);TestTrue(TEXT("Rain heals fifteen percent of actual health damage"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));Rain->Destroy();
  auto Pillar=Parse(258);TestFalse(TEXT("Pillar excludes its platform footprint"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{50,0,0}));TestTrue(TEXT("Pillar hits one-meter ring beyond platform"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{150,0,0}));TestFalse(TEXT("Pillar excludes beyond outer four-meter diameter"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{201,0,0}));

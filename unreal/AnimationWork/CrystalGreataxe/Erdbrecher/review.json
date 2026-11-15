@@ -1,0 +1,91 @@
+{
+  "skill": 39,
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Erdbrecher/A_Erdbrecher_Draft.A_Erdbrecher_Draft",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Erdbrecher/L_Erdbrecher",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Erdbrecher/LS_Erdbrecher",
+  "fps": 60,
+  "frames": 90,
+  "downstrokeStartFrame": 38,
+  "impactFrame": 49,
+  "contactCm": [
+    -28.85000000405825,
+    107.21516442857776,
+    -4.5
+  ],
+  "bladePenetrationCm": 4.5,
+  "maxGripErrorCm": 5.367420261044532e-14,
+  "maxFootTargetErrorCm": 4.3944641265813476e-14,
+  "takeoffFrame": 26,
+  "landingFrame": 49,
+  "maxJumpOffsetCm": 19.0,
+  "impactEdgeSpanCm": 17.86183494932837,
+  "impactAxePitch": -32,
+  "strikeAdvanceCm": 10.0,
+  "rightGripSlideCm": 8.0,
+  "impactArmExtension": {
+    "r": 0.9809884721872187,
+    "l": 0.724589230748773
+  },
+  "impactShaftToHeadBoneCm": 45.046165043111074,
+  "impactShaftToShoulderBoneCm": 21.114270886072365,
+  "downstrokeArmExtension": {
+    "38": {
+      "r": 0.7384325885984684,
+      "l": 0.45705262780269423
+    },
+    "39": {
+      "r": 0.7053439294899068,
+      "l": 0.4345778353013281
+    },
+    "40": {
+      "r": 0.6932815359325806,
+      "l": 0.4365276362987073
+    },
+    "41": {
+      "r": 0.6997700716832824,
+      "l": 0.45453145229450426
+    },
+    "42": {
+      "r": 0.7207614429941892,
+      "l": 0.4816125256419675
+    },
+    "43": {
+      "r": 0.7491103903779757,
+      "l": 0.5120020951101069
+    },
+    "44": {
+      "r": 0.7783105903276326,
+      "l": 0.5424165082070639
+    },
+    "45": {
+      "r": 0.8076337962119423,
+      "l": 0.5732523656909273
+    },
+    "46": {
+      "r": 0.8390167907991101,
+      "l": 0.605834075789933
+    },
+    "47": {
+      "r": 0.876029678761208,
+      "l": 0.6414770069472768
+    },
+    "48": {
+      "r": 0.9224721460175866,
+      "l": 0.6809737570711607
+    },
+    "49": {
+      "r": 0.9809884721872189,
+      "l": 0.7245892307487729
+    }
+  },
+  "sharedDeepWindup": {
+    "frames": [
+      18,
+      37
+    ],
+    "peakHoldThroughFrame": 28,
+    "axeRotationDegrees": 29.0,
+    "axeLiftCm": 4.0,
+    "maxGripErrorCm": 5.783398860650275e-14
+  }
+}

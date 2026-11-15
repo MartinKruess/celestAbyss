@@ -1,0 +1,32 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Adventurer\\BeforeGroundedAttacksInPlace-1794091419849566300",
+  "clips": [
+    {
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Combo_Attack_Ver_2",
+      "frames": 253,
+      "beforeHorizontalTravelCm": 50.286090734636105,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.0008203477722660093
+    },
+    {
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Attack_Backhand",
+      "frames": 191,
+      "beforeHorizontalTravelCm": 69.61325492627398,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.0007896694583565164
+    },
+    {
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Great_Sword_High_Spin_Attack",
+      "frames": 113,
+      "beforeHorizontalTravelCm": 225.7139397943638,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.000806860927842149
+    }
+  ]
+}

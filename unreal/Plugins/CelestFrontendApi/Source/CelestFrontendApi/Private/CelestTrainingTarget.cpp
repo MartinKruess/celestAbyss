@@ -88,7 +88,11 @@ float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event,
     if(Prepared.SkillNumber==186&&!bDamageImmune&&!Outcome.bMissed&&(Resolved>0||Outcome.bBlocked))
         if(auto* Arrow=Cast<ACelestArrowProjectile>(Causer);Arrow&&Arrow->SourceSkillNumber==186)
             if(auto* C=Cast<ACelestCharacter>(Arrow->GetInstigator()))C->ConfirmSoulHit(this,Arrow->SoulSession,false,Arrow->GetActorLocation());
-    if(Resolved<=0)return 0;
+    if(Resolved<=0)
+    {
+        ReportMiss(Outcome,Prepared.SkillNumber,EventInstigator);
+        return 0;
+    }
     // Health is a replicated targeting fixture; reaching zero does not destroy it.
     const double Before=Health;
     Health=FMath::Clamp(Health-Resolved,0.,MaximumHealth);

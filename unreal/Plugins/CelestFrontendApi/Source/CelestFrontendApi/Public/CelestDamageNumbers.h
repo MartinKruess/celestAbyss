@@ -13,12 +13,20 @@ namespace CelestDamageNumbers
     { return Event.IsOfType(FCelestDamageEvent::ClassID)&&static_cast<const FCelestDamageEvent&>(Event).bPeriodic; }
 }
 
+UENUM()
+enum class ECelestDamageFeedback : uint8
+{
+    Damage,
+    Missed,
+    Dodged
+};
+
 UCLASS()
 class CELESTFRONTENDAPI_API UCelestDamageNumbers : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    void AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false);
+    void AddNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false,ECelestDamageFeedback Feedback=ECelestDamageFeedback::Damage);
     int32 ActiveCount() const { return Numbers.Num(); }
 protected:
     virtual void NativeOnInitialized() override;

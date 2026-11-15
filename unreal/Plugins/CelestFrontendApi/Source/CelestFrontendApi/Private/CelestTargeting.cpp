@@ -75,6 +75,11 @@ void ACelestPlayerController::TickAttackApproach()
         ||!IsValid(Target)||Target->bDead||Target!=TrainingTarget.Get()||Now-ApproachStarted>CelestTargeting::MaximumApproachSeconds
         ||!CelestCombatRange::VisibleWithin(C,Target,CelestTargeting::ReleaseRange)||C->GetCharacterMovement()->IsFalling())
     {CancelAttackApproach();return;}
+    if (bApproachAuto && C->IsWaitingForAdventurerWeaponDraw())
+    {
+        ApproachProgress = Now;
+        return;
+    }
     if(!bApproachAuto)
     {
         const auto* Binding=S->Progress.ToolbarSkills.FindByPredicate([&](const auto& B){return B.Bar==ApproachBar&&B.Index==ApproachIndex&&B.Number==ApproachNumber;});

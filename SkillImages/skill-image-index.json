@@ -1,6 +1,6 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-06T00:49:06.609421+00:00",
+  "checkedAt": "2026-11-07T21:28:52.869917+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,

@@ -60,7 +60,7 @@ void ACelestArrowProjectile::Launch(AActor* Target,double Damage,int32 Sequence,
     if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
     ReleaseOrigin=GetActorLocation();ReleaseNormal=(ChooseAim(Target,ReleaseOrigin,Sequence)-ReleaseOrigin).GetSafeNormal();
     bFireArrow=bFire;OnRep_Fire();
-    SkillVisualStyle=bFire?0:FMath::Min<uint8>(Style,3);OnRep_SkillStyle();
+    SkillVisualStyle=bFire?0:FMath::Min<uint8>(Style,CelestArrowStyle::Ancestor);OnRep_SkillStyle();
     if(GetInstigator())Tip->IgnoreActorWhenMoving(GetInstigator(),true);
     const FVector Aim=ChooseAim(Target,GetActorLocation(),Sequence);
     LocalAim=Target->GetActorTransform().InverseTransformPosition(Aim);
@@ -101,7 +101,7 @@ void ACelestArrowProjectile::Impact(const FHitResult& Hit)
     if(auto* Component=Hit.GetComponent())AttachToComponent(Component,FAttachmentTransformRules::KeepWorldTransform,Hit.BoneName);
     OnRep_Stuck();
     if(bFireArrow)MulticastFireImpact(Hit.ImpactPoint,Normal);
-    if(SkillVisualStyle)MulticastSkillImpact(Hit.ImpactPoint,Normal,Hit.GetComponent(),Hit.BoneName,SkillVisualStyle);
+    if(SkillVisualStyle && SkillVisualStyle != CelestArrowStyle::Ancestor)MulticastSkillImpact(Hit.ImpactPoint,Normal,Hit.GetComponent(),Hit.BoneName,SkillVisualStyle);
     TargetActor.Reset();SetLifeSpan(FMath::Max(CelestArrow::Retention,ExplosionDelay+.1));ForceNetUpdate();
     double Applied=0;
     if(auto* Creature=Cast<ACelestCreature>(Hit.GetActor());Creature&&!bGroundAnchor)
@@ -162,7 +162,7 @@ void ACelestArrowProjectile::MulticastFireImpact_Implementation(FVector Position
 }
 void ACelestArrowProjectile::OnRep_SkillStyle()
 {
-    if(GetNetMode()==NM_DedicatedServer||ReleaseNormal.IsNearlyZero()||SkillVisualStyle<1||SkillVisualStyle>3||bStuck||bSkillImpactReceived||IsValid(SkillVisual))return;
+    if(GetNetMode()==NM_DedicatedServer||ReleaseNormal.IsNearlyZero()||SkillVisualStyle<1||SkillVisualStyle>CelestArrowStyle::Ancestor||bStuck||bSkillImpactReceived||IsValid(SkillVisual))return;
     SkillVisual=GetWorld()->SpawnActor<ACelestArrowSkillVisual>(GetActorLocation(),GetActorRotation());
     if(SkillVisual)SkillVisual->FollowProjectile(this,SkillVisualStyle);
 }

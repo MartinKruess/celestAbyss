@@ -73,7 +73,7 @@ void ACelestCharacter::OnSuccessfulArrow(ACelestCreature* Target,const FCelestAr
         if(auto* A=GetWorld()->SpawnActor<ACelestArrowProjectile>(Origin,(Target->GetActorLocation()-Origin).Rotation(),P))
         {
             A->bTriggeredArrow=true;A->bVanishOnHit=true;A->SourceSkillNumber=157;
-            A->SetActorScale3D(FVector(1.2));A->Launch(Target,R->ArrowEffects.AncestorDamage,++ArrowShotSequence);
+            A->SetActorScale3D(FVector(1.2));A->Launch(Target,R->ArrowEffects.AncestorDamage,++ArrowShotSequence,false,CelestArrowStyle::Ancestor);
         }
     }
 }

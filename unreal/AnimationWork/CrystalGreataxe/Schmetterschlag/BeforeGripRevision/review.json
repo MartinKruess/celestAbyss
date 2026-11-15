@@ -1,0 +1,24 @@
+{
+  "skill": 96,
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/A_Schmetterschlag_Draft.A_Schmetterschlag_Draft",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/L_Schmetterschlag",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/LS_Schmetterschlag",
+  "fps": 60,
+  "frames": 90,
+  "impactFrame": 44,
+  "contactCm": [
+    -16.850000002159206,
+    107.13381419115484,
+    0.0
+  ],
+  "maxGripErrorCm": 4.4938668397781776e-14,
+  "maxFootDriftCm": 4.3944641265813476e-14,
+  "fissures": 3,
+  "fissureEndpointAnglesDegrees": [
+    -25,
+    0,
+    25
+  ],
+  "endpointRangeCm": 400,
+  "fissuresFullyExtendedFrame": 61
+}

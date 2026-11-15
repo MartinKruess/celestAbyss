@@ -19,10 +19,12 @@ Prüfnachweise stehen im [Abschlussprotokoll](single-target-runtime-completed.md
   nur Darstellung, keine zusätzlichen Treffer. Keine weitere Flächenentscheidung offen.
 - Tödlicher Tanz 113: gespeicherte 3–8 Einzelhitfolge, neue Zielsuche je Sprung im
   Radius 3,5 m um die aktuelle Figur, unbesuchte erreichbare Ziele vor Wiederholungen.
-  Gegen ein einzelnes Ziel alle Treffer und Ende gegenüber der Startseite, auch
-  gegen Bosse. Kosten/CD einmalig; Kapsel-/Bodenprüfung, Tod, Kontrolle, Lebenwechsel
-  und Abbruch berücksichtigt. Vorläufige 0,3 s sind nominales Tempo, keine finale
-  Animationsdauer; sichere Umwege und Serverframes können die Folge verlängern.
+  Ein gerader Dash pro Zielwechsel benutzt die vorhandene Kreaturen-Durchquerung.
+  Die Kapsel prüft Wände, begehbaren Boden und einen freien Landepunkt. Die Bewegung
+  dauert je nach Strecke 0,10–0,17 s, der Treffer folgt am Ende des rund 0,27 s
+  langen Animationsintervalls. Alle Treffer auf einen einzelnen Gegner wechseln
+  bei freier Landefläche die Seite und enden gegenüber der Startposition, auch
+  gegen Bosse. Kosten und Cooldown werden einmal berechnet.
 
 - Ergänzende Nahkampfflächen: Erdbrecher 39 (Durchmesser 5 m, fünf nächste Gegner,
   etwa 1 m Rückstoß, keine Bossverschiebung), Beben 15 (Durchmesser 3 m, bestehende

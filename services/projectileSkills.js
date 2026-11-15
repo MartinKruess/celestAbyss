@@ -29,7 +29,8 @@ export function buildProjectileRanks(skill,classKey) {
   const crossbow=['summoner','soulseeker'].includes(classKey.toLowerCase())&&[24,47,51].includes(skill.nr);
   const arrow=(classKey==='hunter'&&[37,51,86,88,97,121].includes(skill.nr))||crossbow;
   const shield=['knight','templar'].includes(classKey.toLowerCase())?shieldSkills.skills.find(e=>e.number===skill.nr):undefined;
-  const melee=skill.type==='skill'&&skill.damageType==='physical'&&basicMelee.skills.some(entry=>entry.number===skill.nr);
+  const adventurerStrike=classKey.toLowerCase()==='adventurer'&&[248,249].includes(skill.nr);
+  const melee=skill.type==='skill'&&skill.damageType==='physical'&&(adventurerStrike||basicMelee.skills.some(entry=>entry.number===skill.nr));
   const debuffAttack=debuffAttackExecution.find(e=>e.number===skill.nr&&e.classes.includes(classKey.toLowerCase()));
   if((!batchArea&&!breakthrough&&!dance&&!area&&!bound&&!shadow&&!statusOnly&&!burst&&!physicalProjectile&&!debuffAttack&&!shield&&!arrow&&!melee&&![36,232].includes(skill.nr)&&!basicAttackExecution(skill))||skill.type!=='skill')return [];
   return Array.from({length:learnableSkillLevel(skill,classKey)},(_,i)=>{
@@ -44,6 +45,7 @@ export function buildProjectileRanks(skill,classKey) {
     }
     if(breakthrough)Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:200,advanceCentimeters:skill.movement.distanceMeters*100,advanceSeconds:skill.movement.advanceSeconds});
     if(melee)Object.assign(rank,{damageType:basicMelee.damageType,delivery:basicMelee.delivery,rangeCentimeters:basicMelee.rangeCentimeters});
+    if(adventurerStrike&&skill.nr===249)rank.rangeCentimeters=450;
     if(shield)Object.assign(rank,{damageType:'physical',delivery:shield.delivery,rangeCentimeters:shield.rangeCentimeters});
     if(debuffAttack?.physical)Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:200});
     if(statusOnly)Object.assign(rank,{damageType:'magical',delivery:'status',rangeCentimeters:1000});
@@ -56,7 +58,11 @@ export function buildProjectileRanks(skill,classKey) {
     if(bound)Object.assign(rank,{damageType:'physical',delivery:'physicalProjectile',rangeCentimeters:1000,boundTether:s.groundTether??{anchorOffsetMeters:1,radiusMeters:1.5,maxSeconds:3,smallSlowFraction:.4,mediumSlowFraction:.2,largeImmune:true,bossImmune:true}});
     if(shadow){Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:skill.nr===90?300:200,requiresStealth:true,temporaryRevealSeconds:s.stealthInteraction?.temporaryRevealSeconds??0});if(s.nr===90)Object.assign(rank,{shadowChargeMinSeconds:s.movement.durationRangeSeconds.min,shadowChargeMaxSeconds:s.movement.durationRangeSeconds.max});}
     if(burst){Object.assign(rank,{damageType:'physical',delivery:'direct',rangeCentimeters:200,burstWindowSeconds:s.burstUsage.applicationWindowSeconds,burstIntervalSeconds:s.burstUsage.betweenUsesCooldownSeconds,burstThreshold:s.burstUsage.belowTargetHealthFractionByLevel[i],burstUses:s.burstUsage.usesBelowThresholdByLevel[i],burstMultiplier:curveValue(s.attackExecution.damageMultiplierScaling,i+1),burstArmorIgnore:s.attackExecution.armorIgnoreFractionByLevel[i]});}
-    if(batchArea){rank.areaExecution=areaExecution(s);rank.mana=s.mana??0;if(skill.nr===258)rank.castSeconds+=s.attackExecution.channelTimeSeconds;}
+    if(batchArea){
+      rank.areaExecution=areaExecution(s);rank.mana=s.mana??0;
+      if(skill.nr===227)rank.areaExecution.magicalBaseDamage=s.matk??0;
+      if(skill.nr===258)rank.castSeconds+=s.attackExecution.channelTimeSeconds;
+    }
     const threat=s.effects?.find(e=>e.type==='threatGain');if(threat)rank.activationThreat=threat.value;
     rank.hitEffects=singleHitEffects(s);
     const debuffs=bound?[]:targetDebuffs(s);if(debuffs.length)rank.debuffs=debuffs;

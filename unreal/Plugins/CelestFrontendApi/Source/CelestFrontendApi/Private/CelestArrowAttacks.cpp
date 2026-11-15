@@ -1,3 +1,5 @@
+#include "CelestButcherPresentation.h"
+#include "CelestRoguePresentation.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
@@ -26,7 +28,10 @@ void ACelestCharacter::ServerSetBowReady_Implementation(bool Selected)
     if (const auto *S = GetPlayerState<ACelestPlayerState>();
         S && S->bCharacterLoaded &&
         (CelestArrow::IsAutoAttackClass(S->Character.ClassKey) ||
-         S->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase)))
+         S->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase) ||
+         S->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) ||
+         CelestRogue::IsClass(S->Character.ClassKey) ||
+         CelestButcher::IsClass(S->Character.ClassKey)))
     {
         if (bBowTargetSelected != Selected || Selected)
             BowReadyUntil = GetWorld()->GetTimeSeconds() + 5.;

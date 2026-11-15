@@ -14,6 +14,9 @@ bool FCelestCombatCoreTest::RunTest(const FString&)
     Defender.Dodge=350;
     RollHit(Attacker,Defender,Rules,.24,.99,.99,Outcome);
     TestTrue(TEXT("Zero accuracy versus maximum dodge misses above 23.33 percent"),Outcome.bMissed);
+    TestTrue(TEXT("A roll that would otherwise hit is dodged"),Outcome.bDodged);
+    RollHit(Attacker,Defender,Rules,.9,.99,.99,Outcome);
+    TestTrue(TEXT("A roll above the undodged chance is a miss"),Outcome.bMissed&&!Outcome.bDodged);
     RollHit(Attacker,Defender,Rules,.23,.99,.99,Outcome);
     TestFalse(TEXT("Zero accuracy still hits below 23.33 percent"),Outcome.bMissed);
     Attacker.Accuracy=350;

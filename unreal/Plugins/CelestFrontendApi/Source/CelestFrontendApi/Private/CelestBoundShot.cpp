@@ -127,7 +127,7 @@ void ACelestCharacter::MulticastBoundRoll_Implementation(FVector Direction, floa
         FinishOriginalRoll();
         return;
     }
-    OriginalRollVariant = Variant <= 2 ? Variant : 0;
+    OriginalRollVariant = Variant <= 3 ? Variant : 0;
     auto *Clip = CelestOriginalRoll::Clip(OriginalRollVariant);
     if (!Clip)
         return;

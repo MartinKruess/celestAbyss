@@ -28,11 +28,15 @@ eingebunden getrennt prüfen; getroffene Entscheidungen nicht allein wegen eines
 fehlenden Listenvermerks erneut zur Ausarbeitung stellen. Das beauftragt keine
 Änderung bestehender Animationsassets; bei konkreten Arbeiten den Animations-Skill lesen.
 
+## Waffen und Spielskills
+
+Bei neuen Waffenfamilien, Kampffähigkeiten oder Klassenanbindungen den [Waffen-/Spielskill-Workflow](.agents/skills/weapon-skill-development/SKILL.md) lesen und anwenden. Bei zugehörigen Animationen zusätzlich den Animations-Skill verwenden. Reine Entwürfe beauftragen keine Balance-, Persistenz- oder Assetänderungen außerhalb ihres Umfangs.
+
 ## Animationen
 
 Bei Arbeiten an Charakteranimationen, Posen, Bewegungsbahnen, Retargeting oder der Abstimmung von Animation und Zaubereffekt zuerst [den Animations-Skill](.agents/skills/character-animation/SKILL.md) lesen und anwenden.
 
-Der Skill enthält die gemeinsam erarbeiteten Bewegungsregeln und den aktuellen Erfahrungsschatz dieses Projekts. Er wird nach tatsächlich durchgeführten und besprochenen Animationsarbeiten gezielt erweitert. Seine bisherigen Beispiele betreffen vor allem stehende humanoide Zauberbewegungen; daraus keine fertigen Regeln für Rollen, Saltos, Sprünge oder andere Körperformen ableiten.
+Der Skill enthält die gemeinsam erarbeiteten Bewegungsregeln und den aktuellen Erfahrungsschatz dieses Projekts. Er wird nach tatsächlich durchgeführten und besprochenen Animationsarbeiten gezielt erweitert. Seine Beispiele umfassen humanoide Zauberbewegungen, Waffenhaltungen, Fingerkorrekturen und einzelne Bewegungsanbindungen; daraus keine fertigen Regeln für neue Rollen, Saltos, Sprünge oder andere Körperformen ableiten.
 
 Eine allgemeine Diskussion über Animationen allein beauftragt keine Änderung an Assets. Bereits abgestimmte Animationen und Teilabschnitte bei neuen Entwürfen erhalten.
 

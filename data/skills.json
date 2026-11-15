@@ -1924,7 +1924,9 @@
       "Archer",
       "Abenteuer",
       "Summoner",
-      "Soulseeker"
+      "Soulseeker",
+      "Butcher",
+      "Destroyer"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
@@ -15626,10 +15628,7 @@
     "skillName_eng": "Shockwave of Regeneration",
     "category": "active",
     "cd": 77,
-    "charClass": [
-      "Butcher",
-      "Destroyer"
-    ],
+    "charClass": [],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
     "description_de": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Bestätigte Trefferfläche: 5 Meter Durchmesser, entsprechend 2,5 Meter Radius um den Anwender. Ein Treffer auf jeden Gegner in der Fläche am Ende der 1 Sekunde Castzeit. Die bestehende Heilung wird aus dem tatsächlich verursachten Lebensschaden aller getroffenen Gegner berechnet. Keine Zielbegrenzung.",
@@ -18318,8 +18317,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Die mechanische Folge nutzt die vorläufige Ausführungsdauer von 0,3 Sekunden als nominales Tempo, gleichmäßig auf die gespeicherte Trefferzahl verteilt. Kollisionsgeprüfte Wege und Serverframes können die tatsächliche Ausführung verlängern; Wände und fehlender Boden werden nicht übersprungen. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Trefferanimationen bleiben separat. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Leaps to an enemy and rapidly moves between sufficiently close enemies. Hit counts at skill levels 1 through 10 are 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Each reachable enemy is hit once before targets repeat. A single enemy receives every hit, including a boss. Three hits against two enemies distribute as 2 and 1; eight hits against eight enemies give one each. Base physical damage per hit increases from 138 by 37 per additional level to 471. At level 10 eight hits total 3768 skill base damage before character attack and defense. The Rogue finishes at the last target. Against a single target, ends on the opposite side of the enemy from the starting position. Mana cost 104 at level 1, maximum 942 at level 10. Cooldown is 68 seconds, cast time is 0.1 seconds. Existing 0.3 second execution remains provisional; target search radius is 3.5 meters around the player, not around an enemy. Each subsequent jump searches again within 3.5 meters of the current player position. The search radius follows the player. Mechanical execution uses the provisional 0.3-second duration as nominal pacing divided across the stored hit count. Collision-safe paths and server frames can extend actual execution; walls and missing ground are never bypassed. Resolve each hit through existing combat math. Pay once and start cooldown at first valid movement. Combat animations remain separate.",
+    "description_de": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel wechselt der Schurke mit seinen Treffern die Seite und endet gegenüber seiner Startposition. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Ein Sprung mit Schnitt dauert in der aktuellen Spielfassung rund 0,27 Sekunden. Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Beim Dash kann der Schurke Kreaturen durchqueren. Wände und Boden werden geprüft. Jeder Dash endet an einem freien Standplatz. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Die Trefferfolge hat eine eigene Dash- und Schnittanimation. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Leaps to an enemy and rapidly moves between sufficiently close enemies. Hit counts at skill levels 1 through 10 are 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Each reachable enemy is hit once before targets repeat. A single enemy receives every hit, including a boss. Three hits against two enemies distribute as 2 and 1; eight hits against eight enemies give one each. Base physical damage per hit increases from 138 by 37 per additional level to 471. At level 10 eight hits total 3768 skill base damage before character attack and defense. The Rogue finishes at the last target. Against a single target, the Rogue strikes from alternating sides and finishes opposite the starting position. Mana cost 104 at level 1, maximum 942 at level 10. Cooldown is 68 seconds, cast time is 0.1 seconds. A dash and cut takes around 0.27 seconds in the current game version. Target search radius is 3.5 meters around the player, not around an enemy. Each subsequent jump searches again within 3.5 meters of the current player position. The search radius follows the player. The Rogue can dash through creatures. Each dash checks walls and walkable ground and ends at a clear landing point. Resolve each hit through existing combat math. Pay once and start cooldown at first valid movement. The sequence plays a dedicated dash and cut animation.",
     "dmgType": "physical",
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
@@ -34129,26 +34128,26 @@
     "_id": "6acc1c7e4826525c70d04c46",
     "skillName_eng": "Demonic Blast",
     "category": "active",
-    "cd": 125,
+    "cd": 135,
     "charClass": [
       "Butcher",
       "Destroyer"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3 Metern Reichweite und je 45 Grad links und rechts der Blickrichtung (90 Grad Gesamtwinkel). Keine Zielbegrenzung. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Strikes the ground in front of the caster and hits every enemy in a forward cone of range 3 meters, 45 degrees to each side (90 degrees total). No target cap. Existing physical and magical damage, Mana, cast time and cooldown remain unchanged.",
+    "description_de": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3,50 Metern Reichweite und 120 Grad Gesamtwinkel. Keine Zielbegrenzung. Physischer Grundangriff 272 auf Rang 1, +147 pro Rang bis 1.595 auf Rang 10. Magischer Grundangriff ab Rang 5: 153, danach +44 pro Rang bis 373 auf Rang 10. Mana: 25 Prozent des kombinierten Grundangriffs, gerundet, von 68 bis 492. Castzeit 0,2 Sekunden. Abklingzeit 135 Sekunden auf Rang 1, −2 Sekunden pro Rang bis 117 Sekunden.",
+    "description_eng": "Strikes all enemies in a 3.5-meter forward cone with a total angle of 120 degrees. Physical base attack starts at 272 and increases by 147 per rank to 1,595 at rank 10. Magical base attack starts at 153 on rank 5 and increases by 44 per rank to 373 at rank 10. Mana is 25 percent of combined base attack, rounded, from 68 to 492. Cast time 0.2 seconds. Cooldown starts at 135 seconds and drops by 2 per rank to 117 seconds.",
     "dmgType": "physical",
     "dur": 2,
-    "matk": 109,
-    "maxSkillLv": 3,
+    "matk": 0,
+    "maxSkillLv": 10,
     "maxUpgradeLv": 10,
     "nr": 227,
-    "patk": 172,
+    "patk": 272,
     "skillName_de": "Dämonische Schockwelle",
     "skillpoints": 1,
     "castTimeSeconds": 0.2,
-    "mana": 70,
+    "mana": 68,
     "resourceCosts": [
       {
         "resource": "mana",
@@ -34156,30 +34155,41 @@
         "unit": "flat",
         "scaling": {
           "type": "table",
+          "base": 68,
           "values": [
-            70,
-            140,
-            280
-          ],
-          "base": 70
+            68,
+            105,
+            142,
+            178,
+            253,
+            301,
+            349,
+            397,
+            444,
+            492
+          ]
         }
       }
     ],
     "statScaling": {
       "patk": {
-        "type": "table",
-        "values": [
-          172,
-          344,
-          688
-        ]
+        "type": "linear",
+        "base": 272,
+        "perLevel": 147
       },
       "matk": {
         "type": "table",
         "values": [
-          109,
-          218,
-          436
+          0,
+          0,
+          0,
+          0,
+          153,
+          197,
+          241,
+          285,
+          329,
+          373
         ]
       }
     },
@@ -34200,15 +34210,31 @@
             "scaling"
           ],
           "rule": {
-            "kind": "bounded",
-            "min": 0,
+            "kind": "rounded",
+            "mode": "round",
             "rule": {
-              "kind": "exponential",
-              "base": 70,
-              "factor": 2
+              "kind": "piecewise",
+              "segments": [
+                {
+                  "fromLevel": 1,
+                  "rule": {
+                    "kind": "linear",
+                    "base": 68,
+                    "perLevel": 36.75
+                  }
+                },
+                {
+                  "fromLevel": 5,
+                  "rule": {
+                    "kind": "linear",
+                    "base": 253.25,
+                    "perLevel": 47.75
+                  }
+                }
+              ]
             }
           },
-          "source": "verifiedExistingLevels"
+          "source": "storedFormula"
         },
         {
           "path": [
@@ -34216,11 +34242,11 @@
             "patk"
           ],
           "rule": {
-            "kind": "exponential",
-            "base": 172,
-            "factor": 2
+            "kind": "linear",
+            "base": 272,
+            "perLevel": 147
           },
-          "source": "verifiedExistingLevels"
+          "source": "storedFormula"
         },
         {
           "path": [
@@ -34228,11 +34254,41 @@
             "matk"
           ],
           "rule": {
-            "kind": "exponential",
-            "base": 109,
-            "factor": 2
+            "kind": "piecewise",
+            "segments": [
+              {
+                "fromLevel": 1,
+                "rule": {
+                  "kind": "constant",
+                  "value": 0
+                }
+              },
+              {
+                "fromLevel": 5,
+                "rule": {
+                  "kind": "linear",
+                  "base": 153,
+                  "perLevel": 44
+                }
+              }
+            ]
           },
-          "source": "verifiedExistingLevels"
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 1,
+            "rule": {
+              "kind": "linear",
+              "base": 135,
+              "perLevel": -2
+            }
+          },
+          "source": "storedFormula"
         }
       ],
       "extensionNeedsDefinition": []
@@ -34250,7 +34306,14 @@
       "rankCosts": [
         80,
         100,
-        120
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260
       ],
       "classRankCosts": {},
       "furtherLevelsStatus": "defined",
@@ -34259,8 +34322,8 @@
     "attackArea": {
       "shape": "cone",
       "center": "caster",
-      "rangeMeters": 3,
-      "halfAngleDegrees": 45,
+      "rangeMeters": 3.5,
+      "halfAngleDegrees": 60,
       "target": "enemiesInArea",
       "evaluation": "atImpact",
       "geometryStatus": "defined"
@@ -34268,6 +34331,11 @@
     "attackExecution": {
       "hitCount": 1,
       "damageValueScope": "perHit"
+    },
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 135,
+      "perLevel": -2
     }
   },
   {
@@ -37351,8 +37419,8 @@
     "maxUpgradeLv": 10,
     "skillpoints": 1,
     "nr": 248,
-    "skillName_de": "Kreuzhieb",
-    "skillName_eng": "Cross Strike",
+    "skillName_de": "Drehschlag",
+    "skillName_eng": "Spinning Strike",
     "category": "active",
     "dmgType": "physical",
     "maxSkillLv": 10,
@@ -37369,8 +37437,8 @@
       }
     },
     "mana": 34,
-    "description_de": "Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen.",
-    "description_eng": "Two consecutive physical hits: first base 27 +56 per additional level to 531, second 108 +56 to 612. Each adds current physical attack. Total mana 34 +28 to 286. Cast 0.1 seconds, subsequent animation approximately 1.2 seconds. Cooldown 43 -1 per additional level to 34 seconds; precise hit times pending.",
+    "description_de": "Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen.",
+    "description_eng": "A spinning strike with two physical hits: first base 27 +56 per additional level to 531, second 108 +56 to 612. Each adds current physical attack. Total mana 34 +28 to 286. Cast 0.1 seconds, subsequent animation approximately 1.2 seconds. Cooldown 43 -1 per additional level to 34 seconds; precise hit times pending.",
     "attackExecution": {
       "hitCount": 2,
       "damageValueScope": "perApplication",

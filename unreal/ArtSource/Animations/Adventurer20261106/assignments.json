@@ -1,0 +1,105 @@
+{
+  "classKey": "adventurer",
+  "weapon": "two-handed sword",
+  "autoAttack": {
+    "sourceFile": "Standing Melee Combo Attack Ver. 2.fbx",
+    "sourceSHA256": "ff6769eb67bb873732c03f358bc4536d520b5cb1278030855f723dc85582f247",
+    "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Combo_Attack_Ver_2.A_Standing_Melee_Combo_Attack_Ver_2",
+    "animationAttackCount": 3,
+    "decision": "accepted by user on 2026-11-06",
+    "runtimeBound": true,
+    "contactTiming": "pending; align three visual attacks with existing Dedicated autoattack cadence; no automatic damage multiplication",
+    "installedInGameProject": true
+  },
+  "idle": {
+    "source": "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+    "weaponPlacement": "on back",
+    "decision": "accepted by user on 2026-11-06"
+  },
+  "skillCandidates": {},
+  "skillDrafts": {
+    "126": {
+      "name": "Wirbelnde Klinge",
+      "asset": "/Game/Combat/Animations/Adventurer/Drafts/A_Adventurer_WhirlingBlade_Assembly_Draft",
+      "sequence": [
+        "Standing Melee Combo Attack Ver. 1.fbx",
+        "Standing Melee Attack Backhand.fbx",
+        "Standing Melee Attack 360 High.fbx"
+      ],
+      "status": "Earlier assembly retained separately; replaced for this skill by Great Sword High Spin Attack",
+      "runtimeBound": false,
+      "seconds": 11.0
+    }
+  },
+  "skillAssignments": {
+    "248": {
+      "name": "Kreuzhieb",
+      "sourceFile": "Great Sword Slash (2).fbx",
+      "sourceSHA256": "767d75198cd925f35fbde201f82675ac9b1a88af492faf292fb020dce443f127",
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Great_Sword_Slash_2.A_Great_Sword_Slash_2",
+      "assetProject": "DownloadedAnimationReview",
+      "seconds": 1.2667,
+      "frames": 76,
+      "decision": "accepted by user on 2026-11-07",
+      "runtimeBound": true,
+      "contactTiming": "Provisional at 1.5x: nominal 0.1 s cast followed by 0.30 s to the first contact and 0.16 s to the second. Cast modifiers still apply.",
+      "installedInGameProject": true,
+      "executionRate": 1.5
+    },
+    "249": {
+      "name": "Rudelangriff",
+      "sourceFile": "Great Sword Slide Attack.fbx",
+      "sourceSHA256": "aad9f0d19b6a7815b4e4ca021be40c36772e117a0a9dd0efc72ee9451b67d643",
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Great_Sword_Slide_Attack.A_Great_Sword_Slide_Attack",
+      "assetProject": "DownloadedAnimationReview",
+      "seconds": 2.1167,
+      "frames": 127,
+      "decision": "accepted by user on 2026-11-07",
+      "choreography": "Use the forward slide with companions joining the attack during the approach. Omit the previously planned backward jump.",
+      "runtimeBound": true,
+      "contactTiming": "Provisional at 1.5x: nominal 0.4 s cast, then about 0.57 s of forward approach or in-place release delay. Initial range 450 cm, max travel 336.6 cm. Cast modifiers still apply.",
+      "installedInGameProject": true,
+      "runtimeScope": "Solo supported; companion participation awaits a native companion combat path.",
+      "executionRate": 1.5
+    },
+    "251": {
+      "name": "Blutender Schnitt",
+      "sourceFile": "Standing Melee Attack Backhand.fbx",
+      "sourceSHA256": "e974883ccbe1301826797915709aadf209482fc4df2fe0eee0726f9dc49c220d",
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Attack_Backhand.A_Standing_Melee_Attack_Backhand",
+      "assetProject": "DownloadedAnimationReview",
+      "seconds": 3.1667,
+      "frames": 190,
+      "decision": "accepted by user on 2026-11-07",
+      "runtimeBound": true,
+      "installedInGameProject": true,
+      "executionRate": 1.5
+    },
+    "106": {
+      "name": "Sprungschlag",
+      "sourceFile": "Great Sword Jump Attack.fbx",
+      "sourceSHA256": "182545c60c50031493881a01a0b338854e20294b092df6a7e88b06ac6b760b3a",
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Great_Sword_Jump_Attack.A_Great_Sword_Jump_Attack",
+      "assetProject": "DownloadedAnimationReview",
+      "seconds": 2.1667,
+      "frames": 130,
+      "decision": "accepted by user on 2026-11-07",
+      "runtimeBound": true,
+      "installedInGameProject": true,
+      "executionRate": 1.5
+    },
+    "126": {
+      "name": "Wirbelnde Klinge",
+      "sourceFile": "Great Sword High Spin Attack.fbx",
+      "sourceSHA256": "b290fc31b8b544efe5a6bc908bf81d0fb1c8dcdcb8965feed4d3dd7814af047e",
+      "asset": "/Game/Combat/Animations/Adventurer/Candidates/A_Great_Sword_High_Spin_Attack.A_Great_Sword_High_Spin_Attack",
+      "assetProject": "DownloadedAnimationReview",
+      "seconds": 1.8667,
+      "frames": 112,
+      "decision": "accepted by user on 2026-11-07",
+      "runtimeBound": true,
+      "installedInGameProject": true,
+      "executionRate": 1.5
+    }
+  }
+}

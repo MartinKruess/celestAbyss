@@ -68,6 +68,7 @@ public:
     UPROPERTY(EditAnywhere,Category="Celest|Damage numbers") FVector DamageAnchorOffset=FVector(0,0,100);
     FVector GetDamageNumberAnchor() const;
     void ReportDamageNumber(double Applied,const FDamageEvent& Event,AController* EventInstigator,bool bCritical=false);
+    void ReportMiss(const CelestCombat::FHitOutcome& Outcome,int32 SkillNumber,AController* EventInstigator);
     // Only synthetic preview fixtures may display unattributed damage to nearby players.
     bool bDamageNumberPreview=false;
     // Existing development targets deliberately remain unarmored until configured.

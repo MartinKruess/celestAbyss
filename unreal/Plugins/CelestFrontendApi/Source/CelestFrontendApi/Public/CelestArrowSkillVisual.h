@@ -5,7 +5,7 @@
 
 namespace CelestArrowStyle
 {
-    constexpr uint8 Precision=1,Shock=2,Reinforced=3;
+    constexpr uint8 Precision=1,Shock=2,Reinforced=3,Ancestor=4;
     inline uint8 ForSkill(int32 Number){return Number==86?Precision:Number==97?Shock:Number==121?Reinforced:0;}
 }
 

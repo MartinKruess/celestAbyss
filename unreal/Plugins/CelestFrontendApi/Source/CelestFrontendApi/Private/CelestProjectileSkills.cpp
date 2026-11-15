@@ -1,4 +1,6 @@
 #include "CelestCharacter.h"
+#include "CelestButcherPresentation.h"
+#include "CelestAdventurerExecution.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -10,6 +12,7 @@
 #include "CelestCombatHit.h"
 #include "CelestShieldAnimation.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimMontage.h"
@@ -162,22 +165,85 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         StartShieldSkillCast(*Skill, Rank, Target);
         return;
     }
+    if (Skill->Number == 249 && State->IsRooted())
+        return;
+    if (Skill->Number == 248 || Skill->Number == 249)
+        StopAutoAttack();
     // No payment or cooldown yet. The server revalidates on successful release.
     CancelHealingAura();
     CastingSkill = Skill->Number;
     CastAction.AttackRank = Rank;
     CastAction.Target = Target;
     bWantsToRun = false;
-    BeginSkillAction(Rank.CastSeconds);
+    const bool bCrossStrike = Skill->Number == 248;
+    const bool bPackAttack = Skill->Number == 249;
+    const double PackApproach = CelestAdventurerExecution::Seconds(.85);
+    const double CrossInterval = CelestAdventurerExecution::Seconds(.24);
+    const bool bButcherDirectStrike = Rank.bPhysicalDirect &&
+        CelestButcher::UsesDirectStrikePresentation(Skill->Number) && CelestButcher::IsClass(State->Character.ClassKey);
+    const bool bSkullsplitterJump = bButcherDirectStrike && Skill->Number == CelestButcher::SkullsplitterSkill;
+    const bool bChargedStrike = bButcherDirectStrike && Skill->Number == CelestButcher::ChargedStrikeSkill;
+    const double FirstContact = (bChargedStrike ? CelestButcher::ChargedStrikeContact :
+        bSkullsplitterJump ? CelestButcher::GroundSlamReleaseSeconds : Rank.CastSeconds) +
+        (bCrossStrike ? CelestAdventurerExecution::Seconds(FMath::Max(0., .55 - Rank.CastSeconds)) : 0.);
+    BeginSkillAction(FirstContact + (bCrossStrike ? CrossInterval : bPackAttack ? PackApproach : 0.));
     if (Rank.bPhysicalDirect || Rank.bPhysicalProjectile)
         MulticastArrowFacing(Target->GetActorLocation());
     else
         MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
-    if (Rank.CastSeconds <= 0)
+    if (bButcherDirectStrike)
+        MulticastButcherShockwaveStart(Skill->Number, float(FirstContact));
+    if (bPackAttack)
+    {
+        auto Advance = [this, PackApproach]()
+        {
+            auto* Target = CastAction.Target.Get();
+            const auto* State = GetPlayerState<ACelestPlayerState>();
+            FVector Surface;
+            if (CastingSkill != 249 || !State || State->bDead || State->IsRooted() ||
+                GetCharacterMovement()->IsFalling() || GetVelocity().SizeSquared2D() > 25 ||
+                !ValidateSkillTarget(Target, CastAction.AttackRank.RangeCentimeters) ||
+                !CelestCombatRange::FacingSurface(Target, GetActorLocation(), Surface))
+            {
+                CancelSkillCast();
+                return;
+            }
+
+            const FVector From = GetActorLocation();
+            const FVector Direction = (Surface - From).GetSafeNormal2D();
+            const double StopDistance = GetCapsuleComponent()->GetScaledCapsuleRadius() + 25.;
+            double Travel = FMath::Clamp(FVector::Dist2D(From, Surface) - StopDistance, 0., 336.6);
+            if (Travel > 1. && !ShieldPathSafe(From + Direction * Travel))
+            {
+                // Keep the attack and use only the reachable part of its approach.
+                double Clear = 0.;
+                double Blocked = Travel;
+                while (Blocked - Clear > 1.)
+                {
+                    const double Probe = (Clear + Blocked) * .5;
+                    if (ShieldPathSafe(From + Direction * Probe))
+                        Clear = Probe;
+                    else
+                        Blocked = Probe;
+                }
+                Travel = Clear;
+            }
+            if (!Direction.IsNearlyZero())
+                SetActorRotation(Direction.Rotation());
+            if (Travel > 1.)
+                StartDashMotion(From + Direction * Travel, PackApproach);
+            else
+                GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, PackApproach, false);
+        };
+        if (FirstContact <= 0.)
+            Advance();
+        else
+            GetWorldTimerManager().SetTimer(CastAction.Timer, FTimerDelegate::CreateWeakLambda(this, Advance), FirstContact, false);
+    }
+    else if (FirstContact <= 0.)
         CompleteSkillCast();
     else
-        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, Rank.CastSeconds,
-                                        false);
+        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, FirstContact, false);
 }
 void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float CastSeconds)
 {
@@ -188,9 +254,7 @@ void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float Ca
     // Reuse the approved orb gesture without editing its asset. Frame 39 releases.
     if (auto *Animation = LoadObject<UAnimSequence>(
             nullptr, TEXT("/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft.A_OrbPalmDrive_Draft")))
-        if (auto *Instance = GetMesh()->GetAnimInstance())
-            AttackMontage = Instance->PlaySlotAnimationAsDynamicMontage(Animation, TEXT("DefaultSlot"), .01f, .06f,
-                                                                        .65f / FMath::Max(.01f, CastSeconds));
+        AttackMontage = PlayCombatMontage(Animation, .01f, .06f, .65f / FMath::Max(.01f, CastSeconds));
 }
 void ACelestCharacter::CancelSkillCast()
 {
@@ -201,6 +265,8 @@ void ACelestCharacter::CancelSkillCast()
             return;
         bBatchEnergyActive = false;
     }
+    if (CastingSkill == 249 && bDashActive)
+        CancelDash(false);
     if (CastingSkill == 230)
     {
         ResetBreakthrough();
@@ -282,7 +348,8 @@ void ACelestCharacter::CompleteSkillCast()
     const auto *Skill =
         State ? State->Skills.FindByPredicate([=](const auto &S) { return S.Number == Number; }) : nullptr;
     if (!Number || !State || !State->bCharacterLoaded || State->Health.Current <= 0 || !Skill ||
-        Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) || !ValidateSkillTarget(Target, Rank.RangeCentimeters) ||
+        Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) ||
+        !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters) ||
         GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
     {
         CancelSkillCast();
@@ -316,9 +383,11 @@ void ACelestCharacter::CompleteSkillCast()
     const bool LowKunai = Rank.BurstWindowSeconds > 0 && TargetHealthFraction < Rank.BurstThreshold;
     const bool Physical = Rank.bPhysicalDirect || Rank.bPhysicalProjectile;
     const double Attack = State->CombatStat(Physical ? TEXT("physicalAttack") : TEXT("magicalAttack"));
+    // Kreuzhieb's two approved rank curves grow equally. Their difference stays 81.
+    const double FirstBase = Number == 248 ? (Rank.BaseDamage - 81.) / 2. : Rank.BaseDamage;
     double DamageMultiplier;
     if (!State->CanPayAttackSkill(Rank.Mana) ||
-        !CelestSkillDamage::Channel(State, Number, Rank.BaseDamage, Attack, Physical, Raw, DamageMultiplier,
+        !CelestSkillDamage::Channel(State, Number, FirstBase, Attack, Physical, Raw, DamageMultiplier,
                                    LowKunai ? Rank.BurstMultiplier : 1.))
     {
         CancelSkillCast();
@@ -372,6 +441,9 @@ void ACelestCharacter::CompleteSkillCast()
         State->ForceNetUpdate();
     }
     FinishSkillAction();
+    if (Rank.bPhysicalDirect && CelestButcher::UsesDirectStrikePresentation(Number) &&
+        CelestButcher::IsClass(State->Character.ClassKey))
+        MulticastButcherShockwaveRelease();
     if (Arrow)
     {
         Arrow->SourceSkillNumber = Number;
@@ -406,7 +478,45 @@ void ACelestCharacter::CompleteSkillCast()
         }
         if (Number == 55 && Shield.bActive)
             MulticastShieldSkill(Target->GetActorLocation(), 23, 0);
-        Target->TakeDamage(float(Damage), Event, GetController(), this);
+        if (Number == 248)
+        {
+            CastingSkill = Number;
+            CastAction.Kind = ECelestCastKind::Attack;
+            CastAction.AttackRank = Rank;
+            CastAction.Target = Target;
+            const uint64 Life = State->CombatLifeId;
+            GetWorldTimerManager().SetTimer(CastAction.Timer, FTimerDelegate::CreateWeakLambda(this, [this, Life, PassiveId]()
+            {
+                auto* State = GetPlayerState<ACelestPlayerState>();
+                auto* Target = CastAction.Target.Get();
+                const auto* Skill = State ? State->Skills.FindByPredicate([](const auto& V) { return V.Number == 248; }) : nullptr;
+                if (CastingSkill != 248 || !State || State->bDead || State->Health.Current <= 0 || State->CombatLifeId != Life ||
+                    !Skill || Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) ||
+                    !ValidateSkillTarget(Target, CastAction.AttackRank.RangeCentimeters) ||
+                    GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
+                {
+                    CancelSkillCast();
+                    return;
+                }
+
+                auto SecondRank = CastAction.AttackRank;
+                SecondRank.BaseDamage = (SecondRank.BaseDamage + 81.) / 2.;
+                FinishSkillAction();
+                CelestCombat::FDamageParts Second;
+                if (!CelestSkillDamage::Physical(State, SecondRank, 248, Second))
+                    return;
+                auto Hit = CelestCombat::HitEvent(Second, State->Progress.Level);
+                Hit.SkillNumber = 248;
+                Hit.PassiveSource = State;
+                Hit.PassiveActionId = PassiveId;
+                Target->TakeDamage(float(Second.Total()), Hit, GetController(), this);
+                UE_LOG(LogTemp, Display, TEXT("[CelestSkill] Kreuzhieb second contact damage=%.3f"), Second.Total());
+            }), CelestAdventurerExecution::Seconds(.24), false);
+        }
+        const FVector TargetCenter = Target->GetComponentsBoundingBox().GetCenter();
+        const float AppliedDamage = Target->TakeDamage(float(Damage), Event, GetController(), this);
+        if (Number == CelestButcher::ChargedStrikeSkill && AppliedDamage > 0.f && CelestButcher::IsClass(State->Character.ClassKey))
+            MulticastMeleeContactCut(TargetCenter, false, true);
         State->TriggerOwnAttackPassives();
         UE_LOG(LogTemp, Display, TEXT("[CelestSkill] direct physical nr=%d damage=%.3f mana=%.3f range=%.0fcm"), Number,
                Damage, Rank.Mana, Rank.RangeCentimeters);

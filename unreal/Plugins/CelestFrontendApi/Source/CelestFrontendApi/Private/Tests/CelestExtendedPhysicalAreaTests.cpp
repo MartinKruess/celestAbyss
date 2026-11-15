@@ -1,6 +1,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestCharacter.h"
+#include "CelestEarthbreakerGround.h"
+#include "Components/StaticMeshComponent.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
@@ -27,7 +29,42 @@ bool FCelestExtendedPhysicalAreaTest::RunTest(const FString&)
  auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);Floor->InitBoxExtent({25000,25000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(6000,0,100),FRotator::ZeroRotator);auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->Load(Admissions.FindChecked(TEXT("butcher")));C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  auto Bind=[&](int32 N){FCelestToolbarSkill B;B.Bar=1;B.Index=0;B.Number=N;S->Progress.ToolbarSkills={B};S->SkillCooldowns.Empty();S->Mana.Current=S->Mana.Maximum;};auto Close=[&](const TCHAR* L,double X,double Y){TestTrue(L,FMath::IsNearlyEqual(X,Y,.02));};auto Spawn=[&](FVector P){auto* N=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);N->InitializeCreature(100,1e6,0,0);return N;};
+ // A nearby raised surface must not pull a ground fracture onto itself.
+ const FVector Impact = C->GetMesh()->GetComponentTransform().TransformPosition(FVector(-28.85,107.215,0));
+ auto* RaisedGround = W->SpawnActor<AActor>();
+ auto* RaisedBox = NewObject<UBoxComponent>(RaisedGround);
+ RaisedGround->SetRootComponent(RaisedBox);
+ RaisedBox->InitBoxExtent(FVector(12,12,4));
+ RaisedBox->SetCollisionProfileName(TEXT("BlockAll"));
+ RaisedBox->RegisterComponent();
+ RaisedGround->SetActorLocation(FVector(Impact.X,Impact.Y,40));
  auto* Normal=Spawn({6130,0,52});auto* Boss=Spawn({6000,150,52});Boss->bBoss=true;auto* N2=Spawn({6000,-150,52});auto* N3=Spawn({5830,0,52});auto* N4=Spawn({6135,135,52});auto* Sixth=Spawn({5823,177,52});Bind(39);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();TestTrue(TEXT("Earthbreaker hits five eligible targets"),Normal->Health<1e6&&Boss->Health<1e6&&N2->Health<1e6&&N3->Health<1e6&&N4->Health<1e6);Close(TEXT("Earthbreaker excludes sixth target"),Sixth->Health,1e6);TestTrue(TEXT("Damage starts normal enemy knockback"),Normal->IsBeingKnockedBack());TestFalse(TEXT("Boss receives damage but no knockback"),Boss->IsBeingKnockedBack());const double StartX=Normal->GetActorLocation().X;const double StartTime=W->TimeSeconds;for(int32 I=1;I<=11;++I){W->TimeSeconds=StartTime+I*.02;Normal->ProcessKnockback();}Close(TEXT("Actual enemy displaced one meter"),Normal->GetActorLocation().X-StartX,100);TestFalse(TEXT("Knockback ends"),Normal->IsBeingKnockedBack());TestFalse(TEXT("Shared boss guard rejects future sources too"),Boss->ApplyKnockback(C->GetActorLocation(),100));
+ TActorIterator<ACelestEarthbreakerGround> BrokenGround(W);
+ if (TestTrue(TEXT("Confirmed Butcher Earthbreaker creates replicated ground"), bool(BrokenGround)))
+ {
+  auto* Patch = *BrokenGround;
+  TestTrue(TEXT("Moving floor has stable replicated ownership"), Patch->GetIsReplicated());
+  auto* CenterPlate = FindObjectFast<UStaticMeshComponent>(Patch, FName(TEXT("Plate00")));
+  if (TestNotNull(TEXT("Earthbreaker center plate"), CenterPlate))
+  {
+   TestTrue(TEXT("Earthbreaker center mesh loaded"), CenterPlate->GetStaticMesh() != nullptr);
+   TestTrue(TEXT("No plate collision at initial contact"),
+            CenterPlate->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+   const double InitialHeight = CenterPlate->GetComponentLocation().Z;
+   const double FloorTop = Floor->GetComponentLocation().Z + Floor->GetScaledBoxExtent().Z;
+   const double RaisedTop = RaisedBox->GetComponentLocation().Z + RaisedBox->GetScaledBoxExtent().Z;
+   TestTrue(FString::Printf(TEXT("Earthbreaker stays on floor (plate %.2f, floor %.2f, raised %.2f)"),
+            InitialHeight, FloorTop, RaisedTop),
+            FMath::IsNearlyEqual(InitialHeight, FloorTop, 2.) && InitialHeight < RaisedTop - 20.);
+   Patch->Tick(.22f);
+   TestTrue(TEXT("Plate provides query collision while settling"),
+            CenterPlate->GetCollisionEnabled() == ECollisionEnabled::QueryOnly &&
+            CenterPlate->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block);
+   TestTrue(TEXT("Plate collider follows its depression animation"),
+            CenterPlate->GetComponentLocation().Z < InitialHeight - 6.);
+   TestFalse(TEXT("Ground plate uses no rigid-body simulation"), CenterPlate->IsSimulatingPhysics());
+  }
+ }
  for(TActorIterator<ACelestCreature> It(W);It;++It)It->CancelKnockback();
  Normal->SetActorLocation({6130,0,52});auto* Obstacle=W->SpawnActor<AActor>();auto* Box=NewObject<UBoxComponent>(Obstacle);Obstacle->SetRootComponent(Box);Box->InitBoxExtent({10,70,100});Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();Obstacle->SetActorLocation({6220,0,100});TestTrue(TEXT("Wall test starts knockback"),Normal->ApplyKnockback(C->GetActorLocation(),100));const double WallStart=W->TimeSeconds;for(int32 I=1;I<=11;++I){W->TimeSeconds=WallStart+I*.02;Normal->ProcessKnockback();}TestTrue(TEXT("Wall stops displacement before penetration"),Normal->GetActorLocation().X<=6161);Obstacle->SetActorEnableCollision(false);const FVector BeforeLedge=Normal->GetActorLocation();const auto FloorCollision=Floor->GetCollisionEnabled();Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision);Normal->ApplyKnockback(C->GetActorLocation(),100);W->TimeSeconds+=.03;Normal->ProcessKnockback();TestFalse(TEXT("Missing ground stops knockback"),Normal->IsBeingKnockedBack());Close(TEXT("No displacement into unsupported ground"),Normal->GetActorLocation().X,BeforeLedge.X);Floor->SetCollisionEnabled(FloorCollision);
  C->SetActorLocation({10000,5000,100});S->Load(Admissions.FindChecked(TEXT("shaman")));Bind(15);auto* Slow1=Spawn({10130,5000,52});auto* Slow2=Spawn({9870,5000,52});auto* SlowOut=Spawn({10210,5000,52});C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();TestTrue(TEXT("Tremor damages both sides"),Slow1->Health<1e6&&Slow2->Health<1e6);Close(TEXT("Tremor respects 1.5m radius"),SlowOut->Health,1e6);TestEqual(TEXT("Tremor applies existing slow"),Slow1->Debuffs.Num(),1);Close(TEXT("Tremor max rank slow amount"),Slow1->Debuffs[0].Value,.09);Close(TEXT("Tremor max rank slow duration"),Slow1->Debuffs[0].Until-W->TimeSeconds,3);

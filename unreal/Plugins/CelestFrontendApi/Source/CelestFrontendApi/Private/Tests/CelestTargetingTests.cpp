@@ -99,6 +99,27 @@ bool FCelestTargetingTest::RunTest(const FString&)
     S->Mana.Current=155;TestTrue(TEXT("Client display modifier alone supports affordability"),S->CanAffordSkillMana(159,11));
     S->Mana.Current=154;TestFalse(TEXT("Client still rejects insufficient effective mana"),S->CanAffordSkillMana(159,11));
     S->SetRole(ROLE_Authority);
+    S->Character.ClassKey = TEXT("adventurer");
+    T->SetActorLocation({1000,0,100});
+    C->SetActorLocation({0,0,100});
+    PC->SetTrainingTarget(T);
+    C->BowPresentation = 0;
+    C->PreviousDrawPresentation = 0;
+    C->ConsumeMovementInputVector();
+    PC->ToggleAutoAttack();
+    PC->TickAttackApproach();
+    TestTrue(TEXT("Autoattack waits in place while the Abenteurer is stowed"),
+        PC->bApproachAuto && C->GetPendingMovementInputVector().IsNearlyZero());
+
+    C->BowPresentation = 2;
+    PC->TickAttackApproach();
+    TestTrue(TEXT("Ready replication alone does not start moving before draw evaluation"),
+        C->GetPendingMovementInputVector().IsNearlyZero());
+
+    C->PreviousDrawPresentation = 2;
+    PC->TickAttackApproach();
+    TestFalse(TEXT("Approach moves after weapon draw evaluation has finished"),
+        C->GetPendingMovementInputVector().IsNearlyZero());
     W->DestroyWorld(false);return true;
 }
 #endif

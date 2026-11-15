@@ -35,6 +35,7 @@ namespace CelestCombat
     {
         bool bMissed=false,bBlocked=false,bCritical=false;
         double DamageMultiplier=0;
+        bool bDodged=false;
     };
     // Rolls are explicit inputs so boundary cases can be tested without statistical/flaky tests.
     inline bool RollHit(const FRatings& Attacker,const FRatings& Defender,const FHitRules& Rules,
@@ -45,8 +46,14 @@ namespace CelestCombat
             ||Rules.BlockableFraction<0||Rules.BlockableFraction>1)return false;
         for(double R:{HitRoll,BlockRoll,CritRoll})if(!FMath::IsFinite(R)||R<0||R>=1)return false;
         if(Rules.bPeriodic){Out.DamageMultiplier=1;return true;}
-        const double Hit=FMath::Clamp(Attacker.BaseHitChance+RatingChance(Attacker.Accuracy,.5)-RatingChance(Defender.Dodge,.6),0.,1.);
-        if(!Rules.bGuaranteedHit&&HitRoll>=Hit){Out.bMissed=true;return true;}
+        const double HitBeforeDodge=Attacker.BaseHitChance+RatingChance(Attacker.Accuracy,.5);
+        const double Hit=FMath::Clamp(HitBeforeDodge-RatingChance(Defender.Dodge,.6),0.,1.);
+        if(!Rules.bGuaranteedHit&&HitRoll>=Hit)
+        {
+            Out.bMissed=true;
+            Out.bDodged=HitRoll<HitBeforeDodge;
+            return true;
+        }
         const double Block=FMath::Clamp(RatingChance(Defender.Block,.6)+Defender.AdditionalBlock-RatingChance(Attacker.Penetration,.6),0.,1.);
         Out.bBlocked=Rules.BlockableFraction>0&&BlockRoll<Block;
         Out.DamageMultiplier=Out.bBlocked?1.-Rules.BlockableFraction:1.;

@@ -35,6 +35,8 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     friend class FCelestBreakthroughTest;
 #endif
 public:
+    bool IsBeforeWeaponDrawGrip() const;
+    bool IsWaitingForAdventurerWeaponDraw() const;
     // Owner consumes only these result values. Execution/session data stays on Dedicated.
     UPROPERTY(Replicated) TObjectPtr<class ACelestCreature> SoulMarkedTarget;
     UPROPERTY(Replicated) double SoulMarkUntil=0;
@@ -77,10 +79,11 @@ public:
     void BeginShadowCharge();
     void StartDeadlyDance(const FCelestSkillSummary& Skill,const FCelestProjectileRank& Rank,class ACelestCreature* Target);
     void BeginDanceHop();
-    void AdvanceDanceLeg();
+    void FinishDanceDash();
     void CompleteDanceHit();
     void ResetDeadlyDance();
-    bool PlanDancePath(class ACelestCreature* Target,bool bOpposite,TArray<FVector>& Path) const;
+    UFUNCTION(NetMulticast, Unreliable) void MulticastDanceHop(float Seconds);
+    bool PlanDanceLanding(class ACelestCreature* Target,FVector& Goal) const;
     FCelestDanceState Dance;
 
     bool MovementPathSafe(const FVector& From,const FVector& Goal,bool bIgnoreCreatures=false) const;
@@ -123,6 +126,7 @@ public:
     bool bShadowChargeAuthorized=false;
     uint64 ShadowChargeLifeId=0;
     void StartDash(const FCelestSkillSummary& Skill);
+    UFUNCTION(Server,Reliable) void ServerCastDodgeRoll(FVector Direction);
     UFUNCTION(Server,Reliable) void ServerCastMovementSkill(int32 Bar,int32 Index,FVector Direction);
     void TickDash();
     void CancelDash(bool bCancelShadow=true);
@@ -135,6 +139,9 @@ public:
     UFUNCTION(Server,Reliable) void ServerUpdateAutoAttackTarget(class ACelestCreature* Target);
     // Trusted server-side skill execution hook; duration excludes recovery.
     void BeginSkillAction(double Duration);
+    UFUNCTION(NetMulticast, Unreliable) void MulticastAdventurerAttackAnimation(int32 SkillNumber);
+    UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveStart(int32 SkillNumber, float WindupSeconds);
+    UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveRelease();
     void StopAutoAttack();
     bool IsCastingSkill() const { return CastingSkill!=0; }
     void EnforceDebuffControls();
@@ -153,7 +160,8 @@ public:
     // Local turn target comes from the existing multicast; no additional replicated data.
     bool bArrowFacingActive=false;
     double ArrowFacingYaw=0;
-    UFUNCTION(NetMulticast,Unreliable) void MulticastMeleeWindup(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastMeleeWindup(FVector Aim,bool bOffHand,float HitDelay,float CycleSeconds,uint8 SwingIndex);
+    UFUNCTION(NetMulticast, Unreliable) void MulticastMeleeContactCut(FVector_NetQuantize TargetCenter, bool bOffHand, bool bChargedStrike = false);
     // Animation family may bind here without owning gameplay hit timing or damage.
     UFUNCTION(BlueprintImplementableEvent,Category="Celest|Animation") void MeleeAutoAttackSwing(bool bOffHand,float HitDelay,float CycleSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastArrowCharge(uint8 Style,bool bStart);
@@ -165,7 +173,9 @@ public:
     void SetRunning(bool Requested);
     void ApplyDeathState();
     UFUNCTION(Server,Reliable) void ServerSetRunning(bool Requested);
+    UFUNCTION(Server,Reliable) void ServerToggleSitting();
 private:
+    friend void UpdateTwoHandedWeapon(ACelestCharacter*, const ACelestPlayerState*);
     bool bDeathApplied=false;
     bool bSavedDeathPostProcessDisabled=false;
     UPROPERTY(Transient) TSubclassOf<class UAnimInstance> SavedDeathAnimClass;
@@ -199,6 +209,8 @@ private:
     TArray<class ACelestCreature*> BreakthroughTargets(const FVector& Center,int32 Maximum,bool bExcludeFirst) const;
     bool BreakthroughHit(class ACelestCreature* Target,double Fraction);
     UFUNCTION(NetMulticast,Reliable) void MulticastBreakthroughPassage(bool bEnabled,FVector Goal=FVector::ZeroVector);
+    bool CreaturePassageLandingClear(const FVector& Goal) const;
+    TArray<TWeakObjectPtr<AActor>> DashIgnoredCreatures;
     FCelestBreakthroughState Breakthrough;
 
     FCelestShieldState Shield;
@@ -260,13 +272,40 @@ private:
     TWeakObjectPtr<class ACelestCreature> MeleeHitTarget;
     int32 PendingMeleeHand=INDEX_NONE;
     double MeleeCycleSeconds=0;
+    double MeleeComboExpires = 0.;
+    uint8 MeleeSwingIndex = 0;
     bool CanStartAutoAttack() const;
     bool TryMeleeAutoAttack(class ACelestCreature* Target,bool bSilent);
     void ReleaseMeleeAutoAttack();
     void CancelMeleeAutoAttack();
     CelestMagic::FAutoAttackTiming AutoAttack;
     TWeakObjectPtr<class ACelestCreature> AutoAttackTarget;
+    bool IsSkillMontagePlaying() const;
+    uint8 PreviousDrawPresentation = MAX_uint8;
+    TWeakObjectPtr<UAnimMontage> WeaponDrawMontage;
+    float WeaponDrawGripTime = 0.f;
+    UAnimMontage* PlayCombatMontage(class UAnimSequence* Clip, float BlendIn, float BlendOut,
+                                   float PlayRate = 1.f, int32 LoopCount = 1, float BlendOutTriggerTime = -1.f,
+                                   bool bAutoAttack = false);
+    TWeakObjectPtr<UAnimMontage> SkillMontage;
+    UPROPERTY(ReplicatedUsing=OnRep_Sitting) bool bSitting = false;
+    UFUNCTION() void OnRep_Sitting();
+    void SetSitting(bool bNewSitting);
+    void PlaySittingLoop();
+    TWeakObjectPtr<UAnimMontage> SittingMontage;
     UPROPERTY(Transient) TObjectPtr<class UAnimMontage> AttackMontage;
+    UPROPERTY(Transient) TObjectPtr<class UAnimMontage> ButcherShockwaveMontage;
+    UPROPERTY(Transient) TObjectPtr<class ULevelSequence> ButcherShockwaveSequence;
+    UPROPERTY(Transient) TMap<FGuid, TObjectPtr<class UStaticMeshComponent>> ButcherShockwaveEffects;
+    int32 ButcherGroundAttackSkill = 0;
+    FTransform ButcherShockwaveOrigin;
+    bool bButcherShockwaveReleased = false;
+    void UpdateAdventurerBladeWake();
+    int32 AdventurerWakeSkill = 0;
+    float AdventurerWakeSampleTime = -1.f;
+    FVector AdventurerWakePreviousEdge = FVector::ZeroVector;
+    void UpdateButcherShockwave();
+    void ClearButcherShockwave();
     UPROPERTY(Transient) TObjectPtr<class UAnimMontage> SelfBuffMontage;
     double ActiveMagicReleaseDelay=0;
     uint8 NextMagicVariant=0,ActiveMagicVariant=0;

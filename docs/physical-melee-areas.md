@@ -12,6 +12,15 @@ Stand 1. November 2026. Erster Durchgang: einzelne Einschläge, keine neuen Anim
 | Erdbrecher 39 | Kreis um Anwender, Durchmesser 5 m = Radius 2,5 m | Fünf nächste Gegner; Rückstoß 1 m, keine Bosse |
 | Schmetterschlag 96 | Drei Stränge 4 m × 0,5 m bei 0° und ±25° | Drei nächste Gegner je Strang; ein voller Treffer je berührtem Strang |
 
+Für den Butcher teilen sich Schmetterschlag #96 und Erdbeben #38 den
+freigegebenen Zweihandaxt-Clip. Der Dedicated löst den vorhandenen Flächentreffer
+bei Frame 49 von 60 fps aus. Schmetterschlag zeigt die drei aufreißenden Stränge.
+Erdbeben zeigt drei zusammenhängende Staubfronten im bestehenden 5-m-Radius.
+Beben #15 verwendet eine dieser Fronten im bestehenden Radius von 1,5 m.
+Die Staubwellen sind rein visuell und verformen den
+Levelboden nicht. Die Bewegung für die Gladiator-Linie mit zwei Einhandäxten
+ist separat vorgesehen.
+
 Der Dedicated Server erfasst die Empfänger einmal bei Castende. Jeder Empfänger
 läuft getrennt durch die bestehende Treffer-, Ausweich-, Block-, Crit-, Rüstungs-,
 Schadens- und Effektberechnung. Ein gemeinsamer PassiveActionId begrenzt

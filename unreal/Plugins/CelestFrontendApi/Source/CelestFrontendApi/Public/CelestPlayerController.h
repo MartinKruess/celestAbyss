@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "CelestDpsMeter.h"
+#include "CelestDamageNumbers.h"
 #include "GameFramework/PlayerController.h"
 #include "CelestPlayerController.generated.h"
 class UUserWidget;
@@ -20,7 +21,7 @@ public:
     UFUNCTION(Client,Reliable) void ClientTrainingMeter(class ACelestTrainingTarget* Target,double Total,double Started,double Last);
     FString TrainingMeterText(class ACelestTrainingTarget* Target) const;
     TMap<TWeakObjectPtr<class ACelestTrainingTarget>,FCelestDpsMeter> TrainingMeters;
-    UFUNCTION(Client, Unreliable) void ClientDamageNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false);
+    UFUNCTION(Client, Unreliable) void ClientDamageNumber(AActor* Target,FVector Anchor,double Damage,bool bPeriodic,bool bIncoming,bool bCritical=false,bool bHealing=false,ECelestDamageFeedback Feedback=ECelestDamageFeedback::Damage);
     UFUNCTION(Server,Reliable) void ServerVisitDamagePreview();
     virtual void BeginPlay() override;
     virtual void SetupInputComponent() override;
@@ -81,6 +82,9 @@ public:
     void EndToolbarDrag();
     bool RequestToolbarSkill(int32 Number,int32 Bar,int32 Index);
     void ActivateSkillSlot(int32 Index);
+    void ActivateDodgeRoll();
+    void ToggleSitting();
+    FVector MovementSkillDirection() const;
     void RequestActivateSkill(int32 Bar,int32 Index);
     UFUNCTION(Server,Reliable) void ServerSelectForgottenSpell(int32 Number);
     UFUNCTION(Server, Reliable) void ServerLearnSkill(int32 Number, int32 ExpectedRank);

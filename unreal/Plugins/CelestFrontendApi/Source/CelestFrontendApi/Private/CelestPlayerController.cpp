@@ -79,6 +79,8 @@ void ACelestPlayerController::SetupInputComponent()
     const FKey SkillKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine,EKeys::Zero};
     for(int32 I=0;I<10;++I){FInputKeyBinding Binding(FInputChord(SkillKeys[I]),IE_Pressed);Binding.KeyDelegate.GetDelegateForManualSet().BindUObject(this,&ACelestPlayerController::ActivateSkillSlot,I);InputComponent->KeyBindings.Add(Binding);}
     InputComponent->BindKey(FInputChord(EKeys::One,false,true,false,false),IE_Pressed,this,&ACelestPlayerController::PreviewWindGesture);
+    InputComponent->BindKey(EKeys::V, IE_Pressed, this, &ACelestPlayerController::ActivateDodgeRoll);
+    InputComponent->BindKey(EKeys::X, IE_Pressed, this, &ACelestPlayerController::ToggleSitting);
     InputComponent->BindKey(EKeys::I, IE_Pressed, this, &ACelestPlayerController::ToggleInventory);
     InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ACelestPlayerController::InteractPickup);
     const FKey ItemKeys[]={EKeys::F1,EKeys::F2,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10};
@@ -99,6 +101,32 @@ void ACelestPlayerController::PreviewWindGesture()
 }
 void ACelestPlayerController::StopRunning()
 { if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->SetRunning(false); }
+FVector ACelestPlayerController::MovementSkillDirection() const
+{
+    const float Forward = float(IsInputKeyDown(EKeys::W)) - float(IsInputKeyDown(EKeys::S));
+    const float Right = float(IsInputKeyDown(EKeys::D)) - float(IsInputKeyDown(EKeys::A));
+    return FRotator(0, GetControlRotation().Yaw, 0).RotateVector(FVector(Forward, Right, 0)).GetSafeNormal();
+}
+
+void ACelestPlayerController::ToggleSitting()
+{
+    if (!IsTrainingInputAllowed())
+        return;
+    if (auto* PawnCharacter = Cast<ACelestCharacter>(GetPawn()))
+        PawnCharacter->ServerToggleSitting();
+}
+
+void ACelestPlayerController::ActivateDodgeRoll()
+{
+    if (!IsTrainingInputAllowed())
+        return;
+    if (auto* PawnCharacter = Cast<ACelestCharacter>(GetPawn()))
+    {
+        CancelAttackApproach();
+        PawnCharacter->ServerCastDodgeRoll(MovementSkillDirection());
+    }
+}
+
 void ACelestPlayerController::ActivateSkillSlot(int32 Index)
 {
     if(!IsTrainingInputAllowed())return;
@@ -124,11 +152,9 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     if(!State->CanUseSkill(*Skill)){ClientInventoryNotice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
     if(!Skill->DashRanks.IsEmpty())
     {
-        const float Forward=float(IsInputKeyDown(EKeys::W))-float(IsInputKeyDown(EKeys::S));
-        const float Right=float(IsInputKeyDown(EKeys::D))-float(IsInputKeyDown(EKeys::A));
-        const FRotator Yaw(0,GetControlRotation().Yaw,0);
-        const FVector Direction=Yaw.RotateVector(FVector(Forward,Right,0)).GetSafeNormal();
-        CancelAttackApproach();CharacterPawn->ServerCastMovementSkill(Bar,Index,Direction);return;
+        CancelAttackApproach();
+        CharacterPawn->ServerCastMovementSkill(Bar, Index, MovementSkillDirection());
+        return;
     }
     if(!Skill->HealingRanks.IsEmpty()||!Skill->MovementBuffRanks.IsEmpty()||!Skill->BuffUnavailableReason.IsEmpty()||!Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1))
     {
@@ -532,7 +558,9 @@ void ACelestPlayerController::ToggleAutoAttack()
         {CancelAttackApproach();PawnCharacter->ServerCancelCombatAction();return;}
         auto* Target=ResolveTrainingTarget();const auto* S=GetPlayerState<ACelestPlayerState>();if(!Target||!S)return;
         const double Range=CelestCombatRange::ForAutoAttack(S->Character.ClassKey);
-        if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range))QueueAttackApproach(Target,Range,-1,-1,0,true);
+        if(PawnCharacter->IsWaitingForAdventurerWeaponDraw() ||
+           !CelestCombatRange::VisibleWithin(GetPawn(),Target,Range))
+            QueueAttackApproach(Target,Range,-1,-1,0,true);
         else PawnCharacter->ServerToggleAutoAttack(Target);
     }
 }

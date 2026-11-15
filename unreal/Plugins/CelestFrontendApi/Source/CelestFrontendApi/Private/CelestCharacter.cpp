@@ -1,7 +1,10 @@
 #include "CelestCharacter.h"
+#include "CelestButcherPresentation.h"
 #include "CelestBreakerVisual.h"
 #include "CelestSoulVisual.h"
 #include "CelestKnightWeapons.h"
+#include "CelestRoguePresentation.h"
+#include "CelestDevMapConfig.inl"
 #include "CelestMeleeAutoAttack.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
@@ -63,6 +66,7 @@ void UpdateNightHunterCrossbow(ACelestCharacter *Character, const ACelestPlayerS
         Weapon->Tags.Add(TEXT("NightHunterCrossbow"));
     }
     const uint8 Presentation =
+        Character->IsBeforeWeaponDrawGrip() ? 0 :
         Character->bOriginalRoll && Character->OriginalRollVariant == 2 ? 1 : Character->BowPresentation;
     const bool Running = Character->GetVelocity().SizeSquared2D() > 25;
     const uint8 Pose = Presentation == 0 ? 1 : Presentation >= 3 ? 4 : Presentation == 2 && Running ? 3 : 2;
@@ -132,7 +136,8 @@ void UpdateHunterTestBow(ACelestCharacter *Character, const ACelestPlayerState *
         auto *Back = Anchor(TEXT("Bow_BackAnchor"), FVector(-24, 0, 40), FRotator(25, 90, 0));
         Anchor(TEXT("Quiver_BackAnchor"), FVector(-26, 12, 48), FRotator(0, 0, -15));
         const bool Stowed =
-            Character->BowPresentation == 0 && !(Character->bOriginalRoll && Character->OriginalRollVariant == 1);
+            Character->IsBeforeWeaponDrawGrip() ||
+            (Character->BowPresentation == 0 && !(Character->bOriginalRoll && Character->OriginalRollVariant == 1));
         USceneComponent *Parent = Stowed ? Back : Mesh;
         const FName Socket = Stowed ? NAME_None : FName(TEXT("hand_l"));
         if (Bow->GetRootComponent()->GetAttachParent() != Parent ||
@@ -279,8 +284,7 @@ void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
     // Dedicated preview path: no charge orb, release timer, projectile or damage.
     if (auto *Animation = LoadObject<UAnimSequence>(
             nullptr, TEXT("/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft.A_WindPalmPush_Draft")))
-        if (auto *Instance = GetMesh()->GetAnimInstance())
-            Instance->PlaySlotAnimationAsDynamicMontage(Animation, TEXT("DefaultSlot"), .02f, .10f);
+        PlayCombatMontage(Animation, .02f, .10f);
 }
 bool ACelestCharacter::ValidateMagicTarget(ACelestCreature *Target) const
 {
@@ -366,7 +370,54 @@ void ACelestCharacter::MulticastCancelMagicWindup_Implementation()
         if (auto *Instance = GetMesh()->GetAnimInstance())
             Instance->Montage_Stop(.06f, AttackMontage);
     AttackMontage = nullptr;
+    ClearButcherShockwave();
 }
+bool ACelestCharacter::IsSkillMontagePlaying() const
+{
+    const auto* Instance = GetMesh()->GetAnimInstance();
+    return Instance && SkillMontage.IsValid() && Instance->Montage_IsPlaying(SkillMontage.Get());
+}
+
+bool ACelestCharacter::IsWaitingForAdventurerWeaponDraw() const
+{
+    const auto* State = GetPlayerState<ACelestPlayerState>();
+    if (!State || !State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase))
+        return false;
+
+    // The controller can tick before the character sees the replicated ready pose.
+    if (BowPresentation < 2 || PreviousDrawPresentation < 2)
+        return true;
+    const auto* Instance = GetMesh()->GetAnimInstance();
+    const auto* Draw = WeaponDrawMontage.Get();
+    return Instance && Draw && Instance->Montage_IsPlaying(Draw);
+}
+
+bool ACelestCharacter::IsBeforeWeaponDrawGrip() const
+{
+    const auto* Instance = GetMesh()->GetAnimInstance();
+    const auto* Montage = WeaponDrawMontage.Get();
+    return Instance && Montage && Instance->Montage_IsPlaying(Montage) &&
+        Instance->Montage_GetPosition(Montage) < WeaponDrawGripTime;
+}
+
+UAnimMontage* ACelestCharacter::PlayCombatMontage(UAnimSequence* Clip, float BlendIn, float BlendOut,
+                                                float PlayRate, int32 LoopCount, float BlendOutTriggerTime, bool bAutoAttack)
+{
+    auto* Instance = GetMesh()->GetAnimInstance();
+    if (!Clip || !Instance || (bAutoAttack && IsSkillMontagePlaying()))
+        return nullptr;
+
+    // Give the outgoing pose time to blend when another combat clip takes over the slot.
+    const FName Slot(TEXT("DefaultSlot"));
+    const float Transition = Instance->GetSlotMontageGlobalWeight(Slot) > KINDA_SMALL_NUMBER
+        ? FMath::Max(BlendIn, .06f) : BlendIn;
+    auto* Montage = Instance->PlaySlotAnimationAsDynamicMontage(
+        Clip, Slot, Transition, BlendOut, PlayRate, LoopCount, BlendOutTriggerTime);
+    if (Montage && !bAutoAttack)
+        SkillMontage = Montage;
+    return Montage;
+}
+
 void ACelestCharacter::BeginSkillAction(double Duration)
 {
     if (!HasAuthority() || !FMath::IsFinite(Duration) || Duration < 0)
@@ -387,6 +438,18 @@ void ACelestCharacter::BeginSkillAction(double Duration)
     }
     CancelMagicWindup();
     AutoAttack.SkillStarted(GetWorld()->GetTimeSeconds(), Duration);
+    if (CastAction.Kind == ECelestCastKind::Attack)
+    {
+        const auto* State = GetPlayerState<ACelestPlayerState>();
+        const bool bButcherAttack = State && CelestButcher::IsClass(State->Character.ClassKey) &&
+            CelestButcher::AttackClip(CastingSkill);
+        const bool bAdventurerAttack = State &&
+            State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) &&
+            (CastingSkill == 106 || CastingSkill == 126 || CastingSkill == 248 || CastingSkill == 249 || CastingSkill == 251);
+        const bool bRogueAttack = State && CelestRogue::IsClass(State->Character.ClassKey) && CelestRogue::SkillClip(CastingSkill);
+        if (bButcherAttack || bAdventurerAttack || bRogueAttack)
+            MulticastAdventurerAttackAnimation(CastingSkill);
+    }
     if (const auto *S = GetPlayerState<ACelestPlayerState>();
         S && CelestArrow::IsAutoAttackClass(S->Character.ClassKey) &&
         (CelestArrow::CanUseSkill(S->Character.ClassKey, CastingSkill) || CastingSkill == 53 ||
@@ -453,9 +516,8 @@ void ACelestCharacter::MulticastMagicWindup_Implementation(FVector Aim, uint8 Va
     Facing.Roll = 0;
     SetActorRotation(Facing);
     if (auto *Animation = LoadObject<UAnimSequence>(nullptr, CelestMagic::AnimationPath(Variant)))
-        if (auto *Instance = GetMesh()->GetAnimInstance())
-            AttackMontage =
-                Instance->PlaySlotAnimationAsDynamicMontage(Animation, TEXT("DefaultSlot"), .04f, .08f, PlayRate);
+        if (auto* Montage = PlayCombatMontage(Animation, .04f, .08f, PlayRate, 1, -1.f, true))
+            AttackMontage = Montage;
     ChargeOrb->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale,
                                  CelestMagic::CastingHand(Variant));
     ChargeOrb->SetRelativeLocation(CelestMagic::PalmOffset(Variant));
@@ -517,6 +579,7 @@ void ACelestCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty> &Out
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestCharacter, bWantsToRun);
+    DOREPLIFETIME(ACelestCharacter, bSitting);
     DOREPLIFETIME_CONDITION(ACelestCharacter, bCombatActionActive, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCharacter, bAutoAttackActive, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCharacter, SoulMarkedTarget, COND_OwnerOnly);
@@ -550,14 +613,29 @@ void ACelestCharacter::Tick(float Seconds)
     UpdateSoulPresentation(Seconds);
     if (HasAuthority())
     {
+        if (bSitting && (State->bDead || State->Health.Current <= 0 || CastingSkill || bDashActive ||
+                         AutoAttack.bEnabled || !GetCharacterMovement()->IsMovingOnGround() ||
+                         GetVelocity().SizeSquared2D() > 25.))
+            SetSitting(false);
         uint8 Next = 0;
         const double Now = GetWorld()->GetTimeSeconds();
-        if (State->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase) && !State->bDead &&
+        const bool bButcher = CelestButcher::IsClass(State->Character.ClassKey);
+        const bool bRogue = CelestRogue::IsClass(State->Character.ClassKey);
+        if ((State->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase) ||
+             State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) ||
+             bButcher || bRogue) && !State->bDead &&
             State->Health.Current > 0)
         {
-            const bool Busy = AutoAttack.bEnabled || CastingSkill != 0 || PendingMeleeHand != INDEX_NONE;
+            // A Butcher cast without a swing does not request the fight stance.
+            const bool bAnimatedCast = CastingSkill != 0 &&
+                (!bButcher || (CastAction.Kind == ECelestCastKind::Attack &&
+                    (CelestButcher::AttackClip(CastingSkill) || CastingSkill == CelestButcher::ShockwaveSkill ||
+                     CelestButcher::IsGroundSlam(CastingSkill) || CelestButcher::UsesDirectStrikePresentation(CastingSkill))));
+            const bool bUseFightPose = AutoAttack.bEnabled || PendingMeleeHand != INDEX_NONE || bAnimatedCast;
             // Locomotion must not sheath a weapon while the target remains selected.
-            Next = Busy ? 3 : bBowTargetSelected ? 2 : 0;
+            const bool bField = bButcher || (bRogue && (!GetWorld()->GetMapName().EndsWith(TEXT("Lvl_ThirdPerson")) ||
+                GetActorLocation().X >= CelestDevMap::cityBoundaryX));
+            Next = bUseFightPose ? 3 : bBowTargetSelected ? 2 : bField ? 1 : 0;
         }
         if (CelestArrow::IsAutoAttackClass(State->Character.ClassKey) && !State->bDead && State->Health.Current > 0)
         {
@@ -587,10 +665,56 @@ void ACelestCharacter::Tick(float Seconds)
             ForceNetUpdate();
         }
     }
+    if (GetNetMode() != NM_DedicatedServer)
+    {
+        const FString& ClassKey = State->Character.ClassKey;
+        const bool bRanged = CelestArrow::IsAutoAttackClass(ClassKey);
+        const uint8 ReadyPose = bRanged ? 1 : 2;
+        const bool bEnteredReady = PreviousDrawPresentation < ReadyPose && BowPresentation == ReadyPose;
+        const bool bAdventurer = ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase);
+        const bool bRogue = CelestRogue::IsClass(ClassKey);
+        if ((bAdventurer || bRogue) && BowPresentation < ReadyPose)
+        {
+            if (auto* Instance = GetMesh()->GetAnimInstance())
+                if (auto* Draw = WeaponDrawMontage.Get(); Draw && Instance->Montage_IsPlaying(Draw))
+                    Instance->Montage_Stop(.12f, Draw);
+            WeaponDrawMontage.Reset();
+        }
+        PreviousDrawPresentation = BowPresentation;
+        if (bEnteredReady && !State->bDead)
+        {
+            const TCHAR* Name = bRanged ? TEXT("A_Draw_BowCrossbow")
+                : bRogue ? TEXT("A_Draw_DualDaggers_InPlace")
+                : ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase) ? TEXT("A_Draw_Knight")
+                : bAdventurer ? TEXT("A_Draw_Adventurer")
+                : nullptr;
+            if (Name && GetMesh()->GetAnimInstance() && !GetMesh()->GetAnimInstance()->IsAnyMontagePlaying())
+            {
+                const FString Path = FString::Printf(TEXT("/Game/Combat/Animations/WeaponDraw/%s.%s"), Name, Name);
+                if (auto* Clip = LoadObject<UAnimSequence>(nullptr, *Path))
+                {
+                    const auto* Grip = Clip->AuthoredSyncMarkers.FindByPredicate([](const FAnimSyncMarker& Marker) {
+                        return Marker.MarkerName == FName(TEXT("WeaponDrawGrip"));
+                    });
+                    // The original Abenteurer package has no grip marker. The back
+                    // dock is measured against this same hand pose.
+                    const float AuthoredGrip = bAdventurer ? 60.f / 88.f : bRogue ? 126.f / 96.f : 0.f;
+                    WeaponDrawGripTime = Grip ? Grip->Time : AuthoredGrip;
+                    WeaponDrawMontage = PlayCombatMontage(Clip, .08f, .15f);
+                }
+            }
+        }
+    }
+
     UpdateStealthVisibility();
     UpdateHunterTestBow(this, State);
     UpdateNightHunterCrossbow(this, State);
     UpdateKnightWeapons(this, State);
+    if (!ButcherShockwaveMontage ||
+        !FindObjectFast<UStaticMeshComponent>(this, FName(TEXT("ButcherCrystalGreataxe"))))
+        UpdateTwoHandedWeapon(this, State);
+    UpdateButcherShockwave();
+    UpdateAdventurerBladeWake();
     if (HasAuthority())
         TickDash();
     TickOriginalRoll();

@@ -5,15 +5,22 @@
 #include "CelestCombatRange.h"
 #include "CelestSkillDamage.h"
 #include "CelestCombatHit.h"
+#include "Animation/AnimSequence.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
-#include "EngineUtils.h"
 #include "TimerManager.h"
 
 namespace
 {
+constexpr double DanceHopSeconds = 16.0 / 60.0;
+
+double DanceHopDuration(const FCelestProjectileRank& Rank)
+{
+    return FMath::Max(DanceHopSeconds, Rank.DanceSeconds / FMath::Max(1, Rank.DanceHitCount));
+}
+
 bool DanceWithin(ACelestCharacter *C, ACelestCreature *T, double Range)
 {
     if (!IsValid(T) || T->bDead)
@@ -29,95 +36,52 @@ bool DanceWithin(ACelestCharacter *C, ACelestCreature *T, double Range)
     return !C->GetWorld()->LineTraceSingleByChannel(Hit, From, Surface, ECC_Visibility, Q);
 }
 } // namespace
-bool ACelestCharacter::PlanDancePath(ACelestCreature *Target, bool bOpposite, TArray<FVector> &Path) const
+bool ACelestCharacter::PlanDanceLanding(ACelestCreature *Target, FVector &Goal) const
 {
     const auto *Body = Target ? Cast<UPrimitiveComponent>(Target->GetRootComponent()) : nullptr;
     if (!Body)
         return false;
-    if (!bOpposite && DanceWithin(const_cast<ACelestCharacter *>(this), Target, 200) &&
-        MovementPathSafe(GetActorLocation(), GetActorLocation()))
+
+    const FVector From = GetActorLocation();
+    FVector Center = Body->Bounds.Origin;
+    Center.Z = From.Z;
+    FVector Approach = (From - Center).GetSafeNormal2D();
+    if (Approach.IsNearlyZero())
+        Approach = -GetActorForwardVector().GetSafeNormal2D();
+
+    const bool bSameTarget = Dance.HitsDone > 0 && CastAction.Target.Get() == Target;
+    const bool bLastWithOneTarget = Dance.HitsDone == CastAction.AttackRank.DanceHitCount - 1 &&
+                                    Dance.HitCounts.Num() == 1 && Dance.HitCounts.Contains(Target);
+    const auto Nearby = Dance.HitsDone == 0 && CastAction.AttackRank.DanceHitCount % 2 != 0
+                            ? CelestSpatialTargets::Gather(GetWorld(), From, CastAction.AttackRank.RangeCentimeters)
+                            : TArray<ACelestCreature *>{};
+    const bool bStartAcross = !Nearby.IsEmpty() && !Nearby.ContainsByPredicate([&](ACelestCreature *Other) {
+        return Other != Target && DanceWithin(const_cast<ACelestCharacter *>(this), Other,
+                                              CastAction.AttackRank.RangeCentimeters);
+    });
+    const FVector OppositeStart = (Center - Dance.Start).GetSafeNormal2D();
+    const FVector PreferredSide = bLastWithOneTarget && !OppositeStart.IsNearlyZero()
+                                      ? OppositeStart : (bSameTarget || bStartAcross) ? -Approach : Approach;
+    const double CapsuleRadius = GetCapsuleComponent()->GetScaledCapsuleRadius();
+    const double ProbeRadius = FVector2D(Body->Bounds.BoxExtent.X, Body->Bounds.BoxExtent.Y).Size() +
+                               CapsuleRadius + 24.;
+    for (double Angle : {0., 45., -45., 85., -85., 135., -135., 180.})
     {
-        Path.Reset();
+        if ((bSameTarget || bLastWithOneTarget) && FMath::Abs(Angle) >= 90.)
+            break;
+        const FVector Side = PreferredSide.RotateAngleAxis(Angle, FVector::UpVector);
+        FVector Surface;
+        if (!CelestCombatRange::FacingSurface(Target, Center + Side * ProbeRadius, Surface))
+            continue;
+        FVector Landing = Surface + Side * (CapsuleRadius + 14.);
+        Landing.Z = From.Z;
+        if (!CreaturePassageLandingClear(Landing) || !MovementPathSafe(From, Landing, true))
+            continue;
+        if (FVector::DistSquared2D(From, Landing) < FMath::Square(30.) && Dance.HitsDone > 0 && !bSameTarget)
+            continue;
+        Goal = Landing;
         return true;
     }
-    FVector Center = Body->Bounds.Origin;
-    Center.Z = GetActorLocation().Z;
-    const double Radius = (FVector2D(Body->Bounds.BoxExtent.X, Body->Bounds.BoxExtent.Y).Size() +
-                           GetCapsuleComponent()->GetScaledCapsuleRadius() + 14) /
-                          FMath::Cos(FMath::DegreesToRadians(15.));
-    FVector Start = (GetActorLocation() - Center).GetSafeNormal2D();
-    if (Start.IsNearlyZero())
-        Start = -GetActorForwardVector().GetSafeNormal2D();
-    const FVector OriginalStart = Start;
-    for (double ApproachAngle : {0., 60., -60., 90., -90., 180.})
-    {
-        Start = OriginalStart.RotateAngleAxis(ApproachAngle, FVector::UpVector);
-        FVector End = bOpposite ? (Center - Dance.Start).GetSafeNormal2D() : Start;
-        if (End.IsNearlyZero())
-            End = -Start;
-        const double Angle =
-            FMath::RadiansToDegrees(FMath::Atan2(FVector::CrossProduct(Start, End).Z, FVector::DotProduct(Start, End)));
-        for (int32 Side = 0; Side < 2; ++Side)
-        {
-            Path.Reset();
-            FVector From = GetActorLocation();
-            const FVector Near = Center + Start * Radius;
-            if (FVector::Dist2D(From, Near) > 1)
-            {
-                if (!MovementPathSafe(From, Near))
-                {
-                    bool Detour = false;
-                    const FVector Right = FVector::CrossProduct(FVector::UpVector, (Near - From).GetSafeNormal2D());
-                    for (double Offset : {150., -150., 250., -250.})
-                    {
-                        const FVector A = From + Right * Offset, B = Near + Right * Offset;
-                        if (MovementPathSafe(From, A) && MovementPathSafe(A, B) && MovementPathSafe(B, Near))
-                        {
-                            Path.Add(A);
-                            Path.Add(B);
-                            Detour = true;
-                            break;
-                        }
-                    }
-                    if (!Detour)
-                        continue;
-                }
-                Path.Add(Near);
-                From = Near;
-            }
-            const double Turn = Side == 0 ? Angle : Angle >= 0 ? Angle - 360 : Angle + 360;
-            const int32 Steps = FMath::CeilToInt(FMath::Abs(Turn) / 30.);
-            bool Safe = true;
-            for (int32 I = 1; I <= Steps; ++I)
-            {
-                const FVector Goal = Center + Start.RotateAngleAxis(Turn * I / Steps, FVector::UpVector) * Radius;
-                if (!MovementPathSafe(From, Goal))
-                {
-                    Safe = false;
-                    break;
-                }
-                Path.Add(Goal);
-                From = Goal;
-            }
-            if (Safe)
-            {
-                FVector Surface;
-                if (!CelestCombatRange::FacingSurface(Target, From, Surface))
-                    continue;
-                FVector Close = Surface + (From - Surface).GetSafeNormal2D() *
-                                              (GetCapsuleComponent()->GetScaledCapsuleRadius() + 14);
-                Close.Z = GetActorLocation().Z;
-                if (FVector::Dist2D(From, Close) > 1)
-                {
-                    if (!MovementPathSafe(From, Close))
-                        continue;
-                    Path.Add(Close);
-                }
-                return true;
-            }
-        }
-    }
-    Path.Reset();
     return false;
 }
 void ACelestCharacter::StartDeadlyDance(const FCelestSkillSummary &Skill, const FCelestProjectileRank &Rank,
@@ -136,7 +100,7 @@ void ACelestCharacter::StartDeadlyDance(const FCelestSkillSummary &Skill, const 
     Dance.LifeId = S->CombatLifeId;
     Dance.Start = GetActorLocation();
     bWantsToRun = false;
-    BeginSkillAction(Rank.CastSeconds + Rank.DanceSeconds);
+    BeginSkillAction(Rank.CastSeconds + DanceHopDuration(Rank) * Rank.DanceHitCount);
     if (Rank.CastSeconds <= 0)
         BeginDanceHop();
     else
@@ -170,21 +134,18 @@ void ACelestCharacter::BeginDanceHop()
              CelestSpatialTargets::Gather(GetWorld(), GetActorLocation(), CastAction.AttackRank.RangeCentimeters))
             if (DanceWithin(this, Target, CastAction.AttackRank.RangeCentimeters))
                 Candidates.Add(Target);
-    Candidates.Sort([&](const auto &A, const auto &B) {
+    // Break ties once per hop, then try the least-hit targets with a safe path first.
+    for (int32 Index = Candidates.Num() - 1; Index > 0; --Index)
+        Candidates.Swap(Index, FMath::RandRange(0, Index));
+    Candidates.StableSort([&](const auto &A, const auto &B) {
         const int32 HA = Dance.HitCounts.FindRef(const_cast<ACelestCreature *>(&A)),
                     HB = Dance.HitCounts.FindRef(const_cast<ACelestCreature *>(&B));
-        if (HA != HB)
-            return HA < HB;
-        const double DA = FVector::DistSquared2D(GetActorLocation(), A.GetActorLocation()),
-                     DB = FVector::DistSquared2D(GetActorLocation(), B.GetActorLocation());
-        return DA == DB ? A.GetUniqueID() < B.GetUniqueID() : DA < DB;
+        return HA < HB;
     });
     ACelestCreature *Chosen = nullptr;
     for (auto *T : Candidates)
     {
-        const bool Opposite = Dance.HitsDone == CastAction.AttackRank.DanceHitCount - 1 && Dance.HitCounts.Num() == 1 &&
-                              Dance.HitCounts.Contains(T);
-        if (PlanDancePath(T, Opposite, Dance.Path))
+        if (PlanDanceLanding(T, Dance.Goal))
         {
             Chosen = T;
             break;
@@ -212,43 +173,52 @@ void ACelestCharacter::BeginDanceHop()
         S->TriggerOwnAttackPassives();
     }
     CastAction.Target = Chosen;
-    Dance.LegIndex = 0;
     GetWorldTimerManager().ClearTimer(CastAction.Timer);
-    if (Dance.Path.IsEmpty())
-        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteDanceHit,
-                                        CastAction.AttackRank.DanceSeconds / CastAction.AttackRank.DanceHitCount,
-                                        false);
-    else
+    const double HopSeconds = DanceHopDuration(CastAction.AttackRank);
+    Dance.HitAt = GetWorld()->GetTimeSeconds() + HopSeconds;
+    Dance.DashStart = GetActorLocation();
+    const double Distance = FVector::Dist2D(Dance.DashStart, Dance.Goal);
+    MulticastDanceHop(float(HopSeconds));
+    if (Distance <= 15.)
     {
-        MulticastArrowFacing(Dance.Path[0]);
-        StartDashMotion(Dance.Path[0],
-                        CastAction.AttackRank.DanceSeconds / CastAction.AttackRank.DanceHitCount / Dance.Path.Num());
+        MulticastArrowFacing(Chosen->GetActorLocation());
+        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteDanceHit, HopSeconds, false);
+        return;
     }
+
+    MulticastBreakthroughPassage(true, Dance.Goal);
+    MulticastArrowFacing(Dance.Goal);
+    const double TravelSeconds = FMath::GetMappedRangeValueClamped(FVector2D(100., 350.),
+                                                                  FVector2D(.10, .17), Distance);
+    StartDashMotion(Dance.Goal, TravelSeconds);
 }
-void ACelestCharacter::AdvanceDanceLeg()
+
+void ACelestCharacter::FinishDanceDash()
 {
     if (CastingSkill != 113)
         return;
-    if (!Dance.Path.IsValidIndex(Dance.LegIndex) ||
-        FVector::Dist2D(GetActorLocation(), Dance.Path[Dance.LegIndex]) > 15)
+    if (FVector::Dist2D(GetActorLocation(), Dance.Goal) > 15. || !CreaturePassageLandingClear(GetActorLocation()))
     {
         CancelSkillCast();
         return;
     }
-    ++Dance.LegIndex;
-    if (Dance.LegIndex >= Dance.Path.Num())
-    {
+    if (auto *Target = CastAction.Target.Get())
+        MulticastArrowFacing(Target->GetActorLocation());
+    const double Remaining = Dance.HitAt - GetWorld()->GetTimeSeconds();
+    if (Remaining > 0.)
+        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteDanceHit, Remaining, false);
+    else
         CompleteDanceHit();
+}
+
+void ACelestCharacter::MulticastDanceHop_Implementation(float Seconds)
+{
+    if (GetNetMode() == NM_DedicatedServer)
         return;
-    }
-    if (!ShieldPathSafe(Dance.Path[Dance.LegIndex]))
-    {
-        CancelSkillCast();
-        return;
-    }
-    MulticastArrowFacing(Dance.Path[Dance.LegIndex]);
-    StartDashMotion(Dance.Path[Dance.LegIndex],
-                    CastAction.AttackRank.DanceSeconds / CastAction.AttackRank.DanceHitCount / Dance.Path.Num());
+    constexpr TCHAR ClipPath[] =
+        TEXT("/Game/Combat/Animations/Rogue/Skills/A_Rogue_DeadlyDanceHop.A_Rogue_DeadlyDanceHop");
+    if (auto* Clip = LoadObject<UAnimSequence>(nullptr, ClipPath, nullptr, LOAD_NoWarn))
+        AttackMontage = PlayCombatMontage(Clip, .02f, .04f, Clip->GetPlayLength() / Seconds, 1, 0.f);
 }
 void ACelestCharacter::CompleteDanceHit()
 {
@@ -256,7 +226,8 @@ void ACelestCharacter::CompleteDanceHit()
     const auto *Skill = S ? S->Skills.FindByPredicate([](const auto &V) { return V.Number == 113; }) : nullptr;
     if (!HasAuthority() || CastingSkill != 113 || !Dance.bPaid || bDashActive || !S || !S->bCharacterLoaded ||
         S->bDead || S->Health.Current <= 0 || S->CombatLifeId != Dance.LifeId || !Skill || Skill->LearnedLevel < 1 ||
-        !S->CanUseSkill(*Skill) || S->IsRooted() || GetCharacterMovement()->IsFalling())
+        !S->CanUseSkill(*Skill) || S->IsRooted() || GetCharacterMovement()->IsFalling() ||
+        !CreaturePassageLandingClear(GetActorLocation()))
     {
         CancelSkillCast();
         return;

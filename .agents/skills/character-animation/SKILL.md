@@ -7,9 +7,11 @@ description: Erstelle und überarbeite Charakteranimationen für CelestAbyss anh
 
 ## Geltungsbereich
 
-Der bisherige Erfahrungsschatz betrifft stehende humanoide Zauberbewegungen: Sammeln, Formen, Handflächenstoß, Schritt, Schulter-/Beckendrehung und ruhige Atmung. Diese Beispiele liefern keine vollständige Lösung für Rollen, Saltos, Sprünge, Landungen oder Laufbewegungen. Dafür später passende Referenzen und eigene Bewegungsketten erarbeiten. Menschliche Gelenkregeln gelten weiterhin, das Zusammenspiel muss neu beurteilt werden. Unmenschliche Beweglichkeit nur verwenden, wenn Kreatur, Rig oder Nutzerentwurf sie ausdrücklich vorsehen.
+Der Erfahrungsschatz umfasst humanoide Zauberbewegungen sowie Bogen-, Armbrust- und Ritter-Waffenhaltungen, Fingerkorrekturen und einzelne Roll-/Angriffsanbindungen. Die konkreten Beispiele liefern keine vollständige Lösung für neue Rollen, Saltos, Sprünge, Landungen oder Laufbewegungen. Dafür später passende Referenzen und eigene Bewegungsketten erarbeiten. Menschliche Gelenkregeln gelten weiterhin, das Zusammenspiel muss neu beurteilt werden. Unmenschliche Beweglichkeit nur verwenden, wenn Kreatur, Rig oder Nutzerentwurf sie ausdrücklich vorsehen.
 
 Für die bestehenden Unreal-Assets, Atemebene und konkreten Fehlerbeispiele bei Arbeit an Zauberanimationen zusätzlich [references/casting-experience.md](references/casting-experience.md) lesen. Das ist Projektwissen, keine Vorgabe, alle neuen Bewegungen aus diesen Clips abzuleiten.
+
+Bei Händen, Waffenhaltungen, Retargeting oder Unterschieden zwischen Vorschau und Spiel zusätzlich [references/weapon-hands-experience.md](references/weapon-hands-experience.md) lesen. Dort stehen die konkreten Ritter-Erfahrungen und ihre Grenzen.
 
 ## Gemeinsamer Entwurfsprozess
 
@@ -58,6 +60,25 @@ Die Draufsicht ist ein fester Prüfschritt für räumliche Armwege, Schulter- un
 Nicht nur Schlüsselposen prüfen, sondern besonders Übergänge mit großer Richtungsänderung oder fast gestreckten Gelenken. Im aktuellen Orb-Clip waren Frames 28–35 kritisch. Nach einer Korrektur denselben Fehler aus derselben problematischen Ansicht erneut betrachten.
 
 Technische Checks passend zur Änderung auswählen: stetige Rotation, erlaubte Beugeebene/-richtung, keine Überstreckung, plausible Knochenabstände, Fußkontakte, Boden, Durchdringungen und Hand-IK-Marker. Quaternion-Stetigkeit beweist keine anatomisch plausible Haltung; ein glatter falscher Gelenkbogen bleibt falsch. Nur geprüfte Eigenschaften als bestätigt melden. Aktuelle Validatoren prüfen keine vollständige Mesh-Kollision.
+
+## Hände, Finger und Waffenausrichtung
+
+Vor einer Griffkorrektur den tatsächlich gebundenen Clip, Skelett, lokale Knochenachsen, additive Ebenen und Waffenbefestigung prüfen. Handfläche, Fingergrundreihe und Daumenballen am sichtbaren Mesh beurteilen; Bone-Achsennamen allein belegen keine Griffausrichtung. Links/rechts und Ansicht ausdrücklich zuordnen.
+
+- Handposition, Handflächenrichtung, Griffachse und Fingerkrümmung getrennt beurteilen. Eine passend positionierte Hand kann quer zum Griff stehen. Unterarmdrehung und Schultermitnahme nutzen, statt den Griff durch einen Handgelenkknick zu erzwingen.
+- Vorhandene saubere Fingerpose als Ausgangspunkt verwenden. Finger nicht als identische starre Haken behandeln: Grund-, Mittel- und Endgelenke entlang ihrer tatsächlichen Beugeachsen abstimmen. Daumen separat zur Griffart beurteilen; seine Opposition nicht durch dieselbe Rotation wie bei den vier Fingern ersetzen. Keine universellen Fingerwinkel aus einzelnen Korrekturen ableiten.
+- Nutzer-Waffendocks und bereits abgestimmte Daumen-/Handgelenkstellungen bei einer reinen Vier-Finger-Korrektur erhalten. Griff nur im beauftragten Umfang verschieben. Unterarmbefestigung eines Schilds ist nicht dasselbe wie ein Handgriff; Bogen-/Sehnen- und Abzugshand brauchen eigene Kontaktprüfung.
+- Fingerkuppen, Handinnenfläche, Daumen, Griff, Parierstange, Schild und Sehne in Nahaufnahmen aus mehreren Richtungen prüfen. Durchdringung, schwebende Finger, umgeschlagene Gelenke und falsche Griffseite auch während Übergängen suchen. Ein Bones-Abstandscheck belegt keine Mesh-Kollisionsfreiheit.
+- Automatisches Schließen nicht allein anhand eines Distanzminimums abnehmen. Die deformierende automatische Ritter-Griffschließung wurde verworfen; nicht erneut auf die abgestimmten Vorlagen anwenden. Bei neuen Griffen nur begrenzte, visuell kontrollierte Korrekturen aus einer sauberen Pose ableiten.
+- Sichtbare Editor-Bone-Modifikationen sind nicht automatisch gespeicherte Animationstracks. Key-/Layerzustand prüfen, speichern und den tatsächlich gebundenen Clip erneut auswerten. Beim Backen bearbeiteter Tracks additive Doppelanwendung vermeiden; unbetroffene Finger-/Daumenlayer, Kurven und Körpertracks erhalten.
+
+## Vorschau, Retargeting und Bewegung
+
+Freigegebene Posen und Nutzer-Docks sichern und gezielt weiterverwenden. Idle/Prepare/Ready/Fight sind projektspezifische Zustände, keine universelle Ereignisfolge. Bei Standkorrekturen nicht automatisch Arme in Lauf-, Sprung- oder Fallanimationen einfrieren. Benötigte Griffüberlagerung getrennt vom ganzen Arm führen; Stand-zu-Bewegung und Rückkehr mit sichtbarer Waffe prüfen.
+
+Bei Fußfehlern tatsächliche Fußpose und IK-Marker getrennt messen. Auch ein korrektes Mesh kann durch veraltete Marker/Postprocess verbogen werden. Handmarker in ihrer Hierarchie synchronisieren; Fußmarker gegen die tatsächlichen Füße prüfen. Nur nötige Marker ändern, wenn die zugrunde liegende Körperbewegung bereits stimmt.
+
+Root-Translation, Beckenhöhe, Kapselbewegung und Root-Motion-Verbrauch getrennt prüfen. Vorschau ohne Gameplay-AnimBP belegt keine korrekte Spielpose. In-place-Umbau nur für den konkret vereinbarten Clip durchführen; die ausdrücklich verlangte Originalbahn der Ausweichrolle nicht pauschal entfernen. Doppelte Vorwärtsbewegung und Bodenhöhenwechsel im regulären Spielablauf prüfen.
 
 ## Effekte und spätere Feinabstimmung
 

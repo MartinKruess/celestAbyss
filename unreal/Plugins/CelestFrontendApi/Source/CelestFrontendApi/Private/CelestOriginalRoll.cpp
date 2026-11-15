@@ -3,9 +3,12 @@
 #include "GameFramework/Character.h"
 #include "CelestArrowProjectile.h"
 uint8 CelestOriginalRoll::VariantForClass(const FString& Key) {
+ if(Key.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) ||
+    Key.Equals(TEXT("butcher"), ESearchCase::IgnoreCase)) return 3;
  return CelestArrow::IsCrossbowClass(Key)?2:CelestArrow::IsClass(Key)?1:0;
 }
 UAnimSequence* CelestOriginalRoll::Clip(uint8 Variant) {
+ if(Variant==3)return LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/WeaponRolls/A_Greatsword_Roll.A_Greatsword_Roll"));
  if(Variant==1)if(auto* A=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/WeaponRolls/A_Bow_Roll.A_Bow_Roll")))return A;
  if(Variant==2)if(auto* A=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/WeaponRolls/A_Crossbow_Roll.A_Crossbow_Roll")))return A;
  return LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Candidates/Mixamo20261029/A_Mixamo_Stand_To_Roll.A_Mixamo_Stand_To_Roll"));

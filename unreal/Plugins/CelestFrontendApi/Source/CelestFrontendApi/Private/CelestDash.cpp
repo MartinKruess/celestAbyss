@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/RootMotionSource.h"
 #include "Engine/World.h"
+#include "TimerManager.h"
 
 double ACelestPlayerState::EffectiveDashStaminaCost(double BaseFraction) const
 {
@@ -47,19 +48,30 @@ void ACelestCharacter::TickDash()
     if(CastingSkill==230)SetActorRotation(Breakthrough.Forward.Rotation());
     if(GetWorld()->GetTimeSeconds()>=DashUntil)
     {
-        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool FinishDance=CastingSkill==113;const bool FinishPassage=CastingSkill==230;CancelDash(false);
+        const bool Shadow=CastingSkill==90&&bShadowChargeAuthorized;const bool FinishDance=CastingSkill==113;const bool FinishPassage=CastingSkill==230;const bool FinishPackAttack=CastingSkill==249;CancelDash(false);
         if(FinishPassage)FinishBreakthrough();
-        if(FinishDance)AdvanceDanceLeg();
+        if(FinishDance)FinishDanceDash();
+        if(FinishPackAttack)CompleteSkillCast();
         if(Shadow){CastAction.AttackRank.RangeCentimeters=130;CompleteSkillCast();if(CastingSkill==90)CancelSkillCast();bShadowChargeAuthorized=false;ShadowChargeLifeId=0;}
     }
 }
 void ACelestCharacter::CancelDash(bool bCancelShadow)
 {
+    if (HasAuthority() && bDashActive && CastingSkill == 113)
+    {
+        const FVector From = GetActorLocation();
+        // An interruption can leave the capsule inside a creature. Roll back only
+        // if the original stand and the way back still pass the world checks.
+        if (!CreaturePassageLandingClear(From) && CreaturePassageLandingClear(Dance.DashStart) &&
+            MovementPathSafe(From, Dance.DashStart, true))
+            SetActorLocation(Dance.DashStart, false, nullptr, ETeleportType::TeleportPhysics);
+        MulticastBreakthroughPassage(false);
+    }
     if(bOriginalRoll){if(HasAuthority())MulticastBoundRoll(FVector::ZeroVector,0);else FinishOriginalRoll();}
     if(DashRootMotionId)GetCharacterMovement()->RemoveRootMotionSourceByID(DashRootMotionId);
     DashRootMotionId=0;bDashActive=false;DashUntil=0;GetCharacterMovement()->StopMovementImmediately();
     if(HasAuthority())MulticastDash(FVector::ZeroVector,0);
-    if(HasAuthority()&&bCancelShadow&&CastingSkill==230)CancelSkillCast();
+    if(HasAuthority()&&bCancelShadow&&(CastingSkill==230||CastingSkill==249))CancelSkillCast();
     if(HasAuthority()&&bCancelShadow&&CastingSkill==113)CancelSkillCast();
     if(HasAuthority()&&bCancelShadow&&CastingSkill==53)CancelSkillCast();
     if(HasAuthority()&&bCancelShadow&&CastingSkill==90){bShadowChargeAuthorized=false;ShadowChargeLifeId=0;CancelSkillCast();}
@@ -76,6 +88,23 @@ void ACelestCharacter::StartDashMotion(FVector Goal,double Duration)
 {
     auto Motion=MakeShared<FRootMotionSource_MoveToForce>();Motion->InstanceName=TEXT("CelestDash");Motion->Priority=500;Motion->AccumulateMode=ERootMotionAccumulateMode::Override;Motion->StartLocation=GetActorLocation();Motion->TargetLocation=Goal;Motion->Duration=float(Duration);Motion->bRestrictSpeedToExpected=true;Motion->FinishVelocityParams.Mode=ERootMotionFinishVelocityMode::SetVelocity;Motion->FinishVelocityParams.SetVelocity=FVector::ZeroVector;
     DashRootMotionId=GetCharacterMovement()->ApplyRootMotionSource(Motion);bDashActive=true;DashUntil=GetWorld()->GetTimeSeconds()+Duration;MulticastDash(Goal,float(Duration));
+}
+
+void ACelestCharacter::ServerCastDodgeRoll_Implementation(FVector Direction)
+{
+    if (!HasAuthority() || Direction.ContainsNaN() || Direction.SizeSquared() > 1.01 ||
+        GetWorldTimerManager().IsTimerActive(ArrowWaveTimer))
+        return;
+    const auto* State = GetPlayerState<ACelestPlayerState>();
+    if (!State)
+        return;
+    const auto* Roll = State->Skills.FindByPredicate([](const auto& Skill) { return Skill.Number == 14; });
+    if (!Roll || !Roll->bLearnedLevelKnown || Roll->LearnedLevel < 1)
+        return;
+
+    PendingDashDirection = Direction.GetSafeNormal2D();
+    StartDash(*Roll);
+    PendingDashDirection = FVector::ZeroVector;
 }
 
 void ACelestCharacter::ServerCastMovementSkill_Implementation(int32 Bar,int32 Index,FVector Direction)

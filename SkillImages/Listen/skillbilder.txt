@@ -1,6 +1,6 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-06T00:49:06.609421+00:00
+Prüfung: 2026-11-07T21:28:52.869917+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.

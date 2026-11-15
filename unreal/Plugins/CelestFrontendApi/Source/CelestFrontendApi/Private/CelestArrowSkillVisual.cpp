@@ -26,13 +26,26 @@ ACelestArrowSkillVisual::ACelestArrowSkillVisual()
 }
 void ACelestArrowSkillVisual::Prepare(uint8 Style)
 {
-    VisualStyle=FMath::Clamp<uint8>(Style,1,3);
+    VisualStyle=FMath::Clamp<uint8>(Style,1,CelestArrowStyle::Ancestor);
     if(bReady)return;bReady=true;
     CoreMaterial=Core->CreateDynamicMaterialInstance(0);HaloMaterial=Halo->CreateDynamicMaterialInstance(0);
     const bool Shock=VisualStyle==CelestArrowStyle::Shock;
     const bool Precise=VisualStyle==CelestArrowStyle::Precision;
     if(CoreMaterial){CoreMaterial->SetVectorParameterValue(TEXT("Tint"),(Shock?FLinearColor(.45f,.7f,2.5f):Precise?FLinearColor(2.3f,1.95f,1.25f):FLinearColor(2.4f,1.45f,.42f))*8.f);CoreMaterial->SetScalarParameterValue(TEXT("Opacity"),.9f);}
     if(HaloMaterial){HaloMaterial->SetVectorParameterValue(TEXT("Tint"),(Shock?FLinearColor(.025f,.12f,2.8f):Precise?FLinearColor(1.5f,.65f,.12f):FLinearColor(1.7f,.62f,.065f))*3.f);HaloMaterial->SetScalarParameterValue(TEXT("Opacity"),.16f);}
+    if (VisualStyle == CelestArrowStyle::Ancestor)
+    {
+        if (CoreMaterial)
+        {
+            CoreMaterial->SetVectorParameterValue(TEXT("Tint"), FLinearColor(.28f, 1.15f, 1.8f));
+            CoreMaterial->SetScalarParameterValue(TEXT("Opacity"), .65f);
+        }
+        if (HaloMaterial)
+        {
+            HaloMaterial->SetVectorParameterValue(TEXT("Tint"), FLinearColor(.08f, .42f, .85f));
+            HaloMaterial->SetScalarParameterValue(TEXT("Opacity"), .12f);
+        }
+    }
     TArray<FTransform> Empty;Empty.Init(FTransform(FQuat::Identity,FVector::ZeroVector,FVector::ZeroVector),Capacity);
     Core->AddInstances(Empty,false,false,false);Halo->AddInstances(Empty,false,false,false);
     Motes.Reserve(40);CoreTransforms.Reserve(Capacity);HaloTransforms.Reserve(Capacity);
@@ -115,6 +128,21 @@ void ACelestArrowSkillVisual::Flight(FVector Tip)
     const double T=Age;
     const double Available=bCharging?16.:FMath::Max(0.,FVector::DotProduct(Tip-ReleaseOrigin,ReleaseNormal)-2.);
     if(Available<.1)return;
+    if (VisualStyle == CelestArrowStyle::Ancestor)
+    {
+        const double Length = FMath::Min(58., Available);
+        for (int32 Segment = 0; Segment < 6; ++Segment)
+        {
+            const double Start = Length * Segment / 6.;
+            const double End = Length * (Segment + 1) / 6.;
+            const float Strength = 1.f - Segment / 6.f;
+            Beam(Tip - Forward * End, Tip - Forward * Start, .14 * Strength, Strength);
+        }
+        const float ReleaseFlash = FMath::Clamp(1.f - Age / .085f, 0.f, 1.f);
+        if (ReleaseFlash > 0.f)
+            Beam(Tip - Forward * FMath::Min(8., Available), Tip, .28, ReleaseFlash);
+        return;
+    }
     if(VisualStyle==CelestArrowStyle::Precision)
     {
         // A straight, needle-bright core and sparse parallel gold threads.
@@ -217,7 +245,7 @@ void ACelestArrowSkillVisual::AdvanceVisual(float Seconds)
             Forward=Bow->GetActorForwardVector();ReleaseNormal=Forward;ReleaseOrigin=Bow->ArrowRest->GetComponentLocation();Tip=ReleaseOrigin+Forward*(22.f*Bow->HeightCm/160.f);
         }
         if(!bPrevious){Previous=Tip;bPrevious=true;}
-        Flight(Tip);Emission+=Dt;
+        Flight(Tip);if(VisualStyle!=CelestArrowStyle::Ancestor)Emission+=Dt;
         const float Period=bCharging?.06f:.014f;
         const int32 Count=FMath::Min(8,FMath::FloorToInt(Emission/Period));Emission-=Count*Period;
         for(int32 I=0;I<Count;++I)

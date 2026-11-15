@@ -24,7 +24,7 @@ Die SP-Spalte zeigt die Kosten der ersten Skillstufe. Die vollständigen Kosten 
 | 8 | Dash | — | — | 21 | 10 | 10 |
 | 8 | Doppelsprung | — | — | 25 | 10 | 10 |
 | 9 | Erweiterung des Körpers | — | — | 45 | 10 | 12 |
-| 10 | Kreuzhieb | — | — | 248 | 10 | 10 |
+| 10 | Drehschlag | — | — | 248 | 10 | 10 |
 | 12 | Lebenstransfer | — | — | 250 | 20 | 5 |
 | 15 | Breitschwert-Training | — | — | 245 | 10 | 10 |
 | 17 | Blutender Schnitt | — | — | 251 | 6 | 20 |
@@ -53,7 +53,7 @@ Einteilung: `type` bezeichnet Skill, Passive, Selbstbuff oder Buff; `damageType`
 
 | Art | Anzahl | Skills |
 | --- | ---: | --- |
-| Angriffe | 5 | Sprungschlag, Wirbelnde Klinge, Kreuzhieb, Rudelangriff, Blutender Schnitt |
+| Angriffe | 5 | Sprungschlag, Wirbelnde Klinge, Drehschlag, Rudelangriff, Blutender Schnitt |
 | Eigenbuffs | 2 | Scharfer Instinkt, Macht der Wildnis |
 | Gruppen-/Begleiterbuffs | 3 | Verstärkung des Körpers, Erweckung der Leidenschaft, Macht des Begleiters |
 | Heilung | 2 | Erste Hilfe, Lebenstransfer |
@@ -136,7 +136,7 @@ Arbeitsübersicht der aktuellen Datenbankwerte. Bereits bestätigte Festlegungen
 | 21 | Dash | Bewegung | 10 | Dash / schnelle Bewegung<br>Reichweite 1 m | Gestufte Reichweite, Dauer, Cooldown und Kosten; vollständige Leveltabelle unten | mana: 0<br>stamina: 50 % / 45 % / 40 % / 40 % / 40 % / 40 % / 40 % / 40 % / 40 % / 20 % | 6 bis 5 bis 4 bis 4 bis 4 bis 3 bis 3 bis 3 bis 3 bis 3 | 1 bis 1 bis 1 bis 0,75 bis 0,75 bis 0,75 bis 0,75 bis 0,5 bis 0,5 bis 0,5 | Offen | Kosten und Cast Time; Levelskalierung |
 | 25 | Doppelsprung | Bewegung | 10 | Zusätzlicher Sprung<br>Sprunghöhe 1,5 m (vorläufig) | Höhe 1,5 bis 2 m; Kosten, Cooldown und Dauer linear über neun Steigerungen (vorläufig) | mana: 0<br>stamina: 60 % bis 25 % | 8 bis 4 | 2,5 bis 2 | Offen | Kosten und Cast Time; Levelskalierung |
 | 45 | Erweiterung des Körpers | Permanenter passiver Bonus mit zehn Stufen. Stärke, Vitalität und Willenskraft erhalten jeweils folgende Boni auf Stufe 1 bis 10: 1 / 1,5 / 2 / 2,5 / 3 / 3,5 / 4 / 4,5 / 5 / 10. Alle bisherigen Attributboni sind auf jeder Stufe halbiert. Keine Aktivierungskosten, Castzeit oder Cooldown. | Aktueller Datenbankstand |
-| 248 | Kreuzhieb | Angriff | 10 | P-Angriff +135<br>2 Treffer; Grundwert gilt für gesamte Anwendung | Hieb 1: 27 +56 bis 531; Hieb 2: 108 +56 bis 612. Je Hieb zusätzlich aktueller P-Angriff | mana: 34 bis 286 | 43 bis 34 | Kein anhaltender Effekt | 0.1 | Trefferzeitpunkte; Animation vorläufig |
+| 248 | Drehschlag | Angriff | 10 | P-Angriff +135<br>2 Treffer; Grundwert gilt für gesamte Anwendung | Hieb 1: 27 +56 bis 531; Hieb 2: 108 +56 bis 612. Je Hieb zusätzlich aktueller P-Angriff | mana: 34 bis 286 | 43 bis 34 | Kein anhaltender Effekt | 0.1 | Trefferzeitpunkte; Animation vorläufig |
 | 250 | Lebenstransfer | Bewegung/Kreaturen | 20 | Vier unterbrechbare Heilimpulse für einen eigenen Begleiter; 0,8 s Cast; Kosten nur je erfolgtem Impuls | 20 Stufen: Heilung je Impuls 40 bis 400, +40 alle zwei Stufen; maximal 1600 Heilung für 1200 HP und 160 Mana. Abstand 0,5 s, ab Stufe 10 0,4 s, auf Stufe 20 0,3 s | Offen | 60 bis 22 | 2 bis 1,2 s Heilphase | 0.8 | Kosten und Cast Time; Levelskalierung; Wirkung gespeichert; Pet-Zielreichweite noch festzulegen |
 | 245 | Breitschwert-Training | Passiv | 10 | Stärke +3 | Stärke: +1 je weiterer Stufe; maximal +12 | Keine aktive Nutzung | Entfällt | Permanent | Entfällt | Lernvoraussetzungen prüfen |
 | 251 | Blutender Schnitt | Angriff | 6 | Horizontaler Hieb: 117 P-Grundschaden + aktueller P-Angriff; Blutgeruch 12 s, kein Blutungs-/DoT-Schaden | +57 Grundschaden bis 402; Gruppenbegleiter gegen markiertes Ziel +0,5 Prozentpunkte je Stufe bis 3 %; keine Stapelung | mana: 29 bis 99 | 48 bis 47 bis 46 bis 44 bis 43 bis 42 | Kein anhaltender Effekt | 0.1 | Lernvoraussetzungen prüfen |
@@ -860,7 +860,9 @@ Noch zu klären:
 - Nur fehlende Skalierung von Kosten, Schaden oder weiteren Werten ergänzen; vorhandene Kurven beibehalten
 - Lernlevel, Voraussetzungen und Skillpunktkosten im Klassenbaum prüfen
 
-### 248: Kreuzhieb
+### 248: Drehschlag
+
+Für die VFX-Vorschau zeichnet jeder der beiden Hiebe eine kurze gerade Diagonale. Die erste bleibt bis zum zweiten Hieb sichtbar, sodass beide kurz ein X bilden.
 
 | Gespeichertes Feld | Wert |
 | --- | --- |
@@ -886,8 +888,8 @@ Noch zu klären:
 | maxUpgradeLv | 10 |
 | skillpoints | 1 |
 | nr | 248 |
-| skillName_de | Kreuzhieb |
-| skillName_eng | Cross Strike |
+| skillName_de | Drehschlag |
+| skillName_eng | Spinning Strike |
 | category | active |
 | dmgType (Altformat) | physical |
 | maxSkillLv | 10 |
@@ -900,7 +902,7 @@ Noch zu klären:
 | statScaling.patk.base | 135 |
 | statScaling.patk.perLevel | 112 |
 | mana | 34 |
-| description_de | Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen. |
+| description_de | Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen. |
 | description_eng | Two consecutive physical hits: first base 27 +56 per additional level to 531, second 108 +56 to 612. Each adds current physical attack. Total mana 34 +28 to 286. Cast 0.1 seconds, subsequent animation approximately 1.2 seconds. Cooldown 43 -1 per additional level to 34 seconds; precise hit times pending. |
 | attackExecution.hitCount | 2 |
 | attackExecution.damageValueScope | perApplication |
@@ -1367,6 +1369,8 @@ Noch zu klären:
 - Lernlevel, Voraussetzungen und Skillpunktkosten im Klassenbaum prüfen
 
 ### 106: Sprungschlag
+
+Für die VFX-Vorschau ist der rötliche Klingennebel aus Zorn des Henkers für den Abwärtshieb bis zur Landung vorgesehen.
 
 | Gespeichertes Feld | Wert |
 | --- | --- |
@@ -2280,6 +2284,8 @@ Noch zu klären:
 
 ### 126: Wirbelnde Klinge
 
+Für die VFX-Vorschau ist eine orange Variante des Klingennebels entlang der Schwertschwünge vorgesehen.
+
 | Gespeichertes Feld | Wert |
 | --- | --- |
 | skillPointCosts.firstLevel | 10 |
@@ -2551,7 +2557,7 @@ Kleine Regeneration und Erweiterung der Kraft aus dem alten Klassenboard bleiben
 | --- | ---: | --- | --- |
 | Wilde Bindung | 1 | Permanente Passive mit einer einzigen Skillstufe. Bei 100 % Vertrauen erhält das jeweilige Pet zusätzlich 20 % der aktuellen physischen Angriffskraft sowie jeweils 10 % der aktuellen physischen und magischen Verteidigung des Abenteurers. Der Abenteurer behält alle Werte. Die einzige Stufe übernimmt die bisherigen Maximalwerte von Stufe 3 und kostet einen Skillpunkt. Die Verwendung des Angriffsbonus durch magische Pets bleibt offen; keine automatische Umwandlung festgelegt. | Angriffszuordnung bei magischen Pets |
 | Beharrlichkeit | 5 | Nach einem erlittenen kritischen Treffer: 25 % Chance auf 15 Sekunden Beharrlichkeit, sofern der interne Cooldown bereit ist. Je Skillstufe +10 P-Abwehr, +10 M-Abwehr und +5 Agilität; maximal +50/+50/+25. Sofortheilung 50 HP auf Stufe 1, +3 je weiterer Stufe bis 62. Interner Cooldown 48 Sekunden, je weiterer Stufe -1 bis 44. Kein permanenter Attributbonus. | Bestätigte Grundwirkung vollständig gespeichert |
-| Kreuzhieb | 10 | Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen. | Genaue Trefferzeitpunkte |
+| Drehschlag | 10 | Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen. | Genaue Trefferzeitpunkte |
 | Rudelangriff | 20 | Rudelangriff, 20 Stufen. Der Abenteurer springt zurück, gibt bis zu zwei verfügbaren Begleitern Zeit zur Positionierung und stürmt zum gemeinsamen Angriff vor. Der Rücksprung ist Animation und darf parallel zur Castzeit von 0,4 Sekunden laufen; keine zusätzliche festgelegte Animationssperre. Grundschaden 273 +154 je weiterer Stufe bis 3199, dazu einmal eigener aktueller P-Angriff und einmal die Angriffskraft jedes teilnehmenden Pets. Auch allein oder mit einem Pet nutzbar, eine gemeinsame Schadensanzeige. Cooldown 70 Sekunden, -1 je weiterer Stufe bis 51, beginnend nach Castende. Mana 25 % des Skill-Grundschadens, je Stufe auf ganze Mana gerundet: 68 bis 800; Spieler-/Pet-Angriff nicht Teil der Kostenbasis. Reichweite, genaue Animation/Trefferzeitpunkte und Verrechnung magischer Pet-Angriffe noch offen. | Reichweite, genaue Animation/Trefferzeiten und magische Pet-Beiträge |
 | Lebenstransfer | 20 | Lebenstransfer: 20 Stufen, 0,8 Sekunden Castzeit. Vier unterbrechbare Heilimpulse für einen ausgewählten eigenen Begleiter. Abstand 0,5 Sekunden auf Stufe 1–9, 0,4 auf Stufe 10–19, 0,3 auf Stufe 20; erster Impuls nach einem vollständigen Intervall. Übertragung damit 2 / 1,6 / 1,2 Sekunden. Heilung je Impuls steigt in ganzen Stufenpaaren: 40 HP auf Stufe 1–2, danach alle zwei Stufen +40 bis 400 auf Stufe 19–20. Pro tatsächlich ausgeführtem Impuls werden 75 % der Heilung als eigene HP und 10 % als Mana bezahlt. Maximal viermal 300 HP und 40 Mana für viermal 400 Heilung: 1200 eigene HP +160 Mana → 1600 Pet-Heilung. Keine Kosten vor einem Impuls; Abbruch durch Bewegung/Dash stoppt alle restlichen Impulse. Darf den Anwender nicht töten. Cooldown beginnt mit dem ersten Heilimpuls: 60 Sekunden, -2 je weiterer Stufe bis 22. Abbruch vor dem ersten Impuls kostet weder Ressourcen noch Cooldown. Die Heilphase ersetzt die bisher feste Zwei-Sekunden-Animation entsprechend der Skillstufe. | Pet-Zielreichweite |
 | Blutender Schnitt | 6 | Horizontaler physischer Schwerthieb: 117 Grundschaden, +57 je weiterer Stufe bis 402 auf Stufe 6, dazu einmal aktueller P-Angriff. Markiert das getroffene Ziel zwölf Sekunden mit Blutgeruch. Alle Begleiter der eigenen Gruppe einschließlich temporärer Beschwörungen verursachen gegen dieses Ziel 0,5 Prozentpunkte mehr Schaden je Skillstufe, maximal 3 %. Kein Blutungs- oder sonstiger periodischer Schaden. Mehrere Blutgeruch-Markierungen stapeln nicht; erneute Anwendung erneuert die Dauer. Mana 29 +14 bis 99 je Anwendung. Cast 0,1 Sekunden; Animation im vorläufigen Modell 0. Cooldown je Stufe 48/47/46/44/43/42 Sekunden. | Bestätigte Grundwirkung vollständig gespeichert |
@@ -2591,8 +2597,16 @@ Aktuell vollständig gespeichert: **8083 SP** für alle 32 Skills einschließlic
 | 245 | Breitschwert-Training | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
 | 246 | Wilde Bindung | 400 | 400 |
 | 247 | Beharrlichkeit | 30 / 45 / 60 / 75 / 90 | 300 |
-| 248 | Kreuzhieb | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
+| 248 | Drehschlag | 10 / 14 / 19 / 23 / 28 / 32 / 37 / 41 / 46 / 50 | 300 |
 | 249 | Rudelangriff | 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 17 / 18 / 19 / 20 / 21 / 22 / 23 / 24 / 25 | 300 |
 | 250 | Lebenstransfer | 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 16 / 17 / 18 / 19 / 20 / 21 / 22 / 23 / 24 / 25 | 300 |
 | 251 | Blutender Schnitt | 20 / 32 / 44 / 56 / 68 / 80 | 300 |
 <!-- full-skill-point-costs:end -->
+
+### Animationszuordnung des Abenteurers
+
+- #106 Sprungschlag: `A_Adventurer_106_Game` aus Charge Attack A, bis Quellframe 120. Die Klingenkorrektur beim Ausholen und die Rueckblendung werden in der Spielpraesentation ausgewertet.
+- #248 Drehschlag: bisheriger Sprungclip `A_Great_Sword_Jump_Attack`. Die beiden bestehenden serverseitigen Kontakte und Kampfwerte bleiben erhalten.
+- #251 Blutender Schnitt: `A_Adventurer_251_Game` aus Attack B01.
+- #126 Wirbelnde Klinge: bestehender `A_Great_Sword_High_Spin_Attack`.
+- #249 Rudelangriff: bestehender `A_Great_Sword_Slide_Attack`. Ein Ersatzclip ist offen.

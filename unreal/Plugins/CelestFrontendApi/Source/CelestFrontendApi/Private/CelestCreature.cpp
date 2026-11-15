@@ -23,6 +23,9 @@ ACelestCreature::ACelestCreature()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if(Cube.Succeeded())Mesh->SetStaticMesh(Cube.Object);
     Mesh->SetCollisionProfileName(TEXT("BlockAll"));Mesh->SetMobility(EComponentMobility::Movable);
+    // A blocking creature stops ground travel instead of becoming a step or a walkable floor.
+    Mesh->CanCharacterStepUpOn = ECB_No;
+    Mesh->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable, 0.f));
     CreatureLabel=CreateDefaultSubobject<UTextRenderComponent>(TEXT("CreatureLabel"));CreatureLabel->SetupAttachment(Mesh);
     CreatureLabel->SetRelativeLocation({0,0,110});CreatureLabel->SetWorldSize(18);CreatureLabel->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
 }
@@ -53,7 +56,11 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     if(Prepared.SkillNumber==186&&!bDamageImmune&&!Outcome.bMissed&&(Resolved>0||Outcome.bBlocked))
         if(auto* Arrow=Cast<ACelestArrowProjectile>(Causer);Arrow&&Arrow->SourceSkillNumber==186)
             if(auto* C=Cast<ACelestCharacter>(Arrow->GetInstigator()))C->ConfirmSoulHit(this,Arrow->SoulSession,false,Arrow->GetActorLocation());
-    if(Resolved<=0)return 0;
+    if(Resolved<=0)
+    {
+        ReportMiss(Outcome,Prepared.SkillNumber,EventInstigator);
+        return 0;
+    }
     const double Applied = FMath::Min(Health,Resolved);
     Health -= Applied;
     if(Health>0)AddThreat(EventInstigator,Applied);
@@ -163,6 +170,17 @@ FVector ACelestCreature::GetDamageNumberAnchor() const
     if(bOverrideDamageAnchor)return GetActorTransform().TransformPosition(DamageAnchorOffset);
     const auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent());
     return Mesh?FVector(Mesh->Bounds.Origin.X,Mesh->Bounds.Origin.Y,Mesh->Bounds.Origin.Z+Mesh->Bounds.BoxExtent.Z+25):GetActorLocation()+FVector(0,0,100);
+}
+void ACelestCreature::ReportMiss(const CelestCombat::FHitOutcome& Outcome,int32 SkillNumber,AController* EventInstigator)
+{
+    if(!HasAuthority()||!Outcome.bMissed)return;
+    if(auto* AttackerPC=Cast<ACelestPlayerController>(EventInstigator))
+    {
+        const auto Feedback=Outcome.bDodged?ECelestDamageFeedback::Dodged:ECelestDamageFeedback::Missed;
+        AttackerPC->ClientDamageNumber(this,GetDamageNumberAnchor(),0,false,false,false,false,Feedback);
+        UE_LOG(LogTemp,Display,TEXT("[CelestCombat] skill=%d target=%d actor=%s outcome=%s"),
+               SkillNumber,TargetNumber,*GetName(),Outcome.bDodged?TEXT("dodged"):TEXT("missed"));
+    }
 }
 void ACelestCreature::ReportDamageNumber(double Applied,const FDamageEvent& Event,AController* EventInstigator,bool bCritical)
 {

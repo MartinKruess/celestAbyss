@@ -1,0 +1,53 @@
+{
+  "asset": "/Game/Combat/Animations/Adventurer/Drafts/A_Adventurer_WhirlingBlade_Assembly_Draft",
+  "skillNumber": 126,
+  "fps": 60,
+  "frames": 660,
+  "seconds": 11.0,
+  "segments": [
+    {
+      "source": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Combo_Attack_Ver_1.A_Standing_Melee_Combo_Attack_Ver_1",
+      "startFrame": 0,
+      "endFrame": 280,
+      "startSeconds": 0.0,
+      "endSeconds": 4.666666666666667,
+      "sourceFrames": 280
+    },
+    {
+      "source": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Attack_Backhand.A_Standing_Melee_Attack_Backhand",
+      "startFrame": 280,
+      "endFrame": 470,
+      "startSeconds": 4.666666666666667,
+      "endSeconds": 7.833333333333333,
+      "sourceFrames": 190
+    },
+    {
+      "source": "/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Attack_360_High.A_Standing_Melee_Attack_360_High",
+      "startFrame": 470,
+      "endFrame": 660,
+      "startSeconds": 7.833333333333333,
+      "endSeconds": 11.0,
+      "sourceFrames": 190
+    }
+  ],
+  "sourceHashes": {
+    "D:\\Projects\\celestAbyss\\tmp\\DownloadedAnimationReview\\Content\\Combat\\Animations\\Adventurer\\Candidates\\A_Standing_Melee_Combo_Attack_Ver_1.uasset": "24ddb930b3384f5d2a46f99c78fc162d658877fe7c621bdab9a61618574b8dc8",
+    "D:\\Projects\\celestAbyss\\tmp\\DownloadedAnimationReview\\Content\\Combat\\Animations\\Adventurer\\Candidates\\A_Standing_Melee_Attack_Backhand.uasset": "f491b4b84e4ceaf182e792c606982f39a03440129c0ab51f2df2ab8281a4283c",
+    "D:\\Projects\\celestAbyss\\tmp\\DownloadedAnimationReview\\Content\\Combat\\Animations\\Adventurer\\Candidates\\A_Standing_Melee_Attack_360_High.uasset": "e94425c705df1a09b600c9423737dfc5b40b6879ef20926950e47f453c1ddb06"
+  },
+  "savedTranslationErrorCm": 1.2789769243681803e-13,
+  "savedRotationDotError": 5.7841323397589406e-08,
+  "checkedFrames": [
+    0,
+    140,
+    279,
+    280,
+    375,
+    469,
+    470,
+    565,
+    659,
+    660
+  ],
+  "status": "full clips in sequence; no trimming, blending, hand correction or gameplay binding"
+}

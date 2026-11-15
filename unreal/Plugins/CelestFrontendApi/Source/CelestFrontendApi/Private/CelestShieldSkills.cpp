@@ -383,11 +383,6 @@ void ACelestCharacter::MulticastShieldSkill_Implementation(FVector Aim, uint8 Ph
         Path = FString::Printf(TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/%s.%s"), Breaker, Breaker);
     }
     if (auto *Clip = LoadObject<UAnimSequence>(nullptr, *Path))
-        if (auto *Instance = GetMesh()->GetAnimInstance())
-        {
-            if (AttackMontage)
-                Instance->Montage_Stop(.04f, AttackMontage);
-            AttackMontage = Instance->PlaySlotAnimationAsDynamicMontage(
-                Clip, TEXT("DefaultSlot"), .04f, .06f, FMath::Clamp(PlayRate, .01f, 10.f), Phase == 2 ? 100 : 1);
-        }
+        AttackMontage = PlayCombatMontage(
+            Clip, .04f, .06f, FMath::Clamp(PlayRate, .01f, 10.f), Phase == 2 ? 100 : 1);
 }

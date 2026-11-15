@@ -55,7 +55,10 @@ bool FCelestSkillPrerequisiteTest::RunTest(const FString&)
     {
         FString Json;FJsonSerializer::Serialize(Value->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
         FCelestAdmission Admission;if(!CelestPlayProtocol::ParseAdmission(Json,Admission)){AddError(TEXT("Full current class admission rejected"));continue;}
-        TestEqual(TEXT("All class skills parse"),Admission.Skills.Num(),32);
+        TestEqual(TEXT("All class skills parse"), Admission.Skills.Num(), 32);
+        if (Admission.Character.ClassKey == TEXT("butcher"))
+            TestTrue(TEXT("Butcher catalogue includes the newly available dodge roll"),
+                Admission.Skills.ContainsByPredicate([](const auto& Skill) { return Skill.Number == 14; }));
         for(const auto& Skill:Admission.Skills)
         {
             TestTrue(TEXT("New prerequisite policy reaches native transport"),Skill.bFractionalPrerequisites);

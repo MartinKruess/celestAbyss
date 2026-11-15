@@ -1,0 +1,12 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Adventurer\\BeforeFootIK-1794092099880395800",
+  "clips": [
+    {
+      "name": "A_Great_Sword_Slide_Attack",
+      "frames": 128,
+      "previousFootMarkerErrorCm": 3.910516829047748e-06,
+      "footMarkerErrorCm": 4.162461198943537e-06,
+      "rootTravelCm": 0.0
+    }
+  ]
+}

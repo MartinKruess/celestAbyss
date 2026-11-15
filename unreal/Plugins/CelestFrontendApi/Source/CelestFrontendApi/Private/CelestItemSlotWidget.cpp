@@ -57,12 +57,34 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
     if(bDragPreview||!CooldownShade||!SkillIcon)return;
     const auto* Skill=State.IsValid()?State->Skills.FindByPredicate([this](const auto& S){return S.Number==SkillNumber;}):nullptr;
     const double Now=GetWorld()&&GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()?GetWorld()->GetTimeSeconds():0.;
-    const double Remaining=Skill?State->SkillCooldownRemaining(SkillNumber,Now):0.;
+    double Remaining=Skill?State->SkillCooldownRemaining(SkillNumber,Now):0.;
     const auto* Cooldown=Skill?State->SkillCooldowns.FindByPredicate([this](const auto& C){return C.Number==SkillNumber;}):nullptr;
     const auto* Rank=Skill&&Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->ProjectileRanks[Skill->LearnedLevel-1]:nullptr;
     const auto* BuffRank=Skill&&Skill->MovementBuffRanks.IsValidIndex(Skill->LearnedLevel-1)?&Skill->MovementBuffRanks[Skill->LearnedLevel-1]:nullptr;
     const double RequiredMana=State.IsValid()?State->EffectiveSkillMana(Rank?Rank->Mana:BuffRank?BuffRank->Mana:0.,SkillNumber):0.;
     const bool bManaMissing=(Rank||BuffRank)&&(!State->Mana.bReady||State->Mana.Current<RequiredMana);
+    double Duration = Cooldown ? Cooldown->Duration : 0.;
+    if (!Skill && State.IsValid() && !InstanceId.IsEmpty())
+    {
+        const auto& Bag = State->Progress.Inventory;
+        const auto& Items = Bar == -2 ? Bag.StorageEntries : Bag.Entries;
+        const auto* Item = Items.FindByPredicate([this](const auto& Entry) { return Entry.InstanceId == InstanceId; });
+        const auto* Definition = Item ? Bag.Definition(Item->DefinitionId) : nullptr;
+        if (Definition)
+        {
+            const auto* ItemCooldown = Bag.Cooldowns.FindByPredicate([Definition](const auto& Entry)
+            {
+                return Entry.DefinitionId == Definition->Key;
+            });
+            if (ItemCooldown)
+            {
+                const FDateTime UtcNow = FDateTime::UtcNow();
+                const double NowUtc = UtcNow.ToUnixTimestamp() + UtcNow.GetMillisecond() / 1000.;
+                Remaining = FMath::Max(0., ItemCooldown->UntilUtc - NowUtc);
+                Duration = FMath::CeilToDouble(Definition->CooldownSeconds);
+            }
+        }
+    }
     SkillIcon->SetRenderOpacity((Remaining>0||bManaMissing)? .35f:1.f);
     CooldownShade->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     CooldownProgress->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
@@ -70,7 +92,7 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
     {
         const FText Text=FText::FromString(Remaining<1?FString::Printf(TEXT("%.1f"),Remaining):FString::FromInt(FMath::CeilToInt(Remaining)));
         if(!CooldownLabel->GetText().EqualTo(Text))CooldownLabel->SetText(Text);
-        CooldownProgress->SetPercent(Cooldown&&Cooldown->Duration>0?float(Remaining/Cooldown->Duration):0.f);
+        CooldownProgress->SetPercent(Duration>0?float(FMath::Clamp(Remaining/Duration,0.,1.)):0.f);
     }
 }
 void UCelestItemSlotWidget::Refresh()

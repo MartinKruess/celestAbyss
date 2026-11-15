@@ -1,4 +1,5 @@
 #include "CelestBatchArea.h"
+#include "CelestButcherPresentation.h"
 #include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
@@ -47,6 +48,7 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
 {
     FCelestAreaPlan Out;
     Out.Radius = N(Json, TEXT("radius"));
+    Out.MagicalBaseDamage = Number == CelestButcher::ShockwaveSkill ? N(Json, TEXT("magicalBaseDamage")) : 0.;
     Out.InnerRadius = N(Json, TEXT("innerRadius"));
     Out.Length = N(Json, TEXT("length"));
     Out.Width = N(Json, TEXT("width"));
@@ -170,6 +172,14 @@ bool CelestBatchArea::Validate(const TSharedPtr<FJsonObject> &P, int32 Number)
     if (S(P, TEXT("center")) != TEXT("caster") && S(P, TEXT("center")) != TEXT("selectedTarget") &&
         S(P, TEXT("center")) != TEXT("skillCenter"))
         return false;
+    if (P->HasField(TEXT("magicalBaseDamage")))
+    {
+        double Magic;
+        if (Number != CelestButcher::ShockwaveSkill ||
+            !P->TryGetNumberField(TEXT("magicalBaseDamage"), Magic) || !FMath::IsFinite(Magic) ||
+            Magic < 0. || Magic > 1e9)
+            return false;
+    }
     const TArray<TSharedPtr<FJsonValue>> *Phases;
     if (!P->TryGetArrayField(TEXT("phases"), Phases) || Phases->IsEmpty() || Phases->Num() > 64)
         return false;
@@ -372,13 +382,18 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     CastAction.AttackRank = Rank;
     CastAction.Target = Target;
     bWantsToRun = false;
-    BeginSkillAction(Rank.CastSeconds);
+    const bool bButcherShockwave = Skill.Number == CelestButcher::ShockwaveSkill &&
+        CelestButcher::IsClass(State->Character.ClassKey);
+    const double CastSeconds = bButcherShockwave ? CelestButcher::ShockwaveReleaseSeconds : Rank.CastSeconds;
+    BeginSkillAction(CastSeconds);
     if (Target)
         MulticastArrowFacing(Target->GetActorLocation());
-    if (Rank.CastSeconds <= 0)
+    if (bButcherShockwave)
+        MulticastButcherShockwaveStart(Skill.Number, float(CastSeconds));
+    if (CastSeconds <= 0)
         CompleteBatchArea();
     else
-        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteBatchArea, Rank.CastSeconds,
+        GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteBatchArea, CastSeconds,
                                         false);
 }
 void ACelestCharacter::CompleteBatchArea()
@@ -437,6 +452,8 @@ void ACelestCharacter::CompleteBatchArea()
         Area->Destroy();
         return;
     }
+    if (Num == CelestButcher::ShockwaveSkill && CelestButcher::IsClass(State->Character.ClassKey))
+        MulticastButcherShockwaveRelease();
     State->TriggerOwnAttackPassives();
 }
 void ACelestBatchArea::Tick(float Delta)
@@ -596,6 +613,14 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     double Multiplier;
     if (!CelestSkillDamage::Channel(State, Number, Base, Attack, Physical, Raw, Multiplier, Phase.Multiplier))
         return;
+    if (Number == CelestButcher::ShockwaveSkill && Execution.MagicalBaseDamage > 0.)
+    {
+        CelestCombat::FDamageParts Magic;
+        if (!CelestSkillDamage::Channel(State, Number, Execution.MagicalBaseDamage,
+                State->CombatStat(TEXT("magicalAttack")), false, Magic, Multiplier, Phase.Multiplier))
+            return;
+        Raw.Magical = Magic.Magical;
+    }
     if (Execution.bSnapshotFirstPulse)
     {
         if (PhaseIndex == 1)

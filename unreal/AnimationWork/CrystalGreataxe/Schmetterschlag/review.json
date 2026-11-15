@@ -1,0 +1,94 @@
+{
+  "skill": 96,
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/A_Schmetterschlag_Draft.A_Schmetterschlag_Draft",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/L_Schmetterschlag",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Schmetterschlag/LS_Schmetterschlag",
+  "fps": 60,
+  "frames": 90,
+  "lastPreservedFrame": 38,
+  "impactFrame": 49,
+  "contactCm": [
+    -49.850000001115006,
+    80.45808069539981,
+    -1.5
+  ],
+  "bladePenetrationCm": 1.5,
+  "maxGripErrorCm": 5.367420261044532e-14,
+  "maxFootDriftCm": 4.3944641265813476e-14,
+  "fissures": 3,
+  "fissureEndpointAnglesDegrees": [
+    -25,
+    0,
+    25
+  ],
+  "endpointRangeCm": 400,
+  "fissuresFullyExtendedFrame": 66,
+  "strikeAdvanceCm": 10.0,
+  "rightGripSlideCm": 8.0,
+  "impactArmExtension": {
+    "r": 0.8980340675001894,
+    "l": 0.9158169741170548
+  },
+  "impactShaftToHeadBoneCm": 40.897697331551605,
+  "impactShaftToShoulderBoneCm": 29.888028461123433,
+  "downstrokeArmExtension": {
+    "38": {
+      "r": 0.7384326091000403,
+      "l": 0.4570526379850105
+    },
+    "39": {
+      "r": 0.735859661726427,
+      "l": 0.46492119718830693
+    },
+    "40": {
+      "r": 0.7468365842873574,
+      "l": 0.4907598350508915
+    },
+    "41": {
+      "r": 0.7671128028411253,
+      "l": 0.5270095473928271
+    },
+    "42": {
+      "r": 0.7922825778413131,
+      "l": 0.5690715901239919
+    },
+    "43": {
+      "r": 0.8161447309459189,
+      "l": 0.6141198981801411
+    },
+    "44": {
+      "r": 0.8335210163189231,
+      "l": 0.6610568342077985
+    },
+    "45": {
+      "r": 0.8444800381140033,
+      "l": 0.7099291541073391
+    },
+    "46": {
+      "r": 0.8516797342776817,
+      "l": 0.760498652264628
+    },
+    "47": {
+      "r": 0.8596572636655812,
+      "l": 0.812117017039178
+    },
+    "48": {
+      "r": 0.8736387322555231,
+      "l": 0.8640156622394578
+    },
+    "49": {
+      "r": 0.8980340675001898,
+      "l": 0.9158169741170551
+    }
+  },
+  "sharedDeepWindup": {
+    "frames": [
+      18,
+      37
+    ],
+    "peakHoldThroughFrame": 30,
+    "axeRotationDegrees": 35.0,
+    "axeLiftCm": 5.0,
+    "maxGripErrorCm": 4.0606852957822525e-14
+  }
+}

@@ -1,4 +1,6 @@
 #include "CelestBreathing.h"
+#include "CelestButcherPresentation.h"
+#include "CelestRoguePresentation.h"
 #include "CelestBreathingPose.h"
 #include "Animation/AnimInstanceProxy.h"
 #include "Animation/AnimMontage.h"
@@ -103,10 +105,14 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     uint8 CrossbowState=0,PreviousCrossbowState=0;
     double CrossbowPoseStart=0;
     bool Moving=false,WeaponStowed=false;
-    bool Knight=false,KnightMontage=false;
-    uint8 KnightState=0;
+    bool MeleeStance=false,WeaponMontage=false,Adventurer=false,Butcher=false,Rogue=false;
+    uint8 MeleeState=0;
     TStrongObjectPtr<UAnimSequence> KnightPoses[4];
-    TArray<FTransform> KnightPrevious;
+    TStrongObjectPtr<UAnimSequence> AdventurerPoses[4];
+    TStrongObjectPtr<UAnimSequence> ButcherPoses[4];
+    TStrongObjectPtr<UAnimSequence> RoguePoses[4];
+    bool RoguePosesLoaded=false;
+    TArray<FTransform> MeleePrevious;
 
     virtual void PreUpdate(UAnimInstance* Instance,float DeltaSeconds) override
     {
@@ -115,33 +121,54 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
         Clock+=FMath::Max(0.f,DeltaSeconds);
         BowDelta=FMath::Max(0.f,DeltaSeconds);BowState=0;CrossbowState=0;
         Moving=false;WeaponStowed=false;
-        Knight=false;KnightMontage=false;
+        MeleeStance=false;WeaponMontage=false;Adventurer=false;Butcher=false;Rogue=false;
         float Remaining=1, Effort=0;
         // Snapshot UObject/montage data on the game thread. Evaluation uses only values.
         if(const auto* Component=Instance->GetSkelMeshComponent())
         {
-            if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))BowState=C->BowPresentation;
             if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))
-                if(const auto* S=C->GetPlayerState<ACelestPlayerState>();S&&S->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase))
+            {
+                if(const auto* S=C->GetPlayerState<ACelestPlayerState>())
                 {
-                    Knight=true;KnightState=FMath::Min<uint8>(C->BowPresentation,3);BowState=0;
-                    if(!KnightPoses[0].IsValid())
+                    const FString& ClassKey=S->Character.ClassKey;
+                    Adventurer=ClassKey.Equals(TEXT("adventurer"),ESearchCase::IgnoreCase);
+                    const bool Knight=ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase);
+                    Butcher=CelestButcher::IsClass(ClassKey);
+                    Rogue=CelestRogue::IsClass(ClassKey);
+                    MeleeStance=Knight||Adventurer||Butcher||Rogue;
+                    if(MeleeStance)
                     {
-                        const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Prepare_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview")};
-                        for(int32 I=0;I<4;++I)KnightPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
+                        MeleeState=FMath::Min<uint8>(C->BowPresentation,3);
+                        auto& Poses=Rogue?RoguePoses:Butcher?ButcherPoses:Adventurer?AdventurerPoses:KnightPoses;
+                        if(Rogue ? !RoguePosesLoaded : !Poses[0].IsValid())
+                        {
+                            const TCHAR* KnightPaths[]={TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Prepare_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview")};
+                            const TCHAR* AdventurerPaths[]={TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Field_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Field_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Prepare_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Fight_SwordPose")};
+                            const auto* Paths=Adventurer?AdventurerPaths:KnightPaths;
+                            for(int32 I=0;I<4;++I)
+                            {
+                                const TCHAR* Path = Rogue ? CelestRogue::Stances[I].Clip :
+                                    Butcher ? CelestButcher::Stances[I].Clip : Paths[I];
+                                Poses[I].Reset(LoadObject<UAnimSequence>(nullptr,Path,nullptr,LOAD_NoWarn));
+                            }
+                            if (Rogue) RoguePosesLoaded = true;
+                        }
                     }
-                }
-            if(const auto* C=Cast<ACelestCharacter>(Component->GetOwner()))
-                if(const auto* S=C->GetPlayerState<ACelestPlayerState>();S&&CelestArrow::IsCrossbowClass(S->Character.ClassKey))
-                {
-                    const bool CrossbowMoving=C->GetVelocity().SizeSquared2D()>25;
-                    CrossbowState=BowState==0?1:BowState>=3?4:BowState==2&&CrossbowMoving?3:2;
-                    if(!CrossbowPoses[0].IsValid())
+                    else if(CelestArrow::IsCrossbowClass(ClassKey))
                     {
-                        const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Stowed"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Drawn"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Rifle_Run"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Fire_Soft")};
-                        for(int32 I=0;I<4;++I)CrossbowPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
+                        const uint8 State=C->BowPresentation;
+                        const bool CrossbowMoving=C->GetVelocity().SizeSquared2D()>25;
+                        CrossbowState=State==0?1:State>=3?4:State==2&&CrossbowMoving?3:2;
+                        if(!CrossbowPoses[0].IsValid())
+                        {
+                            const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Stowed"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Idle_Drawn"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Rifle_Run"),TEXT("/Game/Combat/Animations/Crossbow/Working/A_Crossbow_Fire_Soft")};
+                            for(int32 I=0;I<4;++I)CrossbowPoses[I].Reset(LoadObject<UAnimSequence>(nullptr,Paths[I],nullptr,LOAD_NoWarn));
+                        }
                     }
+                    else if(CelestArrow::IsAutoAttackClass(ClassKey))
+                        BowState=C->BowPresentation;
                 }
+            }
             if(!CrossbowState&&BowState>0&&!BowPoses[0].IsValid())
             {
                 const TCHAR* Paths[]={TEXT("/Game/Combat/Animations/Bow/Drafts/A_BowReady_Draft"),TEXT("/Game/Combat/Animations/Bow/ReferenceWork/A_BowPrepare_ReferenceWork"),TEXT("/Game/Combat/Animations/Bow/ReferenceWork/A_BowFight_ReferenceWork")};
@@ -152,7 +179,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                 for(const auto* Montage:Main->MontageInstances)
                 {
                     if(!Montage || !Montage->Montage || Montage->GetWeight()<=0) continue;
-                    KnightMontage=true;
+                    WeaponMontage=true;
                     BowState=0;CrossbowState=0; // Authored skill/roll montages retain their complete movement.
                     for(const auto& Track:Montage->Montage->SlotAnimTracks)
                     {
@@ -191,12 +218,12 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     {
         if(!Input) return false;
         Input->Evaluate_AnyThread(Output);
-        if(Knight)
+        if(MeleeStance)
         {
             // Skill and autoattack montages own every authored bone. No standing
             // pose is allowed to filter a swing, shield strike or roll.
-            if(KnightMontage){KnightPrevious.Reset();CelestBreathing::Apply(Output.Pose,Amount);return true;}
-            if(auto* Clip=KnightPoses[KnightState].Get())
+            if(WeaponMontage){MeleePrevious.Reset();CelestBreathing::Apply(Output.Pose,Amount);return true;}
+            if(auto* Clip=(Rogue?RoguePoses:Butcher?ButcherPoses:Adventurer?AdventurerPoses:KnightPoses)[MeleeState].Get())
             {
                 FPoseContext Reference(Output);Reference.ResetToRefPose();FAnimationPoseData Data(Reference);
                 Clip->GetAnimationPose(Data,FAnimExtractContext(FMath::Fmod(Clock,FMath::Max(.001,double(Clip->GetPlayLength()))),false));
@@ -211,8 +238,9 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                         if(Bones.GetParentBoneIndex(Index)==Root)Reference.Pose[Index]=Reference.Pose[Index]*Basis;
                     }
                 }
-                const bool Initialize=KnightPrevious.Num()!=Output.Pose.GetNumBones();
-                if(Initialize)KnightPrevious.SetNum(Output.Pose.GetNumBones());
+                const bool Initialize=MeleePrevious.Num()!=Output.Pose.GetNumBones();
+                if(Initialize)MeleePrevious.SetNum(Output.Pose.GetNumBones());
+                const auto Spine = Bones.GetCompactPoseIndexFromSkeletonIndex(Clip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(TEXT("spine_01")));
                 for(int32 I=0;I<Output.Pose.GetNumBones();++I)
                 {
                     const FCompactPoseBoneIndex Index(I);
@@ -220,16 +248,32 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                     const bool Finger=Name.StartsWith(TEXT("index_"))||Name.StartsWith(TEXT("middle_"))||Name.StartsWith(TEXT("ring_"))||Name.StartsWith(TEXT("pinky_"))||Name.StartsWith(TEXT("thumb_"));
                     // Moving arms and wrists come from locomotion. Only retain the
                     // authored finger grip; equipment follows its hand/forearm dock.
-                    if(Index==Root||(Moving&&(KnightState==0||!Finger)))
-                    {KnightPrevious[I]=Output.Pose[Index];continue;}
-                    if(Initialize)KnightPrevious[I]=Output.Pose[Index];
-                    FTransform Blended;Blended.Blend(KnightPrevious[I],Reference.Pose[Index],1.-FMath::Exp(-12.*BowDelta));
-                    Output.Pose[Index]=Blended;KnightPrevious[I]=Blended;
+                    bool bUseStanceWhileMoving = MeleeState >= (Rogue ? 2 : 1) && Finger;
+                    if (Moving && Butcher)
+                    {
+                        bUseStanceWhileMoving = false;
+                        if (MeleeState >= 2 && Spine.IsValid())
+                        {
+                            for (auto Parent = Index; Parent.IsValid(); Parent = Bones.GetParentBoneIndex(Parent))
+                            {
+                                if (Parent == Spine)
+                                {
+                                    bUseStanceWhileMoving = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if(Index==Root||(Moving&&!bUseStanceWhileMoving))
+                    {MeleePrevious[I]=Output.Pose[Index];continue;}
+                    if(Initialize)MeleePrevious[I]=Output.Pose[Index];
+                    FTransform Blended;Blended.Blend(MeleePrevious[I],Reference.Pose[Index],1.-FMath::Exp(-12.*BowDelta));
+                    Output.Pose[Index]=Blended;MeleePrevious[I]=Blended;
                 }
             }
             CelestBreathing::Apply(Output.Pose,Amount);return true;
         }
-        KnightPrevious.Reset();
+        MeleePrevious.Reset();
         const int32 State=FMath::Clamp(int32(BowState),1,3)-1;
         UAnimSequence* WeaponPose=CrossbowState?CrossbowPoses[CrossbowState-1].Get():BowPoses[State].Get();
         if(BowWeight>.001&&WeaponPose)

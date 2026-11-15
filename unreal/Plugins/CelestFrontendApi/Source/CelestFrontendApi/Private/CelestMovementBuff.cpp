@@ -172,16 +172,14 @@ void ACelestCharacter::MulticastMovementBuffActivated_Implementation()
     if(GetNetMode()==NM_DedicatedServer)return;
     if(auto* Visual=GetWorld()->SpawnActor<ACelestMovementBuffVisual>())Visual->Start(this);
     // Reuse the approved clip at half a second, without adding a gameplay lock.
-    if(auto* Instance=GetMesh()->GetAnimInstance())
-        if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_SelfBuffGather_Draft.A_SelfBuffGather_Draft"),nullptr,LOAD_NoWarn))
-            SelfBuffMontage=Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.03f,.08f,2.f);
+    if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_SelfBuffGather_Draft.A_SelfBuffGather_Draft"),nullptr,LOAD_NoWarn))
+        SelfBuffMontage = PlayCombatMontage(Animation, .03f, .08f, 2.f);
 }
 
 void ACelestCharacter::MulticastBodyBuffActivated_Implementation(uint8 Style)
 {
     if(GetNetMode()==NM_DedicatedServer||Style<uint8(ECelestBodyBuffStyle::Attack)||Style>uint8(ECelestBodyBuffStyle::Guard))return;
     if(auto* Visual=GetWorld()->SpawnActor<ACelestBodyBuffVisual>())Visual->Start(this,ECelestBodyBuffStyle(Style));
-    if(auto* Instance=GetMesh()->GetAnimInstance())
-        if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_PhysicalBuffBrace_Draft.A_PhysicalBuffBrace_Draft"),nullptr,LOAD_NoWarn))
-            SelfBuffMontage=Instance->PlaySlotAnimationAsDynamicMontage(Animation,TEXT("DefaultSlot"),.03f,.08f,1.8f);
+    if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_PhysicalBuffBrace_Draft.A_PhysicalBuffBrace_Draft"),nullptr,LOAD_NoWarn))
+        SelfBuffMontage = PlayCombatMontage(Animation, .03f, .08f, 1.8f);
 }

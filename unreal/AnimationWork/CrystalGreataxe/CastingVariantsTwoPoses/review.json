@@ -1,0 +1,22 @@
+{
+  "Schaedelspalter": {
+    "frame": 62,
+    "bladeHeightCm": 0.0,
+    "shaftClearanceCm": 83.24175404460416,
+    "gripReachErrorCm": [
+      0.0,
+      0.0
+    ],
+    "minSequencerRotationAlignment": 0.9999999750642141
+  },
+  "Erdbeben": {
+    "frame": 21,
+    "bladeHeightCm": 0.0,
+    "shaftClearanceCm": 83.24175404460416,
+    "gripReachErrorCm": [
+      0.0,
+      0.0
+    ],
+    "minSequencerRotationAlignment": 0.9999999750642141
+  }
+}

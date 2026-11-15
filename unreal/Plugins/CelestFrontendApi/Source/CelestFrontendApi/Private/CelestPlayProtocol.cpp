@@ -456,7 +456,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     if(Arrow||!(*R)->TryGetStringField(TEXT("delivery"),Delivery)||(Delivery!=TEXT("direct")&&Delivery!=TEXT("charge")&&Delivery!=TEXT("physicalProjectile")&&Delivery!=TEXT("status"))
                         ||!(*R)->TryGetStringField(TEXT("damageType"),DamageType)||DamageType!=(Delivery==TEXT("status")?TEXT("magical"):TEXT("physical"))
                         ||!(*R)->TryGetNumberField(TEXT("rangeCentimeters"),Rank.RangeCentimeters)
-                        ||!FMath::IsFinite(Rank.RangeCentimeters)||Rank.RangeCentimeters<=0||Rank.RangeCentimeters>(Rank.AreaRadiusCentimeters>0?5000:Rank.DanceHitCount>0?350:Delivery==TEXT("physicalProjectile")||Delivery==TEXT("status")?1000:Delivery==TEXT("charge")?500:300))return false;
+                        ||!FMath::IsFinite(Rank.RangeCentimeters)||Rank.RangeCentimeters<=0||Rank.RangeCentimeters>(Rank.AreaRadiusCentimeters>0?5000:Rank.DanceHitCount>0?350:Delivery==TEXT("physicalProjectile")||Delivery==TEXT("status")?1000:Delivery==TEXT("charge")?500:Skill.Number==249&&Delivery==TEXT("direct")?450:300))return false;
                     Rank.bCharge=Delivery==TEXT("charge");
                     if(Rank.bCharge&&((Skill.Number!=23&&Skill.Number!=95)||(!Parsed.Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase)&&!Parsed.Character.ClassKey.Equals(TEXT("templar"),ESearchCase::IgnoreCase))))return false;
                     Rank.bPhysicalProjectile=Delivery==TEXT("physicalProjectile");Rank.bStatusOnly=Delivery==TEXT("status");Rank.bPhysicalDirect=!Rank.bPhysicalProjectile&&!Rank.bStatusOnly;

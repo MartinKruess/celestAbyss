@@ -6,10 +6,11 @@
 struct FCelestDanceState
 {
     uint64 LifeId = 0, ActionId = 0;
-    int32 HitsDone = 0, LegIndex = 0;
+    int32 HitsDone = 0;
     bool bPaid = false;
     FVector Start = FVector::ZeroVector;
-    TArray<FVector> Path;
+    FVector Goal = FVector::ZeroVector, DashStart = FVector::ZeroVector;
+    double HitAt = 0;
     TMap<TWeakObjectPtr<class ACelestCreature>, int32> HitCounts;
 };
 
@@ -24,7 +25,6 @@ struct FCelestAreaSequenceState
 
 struct FCelestBreakthroughState
 {
-    TArray<TWeakObjectPtr<AActor>> Ignored;
     TWeakObjectPtr<class ACelestCreature> First;
     FVector Forward = FVector::ForwardVector, Goal = FVector::ZeroVector;
     uint64 Life = 0, Action = 0;

@@ -45,7 +45,8 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
         headers: { authorization: `Bearer ${config.key}`, 'content-type': 'application/json', 'x-celest-instance': instanceID },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
-      if (!response.ok) throw new Error('DEDICATED_BACKEND_UNAVAILABLE');
+      if (!response.ok) console.error('Dedicated runtime:', route, response.status);
+      if (!response.ok) throw new Error('DEDICATED_BACKEND_UNAVAILABLE ' + route + ' HTTP ' + response.status);
       return response.json();
     };
     const portFree = () => new Promise((resolve, reject) => {
@@ -65,7 +66,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
       if (process.argv.includes('--reset-restart-guard')) { writeState({ recoveryAttempted: false, blocked: false }); log('restart_guard_reset_by_operator'); }
       process.exitCode = await superviseDedicated({ readState, writeState, newInstance: randomUUID, log,
         register: async instanceID => {
-          await portFree();
+          try { await portFree(); } catch (error) { console.error("Dedicated UDP bind:", error.code); throw error; }
           const previous = await call('', instanceID);
           const result = await call('/start', instanceID, { expectedInstanceID: previous.instanceID });
           if (!result.ready || result.instanceID !== instanceID) throw new Error('STORAGE_NOT_READY');

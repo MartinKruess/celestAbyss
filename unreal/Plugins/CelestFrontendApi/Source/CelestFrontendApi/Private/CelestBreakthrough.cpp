@@ -11,17 +11,14 @@
 #include "EngineUtils.h"
 #include "TimerManager.h"
 
-namespace
+bool ACelestCharacter::CreaturePassageLandingClear(const FVector &Goal) const
 {
-bool BreakthroughLandingClear(ACelestCharacter *C, const FVector &Goal)
-{
-    const auto *Capsule = C->GetCapsuleComponent();
-    FCollisionQueryParams Q(SCENE_QUERY_STAT(CelestBreakthroughLanding), false, C);
-    return !C->GetWorld()->OverlapBlockingTestByChannel(
+    const auto *Capsule = GetCapsuleComponent();
+    FCollisionQueryParams Q(SCENE_QUERY_STAT(CelestPassageLanding), false, this);
+    return !GetWorld()->OverlapBlockingTestByChannel(
         Goal, FQuat::Identity, ECC_Pawn,
         FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight() - 2), Q);
 }
-} // namespace
 
 TArray<ACelestCreature *> ACelestCharacter::BreakthroughTargets(const FVector &Center, int32 Maximum,
                                                                 bool ExcludeFirst) const
@@ -72,7 +69,7 @@ void ACelestCharacter::StartBreakthrough(const FCelestSkillSummary &Skill, const
     Breakthrough.bPaid = false;
     if (BreakthroughTargets(GetActorLocation(), 1, false).IsEmpty() ||
         (!MovementPathSafe(GetActorLocation(), Breakthrough.Goal, true) ||
-         !BreakthroughLandingClear(this, Breakthrough.Goal)))
+         !CreaturePassageLandingClear(Breakthrough.Goal)))
     {
         CancelSkillCast();
         return;
@@ -120,7 +117,7 @@ void ACelestCharacter::ReleaseBreakthrough()
     const auto First = BreakthroughTargets(GetActorLocation(), 1, false);
     if (First.IsEmpty() ||
         (!MovementPathSafe(GetActorLocation(), Breakthrough.Goal, true) ||
-         !BreakthroughLandingClear(this, Breakthrough.Goal)) ||
+         !CreaturePassageLandingClear(Breakthrough.Goal)) ||
         !S->PayAttackSkill(CastAction.AttackRank.Mana))
     {
         CancelSkillCast();
@@ -167,10 +164,10 @@ void ACelestCharacter::MulticastBreakthroughPassage_Implementation(bool Enabled,
 {
     if (!Enabled)
     {
-        for (auto Weak : Breakthrough.Ignored)
+        for (auto Weak : DashIgnoredCreatures)
             if (auto *Actor = Weak.Get())
                 GetCapsuleComponent()->IgnoreActorWhenMoving(Actor, false);
-        Breakthrough.Ignored.Reset();
+        DashIgnoredCreatures.Reset();
         return;
     }
     const FVector From = GetActorLocation();
@@ -181,6 +178,6 @@ void ACelestCharacter::MulticastBreakthroughPassage_Implementation(bool Enabled,
         if (!GetCapsuleComponent()->GetMoveIgnoreActors().Contains(Target))
         {
             GetCapsuleComponent()->IgnoreActorWhenMoving(Target, true);
-            Breakthrough.Ignored.Add(Target);
+            DashIgnoredCreatures.Add(Target);
         }
 }

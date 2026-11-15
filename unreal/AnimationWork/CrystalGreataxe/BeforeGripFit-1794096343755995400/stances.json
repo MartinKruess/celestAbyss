@@ -1,0 +1,65 @@
+{
+  "level": "/Game/Combat/Previews/L_CrystalGreataxeFourStances",
+  "states": [
+    {
+      "state": "City",
+      "clip": "/Game/Combat/Animations/CrystalGreataxe/Stances/A_CrystalGreataxe_City.A_CrystalGreataxe_City",
+      "socket": "spine_03",
+      "position": [
+        -31.867048677582712,
+        -19.815977142741936,
+        0.42668742826022665
+      ],
+      "rotation": [
+        -3.2883617877960205,
+        67.50200653076172,
+        170.1180419921875
+      ]
+    },
+    {
+      "state": "Field",
+      "clip": "/Game/Combat/Animations/CrystalGreataxe/Stances/A_CrystalGreataxe_Field.A_CrystalGreataxe_Field",
+      "socket": "spine_03",
+      "position": [
+        -31.73571761030413,
+        -20.289615624516948,
+        0.44043994516290397
+      ],
+      "rotation": [
+        -3.288365602493286,
+        67.50198364257812,
+        170.1179962158203
+      ]
+    },
+    {
+      "state": "Prepare",
+      "clip": "/Game/Combat/Animations/CrystalGreataxe/Stances/A_CrystalGreataxe_Prepare.A_CrystalGreataxe_Prepare",
+      "socket": "hand_r",
+      "position": [
+        -4.000555792472635,
+        1.6115428693564926,
+        -13.05774244815261
+      ],
+      "rotation": [
+        11.580961227416992,
+        -6.190247535705566,
+        150.62892150878906
+      ]
+    },
+    {
+      "state": "Fight",
+      "clip": "/Game/Combat/Animations/CrystalGreataxe/Stances/A_CrystalGreataxe_Fight.A_CrystalGreataxe_Fight",
+      "socket": "hand_r",
+      "position": [
+        -4.000570455864183,
+        1.611538739610809,
+        -13.057730883336864
+      ],
+      "rotation": [
+        -11.026068687438965,
+        -7.139405250549316,
+        -89.65554809570312
+      ]
+    }
+  ]
+}

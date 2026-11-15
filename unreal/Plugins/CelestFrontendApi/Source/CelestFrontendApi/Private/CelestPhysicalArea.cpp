@@ -1,4 +1,6 @@
 #include "CelestPhysicalArea.h"
+#include "CelestButcherPresentation.h"
+#include "CelestEarthbreakerGround.h"
 #include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
@@ -26,12 +28,16 @@ void ACelestCharacter::StartPhysicalArea(const FCelestSkillSummary &Skill, const
     CastAction.AttackRank = Rank;
     CastAction.Target.Reset();
     bWantsToRun = false;
-    BeginSkillAction(Rank.CastSeconds);
-    if (Rank.CastSeconds <= 0)
+    const bool bButcherSlam = CelestButcher::IsClass(S->Character.ClassKey) && CelestButcher::IsGroundSlam(Skill.Number);
+    const double CastSeconds = bButcherSlam ? CelestButcher::GroundSlamReleaseSeconds : Rank.CastSeconds;
+    BeginSkillAction(CastSeconds);
+    if (bButcherSlam)
+        MulticastButcherShockwaveStart(Skill.Number, float(CastSeconds));
+    if (CastSeconds <= 0)
         CompletePhysicalArea();
     else
         GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompletePhysicalArea,
-                                        Rank.CastSeconds, false);
+                                        CastSeconds, false);
 }
 void ACelestCharacter::CompletePhysicalArea()
 {
@@ -128,10 +134,11 @@ void ACelestCharacter::CompletePhysicalArea()
             }
         }
     }
-    else if (Rank.AreaMaxTargets > 0 && Targets.Num() > Rank.AreaMaxTargets)
+    else if (Number == 3 || (Rank.AreaMaxTargets > 0 && Targets.Num() > Rank.AreaMaxTargets))
     {
         Targets.Sort(Nearest);
-        Targets.SetNum(Rank.AreaMaxTargets);
+        if (Rank.AreaMaxTargets > 0 && Targets.Num() > Rank.AreaMaxTargets)
+            Targets.SetNum(Rank.AreaMaxTargets);
     }
     if (!S->PayAttackSkill(Rank.Mana, S->Health.Maximum * Rank.HealthCostFraction))
     {
@@ -142,8 +149,17 @@ void ACelestCharacter::CompletePhysicalArea()
     S->RecordSkillCooldown(Number, S->EffectiveSkillCooldown(Rank.CooldownSeconds, Number), Now);
     const uint64 Action = S->BeginTargetPassiveAction(Number);
     FinishSkillAction();
+    if (CelestButcher::IsClass(S->Character.ClassKey) && CelestButcher::IsGroundSlam(Number))
+    {
+        MulticastButcherShockwaveRelease();
+        if (Number == CelestButcher::EarthbreakerSkill)
+            ACelestEarthbreakerGround::Spawn(this, Now);
+    }
+    else if (Number == 15)
+        MulticastButcherShockwaveStart(Number, 0.f);
     S->StatsChanged.Broadcast();
     S->ForceNetUpdate();
+    bool bSweeperKnockbackPending = Number == 3;
     for (auto Weak : Targets)
         if (auto *Target = Weak.Get())
             if (!Target->bDead)
@@ -155,7 +171,12 @@ void ACelestCharacter::CompletePhysicalArea()
                 Event.PassiveSource = S;
                 Event.PassiveActionId = Action;
                 const double Applied = Target->TakeDamage(float(Raw.Total()), Event, GetController(), this);
-                if (Applied > 0 && Rank.KnockbackCentimeters > 0)
+                if (Applied > 0 && bSweeperKnockbackPending)
+                {
+                    bSweeperKnockbackPending = false;
+                    Target->ApplyKnockback(Center, 50.);
+                }
+                else if (Applied > 0 && Number != 3 && Rank.KnockbackCentimeters > 0)
                     Target->ApplyKnockback(Center, Rank.KnockbackCentimeters);
             }
     S->TriggerOwnAttackPassives();

@@ -46,6 +46,7 @@ struct FCelestAreaPullZone
 struct FCelestAreaPlan
 {
     double Radius = 0;
+    double MagicalBaseDamage = 0;
     double InnerRadius = 0;
     double Length = 0;
     double Width = 0;

@@ -1,0 +1,21 @@
+[
+  {
+    "asset": "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword.SM_AdventurerGreatsword",
+    "slots": [
+      "Steel",
+      "Trim",
+      "Leather",
+      "Black"
+    ],
+    "origin": [
+      0.0,
+      0.0,
+      49.5
+    ],
+    "extent": [
+      15.0,
+      2.0,
+      72.5
+    ]
+  }
+]

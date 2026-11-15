@@ -1462,3 +1462,155 @@ Der laufende Clip `/Game/Weapon_Shield_Animations/Animations/Downloads/A_OneHand
 ## Ritter-Autoattack auf der Stelle (05.11.2026)
 
 Nutzer bestaetigt den behobenen Beinfehler, meldet aber verbleibende Vorwaertsbewegung. FixKnightAutoAttackInPlace.py entfernt ausschliesslich horizontale Root-Translation aus dem bereits fussmarkerkorrigierten Clip. 219 Abtastungen: vorher 210,4126 cm Root-Weg, danach 0 cm; Root-Hoehe und alle anderen lokalen Knochenpositionen unveraendert. Quaternion-Differenz unter 0,000806 rad (numerischer Vergleich). Bericht unreal/AnimationWork/Knight/autoattack-in-place.json, Originale im dort vermerkten Backup. Spielasset nach regulaerem PIE-/Editorende gesichert und mit SHA256-Pruefung ersetzt. Angriffstiming unveraendert. Gemeinsame Sichtabnahme dieses zweiten Fixes offen.
+
+
+## Abenteurer: Zweihandschwert-Entwurf (06.11.2026)
+
+Eigenes Mesh SM_AdventurerGreatsword unter /Game/Combat/Weapons/Adventurer/Draft: 145 cm Gesamtlänge, maximal 8,2 cm Klingenbreite, 26 cm Zweihandgriff, 30 cm Parierstange. Zum Vergleich Ritterschwert 100 cm / 5,7 cm / 13 cm Griff. Dunkler Stahl, bronzefarbene Parierstange/Knauf und dunkler Griff; getrennte Originalgeometrie, bestehendes Ritterschwert erhalten. Quellen und Maß-/Importmanifest unter unreal/ArtSource/Weapons/Adventurer20261106. BuildAdventurerSword.py verwendet nur die vorhandene OBJ-Schreiberklasse, ohne Ritterassets neu zu erzeugen. ImportAdventurerSword.py importiert in das isolierte Prüfprojekt.
+
+ReviewAdventurerSword.py speichert L_AdventurerSwordDraft mit Quinn, Rückenbefestigung am spine_03 und Größenvergleich beider Schwerter. Verwendet vorhandene entspannte Idle-Pose ausschließlich als Vorschau, keine neue Abenteureranimation. Griff über rechter Schulter, Klinge diagonal nach links unten. Relative Befestigung in back-carry.json. Keine Runtime-, Inventar-, Balance- oder Kampfanbindung und keine Ziehanimation. Nutzer-Sichtabnahme sowie Bewegung/Kollision mit Kleidung bleiben offen.
+
+
+## Abenteurer: Animationssichtung (06.11.2026)
+
+Nutzer beurteilt die sieben Angriffsclips aus Adventurer20261106 als verwendbare Kandidaten: Horizontal, Downward, Backhand, Combo Ver.1/2/3 und 360 High. Standing Block Idle wird nicht als Idle übernommen. Idle bleibt normale Unreal-Grundanimation mit dem akzeptierten Zweihandschwert auf dem Rücken. Noch keine Zuordnung einzelner Clips zu Autoattack oder Skillnummern, keine Freigabe fertiger Griff-/Trefferanbindung. Quellen und Quinn-Importmanifest unter unreal/ArtSource/Animations/Adventurer20261106; Vorschau im getrennten Prüfprojekt.
+
+
+Abenteurer-Zuordnungskandidaten aus Nutzersichtung: Blutender Schnitt #251 eventuell Standing Melee Attack Backhand; Kreuzhieb #248 Combo Ver.1 oder alternativ Ver.3, noch nicht entschieden; Autoattack eventuell Combo Ver.2. Keine Assets oder Runtimebindungen durch diese Vormerkung geändert. Kombination von Teilanimationen für einen Skill wird erwogen, konkrete Folge noch offen.
+
+
+Abenteurer-Autoattack verbindlich zugeordnet (06.11.2026): Nutzer wählt Standing Melee Combo Attack Ver.2 mit insgesamt drei sichtbaren Angriffen pro vollständigem Clip. Zuordnung und Quellhash in unreal/ArtSource/Animations/Adventurer20261106/assignments.json. Diese Entscheidung ersetzt den vorherigen Kandidatenstatus für Autoattack; Kreuzhieb Ver.1/Ver.3 bleibt offen. Noch keine Runtimeanbindung oder Änderung an Angriffstempo/Schaden. Drei Animationsangriffe müssen bei der Einbindung mit dem bestehenden Dedicated-Angriffstakt abgestimmt werden; die Cliplänge multipliziert keine Schadensausführung.
+
+
+## Wirbelnde Klinge: vollständige Rohfolge (07.11.2026)
+
+Nutzer beauftragt Combo Ver.1, Backhand und 360 High zunächst vollständig direkt hintereinander als einzelne bearbeitbare Animation für #126. Separater Clip A_Adventurer_WhirlingBlade_Assembly_Draft, 60 fps, 660 Frames/661 Keys, 11 Sekunden. Abschnitte 0–280 / 280–470 / 470–660; Übergänge bei 4,6667 und 7,8333 Sekunden. Keine Kürzung auf die zuvor diskutierten ungeklärten Zeitmarken, keine Überblendung oder Griffkorrektur. Originalclips per Hash unverändert; endliche Bonewerte und gespeicherte Vergleichsposen an Abschnittsgrenzen/Mitte geprüft. Bericht unreal/AnimationWork/Adventurer/whirling-blade-assembly.json; Builder BuildAdventurerBladestormDraft.py. Quellen und neuer Clip im Repo-Host archiviert. Neue Sequenz im Prüfeditor geöffnet. Gemeinsame Übergangs-/Handfeinabstimmung folgt. Keine Runtime-, Castzeit-, Schadens- oder Trefferzahländerung; aktuelle Einzel-Flächenwirkung bleibt davon getrennt.
+
+
+Wirbelnde Klinge, erster Abschnitt auf der Stelle (07.11.2026): Auf Nutzerwunsch horizontale Root-Translation ausschließlich in Frames 0–279 der Arbeitsfassung entfernt. Vorher maximal 157,998 cm, danach 0 cm horizontale Root-Fahrt. Root-Höhe, übrige lokale Knochenpositionen und nachfolgende Abschnitte unverändert gemessen; Rotationen nur numerische Abweichung. 11 Sekunden/660 Frames bleiben erhalten. Ursprüngliche Rohfolge unter unreal/AnimationWork/Adventurer/BeforeFirstInPlace-1794007567255734100 gesichert; Bericht whirling-blade-first-in-place.json im selben Arbeitsordner. Prüfeditor verwendet den direkt bearbeiteten gespeicherten Clip; Repo-Hostkopie per Hash synchronisiert. Kein Einbau ins Gameplay. Übergang bei Frame280 weiterhin separate offene Feinabstimmung.
+
+
+Wirbelnde Klinge: Anfangs-Fußkontakte (07.11.2026). Nutzer meldet Rutschen in etwa ersten130 Frames nach Root-In-place-Korrektur. World-Posen zeigten verbleibende Fußdrift und echte angehobene Drehschritte. FixAdventurerOpeningFootContacts.py verankert linke Stützphase0–60 und104–140 sowie rechte0–104; angehobene Schritte bleiben. Linker Anschluss140–164 als angehobener Rücksetzschritt, ab165 ursprüngliche Daten erhalten. Beine über Zweikettensolver, Fuß-IK-Marker synchronisiert. Für erreichbare Füße Becken punktuell maximal3,986cm abgesenkt; lokale Oberkörper-/Armtracks erhalten. Fußziel-/Markerfehler unter0,00005cm, erhaltene lokale Komponenten unter0,000002 Abweichung. Vorherige Fassung in dem im Bericht genannten BeforeOpeningContacts-Ordner gesichert. Bericht whirling-blade-opening-contacts.json. Vorschau bei Frame54 und126 gesichtet, keine vollständige Mehransichten-/Meshkollisionsabnahme; gemeinsame Beurteilung der Dreh-/Rücksetzbewegung offen. Gespeicherte Repo-Hostkopie per Hash synchronisiert, keine Gameplayanbindung.
+
+## Abenteurer: Dreierkombi als unzugeordneter Entwurf (07.11.2026)
+
+Die bearbeitete Fassung A_Adventurer_WhirlingBlade_Assembly_Draft_LeftStepReview_B ist im Repo-Host gesichert (570 Frames bei 60 fps, 9,5 Sekunden). Der Nutzer behält sie als Kandidaten für einen späteren Skill. Für Wirbelnde Klinge (#126) passt die Dreierkombi nicht zur bestätigten einzelnen Flächenwirkung. Die bisherige Arbeitsbezeichnung bleibt zur Wiedererkennung erhalten. Gameplay und Skilldefinition sind unverändert.
+
+## Kristallaxt des Butchers
+
+Die Kristallaxt ist die kosmetische Zweihandaxt für die Klasse `butcher`.
+Die laufende Testkarte verwendet die neutrale Außenpose mit Axt auf dem Rücken,
+bei gewähltem Ziel die Annäherung und bei laufender Aktion die Kampfpose.
+Die Stadtpose ist als Asset vorhanden. Auf der Testkarte gibt es keine
+gesonderte Umschaltung für die Stadt. Die vorhandene Laufanimation liefert
+beim Annähern die Beinbewegung, während der Oberkörper den Zweihandgriff hält.
+Die Zuordnung verändert keine Inventarwerte oder Angriffsdaten.
+
+Die Assetübernahme erfolgt mit `unreal/InstallButcherCrystalGreataxeAssets.ps1`.
+Die Laufzeitanbindung folgt der regulären Pluginfreigabe.
+
+Erste Butcher-Angriffszuordnung für die Sichtprüfung. Mächtiger Hieb #77 nutzt
+Great Sword Slash (2), Rotier Schlag #87 Great Sword High Spin Attack. Beide Clips
+werden über den bestätigten Angriffsbeginn als kosmetisches Montage abgespielt.
+Griffpassung und Trefferbild mit der Kristallaxt bleiben Gegenstand der
+Sichtprüfung. Die Skillmechaniken und serverseitigen Kontaktzeiten bleiben gleich.
+
+Für Schädelspalter #89 wurde die frühere Zuweisung zu Great Sword Jump Attack
+entfernt. Die separate
+Erdbeben-Vorschau wurde verworfen. Eine neue Bewegung beginnt mit einem neuen Entwurf.
+
+### Dämonische Schockwelle (#227), Butcher
+
+Freigegebene Bewegungsfassung: `A_DemonischeSchockwelle_SchneidenSenkrecht`.
+Die dazugehörige Sequenz im Ordner `Skill227BladeUpDown` liefert der
+Laufzeitdarstellung die Axt- und Effektspuren. Die Axt bleibt beim Freisetzen der
+Welle an Frame 90 noch bis Frame 95 im Boden. Der Dedicated löst den vorhandenen
+Kegelangriff für den Butcher nach 1,5 Sekunden aus. Der Client zeigt die
+auslaufende Welle nach Bestätigung. Reichweite, Öffnungswinkel und Trefferregeln
+stammen weiterhin aus dem bestehenden Flächenplan.
+
+`unreal/InstallButcherCrystalGreataxeAssets.ps1` übernimmt die fünf
+Laufzeit-Assets. Die Übernahme des nativen Plugins und die Sichtprüfung mit
+normalem Charakterbeitritt sind getrennte Schritte.
+
+### Schmetterschlag (#96), Butcher
+
+Freigegebene Bodendarstellung: drei steinige Risse mit dunkler Erde. Die
+letzten rund zehn Zentimeter laufen spitz zu und tauchen unter die Oberfläche.
+Der Client verwendet die beiden Bruchkanten-Meshes aus dem Schmetterschlag-Ordner
+mit den vorhandenen Sequencer-Spuren. Die Assetübernahme erfolgt mit
+`unreal/InstallButcherCrystalGreataxeAssets.ps1`.
+
+### Erdbrecher (#39), Butcher
+
+Der eigene Sprungschlag trifft an Frame 49 bei 60 fps. Die Schneide trifft flach
+und liegt am tiefsten Punkt 4,5 cm unter der Vorschauoberfläche. Für Butcher
+läuft der Sprung im Vorschautempo. Der bestätigte Treffer erfolgt beim
+Axtkontakt nach 49/60 Sekunden.
+
+Der Dedicated erzeugt die Bruchplatten am bestätigten Treffer und repliziert
+die Startzeit und die ermittelten Bodenauflagen. Ab Frame 50 folgen einfache
+Kollisionshüllen den Plattenspuren. Die Mulde ist frei passierbar und der
+vorhandene Boden trägt dort weiter. Hochstehende Platten beeinflussen die
+Lauffläche. Die Bodensuche folgt der Standfläche des Butchers und greift nur
+in einem schmalen Höhenband auf benachbarte Flächen zu. Der Effekt endet nach
+zwei Sekunden.
+
+Die Laufzeitdarstellung übernimmt auf statischen Mesh-Böden den ersten
+Materialslot und verwendet andernfalls Fels als Ersatz. Die positionsgenaue
+Übernahme aus Landschaftsmaterialien per Runtime Virtual Texture ist separat.
+
+Schädelspalter (#89) verwendet für Butcher denselben Axtsprung. Der bestehende
+Einzeltreffer mit Benommenheit erfolgt am Axtkontakt bei Frame 49. Die
+Erdbrecher-Mulde und die Bruchplatten gehören ausschließlich zu Erdbrecher.
+
+### Zorn des Henkers (#234), Butcher
+
+Version 1 der Henker-Darstellung ist gestalterisch freigegeben. Die
+Laufzeitzuordnung verwendet Animation und Axtspur aus
+`ZornDesHenkers_TiefesAusholen`. Vor dem Kontakt zeigt der Client die
+Waffen-Aura ab Quellframe 30 und den Schneidenschleier. Ab dem bestätigten
+Kontakt bei Quellframe 49 folgen die optische Mulde, Energie am Boden und
+in der Luft sowie neun Steinsplitter. Die Vorschau-Map ist für die
+Laufzeitausführung entbehrlich.
+
+Der Dedicated verwendet die bestehende Einzelzielausführung mit dem
+skillgebundenen Kritwertbonus. Der Client passt den Animationsvorlauf an die
+bestehende Castzeit an und spielt ab Kontakt in Quellgeschwindigkeit weiter.
+Die visuelle Fläche hat keine Trefferfunktion. Laufzeitpakete und Cook-Pfade
+werden über `unreal/InstallButcherCrystalGreataxeAssets.ps1` übernommen.
+
+Spielinstallation per Hash geprüft. Nativer Build, 41 Kampfgruppen und 14
+Frontend-Tests mit 29 HTTP-Fixture-Aufrufen erfolgreich. Normaler Beitritt
+zum lokalen Dedicated mit Butchi auf Stufe 65 erfolgreich. Charakter,
+26 Werte, 32 Skills und HUD sichtbar. #234 ist auf Rang 5 gelernt.
+Auslösung, Abbruch und Rückkehr der Henker-Darstellung im Spiel stehen
+noch zur Sichtprüfung.
+
+Butcher-Katalog, 10.11.2026: Schockwelle der Regeneration (#98) ist
+vorläufig aus der Butcher-/Destroyer-Linie entfernt. Die Definition und
+gespeicherten Lernränge bleiben erhalten. Dämonische Schockwelle (#227)
+folgt im selben Zweig direkt auf Energieentladung (#35, Rang 3).
+Der neu geladene Entwicklungskatalog enthält 31 Einträge. Ein Ersatzskill
+und Änderungen an anderen Klassen sind später zu entscheiden.
+
+Für Dämonische Schockwelle (#227) ist der nächste Laufzeitstand vorbereitet:
+120° Gesamtwinkel und 3,50 m Reichweite. Die vorhandenen Wellenloben werden
+ab dem bestätigten Kontakt entsprechend weiter aufgefächert. Axtspur und
+Kontaktframe 90 bleiben bestehen. Ab Rang 5 rechnet der Dedicated den
+magischen Anteil im selben Treffer wie den physischen Anteil ab. Die
+Ausführungsdaten bleiben im bestehenden Dedicated-only-Flächenplan.
+Die Migration demonic-blast-wider-cone wird beim gemeinsamen Wechsel
+von Backend und Unreal-Plugin angewendet.
+
+## Spieltest der Zweihandanimationen vom 14.11.2026
+
+Die bestätigten Abenteurer-Zuordnungen stehen im Klassenblatt. Beide Zweihandklassen nutzen bei Ausweichrolle #14 die vorhandene Vorwärtsrolle aus dem Zweihänderpaket.
+
+Für Butcher verwendet #87 Charge Attack C mit Start, einer Drehung und Abschluss. Die 205 Frames bei 60 fps werden per `BuildButcherRotatingStrike.py` auf dem Spielskelett gespeichert. #38 und #39 verwenden den Sprung aus Charge Attack A. Beim Erdbrecher dreht die Axt um den Schaft, der Dedicated löst die vorhandenen Bodenplatten weiter am bestätigten Treffer aus. Schmetterschlag #96 verwendet Charge Attack B mit Stampfer. Die Rissdarstellung folgt der bisherigen bestätigten Auslösung. Für #227 steuert die Hochsprungfassung mit eigener Axtspur Wurf, Fang und Landung. Quellframe 81 wird auf den bestehenden serverseitigen Kontakt bei 1,5 s abgebildet. Das Axtmodell sitzt in den gezogenen Haltungen und der #227-Waffenspur 10 cm weiter Richtung Kopf, sodass die Hände näher am Schaftende liegen.
+
+V löst die gelernte Ausweichrolle #14 über den Dedicated auch ohne Hotbar-Belegung aus. Der Dedicated verwendet dabei dieselben Bedingungen, Staminakosten, Abklingzeit und Waffenvarianten wie für die Hotbar. X wechselt zwischen Hinsetzen und Aufstehen. Der Sitzstatus wird repliziert. Bewegung, Fallen und Kampf beenden ihn. Die Taste C öffnet die Charakterwerte.
+
+Der Vorschaukandidat für Aufgeladener Schlag #11 sowie die zweite Animationsrunde für Zorn des Henkers #234 und Schädelspalter #89 stehen separat aus. Trefferreaktionen und Todesvarianten bleiben als weitere Spielanbindungen offen.
+
+Installierter Spielstand am 15.11.2026: Build, alle 41 Kampfgruppen und 14 Frontend-Tests mit 29 isolierten HTTP-Aufrufen bestanden. Der normale Dedicated-Beitritt mit Butchi auf Stufe 65 meldete 26 Werte und 32 Skills. HUD, Hinsetzen, Sitzhaltung und Aufstehen wurden im Client gesichtet. Bei diesem Charakter ist Ausweichrolle #14 bislang Rang 0. Die Rolle auf V sowie die neue Axtdarstellung im Kampf stehen zur Spielabnahme aus.
