@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-area-placement-confirmations-1793498309145",
+  "source": "Explicit user decisions in current chat; preserve existing sizes and target/healing formulas. Initial-target position is the field placement; following is enabled only where explicitly stated.",
+  "implementationStatus": "databaseDefinedUnrealPendingBatch",
+  "decisions": [
+    {
+      "number": 9,
+      "fields": {
+        "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Die Heilung je Auslösung beträgt 75 HP plus 10 Prozent des Schadens an einem getroffenen Ziel und je 1 Prozent des Schadens an bis zu vier weiteren getroffenen Zielen. Weitere Gegner erhalten weiterhin Schaden, tragen aber nicht zur Heilung bei. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Auswahl des ersten Heilungs-Bezugsziels und genaue Schadensbasis bleiben gesondert zu klären. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert.",
+        "attackArea": {
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "maxTargetsFrom": "ownGroupMembersCurrentlyInAreaIncludingCaster",
+          "targetSelectionTiming": "eachTick",
+          "center": "selectedTarget",
+          "centerTracking": "selectedTargetStartPosition",
+          "shape": "circle",
+          "radiusMeters": 3
+        }
+      }
+    },
+    {
+      "number": 31,
+      "fields": {
+        "description_de": "Erzeugt ein kreisförmiges elektrisches Feld auf dem Boden. Das Feld hat 4 Meter Durchmesser, also 2 Meter Radius. Beim Auslösen verursacht es einmalig 137 magischen Skill-Grundschaden, plus 45 je weiterer Stufe, bis zu 542 auf Stufe 10. Solange Gegner im Feld stehen, erleiden sie alle 2 Sekunden zusätzlich 10 magischen Schaden, plus 3 je weiterer Stufe, bis zu 37 auf Stufe 10, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Gegner im Feld sind um 5 Prozent verlangsamt; beim Verlassen endet dieser Flächeneffekt. Feldlaufzeit 4 Sekunden auf Stufe 1 bis 4, 6 Sekunden auf Stufe 5 bis 9 und 8 Sekunden auf Stufe 10. Erster Tick nach 2 Sekunden, somit 2, 3 oder 4 Ticks bei vollständigem Aufenthalt. Mana-Kosten 63 auf Stufe 1, Stufenwerte 63, 83, 104, 124, 153, 175, 196, 218, 240, 276, maximal 276 auf Stufe 10. Cooldown 47 Sekunden, minus 1 je weiterer Stufe, bis zu 38 Sekunden. Castzeit 0,3 Sekunden. Die Laufzeitstaffel gilt wie angegeben: Stufen 1–4 vier Sekunden, Stufen 5–9 sechs Sekunden, Stufe 10 acht Sekunden. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Das Feld entsteht um die Position des anvisierten Gegners und bleibt dort stehen.",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 2,
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "timingStatus": "defined",
+          "centerTracking": "selectedTargetStartPosition"
+        }
+      }
+    },
+    {
+      "number": 48,
+      "fields": {
+        "description_de": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Das Feld bleibt am Entstehungsort stehen. Die Auswahl bei mehr Gegnern als dem Ziellimit bleibt offen. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 1.5,
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "evaluation": "perHit",
+          "radiusScaling": {
+            "type": "table",
+            "values": [
+              1.5,
+              1.5,
+              2.5,
+              2.5,
+              3.5
+            ]
+          },
+          "maxTargets": 2,
+          "maxTargetsScaling": {
+            "type": "table",
+            "values": [
+              2,
+              2,
+              4,
+              4,
+              6
+            ]
+          },
+          "centerTracking": "selectedTargetStartPosition"
+        }
+      }
+    },
+    {
+      "number": 56,
+      "fields": {
+        "description_de": "Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 je weiterer Stufe, bis zu 1059 auf Stufe 15. Der Schaden erfolgt einmalig beim Erzeugen des Nebels, nicht wiederholt. Gegner im Nebel verlieren direkt 10 Genauigkeit auf Stufe 1, gleichmäßig steigend auf 25 Genauigkeit auf Stufe 15. Elektroangriffe gegen Ziele im Nebel verursachen 2 Prozent mehr Schaden. Beide Flächeneffekte gelten nur, solange der Gegner im Nebel steht. Die Nebeldauer startet bei 4 Sekunden und steigt um 1 Sekunde je weiterer Stufe auf 18 Sekunden. Mana-Kosten 44 auf Stufe 1, +16 je weiterer Stufe, maximal 268 auf Stufe 15. Castzeit 0,4 Sekunden. Cooldown vorläufig gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Der Nebel entsteht um die Position des anvisierten Gegners. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 4,
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "timingStatus": "pending",
+          "centerTracking": "selectedTargetStartPosition"
+        }
+      }
+    },
+    {
+      "number": 62,
+      "fields": {
+        "description_de": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft einmal beim Auslösen. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Der Zyklon folgt dem anvisierten Ziel mit 90 Prozent der normalen Laufgeschwindigkeit. Größe und Form des Trefferbereichs werden anhand der ursprünglichen Unterlagen geprüft. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "attackArea": {
+          "center": "selectedTarget",
+          "centerTracking": "selectedTargetCurrentPosition",
+          "trackingSpeedFractionOfStandardMovement": 0.9,
+          "geometryStatus": "pending"
+        }
+      }
+    },
+    {
+      "number": 99,
+      "fields": {
+        "attackExecution": {
+          "hitCount": 1,
+          "damageValueScope": "perHit",
+          "additionalDamageFromSacrificedHealth": {
+            "type": "table",
+            "values": [
+              0,
+              0.2,
+              0.4,
+              0.65,
+              0.95,
+              1.25
+            ]
+          },
+          "energyGatherSeconds": 1,
+          "energyHoldSeconds": 1,
+          "explosionPhaseSeconds": 1,
+          "hitTimingStatus": "pending",
+          "continuesThroughStun": true,
+          "continuesThroughDisplacement": true,
+          "cancelsOnCasterDeathBeforeRelease": true,
+          "releasedExplosionPersistsAfterCasterDeath": true,
+          "centersOnCasterAtRelease": true,
+          "ignoresOrdinaryStopCommand": true,
+          "knockbackMeters": 1,
+          "knockbackDirection": "awayFromCaster",
+          "knockbackAppliesOnSuccessfulHit": true,
+          "knockbackResistanceStatus": "pending",
+          "blocksVoluntaryMovementDuringEnergyBuild": true,
+          "addsCasterMagicalAttack": true
+        },
+        "description_de": "Opfert 25 Prozent des maximalen Lebens. Nur aktivierbar, wenn das aktuelle Leben strikt über 25 Prozent des Maximal-Lebens liegt. Der dreisekündige Ablauf besteht aus 1 Sekunde Energie sammeln, 1 Sekunde Energie halten und 1 Sekunde Explosion; während dieser drei Sekunden +100 direkte P-Defense und +100 direkte M-Defense auf allen sechs Stufen. In der dritten Sekunde wird die Energie mit einem Schrei kreisförmig im Radius von 5 Metern um den Anwender ausgestoßen und trifft alle Gegner dort einmal magisch. Cooldown je Stufe 90/88/86/84/82/80 Sekunden. Magischer Skill-Schaden: auf allen Stufen 666 Grundschaden, zusätzlich je Stufe 0/20/40/65/95/125 Prozent des tatsächlich für diesen Skill geopferten Lebens. Die Lebensanteile ersetzen die 666 nicht. Bei 8000 Max-HP werden 2000 HP geopfert; Skill-Schaden auf Stufe 1/2/3/4/5/6: 666/1066/1466/1966/2566/3166 vor zusätzlichen Charakter- und Schadensberechnungen. Die alte Lebenszahl -25 war kein fixer HP-Abzug und wurde durch strukturierte Kosten ersetzt. Castzeit 0,1 Sekunden vor dem dreisekündigen Energieablauf. Während des Energieaufbaus ist freiwillige Bewegung gesperrt. Zum Explosionsschaden wird der aktuelle Charakter-M-Angriff addiert. Keine Manakosten im neuen Kostenentwurf. Sichtbarer Aufbau soll Gegner zum Abstandhalten bewegen und dem Anwender kurz Raum zum Reagieren oder Entkommen verschaffen. Die Explosion stößt erfolgreich getroffene Gegner um 1 Meter radial vom Anwender weg. Bossresistenzen, Kollisionsverhalten und weitere Knockback-Regeln werden in der zweiten Runde festgelegt. Der exakte einzelne Trefferzeitpunkt innerhalb der Explosionssekunde wird an die Animation angepasst. Stun und Rückstoß treffen den Anwender weiterhin, unterbrechen jedoch den aktivierten Energieablauf nicht. Gewöhnliche Stopp-Befehle brechen den Ablauf ebenfalls nicht ab. Die Explosion erfolgt um die aktuelle Position des Anwenders bei Freisetzung; ein Rückstoß kann die Gefahrenzone somit verschieben. Tod vor der Freisetzung lässt die Energie verflüchtigen, ohne Todesexplosion; eine bereits freigesetzte Explosion bleibt wirksam. Keine allgemeine Kontrollimmunität, der Skill entfernt keinen Stun.",
+        "attackArea": {
+          "shape": "circle",
+          "center": "caster",
+          "radiusMeters": 5,
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "evaluation": "atImpact"
+        }
+      }
+    },
+    {
+      "number": 110,
+      "fields": {
+        "description_de": "Erzeugt um das anvisierte Ziel eine anfangs unauffällige kreisförmige brennende Fläche mit 5 Metern Radius. Während der ersten 0,5 Sekunden entsteht kein Schaden. Danach erhebt beziehungsweise verdichtet sich das Feuer zur Mitte hin zu einer Feuersäule oder einem Feuersturm; diese visuelle Feuerphase dauert 3 Sekunden. Gesamte Feldlaufzeit 3,5 Sekunden. Der Schaden trifft jeden betroffenen Gegner genau einmal nach der 0,5-sekündigen Vorwarnung; die dreisekündige Feuerphase erzeugt keine zusätzlichen Schadensticks. Die Fläche bleibt stationär an der ursprünglichen Zielposition. Der exakte Animations-Trefferzeitpunkt wird später abgestimmt. Magischer Skill-Grundschaden 113 auf Stufe 1 und +69 je weiterer Stufe, auf Stufe 10 734. Mana-Kosten 28 auf Stufe 1, +17 je weiterer Stufe, maximal 181 auf Stufe 10. Cooldown 120 Sekunden und -2 je weiterer Stufe, auf Stufe 10 102 Sekunden. Castzeit 0,2 Sekunden. Endgültige optische Darstellung später im Spiel prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 5,
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "centerTracking": "selectedTargetStartPosition"
+        }
+      }
+    },
+    {
+      "number": 112,
+      "fields": {
+        "description_de": "Eine Gewitterwolke bedeckt einen kreisförmigen Bereich mit 16 Metern Durchmesser beziehungsweise 8 Metern Radius. Kein Initialtreffer: Der erste volle Blitzschaden erfolgt 1 Sekunde nach Entstehung der Wolke, weitere Blitzwellen folgen alle 2 Sekunden. Pro Welle werden höchstens 5 Gegner innerhalb der Fläche getroffen, sowohl im PvE als auch im PvP. Bei jeder Welle werden die Ziele neu zufällig gewählt; sind weniger Gegner vorhanden, können entsprechend weniger getroffen werden. Die Wolke besteht auf Stufe 1 für 4 Sekunden und je weiterer Stufe 1,5 Sekunden länger, bis zu 17,5 Sekunden auf Stufe 10. Das ergibt 2 bis 9 Blitzwellen. Auf Stufe 10 trifft die letzte Welle bei Sekunde 17; die Wolke läuft danach noch 0,5 Sekunden aus. Jeder Blitz verursacht 266 magischen Skill-Grundschaden auf Stufe 1, plus 31 je weiterer Stufe, bis zu 545 auf Stufe 10, zusätzlich zum Charakter-M-Angriff. Mana-Kosten 213 auf Stufe 1, Stufenwerte 213, 356, 525, 574, 780, 1010, 1266, 1352, 1645, 1962, maximal 1962 auf Stufe 10. Castzeit 0,8 Sekunden. Cooldown beginnt bei 100 Sekunden und sinkt um 1 Sekunde je weiterer Stufe auf 91 Sekunden auf Stufe 10. Der Sturm hat keinen eigenen garantierten Stun; die passive Lähmung unterliegt ihren eigenen Regeln. Die Wolke entsteht über dem anvisierten Gegner und deckt dort das festgelegte Areal ab. Passive Effekte verwenden ihre bestehenden Proc-Regeln. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 8,
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "evaluation": "perHit",
+          "timingStatus": "defined",
+          "maxTargets": 5,
+          "targetSelection": "randomEachTick",
+          "centerTracking": "selectedTargetStartPosition"
+        }
+      }
+    }
+  ]
+}

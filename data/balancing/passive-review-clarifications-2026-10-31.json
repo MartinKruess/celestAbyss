@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-31",
+  "purpose": "Separate unresolved design questions from missing execution. Preserve existing rank values; do not ask the user to rebalance already defined skills.",
+  "confirmedClarifications": [
+    {
+      "number": 32,
+      "name": "Elementarenergie",
+      "rule": "Resolve the triggering attack's damage first. Any resulting Intelligence bonus belongs to the caster; magic-defense reduction belongs to the attacked enemy. Neither retroactively increases the triggering hit. Subsequent attacks benefit while the respective effects last.",
+      "notInferred": "Do not silently remove the existing every-third-attack condition, change existing chance values or decide joint versus independent rolls from this explanation alone."
+    },
+    {
+      "number": 54,
+      "name": "Gefrierbrand",
+      "rule": "Its learned freeze chance adds percentage points to an ice attack's existing freeze chance; attacks with zero inherent freeze chance gain the passive chance. Frostburn periodic damage requires an actual freeze and ends with it. Bosses immune to freeze/stun cannot receive that freeze or its linked Frostburn DoT. Preserve existing numerical rank progression.",
+      "scope": "Boss control immunity does not imply immunity to ordinary ice damage."
+    },
+    {
+      "number": 84,
+      "name": "Lähmung",
+      "rule": "An electric single-target attack can apply the passive only to its own target. An electric area attack can apply it to every affected target; it does not jump to unrelated enemies. Electric periodic damage belongs to the originating electric attack, not to a separate damaging paralysis skill.",
+      "numericProgression": "Confirmed and stored: rank 1 is one percent, increasing by one percentage point per rank to ten percent at rank 10. Existing three-second paralysis and thirty-second internal cooldown retained."
+    }
+  ],
+  "confirmedExistingDesignNotToReopen": [6, 32, 42, 114, 120, 134, 135, 138, 176, 209, 241],
+  "confirmedAttackTriggers": {
+    "6": "Own attacks, including skills and basic attacks; retain stored chance, duration and cooldown.",
+    "42": "Own attack while below 30 percent maximum HP and internal cooldown ready; reduces incoming physical and magical damage.",
+    "32": "Retain existing every-third-attack and rank-dependent activation probability. The probability check is the ordinary random activation of the passive, not an extra eligibility test."
+  },
+  "needsDetailedSourceComparison": [123, 214],
+  "runtime": "This file records design clarifications. It does not claim the remaining passive execution paths are implemented."
+}

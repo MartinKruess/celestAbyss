@@ -28,7 +28,7 @@ Level 1 startet bei 0 Gesamt-XP. Die Zeile L enthält die Anforderung für L →
 ## Pets
 
 Pets verwenden dieselben Anforderungen und Gesamt-XP wie Spieler. Die Referenzzeiten in ihren Datensätzen sind die unbeschleunigten Spieler-Vergleichswerte. Der vorhandene Skill Zucht (138) bestimmt den Zuwachs aus tatsächlich gewährten Spieler-XP: ohne erlernten Skill 0 %, Skilllevel 1 = 110 %, 2 = 120 %, 3 = 130 %. Kein zweiter Bonus durch niedrigere Pet-Anforderungen.
-120 % Zuwachs bedeutet bei gleicher XP-Quelle 1/1,2 der Zeit, also rund 16,7 % weniger Zeit. Die bestehenden Klassenlimits und Lernvoraussetzungen bleiben unverändert. Teil-XP bleiben auf zwei Dezimalstellen erhalten; einzelne kleine Belohnungen werden nicht auf ganze Pet-XP gerundet. Aktive Pets, Teilung zwischen mehreren Pets und Offline-Pets benötigen weiterhin eine serverseitige Auszahlungsregel; der neue Helfer erzeugt keine automatischen Awards.
+120 % Zuwachs bedeutet bei gleicher XP-Quelle 1/1,2 der Zeit, also rund 16,7 % weniger Zeit. Die bestehenden Klassenlimits und Lernvoraussetzungen bleiben unverändert. Der Dedicated vergibt die Pet-XP bei Kreaturenkills mit Spieler-XP. Jedes beschworene Pet des Spielers erhält den vollen Zucht-Anteil. Die Auszahlung bewahrt zwei Nachkommastellen und vergibt pro Pet-Level einen Skillpunkt.
 
 ## Datenbank
 

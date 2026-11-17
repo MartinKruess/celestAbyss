@@ -1,0 +1,14 @@
+{
+  "id": "adventurer-spinning-strike",
+  "collection": "skills",
+  "filter": {
+    "nr": 248
+  },
+  "set": {
+    "skillName_de": "Drehschlag",
+    "skillName_eng": "Spinning Strike",
+    "description_de": "Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen.",
+    "description_eng": "A spinning strike with two physical hits: first base 27 +56 per additional level to 531, second 108 +56 to 612. Each adds current physical attack. Total mana 34 +28 to 286. Cast 0.1 seconds, subsequent animation approximately 1.2 seconds. Cooldown 43 -1 per additional level to 34 seconds; precise hit times pending."
+  },
+  "expectedHash": "634522f5ec76bd7a50b592237f3ec36bb238df33143d438d6fc674a77ac47133"
+}

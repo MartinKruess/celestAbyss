@@ -1,0 +1,175 @@
+{
+  "_id": "6acc1c7e4826525c70d04c38",
+  "skillName_eng": "Punishing Light",
+  "__v": 0,
+  "category": "active",
+  "cd": 92,
+  "charClass": [
+    "Luminet",
+    "Lightmage"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Ein Licht so rein, dass es die Dunkelheit vertreibt und geschundene Seelen reinigt. Einmaliger magischer Angriff: 292 auf Stufe 1, +107 je weiterer Stufe, auf Stufe 10 insgesamt 1255. Mana-Kosten 73 auf Stufe 1, +27 je weiterer Stufe, maximal 316 auf Stufe 10. Cooldown 92 Sekunden, -1 je weiterer Stufe, auf Stufe 10 83 Sekunden. Castzeit 0,3 Sekunden. Vorläufige Animation ungefähr 1 Sekunde; keine anhaltende Wirkung. Gegen Gegner vom Typ Dunkel oder Dämon zusätzlich 5 Prozent des Skill-Basiswerts als Bonusschaden, ohne Waffen- oder Charakterangriff in dieser Bonusbasis. Weitere berechtigte Gegnertypen sind noch nicht festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+  "description_eng": "A light so pure that it drives away darkness and cleanses battered souls. One magical attack: 292 plus 107 per additional level, totaling 1255 at level 10. Mana cost 73 at level 1, maximum 316 at level 10. Cooldown 92 minus 1 per additional level, totaling 83 seconds. Cast time 0.3 seconds. Provisional animation approximately 1 second; no lingering effect. Against dark or demon enemies, adds 5 percent of skill base damage only, excluding weapon and character attack from the bonus basis. Additional eligible creature types remain undefined.",
+  "dmgType": "spell",
+  "matk": 292,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 213,
+  "skillName_de": "Strafendes Licht",
+  "skillpoints": 1,
+  "animationDurationSeconds": 1,
+  "animationTimingStatus": "provisional",
+  "castTimeSeconds": 0.3,
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 92,
+    "perLevel": -1
+  },
+  "durationScaling": {
+    "type": "table",
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "effects": [
+    {
+      "key": "punishing-light-creature-bonus",
+      "type": "damageBonus",
+      "target": "enemy",
+      "value": 0.05,
+      "unit": "fraction",
+      "appliesTo": "specificSkill",
+      "targetSkillNumber": 213,
+      "bonusDamageBasis": "skillBaseDamage",
+      "targetCreatureTypes": [
+        "dark",
+        "demon"
+      ],
+      "durationSeconds": 0
+    }
+  ],
+  "effectsVersion": 1,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 73,
+        "perLevel": 27
+      }
+    }
+  ],
+  "statScaling": {
+    "matk": {
+      "type": "linear",
+      "base": 292,
+      "perLevel": 107
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 92,
+            "perLevel": -1
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "durationScaling"
+        ],
+        "rule": {
+          "kind": "constant",
+          "value": 0
+        },
+        "source": "verifiedExistingLevels"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 73,
+            "perLevel": 27
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "matk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 292,
+          "perLevel": 107
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "magical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 42,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

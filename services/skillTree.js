@@ -1,7 +1,16 @@
 import { learnableSkillLevel } from './skillLearningLimits.js';
+import { highestCharacterLevel, hasClassAdvancement } from './classIdentity.js';
 
-// Reviewed dependencies use predecessor rank 3, capped at its class-specific maximum.
-// Race foundations and the first attack retain their explicit rank-2 exceptions.
+// Existing class-scoped connections are retained; all rank thresholds are normalized below.
+export function predecessorThreshold(maximumLevel, fraction = .25) {
+  if(!Number.isInteger(maximumLevel)||maximumLevel<1)throw new Error('Invalid prerequisite class rank cap');
+  return Math.ceil(maximumLevel*fraction);
+}
+export function requiredPredecessorRank(skill,parent,nextRank=(skill.learnedLevel??0)+1) {
+  const initial=parent.raceCore?1:predecessorThreshold(parent.maximumLevel);
+  return skill.maximumLevel>1&&nextRank>Math.floor(skill.maximumLevel/2)
+    ? Math.max(initial,predecessorThreshold(parent.maximumLevel,.5)):initial;
+}
 export function starterTreeMetadata(skill, definitions, classKey = '') {
   const root=definitions.find(s=>s.unlockPhase==='race');
   const requirements=[];
@@ -34,10 +43,10 @@ export function starterTreeMetadata(skill, definitions, classKey = '') {
     druid:{29:30,132:201,125:29,193:44,225:44,221:125,219:221,6:139,220:44,253:244,118:221,212:194,194:9,9:6,204:9,222:204,203:194,261:30},
     healer:{29:30,68:29,143:44,64:143,60:44,124:64,206:197,108:197,217:60,240:29,54:240,239:240,242:44,207:197,78:108,58:197,208:44,101:217},
     luminet:{41:139,260:41,29:36,231:36,60:44,215:60,165:260,216:215,217:216,218:60,9:60,116:60,228:116,117:218,213:218,8:44,211:8,208:44,74:208,101:228},
-    summoner:{7:201,21:139,63:21,187:43,184:51,24:184,119:43,191:142,47:24,147:43,183:139,80:183,185:43,186:185,66:24,262:47,148:187,190:148,229:186},
+    summoner:{7:201,14:139,63:14,187:43,184:51,24:184,119:43,191:142,47:24,147:43,183:139,80:183,185:43,186:185,66:24,262:47,148:187,190:148,229:186},
     ritualist:{72:139,100:201,120:44,232:49,178:44,110:178,214:178,83:48,236:120,99:83,103:48,235:232,241:120,104:241,105:104,209:103,180:209},
     villian:{70:27,17:139,22:201,188:43,91:188,92:188,191:139,90:188,146:43,67:43,20:22,80:191,111:17,115:111,126:111,65:126,238:80,189:146,243:70},
-    butcher:{77:87,38:77,131:201,96:77,140:45,39:38,11:77,3:11,175:139,176:175,35:3,173:140,98:35,172:131,12:173,227:98,89:11,234:89,177:176,174:172},
+    butcher:{77:87,38:77,131:201,96:77,140:45,39:38,11:77,3:11,175:139,176:175,35:3,173:140,172:131,12:173,227:35,89:11,234:89,177:176,174:172},
     shaman:{258:201,15:258,38:15,252:201,263:44,106:38,192:44,224:44,6:139,149:6,50:44,202:50,223:149,255:38,257:149,33:263,76:257,62:257,254:257,259:257,256:255},
   }[classKey];
   const reviewedParent=reviewedParents?.[skill.nr];
@@ -55,7 +64,14 @@ export function starterTreeMetadata(skill, definitions, classKey = '') {
   else if([29,30,193].includes(skill.nr)) branch='water';
   else if([118,125,221,253].includes(skill.nr)) branch='wind';
   else if(skill.type==='passive') branch='training';
-  return {requirements,furtherPrerequisiteLevel:classKey==='gladiator'&&skill.nr===77?predecessorRank(61):0,treeBranch:branch,definedLearningRanks:learnableSkillLevel(skill,classKey)??1};
+  const normalized=[...new Set(requirements.map(r=>r.number))].map(number=>{
+    const source=definitions.find(s=>s.nr===number);
+    // Sparse diagnostic catalogs cannot infer a class cap; retain the reference.
+    // Actual learning fails closed when the required parent is absent.
+    if(!source)return {number,level:requirements.find(r=>r.number===number).level};
+    return {number,level:source.unlockPhase==='race'?1:predecessorThreshold(learnableSkillLevel(source,classKey))};
+  });
+  return {requirements:normalized,prerequisitePolicyVersion:2,furtherPrerequisiteLevel:0,treeBranch:branch,definedLearningRanks:learnableSkillLevel(skill,classKey)??1};
 }
 
 // Quest keys are server-owned completion markers. No quest content is invented here.
@@ -65,9 +81,7 @@ export function discoveredSkill(skill, character) {
   if(level<1) return false;
   if(level<=10) return true;
   const completed=new Set(character.completedSkillQuests??[]);
-  if((character.level??1)<10 || !completed.has('foundation')) return false;
-  if(level<=40) return true;
-  if((character.level??1)<40 || !completed.has('specialization')) return false;
-  if(level===42) return true;
-  return (character.level??1)>=level;
+  if(highestCharacterLevel(character)<10 || !completed.has('foundation')) return false;
+  if(level<40) return true;
+  return hasClassAdvancement(character) && highestCharacterLevel(character)>=level;
 }

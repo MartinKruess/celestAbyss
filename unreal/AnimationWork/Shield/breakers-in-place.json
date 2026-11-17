@@ -1,0 +1,23 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Shield\\BeforeInPlace-1793814471770559600",
+  "clips": [
+    {
+      "asset": "/Game/Weapon_Shield_Animations/Animations/Downloads/A_SwordShield_Attack_Quinn",
+      "frames": 105,
+      "beforeHorizontalTravelCm": 228.29842096689103,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.0008059268106727106
+    },
+    {
+      "asset": "/Game/Weapon_Shield_Animations/Animations/Downloads/A_SwordShield_Slash_Quinn",
+      "frames": 213,
+      "beforeHorizontalTravelCm": 231.8574548300457,
+      "afterHorizontalTravelCm": 0.0,
+      "maxRootHeightChangeCm": 0.0,
+      "maxOtherLocalPositionChangeCm": 0.0,
+      "maxRotationChangeRadians": 0.0008061253931178369
+    }
+  ]
+}

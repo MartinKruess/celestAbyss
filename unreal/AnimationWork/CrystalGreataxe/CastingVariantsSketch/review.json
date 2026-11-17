@@ -1,0 +1,20 @@
+{
+  "Schaedelspalter": {
+    "frame": 132,
+    "bladeHeightCm": 0.0,
+    "shaftClearanceCm": 87.2342808307812,
+    "gripReachErrorCm": [
+      0.0,
+      0.0
+    ]
+  },
+  "Erdbeben": {
+    "frame": 50,
+    "bladeHeightCm": 0.0,
+    "shaftClearanceCm": 78.78679040608398,
+    "gripReachErrorCm": [
+      0.0,
+      0.0
+    ]
+  }
+}

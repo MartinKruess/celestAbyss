@@ -5,12 +5,12 @@ import {resolveSkillAtLevel} from '../services/skillLevel.js';
 const catalog=JSON.parse(fs.readFileSync('data/skills.json'));
 const decision=JSON.parse(fs.readFileSync('data/balancing/ritualist-280-decision.json'));
 const before=JSON.parse(fs.readFileSync(decision.backup+'/skills.json'));
-test('Spirit of Fire halves both bonuses at every level while preserving costs and timing',()=>{
+test('Spirit of Fire grants its reviewed skill-only fire bonus while preserving costs and timing',()=>{
  const skill=catalog.find(s=>s.nr===178),old=before.find(s=>s.nr===178);
  assert.equal(skill.maxSkillLv,10);
  for(let level=1;level<=10;level++){
   const a=resolveSkillAtLevel(skill,level),b=resolveSkillAtLevel(old,level);
-  assert.equal(a.int,b.int/2);assert.equal(a.effects[0].value,b.effects[0].value/2);
+  assert.equal(a.int??0,0);assert(Math.abs(a.effects[0].value-(15+(level-1)*50/9))<1e-8);
   for(const key of ['mana','cd','dur','castTimeSeconds'])assert.equal(a[key],b[key]);
  }
 });

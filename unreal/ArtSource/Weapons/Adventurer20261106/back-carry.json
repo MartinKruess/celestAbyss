@@ -1,0 +1,17 @@
+{
+  "level": "/Game/Combat/Previews/L_AdventurerSwordDraft",
+  "clip": "/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft.A_Knight_Idle_Draft",
+  "sword": "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword.SM_AdventurerGreatsword",
+  "bone": "spine_03",
+  "relativePosition": [
+    31.662637352858116,
+    -30.714114645755433,
+    -11.432868376421194
+  ],
+  "relativeRotation": [
+    -47.213260650634766,
+    -58.31865692138672,
+    -144.55224609375
+  ],
+  "status": "draft preview only; no gameplay binding or draw animation"
+}

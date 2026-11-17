@@ -1,0 +1,304 @@
+{
+  "widthCm": 130,
+  "heightCm": 175,
+  "thicknessCm": 5,
+  "fragments": [
+    {
+      "name": "SM_ArmorGlassV2_00",
+      "center": [
+        0,
+        -16.147490381839866,
+        -9.567962139851556
+      ],
+      "chip": false,
+      "seed": 0.6571916060299213,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_01",
+      "center": [
+        0,
+        -26.78854039819859,
+        -27.348025957203692
+      ],
+      "chip": false,
+      "seed": 0.003796866372568486,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_02",
+      "center": [
+        0,
+        -20.373040989849788,
+        -56.573039891345196
+      ],
+      "chip": false,
+      "seed": 0.8077046398796607,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_03",
+      "center": [
+        0,
+        -17.894254625277856,
+        5.304800496674175
+      ],
+      "chip": false,
+      "seed": 0.6445062560220116,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_04",
+      "center": [
+        0,
+        -40.995569173568924,
+        -2.0211454874989734
+      ],
+      "chip": false,
+      "seed": 0.6436765598698988,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_05",
+      "center": [
+        0,
+        -51.94174073828534,
+        -20.598397587628615
+      ],
+      "chip": false,
+      "seed": 0.5026705656564336,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_06",
+      "center": [
+        0,
+        -27.219362696787897,
+        15.068145731409501
+      ],
+      "chip": false,
+      "seed": 0.327262683051741,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_07",
+      "center": [
+        0,
+        -46.431051591916116,
+        19.458833041098273
+      ],
+      "chip": false,
+      "seed": 0.5816156832343858,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_08",
+      "center": [
+        0,
+        -56.964654322055665,
+        46.39374666401264
+      ],
+      "chip": true,
+      "seed": 0.27261443347801095,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_09",
+      "center": [
+        0,
+        -12.20916390172683,
+        8.774181795414071
+      ],
+      "chip": false,
+      "seed": 0.8984916869964884,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_10",
+      "center": [
+        0,
+        -16.24959098690044,
+        17.64670696510833
+      ],
+      "chip": false,
+      "seed": 0.8829669761822719,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_11",
+      "center": [
+        0,
+        -27.64051241531669,
+        37.505833007787395
+      ],
+      "chip": false,
+      "seed": 0.8904480180164983,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_12",
+      "center": [
+        0,
+        -38.0003434304627,
+        69.91844222446832
+      ],
+      "chip": false,
+      "seed": 0.8817399089315631,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_13",
+      "center": [
+        0,
+        -6.624204070612997,
+        -3.0278158697480526
+      ],
+      "chip": false,
+      "seed": 0.7550224080219496,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_14",
+      "center": [
+        0,
+        0.6931407190062198,
+        -23.688706427190965
+      ],
+      "chip": false,
+      "seed": 0.0097321525571199,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_15",
+      "center": [
+        0,
+        20.846128018432896,
+        -51.090800638558655
+      ],
+      "chip": false,
+      "seed": 0.1807300004590866,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_16",
+      "center": [
+        0,
+        -11.247668122416997,
+        6.92495871126138
+      ],
+      "chip": true,
+      "seed": 0.6263915262715446,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_17",
+      "center": [
+        0,
+        1.9961260917847259,
+        2.602864069496034
+      ],
+      "chip": false,
+      "seed": 0.14408651318573684,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_18",
+      "center": [
+        0,
+        26.05927942343246,
+        -7.499132087523642
+      ],
+      "chip": false,
+      "seed": 0.24063467557202922,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_19",
+      "center": [
+        0,
+        47.94016132271519,
+        -15.200210079316554
+      ],
+      "chip": false,
+      "seed": 0.38937511731713115,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_20",
+      "center": [
+        0,
+        -10.712744000087206,
+        8.332317334326618
+      ],
+      "chip": false,
+      "seed": 0.34381231012935154,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_21",
+      "center": [
+        0,
+        -0.21013219851892315,
+        13.493397185629567
+      ],
+      "chip": false,
+      "seed": 0.573954319617916,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_22",
+      "center": [
+        0,
+        13.325420192828716,
+        19.051005737057363
+      ],
+      "chip": false,
+      "seed": 0.962555331018903,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_23",
+      "center": [
+        0,
+        44.376735513351726,
+        38.5207359206118
+      ],
+      "chip": false,
+      "seed": 0.32847869220242976,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_24",
+      "center": [
+        0,
+        -7.674694910510268,
+        20.171917172913506
+      ],
+      "chip": true,
+      "seed": 0.40134101360913044,
+      "firstCrack": true
+    },
+    {
+      "name": "SM_ArmorGlassV2_25",
+      "center": [
+        0,
+        -0.9555492531425722,
+        47.61653650978935
+      ],
+      "chip": false,
+      "seed": 0.21100405197806849,
+      "firstCrack": false
+    },
+    {
+      "name": "SM_ArmorGlassV2_26",
+      "center": [
+        0,
+        18.855337207913202,
+        74.42058563676889
+      ],
+      "chip": false,
+      "seed": 0.5900120864872558,
+      "firstCrack": false
+    }
+  ]
+}

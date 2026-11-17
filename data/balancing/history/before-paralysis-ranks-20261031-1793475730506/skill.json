@@ -1,0 +1,74 @@
+{
+  "_id": "6acc1c7e4826525c70d04bb7",
+  "skillName_eng": "Paralyse",
+  "category": "passive",
+  "cd": 30,
+  "charClass": [
+    "Herbalist",
+    "Witcher"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Passiver automatischer Effekt. Jeder eigene elektrische Angriff prüft bei bereitem internen Cooldown eine Chance von 10 Prozent, den betroffenen Gegner für 3 Sekunden zu paralysieren. Die Prüfung gilt je Angriffsaktion, nicht mehrfach allein aufgrund mehrerer Treffer derselben Anwendung. Begleiterangriffe zählen nicht. Der bisher gespeicherte interne Cooldown bleibt bei 30 Sekunden. Keine Aktivierungskosten. Levelskalierung, Zielauswahl bei Flächenangriffen und Behandlung periodischer Elektroticks sind noch offen.",
+  "description_eng": "Automatic passive effect. Each own electric attack checks a 10 percent chance to paralyse the affected enemy for 3 seconds while the internal cooldown is ready. The check applies per attack action, not repeatedly merely because one activation has multiple hits. Companion attacks do not count. Existing internal cooldown remains 30 seconds. No activation costs. Level scaling, target selection for area attacks and treatment of periodic electric ticks remain pending.",
+  "dmgType": "passive",
+  "dur": 3,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 84,
+  "skillName_de": "Lähmung",
+  "skillpoints": 1,
+  "activation": "automatic",
+  "effects": [
+    {
+      "key": "electric-paralysis",
+      "type": "control",
+      "target": "enemy",
+      "controlKind": "paralysis",
+      "value": 1,
+      "unit": "flat",
+      "durationSeconds": 3,
+      "actionRestrictionsStatus": "pending"
+    }
+  ],
+  "resourceCosts": [],
+  "triggerCondition": {
+    "type": "ownAttack",
+    "damageSchool": "electric",
+    "chancePerCheck": 0.1,
+    "oncePerAttackAction": true,
+    "excludeCompanionAttacks": true,
+    "requiresCooldownReady": true
+  },
+  "triggerConditionStatus": "defined",
+  "levelProgression": {
+    "version": 1,
+    "rules": [],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "type": "passive",
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  },
+  "learningRequirements": {
+    "minimumCharacterLevel": 42,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  }
+}

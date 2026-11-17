@@ -1,0 +1,18 @@
+param([string]$EngineRoot='E:/Unreal_Engine_5.8/UE_5.8',[string]$Project='')
+$ErrorActionPreference='Stop'
+$repoRoot=Split-Path $PSScriptRoot
+Push-Location $repoRoot
+try {
+ foreach($script in @('buildSkillLearningFixtures','buildHealingRuntimeFixtures','buildDebuffRuntimeFixtures','buildHunterRuntimeFixtures')){
+  & node ('scripts/'+$script+'.js');if($LASTEXITCODE -ne 0){throw ('Fixture generation failed: '+$script)}
+ }
+} finally {Pop-Location}
+if(!$Project){$Project=Join-Path $PSScriptRoot 'FrontendApiHost/FrontendApiHost.uproject'}
+$tests=@('Celest.Skills.AttackPassives','Celest.Skills.FractionalPrerequisites','Celest.ProjectileSkills.Execution','Celest.Arrow.Execution','Celest.Hunter.Effects','Celest.Healing.Execution','Celest.Debuffs.Targets','Celest.Combat.Core','Celest.FrontendApi.PlayContract','Celest.FrontendApi.CharacterStats')
+$log=Join-Path $repoRoot 'tmp/attack-passives-native.log'
+& (Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor-Cmd.exe') $Project ('-ExecCmds=Automation RunTests '+($tests -join '+')) "-CelestLearningFixtures=$repoRoot/tmp/skill-learning-fixtures.json" "-CelestHealingFixtures=$repoRoot/tmp/healing-runtime-fixtures.json" "-CelestDebuffFixtures=$repoRoot/tmp/debuff-runtime-fixtures.json" "-CelestHunterFixtures=$repoRoot/tmp/hunter-runtime-fixtures.json" "-CelestHunterEffectsFixtures=$repoRoot/tmp/hunter-effect-fixtures.json" '-TestExit=Automation Test Queue Empty' -NullRHI -unattended -nosound -nop4 -nosplash "-abslog=$log" *> (Join-Path $repoRoot 'tmp/attack-passives-native.stdout.log')
+if($LASTEXITCODE -ne 0){throw 'Native attack-passive test process failed'}
+$text=Get-Content -LiteralPath $log -Raw
+if($text -match 'Result=\{Fail\}'){throw 'Native attack-passive regression failed'}
+foreach($test in $tests){if($text -notmatch ('Result=\{Success\}[^\r\n]*Path=\{'+[regex]::Escape($test)+'\}')){throw ('Missing success: '+$test)}}
+Write-Output 'Attack passives and nine related native regression groups passed.'

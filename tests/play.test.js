@@ -28,13 +28,19 @@ function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async ()
   });
   const chain = promise => ({ select() { return this; }, populate() { return this; }, then: (...args) => promise.then(...args) });
   const receipts = new Map();
+  const admissions = new Map();
   const service = createPlayService({ configuration: () => config, now: () => time, loadStats, loadSkills,
     runtime: { admit: async () => {} },
     transaction: async work => {
-      const before=structuredClone(doc), beforeReceipts=structuredClone(receipts);
+      const before=structuredClone(doc), beforeReceipts=structuredClone(receipts), beforeAdmissions=structuredClone(admissions), beforeTicket=structuredClone(ticketDoc);
       try { return await work(null); }
-      catch(error) { for(const key of Object.keys(doc)) delete doc[key];Object.assign(doc,before);receipts.clear();for(const [key,value] of beforeReceipts) receipts.set(key,value);throw error; }
+      catch(error) { for(const key of Object.keys(doc)) delete doc[key];Object.assign(doc,before);receipts.clear();for(const [key,value] of beforeReceipts) receipts.set(key,value);admissions.clear();for(const [key,value] of beforeAdmissions) admissions.set(key,value);ticketDoc=beforeTicket;throw error; }
     },
+    admissions: { findOneAndUpdate: async (filter,update) => {
+      const previous=admissions.get(filter._id);
+      if(previous && (previous.serverID!==filter.serverID || previous.instanceID!==filter.instanceID)) throw Object.assign(new Error('Admission belongs to another server'),{code:11000});
+      const value={...(previous??{...filter,...update.$setOnInsert}),...update.$set};admissions.set(filter._id,value);return value;
+    } },
     receipts: {
       exists: async filter => Object.entries(filter).every(([k,v])=>receipts.get(filter._id)?.[k]===v),
       updateOne: async (filter,update) => receipts.set(filter._id,structuredClone(update.$set)),
@@ -50,6 +56,11 @@ function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async ()
     users: { findById: () => ({ select: async () => ({ _id: accountID, isBanned: banned }) }) },
     sessions: { active: async () => active },
     characters: {
+      updateOne: async (query,update) => {
+        if(!matches(query))return {matchedCount:0};
+        for(const [path,value]of Object.entries(update.$set)){const parts=path.split('.');let target=doc;for(const part of parts.slice(0,-1))target=target[part];target[parts.at(-1)]=value;}
+        return {matchedCount:1};
+      },
       findOne: query => ({ select: () => ({ lean: async () => matches(query) ? { class: 'Hunter', level: 1 } : null }) }),
       exists: async query => matches(query),
       findOneAndUpdate: (query, update) => {
@@ -71,6 +82,57 @@ function fixture(loadStats = async () => ({ version: 1 }), loadSkills = async ()
 const issue = f => f.service.issue({ accountID, sessionID, characterID });
 const admit = async f => f.service.admit({ serverID: 'local', ticket: (await issue(f)).ticket });
 const saveBody = (play, extra = {}) => ({ playSessionId: play.playSessionId, sequence: 1, saveId: 'fixture-save-0001', release: false, state, ...extra });
+
+test('death, level-loss high-water mark and registered checkpoint survive logout and admission', async () => {
+  const f=fixture();const play=await admit(f);
+  const dead={...state,level:39,experience:700,highestLevel:40,isDead:true,currentHealth:0,currentMana:25,
+    respawnPoint:[10,-20,150],activeBuffs:[],completedSkillQuests:['foundation','specialization']};
+  const body=saveBody(play,{release:true,state:dead});
+  await f.service.save({serverID:'local',characterID,body});
+  await f.service.save({serverID:'local',characterID,body});
+  const rejoined=await admit(f);
+  for(const key of ['isDead','highestLevel','experience','level','currentHealth','currentMana','respawnPoint','completedSkillQuests'])
+    assert.deepEqual(rejoined.character[key],dead[key]);
+  assert.deepEqual(rejoined.character.activeBuffs,[]);
+  await f.service.save({serverID:'local',characterID,body:saveBody(rejoined,{release:true,state:{...dead,isDead:false,currentHealth:100}})});
+  assert.equal((await admit(f)).character.isDead,false);
+});
+
+test('death persistence rejects contradictory vitals, active buffs, invalid checkpoints and invalid high-water levels', () => {
+  const dead={...state,isDead:true,currentHealth:0,currentMana:20,highestLevel:1,respawnPoint:[0,0,150]};
+  assert.equal(normalizePlayState(dead).isDead,true);
+  for(const extra of [{isDead:'true'},{currentHealth:1},{isDead:false},{highestLevel:0},{highestLevel:1.5},
+    {respawnPoint:[0,0]},{respawnPoint:[0,Infinity,0]},{respawnPoint:'0,0,0'},
+    {activeBuffs:[{number:191,level:1,remainingSeconds:10}]}])
+    assert.throws(()=>normalizePlayState({...dead,...extra}),/INVALID_SAVE_STATE/);
+  const {currentHealth,currentMana,...missing}=dead;
+  assert.throws(()=>normalizePlayState(missing),/INVALID_SAVE_STATE/);
+});
+
+test('skill quest markers validate levels, keys and the foundation prerequisite', () => {
+  for (const [level, completedSkillQuests] of [[9,['foundation']], [39,['foundation','specialization']], [40,['specialization']], [40,['foundation','foundation']], [40,['unknown']]])
+    assert.throws(() => normalizePlayState({...state,level,completedSkillQuests}), /INVALID_SKILL_QUESTS/);
+  assert.deepEqual(normalizePlayState({...state,level:10,completedSkillQuests:['foundation']}).completedSkillQuests,['foundation']);
+  assert.deepEqual(normalizePlayState({...state,level:40,completedSkillQuests:['specialization','foundation']}).completedSkillQuests,['foundation','specialization']);
+  assert.equal('completedSkillQuests' in normalizePlayState(state),false);
+});
+
+test('skill quest completion survives save, release and the next admission', async () => {
+  const f=fixture(); const play=await admit(f);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,level:40,completedSkillQuests:['foundation','specialization']}})});
+  const rejoined=await admit(f);
+  assert.deepEqual(rejoined.character.completedSkillQuests,['foundation','specialization']);
+  assert.deepEqual(rejoined.character.skills,['unchanged']);
+});
+
+test('active buff rest time survives release and readmission without subtracting offline time',async()=>{
+  const f=fixture();const play=await admit(f);
+  const activeBuffs=[{number:191,level:3,remainingSeconds:123.5},{number:197,level:10,remainingSeconds:1700}];
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,level:40,learnedSkills:[{number:191,level:3},{number:197,level:10}],activeBuffs}})});
+  f.expire(86400000);
+  const rejoined=await admit(f);
+  assert.deepEqual(rejoined.character.activeBuffs,activeBuffs);
+});
 
 test('single-use ticket binds account, character, active login and intended server', async () => {
   const f = fixture(), grant = await issue(f);
@@ -160,6 +222,53 @@ test('nonstackable inventory and F-row references survive save, retry, logout an
   // Old clients/servers cannot erase this new state by omitting the field.
   await f.service.save({serverID:'local',characterID,body:saveBody(next)});
   assert.deepEqual(f.doc.inventoryState,inventoryState);
+});
+
+test('a captured gray wolf and its spent binding stone persist together through admission', async () => {
+  const f=fixture(), play=await admit(f);
+  const inventoryState={...emptyInventoryState(),entries:[
+    {instanceId:'a'.repeat(32),definitionId:'binding-stone-common',slot:0,amount:1},
+  ]};
+  const body=saveBody(play,{state:{...state,inventoryState,grayWolfCompanionLevel:50},release:true});
+  await f.service.save({serverID:'local',characterID,body});
+  const next=await admit(f);
+  assert.equal(next.character.grayWolfCompanionLevel,50);
+  assert.deepEqual(next.character.companions.map(({level,variant,formationSlot})=>({level,variant,formationSlot})),
+    [{level:1,variant:'world-gray-wolf',formationSlot:0}]);
+  assert.deepEqual(next.character.inventoryState,inventoryState);
+});
+
+test('companion cards and formation records retain one identity across save and admission', async () => {
+  const f=fixture(), play=await admit(f);
+  const id='b'.repeat(32), variant='world-gray-wolf';
+  const inventoryState={...emptyInventoryState(),storageEntries:[{instanceId:id,definitionId:'pet-card-'+variant,slot:0,amount:1}]};
+  const companions=[{id,variant,name:'Karl-Marx-der-Dritte',level:1,experience:3.3,skillpoints:0,formationSlot:-1}];
+  const stateWithPet={...state,inventoryState,companions};
+  for (const name of ['', 'ab', 'a'.repeat(21), 'Karl Marx', '<Wolf>', 'Wolf\n', 'Wоlf💀']) {
+    assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],name}]}),/INVALID_COMPANION_STATE/);
+  }
+  assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],formationSlot:0}]}),/INVALID_COMPANION_STATE/);
+  assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],experience:3.333}]}),/INVALID_COMPANION_STATE/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{state:stateWithPet,release:true})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,companions);
+  assert.deepEqual(next.character.inventoryState.storageEntries,inventoryState.storageEntries);
+});
+
+test('summoned formation companion survives release and readmission', async () => {
+  const f=fixture(), play=await admit(f);
+  const pet={id:'b'.repeat(32),variant:'world-gray-wolf',level:2,experience:0.6,skillpoints:1,formationSlot:0,summoned:true,trust:41};
+  const withPet={...state,inventoryState:emptyInventoryState(),companions:[pet]};
+  assert.throws(()=>normalizePlayState({...withPet,companions:[{...pet,summoned:1}]}),/INVALID_COMPANION_STATE/);
+  for (const trust of [-1,101,9.5,'10']) {
+    assert.throws(()=>normalizePlayState({...withPet,companions:[{...pet,trust}]}),/INVALID_COMPANION_STATE/);
+  }
+  const storedCard={instanceId:pet.id,definitionId:'pet-card-'+pet.variant,slot:0,amount:1};
+  assert.throws(()=>normalizePlayState({...withPet,inventoryState:{...withPet.inventoryState,storageEntries:[storedCard]},
+    companions:[{...pet,formationSlot:-1}]}),/INVALID_COMPANION_STATE/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{state:withPet,release:true})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,[pet]);
 });
 
 test('admission expands the old 20-slot bag without changing items or F bindings', async () => {
@@ -289,4 +398,37 @@ test('skill loading starts only after exclusive ownership and uses the exact sav
   await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,skillpoints:17,learnedSkills}})});
   const next=await admit(f);assert.deepEqual(next.skillCatalog,learnedSkills);
   assert.deepEqual(next.character.learnedSkills,learnedSkills);assert.equal(next.character.skillpoints,17);
+});
+
+test('lost admission response can be cancelled repeatedly without touching a newer lease', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.admit({serverID:'local',ticket});
+  await f.service.abortAdmission({serverID:'local',ticket});
+  assert.equal(f.doc.activePlay.closed,true);
+  const next=await admit(f), hash=f.doc.activePlay.leaseHash;
+  await f.service.abortAdmission({serverID:'local',ticket});
+  assert.equal(f.doc.activePlay.closed,false);
+  assert.equal(f.doc.activePlay.leaseHash,hash);
+  await assert.rejects(f.service.admit({serverID:'local',ticket}),/ADMISSION_CANCELLED/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(next,{release:true})});
+});
+
+test('abort before late admission prevents any later commit; accepted gameplay cannot be cancelled', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.abortAdmission({serverID:'local',ticket});
+  await assert.rejects(f.service.admit({serverID:'local',ticket}),/ADMISSION_CANCELLED/);
+  assert.equal(f.doc.activePlay,undefined);
+  const nextTicket=(await issue(f)).ticket;
+  const play=await f.service.admit({serverID:'local',ticket:nextTicket});
+  await f.service.save({serverID:'local',characterID,body:saveBody(play)});
+  await f.service.abortAdmission({serverID:'local',ticket:nextTicket});
+  assert.equal(f.doc.activePlay.closed,false);
+  assert.equal(f.doc.activePlay.sequence,1);
+});
+
+test('another server instance cannot cancel an admission', async () => {
+  const f=fixture(), ticket=(await issue(f)).ticket;
+  await f.service.admit({serverID:'local',instanceID:'first',ticket});
+  await assert.rejects(f.service.abortAdmission({serverID:'local',instanceID:'other',ticket}));
+  assert.equal(f.doc.activePlay.closed,false);
 });

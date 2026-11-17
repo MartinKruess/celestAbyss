@@ -1,0 +1,347 @@
+CelestAbyss: Codebase-Pruefung vom 06.11.2026
+
+Umfang
+Stichprobe der Aenderungen seit 30.10.2026 sowie Eintritt, Speicherung,
+Kampfausfuehrung und Replikation. Keine vollstaendige Sicherheitspruefung,
+kein Lasttest und keine gestalterische Animationsfreigabe.
+Gruppen, Fremdheilung/-buffs, Beobachtereffekte und Sonderressourcen sind
+bewusst spaeter geplant und werden nicht als aktuelle Implementierungsfehler gewertet.
+
+Groesse
+git diff --numstat 43a35a87^ HEAD -- unreal/Plugins:
+10.322 hinzugefuegte Zeilen, davon 2.821 Tests und 7.501 Laufzeitcode/Header.
+266 entfernte Zeilen. Dies ist der Wochenzuwachs, nicht die Gesamtcodebase.
+Die Anzahl allein belegt weder gute noch schlechte Qualitaet. Die Aenderungen
+umfassen mehrere Skillfamilien, Projektile, Heilung, Status, Passives, Bewegung,
+VFX, UI, Protokollvalidierung und Tests. Fuer diesen Umfang ist sie plausibel.
+
+Trennung der Verantwortlichkeiten: in den untersuchten Pfaden sinnvoll
+- routes/playRoutes.js: Spieler erhaelt ein Eintrittsticket; Admit und Save
+  liegen hinter separater Dedicated-Authentifizierung und Instanzpruefung.
+- security/dedicated.js: eigener Serverschluessel, timingSafeEqual.
+- services/play.js: kurzlebiges, gehasht gespeichertes Einmalticket, exklusive
+  Charakter-Lease, sequenzierte Saves und wiederholbare Abschluss-Saves.
+- CelestDedicatedApiSubsystem.cpp: Subsystem wird nur im Dedicated erzeugt;
+  Wiederholungen, Speicherueberwachung und Sitzungsbeendigung sind vorhanden.
+- CelestGameMode.cpp: Pawn erst nach authentifizierter Admission.
+- CelestProjectileSkills.cpp: Client sendet Toolbarplatz/Ziel; der Dedicated
+  ermittelt erlernten Skill, Rang, Kosten und Ausfuehrung selbst.
+- CelestCreature.cpp und CelestPlayerState.cpp: Schaden/Ressourcen werden
+  autoritativ geaendert. Node liefert Definitionen und persistiert Ergebnisse.
+- CelestPlayerState.cpp und CelestSkills.h: owner-only private Zustandsdaten
+  und explizit nicht replizierte Ausfuehrungsfelder sind vorhanden.
+Das ist mehr als eine reine Funktionsattrappe. Gemeinsamer Client/Server-C++-
+Code ist dabei normal; entscheidend sind Ausfuehrungsrechte und Datenfluss.
+
+Wartbarkeit und Risiken
+1. Hohe Prioritaet: impliziter gemeinsamer Castzustand.
+   CelestCharacter.h und CompleteSkillCast/CancelSkillCast verwalten viele
+   unabhaengige Flags, Ranks, Timer und Spezialfaelle. Die Aufteilung auf cpp-
+   Dateien trennt diese Zustaendigkeiten nicht automatisch. Der korrigierte
+   Wechsel von Flaechenangriff zu Heilung/Buff ist ein realer Folgefehler.
+   Naechster sinnvoller Schritt: expliziter Ausfuehrungstyp und ein klarer
+   Lebenszyklus fuer Start, Release, Abbruch und Abschluss; familienbezogene
+   Zustandsobjekte statt immer weiterer Felder am Character.
+
+2. Mittlere Prioritaet: sehr verdichteter Code und Skillnummer-Sonderfaelle.
+   CelestBatchArea.cpp, CelestPlayProtocol.cpp und mehrere Skilldateien haben
+   lange Zeilen mit vielen Entscheidungen. Planattribute sind teils JSON-
+   Strings; verschiedene Skills berechnen Schaden/Kosten/Cooldowns separat.
+   Das erschwert Review und beguenstigt Regelabweichungen. Schrittweise
+   typisierte Ausfuehrungsplaene, benannte Mechaniken und gemeinsame Helfer
+   einfuehren. Kein pauschales Neuschreiben und keine Pflichtmigration zu GAS.
+
+3. Mittlere Prioritaet: Netzwerkbudget ist begrenzt.
+   Der aktuelle native FRepLayout-Test prueft alle 13 Klassen erfolgreich.
+   Groesster Katalog: Druide 46.085 Byte bei Projektgrenze 48.000 Byte;
+   Restreserve innerhalb dieser Grenze: 1.915 Byte. Das ist kein aktueller
+   Grenzverstoss, aber wenig Reserve fuer weitere Skills/Tooltipdaten.
+   Statische Anzeige-/Katalogdaten perspektivisch versioniert vom laufenden
+   PlayerState trennen; keine Erhoehung des Paketlimits als Ersatz.
+
+4. Mittlere Prioritaet vor Mehrspielerbetrieb: viele Reliable-Multicasts.
+   CelestCharacter.h verwendet Reliable auch fuer Facing/Windup/VFX-Aufrufe.
+   Ereignisse mit Gameplaybedeutung und rein kurzlebige Darstellung einzeln
+   unterscheiden; nicht pauschal auf Unreliable umstellen, weil z.B. Roll-
+   und Dash-Aufrufe auch Bewegung anstossen. Latenz/Paketverlust spaeter messen.
+   Epic empfiehlt Reliable-RPCs und Multicasts sparsam einzusetzen:
+   https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine
+
+5. Skalierungsrisiko, noch nicht als Lastproblem gemessen.
+   CelestBatchArea tickt alle 0,05 Sekunden und durchsucht mehrfach alle
+   Kreaturen. Mehrere aktive Felder vervielfachen die Arbeit. Raeumliche
+   Kandidatenabfragen und begrenzte Aktualisierungsintervalle vor grosser
+   Gegner-/Spielerzahl profilieren. Die Korrektur fuehrt Sichtpruefungen nur
+   fuer Plaene mit Auraeffekten und Ziele innerhalb der Flaeche aus.
+
+6. Build/Installation sind noch stark entwicklungsorientiert.
+   Ein Runtime-Modul CelestFrontendApi umfasst UI, HTTP und Kampf.
+   Das ist funktional moeglich, aber die Modulgrenzen spiegeln die Aufgaben
+   nicht mehr gut wider. Spaeter Core/Gameplay, Presentation, Backendadapter
+   und Editorwerkzeuge gezielt entkoppeln; Server-/Client-Cook separat pruefen.
+   Beim Abgleich war die Spielprojekt-Quellkopie teilweise aelter als das
+   Repository (Heilungsvisuals und zwei Tests). Die manuellen dateilisten-
+   basierten Installer erhoehen dieses Risiko. Reproduzierbare Installation
+   mit Manifest und Hashabgleich ist sinnvoll.
+
+In diesem Auftrag korrigiert
+- Heilung/Buffs verwerfen vorherige Angriffsranks und werden vor den
+  Angriffsspezialfaellen ihrer eigenen Ausfuehrung zugeordnet.
+- Flaechenschaden und Aura-Debuffs verwenden dieselbe Hindernispruefung.
+  Neu entstandene Deckung entfernt nur die Aura dieses Feldes.
+- Regressionen testen erfolgreiche und abgebrochene Flaechenangriffe vor
+  Heilung/Buff sowie blockierte, freie und nachtraeglich blockierte Aura-Ziele.
+
+Pruefbefunde
+- Unreal-Editor-Modul erfolgreich gebaut.
+- Acht native Testgruppen erfolgreich: BatchArea, Healing.Execution,
+  BuffCatalog.Execution, PhysicalArea, Stealth, Debuffs.Targets,
+  Healing.Visuals, BuffStrip.Display.
+- 37 Backendtests erfolgreich: play, playControl, dedicatedRuntime,
+  batchAreaExecution. Der lokale HTTP-Test benoetigt Netzwerkfreigabe.
+- Testkommando: unreal/TestAuditFixes.ps1 (enthaelt zusaetzlich die
+  Heilungsvisual- und Buffanzeige-Regressionen fuer den Installationsabgleich).
+- Getestetes Plugin und passende Quellen im geschlossenen Spielprojekt
+  installiert; 12 geaenderte Dateien mit SHA256 geprueft. Manifest und
+  Sicherungspfad: tmp/audit-fixes-installed.json.
+- Kein neuer normaler Dedicated-Charakterbeitritt, kein Netzwerk-Lasttest,
+  kein Shipping-/Server-Cook und keine manuelle Sichtpruefung durchgefuehrt.
+
+Bewertung
+Die Systemgrenzen sind tragfaehig. Die neue Kampfschicht enthaelt echte
+technische Schulden, vor allem im Zustandshandling und in der Lesbarkeit.
+Vor weiteren umfangreichen Skillfamilien eine begrenzte Strukturierungsrunde
+einplanen; die vorhandene Architektur und fachlich gepruefte Mechaniken erhalten.
+
+
+Ergaenzung: Wiederverwendbarkeit, 06.11.2026
+
+Auftrag dieser Pruefrunde: vorhandene gemeinsame Bausteine und konkrete
+Doppelungen untersuchen, bevor die Struktur ueberarbeitet wird. Keine
+Gameplayaenderung und keine neuen Laufzeittests in dieser reinen Pruefrunde.
+Die fuenf bestehenden Punkte (Castzustand, Spezialfalllogik, Katalogbudget,
+Reliable-Multicasts, globale Kreaturensuchen) bleiben als Arbeitsliste bestehen.
+
+Bereits wiederverwendbar und zu erhalten
+- CelestCombatDamage.h: BuildAttack, ResolveHit, ResolveAttack; Spieler und
+  Kreaturen benutzen dieselbe zentrale Trefferberechnung.
+- CelestCombatRange.h: FacingSurface und VisibleWithin fuer Reichweite/Sicht.
+- CelestAttackSkillPassives.cpp: CanPayAttackSkill/PayAttackSkill fuer die
+  gemeinsame Zahlung von Mana und gegebenenfalls Lebensopfer.
+- CelestMagicFlight.h: FAutoAttackTiming wird auch von Nahkampf und Pfeilen
+  genutzt. Der Name vermittelt den inzwischen allgemeineren Zweck schlecht.
+- CelestDebuffs.cpp: gemeinsame Effektverwaltung; CelestCombatHit.h:
+  Trefferereignisse. CelestPhysicalSkillDamage.h: gemeinsamer physischer Aufbau.
+- CelestTargeting.cpp: Annäherung wird bereits fuer Auto-Attack und Skill
+  parametrisiert (QueueAttackApproach). Nicht erneut parallel implementieren.
+
+Konkrete Kandidaten fuer Zusammenfuehrung
+1. Cooldownverwaltung: 19 Quellzeilen mit SkillCooldowns.Add in 17 Runtime-cpp-
+   Dateien. Wiederholt: alten Eintrag entfernen, Dauer berechnen, Endzeit setzen,
+   Eintrag hinzufuegen, Anzeige/Replication aktualisieren. Ein gemeinsamer
+   Schreibpfad mit expliziten Parametern fuer Startzeit und Dauer ist sinnvoll.
+   Nicht alle Aufrufe sind identisch: Kunai startet nach dem Burstfenster,
+   Seelensammlung hat ein festes Intervall, passive Procs eigene Ausloeser.
+   Diese Unterschiede als Regeln erhalten, nicht still vereinheitlichen.
+   Beispiele: CelestHealingSkills.cpp:63, CelestArrowAttacks.cpp:118,
+   CelestPhysicalArea.cpp:56, CelestKunai.cpp:20.
+
+2. Aktionsabschluss und Abbruch: ClearTimer(SkillCastTimer) steht in 20
+   Quellzeilen in 15 Runtime-cpp-Dateien. Dazu oft CastingSkill=0, Zielreset,
+   Buff-/Heilungslevel und familienbezogene Zustandsreste. Einen zentralen
+   Lebenszyklus mit familienbezogenem Cleanup einfuehren. Eine gestartete
+   Trefferfolge darf nicht wie ein unbezahlter Cast abgebrochen werden.
+
+3. Auto-Attack: TryMeleeAutoAttack, TryArrowAutoAttack und TryUnarmedMagic
+   wiederholen Handlungs-, Bewegungs-, Ziel- und Taktpruefungen sowie passive
+   Ausloeser. Gemeinsam: Zulassung, Takt, Aktionskennung und Abbruchgruende.
+   Separat: sofortiger Pfeilabschuss, verzoegerter Magieabschuss, Nahkontakt
+   und zweite Hand. Unterschiedliche Zeitpunkte sind keine unnoetige Kopie.
+   Keine Aenderung akzeptierter Animationen/Release-Zeitpunkte im Refactoring.
+
+4. Zielabfragen: TActorIterator<ACelestCreature> in 19 Quellzeilen in 11
+   Runtime-cpp-Dateien; einzelne Zeilen enthalten mehrere Iteratoren.
+   Nicht alles ist Flaechenschaden: auch Zielwahl, Sicht-Ignorierlisten,
+   Knockback und Tarnung. Gemeinsame raeumliche Kandidatenabfrage plus
+   separate Filter fuer Lebenszustand/Angreifbarkeit, genaue Form, Sicht,
+   Sortierung/Zufall, Limit und Trefferwiederholung.
+   Beispiele: CelestHunterEffects.cpp:17, CelestPhysicalArea.cpp:32,
+   CelestAreaHitSequence.cpp:29, CelestTargeting.cpp:24.
+   Vor Umstellung Kollisionsobjekttypen pruefen, Komponenten zu Actors
+   deduplizieren und bisherige Mittelpunkt-/Oberflaechenregeln erhalten.
+   Aura-Ziele, die nicht mehr in der Kandidatenmenge sind, trotzdem entfernen.
+   Unreal bietet OverlapMultiByObjectType fuer Sphere/Box/Capsule:
+   https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UWorld/OverlapMultiByObjectType
+
+5. Schaden ueber Zeit: ProcessDebuffs in CelestPlayerDebuffs.cpp und
+   CelestCreatureDebuffs.cpp hat nahezu dieselbe Termin-, Catch-up-, Quellen-
+   und Ablaufverarbeitung. Gemeinsamer Scheduler mit zielabhaengiger Anwendung
+   ist sinnvoll. Tod kann die Effektsammlung waehrend der Verarbeitung leeren:
+   diese bereits beruecksichtigte Wiedereintrittssicherheit erhalten.
+
+6. Schadensaufbau: BuildAttack ist bereits gemeinsam; das Zusammenstellen
+   von Basiswerten, Buffs, Multiplikatoren und Treffermetadaten erfolgt dennoch
+   in mehreren Skillfamilien separat. Bestehenden Baustein erweitern statt
+   zweite Schadensengine bauen. Momentaufnahme bei Abschuss, aktuelle Werte
+   pro Tick, Mischschaden und Zielpassives muessen explizite Regeln bleiben.
+
+Umbaureihenfolge
+A. Verhaltensregressionen fuer Kosten/Cooldown (auch Kunai/feste Intervalle),
+   Start/Abbruch/Folgeaktionen, Zielwechsel/Tod und einmalige passive Ausloeser.
+B. Gemeinsame Cooldownverwaltung und gemeinsame DoT-Terminverarbeitung.
+C. Expliziter Aktionskontext und einheitlicher Abschluss/Abbruch; danach die
+   drei Auto-Attack-Wege und Skillfamilien schrittweise anbinden.
+D. Gemeinsame raeumliche Zielabfrage, dann jede bisherige Suche einzeln
+   migrieren und Geometrie/Deckung/Ziellimits sowie Arbeit pro Feld messen.
+E. Netzwerkbudget und Darstellungs-RPCs separat pruefen. Weniger C++-Kopien
+   reduziert nicht automatisch replizierte Daten oder Netzwerkverkehr.
+
+Erfolgskriterien
+Keine geaenderten Kosten, Cooldowns, Zielanzahlen, Trefferzeitpunkte oder
+passiven Ausloeser; Dedicated bleibt autoritativ. Gruppen/Sonderressourcen
+bleiben deaktiviert. Bestehende Tests plus neue Uebergangsregressionen bestehen.
+Replicationsaenderungen erfordern Feldvertrag, 13 Klassenbudgets und normalen
+Dedicated-Beitritt. Kein pauschaler Umbau in eine universelle Skillfunktion.
+
+Umsetzung: Wiederverwendbarer Kampfablauf, 06.11.2026
+Die vorstehenden Befunde beschreiben den Zustand vor diesem Umbau.
+
+1. Castzustand: FCelestCastContext fasst Ausfuehrungstyp, Rank-Snapshots,
+   Heilungs-/Bufflevel, Ziel und Timer zusammen. BeginSkillAction legt den
+   Typ fest; FinishSkillAction beendet und leert den gesamten Kontext.
+   CompleteSkillCast dispatcht nach dem Typ. Familien-Cleanup bleibt explizit.
+   Auch Schild-Folgetreffer und Abbrueche behalten ihren eigenen Lebenszyklus.
+2. Wiederverwendung/Wartbarkeit: RecordSkillCooldown ersetzt 19 bisherige
+   Schreibstellen; nur noch ein Runtime-Schreibpfad fuegt Cooldowns hinzu.
+   Verzoegerter Kunai-Cooldown, feste Intervalle und passive Regeln bleiben
+   erhalten. ProcessPeriodic vereinheitlicht DoT-Termine und Catch-up fuer
+   Spieler und Kreaturen. CanStartAutoAttack teilt die gemeinsame Zulassung
+   zwischen Nahkampf, Pfeil und Magie. Die bearbeiteten Kernimplementierungen
+   sind formatiert; .clang-format legt eine wiederholbare Formatierung fest.
+3. Replikation: TargetedModifierRanks und CatalogName bleiben Dedicated-only.
+   Der Client erhaelt drei aufbereitete Modifikatorwerte fuer Kosten, Cast und
+   Cooldown. Feldvertrag und echte FRepLayout-Serialisierung/Deserialisierung
+   sind abgedeckt. Alle 13 Kataloge liegen zwischen 34.193 und 41.759 Byte.
+   Das Maximum sinkt von 46.085 auf 41.759 Byte; Reserve zur 48.000-Grenze
+   steigt von 1.915 auf 6.241 Byte. Das Paketlimit wurde nicht angehoben.
+4. RPCs: fuenf kurzlebige Facing-/Windup-Multicasts sind Unreliable; ein
+   doppelter SoulFacing-Aufruf entfaellt. Bewegung, Schildphasen und das
+   Beenden anhaltender Darstellung behalten ihre benoetigte Zustellung.
+5. Flaechensuche: CelestSpatialTargets::Gather verwendet Physik-Overlaps und
+   dedupliziert Komponenten zu Kreaturen. PhysicalArea, AreaHitSequence,
+   Hunter-Flaechen und BatchArea verwenden die gemeinsame Kandidatensuche.
+   Exakte Geometrie, Deckung, Limits und bestehende Zielregeln bleiben danach
+   getrennte Filter. Aura entfernt auch Ziele, die den Suchbereich verlassen.
+
+Validierung
+- Unreal Build erfolgreich; 38 native Testgruppen erfolgreich.
+- Neue Gruppe Celest.Combat.Reuse: Cooldown-Sonderregeln, lokale Zielsuche,
+  Komponentenduplikate, Ortswechsel, Replikations-Roundtrip und RPC-Vertrag.
+- Bestehende Skillfamilien, Schildfolge, SoulCollection, Auto-Attack,
+  Heilung/Buffs, Deckung/Aura und UI-Vertraege erneut geprueft.
+- Testlauf: unreal/TestCombatReuse.ps1; Log: tmp/combat-reuse-native.log.
+- Installation: unreal/InstallCombatReuse.ps1; 43 Dateien mit SHA256 geprueft.
+  Manifest: tmp/combat-reuse-installed.json; Sicherung im Spielprojekt unter
+  Saved/CombatReuseBackup/20261106-135005-448.
+
+Grenzen und verbleibende Weiterentwicklung
+Dies zentralisiert die gemeinsamen Regeln; spezifische Schadens-/Release-
+mechaniken bleiben bewusst in ihren Skillfamilien. Noch kein vollstaendig
+nummernfreies Skillplansystem und keine vollstaendige Zerlegung des Character
+in Komponenten. Einzelne Weltsuchen fuer Zielwahl/Tarnung bleiben ausserhalb
+bestehender Flaecheneffektpfade. Keine Mehrspieler-Lastmessung, kein simulierter
+Paketverlusttest; Gruppen und Sonderressourcen bleiben wie geplant deaktiviert.
+
+Abschlussnachweise
+- 47 zusaetzliche Backendtests bestanden (Flaechen, Debuffs, Tooltip und
+  Eintritt/Speicherung/Steuerung). Ein veralteter Debuff-Test erwartete noch
+  deaktivierte Flaechenskills 31/112; er prueft jetzt deren vorhandene Plaene.
+  Log: tmp/reuse-backend-tests.log.
+- Normaler Dedicated-Beitritt fuer alle sechs aktuell vorhandenen Charaktere
+  erfolgreich: Herby, Lumi, Heili, Schurki, Tanky und Schatti. Jeweils Pawn,
+  bereite Lebens-/Manawerte, Stats, vollstaendiger fuer den Charakter sichtbarer
+  Skillkatalog und HUD im Viewport bestaetigt. Die Playing-Schranke prueft die
+  replizierten Werte; das Skript prueft Pawn/Katalog/HUD zusaetzlich explizit.
+  Herby hat 29 sichtbare Skills, die anderen jeweils 32. Die 13 vollstaendigen
+  Klassenkataloge werden unabhaengig davon im nativen Budgettest geprueft.
+- Live-Liste: tmp/reuse-live-characters.json; Ergebnis:
+  tmp/all-classes-live-entries.json. Der alte Testlisten-Eintrag Juergen/Hunter
+  existiert im aktuellen Roster nicht mehr; Schatti/Summoner ist vorhanden.
+- Das Live-Testskript verwendet reflektierte UFUNCTION-Aufrufe und sucht das
+  HUD unter den Widgets des aktuellen Controllers. Fehler werden sofort
+  gespeichert; alte Ergebnisse werden beim Start geleert.
+
+Abschluss der fuenf konkreten Strukturpunkte, zweite Runde 06.11.2026
+Die zuvor genannten verbleibenden Umbauten sind im aktuellen Singleplayer-
+Skillumfang jetzt umgesetzt; dies ist keine Freigabe der spaeteren Gruppenphase.
+
+1. Zustandsverantwortung
+   Dance, AreaSequence, Breakthrough, Shield und BoundShot besitzen jeweils
+   einen eigenen typisierten Zustand in CelestCombatActionState.h. Abbruch
+   fuehrt zuerst notwendiges Timer-/Bewegungs-Cleanup aus und setzt danach
+   den Familienzustand zurueck. Der gemeinsame Castkontext bleibt getrennt.
+   Replizierte Darstellungsfelder und UObject-Referenzen behalten ihre bisherigen
+   Lebensdauer-/Replikationseigenschaften. Keine Animationsassets geaendert.
+2. Gemeinsame Ausfuehrung
+   CelestSkillDamage.cpp fuehrt Basis-/Angriffswerte, aktive Schadensboni,
+   passive Modifikatoren und Kanal-Multiplikatoren zusammen. Einzelangriffe,
+   Pfeile, physische Flaechen, Tanz, gebundener Schuss und Batch-Flaechen nutzen
+   diesen Pfad. DoT-/Kreaturenbonus erhalten weiterhin den selben Multiplikator;
+   Zeitpunkte, Kosten und Mischschaden bleiben explizite Regeln.
+   CelestAreaPlan.h ersetzt JSON-Zugriffe im laufenden Flaechen-Tick durch feste
+   Ausfuehrungsdaten. JSON wird vor der Ausfuehrung validiert und einmal gelesen.
+   Wiederkehrende Eigenschaften werden im Laufzeitpfad als benannte Felder
+   behandelt. Eindeutige Katalogidentitaeten verbleiben in der Definitionsgrenze.
+3. Replikationsbudget
+   Unveraendert maximal 41.759 Byte, alle 13 Kataloge unter 48.000 Byte. Neue
+   Zustandsobjekte und Flachenausfuehrungsdaten sind nicht repliziert.
+   Durchbruch uebermittelt sein Bewegungsziel an den Client, damit dessen
+   lokale Kollisions-Ignorierliste denselben begrenzten Bewegungskorridor nutzt.
+4. RPC-Zustellung
+   Zusaetzlich sind MovementBuffActivated und BodyBuffActivated Unreliable:
+   beide starten nur selbst endende Darstellung. Zustandsbeendigung, Bewegung,
+   Schildphasen und Durchbruch-Kollision bleiben Reliable. Reflection prueft
+   die Zuordnung aller sieben normalen kurzlebigen Meldungen sowie der
+   benoetigten zuverlaessigen Zustandsuebergaenge. PreviewWindGesture ist eine
+   gesonderte manuell ausgeloeste Entwicklerdiagnose.
+5. Zielsuche und Messung
+   Zielaufnahme, Trainings-Flaechenangriff, Tanzangriff, Durchbruch, Bewegungs-
+   und Bodenpruefungen nutzen lokale Physikabfragen. IgnoreCombatants begrenzt
+   Ignorierlisten auf den jeweiligen Trace/Sweep. Auch die bisherigen globalen
+   Spieler-Ignorierlisten in Flaechenpfaden entfallen.
+   Der einzige verbleibende Runtime-TActorIterator<ACelestCreature> betrifft
+   das einmalige weltweite Entfernen der eigenen Bedrohung beim Tarnen. Diese
+   Operation darf keine entfernten Aggrolisten vergessen und bleibt global.
+   Probe mit 1.000 entfernten Kreaturen: 100 Overlap-Abfragen liefern zusammen
+   100 Kandidaten; Iteratorvergleich besucht 100.200 Actors. Messung 0,169 ms
+   gegen 4,997 ms. Keine allgemeine Serverkapazitaets- oder FPS-Aussage daraus.
+
+Abschlussvalidierung dieser Runde
+- Build erfolgreich; alle 38 nativen Gruppen einschliesslich Schadenskanal-
+  Regression, lokaler Kollisions-Ignorierliste und raeumlicher Probe bestanden.
+- Alle sechs vorhandenen Charaktere treten normal erfolgreich bei, inklusive
+  Pawn, bereiten Werten, vollstaendigem sichtbarem Katalog und HUD.
+- Dieselben sechs Beitritte bestehen auch mit 15 Prozent ein- und ausgehendem
+  Paketverlust sowie 80 ms ausgehender Verzoegerung. Engine-Logs bestaetigen
+  aktivierte Simulation. Dies prueft Beitritt/Replikation unter Stoerungen;
+  kein gleichzeitiger Gruppenkampf oder visueller Beobachtertest.
+- tmp/combat-completion-build.log; tmp/combat-completion-tests.log;
+  tmp/all-classes-live-entries.json; tmp/all-classes-impaired-entries.json.
+- 30 Dateien mit Hashpruefung installiert; veralteter PhysicalSkillDamage-
+  Header gesichert und entfernt. Backup im Spielprojekt:
+  Saved/CombatReuseBackup/20261106-144108-689.
+- Gruppen-/Beobachtertest und gleichzeitiger Mehrspieler-Lasttest gehoeren zur
+  spaeteren Gruppenphase und werden durch diese Nachweise nicht vorweggenommen.
+
+Vergleichbare Zeilenbilanz ohne Tests
+Methodik: Ausgangsdateien aus Installationsbackups rekonstruieren; Vorher und
+Nachher mit derselben clang-format-Konfiguration formatieren. Nur Runtime-cpp
+und Header, keine Tests oder generierten Iconlisten. Keine Aussage ueber
+Algorithmuskomplexitaet aus blosser Zeilenanzahl ableiten.
+Erste Runde: physisch +1.639, bei gleicher Formatierung +43 Zeilen.
+Zweite Runde: physisch +961, bei gleicher Formatierung +186 Zeilen.
+Beide Runden zusammen: physisch +2.600, normiert +229 Zeilen.
+Die normierte Zunahme enthaelt insbesondere explizite Zustands-/Plandatentypen,
+Validierung und gemeinsame Schnittstellen. Wiederverwendung spart Kopien und
+kuenftige Aenderungsstellen; sie garantiert keinen sofortigen Nettozeilenabbau.
+Details: tmp/combat-line-comparison.json.

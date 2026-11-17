@@ -1,0 +1,5752 @@
+{
+  "date": "2026-10-31",
+  "scope": "Local canonical data and exported numeric execution paths; a path does not prove full skill semantics, visuals or server-release acceptance.",
+  "summary": {
+    "definitions": 256,
+    "assigned": 245,
+    "reserve": 11,
+    "types": {
+      "passive": 70,
+      "skill": 127,
+      "selfBuff": 41,
+      "movement": 3,
+      "buff": 15
+    },
+    "assignedTypes": {
+      "passive": 67,
+      "skill": 126,
+      "selfBuff": 37,
+      "movement": 3,
+      "buff": 12
+    },
+    "classMapped": 245,
+    "activeAssigned": 178,
+    "activeWithAnyPath": 136,
+    "activeWithoutPath": 42,
+    "attack": 81,
+    "buffSelf": 47,
+    "healSelf": 7,
+    "passiveWithStats": 43,
+    "passiveWithoutStats": 8,
+    "missingFirstLearningLevel": [],
+    "missingLaterLearningLevels": 0,
+    "errors": []
+  },
+  "classes": [
+    {
+      "class": "gladiator",
+      "total": 32,
+      "active": 19,
+      "passive": 13,
+      "attack": 7,
+      "buff": 5,
+      "healing": 0,
+      "passiveStats": 9,
+      "withoutActivePath": 7
+    },
+    {
+      "class": "herbalist",
+      "total": 32,
+      "active": 19,
+      "passive": 13,
+      "attack": 9,
+      "buff": 5,
+      "healing": 1,
+      "passiveStats": 7,
+      "withoutActivePath": 4
+    },
+    {
+      "class": "adventurer",
+      "total": 32,
+      "active": 18,
+      "passive": 14,
+      "attack": 3,
+      "buff": 4,
+      "healing": 1,
+      "passiveStats": 8,
+      "withoutActivePath": 9
+    },
+    {
+      "class": "butcher",
+      "total": 32,
+      "active": 20,
+      "passive": 12,
+      "attack": 12,
+      "buff": 5,
+      "healing": 0,
+      "passiveStats": 8,
+      "withoutActivePath": 3
+    },
+    {
+      "class": "villian",
+      "total": 32,
+      "active": 21,
+      "passive": 11,
+      "attack": 10,
+      "buff": 6,
+      "healing": 0,
+      "passiveStats": 8,
+      "withoutActivePath": 5
+    },
+    {
+      "class": "summoner",
+      "total": 32,
+      "active": 20,
+      "passive": 12,
+      "attack": 3,
+      "buff": 6,
+      "healing": 0,
+      "passiveStats": 9,
+      "withoutActivePath": 10
+    },
+    {
+      "class": "ritualist",
+      "total": 32,
+      "active": 17,
+      "passive": 15,
+      "attack": 8,
+      "buff": 2,
+      "healing": 0,
+      "passiveStats": 6,
+      "withoutActivePath": 7
+    },
+    {
+      "class": "druid",
+      "total": 32,
+      "active": 18,
+      "passive": 14,
+      "attack": 8,
+      "buff": 3,
+      "healing": 0,
+      "passiveStats": 8,
+      "withoutActivePath": 7
+    },
+    {
+      "class": "healer",
+      "total": 32,
+      "active": 20,
+      "passive": 12,
+      "attack": 6,
+      "buff": 3,
+      "healing": 5,
+      "passiveStats": 8,
+      "withoutActivePath": 6
+    },
+    {
+      "class": "shaman",
+      "total": 32,
+      "active": 18,
+      "passive": 14,
+      "attack": 9,
+      "buff": 4,
+      "healing": 0,
+      "passiveStats": 8,
+      "withoutActivePath": 5
+    },
+    {
+      "class": "luminet",
+      "total": 32,
+      "active": 20,
+      "passive": 12,
+      "attack": 8,
+      "buff": 2,
+      "healing": 1,
+      "passiveStats": 8,
+      "withoutActivePath": 9
+    },
+    {
+      "class": "knight",
+      "total": 32,
+      "active": 17,
+      "passive": 15,
+      "attack": 7,
+      "buff": 6,
+      "healing": 0,
+      "passiveStats": 10,
+      "withoutActivePath": 4
+    },
+    {
+      "class": "hunter",
+      "total": 32,
+      "active": 20,
+      "passive": 12,
+      "attack": 7,
+      "buff": 5,
+      "healing": 0,
+      "passiveStats": 9,
+      "withoutActivePath": 8
+    }
+  ],
+  "skills": [
+    {
+      "number": 1,
+      "name": "Erleuchtung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid",
+        "healer",
+        "shaman",
+        "luminet"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 2,
+      "name": "Überleben",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 3,
+      "name": "Abräumer",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Abschöpfen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 5,
+      "name": "Adaption",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 6,
+      "name": "Adrenalin",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid",
+        "shaman"
+      ],
+      "runtime": [
+        "attackTriggeredPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerCondition",
+        "triggerConditionStatus"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Armbrusttraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 8,
+      "name": "Astralkörper",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Ätherregen",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid",
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Auf der Jagd",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 11,
+      "name": "Aufgeladener Schlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Aufladung",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Ausbruch der Wut",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 14,
+      "name": "Ausweichrolle",
+      "type": "movement",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 15,
+      "name": "Beben",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Wasserfesseln",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Blutklinge",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Bogenschießtraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 19,
+      "name": "Brecher der Deckung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack",
+        "activationThreat"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "shieldStrike"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Brecher des Lichts",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.0.criticalImmunityStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 21,
+      "name": "Dash",
+      "type": "movement",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "summoner"
+      ],
+      "runtime": [
+        "directionalDash"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 22,
+      "name": "Dolchtraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 23,
+      "name": "Donnernde Lanze",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [
+        "castTimeSeconds: knight"
+      ],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "shieldCharge"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Doppelschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 25,
+      "name": "Doppelsprung",
+      "type": "movement",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "movement.heightStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 26,
+      "name": "Dual Axttraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 27,
+      "name": "Dunkler Schlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Eiserner Schild",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 29,
+      "name": "Eislanze",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist",
+        "druid",
+        "healer",
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Eisranken",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid",
+        "healer"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Elektrisches Feld",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Elementarenergie",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "targetHitPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerConditionStatus",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Energie Umwandler",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 34,
+      "name": "Energieausbruch",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "buffSelf",
+        "absorptionShield"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Energieentladung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Energieschlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid",
+        "healer",
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Entzugspfeil",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Erdbeben",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher",
+        "shaman"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Erdbrecher",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Erlösendes Feld",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack",
+        "activationThreat"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Erste Hilfe",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "luminet"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 42,
+      "name": "Erwachen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attackTriggeredPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerCondition",
+        "triggerConditionStatus"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Erweiterung der Sinne",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "villian",
+        "summoner",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 44,
+      "name": "Erweiterung des Geistes",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 45,
+      "name": "Erweiterung des Körpers",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "adventurer",
+        "butcher",
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 46,
+      "name": "Ewiges Eis",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 47,
+      "name": "Explosionspfeil",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 48,
+      "name": "Feuer der Verdammten",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "effects.0.damageBasisStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.1.slowLifetimeStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "soulGenerationSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 49,
+      "name": "Feuerball",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Feuerlanze",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 51,
+      "name": "Feuerpfeil",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner",
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 52,
+      "name": "Glück des Narrens",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 53,
+      "name": "Gebundener Schuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack",
+        "boundShotRollPair"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "physicalProjectile"
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Gefrierbrand",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "targetHitPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 55,
+      "name": "Brecher des Geistes",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack",
+        "activationThreat"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "shieldStrike"
+      ]
+    },
+    {
+      "number": 56,
+      "name": "Geladener Nebel",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackArea.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 57,
+      "name": "Gezielter Blitz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 58,
+      "name": "Kuss der Aurora",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 59,
+      "name": "Göttlicher Schutz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 60,
+      "name": "Hoffnungsschimmer",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "healer",
+        "luminet"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 61,
+      "name": "Holzspalter",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 62,
+      "name": "Infernal Zyklon",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 63,
+      "name": "Kettenschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "tetherSettings.delayRelationToCastTimeStatus",
+          "value": "pending"
+        },
+        {
+          "path": "tetherSettings.highBossArcHeightStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "tetherSettings.enemyPullSelectionStatus",
+          "value": "pending"
+        },
+        {
+          "path": "tetherSettings.levelFourBehaviorStatus",
+          "value": "pending"
+        },
+        {
+          "path": "tetherSettings.worldAnchorEligibilityStatus",
+          "value": "pending"
+        },
+        {
+          "path": "tetherSettings.worldAnchorRangeStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "tetherSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 64,
+      "name": "Heilung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 65,
+      "name": "Klingentornado",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 66,
+      "name": "Kopfschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.criticalImmunityStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "physicalProjectile"
+      ]
+    },
+    {
+      "number": 67,
+      "name": "Körperbeherrschung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "villian"
+      ],
+      "runtime": [
+        "permanentStats",
+        "targetedModifiers"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 68,
+      "name": "Kristallisierte Wasserspähre",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 69,
+      "name": "Kugelblitz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 70,
+      "name": "Kunai Todesstoß",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "usageRestrictions.pvpDamageFactorStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "burstUsage.belowTargetHealthFractionByLevel",
+        "burstUsage.usesBelowThresholdByLevel",
+        "attackExecution.armorIgnoreFractionByLevel"
+      ],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 71,
+      "name": "Lebensessenz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 72,
+      "name": "Lebenssauger",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 73,
+      "name": "Lucky Strike",
+      "type": "passive",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 74,
+      "name": "Festigung des Glaubens",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 75,
+      "name": "Verstärkung des Körpers",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "adventurer",
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 76,
+      "name": "Infernaler Kreuzschlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 77,
+      "name": "Mächtiger Hieb",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "butcher",
+        "knight"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 78,
+      "name": "Göttliche Heilung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 79,
+      "name": "Mentale Erweiterung",
+      "type": "selfBuff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 80,
+      "name": "Beweglichkeit",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "villian",
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "movementGold"
+      ]
+    },
+    {
+      "number": 81,
+      "name": "Naturgewalt",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 82,
+      "name": "Schutz Aura",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 83,
+      "name": "Opfergabe",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attackSkillPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "attackSacrificeSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 84,
+      "name": "Lähmung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "targetHitPassive"
+      ],
+      "markers": [
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerCondition",
+        "triggerConditionStatus"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 85,
+      "name": "Pforte der Verbannung",
+      "type": "skill",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 86,
+      "name": "Präzisionsschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.criticalImmunityStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 87,
+      "name": "Rotier Schlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 88,
+      "name": "Salve",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackArea.centerTracking",
+          "value": "pending"
+        },
+        {
+          "path": "attackArea.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "attackExecution.projectileWavesByLevel"
+      ],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 89,
+      "name": "Schädelspalter",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 90,
+      "name": "Schattendolch",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack",
+        "stealthAttack",
+        "shadowCharge"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 91,
+      "name": "Schattenfalle",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements",
+        "trapSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 92,
+      "name": "Schattenschlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack",
+        "stealthAttack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 93,
+      "name": "Schildangriffstraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 94,
+      "name": "Schildstoß",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack",
+        "forcedBasicAttackTarget"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "shieldStrike"
+      ]
+    },
+    {
+      "number": 95,
+      "name": "Schildsturm",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "shieldCharge"
+      ]
+    },
+    {
+      "number": 96,
+      "name": "Schmetterschlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 97,
+      "name": "Schockschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 98,
+      "name": "Schockwelle der Regeneration",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 99,
+      "name": "Schrei der Unterwelt",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackExecution.knockbackResistanceStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 100,
+      "name": "Schwäche des Fleisches",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 101,
+      "name": "Schwerter des Lichtes",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer",
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 102,
+      "name": "Schwerttraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 103,
+      "name": "Seelenfessel",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 104,
+      "name": "Seelenqual",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 105,
+      "name": "Seelenernte",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "soulHarvestSettings.damageAndHealingScalingByHitCountStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "soulHarvestSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 106,
+      "name": "Sprungschlag",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "adventurer",
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackArea.timingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "movement.heightStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 107,
+      "name": "Stählerne Rüstung",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 108,
+      "name": "Strahlendes Aurafeld",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "areaSettings",
+        "sustainedActionSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 109,
+      "name": "Sturm der Wut",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackArea.timingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 110,
+      "name": "Sturm des Feuers",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 111,
+      "name": "Sturmklinge",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 113,
+      "name": "Tödlicher Tanz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack",
+        "movingTargetChain"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 114,
+      "name": "Überlebenswille",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "adventurer",
+        "knight"
+      ],
+      "runtime": [
+        "attackTriggeredPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerCondition",
+        "triggerConditionStatus"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 115,
+      "name": "Überschallklinge",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 116,
+      "name": "Unerschöpfliche Hoffnung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 117,
+      "name": "Urteil des Himmels",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 118,
+      "name": "Vakuumimpuls",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "effects.0.actionRestrictionsStatus",
+          "value": "pending"
+        },
+        {
+          "path": "effects.0.airbornePullStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 119,
+      "name": "Verbessertes Nachladen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 120,
+      "name": "Reaper",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "soulStorageSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 121,
+      "name": "Verstärkter Pfeil",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "arrow"
+      ]
+    },
+    {
+      "number": 122,
+      "name": "Voll Durchziehen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 123,
+      "name": "Wiederaufladung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "passiveCooldownReduction"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 124,
+      "name": "Wiederherstellung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "healSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 125,
+      "name": "Windfesseln",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 126,
+      "name": "Wirbelnde Klinge",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "villian"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 127,
+      "name": "Wutexplosion",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackArea.timingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 128,
+      "name": "Wutklinge",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 129,
+      "name": "Ewige Verderbnis",
+      "type": "passive",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 131,
+      "name": "Zweihändiges Axttraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 132,
+      "name": "Zweihändiges Streitkolbentraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 133,
+      "name": "Tamen",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "taming.itemConsumptionStatus",
+          "value": "pending"
+        },
+        {
+          "path": "learningLimits.status",
+          "value": "secondSpecialistPending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 134,
+      "name": "Bindung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "learningLimits.status",
+          "value": "secondSpecialistPending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 135,
+      "name": "Kontrolle",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "companionControlSettings.maximumControlledCreaturesByLevel"
+      ],
+      "specialFields": [
+        "companionControlSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 136,
+      "name": "Beschwören",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 137,
+      "name": "Zurückrufen",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 138,
+      "name": "Zucht",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "learningLimits.status",
+          "value": "secondSpecialistPending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 139,
+      "name": "Ausdauertraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 140,
+      "name": "Standhaft",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "butcher",
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 141,
+      "name": "Eiserner Wille",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "attributeConversionBonus"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 142,
+      "name": "Ausweichtraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "summoner",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 143,
+      "name": "Immunität",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 144,
+      "name": "Rüstungstraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 145,
+      "name": "Durchhalten",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "adventurer"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 146,
+      "name": "List des Schurken",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 147,
+      "name": "Erweckung der Leidenschaft",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 148,
+      "name": "Scharfer Instinkt",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 149,
+      "name": "Macht der Wildnis",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "shaman"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 150,
+      "name": "Macht des Begleiters",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "adventurer",
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "buffUnavailable": "Begleiterbuff: benötigt die Begleiter-Ausführung."
+    },
+    {
+      "number": 151,
+      "name": "Für die Ehre",
+      "type": "selfBuff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 152,
+      "name": "Giftpfeil",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 153,
+      "name": "Treffsicherheit",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 154,
+      "name": "Auge des Falken",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 155,
+      "name": "Sechster Sinn",
+      "type": "selfBuff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 156,
+      "name": "Waldläufer",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 157,
+      "name": "Pfeil der Vorfahren",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "astralVisualSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "ancestorsOnly"
+      ]
+    },
+    {
+      "number": 158,
+      "name": "Provozieren",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf",
+        "damageThreatModifier"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "toggleSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 159,
+      "name": "Kritische Schläge",
+      "type": "selfBuff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 160,
+      "name": "Stolz des Kriegers",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 161,
+      "name": "Energie der Wut",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "buffUnavailable": "Diese Wirkung ist im Spiel noch nicht verfügbar: Ressourcengewinn durch Angriffe."
+    },
+    {
+      "number": 162,
+      "name": "Innere Kraft",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 163,
+      "name": "Volles Potential",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual",
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 164,
+      "name": "Natürlicher Schutz",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 165,
+      "name": "Aura Unterdrückung",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "herbalist",
+        "luminet"
+      ],
+      "runtime": [
+        "buffSelf",
+        "damageThreatModifier"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 166,
+      "name": "Alles im Fluss",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 167,
+      "name": "Entgiftung",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 169,
+      "name": "Innere Unruhe",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 171,
+      "name": "Aktive Deckung",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "knight"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 172,
+      "name": "Kampfinstinkt",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 173,
+      "name": "Geist des Kriegers",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 174,
+      "name": "Blutrausch",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 175,
+      "name": "Bis in den Tot",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "attributeExchangeSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 176,
+      "name": "Ewiger Sieger",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attackTriggeredPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "triggerCondition",
+        "triggerConditionStatus"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 177,
+      "name": "Ungebrochen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "lethalDamageReprieve",
+        "permanentStats",
+        "targetedModifiers"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "movementGold"
+      ]
+    },
+    {
+      "number": 178,
+      "name": "Geist des Feuers",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 179,
+      "name": "Dunkle Macht",
+      "type": "buff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 180,
+      "name": "Seelenplage",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 181,
+      "name": "Arkane Aufladung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 182,
+      "name": "Macht der Seelen",
+      "type": "passive",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 183,
+      "name": "Gute Reflexe",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 184,
+      "name": "Hinterhältiger Pfeil",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "physicalProjectile"
+      ]
+    },
+    {
+      "number": 185,
+      "name": "Seelenschuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "targetMarkSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 186,
+      "name": "Seelensammler",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 187,
+      "name": "Hartes Training",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 188,
+      "name": "Dunkler Schleier",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "buffSelf",
+        "stealthWithPreparation"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "stealthSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 189,
+      "name": "Herz des Verräters",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "movementGold"
+      ]
+    },
+    {
+      "number": 190,
+      "name": "Keine Gnade",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 191,
+      "name": "Flinke Füße",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "villian",
+        "summoner"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "movementGold"
+      ]
+    },
+    {
+      "number": 192,
+      "name": "Macht des Felsens",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 193,
+      "name": "Macht des Wassers",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 194,
+      "name": "Herr der Elemente",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 195,
+      "name": "Lichtwaffe",
+      "type": "buff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 196,
+      "name": "Strahlende Rüstung",
+      "type": "buff",
+      "assigned": false,
+      "classes": [],
+      "runtime": [],
+      "markers": [],
+      "missing": [
+        "laterRankLearningLevels"
+      ],
+      "errors": [],
+      "specialFields": []
+    },
+    {
+      "number": 197,
+      "name": "Aurora-Segen",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 201,
+      "name": "Waffentraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "gladiator",
+        "herbalist",
+        "adventurer",
+        "butcher",
+        "villian",
+        "summoner",
+        "ritualist",
+        "druid",
+        "healer",
+        "shaman",
+        "luminet",
+        "knight",
+        "hunter"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 202,
+      "name": "Verbrennen",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "statusApplication"
+      ]
+    },
+    {
+      "number": 203,
+      "name": "Kanalisierung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 204,
+      "name": "Katalysator Rein",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 205,
+      "name": "Katalysator Unrein",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 206,
+      "name": "Lunare Inkanation",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "resurrectionSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 207,
+      "name": "Himmlische Aufopferung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 208,
+      "name": "Das ewige Wissen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "healer",
+        "luminet"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 209,
+      "name": "Verloren in der Dunkelheit",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 211,
+      "name": "Aurora Wellen",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "waveDamageProfile.hitFrequencyStatus",
+          "value": "pending"
+        },
+        {
+          "path": "attackArea.centerTracking",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 212,
+      "name": "Himmelsbrecher",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 213,
+      "name": "Strafendes Licht",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 214,
+      "name": "Ausbrennen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "passiveHealthDrain"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 215,
+      "name": "Heiliges Kreuz",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 216,
+      "name": "Heilige Vernichtung",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 217,
+      "name": "Göttliche Nova",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer",
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "visualSphereProfile.contractionTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 218,
+      "name": "Licht kristallenes Gefängnis",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "prisonSettings.bossInteractionStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "prisonSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 219,
+      "name": "Manaexplosion",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 220,
+      "name": "Bannmagie",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "castTimeStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 221,
+      "name": "Windschlitzer",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "herbalist",
+        "druid"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 222,
+      "name": "Vergessener Zauber",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "permanentStats",
+        "selectedSkillLevelGrant"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 223,
+      "name": "Geschwindigkeit der Dox",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "movementGold"
+      ]
+    },
+    {
+      "number": 224,
+      "name": "Macht des Feuers",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 225,
+      "name": "Macht des Geistes",
+      "type": "buff",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 226,
+      "name": "Seelenbegleiter",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "hunter"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "summonedCreatureSettings.currentHealthAdjustmentStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "summonedCreatureSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 227,
+      "name": "Dämonische Schockwelle",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 228,
+      "name": "Geheiligte Barriere",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "areaSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 229,
+      "name": "Spektralketten",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 230,
+      "name": "Blutiger Durchbruch",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 231,
+      "name": "Luminus",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 232,
+      "name": "Dunkler Impuls",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 233,
+      "name": "Kriegerischer Ansturm",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "gladiator"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 234,
+      "name": "Zorn des Henkers",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "butcher"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 235,
+      "name": "Meteoritenschauer",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 236,
+      "name": "Teufelspakt",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 237,
+      "name": "Morrak´s Meister",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "summonedCreatureSettings.threatAndAggroStatus",
+          "value": "pending"
+        },
+        {
+          "path": "summonedCreatureSettings.currentHealthAdjustmentStatus",
+          "value": "pending"
+        },
+        {
+          "path": "summonedCreatureSettings.rangedAttackRangeStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "summonedCreatureSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 238,
+      "name": "Attentäter",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual",
+        "physicalAttackRed"
+      ]
+    },
+    {
+      "number": 239,
+      "name": "Frostschauer",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements",
+        "tetherSettings",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 240,
+      "name": "Permafrost",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activationRequirements",
+        "tetherSettings",
+        "activation",
+        "toggleSettings",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 241,
+      "name": "Zahl der Opfer",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "ritualist"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "soulReserveBonusSettings",
+        "soulGenerationSettings",
+        "soulStorageSettings",
+        "activationRequirements",
+        "tetherSettings",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 242,
+      "name": "Assimilation",
+      "type": "selfBuff",
+      "assigned": true,
+      "classes": [
+        "healer"
+      ],
+      "runtime": [
+        "buffSelf"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "soulGenerationSettings",
+        "soulStorageSettings",
+        "activationRequirements",
+        "tetherSettings",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 243,
+      "name": "Technische Perfektion",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "villian"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "attributeConversionBonus",
+        "soulGenerationSettings",
+        "soulStorageSettings",
+        "activationRequirements",
+        "tetherSettings",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 244,
+      "name": "Naturgeist",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "summonedCreatureSettings.currentHealthAdjustmentStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "summonedCreatureSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 245,
+      "name": "Breitschwert-Training",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 246,
+      "name": "Wilde Bindung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "companionBondSettings.magicalPetAttackMappingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "companionBondSettings.physicalAttackFractionByLevel",
+        "companionBondSettings.physicalDefenseFractionByLevel",
+        "companionBondSettings.magicalDefenseFractionByLevel"
+      ],
+      "specialFields": [
+        "companionBondSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 247,
+      "name": "Beharrlichkeit",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [
+        "receivedCriticalPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "activation",
+        "reactiveBuffSettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "physicalGuardOrange"
+      ]
+    },
+    {
+      "number": 248,
+      "name": "Kreuzhieb",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 249,
+      "name": "Rudelangriff",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "packAttackSettings.preparationTimingStatus",
+          "value": "pending"
+        },
+        {
+          "path": "packAttackSettings.magicalCompanionDamageMappingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "packAttackSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 250,
+      "name": "Lebenstransfer",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "lifeTransferSettings.intervalSecondsByLevel",
+        "lifeTransferSettings.healingPerImpulseByLevel",
+        "lifeTransferSettings.healthCostPerImpulseByLevel",
+        "lifeTransferSettings.manaCostPerImpulseByLevel"
+      ],
+      "specialFields": [
+        "lifeTransferSettings"
+      ],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 251,
+      "name": "Blutender Schnitt",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "adventurer"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "extensionNeedsDefinition": [
+        "companionVulnerabilitySettings.damageBonusFractionByLevel"
+      ],
+      "specialFields": [
+        "companionVulnerabilitySettings"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 252,
+      "name": "Streitkolbentraining",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 253,
+      "name": "Gunst der Sylphen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "targetedModifiers"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 254,
+      "name": "Weisheit des Salamanders",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "targetedModifiers"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 255,
+      "name": "Felszähne",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack",
+        "physicalAreaAtImpact"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "directPhysical"
+      ]
+    },
+    {
+      "number": 256,
+      "name": "Felsensalve",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "animationTimingStatus",
+          "value": "provisional"
+        },
+        {
+          "path": "attackExecution.hitTimingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 257,
+      "name": "Feurige Leidenschaft",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "successfulAttackPassive"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [
+        "triggerConditionStatus",
+        "triggerCondition"
+      ],
+      "prerequisitePolicyVersion": 2,
+      "visualFamilies": [
+        "noAssignedVisual"
+      ]
+    },
+    {
+      "number": 258,
+      "name": "Erdsäule",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.knockbackResistanceStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "magicProjectile"
+      ]
+    },
+    {
+      "number": 259,
+      "name": "Weisheit des Erdweisen",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [
+        "permanentStats"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 260,
+      "name": "Läuterung",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "luminet"
+      ],
+      "runtime": [
+        "protectionFilters"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 261,
+      "name": "Dornige Rose",
+      "type": "passive",
+      "assigned": true,
+      "classes": [
+        "druid"
+      ],
+      "runtime": [
+        "targetedModifiers"
+      ],
+      "markers": [],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    },
+    {
+      "number": 262,
+      "name": "Durchdringender Schuss",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "summoner"
+      ],
+      "runtime": [
+        "attack"
+      ],
+      "markers": [
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2,
+      "attackRoutes": [
+        "physicalProjectile"
+      ]
+    },
+    {
+      "number": 263,
+      "name": "Stoßgebet",
+      "type": "skill",
+      "assigned": true,
+      "classes": [
+        "shaman"
+      ],
+      "runtime": [],
+      "markers": [
+        {
+          "path": "attackExecution.timingStatus",
+          "value": "pending"
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "specialFields": [],
+      "prerequisitePolicyVersion": 2
+    }
+  ]
+}

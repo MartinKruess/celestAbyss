@@ -1,0 +1,70 @@
+{
+  "status": "provisionalNamesConfirmedMechanicsPending",
+  "scope": "Four named future item drafts. No numeric rarity codes, stack limits, trade flags, prices, drop chances or creature mappings are assigned. Use the dedicated raw draft seed; generic item defaults are not approved values.",
+  "items": [
+    {
+      "name": "Common Binding Stone",
+      "name_de": "Gewöhnlicher Bindungsstein",
+      "name_eng": "Common Binding Stone",
+      "description_de": "Ein gewöhnlicher Bindungsstein für das spätere Zähmungssystem. Genaue Kreaturenzuordnung und Verbrauchsregeln sind noch offen.",
+      "description_eng": "A common binding stone for the future taming system. Exact creature compatibility and consumption rules remain undefined.",
+      "category": "taming",
+      "type": "BindingStone",
+      "contentStatus": "deferred",
+      "bindingStone": {
+        "key": "binding-stone-common",
+        "rarityKey": "common",
+        "mechanicsStatus": "pending"
+      },
+      "thumbnail": "ItemImages/Originals/gewöhnlich.png"
+    },
+    {
+      "name": "Uncommon Binding Stone",
+      "name_de": "Ungewöhnlicher Bindungsstein",
+      "name_eng": "Uncommon Binding Stone",
+      "description_de": "Ein ungewöhnlicher Bindungsstein für das spätere Zähmungssystem. Genaue Kreaturenzuordnung und Verbrauchsregeln sind noch offen.",
+      "description_eng": "An uncommon binding stone for the future taming system. Exact creature compatibility and consumption rules remain undefined.",
+      "category": "taming",
+      "type": "BindingStone",
+      "contentStatus": "deferred",
+      "bindingStone": {
+        "key": "binding-stone-uncommon",
+        "rarityKey": "uncommon",
+        "mechanicsStatus": "pending"
+      },
+      "thumbnail": "ItemImages/Originals/ungewöhnlich.png"
+    },
+    {
+      "name": "Rare Binding Stone",
+      "name_de": "Seltener Bindungsstein",
+      "name_eng": "Rare Binding Stone",
+      "description_de": "Ein seltener Bindungsstein für das spätere Zähmungssystem. Genaue Kreaturenzuordnung und Verbrauchsregeln sind noch offen.",
+      "description_eng": "A rare binding stone for the future taming system. Exact creature compatibility and consumption rules remain undefined.",
+      "category": "taming",
+      "type": "BindingStone",
+      "contentStatus": "deferred",
+      "bindingStone": {
+        "key": "binding-stone-rare",
+        "rarityKey": "rare",
+        "mechanicsStatus": "pending"
+      },
+      "thumbnail": "ItemImages/Originals/selten.png"
+    },
+    {
+      "name": "Unique Binding Stone",
+      "name_de": "Einzigartiger Bindungsstein",
+      "name_eng": "Unique Binding Stone",
+      "description_de": "Ein einzigartiger Bindungsstein für das spätere Zähmungssystem. Genaue Kreaturenzuordnung und Verbrauchsregeln sind noch offen.",
+      "description_eng": "A unique binding stone for the future taming system. Exact creature compatibility and consumption rules remain undefined.",
+      "category": "taming",
+      "type": "BindingStone",
+      "contentStatus": "deferred",
+      "bindingStone": {
+        "key": "binding-stone-unique",
+        "rarityKey": "unique",
+        "mechanicsStatus": "pending"
+      },
+      "thumbnail": "ItemImages/Originals/unique bindungsstein.png"
+    }
+  ]
+}

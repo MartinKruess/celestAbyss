@@ -1,0 +1,675 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestInventoryTypes.h"
+#include "CelestInventoryProtocol.h"
+#include "CelestCreature.h"
+#include "CelestCharacter.h"
+#include "CelestDevMonster.h"
+#include "CelestTamingChance.h"
+#include "CelestCompanionState.h"
+#include "CelestCompanionActor.h"
+#include "CelestCompanionNavigation.h"
+#include "CelestCombatHit.h"
+#include "CelestWorldPickup.h"
+#include "CelestStorageAccess.h"
+#include "CelestMerchant.h"
+#include "CelestLootPolicy.h"
+#include "EngineUtils.h"
+#include "CelestItemSlotWidget.h"
+#include "CelestQuantityWidget.h"
+#include "CelestPetNameWidget.h"
+#include "CelestPlayTypes.h"
+#include "Components/EditableTextBox.h"
+#include "Components/BoxComponent.h"
+#include "Components/TextBlock.h"
+#include "InputCoreTypes.h"
+#include "CelestGameMode.h"
+#include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
+#include "CelestStatsTestData.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
+#include "Engine/World.h"
+#include "Engine/DamageEvents.h"
+#include "GameFramework/DefaultPawn.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Misc/CommandLine.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestInventorySliceTest,"Celest.InventorySlice.Core",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestInventorySliceTest::RunTest(const FString&)
+{
+    FCelestItemDefinition Heal;Heal.Key=TEXT("test-small-heal-potion");Heal.Name=TEXT("Kleiner Heiltrank (Test)");Heal.StackLimit=500;Heal.Health=100;Heal.CooldownSeconds=60;
+    FCelestInventoryState Bag;Bag.Definitions.Add(Heal);
+    FCelestInventoryState SplitBag;SplitBag.Definitions.Add(Heal);
+    TestTrue(TEXT("Prepare a real 100-unit stack"),SplitBag.AddItem(Heal.Key,100));
+    if(SplitBag.Entries.Num()!=1)return false;
+    const FString SplitSource=SplitBag.Entries[0].InstanceId;
+    TestTrue(TEXT("Bind source stack"),SplitBag.AssignItem(SplitSource,0,0,false));
+    TestTrue(TEXT("Choose 50 units for an empty inventory slot"),SplitBag.Split(SplitSource,false,50,1));
+    TestEqual(TEXT("Splitting preserves original half"),SplitBag.Entries[0].Amount,50);
+    TestEqual(TEXT("Splitting creates chosen half"),SplitBag.Entries[1].Amount,50);
+    const FString SplitChild=SplitBag.Entries[1].InstanceId;
+    TestTrue(TEXT("New half has independent identity"),SplitChild!=SplitSource);
+    TestFalse(TEXT("Cannot split into occupied slot"),SplitBag.Split(SplitSource,false,1,1));
+    TestFalse(TEXT("Cannot split away entire source"),SplitBag.Split(SplitSource,false,50,2));
+    TestTrue(TEXT("Bind second half"),SplitBag.AssignItem(SplitChild,0,1,false));
+    TestTrue(TEXT("Dragging like stacks together merges them"),SplitBag.Move(SplitChild,0));
+    TestEqual(TEXT("Merged stack remains 100 units"),SplitBag.Entries[0].Amount,100);
+    TestTrue(TEXT("Merge removes duplicate toolbar reference"),SplitBag.Toolbar[1].IsEmpty());
+    TestTrue(TEXT("Choose only five of 100 units for storage"),SplitBag.Transfer(SplitSource,true,5));
+    TestEqual(TEXT("95 units stay in inventory"),SplitBag.Entries[0].Amount,95);
+    TestEqual(TEXT("Five units enter storage"),SplitBag.StorageEntries[0].Amount,5);
+    TestTrue(TEXT("Storage stack can also split"),SplitBag.Split(SplitBag.StorageEntries[0].InstanceId,true,2,7));
+    TestTrue(TEXT("Storage cleanup combines the two split parts"),SplitBag.CompactStorage());
+    TestEqual(TEXT("One stored stack after cleanup"),SplitBag.StorageEntries.Num(),1);
+    TestEqual(TEXT("Combined stored quantity preserved"),SplitBag.StorageEntries[0].Amount,5);
+    TestTrue(TEXT("All identities and toolbar references remain valid"),SplitBag.IsValid());
+    TestTrue(TEXT("Three identical potions stack"),Bag.AddItem(Heal.Key,3));
+    TestEqual(TEXT("One stack only"),Bag.Entries.Num(),1);
+    if(Bag.Entries.Num()!=1)return false;
+    TestEqual(TEXT("Three potion units"),Bag.Entries[0].Amount,3);
+    const FString Id=Bag.Entries[0].InstanceId;
+    TestTrue(TEXT("Stack can be bound"),Bag.AssignItem(Id,0,0,false));
+    TestTrue(TEXT("Two units can enter character storage"),Bag.Transfer(Id,true,2));
+    TestEqual(TEXT("Bag retains one unit"),Bag.Entries[0].Amount,1);
+    TestEqual(TEXT("Storage has two units"),Bag.StorageEntries[0].Amount,2);
+    TestTrue(TEXT("Consume last bag unit"),Bag.ConsumeOne(Id));
+    TestTrue(TEXT("Empty stack clears its toolbar reference"),Bag.Toolbar[0].IsEmpty());
+    TestFalse(TEXT("Duplicate consume cannot consume again"),Bag.ConsumeOne(Id));
+    TestTrue(TEXT("Storage withdrawal succeeds"),Bag.Transfer(Bag.StorageEntries[0].InstanceId,false,2));
+    TestTrue(TEXT("No storage copy remains"),Bag.StorageEntries.IsEmpty());
+    Bag.Gold=300;
+    TestTrue(TEXT("Deposit selected 50 gold"),Bag.TransferGold(true,50));
+    TestEqual(TEXT("250 gold remains"),Bag.Gold,250LL);TestEqual(TEXT("50 gold stored"),Bag.StorageGold,50LL);
+    TestFalse(TEXT("Cannot deposit more than owned"),Bag.TransferGold(true,251));
+    TestFalse(TEXT("Negative transfer rejected"),Bag.TransferGold(false,-1));
+    auto Root=MakeShared<FJsonObject>();auto Character=MakeShared<FJsonObject>();
+    Character->SetObjectField(TEXT("inventoryState"),CelestInventoryProtocol::Serialize(Bag));
+    auto D=MakeShared<FJsonObject>();D->SetStringField(TEXT("key"),Heal.Key);D->SetStringField(TEXT("name"),Heal.Name);D->SetNumberField(TEXT("stackLimit"),500);D->SetNumberField(TEXT("minimumLevel"),1);D->SetNumberField(TEXT("health"),100);D->SetNumberField(TEXT("mana"),0);D->SetNumberField(TEXT("cooldownSeconds"),60);
+    Root->SetArrayField(TEXT("itemCatalog"),{MakeShared<FJsonValueObject>(D)});
+    FCelestInventoryState Reloaded;
+    TestTrue(TEXT("Bag, storage and gold roundtrip together"),CelestInventoryProtocol::Parse(Root,Character,Reloaded));
+    TestEqual(TEXT("Reloaded potion amount retained"),Reloaded.Entries[0].Amount,2);TestEqual(TEXT("Reloaded money retained"),Reloaded.StorageGold,50LL);
+    auto Full=Bag;Full.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Full.Entries.Add(E);}
+    TestFalse(TEXT("Insufficient room rejects entire pickup, including possible partial merge"),Full.AddItem(Heal.Key,2));
+    TestEqual(TEXT("Failed pickup did not silently add one"),Full.Entries[0].Amount,499);
+    auto* World=UWorld::CreateWorld(EWorldType::Game,false);
+    auto* Creature=World->SpawnActor<ACelestCreature>();
+    TestTrue(TEXT("Creature initialized from reusable base"),Creature->InitializeCreature(1,80,100,25));
+    int32 DeathSignals=0;Creature->Changed.AddLambda([&](){if(Creature->bDead)++DeathSignals;});
+    TestEqual(TEXT("Overkill only applies remaining health"),Creature->TakeDamage(100,FDamageEvent(),nullptr,nullptr),80.f);
+    TestTrue(TEXT("Creature is dead"),Creature->bDead);
+    TestEqual(TEXT("Dead creature accepts no further damage"),Creature->TakeDamage(100,FDamageEvent(),nullptr,nullptr),0.f);
+    TestEqual(TEXT("Only one death transition"),DeathSignals,1);
+    auto* PS=World->SpawnActor<ACelestPlayerState>();
+    TSharedPtr<FJsonObject> Json;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(CelestStatsFixture()),Json);
+    FCelestAdmission Admission;TestTrue(TEXT("Stat fixture valid"),CelestStats::Parse(Json,Admission.StatProfile));
+    Admission.StatProfile.MaximumLevel=200;
+    Admission.StatProfile.ExperienceToNext={{1,6},{2,12},{3,18},{4,34},{5,60}};
+    Admission.StatProfile.SkillPointsOnReach={{1,0},{2,3},{3,5},{4,6},{5,7}};
+    PS->Load(Admission);
+    TestTrue(TEXT("First cube XP granted"),PS->GrantExperience(25));TestEqual(TEXT("First cube reaches level 3"),PS->Progress.Level,3);TestEqual(TEXT("Both passed level SP rewards granted"),PS->Progress.Skillpoints,8);
+    TestTrue(TEXT("Second cube XP granted"),PS->GrantExperience(25));TestTrue(TEXT("Third cube XP granted"),PS->GrantExperience(25));
+    TestEqual(TEXT("Three cubes reach level 5"),PS->Progress.Level,5);TestEqual(TEXT("XP remainder retained"),PS->Progress.Experience,5LL);TestEqual(TEXT("SP total through level 5"),PS->Progress.Skillpoints,21);
+    auto* Mode=World->SpawnActor<ACelestGameMode>();auto* PC=World->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(PS);
+    FCelestGameConnection Record;Record.Handle=FGuid::NewGuid();Mode->Connections.Add(PC,Record);
+    PS->Progress.Inventory=Bag;PS->Health.Current=1;
+    const FString UseId=PS->Progress.Inventory.Entries[0].InstanceId;
+    const int32 Revision=PS->Progress.Inventory.Revision;
+    const double ExpectedHealth=FMath::Min(PS->Health.Maximum,101.);
+    Mode->UseItem(PC,UseId,Revision);
+    TestEqual(TEXT("Authoritative potion use heals"),PS->Health.Current,ExpectedHealth);
+    TestEqual(TEXT("Potion use consumes exactly one"),PS->Progress.Inventory.Entries[0].Amount,1);
+    Mode->UseItem(PC,UseId,Revision);
+    TestEqual(TEXT("Duplicate revision cannot consume twice"),PS->Progress.Inventory.Entries[0].Amount,1);
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Cooldown rejects even a fresh revision"),PS->Progress.Inventory.Entries[0].Amount,1);
+    PS->Progress.Inventory=Bag;PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Full health permits consuming a potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    TestEqual(TEXT("Full health potion never overheals"),PS->Health.Current,PS->Health.Maximum);
+    TestTrue(TEXT("Full health potion still starts cooldown"),!PS->Progress.Inventory.Cooldowns.IsEmpty());
+    PS->Progress.Inventory.Cooldowns.Empty();PS->Health.Current=PS->Health.Maximum-1;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("One missing HP is sufficient; excess healing is discarded"),PS->Health.Current,PS->Health.Maximum);
+    TestTrue(TEXT("Last potion is consumed with only one HP missing"),PS->Progress.Inventory.Entries.IsEmpty());
+    PS->Progress.Inventory=Bag;PS->Progress.Inventory.Definitions[0].Health=0;PS->Progress.Inventory.Definitions[0].Mana=100;
+    PS->Mana.Current=PS->Mana.Maximum;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Full mana permits consuming a mana potion"),PS->Progress.Inventory.Entries[0].Amount,1);
+    TestEqual(TEXT("Mana potion never exceeds maximum"),PS->Mana.Current,PS->Mana.Maximum);
+    PS->Progress.Inventory.Cooldowns.Empty();PS->Mana.Current=PS->Mana.Maximum-1;
+    Mode->UseItem(PC,UseId,PS->Progress.Inventory.Revision);
+    TestTrue(TEXT("Mana potion consumed with one MP missing"),PS->Progress.Inventory.Entries.IsEmpty());
+    TestEqual(TEXT("Excess mana restoration is discarded"),PS->Mana.Current,PS->Mana.Maximum);
+    Mode->TransferGold(PC,true,50,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Gold transfer denied without storage interaction"),PS->Progress.Inventory.StorageGold,50LL);
+    Mode->TransferItem(PC,UseId,true,1,PS->Progress.Inventory.Revision);
+    TestTrue(TEXT("Item transfer denied without storage interaction"),PS->Progress.Inventory.StorageEntries.IsEmpty());
+    PS->Progress.Inventory=SplitBag;
+    const int32 BeforeSplit=PS->Progress.Inventory.Revision;
+    Mode->SplitStack(PC,SplitSource,false,10,3,BeforeSplit);
+    const int32 CountAfterSplit=PS->Progress.Inventory.Entries.Num();
+    Mode->SplitStack(PC,SplitSource,false,10,4,BeforeSplit);
+    TestEqual(TEXT("Repeated stale split cannot create another stack"),PS->Progress.Inventory.Entries.Num(),CountAfterSplit);
+    auto* Pawn=World->SpawnActor<ADefaultPawn>(FVector(-1000,0,300),FRotator::ZeroRotator);PC->Possess(Pawn);
+    auto* DamageTarget=World->SpawnActor<ACelestCreature>(FVector(-800,0,300),FRotator::ZeroRotator);
+    FCelestStatValue Attack;Attack.Key=TEXT("physicalAttack");Attack.Value=10.2;
+    FCelestStatValue Accuracy;Accuracy.Key=TEXT("accuracy");Accuracy.Value=350; // Verify damage deterministically, not a random miss.
+    PS->Stats.Values={Attack,Accuracy};
+    const FString OldCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    PC->ServerTrainingAttack_Implementation(DamageTarget,false);FCommandLine::Set(*OldCommand);
+    TestTrue(TEXT("T uses character attack 10.2 rather than a fixed 100"),FMath::IsNearlyEqual(DamageTarget->Health,69.8,1e-5));
+    TestFalse(TEXT("80-HP target survives a low-level basic test attack"),DamageTarget->bDead);
+    FCelestItemDefinition Mana=Heal;Mana.Key=TEXT("test-small-mana-potion");Mana.Name=TEXT("Manatrank (Test)");Mana.Health=0;Mana.Mana=100;
+    PS->Progress.Inventory=FCelestInventoryState();PS->Progress.Inventory.Definitions.Add(Mana);
+    PS->Character.CharacterId=TEXT("synthetic-owner");
+    auto PickupBundle=[&](int32 Count)
+    {
+        auto* Drop=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+        Drop->SetItem(Mana.Key,PS->Character.CharacterId,Count);
+        TestEqual(TEXT("World bundle retains its full amount"),Drop->Amount,Count);
+        Mode->Pickup(PC,Drop);
+        TestFalse(TEXT("Successful bundle is no longer available"),Drop->IsAvailable());
+        const auto After=PS->Progress.Inventory;
+        Mode->Pickup(PC,Drop);
+        TestEqual(TEXT("Repeated pickup does not add another bundle"),PS->Progress.Inventory.Revision,After.Revision);
+    };
+    PickupBundle(600);
+    auto& Bulk=PS->Progress.Inventory;
+    TestEqual(TEXT("600 creates two stacks"),Bulk.Entries.Num(),2);
+    if(Bulk.Entries.Num()!=2){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("600: first stack at limit"),Bulk.Entries[0].Amount,500);
+    TestEqual(TEXT("600: remainder is 100"),Bulk.Entries[1].Amount,100);
+    PickupBundle(250);
+    TestEqual(TEXT("250 fills existing second stack"),Bulk.Entries.Num(),2);
+    TestEqual(TEXT("850: second stack is 350"),Bulk.Entries[1].Amount,350);
+    PickupBundle(260);
+    TestEqual(TEXT("1110 creates three stacks"),Bulk.Entries.Num(),3);
+    if(Bulk.Entries.Num()!=3){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("1110: first stack is 500"),Bulk.Entries[0].Amount,500);
+    TestEqual(TEXT("1110: second stack is 500"),Bulk.Entries[1].Amount,500);
+    TestEqual(TEXT("1110: third stack is 110"),Bulk.Entries[2].Amount,110);
+    TestTrue(TEXT("Bulk result respects all stack and identity rules"),Bulk.IsValid());
+    auto* Foreign=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+    Foreign->SetItem(Mana.Key,TEXT("another-character"),600);
+    const int32 ForeignRevision=Bulk.Revision;Mode->Pickup(PC,Foreign);
+    TestEqual(TEXT("Foreign bundle cannot change the inventory"),Bulk.Revision,ForeignRevision);
+    TestTrue(TEXT("Foreign bundle remains for its owner"),Foreign->IsAvailable());
+    Bulk.Entries.SetNum(1);Bulk.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.Entries.Add(E);}
+    auto* TooLarge=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+    TooLarge->SetItem(Mana.Key,PS->Character.CharacterId,600);
+    const int32 FullRevision=Bulk.Revision;Mode->Pickup(PC,TooLarge);
+    TestEqual(TEXT("No partial quantity credited when bundle cannot fit"),Bulk.Entries[0].Amount,499);
+    TestEqual(TEXT("Failed bundle leaves inventory revision unchanged"),Bulk.Revision,FullRevision);
+    TestTrue(TEXT("Bundle that cannot fit remains available in the world"),TooLarge->IsAvailable());
+    // Model requests that observed the same revision. The authority processes
+    // them in order; only the first may commit, including across item/gold operations.
+    Bulk=FCelestInventoryState();Bulk.Definitions.Add(Mana);Bulk.Gold=100;
+    TestTrue(TEXT("Prepare ten units for authoritative storage requests"),Bulk.AddItem(Mana.Key,10));
+    const FString TransferId=Bulk.Entries[0].InstanceId;
+    auto* Storage=World->SpawnActor<ACelestStorageAccess>(Pawn->GetActorLocation()+FVector(0,-150,0),FRotator::ZeroRotator);
+    Mode->OpenStorage(PC,Storage);
+    if(!TestTrue(TEXT("Synthetic character has valid nearby storage access"),Mode->CanUseStorage(PC))){World->DestroyWorld(false);return false;}
+    const int32 SharedRevision=Bulk.Revision;
+    Mode->TransferItem(PC,TransferId,true,4,SharedRevision);
+    TestEqual(TEXT("First deposit leaves six in inventory"),Bulk.Entries[0].Amount,6);
+    if(!TestEqual(TEXT("First deposit creates one storage stack"),Bulk.StorageEntries.Num(),1)){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("Four units committed to storage"),Bulk.StorageEntries[0].Amount,4);
+    Mode->TransferItem(PC,TransferId,true,4,SharedRevision);
+    Mode->TransferGold(PC,true,50,SharedRevision);
+    TestEqual(TEXT("Competing stale item deposit cannot consume another four"),Bulk.Entries[0].Amount,6);
+    TestEqual(TEXT("Competing stale deposit cannot duplicate stored items"),Bulk.StorageEntries[0].Amount,4);
+    TestEqual(TEXT("Stale gold request from same snapshot cannot change money"),Bulk.Gold,100LL);
+    const int32 GoldRevision=Bulk.Revision;
+    Mode->TransferGold(PC,true,50,GoldRevision);Mode->TransferGold(PC,true,50,GoldRevision);
+    TestEqual(TEXT("Duplicate gold deposit debits once"),Bulk.Gold,50LL);
+    TestEqual(TEXT("Duplicate gold deposit credits once"),Bulk.StorageGold,50LL);
+    const int32 WithdrawalRevision=Bulk.Revision;const FString StoredId=Bulk.StorageEntries[0].InstanceId;
+    Mode->TransferItem(PC,StoredId,false,2,WithdrawalRevision);Mode->TransferItem(PC,StoredId,false,2,WithdrawalRevision);
+    TestEqual(TEXT("Duplicate withdrawal credits once"),Bulk.Entries[0].Amount,8);
+    TestEqual(TEXT("Duplicate withdrawal leaves two stored"),Bulk.StorageEntries[0].Amount,2);
+    Bulk.StorageEntries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.StorageEntries.Add(E);}
+    const int32 FullStorageRevision=Bulk.Revision;
+    Mode->TransferItem(PC,TransferId,true,2,FullStorageRevision);
+    TestEqual(TEXT("Full storage does not partially debit inventory"),Bulk.Entries[0].Amount,8);
+    TestEqual(TEXT("Full storage does not partially merge one unit"),Bulk.StorageEntries[0].Amount,499);
+    TestEqual(TEXT("Rejected full-storage deposit leaves revision unchanged"),Bulk.Revision,FullStorageRevision);
+    Bulk.StorageEntries.SetNum(1);Bulk.StorageEntries[0].Amount=10;Bulk.Entries[0].Amount=499;
+    for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Bulk.Entries.Add(E);}
+    Mode->TransferItem(PC,StoredId,false,2,Bulk.Revision);
+    TestEqual(TEXT("Full inventory cannot partially credit a withdrawal"),Bulk.Entries[0].Amount,499);
+    TestEqual(TEXT("Full inventory cannot partially consume stored units"),Bulk.StorageEntries[0].Amount,10);
+    TestTrue(TEXT("Rejected competing/full transfers leave valid unique item state"),Bulk.IsValid());
+    FCelestInventoryState Messy;Messy.Definitions.Add(Mana);Messy.Gold=180;
+    for(int32 I=0;I<64;++I)
+    {
+        FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.DefinitionId=Mana.Key;E.Slot=I;E.Amount=I==0?500:I==56?300:1;Messy.Entries.Add(E);
+    }
+    const FString FirstFullId=Messy.Entries[0].InstanceId,FirstPartialId=Messy.Entries[1].InstanceId,BoundTailId=Messy.Entries[56].InstanceId;
+    TestTrue(TEXT("Bind a fragmented stack that cleanup will merge away"),Messy.AssignItem(BoundTailId,0,0,false));
+    TestTrue(TEXT("Cleanup merges even when all 64 slot positions are already compact"),Messy.Compact());
+    if(!TestEqual(TEXT("Screenshot-like 64 fragmented stacks become two"),Messy.Entries.Num(),2)){World->DestroyWorld(false);return false;}
+    TestEqual(TEXT("Cleanup preserves full 500 stack"),Messy.Entries[0].Amount,500);
+    TestEqual(TEXT("Cleanup preserves remaining 362 units"),Messy.Entries[1].Amount,362);
+    TestEqual(TEXT("Full stack identity stays stable"),Messy.Entries[0].InstanceId,FirstFullId);
+    TestEqual(TEXT("First surviving partial identity stays stable"),Messy.Entries[1].InstanceId,FirstPartialId);
+    TestEqual(TEXT("Hotbar follows the merged destination"),Messy.Toolbar[0],FirstPartialId);
+    TestEqual(TEXT("Cleanup leaves money unchanged"),Messy.Gold,180LL);
+    TestTrue(TEXT("Cleanup leaves valid quantities and hotbar references"),Messy.IsValid());
+    TestFalse(TEXT("Already cleaned inventory needs no further action"),Messy.Compact());
+    FCelestInventoryState Mixed;Mixed.Definitions={Mana,Heal};
+    Mixed.AddItem(Mana.Key,400);Mixed.AddItem(Heal.Key,400);Mixed.AddItem(TEXT("item-x"),2);
+    const FString MixedManaId=Mixed.Entries[0].InstanceId,MixedHealId=Mixed.Entries[1].InstanceId;
+    Mixed.Split(MixedManaId,false,50,4);Mixed.Split(MixedHealId,false,50,5);
+    Mixed.AssignItem(MixedManaId,0,0,false);Mixed.AssignItem(Mixed.Entries[4].InstanceId,0,1,false);
+    TestTrue(TEXT("Mixed fragmented items can be cleaned"),Mixed.Compact());
+    TestEqual(TEXT("Different potion types and two nonstackable items remain four stacks"),Mixed.Entries.Num(),4);
+    TestEqual(TEXT("Mana quantity stays separate"),Mixed.Entries[0].Amount,400);
+    TestEqual(TEXT("Heal quantity stays separate"),Mixed.Entries[1].Amount,400);
+    TestEqual(TEXT("Existing destination binding remains"),Mixed.Toolbar[0],MixedManaId);
+    TestTrue(TEXT("Merged duplicate binding is cleared"),Mixed.Toolbar[1].IsEmpty());
+    TestTrue(TEXT("Mixed cleanup preserves valid identities and stack limits"),Mixed.IsValid());
+    Messy.StorageEntries=Messy.Entries;for(auto& E:Messy.StorageEntries)E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();
+    Messy.StorageEntries[0].Amount=400;Messy.StorageEntries[1].Amount=100;
+    TestTrue(TEXT("Storage cleanup also merges compatible stacks"),Messy.CompactStorage());
+    TestEqual(TEXT("Storage cleanup produces one 500 stack"),Messy.StorageEntries.Num(),1);
+    TestEqual(TEXT("Storage cleanup leaves bag quantity unchanged"),Messy.Entries[1].Amount,362);
+    TestEqual(TEXT("Storage cleanup leaves inventory binding unchanged"),Messy.Toolbar[0],FirstPartialId);
+    TestFalse(TEXT("Already cleaned storage is idempotent"),Messy.CompactStorage());
+    TestTrue(TEXT("Double-click bag with storage open deposits whole stack"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,true)==ECelestItemClickAction::DepositAll);
+    TestTrue(TEXT("Double-click storage withdraws whole stack"),UCelestItemSlotWidget::ResolveItemClick(-2,true,false,true)==ECelestItemClickAction::WithdrawAll);
+    TestTrue(TEXT("Shift-click bag asks for deposit quantity"),UCelestItemSlotWidget::ResolveItemClick(-1,true,true,false)==ECelestItemClickAction::DepositAmount);
+    TestTrue(TEXT("Shift-click storage asks for withdrawal quantity"),UCelestItemSlotWidget::ResolveItemClick(-2,true,true,false)==ECelestItemClickAction::WithdrawAmount);
+    TestTrue(TEXT("Double-click without storage still uses the item"),UCelestItemSlotWidget::ResolveItemClick(-1,false,false,true)==ECelestItemClickAction::Use);
+    TestTrue(TEXT("Single plain click does not deposit or use an inventory item"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,false)==ECelestItemClickAction::None);
+    TestTrue(TEXT("Shift-click without open storage does not transfer"),UCelestItemSlotWidget::ResolveItemClick(-1,false,true,false)==ECelestItemClickAction::None);
+    auto* Quantity=NewObject<UCelestQuantityWidget>();Quantity->Initialize();Quantity->NativeOnInitialized();
+    Quantity->Configure(TEXT("synthetic-item"),ECelestQuantityAction::Deposit,10,0,-1,TEXT("Manatrank"));
+    auto* OkLabel=Cast<UTextBlock>(Quantity->GetWidgetFromName(TEXT("QuantityConfirmLabel")));
+    if(TestNotNull(TEXT("Quantity confirmation label exists"),OkLabel))TestEqual(TEXT("Quantity button says OK"),OkLabel->GetText().ToString(),FString(TEXT("OK")));
+    Quantity->Amount->SetText(FText::FromString(TEXT("11")));
+    TestTrue(TEXT("Repeated Enter is consumed without another confirmation"),Quantity->NativeOnPreviewKeyDown(FGeometry(),FKeyEvent(EKeys::Enter,FModifierKeysState(),0,true,0,0)).IsEventHandled());
+    TestTrue(TEXT("Repeated Enter does not submit invalid value"),Quantity->ErrorLabel->GetText().IsEmpty());
+    TestTrue(TEXT("Enter uses the same quantity validation as OK"),Quantity->NativeOnPreviewKeyDown(FGeometry(),FKeyEvent(EKeys::Enter,FModifierKeysState(),0,false,0,0)).IsEventHandled());
+    TestFalse(TEXT("Invalid Enter quantity leaves a correction message"),Quantity->ErrorLabel->GetText().IsEmpty());
+    // Selling uses catalog prices and a live, nearby merchant interaction.
+    FCelestInventoryState SaleBag;Mana.bSellable=true;Mana.SellPrice=14;SaleBag.Definitions.Add(Mana);
+    FCelestItemDefinition Quest=Heal;Quest.Key=TEXT("quest-tail");Quest.bQuestItem=true;Quest.bSellable=true;Quest.SellPrice=12;SaleBag.Definitions.Add(Quest);
+    SaleBag.AddItem(Mana.Key,10);SaleBag.AddItem(Quest.Key,1);const FString SaleId=SaleBag.Entries[0].InstanceId,QuestId=SaleBag.Entries[1].InstanceId;SaleBag.AssignItem(SaleId,0,0,false);
+    PS->Progress.Inventory=SaleBag;PS->Health=CelestStats::ClampVital(100,100);Pawn->SetActorLocation({-5000,0,300});
+    auto* Merchant=World->SpawnActor<ACelestMerchant>(FVector(-4900,0,300),FRotator::ZeroRotator);
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Selling without merchant interaction gives no gold"),PS->Progress.Inventory.Gold,0LL);
+    Mode->OpenMerchant(PC,Merchant);TestTrue(TEXT("Nearby merchant passes authoritative proximity and sight checks"),Mode->CanUseMerchant(PC));
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Two mana potions pay two catalog prices"),PS->Progress.Inventory.Gold,28LL);TestEqual(TEXT("Only sold units removed"),PS->Progress.Inventory.Entries[0].Amount,8);
+    Mode->SellItem(PC,SaleId,2,0);TestEqual(TEXT("Replayed sale revision cannot credit twice"),PS->Progress.Inventory.Gold,28LL);
+    const int32 SaleRevision=PS->Progress.Inventory.Revision;Mode->SellItem(PC,QuestId,1,SaleRevision);TestEqual(TEXT("Quest flag prevents sale even if sellable was set"),PS->Progress.Inventory.Revision,SaleRevision);
+    Mode->SellItem(PC,SaleId,9,SaleRevision);TestEqual(TEXT("Cannot sell more units than owned"),PS->Progress.Inventory.Gold,28LL);
+    Pawn->SetActorLocation({-6000,0,300});Mode->SellItem(PC,SaleId,1,SaleRevision);TestEqual(TEXT("Walking away prevents further sales"),PS->Progress.Inventory.Gold,28LL);
+    Pawn->SetActorLocation({-5000,0,300});PS->Progress.Inventory.Gold=9007199254740990LL;Mode->SellItem(PC,SaleId,1,SaleRevision);TestEqual(TEXT("Gold overflow cannot remove items"),PS->Progress.Inventory.Entries[0].Amount,8);
+    PS->Progress.Inventory.Gold=28;Mode->SellItem(PC,SaleId,8,SaleRevision);TestEqual(TEXT("Whole stack pays exactly once"),PS->Progress.Inventory.Gold,140LL);TestTrue(TEXT("Selling final units removes dangling hotkey binding"),PS->Progress.Inventory.Toolbar[0].IsEmpty());TestEqual(TEXT("Unsellable quest item remains"),PS->Progress.Inventory.Entries[0].InstanceId,QuestId);
+    TestTrue(TEXT("Ordinary consumables can drop without a quest"),CelestLoot::MayReceiveWorldDrop(Mana));
+    TestFalse(TEXT("Real quest items cannot drop while active quest eligibility is unimplemented"),CelestLoot::MayReceiveWorldDrop(Quest));
+    auto* QuestDrop=World->SpawnActor<ACelestWorldPickup>(Pawn->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);QuestDrop->SetItem(Quest.Key,PS->Character.CharacterId,1);
+    const int32 BeforeQuestPickup=PS->Progress.Inventory.Revision;Mode->Pickup(PC,QuestDrop);
+    TestEqual(TEXT("Already existing world quest bundle cannot be picked up without a quest"),PS->Progress.Inventory.Revision,BeforeQuestPickup);TestTrue(TEXT("Rejected quest pickup is not claimed or consumed"),QuestDrop->IsAvailable());
+    auto* QuestCreature=World->SpawnActor<ACelestCreature>(FVector(-4700,0,300),FRotator::ZeroRotator);QuestCreature->InitializeCreature(1,80,0,1);QuestCreature->bDead=true;QuestCreature->ItemRewardDefinition=Quest.Key;
+    auto DropCount=[&](){int32 Count=0;for(TActorIterator<ACelestWorldPickup> It(World);It;++It)if(!It->IsActorBeingDestroyed())++Count;return Count;};
+    const int32 BeforeQuestLoot=DropCount();const FString BeforeLootCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    Mode->RewardCreature(PC,QuestCreature);FCommandLine::Set(*BeforeLootCommand);
+    TestEqual(TEXT("Defeating a configured quest-drop monster creates no quest item without an active quest"),DropCount(),BeforeQuestLoot);
+    auto* Wolf = World->SpawnActor<ACelestDevMonster>(FVector(3500,900,300), FRotator::ZeroRotator);
+    Wolf->Configure(false, 3);
+    Wolf->EnableGrayWolfTamingFixture();
+    auto* Tamer = World->SpawnActor<ACelestCharacter>(FVector(3300,900,300), FRotator::ZeroRotator);
+    PC->Possess(Tamer);
+    Tamer->SetPlayerState(PS);
+    Tamer->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    FCelestSkillSummary Tamen;
+    Tamen.Number = 133;
+    Tamen.Type = TEXT("skill");
+    Tamen.bLearnedLevelKnown = true;
+    Tamen.LearnedLevel = 1;
+    PS->Skills.Add(Tamen);
+    FCelestToolbarSkill TamenSlot;
+    TamenSlot.Number = Tamen.Number;
+    TamenSlot.Bar = 2;
+    PS->Progress.ToolbarSkills.Add(TamenSlot);
+    PS->Mana = CelestStats::ClampVital(200, 200);
+    Tamer->ServerCastToolbarSkill_Implementation(2, 0, Wolf);
+    TestFalse(TEXT("A cast without a matching stone cannot start"), Tamer->IsCastingSkill());
+    TestNull(TEXT("A cast without a matching stone does not generate aggro"), Wolf->HighestThreatTarget());
+    TestFalse(TEXT("Taming requires the matching stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    FCelestItemDefinition Stone;
+    Stone.Key = TEXT("binding-stone-common");
+    Stone.Name = TEXT("Gewöhnlicher Bindungsstein");
+    Stone.StackLimit = 99;
+    PS->Progress.Inventory.Definitions.Add(Stone);
+    TestTrue(TEXT("Three test stones fit in the bag"), PS->Progress.Inventory.AddItem(Stone.Key, 3));
+    const double HealthBeforeCast = Wolf->Health;
+    Tamer->ServerCastToolbarSkill_Implementation(2, 0, Wolf);
+    TestTrue(TEXT("Taming can begin against a neutral wolf"), Tamer->IsCastingSkill());
+    TestTrue(TEXT("Taming puts the neutral wolf in combat with the caster"),
+        Wolf->HighestThreatTarget() == PC && Wolf->Behavior == ECelestDevMonsterState::Chasing);
+    TestEqual(TEXT("Starting taming does not damage the wolf"), Wolf->Health, HealthBeforeCast);
+    const int32 BeforeTaming = PS->Progress.Inventory.Revision;
+    TestTrue(TEXT("At or below ten percent health use the full base chance"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .05, 1), .3) &&
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .1, 1), .3));
+    TestTrue(TEXT("At full health use half of the base chance"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, 1., 1), .15));
+    TestTrue(TEXT("Interpolate linearly and apply the Tamen rank multiplier"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .55, 1), .225) &&
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .55, 3), .27));
+    auto* DeadWolf = World->SpawnActor<ACelestDevMonster>(FVector(3700,900,300), FRotator::ZeroRotator);
+    DeadWolf->Configure(false, 4);
+    DeadWolf->EnableGrayWolfTamingFixture();
+    DeadWolf->Health = 0.;
+    DeadWolf->bDead = true;
+    TestFalse(TEXT("A dead wolf aborts even if the configured chance would succeed"),
+        Mode->ResolveGrayWolfTaming(PC, DeadWolf, 100., 60., 1.));
+    TestEqual(TEXT("A dead wolf does not consume the stone"), PS->Progress.Inventory.Entries.Last().Amount, 3);
+    TestEqual(TEXT("A dead wolf does not consume mana"), PS->Mana.Current, 200.);
+    TestEqual(TEXT("A dead wolf does not mutate the inventory"), PS->Progress.Inventory.Revision, BeforeTaming);
+    const double HealthBeforeAttempt = Wolf->Health;
+    TestTrue(TEXT("Dedicated resolves a failed taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 0.));
+    TestTrue(TEXT("A failed attempt leaves the wolf alive and visible"), Wolf->IsAlive() && !Wolf->bCorpseHidden);
+    TestEqual(TEXT("A failed attempt does not damage the wolf"), Wolf->Health, HealthBeforeAttempt);
+    TestEqual(TEXT("A failed roll consumes one stone"), PS->Progress.Inventory.Entries.Last().Amount, 2);
+    TestTrue(TEXT("A failed attempt grants no companion"), PS->Progress.Companions.IsEmpty());
+    TestTrue(TEXT("Dedicated resolves a successful taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    if (!TestEqual(TEXT("The catch grants one companion"),PS->Progress.Companions.Num(),1)) return false;
+    TestEqual(TEXT("The caught wolf begins at level one"), PS->Snapshot().Companions[0].Level, 1);
+    TestEqual(TEXT("The caught wolf fills the first formation slot"), PS->Progress.Companions[0].FormationSlot, 0);
+    TestTrue(TEXT("Captured wolf is removed from combat without using the death loot path"), Wolf->bDead && Wolf->bCorpseHidden);
+    TestEqual(TEXT("A single stone is consumed"), PS->Progress.Inventory.Entries.Last().Amount, 1);
+    TestEqual(TEXT("Each resolved attempt advances revision once"), PS->Progress.Inventory.Revision, BeforeTaming + 2);
+    TestFalse(TEXT("Repeating a successful attempt cannot consume another stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    const FString NamedId=PS->Progress.Companions[0].Id;
+    TestFalse(TEXT("Spaces follow the character name restriction"),CelestCompanions::IsValidName(TEXT("Karl Marx")));
+    TestFalse(TEXT("Pet names stop at twenty characters"),CelestCompanions::IsValidName(FString::ChrN(21,TEXT('a'))));
+    TestTrue(TEXT("Unicode letters follow the character rule"),CelestCompanions::IsValidName(TEXT("Wölfchen")));
+    auto* NamePopup=NewObject<UCelestPetNameWidget>();
+    NamePopup->Initialize();
+    NamePopup->NativeOnInitialized();
+    NamePopup->TakeWidget();
+    NamePopup->Configure(NamedId,TEXT("Grauwolf"));
+    TestEqual(TEXT("Name field begins with the species name"),NamePopup->NameInput->GetText().ToString(),FString(TEXT("Grauwolf")));
+    NamePopup->NameInput->SetText(FText::FromString(FString::ChrN(21,TEXT('a'))));
+    NamePopup->NameInput->OnTextChanged.Broadcast(NamePopup->NameInput->GetText());
+    TestEqual(TEXT("Input field enforces its twenty-character limit"),NamePopup->NameInput->GetText().ToString().Len(),20);
+    PC->ServerNameCaughtCompanion_Implementation(NamedId,TEXT("Karl-Marx-der-Dritte"));
+    TestEqual(TEXT("The just-caught pet can be named"),PS->Progress.Companions[0].Name,FString(TEXT("Karl-Marx-der-Dritte")));
+    PC->ServerNameCaughtCompanion_Implementation(NamedId,TEXT("AndererName"));
+    TestEqual(TEXT("Repeated requests cannot rename the confirmed pet"),PS->Progress.Companions[0].Name,FString(TEXT("Karl-Marx-der-Dritte")));
+    FString NamedSave;
+    FCelestPlayState NamedState;
+    NamedState.Inventory=PS->Progress.Inventory;
+    NamedState.Companions=PS->Progress.Companions;
+    TestTrue(TEXT("Dedicated can serialize a confirmed pet name"),CelestPlayProtocol::SaveBody(FString::ChrN(43,TEXT('x')),1,TEXT("pet-name-test"),false,NamedState,NamedSave));
+    TestTrue(TEXT("Save contains the chosen name"),NamedSave.Contains(TEXT("Karl-Marx-der-Dritte")));
+    FCelestPlayState Pets=PS->Snapshot();
+    FCelestItemDefinition Card;
+    Card.Key=CelestCompanions::CardKey(TEXT("world-gray-wolf"));
+    Pets.Inventory.Definitions.Add(Card);
+    for (int32 Index=0; Index<3; ++Index)
+        TestTrue(TEXT("Fangs can fill three formation slots then create a card"),CelestCompanions::Catch(Pets,TEXT("world-gray-wolf")));
+    const FString CardId=Pets.Companions.Last().Id;
+    TestEqual(TEXT("Overflow card corresponds to the same ID"),Pets.Inventory.Entries.Last().InstanceId,CardId);
+    TestTrue(TEXT("Deposit preserves card identity"),Pets.Inventory.Transfer(CardId,true,1));
+    TestTrue(TEXT("Stored companion can be saved"),CelestCompanions::IsValid(Pets));
+    TestTrue(TEXT("Withdrawal preserves card identity"),Pets.Inventory.Transfer(CardId,false,1));
+    TestTrue(TEXT("Moving a card onto an occupied formation slot swaps those companions"),
+        CelestCompanions::Move(Pets,CardId,0,INDEX_NONE));
+    TestTrue(TEXT("Formation swap keeps one location per pet"),CelestCompanions::IsValid(Pets));
+    for (int32 Index=Pets.Inventory.Entries.Num(); Index<Pets.Inventory.Capacity; ++Index)
+        TestTrue(TEXT("Fill bag for taming space check"),Pets.Inventory.AddItem(TEXT("item-x"),1));
+    TestFalse(TEXT("A full formation and bag reject another catch"),CelestCompanions::CanCatch(Pets,TEXT("world-gray-wolf")));
+    auto* FloorActor=World->SpawnActor<AActor>();
+    auto* Floor=NewObject<UBoxComponent>(FloorActor);
+    FloorActor->SetRootComponent(Floor);
+    Floor->InitBoxExtent(FVector(800,800,10));
+    Floor->SetCollisionProfileName(TEXT("BlockAll"));
+    Floor->RegisterComponent();
+    FloorActor->SetActorLocation(FVector(3300,900,-10));
+    Tamer->SetActorLocation(FVector(3300,900,96));
+    PS->Progress=Pets;
+    PS->Mana=CelestStats::ClampVital(200,200);
+    PS->Character.ClassKey=TEXT("hunter");
+    const FString First=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==0;})->Id;
+    const FString Second=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==1;})->Id;
+    PC->ServerNameCaughtCompanion_Implementation(Second,TEXT("SpaeterName"));
+    TestTrue(TEXT("An existing pet cannot obtain the one-time naming permission"),
+        PS->Progress.Companions.FindByPredicate([&](const auto& Pet){return Pet.Id==Second;})->Name.IsEmpty());
+    FCelestSkillSummary CooldownPassive;
+    CooldownPassive.Number=123;
+    CooldownPassive.Type=TEXT("passive");
+    CooldownPassive.bLearnedLevelKnown=true;
+    CooldownPassive.LearnedLevel=1;
+    CooldownPassive.PassiveCooldownReductions.Add(6.);
+    PS->Skills.Add(CooldownPassive);
+    TestEqual(TEXT("Ordinary skills still receive passive cooldown reductions"),PS->EffectiveSkillCooldown(5.,1),0.);
+    TestTrue(TEXT("Hunter can summon one pet"),Mode->UseCompanion(PC,First,false,5.,PS->EffectiveSkillCooldown(5.,136)));
+    TestEqual(TEXT("Summon records a five-second cooldown"),PS->SkillCooldownRemaining(136,World->GetTimeSeconds()),5.);
+    TestFalse(TEXT("Hunter cannot summon a second pet"),Mode->CanUseCompanion(PC,Second,false));
+    PS->Character.ClassKey=TEXT("adventurer");
+    TestTrue(TEXT("Adventurer can summon the second pet"),Mode->UseCompanion(PC,Second,false,5.,5.));
+    TestFalse(TEXT("Cannot summon an already active pet"),Mode->CanUseCompanion(PC,Second,false));
+    PC->SelectCompanionSlot(1);
+    TestEqual(TEXT("Selecting the second card uses the same target as summon and recall"),PC->SelectedCompanionId(),Second);
+    PC->SelectCompanionSlot(0);
+    TestEqual(TEXT("The first card can be selected again"),PC->SelectedCompanionId(),First);
+    TestEqual(TEXT("A formation selection does not set the support focus"),PC->GetCompanionFocus(),INDEX_NONE);
+    PC->SetCompanionFocus(1);
+    TestEqual(TEXT("The second active pet can be focused"),PC->GetCompanionFocus(),1);
+    TestEqual(TEXT("Focusing the second pet preserves the first formation selection"),PC->SelectedCompanionId(),First);
+    PC->SetCompanionFocus(2);
+    TestEqual(TEXT("A pet in the formation cannot be focused while stowed"),PC->GetCompanionFocus(),1);
+    PC->SetCompanionFocus(INDEX_NONE);
+    TSet<int32> ActiveCardSlots;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->GetOwner()==PC) ActiveCardSlots.Add(PetActor->GetHudFormationSlot());
+    TestTrue(TEXT("Two active pets expose their fixed formation slots to the HUD"),
+        ActiveCardSlots.Num()==2 && ActiveCardSlots.Contains(0) && ActiveCardSlots.Contains(1));
+    auto PetInSlot=[&](int32 Slot) -> const FCelestCompanionRecord&
+    {
+        return *PS->Progress.Companions.FindByPredicate([Slot](const auto& Pet){return Pet.FormationSlot==Slot;});
+    };
+    const FString BeforePetKills=FCommandLine::Get();
+    FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    ACelestCompanionActor* ContributingPet=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==First) ContributingPet=*PetActor;
+    TestNotNull(TEXT("First summoned pet can contribute to a kill"),ContributingPet);
+    const auto RewardKill=[&](bool bContributes=false)
+    {
+        auto* Enemy=World->SpawnActor<ACelestCreature>(FVector(3800,900,300),FRotator::ZeroRotator);
+        Enemy->InitializeCreature(1,80,0,1);
+        if (bContributes)
+        {
+            auto Hit=CelestCombat::HitEvent({1.,0.},1);
+            Hit.HitEffects.bGuaranteedHit=true;
+            Enemy->TakeDamage(1.f,Hit,PC,PC->GetPawn());
+            if (ContributingPet)
+                TestTrue(TEXT("A player hit signals the active pet without player auto-attacks"),ContributingPet->RecentAssistTarget()==Enemy);
+            Enemy->bUseMonsterArmor=true;
+            Enemy->PhysicalDefense=60.;
+            Hit.bHasAttackerRatings=true;
+            TestEqual(TEXT("A low-level pet can land a hit fully absorbed by monster armor"),
+                Enemy->TakeDamage(1.f,Hit,PC,ContributingPet),0.f);
+        }
+        Enemy->bDead=true;
+        Enemy->ItemRewardDefinition=Quest.Key;
+        Mode->RewardCreature(PC,Enemy);
+    };
+    RewardKill(true);
+    TestEqual(TEXT("A landed armor-absorbed hit grants trust independently of Zucht"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("Other active pets need to contribute to earn trust"),PetInSlot(1).Trust,0);
+    TestEqual(TEXT("Without Zucht, the active pet receives no experience"),PetInSlot(0).Experience,int64(0));
+    FCelestSkillSummary Breed;
+    Breed.Number=138;
+    Breed.LearnedLevel=1;
+    PS->Skills.Add(Breed);
+    for (int32 Kill=0; Kill<3; ++Kill) RewardKill();
+    TestEqual(TEXT("Three one-XP kills retain fractional experience"),PetInSlot(0).Experience,int64(330));
+    TestEqual(TEXT("Both active pets independently earn XP"),PetInSlot(1).Experience,int64(330));
+    TestEqual(TEXT("Inactive pets do not earn experience"),PetInSlot(2).Experience,int64(0));
+    for (int32 Kill=0; Kill<3; ++Kill) RewardKill();
+    FCommandLine::Set(*BeforePetKills);
+    TestEqual(TEXT("Six kills cross the level-two threshold"),PetInSlot(0).Level,2);
+    TestEqual(TEXT("The level up awards one pet skill point"),PetInSlot(0).Skillpoints,1);
+    TestEqual(TEXT("The fractional remainder carries forward"),PetInSlot(0).Experience,int64(60));
+    const auto* WolfDefinition=CelestCompanions::Definition(TEXT("world-gray-wolf"));
+    if (!TestNotNull(TEXT("Wolf growth definition exists"),WolfDefinition)) return false;
+    const auto Grown=CelestCompanions::StatsAtLevel(*WolfDefinition,2);
+    TestTrue(TEXT("Wolf health and attack use the monster multipliers"),
+        FMath::IsNearlyEqual(Grown.Health,67.6275) && FMath::IsNearlyEqual(Grown.PhysicalAttack,13.71063476263042));
+    TestEqual(TEXT("Kills without contribution did not grant more trust"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("The next milestone follows the experience table"),PetInSlot(0).ExperienceToNext,int64(12));
+    TestEqual(TEXT("Trust at 9 percent has no attribute bonus"),CelestCompanions::TrustAttributeBonus(9),0);
+    TestEqual(TEXT("Trust at 10 percent grants one point per attribute"),CelestCompanions::TrustAttributeBonus(10),1);
+    TestEqual(TEXT("Full trust grants ten points per attribute"),CelestCompanions::TrustAttributeBonus(100),10);
+    const auto Trusted=CelestCompanions::StatsAtLevel(*WolfDefinition,2,10);
+    TestTrue(TEXT("Trust increases health, mana and accuracy using the attribute conversions"),
+        FMath::IsNearlyEqual(Trusted.Health-Grown.Health,30.) && FMath::IsNearlyEqual(Trusted.Mana-Grown.Mana,30.) &&
+        FMath::IsNearlyEqual(Trusted.Accuracy-Grown.Accuracy,1.6));
+    ACelestCompanionActor* SecondPet=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==Second) SecondPet=*PetActor;
+    if (!TestNotNull(TEXT("First active companion"),ContributingPet) ||
+        !TestNotNull(TEXT("Second active companion"),SecondPet)) return false;
+    const double BeforeBuffHealth=SecondPet->MaxHealth;
+    Tamer->BuffActiveCompanions(75,2,600.);
+    Tamer->BuffActiveCompanions(150,1,600.);
+    TestEqual(TEXT("Both own pets receive both group buffs without a focus"),SecondPet->SupportBonus().Vitality,4.);
+    TestEqual(TEXT("Power of the Pet grants dexterity to the first pet too"),ContributingPet->SupportBonus().Dexterity,2.);
+    TestEqual(TEXT("Buff icons publish together with the larger health pool"),SecondPet->GetBuffMask(),uint8(3));
+    TestEqual(TEXT("Buff vitality raises actual maximum health while staying at full health"),SecondPet->MaxHealth,BeforeBuffHealth+120.);
+    TestEqual(TEXT("A larger full pool still displays 100 percent"),SecondPet->GetHealthFraction(),1.f);
+    FCelestSkillSummary Transfer;
+    Transfer.Number=250;
+    Transfer.Type=TEXT("skill");
+    Transfer.bLearnedLevelKnown=true;
+    Transfer.LearnedLevel=1;
+    PS->Skills.Add(Transfer);
+    FCelestToolbarSkill TransferBinding;
+    TransferBinding.Bar=1;
+    TransferBinding.Number=250;
+    PS->Progress.ToolbarSkills.Add(TransferBinding);
+    PS->Health=CelestStats::ClampVital(200,200);
+    PS->Mana=CelestStats::ClampVital(200,200);
+    Tamer->ServerCastLifeTransfer_Implementation(1,0,1);
+    TestTrue(TEXT("Life Transfer starts on a full-health companion"),Tamer->IsCastingSkill());
+    Tamer->CancelSkillCast();
+    TestEqual(TEXT("Cancellation before first pulse starts no cooldown"),PS->SkillCooldownRemaining(250,World->GetTimeSeconds()),0.);
+    ContributingPet->SetHealth(1.);
+    SecondPet->SetHealth(1.);
+    Tamer->ServerCastLifeTransfer_Implementation(1,0,1);
+    TestEqual(TEXT("Life Transfer costs nothing before first pulse"),PS->Health.Current,200.);
+    Tamer->PulseLifeTransfer();
+    TestEqual(TEXT("Life Transfer heals only the supplied active slot"),SecondPet->CurrentHealth,41.);
+    TestEqual(TEXT("Other companion is untouched"),ContributingPet->CurrentHealth,1.);
+    TestEqual(TEXT("One pulse pays health once"),PS->Health.Current,170.);
+    TestEqual(TEXT("One pulse pays mana once"),PS->Mana.Current,196.);
+    TestTrue(TEXT("First pulse begins cooldown"),PS->SkillCooldownRemaining(250,World->GetTimeSeconds())>0.);
+    SecondPet->Heal(1000.);
+    TestEqual(TEXT("Overhealing clamps to maximum health"),SecondPet->GetHealthFraction(),1.f);
+    Tamer->CancelSkillCast();
+    TestTrue(TEXT("Selected pet can be recalled"),Mode->UseCompanion(PC,First,true,5.,PS->EffectiveSkillCooldown(5.,137)));
+    TestEqual(TEXT("Recall records its own five-second cooldown"),PS->SkillCooldownRemaining(137,World->GetTimeSeconds()),5.);
+    TestTrue(TEXT("Recall leaves the second animal deployed"),Mode->CanUseCompanion(PC,Second,true));
+    TestFalse(TEXT("Recall clears the persistent summon state"),PS->Snapshot().Companions.FindByPredicate(
+        [&First](const auto& Pet){return Pet.Id==First;})->bSummoned);
+    TestTrue(TEXT("The remaining pet keeps its summon state"),PetInSlot(1).bSummoned);
+    Mode->RemoveCompanions(PC);
+    TestFalse(TEXT("Logout cleanup removes the actor"),Mode->CanUseCompanion(PC,Second,true));
+    const auto ManaBeforeRestore=PS->Mana.Current;
+    CelestCompanions::RestoreSummoned(PC);
+    CelestCompanions::RestoreSummoned(PC);
+    TestTrue(TEXT("World entry restores the pet that was summoned"),Mode->CanUseCompanion(PC,Second,true));
+    TestFalse(TEXT("World entry leaves the recalled pet in the formation"),Mode->CanUseCompanion(PC,First,true));
+    TestEqual(TEXT("Restoring a companion does not spend mana"),PS->Mana.Current,ManaBeforeRestore);
+    TestEqual(TEXT("Summon and recall preserve ownership"),PS->Progress.Companions.Num(),Pets.Companions.Num());
+    auto* Source=World->SpawnActor<ACelestCreature>();
+    Source->InitializeCreature(1,80,0,1);
+    Source->Accuracy=350.;
+    ACelestCompanionActor* Restored=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==Second && PetActor->IsAlive()) Restored=*PetActor;
+    if (!TestNotNull(TEXT("Restored pet can receive a combat hit"),Restored)) return false;
+    TestEqual(TEXT("A new summon starts without the previous actor's buffs"),Restored->GetBuffMask(),uint8(0));
+    const double RestoredBaseHealth=Restored->MaxHealth;
+    Restored->ApplySupportBuff(150,10,600.);
+    TestEqual(TEXT("Rebuffing the new summon increases its actual max health"),Restored->MaxHealth,RestoredBaseHealth+600.);
+    auto* PetEnemy=World->SpawnActor<ACelestDevMonster>(Restored->GetActorLocation()+FVector(90.,0.,0.),FRotator::ZeroRotator);
+    PetEnemy->Configure(true,11);
+    PetEnemy->StepAi();
+    TestEqual(TEXT("An aggressive monster acquires the nearby pet"),PetEnemy->Behavior,ECelestDevMonsterState::Chasing);
+    TestFalse(TEXT("The closer pet is targeted ahead of the player"),PetEnemy->Enemy.IsValid());
+    TestTrue(TEXT("A monster can retaliate against the companion itself"),PetEnemy->RegisterCompanionHit(Restored));
+    TestFalse(TEXT("Pet retaliation does not lock onto its owner"),PetEnemy->Enemy.IsValid());
+    Restored->ReceiveMonsterHit(*Source,{20.,0.});
+    TestTrue(TEXT("Incoming damage lowers the HUD health fraction"),Restored->GetHealthFraction()<1.f && Restored->IsAlive());
+    Restored->ReceiveMonsterHit(*Source,{100000.,0.});
+    TestFalse(TEXT("A lethal hit clears the saved summon state"),PetInSlot(1).bSummoned);
+    TestFalse(TEXT("A dead pet is no longer an active target"),Mode->CanUseCompanion(PC,Second,true));
+    const auto AddObstacle=[&](FVector Location,FVector Extent,FRotator Rotation=FRotator::ZeroRotator)
+    {
+        auto* Actor=World->SpawnActor<AActor>();
+        auto* Box=NewObject<UBoxComponent>(Actor);
+        Actor->SetRootComponent(Box);
+        Box->InitBoxExtent(Extent);
+        Box->SetCollisionProfileName(TEXT("BlockAll"));
+        Box->RegisterComponent();
+        Actor->SetActorLocationAndRotation(Location,Rotation);
+    };
+    AddObstacle(FVector(9000,0,-10),FVector(700,500,10));
+    AddObstacle(FVector(9000,0,100),FVector(25,150,100));
+    AddObstacle(FVector(9100,-125,100),FVector(95,25,100));
+    const FVector Start(8820,0,21),Goal(9240,0,21);
+    FCollisionQueryParams WalkingQuery;
+    TArray<FVector> Path;
+    const auto InReach=[&](const FVector& Point)
+    {
+        return FVector::DistSquared(Point,Goal)<FMath::Square(100.) &&
+            !World->LineTraceTestByChannel(Point,Goal,ECC_Visibility,WalkingQuery);
+    };
+    TestTrue(TEXT("Companion finds a walkable attack position around an L-shaped obstacle"),
+        CelestCompanions::FindWalkingPath(*World,Start,Goal,21.,WalkingQuery,InReach,Path));
+    TestTrue(TEXT("Path actually goes around the wall"),
+        Path.ContainsByPredicate([](const FVector& Point){return FMath::Abs(Point.Y)>150.;}));
+    if (!Path.IsEmpty())
+    {
+        TestTrue(TEXT("The path ends within melee range and line of sight"),InReach(Path.Last()));
+        FVector From=Start;
+        for (FVector To : Path)
+        {
+            TestTrue(TEXT("Route segments have ground and clearance"),
+                CelestCompanions::WalkStep(*World,From,To,21.,WalkingQuery));
+            From=To;
+        }
+    }
+    AddObstacle(FVector(9000,0,100),FVector(25,500,100));
+    TestFalse(TEXT("A wall across the entire platform yields no path"),
+        CelestCompanions::FindWalkingPath(*World,Start,Goal,21.,WalkingQuery,InReach,Path));
+    TestTrue(TEXT("An unreachable route leaves no stale waypoints"),Path.IsEmpty());
+    const FRotator RampRotation(38.,0.,0.);
+    const FVector RampSurface(11000.,0.,260.);
+    AddObstacle(RampSurface-RampRotation.RotateVector(FVector(0,0,12.)),FVector(300.,150.,12.),RampRotation);
+    const FVector RampFoot=RampSurface+RampRotation.RotateVector(FVector(-200.,0,0))+FVector(0,0,21.);
+    const FVector RampTop=RampSurface+RampRotation.RotateVector(FVector(180.,0,0))+FVector(0,0,21.);
+    const auto FindRampRoute=[&](const FVector& From,const FVector& To)
+    {
+        return CelestCompanions::FindWalkingPath(*World,From,To,21.,WalkingQuery,[&](const FVector& Point)
+        {
+            return FVector::DistSquared2D(Point,To)<=FMath::Square(50.) && FMath::Abs(Point.Z-To.Z)<=30.;
+        },Path);
+    };
+    TestTrue(TEXT("The pathfinder can walk up a 38-degree ramp"),FindRampRoute(RampFoot,RampTop));
+    TestTrue(TEXT("The pathfinder can walk down a 38-degree ramp"),FindRampRoute(RampTop,RampFoot));
+    World->DestroyWorld(false);return true;
+}
+#endif

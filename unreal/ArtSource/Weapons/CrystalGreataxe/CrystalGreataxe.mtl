@@ -1,0 +1,14 @@
+newmtl Head
+Kd 0.65 0.65 0.65
+map_Kd HeadReference.png
+newmtl Edge
+Kd 0.36 0.38 0.42
+newmtl Metalwork
+Kd 0.55 0.45 0.28
+map_Kd TrimAtlas.png
+newmtl Grip
+Kd 0.045 0.085 0.16
+map_Kd TrimAtlas.png
+newmtl Crystal
+Kd 0.04 0.22 0.65
+map_Kd HeadReference.png

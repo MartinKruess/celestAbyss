@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-area-random-selection-1793498776667",
+  "implementationStatus": "databaseDefinedUnrealPendingBatch",
+  "decisions": [
+    {
+      "number": 9,
+      "fields": {
+        "description_de": "Beschwört ein Ätherfeld, das alle 2 Sekunden Gegnern magischen Schaden zufügt und jedes eigene Gruppenmitglied im Feld heilt. Der magische Grundangriff je Auslösung steigt von 300 um 73 je weiterer Stufe auf 957. Die Heilung je Auslösung beträgt 75 HP plus 10 Prozent des Schadens an einem getroffenen Ziel und je 1 Prozent des Schadens an bis zu vier weiteren getroffenen Zielen. Weitere Gegner erhalten weiterhin Schaden, tragen aber nicht zur Heilung bei. Jedes Gruppenmitglied im Feld erhält die volle Heilung. Die Dauer beträgt zunächst 6 Sekunden, ab Stufe 5 7 Sekunden und auf Stufe 10 8 Sekunden. Auslösungen erfolgen nach 2, 4, 6 und gegebenenfalls 8 Sekunden. Mana-Kosten 110 auf Stufe 1, Stufenwerte 110, 118, 126, 133, 141, 149, 156, 164, 172, 239, maximal 239 auf Stufe 10. Castzeit 0,6 Sekunden. Cooldown 152 Sekunden auf Stufe 1, 125 Sekunden auf Stufe 10; bisheriger Stufenverlauf um 2 Sekunden erhöht. Das stationäre Feld entsteht um das anvisierte Zielmonster und hat 6 Meter Durchmesser (3 Meter Radius). Die vorhandene gruppenabhängige Zielzahl und Heilformel bleiben bestehen; Die Gegnerauswahl erfolgt je Tick neu zufällig; die bestehenden Heilungsregeln bleiben erhalten. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Vor jedem Tick wird die Zahl der aktuell im Feld stehenden eigenen Gruppenmitglieder einschließlich des Anwenders bestimmt. Genau diese Zahl begrenzt die Anzahl verschiedener angreifbarer Gegner für diesen Tick. Jeder ausgewählte Gegner erhält höchstens einen Schadenstreffer pro Tick. Sind weniger Gegner vorhanden, verfallen freie Zielplätze; ein einzelner Gegner erhält keine zusätzlichen Treffer durch weitere Gruppenmitglieder. Heilung erhalten ausschließlich die eigenen Gruppenmitglieder, die sich zum jeweiligen Heiltick im Feld befinden; jeder erhält den vollen berechneten Heilwert. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+        "attackArea": {
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "maxTargetsFrom": "ownGroupMembersCurrentlyInAreaIncludingCaster",
+          "targetSelectionTiming": "eachTick",
+          "center": "selectedTarget",
+          "centerTracking": "selectedTargetStartPosition",
+          "shape": "circle",
+          "radiusMeters": 3,
+          "targetSelection": "randomEachTick"
+        }
+      }
+    },
+    {
+      "number": 48,
+      "fields": {
+        "description_de": "Erzeugt ein Feld aus bläulich-schwarzen, astral wirkenden Flammen um das anvisierte Ziel, maximale Feldlaufzeit 10 Sekunden. Fläche und Gegnerlimit steigen in Stufen: Stufe 1–2: 3 Meter Durchmesser und bis zu 2 Gegner; Stufe 3–4: 5 Meter Durchmesser und bis zu 4 Gegner; Stufe 5: 7 Meter Durchmesser und bis zu 6 Gegner. Jeder erstmals erfolgreich getroffene Gegner gibt pro Anwendung genau 1 Seelenfragment, unabhängig von späteren Schadensticks und ohne Tötungsvoraussetzung. Das Limit gilt für unterschiedliche Gegner über die gesamte Anwendung, damit durch Zielwechsel nicht mehr als 2/4/6 Seelen gewonnen werden. Weitere Treffer desselben Gegners geben keine zusätzliche Seele. Maximal 6 Seelen auf Stufe 5, begrenzt durch freie Plätze im Reaper-Speicher. Das Feld bleibt am Entstehungsort stehen. Bei jedem Tick werden bis zum stufenabhängigen Ziellimit zufällige Gegner neu ausgewählt. Das bestehende Seelengewinnlimit pro Anwendung bleibt unverändert. Initialtreffer bei Sekunde 0 mit vollem berechnetem Initialschaden. Danach Schadensticks bei Sekunde 1,5/3/4,5/6/7,5/9, jeweils 30 Prozent des berechneten Initialschadens (70 Prozent weniger); sechs Folgeticks. Vor weiteren Schadensberechnungen entspricht die gesamte Trefferfolge dem 2,8-Fachen des Initialwerts, falls alle Treffer treffen. Der erste erfolgreiche Treffer verlangsamt um 5 Prozent, jeder weitere erfolgreiche Feldtreffer um einen zusätzlichen Prozentpunkt, maximal 11 Prozent nach sieben Treffern. Verhalten bei Verlassen/Wiedereintritt und genaue Restdauer des Slow-Effekts sind noch zu klären. Magischer Initial-Grundschaden 273 auf Stufe 1 und +112 je weiterer Stufe, auf Stufe 5 721. Mana-Kosten 191 auf Stufe 1, +78 je weiterer Stufe, maximal 503 auf Stufe 5. Cooldown 57 Sekunden und -1,5 je weiterer Stufe, auf Stufe 5 51 Sekunden. Castzeit 0,4 Sekunden. Der frühere Säulenentwurf mit 2 Sekunden Animation ist ersetzt. Kein zusätzlicher Schadensbonus abhängig von gespeicherten Seelen oder einer Opferzahl. Zeitpunkt der Feldplatzierung und Verrechnung der Folgeticks mit gegnerischer Verteidigung bleiben offen. Seelengewinn funktioniert auch gegen Spieler im PvP nach denselben Regeln: eine Seele je unterschiedlichem erfolgreich getroffenem Gegner pro Anwendung, begrenzt durch Gegnerlimit und freien Speicher. Übungspuppen geben keine Seelenfragmente; die konkrete Erkennung von Übungszielen wird später serverseitig umgesetzt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 1.5,
+          "target": "enemiesInArea",
+          "geometryStatus": "defined",
+          "evaluation": "perHit",
+          "radiusScaling": {
+            "type": "table",
+            "values": [
+              1.5,
+              1.5,
+              2.5,
+              2.5,
+              3.5
+            ]
+          },
+          "maxTargets": 2,
+          "maxTargetsScaling": {
+            "type": "table",
+            "values": [
+              2,
+              2,
+              4,
+              4,
+              6
+            ]
+          },
+          "centerTracking": "selectedTargetStartPosition",
+          "targetSelection": "randomEachTick",
+          "targetSelectionTiming": "eachTick"
+        }
+      }
+    },
+    {
+      "number": 180,
+      "fields": {
+        "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Das Rechteck beginnt direkt vor dem Anwender in Blickrichtung, ist 5 Meter lang und 4 Meter breit. Genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation werden später abgestimmt. Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
+        "attackArea": {
+          "shape": "rectangle",
+          "center": "caster",
+          "maxTargets": 6,
+          "target": "enemiesInArea",
+          "evaluation": "atImpact",
+          "geometryStatus": "defined",
+          "lengthMeters": 5,
+          "widthMeters": 4,
+          "targetSelection": "randomWithoutReplacement"
+        }
+      }
+    },
+    {
+      "number": 211,
+      "fields": {
+        "description_de": "Beschwört eine Welle aus Licht, die durch eine größere Fläche fliegt. In der Mitte voller Schaden, an den äußeren Rändern halber Schaden. Die Fläche ist rechteckig, 6 Meter lang und 4 Meter breit, vor dem Spieler beziehungsweise mit Bezug zum anvisierten Gegner. Die Breite teilt sich quer zur Wellenrichtung in 30 Prozent linken Rand, 40 Prozent Mitte und 30 Prozent rechten Rand. Bei 4 Metern Gesamtbreite sind die Randstreifen je 1,2 Meter und die Mitte 1,6 Meter breit. Die Mitte verursacht vollen Schaden, beide Randstreifen halben Schaden. Für die Zuordnung zählt ausschließlich der Positions-/Referenzpunkt des getroffenen Charakters, nicht seine sichtbare Körperbreite oder eine Überlappung mehrerer Zonen. Die exakten Übergangslinien zählen zur Mitte, jedes Ziel erhält nur einen Zonenfaktor je Treffer. Die genaue Position und Ausrichtung der Gesamtfläche relativ zum Gegner bleiben offen. M-Angriff 384 auf Stufe 1, +124 je weiterer Stufe, auf Stufe 10 insgesamt 1500. Mana-Kosten 96 auf Stufe 1, +31 je weiterer Stufe, maximal 375 auf Stufe 10. Cooldown 300 Sekunden, -7 je weiterer Stufe, auf Stufe 10 237 Sekunden. Castzeit 0,8 Sekunden. Die bisherigen 12 Sekunden sind keine bestätigte Wirkungsdauer: Animationsdauer (beispielsweise 4 Sekunden statt 12), Es werden drei Schadenswellen ausgeführt; deren Abstände und Schadensaufteilung müssen noch festgelegt werden. Ablauf: Zunächst etwa 1,5 Sekunden visuelles Spektakel am Himmel ohne Schaden; anschließend entlädt es sich als schadensverursachende Lichtwelle über die Fläche. Diese Vorphase ist keine zusätzliche Castzeit und legt die Gesamtlänge der Animation nicht fest. Die genaue zeitliche Einordnung zur Castzeit bleibt zu prüfen. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+        "attackExecution": {
+          "hitCount": 3
+        },
+        "attackArea": {
+          "shape": "rectangle",
+          "center": "skillCenter",
+          "lengthMeters": 6,
+          "widthMeters": 4,
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "centerTracking": "pending",
+          "targetSelection": "randomEachTick",
+          "targetSelectionTiming": "eachWave"
+        }
+      }
+    },
+    {
+      "number": 217,
+      "fields": {
+        "description_de": "Im Zielgebiet um den anvisierten Gegner entsteht eine Lichtkugel. Nach 2 Sekunden explodiert sie und verursacht einmalig magischen Flächenschaden an bis zu fünf Gegnern; kein wiederholter Schaden. Die sichtbare Kugel hat anfangs 2 Meter Durchmesser, zieht sich kurz vor der Explosion auf 0,5 Meter Durchmesser zusammen und explodiert über eine Fläche von 4 Metern Durchmesser (2 Meter Radius). Das Zielgebiet bleibt stationär an der ursprünglichen Zielposition; der genaue Zeitpunkt des visuellen Zusammenziehens wird später abgestimmt. Grundschaden 473 auf Stufe 1, je weiterer Stufe bis einschließlich Stufe 9 +93 auf 1217; der letzte Schritt auf Stufe 10 gibt stattdessen +198, insgesamt 1415. Mana-Kosten 118 auf Stufe 1, Stufenwerte 118, 142, 165, 188, 211, 235, 258, 281, 304, 354, maximal 354 auf Stufe 10. Cooldown 176 Sekunden auf Stufe 1 und 158 Sekunden auf Stufe 10. Castzeit 0,4 Sekunden. Gesamtdauer der visuellen Wirkung vorläufig 2,5 Sekunden; Explosion nach 2 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei diesem einmaligen Angriff einmalig.",
+        "attackArea": {
+          "shape": "circle",
+          "center": "selectedTarget",
+          "geometryStatus": "defined",
+          "maxTargets": 5,
+          "radiusMeters": 2,
+          "centerTracking": "selectedTargetStartPosition",
+          "targetSelection": "randomWithoutReplacement"
+        }
+      }
+    },
+    {
+      "number": 239,
+      "fields": {
+        "description_de": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Das Feld bleibt stationär; die bis zu drei Gegner werden je Tick neu zufällig ausgewählt. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+        "attackArea": {
+          "centerTracking": "selectedTargetStartPosition",
+          "maxTargets": 3,
+          "shape": "circle",
+          "center": "selectedTarget",
+          "radiusMeters": 5,
+          "geometryStatus": "defined",
+          "target": "enemiesInArea",
+          "evaluation": "perHit",
+          "targetSelection": "randomEachTick",
+          "targetSelectionTiming": "eachTick"
+        }
+      }
+    },
+    {
+      "number": 258,
+      "fields": {
+        "attackExecution": {
+          "channelTimeSeconds": 0.1,
+          "hitCount": 1,
+          "damageValueScope": "perApplication",
+          "hitTimingStatus": "defined",
+          "knockbackDirection": "awayFromCaster",
+          "knockbackAppliesOnSuccessfulHit": true,
+          "knockbackResistanceStatus": "pending",
+          "terrainPlatform": {
+            "riseSeconds": 0.85,
+            "standingSeconds": 5,
+            "heightRangeMeters": {
+              "min": 1,
+              "max": 1.5
+            },
+            "liftsCaster": true,
+            "supportsFurtherTerrainSkills": false,
+            "geometryStatus": "pending",
+            "cooldownRunsDuringLifetime": true
+          },
+          "damagePhases": [
+            {
+              "stat": "patk",
+              "timing": "castEnd",
+              "offsetSeconds": 0,
+              "target": "enemiesInArea",
+              "addsCasterAttack": true
+            },
+            {
+              "stat": "patk",
+              "timing": "castEnd",
+              "offsetSeconds": 0.85,
+              "minimumSkillLevel": 6,
+              "baseDamage": 273,
+              "target": "enemiesInArea",
+              "addsCasterAttack": false
+            }
+          ],
+          "knockbackAffectsBosses": false,
+          "knockbackMeters": 1
+        },
+        "description_de": "Hebt unter dir eine steinerne Säule aus dem Boden und trägt dich mit nach oben. Nach 0,2 Sekunden Castzeit folgen 0,1 Sekunden gebundenes Weiterzaubern für die erste Anhebung. Kleine Felsspitzen verursachen einmalig 231 physischen Grundschaden, +109 je weiterer Stufe bis 1212, zuzüglich einmal deines P-Angriffs. Getroffene Gegner werden nach außen weggeschoben und 0,5 Sekunden betäubt. Die Säule fährt anschließend in vorläufig 0,85 Sekunden auf etwa 1 bis 1,5 Meter hoch und bleibt danach 5 Sekunden stehen. Ab Stufe 6 brechen beim vollständigen Ausfahren größere Spitzen um die Säule hervor: einmalig 273 zusätzlicher physischer Schaden ohne weiteren P-Angriff oder weitere Betäubung. Beide Phasen prüfen die dann anwesenden Gegner; entkommene Gegner werden nicht automatisch erneut getroffen. Cooldown ab Abschluss des gebundenen Zauberns: 38 bis 29 Sekunden, läuft während des Hochfahrens und der Standdauer. Mana je Anwendung: gerundet 25 Prozent des gesamten Grundschadens ohne P-Angriff, 58 bis 371. Weisheit des Salamanders erhöht beide physischen Schadensphasen und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Kein DoT. Die Säule ist kein gültiger Boden für weitere Erdsäulen. Die Trefferfläche reicht rundum 1 Meter über den Plattformrand hinaus, der Rückstoß beträgt 1 Meter (nicht bei Bossen). Der Plattformgrundriss ist noch nicht bemaßt; Höhe und Höheninteraktion werden später im Spiel abgestimmt.",
+        "attackArea": {
+          "shape": "circle",
+          "center": "caster",
+          "centerTracking": "casterStartPosition",
+          "geometryStatus": "pending",
+          "target": "enemiesInArea",
+          "evaluation": "perHit",
+          "radiusBeyondPlatformEdgeMeters": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "6acc1c7e4826525c70d04c1a",
+  "skillName_eng": "Good Reflexes",
+  "__v": 0,
+  "category": "active",
+  "cd": 60,
+  "charClass": [
+    "Summoner",
+    "Soulseeker"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Eigenbuff für 600 Sekunden. Gewährt 1 Agilität je gelerntem Skilllevel, bis zu 10 auf Stufe 10. Während der Buff aktiv ist, kostet Dash 2 Ausdauerpunkte weniger, entsprechend 0,02 auf der Ausdauerskala von 0 bis 1. Der Rabatt gilt nur für Dash und steigt nicht mit der Skillstufe. Dash auf Stufe 10 kostet damit 0,18 statt 0,20 Ausdauer. Cooldown 60 Sekunden. Castzeit fest 0,1 Sekunden. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
+  "description_eng": "Self buff lasting 600 seconds. Grants 1 Agility per learned skill level, reaching 10 at level 10. While active, Dash costs 2 fewer stamina points, equivalent to 0.02 on the 0 to 1 stamina scale. This reduction applies only to Dash and does not scale with skill level. Level 10 Dash therefore costs 0.18 instead of 0.20 stamina. Cooldown is 60 seconds. Fixed cast time 0.1 seconds. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. Ongoing Mana drain is calculated separately.",
+  "dmgType": "selfbuff",
+  "dur": 600,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 183,
+  "skillName_de": "Gute Reflexe",
+  "skillpoints": 1,
+  "agi": 1,
+  "effects": [
+    {
+      "key": "good-reflexes-dash-efficiency",
+      "type": "resourceCostReduction",
+      "target": "self",
+      "resource": "stamina",
+      "appliesTo": "specificSkill",
+      "targetSkillNumber": 21,
+      "value": 0.02,
+      "unit": "flat",
+      "durationSeconds": 600
+    }
+  ],
+  "statScaling": {
+    "agi": {
+      "type": "linear",
+      "base": 1,
+      "perLevel": 1
+    }
+  },
+  "castTimeSeconds": 0.1,
+  "mana": 50,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 50,
+        "perLevel": 13
+      }
+    }
+  ],
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "statScaling",
+          "agi"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 1,
+          "perLevel": 1
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 50,
+            "perLevel": 13
+          }
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "castTimeStatus": "defined",
+  "timingModifiers": {
+    "castTimeIsFixed": true,
+    "affectedByAttackSpeed": false,
+    "affectedByCastSpeed": false
+  },
+  "manaPricing": {
+    "category": "selfbuff",
+    "basis": "skillLevel",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "classificationVersion": 1,
+  "target": "self",
+  "type": "selfBuff",
+  "learningRequirements": {
+    "minimumCharacterLevel": 33,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

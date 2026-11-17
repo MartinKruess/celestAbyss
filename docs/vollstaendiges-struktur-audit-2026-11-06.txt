@@ -1,0 +1,555 @@
+Systemweiter Struktur- und Fehlerpfad-Audit, 06.11.2026
+====================================================
+
+Umsetzung nach Designklärung: Punkte 01–08 und 10
+------------------------------------------------
+Punkt 09 (Grundklasse/Aufstiegsklasse ab Level 40) bleibt ausdrücklich für
+einen eigenen späteren Umbau zurückgestellt. Punkt 02/03 war bereits erledigt.
+Die ursprünglichen Befundtexte weiter unten beschreiben den Audit-Ausgangsstand.
+
+01: Aktive Buffs speichern ihren Bonus-Ausführungsrang getrennt vom gekauften
+Rang. Backend-Validierung und Unreal-Admission verwenden denselben Bonuskatalog.
+Ein gemeinsamer BuffDefinition-Resolver erhält die Aktivierungsgrundlage auch
+nach Wechsel des Vergessenen-Zauber-Ziels. Sämtliche Verbraucher aktiver
+Buffränge verwenden diesen Resolver. Kein Klassenumbau, keine zusätzlichen
+gekauften Skillränge, keine pauschale Lockerung der Dauergrenzen.
+Der Bonusmarker ist Dedicated-only (NotReplicated); Besitzeranzeige verwendet
+weiterhin die bestehenden Werte und Laufzeiten.
+
+04: Normale und interne Skill-Cooldowns werden einschließlich verzögertem
+Start als absolute UTC-Zeiten gespeichert. Offlinezeit zählt mit. Abgelaufene
+Cooldowns werden beim Laden verworfen. Die bestehende Dauer bleibt für die
+HUD-Fortschrittsanzeige erhalten. Zusätzliche UTC-Persistenzdaten im Progress
+werden nicht repliziert; die vorhandene OwnerOnly-Laufzeitdarstellung bleibt.
+Item- und Unbroken-Sonderregeln wurden nicht verändert.
+
+05: Bereits gestartete Geschosse werden beim Logout nicht mehr zerstört;
+vorhandene DoTs laufen bis zum regulären Ende weiter. Ein gemeinsamer
+CombatSource-Snapshot hält Trefferwerte und die auslösende Lebens-/Teilnahme-ID.
+Ein später wiederverwendeter Controller/PlayerState kann keine Treffer,
+Belohnungen oder neue passive Aktionen aus einer alten Teilnahme übernehmen.
+Temporäre zufällige Schadensboni bleiben bei laufender Teilnahme dynamisch
+und werden nicht über ihre Lebensdauer eingefroren. Verzögerte Explosionen
+behalten ihren Timerträger auch bei einem optisch verschwindenden Pfeil.
+Keine neue Offline-Belohnungswarteschlange: Nach finalem Logout werden keine
+Charakterbelohnungen nachträglich in abgeschlossene Speicherstände geschrieben.
+
+06: Die beiden weltweiten Pfeilsuchen samt paarweisen Ignore-Listen sind
+entfernt. Ein gemeinsamer Projectile-Kollisionskanal verhindert gegenseitiges
+Blockieren am Salvenstart; Welt/NPC-Kollision bleibt bestehen. ChooseAim und
+damit die vorhandene Streuung der sichtbaren Einschlagpunkte bleiben erhalten.
+Der Installer prüft die Kanalbelegung vor jeder Änderung und sichert die INI.
+Kein behaupteter FPS-Gewinn aus einem nicht durchgeführten Lastbenchmark.
+
+07: Gemeinsamer Migrationsrunner mit read-only Check als Standard, explizitem
+Apply, erwartetem Ausgangshash, Schema-Prüfung, unveränderlichem Backup und
+atomarem Readback/Ausführungsbeleg. Gleiche ID wird nicht erneut angewendet;
+zwischenzeitlich weiterentwickelte Daten werden nicht zurückgesetzt. Die beiden
+konkret beanstandeten alten WaterSphere-Skripte sind gesperrt. 344 historische
+update/apply/migrate-Programme sind im Legacy-Inventar gekennzeichnet; ihre
+fachlichen Entscheidungen wurden nicht pauschal neu ausgeführt oder migriert.
+Neue beziehungsweise erneut benötigte Änderungen laufen über den gemeinsamen
+Runner. Details: docs/data-migrations.txt, scripts/legacy-data-migrations.json.
+
+08: Gemeinsame serverseitige Teilnahme-/Lebensprüfung, Reichweiten-/Sichtprüfung,
+Suche des nächsten Interaktionsactors und Abschluss erfolgreicher
+Inventarmutationen. Händler und Lager nutzen dieselben Grundprüfungen;
+Lager-Sortieren/Splitten kann die Lebensprüfung nicht mehr umgehen. Reines
+Umsortieren im eigenen Inventar behält seine bisherige Regel ohne Lebensprüfung.
+Revision, Benachrichtigung, Replikation und Speichern werden konsistent ausgelöst.
+
+10: Gemeinsamer vollständiger Plugin-Installer. Build und beide Testfreigaben
+sind an Quell-/Binary-Hashes gebunden; veränderte Dateien werden abgewiesen.
+InstallCombatReuse und zwölf bisherige reine Code-Paketinstaller delegieren
+an denselben Ablauf. Spezifische Asset-/Animationsinstaller bleiben separate
+Werkzeuge und wurden nicht als Nebenwirkung umgebaut. Details:
+docs/frontend-release.txt. Installation mit Backup und Hashprüfung erfolgt.
+
+Prüfungen dieser Umsetzung:
+- 741/741 Node-Tests: tmp/audit-followup-node.log.
+- Unreal-Build: tmp/audit-followup-build.log.
+- 40 native Kampf-/Replikationsgruppen, einschließlich 13 Klassenkataloge,
+  Bonus-Buff-Wiederherstellung am normalen und maximal gekauften Rang,
+  Offline-Cooldown, DoTs nach Abmeldung und reale Pfeilkollisionen:
+  tmp/audit-followup-combat.log.
+- 14 native Schnittstellentests mit 29 HTTP-Aufrufen: tmp/audit-followup-http.log.
+- Echte isolierte MongoDB-Migration mit konkurrierendem Apply-once und
+  Schutz vor historischen Wiederholungen: tmp/audit-followup-migration-db.log.
+- PowerShell-Syntax und Ablehnung abweichender Hashes geprüft.
+- Händler-/Lager-/Inventarregression Celest.InventorySlice.Core bestanden:
+  tmp/audit-followup-inventory.log.
+- Normaler Live-Beitritt mit sechs bestehenden Charakteren bestanden, jeweils
+  Pawn, Werte, vollständiger freigegebener Katalog und HUD:
+  tmp/audit-followup-live.log und tmp/audit-followup-live-entries.json.
+- Temporärer Druide: normaler Beitritt, finaler Save, erneuter Beitritt und
+  weiterer finaler Save bestanden. Datenbankprüfung bestätigt Bonusmarker und
+  Restdauer trotz anderer Zielauswahl sowie unveränderte UTC-Cooldownfrist:
+  tmp/audit-followup-druid-first.json, tmp/audit-followup-druid-rejoin.json,
+  tmp/audit-followup-druid-persistence-first.log und
+  tmp/audit-followup-druid-persistence-rejoin.log. Temporärer Account, Charakter,
+  Sessions, Belege und lokale Zugangsdaten danach entfernt. Ein erster Versuch
+  mit ungeeignetem Fixture-Spawnpunkt wurde verworfen und mit normalem
+  Spielerstart wiederholt; keine bestehenden Charakterpositionen geändert.
+- Kein Packaging-/Cook-Test und kein Live-Beitritt sämtlicher 13 Klassen.
+
+Nachtrag: beauftragte Behebung von Punkt 02 und 03
+------------------------------------------------
+Punkt 02 und 03 wurden nach dem Audit zur Behebung freigegeben und umgesetzt.
+Die folgenden ursprünglichen Befunde dokumentieren den Zustand vor dieser
+Behebung. Zu diesem Zwischenstand blieben Punkt 01 sowie 04–10 offen;
+der aktuelle Umsetzungsstand steht im vorangestellten Nachtrag.
+
+02: Der Dedicated merkt sich fehlgeschlagene Eintrittsantworten (Netzfehler,
+5xx oder unlesbare Erfolgsantwort) und wiederholt einen gezielten Abbruch.
+Ein gehashter Admission-Datensatz serialisiert Eintritt und Abbruch in echten
+MongoDB-Transaktionen. Ein zuerst eintreffender Abbruch verhindert einen späten
+Commit. Ein später Abbruch schließt ausschließlich die dazugehörige, noch nicht
+fortgeschrittene Lease derselben Serverinstanz. Neue Eintritte und Leases mit
+Speicherfortschritt bleiben erhalten. Tickets werden jetzt mit der Admission
+atomar verbraucht; ein zurückgerollter Eintritt verbraucht sie nicht.
+Aktive Spielteilnahmen werden weiterhin nicht durch Zeitablauf entsperrt.
+Der Backend-Teil muss vor dem neuen Dedicated-Code bereitgestellt werden.
+
+03: body-parser gezielt von 1.20.8 auf 1.20.9 aktualisiert (Lockfile und lokale
+Installation). Keine pauschalen Paketupdates. Isolierter HTTP-Test bestätigt,
+dass ein fehlerhafter komprimierter Request den Backend-Prozess nicht beendet.
+Neuer npm-Scan: keine hohen/kritischen Meldungen; die separat dokumentierte
+moderate qs-Meldung bleibt bestehen und ist nicht Teil dieser Behebung.
+
+Prüfnachweise dieser Behebung:
+- 738/738 Node-Tests: tmp/p1-fixes-node.log.
+- Unreal-Build erfolgreich: tmp/p1-fixes-build.log.
+- 14 native Schnittstellentests, 29 isolierte HTTP-Aufrufe einschließlich
+  verlorener/unlesbarer Antwort und fehlgeschlagenem/wiederholtem Abbruch:
+  tmp/p1-fixes-http.log und tmp/frontend-fixture-report.json.
+- 40 native Kampf-/Replikationsprüfgruppen: tmp/p1-fixes-combat.log.
+- Echte MongoDB-Transaktionen in ausschließlich frischen Testcollections:
+  Rollback, 20 parallele Eintritt-/Abbruchversuche, erneuter Eintritt und Schutz
+  bereits fortgeschrittener Leases. scripts/checkAdmissionRecoveryDatabase.js;
+  Ergebnis: tmp/p1-fixes-database.log. Testcollections anschließend entfernt.
+- Paketprüfung: tmp/p1-fixes-dependencies.json.
+Installation ins eigentliche Unreal-Projekt mit Backup und Hashprüfung erfolgt.
+Normaler Login und vollständiger Dedicated-Beitritt bestanden für sechs
+vorhandene Charaktere (Herbalist, Luminet, Healer, Villian, Knight, Summoner),
+einschließlich Pawn, Werten, vollständigem Skillkatalog und sichtbarem HUD.
+Nachweise: tmp/p1-fixes-live.log und tmp/p1-fixes-live-entries.json.
+Keine Live-Prüfung aller 13 Klassen; deren Katalog-/Replikationsprüfung ist
+durch die native Prüfsammlung abgedeckt. Kein neuer Packaging-/Cook-Test.
+
+Präzisierung zu Punkt 01: Adrenalin ist nur das nachgewiesene Beispiel, keine
+Sonderregel des Vergessenen Zaubers. Die frei wählbare Verstärkung kann andere
+zulässige Skills betreffen. Der Fehler liegt im Persistenzvertrag für den
+wirksamen Bonusrang; eine spätere Behebung muss diesen allgemein auflösen.
+
+Auftrag und Status
+------------------
+Nachträgliche Designklärung des Nutzers:
+- Bereits ausgelöste Angriffe (Pfeile, verzögerte Explosionen, DoTs/Debuffs)
+  dürfen nach Disconnect/Logout regulär auslaufen. Der Schaden nach Logout
+  allein ist damit bei Punkt 05 kein Fehler. Offen bleiben konsistente
+  Behandlung magischer Geschosse, begrenzte Lebensdauer und korrekte
+  Treffer-/Belohnungszuordnung ohne noch vorhandenen Controller. Die frühere
+  Empfehlung, Wirkungen bei Sitzungsende zu unterbinden, ist damit überholt.
+- Pfeile sollen sichtbar verteilte Einschlagpunkte haben; gelegentliche
+  Überlagerungen sind akzeptabel. Gegenseitige Pfeilkollision ist keine
+  Anforderung. Punkt 06 betrifft den weltweiten Kollisionsverwaltungsaufwand,
+  nicht die bereits separat vorhandene ChooseAim-Streuung. Einfaches Entfernen
+  der Ignore-Schleifen muss die gemeinsame Startposition von Salven beachten.
+- Punkt 01 muss Bonus-Ausführungsränge allgemein abbilden; explizite gespeicherte
+  Definitionen für jeden zusätzlichen Rang sind dafür nicht zwingend nötig.
+- Weitere Umsetzung von 01, 04, 06, 07 und die konkrete Behandlung von 05 sind
+  noch offen. Der Nutzer hat 08 (gemeinsame Interaktionsabläufe) und 10
+  (gemeinsame Installation/Testfreigabe) als sinnvoll bestätigt. Zuerst diese
+  Audit-Punkte überarbeiten; Punkt 09 wird ausdrücklich als eigener späterer
+  Umbau der Klassenlogik zurückgestellt.
+- Klassenaufstieg: Mit Charakterlevel 40 soll die Grundklasse in ihre
+  Aufstiegsklasse wechseln, beispielsweise Ritter -> Templer, Gladiator ->
+  Berserker, Ritualist -> Blutmagier. Ein Skill für Charakterlevel 60 gehört
+  dementsprechend zur Aufstiegsklasse, nicht zur Grundklasse. Diese Paare
+  dürfen im zukünftigen Modell nicht als bloße alternative Namen derselben
+  Entwicklungsstufe behandelt werden. Gemeinsame Klassenlinie, tatsächliche
+  Entwicklungsstufe und reine Schreibweisen-/Sprachaliase getrennt abbilden.
+  Deutsche Bezeichnung: Templer (Tempelritter), nicht Templar. Daraus folgt
+  noch keine sofortige Umbenennung technischer IDs oder Datenmigration.
+  Aufstiegsablauf und Bestandsmigration werden beim späteren Umbau geklärt.
+  Charakter-ID bestimmt weiterhin Eigentum und persönlichen Lernfortschritt.
+
+Audit des vorhandenen Projekts, nicht nur der Änderungen der letzten Woche.
+Keine Laufzeitkorrekturen, Paketupdates, Datenmigrationen oder Assetänderungen
+im Rahmen dieses Audits. Neue Befunde werden hier von bereits behobenen
+Befunden in gesamt-audit-2026-11-06.txt getrennt geführt.
+
+Ergebnis: 3 P1, 3 P2 und 4 P3 als priorisierte Hauptpunkte. P3 bezeichnet hier
+gezielte Struktur-/Werkzeugverbesserungen, nicht zehn behauptete Gameplayfehler.
+Kein P0 nachgewiesen. Die Prüfung wurde nicht beim zehnten Fund abgebrochen.
+Weitere Beobachtungen und Prüfgrenzen stehen hinter den Hauptpunkten.
+
+Abdeckung und Aussagekraft
+-------------------------
+Inventar: 1.817 Quell-/Werkzeug-/Testdateien, 94.353 physische Zeilen. Das ist
+ausdrücklich NICHT die Größe des produktiven Spielcodes. Enthalten sind u.a.
+861 Node-/Python-Hilfsskripte, historische Datenprogramme, 352 Unreal-Helfer
+und Tests. Unreal Source ohne Tests: 244 Dateien / 22.693 Zeilen einschließlich
+Headern, generierten Includes und Builddefinition. Node services: 80 / 3.614.
+Inventar, SHA256 und konservative Duplikatsuche: tmp/complete-audit-inventory.json.
+
+Prüfmatrix:
+- Node HTTP, Auth, Sessionrotation, Eigentum, Charaktertransaktionen: statische
+  Pfadprüfung, gesamte Node-Suite, zusätzliche echte DB-Transaktionsprüfung.
+- Dedicated-Eintritt, Saves, Idempotenz, Wartung, Supervisor, Logout:
+  statische Zustands-/Fehlerpfadprüfung, HTTP-Fixture, neue Admission-Reproduktion.
+- Skills, Autoattacks, Flächen, Debuffs, Passives, Schaden, Ressourcen, Tod,
+  Bewegung, Fortschritt: native Gesamtsammlung plus gezielte Code-/Vertragsprüfung.
+- Inventar, Lager, Händler, Toolbar, Loot: Mutations-/Revisions-/Berechtigungspfade
+  und native Tests. Entwicklungsbelohnungen als solche berücksichtigt.
+- Frontend, Charakterauswahl, HUD, Zielauswahl, asynchrone Rückmeldungen:
+  Lebenszyklus-/Zustandsprüfung und native UI-/Protokolltests.
+- Replikation: bestehende Reflection-Verträge und 13-Klassen-Pakettests erneut
+  in der nativen Gesamtsammlung; keine neuen Replikationsfelder eingeführt.
+- Chat/Moderation: Auth, Limits, Warteschlangen, Sichtbarkeit, Transaktionen,
+  Zustellwiederholung und Cleanup; zusätzlicher isolierter DB-Zustellungstest.
+- Definitionen/Modelle/Balancing: aktuelle Kataloge, Klassen-/Ranggrenzen,
+  Bonus-Ränge versus Persistenz, Zahlen-/Transportgrenzen und Node-Tests.
+- Werkzeuge/Installation: gesamtes Dateiinventar, automatische Erfassung von
+  Schreibstellen, manuelle Prüfung repräsentativer Migrations-/Installations-
+  und Prüfabläufe; Quellgleichheit mit installiertem Unreal-Plugin.
+- Assets/Packaging: Ladepfade, Build-/Cook-Konfiguration und vorhandene native
+  Assettests. Keine vollständige manuelle Sichtprüfung jedes binären Assets.
+- Abhängigkeiten: vom Nutzer ausdrücklich genehmigtes npm audit --omit=dev;
+  Abgleich der Meldungen mit tatsächlich verwendeten APIs.
+
+Das ist eine systemweite, risikoorientierte Prüfung mit vollständigem Inventar,
+keine Behauptung, jede Zeile aller 1.817 Dateien semantisch einzeln geprüft zu
+haben. Historische Einmalskripte wurden nicht ausgeführt. Ein Audit kann keine
+Fehlerfreiheit beweisen. Unten genannte Live-/Last-/Packaging-Prüfungen bleiben
+offen und werden nicht als bestandene Tests dargestellt.
+
+Priorisierte Hauptbefunde
+------------------------
+
+01 — P1: Verstärkter Buff wird als ungültiger Speicherstand abgewiesen
+Typ: reproduzierter Funktionsfehler, systemweite Folge möglich.
+Quellen: services/buffSkills.js:75,84,90; services/play.js:49;
+services/characterSkills.js:100; Private/CelestForgottenSpell.cpp;
+Private/CelestMovementBuff.cpp:27; Private/CelestDedicatedApiSubsystem.cpp:248.
+Unreal-Pfade in diesem Bericht relativ zu
+unreal/Plugins/CelestFrontendApi/Source/CelestFrontendApi/.
+
+Vergessener Zauber (#222) ersetzt die Ausführungsränge des gewählten Skills
+durch den Bonuskatalog. Adrenalin (#6), gekauft auf Rang 1, wirkt dadurch
+22,5 statt 20 Sekunden. normalizeActiveBuffs rekonstruiert ausschließlich den
+normalen Rang aus dem statisch importierten Katalog. Der bereits im Save
+enthaltene forgottenSpellTarget wird dabei nicht berücksichtigt.
+Ein gültiger Save kurz nach Buffaktivierung scheitert mit INVALID_ACTIVE_BUFFS.
+Der Dedicated behandelt den 400er als permanenten Speicherfehler. Selbst wenn
+der Buff später ausläuft, wird das Handle nicht wieder freigegeben: Der
+Wartungs-/Neustartpfad kann für alle Spieler ausgelöst werden.
+
+Nachweis: tmp/complete-audit-bonus-probe.mjs und .log. Tatsächlicher Bonuskatalog
+und vollständiger normalizePlayState wurden verwendet: 22,5 abgewiesen, 20
+akzeptiert. Kein synthetisch erfundener Skillwert. Die normalen unterstützten
+Buffdauern aller Klassen zeigten im ergänzenden Vergleich keine Abweichung
+(tmp/complete-audit-buff-contracts.json); Sonderzustandsfelder wurden dort
+nicht pauschal simuliert.
+Behebung: ein gemeinsamer Resolver für den wirksamen Charakter-/Klassen-/
+Bonusrang für Katalog und Persistenz. Buffs müssen ihre gültige Ausführungsbasis
+auch beim Wechsel des Bonusziels behalten. Nicht bloß das Dauerlimit erhöhen.
+Abnahme: echter Bonus-Buff, sofortiger Autosave/Logout/Rejoin, Wechsel des
+Bonusziels bei aktivem Buff; kein Savefehler, Dauer und Wirkung korrekt.
+
+02 — P1: Verlorene Admission-Antwort sperrt den Charakter ohne Recovery
+Typ: reproduzierter Protokollfehler.
+Quellen: services/play.js:25,98,106; Private/CelestDedicatedApiSubsystem.cpp:229;
+services/dedicatedRuntime.js:start.
+Das Ticket wird einmalig verbraucht. Die Admission-Transaktion setzt danach
+activePlay.closed=false und erzeugt ein neues Lease-Geheimnis. Der Dedicated
+registriert die Lease erst nach Empfang und vollständiger ParseAdmission.
+Geht die erfolgreiche Antwort verloren oder scheitert ihre Verarbeitung,
+kennt er das Geheimnis nicht und kann keinen finalen Save/Release senden.
+Dasselbe Ticket ist verbraucht; ein neues Ticket trifft auf die aktive Sperre.
+expiresAt entsperrt absichtlich nicht automatisch. Logout und erneutes Login
+beheben diesen Zustand ebenfalls nicht. Der vorhandene globale Neustart kann
+die Lease schließen, ist aber keine angemessene Eintritts-Recovery.
+
+Nachweis: tmp/complete-audit-admission-probe.mjs/.log, mit bestehender Service-
+Fixture: erfolgreiche Antwort verworfen, Ticket-Retry INVALID_PLAY_TICKET,
+neuer Eintritt auch nach 24 simulierten Stunden blockiert.
+Behebung: idempotente Admission mit stabiler Request-ID, servergebundener
+wiederabrufbarer Antwort und bestätigter Übernahme/gezielter Abbruch-Recovery.
+Keine pauschale Entsperrung abgelaufener aktiver Leases: Das würde die bereits
+bewusst geschlossene Doppelteilnahme-Lücke wieder öffnen.
+Abnahme: verlorene Antwort nach Commit, Timeout, Parserfehler, Wiederholung,
+gleichzeitiger zweiter Eintritt und Serverwechsel.
+
+03 — P1: Erreichbarer verwundbarer Request-Parser
+Typ: bestätigte betroffene Abhängigkeit und erreichbarer Codepfad;
+kein absichtlicher Absturz des laufenden Backends durchgeführt.
+Quellen: package-lock.json:107 (body-parser 1.20.8); app.js:24,25,29.
+Express 4.22.3 verwendet hier body-parser 1.20.8. Die öffentlichen JSON-Parser
+laufen vor der Benutzer-Authentifizierung mit standardmäßig erlaubter
+Dekompression. Laut Hersteller-Advisory kann ein speziell aufgebauter
+komprimierter Request einen unbehandelten Streamfehler und Prozessabbruch
+verursachen. Das 16-KiB-Limit beseitigt diese Stream-Lücke nicht.
+Die Erreichbarkeit hängt an der tatsächlichen Netzwerkfreigabe; der lokale
+Entwicklungsbetrieb ist nicht automatisch aus dem Internet erreichbar.
+
+Nachweis: tmp/complete-audit-dependencies.json; installierte Paketversion;
+https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828
+https://github.com/advisories/GHSA-27r3-jxmh-p828
+Behebung: gepatchte 1.x-Version >=1.20.9, kontrolliertes Lockfile-Update;
+alternativ/ergänzend inflate:false, falls komprimierte Requests nicht benötigt
+werden. Kein pauschales npm audit fix --force.
+Abnahme: HTTP-/Save-Verträge und Fehlerbehandlung komprimierter Requests in
+einem isolierten Testprozess, danach erneuter Paket-Scan.
+
+04 — P2: Gewöhnliche Skill-Cooldowns lassen sich durch Rejoin zurücksetzen
+Typ: statisch eindeutig belegte Persistenzlücke; neuer Live-Rejoin-Test offen.
+Quellen: Private/CelestPlayerState.cpp:53,78,135; Public/CelestPlayTypes.h:28;
+Private/CelestSkillCooldown.cpp:3; services/play.js:normalizePlayState.
+SkillCooldowns wird beim Laden geleert. Snapshot/FCelestPlayState/Node-Save-
+Vertrag enthalten diese Cooldowns nicht. Gesondert gespeichert werden nur
+UnbrokenCooldownRemaining und Item-Cooldowns. Normale Skills und passive
+interne Cooldowns, die RecordSkillCooldown benutzen, stehen nach Rejoin
+wieder zur Verfügung, auch wenn die ursprüngliche Wartezeit nicht vorbei ist.
+Das ist unabhängig von deaktivierten Gruppenmechaniken.
+Behebung: gemeinsame persistierbare Cooldown-Darstellung einschließlich
+interner Cooldowns, mit ausdrücklich festgelegtem Offline-Zeitverhalten.
+Abnahme: langer aktiver und passiver Cooldown, sofortiger Rejoin, Serverrestart;
+Item-/Unbroken-Ausnahmen und zukünftig beginnende Burst-Cooldowns erhalten.
+
+05 — P2: Pfeile und verzögerte Explosionen überleben das Sitzungsende
+Typ: statisch belegte uneinheitliche Lebenszyklusbehandlung;
+gezielter nativer Logout-im-Flug-Test noch offen.
+Quellen: Private/CelestGameMode.cpp:201; Private/CelestCharacter.cpp:EndPlay;
+Private/CelestArrowProjectile.cpp:96,131; Private/CelestCreature.cpp:ResolveIncomingDamage.
+EndParticipation zerstört nur ACelestMagicProjectile des Pawns. Pfeile sind
+eine andere Actor-Klasse und bleiben bestehen. Ihr Impact prüft nicht mehr,
+ob die auslösende Teilnahme noch gültig ist. Der Explosionstimer prüft nur das
+Ziel, nicht den Session-/Lebenskontext. Actor-Owner ist kein automatischer
+Lebensdauerbesitz; Pawn-Zerstörung entfernt diese Actors nicht zuverlässig.
+Damit kann nach Logout/Kick noch Schaden erfolgen. Ohne gültigen Controller
+kann außerdem die normale Spieler-Trefferwertung entfallen.
+Behebung: gemeinsamer Kontext/Registry für serverseitige Kampfaktionen und
+Geschosse, mit Session-/CombatLifeId-Prüfung bei Wirkung. Sichtbare steckende
+Pfeile können kosmetisch bleiben, aber nicht weiter Schaden auslösen.
+Das gewünschte Verhalten bereits abgefeuerter Geschosse nach dem Tod ist
+separat festzulegen; der Befund stützt sich auf das ausdrücklich beendete Spiel.
+
+06 — P2: Pfeilstart erzeugt weltweite paarweise Kollisionsausschlüsse
+Typ: belegter Skalierungsengpass, kein gemessener aktueller FPS-Einbruch.
+Quellen: Private/CelestArrowProjectile.cpp:65,197.
+Jeder neue Pfeil und Bodenanker iteriert sämtliche Pfeile der Welt und trägt
+gegenseitige IgnoreActorWhenMoving-Ausnahmen ein. Auch bereits steckende,
+kollisionslose Pfeile mit 20 Sekunden Restlebensdauer werden berücksichtigt.
+Bei N gleichzeitig vorhandenen Pfeilen entstehen grundsätzlich quadratisch
+viele Paarbeziehungen; die beiden Startpfade duplizieren denselben Block.
+Die frühere Korrektur der Flächensuche behebt diesen anderen Welt-Scan nicht.
+Behebung: eigene Projectile-Kollisionsfilter/-kanäle oder begrenzte Registrierung
+der tatsächlich kollidierenden Projektile. Keine neue volle Weltsuche pro Schuss.
+Abnahme: Salven, Bodenanker, fremde Pfeile, Wände/NPCs sowie Lastprofil mit
+gestaffelter Geschosszahl; Trefferverhalten muss erhalten bleiben.
+
+07 — P3: Datenänderungsskripte brauchen einen gemeinsamen Migrationsablauf
+Typ: Werkzeug-/Wiederverwendungsbefund mit konkretem Wiederholungsrisiko.
+Quellen: scripts/updateWaterSphereDamage.js;
+scripts/updateWaterSphereCostsCooldown.js; zahlreiche weitere update/apply-Skripte.
+Automatisch gefunden: 650 Skripte mit gängigen DB-Schreibaufrufen, davon 586
+ohne --apply-Vorkommen. Das ist eine Suchklassifikation, keine Behauptung, alle
+650 wären unsicher. Viele besitzen immerhin eine dev-Datenbank-Sperre.
+Die geprüften Beispiele verbinden DB-Verbindung, Vorzustand, Validierung,
+Backup, Änderung und Readback jeweils neu. Die CostsCooldown-Variante hängt
+Beschreibungstext bei jedem Lauf erneut an und überschreibt denselben
+Before-Backup-Pfad. Eine versehentliche Wiederholung ist nicht neutral; alte
+Programme können aktuelle Entscheidungen wieder überschreiben.
+Behebung: gemeinsame ausführbare Migrationseinheit mit Check/Apply, eindeutiger
+ID, erwartetem Ausgangsstand, unveränderlichem Backup und Wiederholungsprüfung.
+Historische Programme als abgeschlossene Migrationen kennzeichnen/archivieren.
+Nicht alle historischen Entscheidungen neu ausführen oder automatisch umbauen.
+
+08 — P3: Interaktionsberechtigung und Abschluss einer Mutation sind verstreut
+Typ: Strukturverbesserung; kein neuer Duplikations-/Diebstahlexploit nachgewiesen.
+Quellen: Private/CelestGameMode.cpp; Private/CelestInventoryActions.cpp:52;
+Private/CelestMerchantInteraction.cpp:41; Private/CelestInventoryController.cpp:46.
+Verbindungsstatus, geladenes PlayerState, Lebenszustand, Distanz, Sichtlinie,
+Revision sowie Broadcast/ForceNetUpdate/Save werden an vielen Stellen separat
+zusammengestellt. CanUseStorage prüft z.B. nicht selbst den Lebenszustand,
+CanUseMerchant schon. Transfer ergänzt die Prüfung, Sortieren/Splitten nicht.
+Das ist derzeit nicht automatisch ein Regelverstoß, zeigt aber Drift.
+Auch die komplette Suche nach dem nächsten sichtbaren Interaktionsactor ist
+zwischen Händler und Lager praktisch identisch (Duplikatsuche bestätigt).
+Behebung: kleiner gemeinsamer serverseitiger Interaktionskontext mit expliziten
+Regeln pro Aktion sowie ein Abschluss für erfolgreiche persistente Mutationen.
+Keine generische Abstraktion jedes if; keine gemeinsame Freigabe aller Aktionen.
+
+09 — P3: Klassenidentitäten und Aliasauflösung haben mehrere Wahrheiten
+Typ: Struktur-/Wartungsbefund; keine aktuelle falsche Ranggrenze nachgewiesen.
+Quellen: services/characterSkills.js:namesByClass;
+services/skillLevel.js:resolveCharacterSkillLevels;
+services/skillLearningLimits.js:aliases; services/characterStats.js:canonicalStatClass;
+services/characters.js:create.
+Mehrere Tabellen codieren dieselben Klassen-/Aufstiegs-/Legacy-Namen mit
+unterschiedlichem Umfang. Beispiel: Ritualiost in namesByClass, aber nicht in
+der Klassentabelle des Level-Resolvers. Die getesteten aktuellen classOverrides
+führten zu keiner abweichenden maximalen Rangberechnung.
+Behebung: zentraler Klassenkatalog mit getrennten kanonischen IDs, Anzeigenamen
+und akzeptierten Legacy-Aliasen. Resolver greifen auf denselben Bestand zu;
+Kataloggenerierung und Character-Creation gemeinsam dagegen prüfen.
+
+10 — P3: Installation und Testfreigabe sind in vielen Paket-Skripten kopiert
+Typ: Struktur-/Betriebsbefund; aktuell kein Quellstand-Drift.
+Quellen: unreal/InstallCombatReuse.ps1; unreal/InstallAttackSkillPassives.ps1
+und die weiteren Install*.ps1/Test*.ps1-Abläufe.
+Backup, Zielpfadprüfung, Prozessprüfung, Logprüfung, Dateikopieren und Hash-
+Vergleich sind vielfach separat implementiert. Ältere Installer verwenden feste
+Teillisten, während der neuere CombatReuse-Installer sämtliche Sources überträgt.
+So können spätere Änderungen an Schutzprüfungen nur einen Teil der Installer
+erreichen. Zeitstempel + passender Testname binden ein Ergebnis außerdem weniger
+zuverlässig an einen Quellstand als ein Build-/Testmanifest mit Hashes.
+Behebung: gemeinsamer Installer mit deklarativen Paketlisten, gemeinsamer
+Prozess-/Pfad-/Backup-Logik und an Quell-/Binary-Hashes gebundener Freigabe.
+Aktueller Nachweis: Vergleich sämtlicher Source-.cpp/.h/.inl/.cs-Dateien mit dem
+installierten Projekt ergab keine Unterschiede oder fehlenden Dateien:
+tmp/complete-audit-installed-source.json. Kein pauschaler Neuinstallationsbedarf.
+
+Weitere Beobachtungen / bewusst nicht als schwere Fehler verkauft
+---------------------------------------------------------------
+A. qs 6.16.0: npm meldet zusätzlich eine moderate Schwachstelle in stringify
+   mit arrayFormat:'comma'. In den aktiven Projektpfaden wurde dieser Aufruf
+   nicht gefunden. Express-Query-Parsing allein belegt diesen Angriff nicht.
+   Beim kontrollierten Paketupdate mitnehmen; nicht als zweiter erreichbarer
+   Backend-Absturz zählen. Gepatcht laut Advisory in 6.16.1.
+   https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+
+B. Packaging bleibt eine echte Abnahmeaufgabe: viele LoadObject-Pfade auf
+   Animationen/Materialien; AlwaysCook enthält nur ausgewählte Ordner und
+   wiederholte Konfigurationsabschnitte. Aus dem Editor-Erfolg folgt kein
+   vollständiger Cook. Andere Assetreferenzen können Inhalte trotzdem mitziehen.
+   Deshalb KEIN behaupteter fehlender Shipping-Asset-Befund ohne Cook/Registry-
+   Nachweis. Vor einer verteilbaren Version Cook + Start des gepackten Clients
+   und eines geeigneten Server-Builds prüfen; aktueller Launcher startet Editor
+   mit -server und expliziten Entwicklungsfixtures.
+
+C. Skilldefinitionen kommen beim Eintritt aus MongoDB, Teile der Savevalidierung
+   aus dem beim Node-Start importierten data/skills.json. Der jetzige Vergleich
+   aller 255 Definitionen einschließlich IDs und Feldern ist erfolgreich.
+   Für spätere Katalogupdates dennoch gemeinsame Versionierung/Atomizität und
+   einen kontrollierten Reload/Restart vorsehen. Sonst kann derselbe Unterschied
+   wie in Befund 01 auch bei einem teilweise ausgerollten Katalog entstehen.
+
+D. Refresh-Rotation behandelt verlorene Erfolgsantworten nicht idempotent.
+   Ein Retry des alten Refresh-Tokens widerruft sicherheitsbedingt die Session.
+   Das ist eine bewusste Replay-Schutz-Abwägung, kein Grund, Replay-Erkennung
+   einfach abzuschalten. Ein stabiler Refresh-Request mit begrenzter Recovery
+   könnte ungewollte Neuanmeldungen vermeiden; derzeit niedriger als Admission,
+   weil ein neuer Login möglich bleibt.
+
+E. checkAuthDatabase.js lässt seinen neu angelegten Testaccount absichtlich
+   bestehen. Nicht für dieses Audit ausgeführt. Für wiederkehrende Prüfungen
+   isolierte Fixtures/Cleanup wie beim Zustellungstest verwenden. Chat- und
+   Moderations-Smokes gegen normale globale Collections ebenfalls nicht blind
+   als parallele Isolationstests behandeln; sie können globale Sequenzen und
+   Cleanup berühren. Der ausgeführte Zustellungstest verwendet eigene Collections.
+
+F. Cast-/Release-Pipelines wiederholen noch vollständige Prüfblöcke. Ein
+   gemeinsamer Start-/Release-Kontext für Aktivität, Bewegung, Kosten und
+   Cooldown ist sinnvoll, aber erst nach den obigen Fehlern. Trefferzeitpunkte,
+   Burst-, Soul-, Bewegung-, Heilungs- und Abbruchregeln bleiben unterschiedlich.
+   Ein universeller Ablauf für jeden Skill würde diese Unterschiede verstecken.
+   Die vorhandenen CelestSkillDamage-, RecordSkillCooldown-, SpatialTargets-
+   und CastAction-Abstraktionen sollten weiterverwendet werden.
+
+G. Sehr dicht geschriebene Einzeilenfunktionen erschweren die Prüfung von
+   Zustandsübergängen (u.a. Buff-/Spezialmechaniken, Migrationsskripte). Bei
+   ohnehin anstehenden Änderungen strukturieren und formatieren; kein riesiger
+   Formatierungsdiff über das gesamte Projekt nur für optische Einheitlichkeit.
+
+Bewusst offene Features / keine Auditfehler
+-----------------------------------------
+Gruppen, andere Spieler buffen/heilen, nicht freigegebene Beobachtereffekte und
+noch nicht vorhandene Sonderressourcen sind wie besprochen zurückgestellt.
+Gesperrte Legacy-HTTP-Routen zählen nicht als aktive Spielmechaniken. Eine
+historische ungeschützte Controllerfunktion hinter unavailable ist kein Beleg
+für einen heute öffentlich erreichbaren Schreibzugriff. Entwicklungs-Pickups,
+Testquests, Preview-/Trainingsfunktionen sind von Produktionsfreigabe zu trennen.
+Der serverseitige Kampf bleibt beim Unreal Dedicated, nicht beim Node-Backend.
+Es wurde kein genereller Wechsel dieser Verantwortlichkeiten empfohlen.
+
+Prüfnachweise dieses Durchlaufs
+------------------------------
+- 734/734 Node-Tests, null übersprungen: tmp/complete-audit-node-tests-approved.log.
+  Ein erster eingeschränkter Lauf scheiterte an EACCES für Loopback-Testports;
+  der genehmigte Lauf bestand. Das war kein Produktfehler.
+- 74/74 registrierte native Celest-Tests im installierten Spielprojekt:
+  tmp/complete-audit-all-native.log und complete-audit-native-summary.json.
+  Alle in den Testquellen deklarierten Namen gegen tatsächliche Ergebnisse
+  verglichen: keine fehlenden oder fehlgeschlagenen Tests.
+  Der temporäre Wrapper erwartete zunächst irrtümlich mindestens 80; seine
+  Nachprüfung meldete deshalb einen Fehler. Tatsächlich existieren 74 Tests,
+  alle erfolgreich, Unreal-Prozess Exit 0. Wrapper danach auf 74 korrigiert;
+  kein unnötiger zweiter Testlauf. Startup-/Fixture-Warnungen sind im Log erhalten.
+- 24/24 HTTP-Fixture-Anfragen, keine Fixturefehler, final released, sequence 3:
+  tmp/complete-audit-fixture-report.json.
+- Echte MongoDB-Transaktionen/Unique-Indexes/Chat-Outbox, eigene Collections:
+  tmp/complete-audit-chat-db.log. Eigene Testcollections wieder entfernt.
+- Charakterlimit, konkurrierende Anlage, Ownership, Rollback, Delete, eigene
+  Testaccounts anschließend entfernt: tmp/complete-audit-character-db.log.
+- Alle 255 Skills mit Datenbank verglichen: tmp/complete-audit-catalog-db.log.
+- Neue Reproduktionen für Befunde 01 und 02: die oben genannten Probe-Dateien.
+- npm-Abhängigkeitsprüfung, Quellvergleich und Inventar: oben genannte Artefakte.
+
+Prüfgrenzen / noch nötige Abnahme
+-------------------------------
+Kein neuer vollständiger Live-Beitritt für alle 13 Klassen. Die sechs normalen
+Beitritte aus dem vorherigen Behebungsdurchlauf bleiben historische Nachweise,
+keine 13-Klassen-Liveabdeckung dieses Audits. Die Paket-/Katalogtests aller 13
+Klassen sind davon getrennt und wurden jetzt erneut ausgeführt.
+Kein Produktionslasttest, kein realer MongoDB-Primary-Ausfall, kein absichtlicher
+Absturz des laufenden Backends, kein vollständiger Cook/Shipping-Test, keine
+visuelle Einzelabnahme aller Animationen/Blueprints/Materialien. Native Tests
+laufen mit NullRHI; sie belegen keine endgültige Optik. Die gezielten nativen
+Reproduktionen für Cooldown-Rejoin/Pfeil-Logout sind vor deren Behebung
+hinzuzufügen. Diese Grenzen werden nicht durch grüne Unit-Tests aufgehoben.
+
+Empfohlene Umsetzung
+-------------------
+Zuerst 01–03 mit Fehler-Reproduktionen absichern und beheben. Danach 04–06
+einschließlich Lifecycle-/Cooldown-Vertrag und Geschoss-Kollisionsprofil.
+Anschließend 07–10 als kleine, überprüfbare Strukturpakete; insbesondere keine
+Mega-Abstraktion aller Skills. Für Replikations-/Initialisierungsänderungen
+Reflection, alle 13 Kataloggrößen und normalen Dedicated-Beitritt mit geladenem
+Charakter, Werten, Skillkatalog und HUD erneut prüfen.
+
+Abschlussnachweis Klassenentwicklung, 06.11.2026
+---------------------------------------------
+Auditpunkt 09 ist umgesetzt. Einzelheiten und Regeln: docs/klassenentwicklung.txt.
+Heiler-Linie gemäß Nutzerentscheidung: Heiler-Adept -> Erzbischof.
+Aufstieg über bestehende 40er-Quest für alle 13 Klassenlinien; bestehende
+Abschlüsse bleiben gültig. Zukünftige Skills ab 40 bleiben bis zum jeweils
+höchsten erreichten Mindestlevel verborgen. Keine vorgezogene 42er-Ausnahme.
+Gemeinsame Aliaszuordnung ersetzt verteilte Klassennamenlisten. Deutsche Anzeige
+und technische Klassenlinie sind getrennt; der Dedicated bleibt verbindlich.
+
+Nachweise des installierten Stands:
+- 756 Backend-Tests bestanden: tmp/class-advancement-node.log.
+- Unreal-Build erfolgreich: tmp/class-advancement-build.log.
+- 41 native Gruppen, einschließlich Questabschluss, echter Levelübergänge,
+  Rejoin nach Levelverlust und Replikationsvertrag:
+  tmp/class-advancement-native-detail.log.
+- Alle 13 vollständigen Kataloge unter 48.000 Byte; größter Katalog 41.759 Byte.
+- 14 HTTP-Testgruppen / 29 Anfragen: tmp/class-advancement-http.log.
+- Fünf isolierte normale Dedicated-Beitritte für Level 40 ohne/mit Quest,
+  Level 59, 60 und aktuellen Level 39 nach erreichtem Level 60:
+  tmp/class-advancement-five-live-entries.json. Rosterstatus, replizierter
+  Aufstieg, sichtbare/verborgene Skills und HUD überprüft. Persistenz nach
+  Abmeldung bestätigt, Testaccounts und Zugangsdaten anschließend entfernt.
+- Sechs bestehende Charaktere normal eingeloggt, vollständige Spielbereitschaft:
+  tmp/class-advancement-six-existing-entries.json.
+- Installation mit Backup und Hashprüfung: tmp/class-advancement-install.log.
+  Alle 323 installierten Quelldateien stimmen mit dem geprüften Stand überein.
+- Ein bereits vorhandener Giftresistenztest wurde deterministisch repariert:
+  Er muss die Dedicated-Buffdefinition verändern, nicht die sichtbare Skillkopie.
+
+Grenzen: Keine Live-Beitritte aller 13 Klassen, keine Shipping-/Cook-Abnahme.
+Die eigentliche Questaktion ist nativ geprüft; die Live-Fälle prüfen reguläre
+Beitritte mit gespeicherten Questabschlüssen. Der vollständige Questinhalt bleibt
+wie vereinbart die spätere Ablösung der vorhandenen Mini-Quest.

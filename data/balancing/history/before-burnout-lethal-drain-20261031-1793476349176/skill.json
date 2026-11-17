@@ -1,0 +1,112 @@
+{
+  "_id": "6acc1c7e4826525c70d04c39",
+  "skillName_eng": "Burn Out",
+  "category": "passive",
+  "charClass": [
+    "Ritualist",
+    "Bloodmage"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Verstärkt deine Blutmagie auf Skilllevel 1 um 4 magischen Angriff. Solange die Verstärkung wirkt, verlierst du alle 1,5 Sekunden 18 Lebenspunkte. Pro weiterem Skilllevel steigt der Angriffsbonus um 4 und der Lebensverbrauch je Intervall um 6. Auf Skilllevel 10 erhältst du +40 magischen Angriff und verlierst 72 Lebenspunkte je Intervall.",
+  "description_eng": "Strengthens your blood magic by 4 magical attack at skill level 1. While the enhancement is active, you lose 18 health every 1.5 seconds. Each additional skill level adds 4 magical attack and increases the health cost per interval by 6. At skill level 10, gain +40 magical attack and lose 72 health per interval.",
+  "dmgType": "passive",
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 214,
+  "skillName_de": "Ausbrennen",
+  "skillpoints": 1,
+  "effects": [
+    {
+      "valueScaling": {
+        "type": "linear",
+        "base": 4,
+        "perLevel": 4
+      },
+      "type": "statModifier",
+      "target": "self",
+      "allowedRaces": [],
+      "stat": "matk",
+      "value": 4,
+      "unit": "flat",
+      "damageTypes": [],
+      "durationSeconds": 0,
+      "key": "blood-magic-strength"
+    },
+    {
+      "valueScaling": {
+        "type": "linear",
+        "base": 18,
+        "perLevel": 6
+      },
+      "type": "resourceDrain",
+      "target": "self",
+      "allowedRaces": [],
+      "value": 18,
+      "unit": "flat",
+      "resource": "health",
+      "damageTypes": [],
+      "intervalSeconds": 1.5,
+      "durationSeconds": 0,
+      "key": "blood-magic-health-drain"
+    }
+  ],
+  "effectsVersion": 1,
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "effects",
+          "0",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 4,
+          "perLevel": 4
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "1",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 18,
+          "perLevel": 6
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "type": "passive",
+  "learningRequirements": {
+    "minimumCharacterLevel": 22,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "_id": "6acc1c7e4826525c70d04bba",
+  "skillName_eng": "Rotating Strike",
+  "__v": 0,
+  "category": "active",
+  "cd": 37,
+  "charClass": [
+    "Butcher",
+    "Destroyer"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Führt einen rotierenden physischen Hieb aus. Der Grundangriffswert steigt von 36 um 62 je weiterer Stufe auf 594. Die Mana-Kosten 9 auf Stufe 1, +16 je weiterer Stufe, maximal 153 auf Stufe 10. Der Cooldown sinkt von 37 um 1 Sekunde je weiterer Stufe auf 28 Sekunden. Der Angriff beginnt ohne Cast Time; die Animation dauert vorläufig 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+  "description_eng": "Performs a rotating physical strike. Base attack increases from 36 by 62 per additional level to 594. Mana cost 9 at level 1, maximum 153 at level 10. Cooldown decreases from 37 by 1 second per additional level to 28 seconds. The attack starts without cast time; provisional animation duration is 0.7 seconds.",
+  "dmgType": "physical",
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 87,
+  "patk": 36,
+  "skillName_de": "Rotier Schlag",
+  "skillpoints": 1,
+  "animationDurationSeconds": 0.7,
+  "animationTimingStatus": "provisional",
+  "castTimeSeconds": 0,
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 37,
+    "perLevel": -1
+  },
+  "mana": 9,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 9,
+        "perLevel": 16
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 36,
+      "perLevel": 62
+    }
+  },
+  "hasLingeringDamage": false,
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 37,
+            "perLevel": -1
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 9,
+            "perLevel": 16
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 36,
+          "perLevel": 62
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending",
+    "classOverrides": {
+      "butcher": 6
+    }
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {
+      "butcher": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48
+      ]
+    },
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

@@ -1,25 +1,19 @@
-# Klassenvergleich
+# Balancing: aktuelle Einstiege und Berechnungsgrundlagen
 
-Wir rechnen zunächst jede Klasse mit ihren eigenen Level-1-Werten. Die spätere Klassenauswahl ist nicht Gegenstand dieser Runde. Waffen- und Rüstungswerte bleiben unverändert. Offene Werte sind nicht null.
+Die gespeicherten Definitionen und Berechnungen bleiben die Grundlage. Gefilterte Skilllisten und alte Bildübersichten werden nicht parallel als weiterer aktueller Katalog gepflegt.
 
-| Klasse | Max Health | Max Mana | P-Attack | M-Attack | P-Defense | M-Defense | Attack Speed | Movement Speed | Aktuell zugeordnete Skills |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Abenteurer / Scout](classes/adventurer.md) | 172 | 131 | 8 | 6 | 7 | 9 | 1 | 1 | 33 |
-| [Butcher / Destroyer](classes/butcher.md) | 221 | 121 | 13 | 7 | 4 | 6 | 1 | 1 | 33 |
-| [Druide / Alchemist](classes/druid.md) | 183 | 151 | 9 | 11 | 5 | 5 | 1 | 1 | 32 |
-| [Gladiator / Berserker](classes/gladiator.md) | 212 | 137 | 12 | 6 | 9 | 3 | 1 | 1 | 35 |
-| [Heiler / Erzbischof](classes/healer.md) | 153 | 182 | 2 | 12 | 3 | 13 | 1 | 1 | 34 |
-| [Kräuterkundler / Witcher](classes/herbalist.md) | 176 | 163 | 6 | 12 | 6 | 6 | 1 | 1 | 34 |
-| [Jäger / Schütze](classes/hunter.md) | 184 | 111 | 13 | 3 | 6 | 8 | 1 | 1 | 33 |
-| [Ritter / Tempelritter](classes/knight.md) | 231 | 133 | 5 | 4 | 11 | 10 | 1 | 1 | 37 |
-| [Luminet / Lichtmagier](classes/luminet.md) | 171 | 167 | 4 | 14 | 4 | 8 | 1 | 1 | 34 |
-| [Ritualist / Blutmagier](classes/ritualist.md) | 169 | 167 | 4 | 14 | 4 | 8 | 1 | 1 | 37 |
-| [Schamane / Hochelfe](classes/shaman.md) | 192 | 153 | 10 | 10 | 6 | 4 | 1 | 1 | 32 |
-| [Nachtjäger / Seelenjäger](classes/summoner.md) | 175 | 139 | 12 | 3 | 5 | 10 | 1 | 1 | 33 |
-| [Schurke / Schattenkrieger](classes/villian.md) | 166 | 134 | 11 | 6 | 5 | 8 | 1 | 1 | 22 |
+Die umfassende Versionsprüfung vom 29. Oktober hat 558 ersetzte Sicherungen oder identische Kopien aus `data` entfernt: 382 aus der Historie und 176 alte Sicherungen im Arbeitsordner. Verwendete Testeingaben, Originalquellen und ungeklärte zusätzliche Mechaniken bleiben erhalten. Der [Prüfbericht mit erhaltenen historischen Notiz-Kontexten](../../data/reports/data-version-cleanup-20261029.json) dokumentiert Ersatzpfade, Prüfsummen und verbleibende Unsicherheiten. Diese historischen Notizen sind keine aktuellen Spielregeln oder automatisch wieder aufzunehmenden Aufgaben. Eine lokale Rückfallsicherung liegt unter `tmp/data-version-cleanup-recovery-20261029.zip`.
 
-## Vorgehen
+Gespeicherte Damage-Berichte sind Vergleichsläufe mit dem jeweils dokumentierten Datum und Eingabe-Hash, keine laufend aktualisierten Live-Schadenswerte. Bei der Bereinigung am 29. Oktober wurden ältere Vorgängerberichte einschließlich ihrer historischen Kopien entfernt; benötigte Such-Eingaben liegen separat in `data/balancing/party-buff-search-inputs.json`. Die weiterhin verwendeten Klassen-Snapshots wurden aus dem aktuellen Skillkatalog aktualisiert, ohne ihre numerischen Skillwirkungen zu ändern. Ein vollständiger neuer Balancinglauf ist damit nicht behauptet.
 
-Erst Basiswachstum bis Level 60, dann die unveränderten Waffen- und Rüstungswerte. Vor dem Einrechnen der Passiven und aktiven Buffs vervollständigen wir die Klassen-Skilllisten einschließlich der 19 offenen Quelleneinträge und zusätzlich genannten Spezialskills. Änderungen bei Überstärke erfolgen an der noch zu bestimmenden Basisskalierung und nach gemeinsamer Prüfung an Skills, nicht automatisch an Waffen oder Rüstung.
+- **Vollständiger Skillkatalog:** [Alle Skills](all-skills.md), erzeugt aus `data/skills.json`. Enthält Wirkungen, Stufen, Klassen und vollständige Datensätze.
+- **Lernlevel und Klassenansichten:** [Klassen-Skillübersichten](skill-learning-index.md). Die ausführlichen `classes/*-skills.md` bleiben für klassenabhängige Lernregeln und Detailprüfungen erhalten.
+- **Skillbilder:** `SkillImages/skill-image-index.json` führt ausgewählte Bilder, Vorlagen und offene Zuordnungen; `unreal/UI/Icons/Skills/assigned-icons.json` enthält die vorbereitete Unreal-Zuordnung. `SkillImages/unreal-installation.json` weist die tatsächlich installierte Version nach. Eine vorhandene PNG allein ist noch keine Zuordnung.
+- **Attribute und Umrechnungen:** [Charaktergrundlagen](../character-stat-foundation.md). Klassen-, Ausrüstungs- und Vor-Kampf-Berichte bleiben als Berechnungsszenarien erhalten; deren jeweilige Annahmen beachten.
+- **Zeitlicher Kampfvergleich:** [Basis, Eigenbuffs und Gruppenbuffs gemeinsam](all-class-timed-damage.md). Die ehemaligen separaten Buff-Markdown-Dateien sind darin aufgegangen.
+- **Andere Vergleichsfragen:** [Rotationssummen](all-class-damage-rotations.md), [Klassenvergleich](class-comparison.md), [Level 100 / R6](level100-r6-comparison.md), [Simulationsplan](class-simulation-plan.md). Diese rechnen unterschiedliche Szenarien und sind keine austauschbaren Duplikate.
+- **Ausrüstung:** [Waffen](all-weapons-review.md), [Rüstungsteile](armor-parts.md), [R6-Sets](r6-armor-sets.md), [Upgrades](equipment-upgrades.md).
+- **Fortschritt:** [Erfahrung](experience-progression.md), [Skillskalierung](../skill-progression.md).
+- **Offene Entscheidungen:** [Klassen-Balancepunkte](open-class-balance-points.md), [nächste Runde](next-balance-review.md), [Reserve-Skills](reserve-skills.md). Ungeklärte Originalquellen werden nicht als erledigte oder bestätigte Definitionen behandelt.
 
-Formeln, Endwerte, Skillkosten und Cast Times werden nur nach Bestätigung übernommen. Eine halbe Attributzahl ist nicht automatisch ein Fehler. Nicht bekannte Werte bleiben offen, damit fehlende Eingaben nicht als fertige Berechnung erscheinen.
+Berechnungsskripte, Tabellenoriginale, Datenbankexporte, bestätigte Entscheidungen und eigenständige Szenarien bleiben erhalten. Die Bereinigung vom 29. Oktober 2026 ist mit Ersatzpfaden und Prüfsummen in `data/reports/documentation-cleanup-20261029.json` protokolliert; die entfernten Darstellungsdateien liegen zusätzlich in einer lokalen Sicherung unter `tmp/`.

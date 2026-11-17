@@ -1,0 +1,1556 @@
+{
+  "generatedFrom": "SkillImages/registry.json; do not edit",
+  "decisions": [
+    {
+      "reviewNumber": 2,
+      "category": "selected",
+      "skillNumber": 11,
+      "reason": "Aufgeladene Faust, klare Schlaghandlung; glaubwürdige Körper- und Materialdarstellung."
+    },
+    {
+      "reviewNumber": 4,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 5,
+      "category": "selected",
+      "skillNumber": 63,
+      "reason": "Kettengebundene Pfeile zeigen das charakteristische Verbindungsmotiv; räumliche Figur und Materialien."
+    },
+    {
+      "reviewNumber": 7,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 8,
+      "category": "selected",
+      "skillNumber": 36,
+      "reason": "Helle Lichtkugel wird aus der Hand gewirkt; entspricht dem Energieschlag als Ball aus purem Licht."
+    },
+    {
+      "reviewNumber": 9,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 10,
+      "category": "selected",
+      "skillNumber": 40,
+      "reason": "User accepted the holy field around a knight as Erlösendes Feld. Exact ground symbol may be refined later; no game effect or icon artwork changed."
+    },
+    {
+      "reviewNumber": 11,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "reason": "Nutzer schlägt den zuvor herausgenommenen hockenden Schützen für Auf der Jagd vor. Sichtprüfung: Bild 011 mit Kapuze und Köcher entspricht der Beschreibung; Motiv passt zu Geschick und Agilität.",
+      "skillNumber": 10
+    },
+    {
+      "reviewNumber": 12,
+      "category": "selected",
+      "skillNumber": 1,
+      "reason": "Selected as Erleuchtung, the Aurora racial passive. User proposed the Aurora racial skill; catalogue correction: Adaption belongs to Humans. Calm inward focus and luminous aura fit Erleuchtung."
+    },
+    {
+      "reviewNumber": 13,
+      "category": "selected",
+      "skillNumber": 47,
+      "reason": "Pfeil trifft mit sichtbarer Explosion; eigene Bildaussage gegenüber einem bloß leuchtenden Pfeil."
+    },
+    {
+      "reviewNumber": 15,
+      "category": "selected",
+      "skillNumber": 194,
+      "reason": "User explicitly selected 015 for Herr der Elemente instead of 066."
+    },
+    {
+      "reviewNumber": 17,
+      "category": "selected",
+      "skillNumber": 25,
+      "reason": "Vom Nutzer gewählte Einpersonen-Variante für Doppelsprung; Bewegung und Materialien passen."
+    },
+    {
+      "reviewNumber": 20,
+      "category": "selected",
+      "skillNumber": 91,
+      "reason": "User explicitly accepted Schattenfalle for use."
+    },
+    {
+      "reviewNumber": 22,
+      "category": "selected",
+      "skillNumber": 14,
+      "reason": "Geduckte Ausweichrolle unter Geschossen; Handlung und Körperhaltung klar erkennbar."
+    },
+    {
+      "reviewNumber": 23,
+      "category": "selected",
+      "skillNumber": 13,
+      "reason": "Vom Nutzer als Ausbruch der Wut benannt und als Stilreferenz gewählt."
+    },
+    {
+      "reviewNumber": 24,
+      "category": "selected",
+      "skillNumber": 138,
+      "reason": "Vom Nutzer als Zucht benannt; Jungtier, Ei und Betreuung sind eindeutig und ruhig dargestellt."
+    },
+    {
+      "reviewNumber": 25,
+      "category": "selected",
+      "skillNumber": 126,
+      "reason": "User explicitly identified 025 as Wirbelnde Klinge; circling dual blades and stable close-combat action match."
+    },
+    {
+      "reviewNumber": 26,
+      "category": "selected",
+      "skillNumber": 69,
+      "reason": "User explicitly accepted 026 as Kugelblitz without style rework."
+    },
+    {
+      "reviewNumber": 27,
+      "category": "selected",
+      "skillNumber": 45,
+      "reason": "User explicitly identified image 027 as Erweiterung des Körpers."
+    },
+    {
+      "reviewNumber": 30,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        21,
+        223,
+        238
+      ],
+      "styleAssessment": "style_review",
+      "reason": "User tentatively proposes Attentäter. Attentäter increases attack speed, not running speed. Image suggests rapid movement; exact speed/movement skill remains open."
+    },
+    {
+      "reviewNumber": 31,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 33,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "rework",
+      "reason": "Nutzer wählt Kandidat 033 für Rotier Schlag 087.",
+      "skillNumber": 87
+    },
+    {
+      "reviewNumber": 34,
+      "category": "reserve",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
+    },
+    {
+      "reviewNumber": 35,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 36,
+      "category": "reserve",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
+    },
+    {
+      "reviewNumber": 37,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "reference",
+      "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
+      "skillNumber": 237
+    },
+    {
+      "reviewNumber": 38,
+      "category": "selected",
+      "skillNumber": 94,
+      "reason": "Vom Nutzer ausdrücklich für Schildstoß ausgewählt."
+    },
+    {
+      "reviewNumber": 39,
+      "category": "selected",
+      "skillNumber": 124,
+      "reason": "User reiterated Wiederherstellung for 039. Gentle healing flow provides a distinct regenerative motif compared with direct wound healing 074."
+    },
+    {
+      "reviewNumber": 40,
+      "category": "selected",
+      "skillNumber": 113,
+      "reason": "User describes the level-65 rogue skill jumping between enemies; catalogue confirms Tödlicher Tanz at level 65. Selected 040 for this action."
+    },
+    {
+      "reviewNumber": 41,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 42,
+      "category": "rework",
+      "skillNumber": 249,
+      "reason": "Two charging wolves make a readable pack attack motif. User proposes Rudelangriff. Keep as named reference: spirit-like wolf rendering should be adapted to the intended player-and-companion action and main style."
+    },
+    {
+      "reviewNumber": 44,
+      "category": "selected",
+      "skillNumber": 228,
+      "reason": "User proposes blue magical damage-reducing barrier. Catalogue confirms Geheiligte Barriere reduces magical damage; image selected for that skill."
+    },
+    {
+      "reviewNumber": 45,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich bestätigt: Naturgewalt verwendet Kandidat 45.",
+      "skillNumber": 81
+    },
+    {
+      "reviewNumber": 46,
+      "category": "reserve",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "skillNumber": null
+    },
+    {
+      "reviewNumber": 47,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        81
+      ],
+      "styleAssessment": "compatible",
+      "reason": "Keimling/Wachstum: Naturgewalt oder Wiederherstellung bleiben offen. Energie des Lebens wurde auf Nutzerwunsch endgültig gelöscht."
+    },
+    {
+      "reviewNumber": 48,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 49,
+      "category": "selected",
+      "skillNumber": 120,
+      "reason": "Nutzer wählt vorhandenes Reaper-Bild 049 beziehungsweise ausdrücklich den violetten Kopf in Flammen 037 für Morrak-Meister.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 50,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 51,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 82
+    },
+    {
+      "reviewNumber": 52,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 57,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "reason": "Nutzer wählt Kandidat 057 ausdrücklich für Dash 021.",
+      "skillNumber": 21
+    },
+    {
+      "reviewNumber": 58,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 59,
+      "category": "selected",
+      "skillNumber": 8,
+      "reason": "Ein astrales Körperabbild löst sich vom Anwender; charakteristisches Motiv für Astralkörper."
+    },
+    {
+      "reviewNumber": 60,
+      "category": "selected",
+      "skillNumber": 16,
+      "reason": "User confirmed clear, restrained water restraint around the target. Accepted for Wasserfesseln; previous blanket style objection withdrawn."
+    },
+    {
+      "reviewNumber": 61,
+      "category": "selected",
+      "skillNumber": 26,
+      "reason": "User selected the crossed axes for axe training; two axes map to Dual Axttraining."
+    },
+    {
+      "reviewNumber": 62,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 63,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        21
+      ],
+      "styleAssessment": "compatible",
+      "reason": "Niedrige Bewegung mit Bodenkontakt; Rolle oder Dash nicht eindeutig."
+    },
+    {
+      "reviewNumber": 64,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 66,
+      "category": "selected",
+      "skillNumber": 32,
+      "reason": "User chose the sphere of fire, water, leaf and wind for Elementarenergie. Compact gathered elemental energy distinguishes it from Herr der Elemente (image 015)."
+    },
+    {
+      "reviewNumber": 69,
+      "category": "reserve",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "skillNumber": null
+    },
+    {
+      "reviewNumber": 70,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 74,
+      "category": "selected",
+      "skillNumber": 64,
+      "reason": "Vom Nutzer gewählte ruhige Wundheilung; normale Heilung eines anderen Ziels."
+    },
+    {
+      "reviewNumber": 75,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "style_review",
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "skillNumber": 240
+    },
+    {
+      "reviewNumber": 76,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-Sichtprüfung: aus dieser Skillzuordnung herausgenommen, als Reserve für spätere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 77,
+      "category": "selected",
+      "skillNumber": 121,
+      "reason": "User identified charged or reinforced arrow. Catalogue has Verstärkter Pfeil; focused archer with empowered arrow matches."
+    },
+    {
+      "reviewNumber": 78,
+      "category": "rework",
+      "skillNumber": 87,
+      "reason": "User corrected their earlier statement after looking at the wrong image. Keep 078 only as Rotier Schlag reference; rocks and lava remain a concern."
+    },
+    {
+      "reviewNumber": 79,
+      "category": "selected",
+      "skillNumber": 59,
+      "reason": "User selected image 079 for Göttlicher Schutz; interpreted spoken Göttlicher Schuld as the existing skill Göttlicher Schutz."
+    },
+    {
+      "reviewNumber": 80,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        229
+      ],
+      "styleAssessment": "reference",
+      "reason": "User wants to reconsider as soul restraint/harvest or spectral chains. Exact skill and style remain open. Do not discard or automatically assign."
+    },
+    {
+      "reviewNumber": 84,
+      "category": "selected",
+      "skillNumber": 17,
+      "reason": "User explicitly identified 084 as Blutklinge."
+    },
+    {
+      "reviewNumber": 86,
+      "category": "selected",
+      "skillNumber": 30,
+      "reason": "User explicitly selected 086 for Eisranken; earlier blanket style objection superseded."
+    },
+    {
+      "reviewNumber": 87,
+      "category": "selected",
+      "skillNumber": 35,
+      "reason": "User explicitly accepted radial energy burst for Energieentladung. Register icon choice only; no gameplay or knockback mechanics changed."
+    },
+    {
+      "reviewNumber": 88,
+      "category": "selected",
+      "skillNumber": 49,
+      "reason": "Vom Nutzer delegierter Stilentscheid: Bild 088 zeigt eine klar lesbare zusammenhängende Feuerkugel, weniger zerklüftet als 048. Keine Figur erforderlich.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 89,
+      "category": "selected",
+      "skillNumber": 53,
+      "reason": "User explicitly confirmed Gebundener Schuss for 089."
+    },
+    {
+      "reviewNumber": 94,
+      "category": "selected",
+      "skillNumber": 24,
+      "reason": "Zwei klar erkennbare Pfeile; vom Nutzer bevorzugte korrigierte Bogenvariante."
+    },
+    {
+      "reviewNumber": 95,
+      "category": "selected",
+      "skillNumber": 9,
+      "reason": "New user-supplied Aetherregen version: recognizable falling aether drops, damage on one side and healing on the other, clearer shared composition than rejected 014/082. Selected for current set; source retained unchanged."
+    },
+    {
+      "reviewNumber": 96,
+      "category": "selected",
+      "skillNumber": 29,
+      "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+    },
+    {
+      "reviewNumber": 97,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        87,
+        77
+      ],
+      "styleAssessment": "compatible",
+      "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
+    },
+    {
+      "reviewNumber": 98,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
+      "skillNumber": 77
+    },
+    {
+      "reviewNumber": 99,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        87,
+        77
+      ],
+      "styleAssessment": "compatible",
+      "reason": "New sword-sweep variant. Choose one composition and resolve sword versus class weapon before assigning."
+    },
+    {
+      "reviewNumber": 100,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 101,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 102,
+      "category": "selected",
+      "skillNumber": 15,
+      "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 103,
+      "category": "selected",
+      "skillNumber": 125,
+      "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+    },
+    {
+      "reviewNumber": 104,
+      "category": "selected",
+      "skillNumber": 235,
+      "reason": "Accepted new replacement: clearer main action and realistic material treatment; retained source unchanged."
+    },
+    {
+      "reviewNumber": 105,
+      "category": "selected",
+      "skillNumber": 255,
+      "reason": "User proposed new earth images. Selected clear stone teeth for Felszähne and ground eruption for Erdbeben, distinguishing them from character impact 009 for Erdbrecher."
+    },
+    {
+      "reviewNumber": 106,
+      "category": "selected",
+      "skillNumber": 39,
+      "reason": "Vom Nutzer ausdrücklich bestätigter Tausch: bisheriges Erdbeben-Bild 106 wird Erdbrecher 039; Beben 015 bleibt separat zu prüfen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 107,
+      "category": "selected",
+      "skillNumber": 55,
+      "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+    },
+    {
+      "reviewNumber": 108,
+      "category": "selected",
+      "skillNumber": 19,
+      "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+    },
+    {
+      "reviewNumber": 109,
+      "category": "selected",
+      "skillNumber": 52,
+      "reason": "New user-supplied matching icon: blue broken defense for Brecher des Geistes, red broken defense for Brecher der Deckung, natural-material die and clover for Glück des Narrens."
+    },
+    {
+      "reviewNumber": 110,
+      "category": "selected",
+      "skillNumber": 57,
+      "reason": "New targeted lightning: one clear primary strike on one target with realistic material treatment."
+    },
+    {
+      "reviewNumber": 111,
+      "category": "selected",
+      "skillNumber": 92,
+      "reason": "Attack from a nearly invisible shadow; fits Schattenschlag and its temporary exposure before returning to stealth."
+    },
+    {
+      "reviewNumber": 112,
+      "category": "selected",
+      "skillNumber": 90,
+      "reason": "Visible forward-lunging dagger attack emerging from shadow; fits Schattendolch, which ends stealth."
+    },
+    {
+      "reviewNumber": 113,
+      "category": "selected",
+      "skillNumber": 188,
+      "reason": "Hooded figure dissolving into shadow; clear stealth motif for Dunkler Schleier."
+    },
+    {
+      "reviewNumber": 114,
+      "category": "selected",
+      "skillNumber": 249,
+      "reason": "Nutzer wählt ausdrücklich Rudelangriff in der Ruine (114) beziehungsweise Kandidat 098 für Mächtiger Hieb.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 115,
+      "category": "selected",
+      "skillNumber": 102,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 116,
+      "category": "selected",
+      "skillNumber": 93,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 117,
+      "category": "selected",
+      "skillNumber": 144,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 118,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        102
+      ],
+      "styleAssessment": "compatible",
+      "reason": "Additional combined sword-and-shield motif; no exact skill named. Keep open rather than duplicate a selected training skill."
+    },
+    {
+      "reviewNumber": 119,
+      "category": "selected",
+      "skillNumber": 251,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 120,
+      "category": "selected",
+      "skillNumber": 131,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 121,
+      "category": "selected",
+      "skillNumber": 7,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 122,
+      "category": "selected",
+      "skillNumber": 22,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 123,
+      "category": "selected",
+      "skillNumber": 18,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 124,
+      "category": "selected",
+      "skillNumber": 31,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 125,
+      "category": "selected",
+      "skillNumber": 157,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 126,
+      "category": "selected",
+      "skillNumber": 171,
+      "reason": "User identified the supplied training/combat/support icon; skill name verified against catalogue. Source preserved and panel pixels verified."
+    },
+    {
+      "reviewNumber": 127,
+      "category": "selected",
+      "skillNumber": 250,
+      "reason": "User explicitly clarified pet healing as Lebenstransfer. Human tending an injured companion matches that skill."
+    },
+    {
+      "reviewNumber": 128,
+      "category": "reserve",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "reference",
+      "reason": "Nutzer wählt für Morrak-Meister ausschließlich den violetten Kopf; anderes Bild als Reserve behalten.",
+      "skillNumber": null
+    },
+    {
+      "reviewNumber": 129,
+      "category": "selected",
+      "skillNumber": 244,
+      "reason": "User identified Naturgeist. Wood, leaves and summoner provide a clear nature-spirit motif."
+    },
+    {
+      "reviewNumber": 130,
+      "category": "selected",
+      "skillNumber": 226,
+      "reason": "User identified Seelenbegleiter. Spectral wolf with the master provides a distinct soul-companion motif."
+    },
+    {
+      "reviewNumber": 132,
+      "category": "selected",
+      "skillNumber": 203,
+      "reason": "User identified Kanalisierung. Calm inward focus symbolizes the passive mana-capacity skill; no active mana regeneration mechanic added."
+    },
+    {
+      "reviewNumber": 133,
+      "category": "selected",
+      "skillNumber": 231,
+      "reason": "User identified Luminos, catalog Luminus: a bird-shaped light impulse flies toward the enemy and deals one-time damage. Clear projectile silhouette and realistic materials fit the selected style. No gameplay change."
+    },
+    {
+      "reviewNumber": 134,
+      "category": "selected",
+      "skillNumber": 72,
+      "reason": "Red life-energy connection between enemy and caster illustrates damage and self-healing of Lebenssauger. Accepted current realistic fantasy style; no gameplay change."
+    },
+    {
+      "reviewNumber": 135,
+      "category": "selected",
+      "skillNumber": 58,
+      "reason": "Focused healing of one wounded ally illustrates Kuss der Aurora, the strong single-target heal identified by the user. Accepted current realistic fantasy style; no gameplay change."
+    },
+    {
+      "reviewNumber": 136,
+      "category": "selected",
+      "skillNumber": 78,
+      "reason": "Healer surrounded by multiple allies in a shared healing effect illustrates Göttliche Heilung, the group heal identified by the user. Accepted current realistic fantasy style; no gameplay change."
+    },
+    {
+      "reviewNumber": 137,
+      "category": "selected",
+      "reason": "User identified Läuterung. Gentle light circle used symbolically for passive protection; catalog does not remove poison or cleanse a group. No mechanics changed.",
+      "skillNumber": 260
+    },
+    {
+      "reviewNumber": 138,
+      "category": "selected",
+      "reason": "Caster raised on a stone pillar clearly illustrates Erdsäule.",
+      "skillNumber": 258
+    },
+    {
+      "reviewNumber": 139,
+      "category": "selected",
+      "reason": "Successive rocks launched toward an enemy illustrate Felsensalve.",
+      "skillNumber": 256
+    },
+    {
+      "reviewNumber": 140,
+      "category": "selected",
+      "reason": "Multiple waves of arrows illustrate Salve.",
+      "skillNumber": 88
+    },
+    {
+      "reviewNumber": 141,
+      "category": "selected",
+      "reason": "User explicitly confirmed Gute Reflexe (183). Figure dodging incoming arrows illustrates improved reflexes; existing self-buff mechanics unchanged.",
+      "skillNumber": 183
+    },
+    {
+      "reviewNumber": 142,
+      "category": "selected",
+      "reason": "User identified Hinterhältiger Pfeil. Arrow and separate marked impact convey the skill symbolically; exact delayed damage collection is not depicted literally. No gameplay change.",
+      "skillNumber": 184
+    },
+    {
+      "reviewNumber": 143,
+      "category": "selected",
+      "reason": "Nutzer bestätigt die erneut vorgelegte identische Datei ausdrücklich als Schockschuss 097.",
+      "candidateSkillNumbers": [],
+      "styleAssessment": "compatible",
+      "skillNumber": 97
+    },
+    {
+      "reviewNumber": 144,
+      "category": "selected",
+      "skillNumber": 192,
+      "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+    },
+    {
+      "reviewNumber": 145,
+      "category": "selected",
+      "skillNumber": 225,
+      "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+    },
+    {
+      "reviewNumber": 146,
+      "category": "selected",
+      "skillNumber": 224,
+      "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+    },
+    {
+      "reviewNumber": 147,
+      "category": "selected",
+      "skillNumber": 193,
+      "reason": "User supplied unified four-power buff series. Shared torso pose conveys empowerment; distinct elemental colors and particles identify the family members. Current supplied version selected; no mechanics changed."
+    },
+    {
+      "reviewNumber": 148,
+      "category": "selected",
+      "skillNumber": 146,
+      "reason": "Smirking hooded rogue with dagger suits List des Schurken better than Herz des Verräters. Restrained realistic portrait; dark face noted during review. No gameplay change."
+    },
+    {
+      "reviewNumber": 149,
+      "category": "selected",
+      "skillNumber": 187,
+      "reason": "User explicitly identified Hartes Training. Exhausted character training on the ground communicates effort without excessive magic effects. No gameplay change."
+    },
+    {
+      "reviewNumber": 150,
+      "category": "selected",
+      "skillNumber": 115,
+      "reason": "User confirmed the blue crescent slash as Überschallklinge. Narrow blue-white cutting arc conveys a fast physical strike. No gameplay change."
+    },
+    {
+      "reviewNumber": 151,
+      "category": "selected",
+      "skillNumber": 238,
+      "reason": "User explicitly assigned the red assassin image to Attentäter. Hooded dual-blade fighter and motion trails convey speed and precision. No gameplay change."
+    },
+    {
+      "reviewNumber": 152,
+      "category": "selected",
+      "skillNumber": 241,
+      "reason": "User approved Zahl der Opfer; numerous spectral souls represent the stored soul reserve. No gameplay change."
+    },
+    {
+      "reviewNumber": 153,
+      "category": "selected",
+      "skillNumber": 114,
+      "reason": "User approved Überlebenswille; wounded fighter persists at low health. No gameplay change."
+    },
+    {
+      "reviewNumber": 154,
+      "category": "selected",
+      "skillNumber": 79,
+      "reason": "User approved Mentale Erweiterung; luminous mind represents magical empowerment. No gameplay change."
+    },
+    {
+      "reviewNumber": 155,
+      "category": "selected",
+      "skillNumber": 80,
+      "reason": "User approved Beweglichkeit; agile vault conveys mobility and agility. No gameplay change."
+    },
+    {
+      "reviewNumber": 156,
+      "category": "selected",
+      "skillNumber": 70,
+      "reason": "User approved Kunai Todesstoß; kunai impact conveys the targeted finishing attack. No gameplay change."
+    },
+    {
+      "reviewNumber": 157,
+      "category": "selected",
+      "skillNumber": 261,
+      "reason": "User approved Dornige Rose; roses and prominent thorns identify the passive specialization. No gameplay change."
+    },
+    {
+      "reviewNumber": 158,
+      "category": "selected",
+      "skillNumber": 5,
+      "reason": "User approved Adaption: central warrior and different combat styles."
+    },
+    {
+      "reviewNumber": 159,
+      "category": "selected",
+      "skillNumber": 212,
+      "reason": "User approved Himmelsbrecher: warrior is the struck target; light impact and area shockwave."
+    },
+    {
+      "reviewNumber": 160,
+      "category": "selected",
+      "skillNumber": 161,
+      "reason": "User approved Energie der Wut: empowered body, clenched fists and warrior symbol."
+    },
+    {
+      "reviewNumber": 161,
+      "category": "selected",
+      "skillNumber": 128,
+      "reason": "User approved Wutklinge: clear weapon swing and red energy."
+    },
+    {
+      "reviewNumber": 162,
+      "category": "selected",
+      "skillNumber": 109,
+      "reason": "Nutzer wählt das verbliebene Bild für Sturm der Wut trotz noch überfüllter Darstellung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 163,
+      "category": "selected",
+      "skillNumber": 96,
+      "reason": "User identified and approved Schmetterschlag: twin axes impact the ground with radiating cracks."
+    },
+    {
+      "reviewNumber": 164,
+      "category": "selected",
+      "skillNumber": 191,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 165,
+      "category": "selected",
+      "skillNumber": 195,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 166,
+      "category": "selected",
+      "skillNumber": 166,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 167,
+      "category": "selected",
+      "skillNumber": 196,
+      "candidateSkillNumbers": [
+        107
+      ],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt. Zusätzliche Verwendung für Stählerne Rüstung 107 vorgeschlagen, noch nicht endgültig bestätigt."
+    },
+    {
+      "reviewNumber": 168,
+      "category": "selected",
+      "skillNumber": 197,
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Originaldatei ausdrücklich bestätigt."
+    },
+    {
+      "reviewNumber": 169,
+      "category": "selected",
+      "skillNumber": 150,
+      "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+    },
+    {
+      "reviewNumber": 170,
+      "category": "selected",
+      "skillNumber": 75,
+      "reason": "Vom Nutzer als Skillbild anhand der angehängten Originaldatei bestätigt."
+    },
+    {
+      "reviewNumber": 171,
+      "category": "selected",
+      "skillNumber": 137,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 172,
+      "category": "selected",
+      "skillNumber": 136,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 173,
+      "category": "selected",
+      "skillNumber": 181,
+      "reason": "Vom Nutzer anhand der erneut vorgelegten Datei benannt."
+    },
+    {
+      "reviewNumber": 174,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Nutzer-SichtprÃ¼fung: aus dieser Skillzuordnung herausgenommen, als Reserve fÃ¼r spÃ¤tere Verwendung behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 175,
+      "category": "selected",
+      "skillNumber": 38,
+      "reason": "Nutzer tauscht Beben und Erdbeben: das mächtigere bisherige Beben-Bild gehört zu Erdbeben.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 176,
+      "category": "selected",
+      "skillNumber": 43,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 177,
+      "category": "selected",
+      "skillNumber": 44,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 178,
+      "category": "selected",
+      "skillNumber": 56,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 179,
+      "category": "selected",
+      "skillNumber": 62,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 180,
+      "category": "selected",
+      "skillNumber": 68,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 181,
+      "category": "selected",
+      "skillNumber": 103,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 182,
+      "category": "selected",
+      "skillNumber": 104,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 183,
+      "category": "selected",
+      "skillNumber": 118,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 184,
+      "category": "selected",
+      "skillNumber": 133,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 185,
+      "category": "selected",
+      "skillNumber": 134,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 186,
+      "category": "selected",
+      "skillNumber": 135,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 187,
+      "category": "selected",
+      "skillNumber": 139,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 188,
+      "category": "selected",
+      "skillNumber": 201,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 189,
+      "category": "selected",
+      "skillNumber": 220,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 190,
+      "category": "selected",
+      "skillNumber": 221,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 191,
+      "category": "selected",
+      "skillNumber": 234,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 192,
+      "category": "selected",
+      "skillNumber": 245,
+      "reason": "Vorhandene ältere eindeutige Skillzuordnung übernommen: Nutzer verlangt vollständigen Ist-Bestand im Unreal Assigned-Ordner, unabhängig vom Alter. Zur späteren Stilüberarbeitung markieren.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 193,
+      "category": "selected",
+      "skillNumber": 107,
+      "reason": "Nutzer akzeptiert das Bild von Strahlende Rüstung vorläufig auch für Stählerne Rüstung; ausdrücklich unter Vorbehalt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 194,
+      "category": "selected",
+      "skillNumber": 259,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 195,
+      "category": "selected",
+      "skillNumber": 140,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 196,
+      "category": "selected",
+      "skillNumber": 209,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 197,
+      "category": "selected",
+      "skillNumber": 222,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 198,
+      "category": "selected",
+      "skillNumber": 257,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 199,
+      "category": "selected",
+      "skillNumber": 84,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 200,
+      "category": "selected",
+      "skillNumber": 4,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 201,
+      "category": "selected",
+      "skillNumber": 243,
+      "reason": "Vom Nutzer ausdrücklich als benanntes passives Skillbild geliefert. Stilprüfung: realistische Materialien, fokussiertes Motiv und zur bestehenden Serie passende Fantasy-Beleuchtung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 202,
+      "category": "selected",
+      "skillNumber": 129,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 203,
+      "category": "reserve",
+      "skillNumber": null,
+      "reason": "Giftmotiv durch passendere Fluchabwehr ersetzt; für mögliche spätere Verwendung als Reserve behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 204,
+      "category": "selected",
+      "skillNumber": 253,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 205,
+      "category": "selected",
+      "skillNumber": 254,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 206,
+      "category": "alternative",
+      "skillNumber": 54,
+      "reason": "Vom Nutzer als nächstes benanntes passives Skillbild geliefert; Katalognummer geprüft und Stil passend zur bestehenden Fantasy-Serie.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 207,
+      "category": "alternative",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 208,
+      "category": "selected",
+      "skillNumber": 143,
+      "reason": "Nutzer liefert zwei bessere Fluchabwehr-Motive für Immunität. Stilentscheidung: ruhige kniende Darstellung imunität-II als Auswahl; stehende Schilddarstellung als Variante behalten.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 209,
+      "category": "selected",
+      "skillNumber": 28,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 210,
+      "category": "selected",
+      "skillNumber": 54,
+      "reason": "Nutzer liefert passendere Version: klarer eiserner Schild beziehungsweise fokussiertes brechendes Eis mit blauvioletten Flammen für Gefrierbrand.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 211,
+      "category": "selected",
+      "skillNumber": 142,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 212,
+      "category": "selected",
+      "skillNumber": 83,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 213,
+      "category": "selected",
+      "skillNumber": 67,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 214,
+      "category": "selected",
+      "skillNumber": 60,
+      "reason": "Vom Nutzer unter diesem Skillnamen geliefert; Katalog und Stil geprüft. Hoffnungsschimmer bewusst beibehalten: empfangener Segen passt zur unterstützenden Mana-Regeneration; kein automatischer Wechsel zu Unerschöpfliche Hoffnung.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 215,
+      "category": "selected",
+      "skillNumber": 167,
+      "reason": "Nutzer bestätigt Eiskreuz für Permafrost, gezeigte goldene Schutzaura sowie vorhandenes Läuterungsbild zusätzlich für Entgiftung. Bilder nach tatsächlichem Motiv abgeglichen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 216,
+      "category": "selected",
+      "skillNumber": 50,
+      "reason": "Nutzer bestätigt nach konkretem Dateiabgleich ausdrücklich nur Feuerlanze; Blutiger Sturmangriff nicht zuordnen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 217,
+      "category": "selected",
+      "skillNumber": 230,
+      "reason": "Nutzer bestätigt dieses konkrete Bild ausdrücklich für Blutiger Durchbruch 230: Axtkämpfer bricht durch eine Holzpalisade.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 218,
+      "category": "selected",
+      "skillNumber": 186,
+      "reason": "Nutzer liefert dieses Bild am 3. November 2026 als Skill-Icon für die im Gespräch Seelenernte genannte Nachtjäger-Fähigkeit Seelensammler Nr. 186; nicht Ritualist Nr. 105.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 219,
+      "category": "selected",
+      "skillNumber": 122,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 220,
+      "category": "selected",
+      "skillNumber": 116,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 221,
+      "category": "selected",
+      "skillNumber": 42,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 222,
+      "category": "selected",
+      "skillNumber": 119,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich dem gleichnamigen Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 223,
+      "category": "selected",
+      "skillNumber": 252,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 224,
+      "category": "selected",
+      "skillNumber": 141,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 225,
+      "category": "selected",
+      "skillNumber": 208,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 226,
+      "category": "selected",
+      "skillNumber": 73,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht; Schreibweise des Dateinamens dem bestehenden Skill zugeordnet.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 227,
+      "category": "selected",
+      "skillNumber": 246,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 228,
+      "category": "selected",
+      "skillNumber": 214,
+      "reason": "Vom Nutzer am 05.11.2026 als gleichnamiges Skillbild eingereicht und zur Übernahme bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 229,
+      "category": "selected",
+      "skillNumber": 242,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 230,
+      "category": "selected",
+      "skillNumber": 189,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 231,
+      "category": "selected",
+      "skillNumber": 156,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 232,
+      "category": "selected",
+      "skillNumber": 164,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 233,
+      "category": "selected",
+      "skillNumber": 158,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 234,
+      "category": "selected",
+      "skillNumber": 149,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 235,
+      "category": "selected",
+      "skillNumber": 74,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 236,
+      "category": "selected",
+      "skillNumber": 152,
+      "reason": "Vom Nutzer am 05.11.2026 eingereicht; #158 Provozieren und #74 Festigung des Glaubens ausdrücklich bestätigt.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 237,
+      "category": "selected",
+      "skillNumber": 165,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 238,
+      "category": "selected",
+      "skillNumber": 190,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 239,
+      "category": "selected",
+      "skillNumber": 236,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 240,
+      "category": "selected",
+      "skillNumber": 178,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 241,
+      "category": "selected",
+      "skillNumber": 174,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 242,
+      "category": "selected",
+      "skillNumber": 172,
+      "reason": "Vom Nutzer am 05.11.2026 als Skillbild eingereicht; Aura der Unterdrückung entspricht Aura Unterdrückung #165 im Katalog.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 243,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 20
+    },
+    {
+      "reviewNumber": 244,
+      "category": "unassigned",
+      "candidateSkillNumbers": [
+        23
+      ],
+      "reason": "Quellprüfung am 05.11.2026: passend benannte vorhandene Datei gefunden. Nur als Kandidat erfasst; keine feste Zuordnung allein aus Dateinamen."
+    },
+    {
+      "reviewNumber": 245,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 23
+    },
+    {
+      "reviewNumber": 246,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 37
+    },
+    {
+      "reviewNumber": 247,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 41
+    },
+    {
+      "reviewNumber": 248,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 51
+    },
+    {
+      "reviewNumber": 249,
+      "category": "selected",
+      "candidateSkillNumbers": [],
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "skillNumber": 65
+    },
+    {
+      "reviewNumber": 250,
+      "category": "selected",
+      "skillNumber": 223,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 251,
+      "category": "selected",
+      "skillNumber": 155,
+      "reason": "Vom Nutzer am 05.11.2026 ausdrücklich zur Zuordnung freigegeben; vorhandene Ersetzungen ausgenommen.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 252,
+      "category": "selected",
+      "skillNumber": 147,
+      "reason": "Nutzer korrigiert am 05.11.2026 die falsche Dateibenennung: Dieses Bild gehört zu Erweckung der Leidenschaft #147, nicht Erweiterung der Sinne #43.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 253,
+      "category": "selected",
+      "skillNumber": 123,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 254,
+      "category": "selected",
+      "skillNumber": 177,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 255,
+      "category": "selected",
+      "skillNumber": 176,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 256,
+      "category": "selected",
+      "skillNumber": 145,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 257,
+      "category": "selected",
+      "skillNumber": 132,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 258,
+      "category": "selected",
+      "skillNumber": 33,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 259,
+      "category": "selected",
+      "skillNumber": 6,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 260,
+      "category": "selected",
+      "skillNumber": 2,
+      "reason": "Nutzer liefert acht Bilder für offene Passive am 06.11.2026. Zuordnung anhand gemeinsam vorgeschlagener Motive: Kristall mit Zeitpfeil, ungebrochener Krieger, Sieger, durchhaltender Krieger, Zweihandkolben, Energieumwandlung, Adrenalin, überlebender Keimling. Nutzer bestätigt ausdrücklich Überleben #2 trotz Dateiname Lebensessenz.",
+      "candidateSkillNumbers": []
+    },
+    {
+      "reviewNumber": 261,
+      "category": "selected",
+      "skillNumber": 247,
+      "reason": "Nutzer bestätigt am 06.11.2026 den durch Regen mit Wanderstock bergauf steigenden Wanderer als Beharrlichkeit #247; nicht den knienden Waldläufer.",
+      "candidateSkillNumbers": []
+    }
+  ]
+}

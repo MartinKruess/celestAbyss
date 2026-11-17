@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-31",
+  "number": 53,
+  "type": "shotRollShot",
+  "rollDirection": "right",
+  "distanceMeters": 2,
+  "rollDurationSeconds": 2.3666666666666667,
+  "damageFractionPerShot": 0.5,
+  "rootRequiresBothHits": true,
+  "castSeconds": 0.4,
+  "rollTimingSource": "Stand To Roll, natural clip duration; visual review pending",
+  "status": "confirmedAndStored",
+  "runtimeStatus": "implementedNative",
+  "animation": "/Game/Combat/Animations/Prototypes/A_BoundShot_Roll_InPlace",
+  "visualStatus": "multiViewChecked; weaponGripAndTransitionsPending",
+  "proof": {
+    "javascriptTests": 44,
+    "nativeGroups": 26,
+    "installedManifest": "tmp/bound-shot-installed.json",
+    "database": "261 definitions and IDs match"
+  }
+}

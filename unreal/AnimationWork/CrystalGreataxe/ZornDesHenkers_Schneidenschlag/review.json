@@ -1,0 +1,80 @@
+{
+  "skill": 234,
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/ZornDesHenkers_Schneidenschlag/A_ZornDesHenkers_Schneidenschlag_Draft.A_ZornDesHenkers_Schneidenschlag_Draft",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/ZornDesHenkers_Schneidenschlag/L_ZornDesHenkers_Schneidenschlag",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/ZornDesHenkers_Schneidenschlag/LS_ZornDesHenkers_Schneidenschlag",
+  "fps": 60,
+  "frames": 90,
+  "downstrokeStartFrame": 38,
+  "impactFrame": 49,
+  "contactCm": [
+    -43.850000004058245,
+    107.21516442857776,
+    -1.5
+  ],
+  "bladePenetrationCm": 1.5,
+  "maxGripErrorCm": 3.6230712748823524e-14,
+  "maxFootDriftCm": 4.3944641265813476e-14,
+  "impactEdgeSpanCm": 17.86183494932837,
+  "impactAxePitch": -32,
+  "gripSpacingCm": 25.486884598263394,
+  "restGripSpacingCm": 32.64323460608742,
+  "strikeAdvanceCm": 10.0,
+  "pommelwardGripSlidesCm": [5.0, 13.0],
+  "impactArmExtension": {
+    "r": 0.9338158574025016,
+    "l": 0.8971695550294411
+  },
+  "impactShaftToHeadBoneCm": 51.255286493940126,
+  "impactShaftToShoulderBoneCm": 28.633867523515963,
+  "downstrokeArmExtension": {
+    "38": {
+      "r": 0.6240749342214296,
+      "l": 0.4850231779419507
+    },
+    "39": {
+      "r": 0.5894622868652241,
+      "l": 0.5244365274522644
+    },
+    "40": {
+      "r": 0.5940810748153493,
+      "l": 0.5821223770405141
+    },
+    "41": {
+      "r": 0.6297597461831884,
+      "l": 0.6484446663340927
+    },
+    "42": {
+      "r": 0.6826872325036395,
+      "l": 0.7118575021207381
+    },
+    "43": {
+      "r": 0.7379185742118741,
+      "l": 0.7636814144910561
+    },
+    "44": {
+      "r": 0.7848958812192179,
+      "l": 0.8005271197522241
+    },
+    "45": {
+      "r": 0.821316193946664,
+      "l": 0.8254689528025849
+    },
+    "46": {
+      "r": 0.8491350758576366,
+      "l": 0.8437596293456738
+    },
+    "47": {
+      "r": 0.8731793657435115,
+      "l": 0.860356998414821
+    },
+    "48": {
+      "r": 0.8995402371154819,
+      "l": 0.8780162307661498
+    },
+    "49": {
+      "r": 0.9338158574025016,
+      "l": 0.8971695550294411
+    }
+  }
+}

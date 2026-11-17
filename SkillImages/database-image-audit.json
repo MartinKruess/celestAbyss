@@ -1,0 +1,62 @@
+{
+  "readAt": "2026-10-31T23:44:26.739Z",
+  "database": "celestabyss_dev",
+  "skillCount": 261,
+  "scope": "Read-only database inspection. No image assignments inferred or database writes performed.",
+  "imageAssignmentFields": [],
+  "imageAssignmentCollections": [],
+  "checkedSkillNumbers": [
+    34,
+    158,
+    166,
+    191,
+    195,
+    196,
+    197
+  ],
+  "result": "No skill image assignments found in the configured accessible project database. Local image coverage reports cannot be reconciled from this database.",
+  "skills": [
+    {
+      "nr": 34,
+      "name": "Energieausbruch",
+      "type": "selfBuff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 158,
+      "name": "Provozieren",
+      "type": "selfBuff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 166,
+      "name": "Alles im Fluss",
+      "type": "buff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 191,
+      "name": "Flinke Füße",
+      "type": "buff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 195,
+      "name": "Lichtwaffe",
+      "type": "buff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 196,
+      "name": "Strahlende Rüstung",
+      "type": "buff",
+      "hasImageAssignment": false
+    },
+    {
+      "nr": 197,
+      "name": "Aurora-Segen",
+      "type": "buff",
+      "hasImageAssignment": false
+    }
+  ]
+}

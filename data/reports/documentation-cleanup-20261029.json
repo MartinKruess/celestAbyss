@@ -1,0 +1,2578 @@
+{
+  "date": "2026-10-29",
+  "scope": "Redundant Markdown subsets/redirects and old contact sheets only; no gameplay, database, calculations, source art or skill definitions removed.",
+  "backup": "tmp/documentation-cleanup-20261029-183714.zip",
+  "removed": [
+    {
+      "path": "docs/balancing/passive-skills.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/all-skills.md",
+      "bytes": 273751,
+      "sha256": "7e19c5dbe10eef4938eac71610ed32f76e1636247d3e9f41157f6ee461c24d0d"
+    },
+    {
+      "path": "docs/balancing/remaining-passive-skills.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/all-skills.md",
+      "bytes": 12869,
+      "sha256": "c83899774a9116778918d6ce79b6b97b639ea0e7b5ef2ae231d5f59038c4b569"
+    },
+    {
+      "path": "docs/balancing/group-buffs.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/all-skills.md",
+      "bytes": 2801,
+      "sha256": "dc610c535a9bfcfd9d9ba3bb282c6a07ba3e6c219615feee5864a63ca6d89a56"
+    },
+    {
+      "path": "docs/balancing/all-class-buffed-timed-damage.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/all-class-timed-damage.md",
+      "bytes": 323,
+      "sha256": "4fa51629ce07e3853da554b1327725a6a185adc4b09c066e826b6d3f1cbcd542"
+    },
+    {
+      "path": "docs/balancing/all-class-ten-minute-party-buff-final.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/all-class-timed-damage.md",
+      "bytes": 355,
+      "sha256": "b52f1a27260887e4fb00b5ef8db429ed6fa6a8f9347acfd55c8631117509afea"
+    },
+    {
+      "path": "docs/balancing/r6-flower-armor-sets.md",
+      "reason": "Superseded subset or redirect",
+      "replacement": "docs/balancing/r6-armor-sets.md",
+      "bytes": 118,
+      "sha256": "af4f7d7c4e76d85c68f2a0d4f9644edcfeb4b9b561532e48c7db91c799521fd9"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 780428,
+      "sha256": "fc99ba9cb5de26b77fad5c18218f3ad172a7a749b1af9ba97687738cb4237afa"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 769326,
+      "sha256": "2460a51333321268325ecfb5363e4448066bec6582563919c326497e7e012753"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 781474,
+      "sha256": "9eddcb96a432ba6148643d499b4f289b295d24d231d3b3f91bbcbbc436845d96"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 751411,
+      "sha256": "a0d840d65f8373e3bc05a9c12fb676bc13f4a6aabe55ff5b70f5c6a4eb494d07"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 733885,
+      "sha256": "8c730e3cbca30ff626d393924f49dfe51976914aa0bbcb8f9e9e1cd9ec9b3106"
+    },
+    {
+      "path": "SkillImages/einzelbilder-bereinigt-06.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 223616,
+      "sha256": "1dea8f1a9a9574a5dee8353878a2d954c28aca29f97e9158d52efb99223c4f7a"
+    },
+    {
+      "path": "SkillImages/sichtung-102-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902291,
+      "sha256": "8a777e8d49c665a0cdb5d5ac01790028b01dc03d5cf50ebd094051c0aabe8258"
+    },
+    {
+      "path": "SkillImages/sichtung-102-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888051,
+      "sha256": "6fff14db34140b2cab4f4d23676b7da558ab7589ef0504da610a9dc1ad7f74b7"
+    },
+    {
+      "path": "SkillImages/sichtung-102-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901948,
+      "sha256": "69088be19351ed0b4d340c6f2aba3d2680698891b29c2966d28786fc3133d933"
+    },
+    {
+      "path": "SkillImages/sichtung-102-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867781,
+      "sha256": "d89e2e5916cbe01ae04a8bffe221cdeda06a06ec389cdbf027f769b2a87b86f4"
+    },
+    {
+      "path": "SkillImages/sichtung-102-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 254431,
+      "sha256": "b4dac3d443472130b64600aa2721869f78d38cd839046b76a76bbcab27b84f58"
+    },
+    {
+      "path": "SkillImages/sichtung-102-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902291,
+      "sha256": "8a777e8d49c665a0cdb5d5ac01790028b01dc03d5cf50ebd094051c0aabe8258"
+    },
+    {
+      "path": "SkillImages/sichtung-102-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888051,
+      "sha256": "6fff14db34140b2cab4f4d23676b7da558ab7589ef0504da610a9dc1ad7f74b7"
+    },
+    {
+      "path": "SkillImages/sichtung-102-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901948,
+      "sha256": "69088be19351ed0b4d340c6f2aba3d2680698891b29c2966d28786fc3133d933"
+    },
+    {
+      "path": "SkillImages/sichtung-102-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867781,
+      "sha256": "d89e2e5916cbe01ae04a8bffe221cdeda06a06ec389cdbf027f769b2a87b86f4"
+    },
+    {
+      "path": "SkillImages/sichtung-102-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 254431,
+      "sha256": "b4dac3d443472130b64600aa2721869f78d38cd839046b76a76bbcab27b84f58"
+    },
+    {
+      "path": "SkillImages/sichtung-103-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902259,
+      "sha256": "f72c81ac1ecae202557d719c76676454d204e30e717a25230c6d0c948f92e2d4"
+    },
+    {
+      "path": "SkillImages/sichtung-103-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888072,
+      "sha256": "f11824a5db5837ddaca3aebf9215ffdd2fbb628db6257d9062f9b2fb7ef5b99d"
+    },
+    {
+      "path": "SkillImages/sichtung-103-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901999,
+      "sha256": "f191d1c481ee35cf00897e961c62f8c5810bad969819e791421db651d9829e88"
+    },
+    {
+      "path": "SkillImages/sichtung-103-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867710,
+      "sha256": "437fe344647701cc6ef3ce5b7c8b24c66c48b1ee6047c188e4ebd8a5b5525e22"
+    },
+    {
+      "path": "SkillImages/sichtung-103-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 287826,
+      "sha256": "526a273e4826e5a3d65e54c1ef375e4e289fef5167d0cfbae57aee2a01ab9429"
+    },
+    {
+      "path": "SkillImages/sichtung-103-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902259,
+      "sha256": "f72c81ac1ecae202557d719c76676454d204e30e717a25230c6d0c948f92e2d4"
+    },
+    {
+      "path": "SkillImages/sichtung-103-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888072,
+      "sha256": "f11824a5db5837ddaca3aebf9215ffdd2fbb628db6257d9062f9b2fb7ef5b99d"
+    },
+    {
+      "path": "SkillImages/sichtung-103-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901999,
+      "sha256": "f191d1c481ee35cf00897e961c62f8c5810bad969819e791421db651d9829e88"
+    },
+    {
+      "path": "SkillImages/sichtung-103-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867710,
+      "sha256": "437fe344647701cc6ef3ce5b7c8b24c66c48b1ee6047c188e4ebd8a5b5525e22"
+    },
+    {
+      "path": "SkillImages/sichtung-103-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 287826,
+      "sha256": "526a273e4826e5a3d65e54c1ef375e4e289fef5167d0cfbae57aee2a01ab9429"
+    },
+    {
+      "path": "SkillImages/sichtung-106-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902402,
+      "sha256": "e8fb9afeb3675885ba2eaac35518f1b8532c9ca27f3cfad34440f2025120b810"
+    },
+    {
+      "path": "SkillImages/sichtung-106-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888081,
+      "sha256": "b1903ee5412d65a7537f42c890b88da36d47bffc095a2fa8c8a2f5ac652b039e"
+    },
+    {
+      "path": "SkillImages/sichtung-106-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901941,
+      "sha256": "2adfdba68f40d83430059bb3e631141868b9a329653a0ba79b9c0658c92e3cb9"
+    },
+    {
+      "path": "SkillImages/sichtung-106-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867561,
+      "sha256": "9435598f552de57d9b25e5e9f944b7a81c4817fb4c46f5a51a958b43d3a297bc"
+    },
+    {
+      "path": "SkillImages/sichtung-106-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 400211,
+      "sha256": "652663ecabe91ee669ba969a4a5a6cbebcef1b69b4e5a6b4cbdd6befeb236aef"
+    },
+    {
+      "path": "SkillImages/sichtung-106-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902402,
+      "sha256": "e8fb9afeb3675885ba2eaac35518f1b8532c9ca27f3cfad34440f2025120b810"
+    },
+    {
+      "path": "SkillImages/sichtung-106-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888081,
+      "sha256": "b1903ee5412d65a7537f42c890b88da36d47bffc095a2fa8c8a2f5ac652b039e"
+    },
+    {
+      "path": "SkillImages/sichtung-106-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901941,
+      "sha256": "2adfdba68f40d83430059bb3e631141868b9a329653a0ba79b9c0658c92e3cb9"
+    },
+    {
+      "path": "SkillImages/sichtung-106-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867561,
+      "sha256": "9435598f552de57d9b25e5e9f944b7a81c4817fb4c46f5a51a958b43d3a297bc"
+    },
+    {
+      "path": "SkillImages/sichtung-106-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 400211,
+      "sha256": "652663ecabe91ee669ba969a4a5a6cbebcef1b69b4e5a6b4cbdd6befeb236aef"
+    },
+    {
+      "path": "SkillImages/sichtung-113-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902303,
+      "sha256": "76f93d04665f4eabe9d33e6081309b1c93e3c63a21c5d05895df0263a8dcffa3"
+    },
+    {
+      "path": "SkillImages/sichtung-113-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888129,
+      "sha256": "2b08c0ac11d1e93fe83b5e78907afe8c48054c338fcd84147168965e66f8c620"
+    },
+    {
+      "path": "SkillImages/sichtung-113-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902091,
+      "sha256": "81a873e0bb7fdabd6935a83cd0c72b74ab98fad74b9934060c829dfc9c178c34"
+    },
+    {
+      "path": "SkillImages/sichtung-113-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867676,
+      "sha256": "a4f43f623880b79acb4d9d7bd6be4f7356475ac9198c244829b2ce1a2d63c52a"
+    },
+    {
+      "path": "SkillImages/sichtung-113-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 645848,
+      "sha256": "e774c5c31069fd806258a29508cb01dd13acc742f3b1f096bf14ba4e09c9c13e"
+    },
+    {
+      "path": "SkillImages/sichtung-113-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902303,
+      "sha256": "76f93d04665f4eabe9d33e6081309b1c93e3c63a21c5d05895df0263a8dcffa3"
+    },
+    {
+      "path": "SkillImages/sichtung-113-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888129,
+      "sha256": "2b08c0ac11d1e93fe83b5e78907afe8c48054c338fcd84147168965e66f8c620"
+    },
+    {
+      "path": "SkillImages/sichtung-113-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902091,
+      "sha256": "81a873e0bb7fdabd6935a83cd0c72b74ab98fad74b9934060c829dfc9c178c34"
+    },
+    {
+      "path": "SkillImages/sichtung-113-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867676,
+      "sha256": "a4f43f623880b79acb4d9d7bd6be4f7356475ac9198c244829b2ce1a2d63c52a"
+    },
+    {
+      "path": "SkillImages/sichtung-113-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 645848,
+      "sha256": "e774c5c31069fd806258a29508cb01dd13acc742f3b1f096bf14ba4e09c9c13e"
+    },
+    {
+      "path": "SkillImages/sichtung-117-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902235,
+      "sha256": "97b3e713886ef1acb74ef91e548ad559e04c3d0cd2f43e6835ede36c1d73c1c4"
+    },
+    {
+      "path": "SkillImages/sichtung-117-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888111,
+      "sha256": "4353980f9084ea646bf146cbf3363368c9ad940b530146ce8b5103cee49dacec"
+    },
+    {
+      "path": "SkillImages/sichtung-117-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902097,
+      "sha256": "b4f69154a889a1cfcd5816400bc3baca8fb8711f92dc00f4443c860c18f0ce00"
+    },
+    {
+      "path": "SkillImages/sichtung-117-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867583,
+      "sha256": "d4fb50ec1874f0b9541442c59122917aa954be67dda353ae8c92d1dee6daf100"
+    },
+    {
+      "path": "SkillImages/sichtung-117-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 777619,
+      "sha256": "d0a3e0bb2414dce62876b7f9fb90cb5a89b349a3bde748f2bc3fb27236255e65"
+    },
+    {
+      "path": "SkillImages/sichtung-117-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902235,
+      "sha256": "97b3e713886ef1acb74ef91e548ad559e04c3d0cd2f43e6835ede36c1d73c1c4"
+    },
+    {
+      "path": "SkillImages/sichtung-117-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888111,
+      "sha256": "4353980f9084ea646bf146cbf3363368c9ad940b530146ce8b5103cee49dacec"
+    },
+    {
+      "path": "SkillImages/sichtung-117-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902097,
+      "sha256": "b4f69154a889a1cfcd5816400bc3baca8fb8711f92dc00f4443c860c18f0ce00"
+    },
+    {
+      "path": "SkillImages/sichtung-117-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867583,
+      "sha256": "d4fb50ec1874f0b9541442c59122917aa954be67dda353ae8c92d1dee6daf100"
+    },
+    {
+      "path": "SkillImages/sichtung-117-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 777619,
+      "sha256": "d0a3e0bb2414dce62876b7f9fb90cb5a89b349a3bde748f2bc3fb27236255e65"
+    },
+    {
+      "path": "SkillImages/sichtung-119-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902239,
+      "sha256": "2df9e47684cd3761f25dedde398d8f13c409f0cd59a171162fe67c70dacc381a"
+    },
+    {
+      "path": "SkillImages/sichtung-119-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888049,
+      "sha256": "cd3d80aa4d4ba76892f403c5d774b38033ef2e93ef2a4d33b55bac845675d93f"
+    },
+    {
+      "path": "SkillImages/sichtung-119-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901986,
+      "sha256": "d6615dfcc8811116b5cfc94b90c723d26c95429582a79d05da10db7f2751a9a5"
+    },
+    {
+      "path": "SkillImages/sichtung-119-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867689,
+      "sha256": "c51c9f4abcfcad49a6c144694e8907c8a5226793e1d2407fd4c6f888db2fc950"
+    },
+    {
+      "path": "SkillImages/sichtung-119-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 821830,
+      "sha256": "4df85aadf11905d895bc872d4e5b2cbcbbff370fccddcbedbd506e6de4e03636"
+    },
+    {
+      "path": "SkillImages/sichtung-119-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902239,
+      "sha256": "2df9e47684cd3761f25dedde398d8f13c409f0cd59a171162fe67c70dacc381a"
+    },
+    {
+      "path": "SkillImages/sichtung-119-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888049,
+      "sha256": "cd3d80aa4d4ba76892f403c5d774b38033ef2e93ef2a4d33b55bac845675d93f"
+    },
+    {
+      "path": "SkillImages/sichtung-119-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901986,
+      "sha256": "d6615dfcc8811116b5cfc94b90c723d26c95429582a79d05da10db7f2751a9a5"
+    },
+    {
+      "path": "SkillImages/sichtung-119-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867689,
+      "sha256": "c51c9f4abcfcad49a6c144694e8907c8a5226793e1d2407fd4c6f888db2fc950"
+    },
+    {
+      "path": "SkillImages/sichtung-119-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 821830,
+      "sha256": "4df85aadf11905d895bc872d4e5b2cbcbbff370fccddcbedbd506e6de4e03636"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902309,
+      "sha256": "b035f130aec7cc4387bdb4e33fdc4d950b74397b2aa1b1b582abd0822e1569f6"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888128,
+      "sha256": "b1310e2d847f5c7dacd3ca56eee361cf19d3760a2e52ed4f92a1a76e375a70a3"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902095,
+      "sha256": "3da45f303ad75edf328dad9d87164a24d43a365561be84b1c75238ca5f43ba06"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867686,
+      "sha256": "dc8b52b28a46710d7b5ea1afb65c71f47f69f14878931361e63f74a56ef6e055"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 849883,
+      "sha256": "11c738facf0e731f6b4e3f2e4498b625c3264d1edb49e6cea8fd93c113889f8b"
+    },
+    {
+      "path": "SkillImages/sichtung-121-bilder-06.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 48268,
+      "sha256": "d456ab72b857f9dbf23d4af8a23d3fa82de318c11857f09719a90e82ef4f32b3"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902309,
+      "sha256": "b035f130aec7cc4387bdb4e33fdc4d950b74397b2aa1b1b582abd0822e1569f6"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888128,
+      "sha256": "b1310e2d847f5c7dacd3ca56eee361cf19d3760a2e52ed4f92a1a76e375a70a3"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902095,
+      "sha256": "3da45f303ad75edf328dad9d87164a24d43a365561be84b1c75238ca5f43ba06"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867686,
+      "sha256": "dc8b52b28a46710d7b5ea1afb65c71f47f69f14878931361e63f74a56ef6e055"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 849883,
+      "sha256": "11c738facf0e731f6b4e3f2e4498b625c3264d1edb49e6cea8fd93c113889f8b"
+    },
+    {
+      "path": "SkillImages/sichtung-121-mit-zuordnung-06.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 48268,
+      "sha256": "d456ab72b857f9dbf23d4af8a23d3fa82de318c11857f09719a90e82ef4f32b3"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902283,
+      "sha256": "215136427cb052a5b570e1b63d9d8c26a3a57356a4bc8c4b8c8bc5e4e800cf4c"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888047,
+      "sha256": "8969a754613bd75c50d6abdfae23c24fce2ca11ef32897dc09764dbab96406fd"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901938,
+      "sha256": "978fa4314136be8ad2fcb07be74225e2fd76a242e311a658be2d11c865af3385"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867763,
+      "sha256": "de526df139a72253b2787a1739a619f700abcbf7587e79ad81d70bf1d24d387c"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 849951,
+      "sha256": "d2685cbb75a6b7d231fc5c305d3ddeedc1837ce80d6ca21070fcafc67f3948fe"
+    },
+    {
+      "path": "SkillImages/sichtung-127-bilder-06.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 258169,
+      "sha256": "a279a5bc2a70e2811d8b25e54bf9e80e2655bce14d05d3616434642bd8001e24"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902283,
+      "sha256": "215136427cb052a5b570e1b63d9d8c26a3a57356a4bc8c4b8c8bc5e4e800cf4c"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 888047,
+      "sha256": "8969a754613bd75c50d6abdfae23c24fce2ca11ef32897dc09764dbab96406fd"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901938,
+      "sha256": "978fa4314136be8ad2fcb07be74225e2fd76a242e311a658be2d11c865af3385"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867763,
+      "sha256": "de526df139a72253b2787a1739a619f700abcbf7587e79ad81d70bf1d24d387c"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-05.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 849951,
+      "sha256": "d2685cbb75a6b7d231fc5c305d3ddeedc1837ce80d6ca21070fcafc67f3948fe"
+    },
+    {
+      "path": "SkillImages/sichtung-127-mit-zuordnung-06.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 258169,
+      "sha256": "a279a5bc2a70e2811d8b25e54bf9e80e2655bce14d05d3616434642bd8001e24"
+    },
+    {
+      "path": "SkillImages/sichtung-65-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 910711,
+      "sha256": "d8f0097e195eac1f01840637632317253ee0b99e5b244c4ca8f7bcf4414fb525"
+    },
+    {
+      "path": "SkillImages/sichtung-65-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894746,
+      "sha256": "1bd7f37aab6040d497240f3744ccf34be65231299f2f2b8b2b4210bb609b0572"
+    },
+    {
+      "path": "SkillImages/sichtung-65-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 669724,
+      "sha256": "ac120d4b78a5ab26d2f89017c2ec515598bc454fa70f749f47cdc929d10f3e35"
+    },
+    {
+      "path": "SkillImages/sichtung-65-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 910711,
+      "sha256": "d8f0097e195eac1f01840637632317253ee0b99e5b244c4ca8f7bcf4414fb525"
+    },
+    {
+      "path": "SkillImages/sichtung-65-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894746,
+      "sha256": "1bd7f37aab6040d497240f3744ccf34be65231299f2f2b8b2b4210bb609b0572"
+    },
+    {
+      "path": "SkillImages/sichtung-65-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 669724,
+      "sha256": "ac120d4b78a5ab26d2f89017c2ec515598bc454fa70f749f47cdc929d10f3e35"
+    },
+    {
+      "path": "SkillImages/sichtung-68-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 910468,
+      "sha256": "f95f1daa73194d9aa6ecfbe5fa44f931d3bb308903cd4cdb90c30fe1915ef0f6"
+    },
+    {
+      "path": "SkillImages/sichtung-68-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894539,
+      "sha256": "91822212aba4db923ead62c841cff02f571c2a2a6f498099dde1b4f4340aa764"
+    },
+    {
+      "path": "SkillImages/sichtung-68-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 790021,
+      "sha256": "b64d5a7596db1853d35de4266210893c881d22a9ee429e2ce204364d8432b1e7"
+    },
+    {
+      "path": "SkillImages/sichtung-68-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 910468,
+      "sha256": "f95f1daa73194d9aa6ecfbe5fa44f931d3bb308903cd4cdb90c30fe1915ef0f6"
+    },
+    {
+      "path": "SkillImages/sichtung-68-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894539,
+      "sha256": "91822212aba4db923ead62c841cff02f571c2a2a6f498099dde1b4f4340aa764"
+    },
+    {
+      "path": "SkillImages/sichtung-68-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 790021,
+      "sha256": "b64d5a7596db1853d35de4266210893c881d22a9ee429e2ce204364d8432b1e7"
+    },
+    {
+      "path": "SkillImages/sichtung-71-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 912367,
+      "sha256": "a160c319b6e7e00b399f9f8ed28fcf7d5cb6318d44af9b2fd912d03628315f90"
+    },
+    {
+      "path": "SkillImages/sichtung-71-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 889512,
+      "sha256": "52eb7cda2acf1c94a639e69a934c1d3db3a44937073450ebdfb13d4b8c7186f3"
+    },
+    {
+      "path": "SkillImages/sichtung-71-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 900275,
+      "sha256": "893690e91d11161cee29da578ec6d3ecf0ec3f080b74adf4a43de8454e6a3541"
+    },
+    {
+      "path": "SkillImages/sichtung-71-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 912367,
+      "sha256": "a160c319b6e7e00b399f9f8ed28fcf7d5cb6318d44af9b2fd912d03628315f90"
+    },
+    {
+      "path": "SkillImages/sichtung-71-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 889512,
+      "sha256": "52eb7cda2acf1c94a639e69a934c1d3db3a44937073450ebdfb13d4b8c7186f3"
+    },
+    {
+      "path": "SkillImages/sichtung-71-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 900275,
+      "sha256": "893690e91d11161cee29da578ec6d3ecf0ec3f080b74adf4a43de8454e6a3541"
+    },
+    {
+      "path": "SkillImages/sichtung-72-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 680833,
+      "sha256": "a559bff7edc9ee2848fd24a8c9254f78b4f6a9ec09361d4d60e63d5f2753113b"
+    },
+    {
+      "path": "SkillImages/sichtung-72-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 658223,
+      "sha256": "5b1ef8023ea9324614f2693e048b2ef23a04ccd211a671fa4c74491f98e95434"
+    },
+    {
+      "path": "SkillImages/sichtung-72-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 706536,
+      "sha256": "d428eb11a3b177957dbe405cd1d6d2ded78bde69a6a3dd92cdbecb1737e314c9"
+    },
+    {
+      "path": "SkillImages/sichtung-73-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 680833,
+      "sha256": "a559bff7edc9ee2848fd24a8c9254f78b4f6a9ec09361d4d60e63d5f2753113b"
+    },
+    {
+      "path": "SkillImages/sichtung-73-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 658223,
+      "sha256": "5b1ef8023ea9324614f2693e048b2ef23a04ccd211a671fa4c74491f98e95434"
+    },
+    {
+      "path": "SkillImages/sichtung-73-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 709862,
+      "sha256": "3e80225ce24d22bd89f2f0de4641f40719b2093eeb37a6e789b258f92f9caf9f"
+    },
+    {
+      "path": "SkillImages/sichtung-73-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 33374,
+      "sha256": "95f32ccd7082edf157b77233604faa4e16e06b40be3fd77a6732c117833e7e0d"
+    },
+    {
+      "path": "SkillImages/sichtung-74-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 905787,
+      "sha256": "24dfebf5e456f4f34b43a165d8fbea4e99afa6ea7d6731687692bfc5bbf7b652"
+    },
+    {
+      "path": "SkillImages/sichtung-74-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 895963,
+      "sha256": "21745dce8c5ea090e80477262614efe723ddf7ab4cb382aa29f260b85e1ff75e"
+    },
+    {
+      "path": "SkillImages/sichtung-74-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 905337,
+      "sha256": "a9c0c5bc8c5210b624c6c47f8f878376b57d37db4dab6ca7eca89c8c5f6d8c29"
+    },
+    {
+      "path": "SkillImages/sichtung-74-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 88406,
+      "sha256": "2dbc0ff32c41edc90e2be9f3a296d22cc86938eacc8993eb7a3a83d1456ca4fd"
+    },
+    {
+      "path": "SkillImages/sichtung-74-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 905787,
+      "sha256": "24dfebf5e456f4f34b43a165d8fbea4e99afa6ea7d6731687692bfc5bbf7b652"
+    },
+    {
+      "path": "SkillImages/sichtung-74-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 895963,
+      "sha256": "21745dce8c5ea090e80477262614efe723ddf7ab4cb382aa29f260b85e1ff75e"
+    },
+    {
+      "path": "SkillImages/sichtung-74-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 905337,
+      "sha256": "a9c0c5bc8c5210b624c6c47f8f878376b57d37db4dab6ca7eca89c8c5f6d8c29"
+    },
+    {
+      "path": "SkillImages/sichtung-74-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 88406,
+      "sha256": "2dbc0ff32c41edc90e2be9f3a296d22cc86938eacc8993eb7a3a83d1456ca4fd"
+    },
+    {
+      "path": "SkillImages/sichtung-76-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903714,
+      "sha256": "dd5f37eab0d8df638673769672390422017ba323e3f0a2b2af77e11f37777e11"
+    },
+    {
+      "path": "SkillImages/sichtung-76-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894336,
+      "sha256": "9efdb435c93eb4e904763ab665b5dd5437e5ebde7ecdd5e33074439547adb5ab"
+    },
+    {
+      "path": "SkillImages/sichtung-76-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903063,
+      "sha256": "a39c1f22fcfbfb59496979732322e51d9ffddb583928a9da28efd815e372e268"
+    },
+    {
+      "path": "SkillImages/sichtung-76-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 154315,
+      "sha256": "85b5ebe4970c053840a6cde6a39a35d81b10cf71845aaa50dac9bc6ac741ab86"
+    },
+    {
+      "path": "SkillImages/sichtung-76-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903714,
+      "sha256": "dd5f37eab0d8df638673769672390422017ba323e3f0a2b2af77e11f37777e11"
+    },
+    {
+      "path": "SkillImages/sichtung-76-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894336,
+      "sha256": "9efdb435c93eb4e904763ab665b5dd5437e5ebde7ecdd5e33074439547adb5ab"
+    },
+    {
+      "path": "SkillImages/sichtung-76-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903063,
+      "sha256": "a39c1f22fcfbfb59496979732322e51d9ffddb583928a9da28efd815e372e268"
+    },
+    {
+      "path": "SkillImages/sichtung-76-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 154315,
+      "sha256": "85b5ebe4970c053840a6cde6a39a35d81b10cf71845aaa50dac9bc6ac741ab86"
+    },
+    {
+      "path": "SkillImages/sichtung-77-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 683457,
+      "sha256": "b4d5c254322d1125538f13db88cdf69516aa5312ad0f45f34907d1656eb5affc"
+    },
+    {
+      "path": "SkillImages/sichtung-77-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 659530,
+      "sha256": "c54a76e7cded81667e683cf75ebc2a4fa9248f2c0360dbaecf34b5104ba707a7"
+    },
+    {
+      "path": "SkillImages/sichtung-77-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 702462,
+      "sha256": "492bf3bbda5eb8c9ab4749fd745b363cbbcfe84c474ed5e9ed40253d15282b4c"
+    },
+    {
+      "path": "SkillImages/sichtung-77-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 148491,
+      "sha256": "bb8e7a55583031aec19b41f5ef08e38d408b48ad039c56bd6a77e6fcc4fdccaa"
+    },
+    {
+      "path": "SkillImages/sichtung-78-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 683457,
+      "sha256": "b4d5c254322d1125538f13db88cdf69516aa5312ad0f45f34907d1656eb5affc"
+    },
+    {
+      "path": "SkillImages/sichtung-78-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 659530,
+      "sha256": "c54a76e7cded81667e683cf75ebc2a4fa9248f2c0360dbaecf34b5104ba707a7"
+    },
+    {
+      "path": "SkillImages/sichtung-78-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 698928,
+      "sha256": "533252078a9fce583eefce9a5e598e10eeba828563b7f84680eaa0b2db9e480d"
+    },
+    {
+      "path": "SkillImages/sichtung-78-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 176289,
+      "sha256": "8d29b92a992fe435844ecd8c0db391680536659b6478fbe55edea7b15c5d9133"
+    },
+    {
+      "path": "SkillImages/sichtung-79-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902390,
+      "sha256": "d83ef00e9627cfb9cba659c6fc00af099de7c9b06e389d3b06776ad6a1f96570"
+    },
+    {
+      "path": "SkillImages/sichtung-79-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894343,
+      "sha256": "a315f04c9151565c6e7930785d1137dfaef212e7272c19927628e320bde1b465"
+    },
+    {
+      "path": "SkillImages/sichtung-79-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903071,
+      "sha256": "58e256d11b33cf1b43d309be0ef2b76b02f61eac459758b8651d7662366fc0ec"
+    },
+    {
+      "path": "SkillImages/sichtung-79-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 265975,
+      "sha256": "353783a18f2fdf16606a403bb0abc6984436c6c720167583687b1e8b38e3427e"
+    },
+    {
+      "path": "SkillImages/sichtung-79-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902390,
+      "sha256": "d83ef00e9627cfb9cba659c6fc00af099de7c9b06e389d3b06776ad6a1f96570"
+    },
+    {
+      "path": "SkillImages/sichtung-79-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 894343,
+      "sha256": "a315f04c9151565c6e7930785d1137dfaef212e7272c19927628e320bde1b465"
+    },
+    {
+      "path": "SkillImages/sichtung-79-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 903071,
+      "sha256": "58e256d11b33cf1b43d309be0ef2b76b02f61eac459758b8651d7662366fc0ec"
+    },
+    {
+      "path": "SkillImages/sichtung-79-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 265975,
+      "sha256": "353783a18f2fdf16606a403bb0abc6984436c6c720167583687b1e8b38e3427e"
+    },
+    {
+      "path": "SkillImages/sichtung-84-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902160,
+      "sha256": "4ef88db5d53895839319a79c07c2b99cc2d51e756d92d22a29ff6dc49815d6a8"
+    },
+    {
+      "path": "SkillImages/sichtung-84-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 892708,
+      "sha256": "8f636e633ff57e526d56c6ac52a6f2cd0c060d27451354755294f05d8a9fc2da"
+    },
+    {
+      "path": "SkillImages/sichtung-84-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901913,
+      "sha256": "7d9f4b8341c5c288617f425d9ddc9bf66856559724af1fd9ef82758f1dc60cc2"
+    },
+    {
+      "path": "SkillImages/sichtung-84-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 416630,
+      "sha256": "dfdff9b7bece8e098cac558e97617aa111bcea5d578cfa28b65722c009e7b3b8"
+    },
+    {
+      "path": "SkillImages/sichtung-84-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902160,
+      "sha256": "4ef88db5d53895839319a79c07c2b99cc2d51e756d92d22a29ff6dc49815d6a8"
+    },
+    {
+      "path": "SkillImages/sichtung-84-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 892708,
+      "sha256": "8f636e633ff57e526d56c6ac52a6f2cd0c060d27451354755294f05d8a9fc2da"
+    },
+    {
+      "path": "SkillImages/sichtung-84-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901913,
+      "sha256": "7d9f4b8341c5c288617f425d9ddc9bf66856559724af1fd9ef82758f1dc60cc2"
+    },
+    {
+      "path": "SkillImages/sichtung-84-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 416630,
+      "sha256": "dfdff9b7bece8e098cac558e97617aa111bcea5d578cfa28b65722c009e7b3b8"
+    },
+    {
+      "path": "SkillImages/sichtung-96-bilder-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902199,
+      "sha256": "f3a2cc2a0b62da81d3cd0fc96dd64eb4f52435a11ee36863fc0e14e9031d3e34"
+    },
+    {
+      "path": "SkillImages/sichtung-96-bilder-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 887972,
+      "sha256": "f658319ff437cdf5c1125ac2b81bd43f004f56289919f4d7e950cdd259a8e251"
+    },
+    {
+      "path": "SkillImages/sichtung-96-bilder-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901864,
+      "sha256": "d877db74fb7da018290d7e716fe7d6b2f733d76c489de2f9eeebfd2af6c2086d"
+    },
+    {
+      "path": "SkillImages/sichtung-96-bilder-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867681,
+      "sha256": "e3ecb7da006025f54bb0d1c7b66079592839070b9f33ddf2c2a2b5a6498cc3f9"
+    },
+    {
+      "path": "SkillImages/sichtung-96-mit-zuordnung-01.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 902199,
+      "sha256": "f3a2cc2a0b62da81d3cd0fc96dd64eb4f52435a11ee36863fc0e14e9031d3e34"
+    },
+    {
+      "path": "SkillImages/sichtung-96-mit-zuordnung-02.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 887972,
+      "sha256": "f658319ff437cdf5c1125ac2b81bd43f004f56289919f4d7e950cdd259a8e251"
+    },
+    {
+      "path": "SkillImages/sichtung-96-mit-zuordnung-03.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 901864,
+      "sha256": "d877db74fb7da018290d7e716fe7d6b2f733d76c489de2f9eeebfd2af6c2086d"
+    },
+    {
+      "path": "SkillImages/sichtung-96-mit-zuordnung-04.jpg",
+      "reason": "Superseded numbered contact-sheet copy",
+      "replacement": "SkillImages/einzelbilder-uebersicht-*.jpg",
+      "bytes": 867681,
+      "sha256": "e3ecb7da006025f54bb0d1c7b66079592839070b9f33ddf2c2a2b5a6498cc3f9"
+    }
+  ],
+  "filesRemoved": 169,
+  "bytesRemoved": 126343903,
+  "markdownRemoved": 6,
+  "audit": {
+    "projectFilesInventoried": 4127,
+    "markdownFilesRead": 333,
+    "remainingIdenticalMarkdownGroups": [
+      [
+        "data\\balancing\\history\\before-comparison-sp-refresh-1792435148877\\comparison.md",
+        "data\\balancing\\history\\before-comparison-sp-refresh-1792436409411\\comparison.md"
+      ],
+      [
+        "data\\balancing\\history\\before-comparison-sp-refresh-1792437771712\\comparison.md",
+        "data\\balancing\\history\\before-comparison-sp-refresh-1792437784593\\comparison.md"
+      ],
+      [
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-11-42.712Z\\all-class-damage-rotations.md",
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-11-53.653Z\\all-class-damage-rotations.md",
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-12-08.105Z\\all-class-damage-rotations.md"
+      ],
+      [
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-11-42.712Z\\all-class-timed-damage.md",
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-11-53.653Z\\all-class-timed-damage.md",
+        "data\\balancing\\history\\before-three-tier-mana-2026-10-17T18-12-08.105Z\\all-class-timed-damage.md"
+      ],
+      [
+        "data\\balancing\\history\\before-unbuffed-share-refresh-1792586966432\\report.md",
+        "data\\balancing\\history\\before-unbuffed-share-refresh-1792587024224\\report.md"
+      ],
+      [
+        "data\\balancing\\history\\before-weapon-curve-armor-1792779169616\\r6-armor-sets.md",
+        "docs\\balancing\\r6-armor-sets.md"
+      ],
+      [
+        "data\\balancing\\history\\before-weapon-curve-armor-1792779169616\\r6-equipment.md",
+        "docs\\balancing\\r6-equipment.md"
+      ]
+    ],
+    "replacementIndexLinksValid": true,
+    "remainingReferencesToRemovedMarkdown": [],
+    "catalogEntries": 261,
+    "fullCatalogEntries": 261,
+    "catalogEntriesDiffering": [],
+    "calculationsPreserved": true,
+    "pendingUnrealInstallEvidencePreserved": true
+  },
+  "validation": {
+    "removedFilesAbsent": true,
+    "backupHashesVerified": true,
+    "generatorSyntaxChecks": "passed",
+    "passiveAndGroupBuffOnDemandViews": "passed",
+    "currentImageSheetsRebuilt": true,
+    "gameRestarted": false
+  },
+  "furtherDamageAndSkillAudit": {
+    "status": "followUpAppliedSeeDamageAndSkillCleanup",
+    "currentCatalogCount": 261,
+    "currentCatalogHash": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3",
+    "countReport": {
+      "declaredCatalogCount": 263,
+      "actualClassAssignmentListsMatchRuntimeBuilder": true,
+      "conclusion": "Outdated global metadata; current class assignment lists still agree. Do not delete as an obsolete assignment source without replacement."
+    },
+    "damageReports": [
+      {
+        "path": "data/balancing/all-class-timed-damage.json",
+        "generatedAt": "2026-10-21T12:51:44.898Z",
+        "skillInputHash": "424fa0e25e2f2365439f496047ac231b1b90cc1363d79775ce900b577eaa4cf6",
+        "matchesCurrentCatalog": false,
+        "status": "Historical input checkpoint; consumers/search seeds must be reviewed before retirement.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/all-class-buffed-timed-damage.json",
+        "generatedAt": "2026-10-18T22:56:23.862Z",
+        "skillInputHash": "cc959a2b35b3ec40b5e01e78037ae5f318b7f15f4a659c2bacce7beb15d6fa15",
+        "matchesCurrentCatalog": false,
+        "status": "Retired; necessary input configuration preserved separately.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/all-class-ten-minute-full-buff-attack-modes.json",
+        "generatedAt": "2026-10-19T01:18:22.817Z",
+        "skillInputHash": "83145dc7b82a37fdec32e6f080ec5773c61b10bf250f7acd3c7f808557587042",
+        "matchesCurrentCatalog": false,
+        "status": "Retired; necessary input configuration preserved separately.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/all-class-ten-minute-party-buff-final.json",
+        "generatedAt": "2026-10-19T08:08:14.252Z",
+        "skillInputHash": "fc3779dc8edb4d014eca9e5bd542e7ea82f16cacc86b372b8448b3d4431220a5",
+        "matchesCurrentCatalog": false,
+        "status": "Historical input checkpoint; consumers/search seeds must be reviewed before retirement.",
+        "existsAfterCleanup": true
+      },
+      {
+        "path": "data/balancing/all-class-two-minute-attack-modes.json",
+        "generatedAt": "2026-10-19T01:07:19.464Z",
+        "skillInputHash": "83145dc7b82a37fdec32e6f080ec5773c61b10bf250f7acd3c7f808557587042",
+        "matchesCurrentCatalog": false,
+        "status": "Retired; necessary input configuration preserved separately.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/all-class-timed-damage-baseline-2s-before-energy-change.json",
+        "generatedAt": "2026-10-17T11:22:04.978Z",
+        "skillInputHash": "fc2891cd31ecc5a85b5839ee31f7efb84e8539c515dabfeae6c062fa50fd49b5",
+        "matchesCurrentCatalog": false,
+        "status": "Retired; necessary input configuration preserved separately.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/all-class-timed-damage-before-action-lock.json",
+        "generatedAt": "2026-10-17T11:36:00.121Z",
+        "skillInputHash": "18e0ac3f72f4722949d251512ad2a8c0cd27943dae78d31e81e56d7fdc31eaa0",
+        "matchesCurrentCatalog": false,
+        "status": "Retired; necessary input configuration preserved separately.",
+        "existsAfterCleanup": false
+      },
+      {
+        "path": "data/balancing/level100-r6-comparison.json",
+        "generatedAt": "2026-10-23T17:04:20.995Z",
+        "skillInputHash": "dd889c86da9879f7526259d3a089746c908e768b253a652522f85887a91e81fe",
+        "matchesCurrentCatalog": false,
+        "status": "Historical input checkpoint; consumers/search seeds must be reviewed before retirement.",
+        "existsAfterCleanup": true
+      }
+    ],
+    "classSnapshots": [
+      {
+        "path": "data/balancing/adventurer-skill-review.json",
+        "classKey": "adventurer",
+        "snapshotSkills": 32,
+        "differingSkills": 14,
+        "changes": [
+          {
+            "number": 5,
+            "name": "Adaption",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 45,
+            "name": "Erweiterung des Körpers",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 75,
+            "name": "Verstärkung des Körpers",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 114,
+            "name": "Überlebenswille",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 248,
+            "name": "Kreuzhieb",
+            "fields": [
+              "learningRequirements"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/butcher-skill-review.json",
+        "classKey": "butcher",
+        "snapshotSkills": 32,
+        "differingSkills": 12,
+        "changes": [
+          {
+            "number": 45,
+            "name": "Erweiterung des Körpers",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 77,
+            "name": "Mächtiger Hieb",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 140,
+            "name": "Standhaft",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/druid-skill-review.json",
+        "classKey": "druid",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/gladiator-skill-review.json",
+        "classKey": "gladiator",
+        "snapshotSkills": 32,
+        "differingSkills": 16,
+        "changes": [
+          {
+            "number": 5,
+            "name": "Adaption",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 45,
+            "name": "Erweiterung des Körpers",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 75,
+            "name": "Verstärkung des Körpers",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 77,
+            "name": "Mächtiger Hieb",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 114,
+            "name": "Überlebenswille",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 140,
+            "name": "Standhaft",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 158,
+            "name": "Provozieren",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/healer-skill-review.json",
+        "classKey": "healer",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/herbalist-skill-review.json",
+        "classKey": "herbalist",
+        "snapshotSkills": 32,
+        "differingSkills": 10,
+        "changes": [
+          {
+            "number": 5,
+            "name": "Adaption",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/hunter-skill-review.json",
+        "classKey": "hunter",
+        "snapshotSkills": 32,
+        "differingSkills": 10,
+        "changes": [
+          {
+            "number": 5,
+            "name": "Adaption",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/knight-skill-review.json",
+        "classKey": "knight",
+        "snapshotSkills": 32,
+        "differingSkills": 3,
+        "changes": [
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "learningRequirements"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/luminet-skill-review.json",
+        "classKey": "luminet",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/ritualist-skill-review.json",
+        "classKey": "ritualist",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/rogue-skill-review.json",
+        "classKey": "villian",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/shaman-skill-review.json",
+        "classKey": "shaman",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "data/balancing/summoner-skill-review.json",
+        "classKey": "summoner",
+        "snapshotSkills": 32,
+        "differingSkills": 9,
+        "changes": [
+          {
+            "number": 133,
+            "name": "Tamen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 134,
+            "name": "Bindung",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 135,
+            "name": "Kontrolle",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 136,
+            "name": "Beschwören",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 137,
+            "name": "Zurückrufen",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 138,
+            "name": "Zucht",
+            "fields": [
+              "charClass",
+              "learningRequirements"
+            ]
+          },
+          {
+            "number": 139,
+            "name": "Ausdauertraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 144,
+            "name": "Rüstungstraining",
+            "fields": [
+              "charClass"
+            ]
+          },
+          {
+            "number": 201,
+            "name": "Waffentraining",
+            "fields": [
+              "charClass"
+            ]
+          }
+        ]
+      }
+    ],
+    "classSnapshotConclusion": "All thirteen snapshots differ in ownership metadata or learning rules after class-specific resolution; compared effect, timing, cost and damage fields match. They are not all obsolete numerical skill definitions.",
+    "clearNextReviewCandidates": [
+      "data/balancing/all-class-timed-damage-before-action-lock.json",
+      "data/balancing/all-class-timed-damage-baseline-2s-before-energy-change.json"
+    ],
+    "blockedUntilConsumersExtracted": [
+      "data/balancing/all-class-two-minute-attack-modes.json",
+      "data/balancing/all-class-ten-minute-full-buff-attack-modes.json",
+      "data/balancing/all-class-ten-minute-party-buff-final.json",
+      "data/balancing/all-class-buffed-timed-damage.json"
+    ],
+    "retainedCalculationKernels": [
+      "services/timedDamageSimulation.js",
+      "services/rotationDamage.js",
+      "services/combatDefense.js",
+      "services/characterStats.js",
+      "services/characterSkills.js"
+    ],
+    "notes": [
+      "The eight examined damage reports use older catalog hashes. This proves a different input snapshot, not invalid arithmetic or automatic deletability.",
+      "The actual game receives current SkillDataModel definitions via characterSkills; old analysis snapshots are not authoritative runtime skill definitions.",
+      "Prior specialized retirement covered Faith/Victim/Ambush only, not all balancing history."
+    ]
+  },
+  "damageAndSkillCleanup": {
+    "status": "applied",
+    "removed": [
+      {
+        "path": "data/balancing/all-class-timed-damage-before-action-lock.json",
+        "sha256": "dc11e916bf441ff24e1545528c487ab7520199ca691938b47ec77f71489cf3d8",
+        "bytes": 9554477
+      },
+      {
+        "path": "data/balancing/all-class-timed-damage-baseline-2s-before-energy-change.json",
+        "sha256": "f2962f66f34e98c35f6997fb773b55785e15f5dd792f951c693cc3b721f015a4",
+        "bytes": 7175359
+      },
+      {
+        "path": "data/balancing/all-class-two-minute-attack-modes.json",
+        "sha256": "89a7d8e62c9cd7c3f9ff49be48495c46db357d06d3c6fd6fd7896e84d4f041a3",
+        "bytes": 1531221
+      },
+      {
+        "path": "data/balancing/all-class-ten-minute-full-buff-attack-modes.json",
+        "sha256": "2e24937a9be4e5741ea03dc6420a968134c8efdfa228cff7ac20ee628d369224",
+        "bytes": 18171916
+      },
+      {
+        "path": "data/balancing/all-class-buffed-timed-damage.json",
+        "sha256": "e261f674626fda27da1130b98762a3f0bb8fc45d19c839bff4d1b57c2098a6f3",
+        "bytes": 11666196
+      },
+      {
+        "path": "data/balancing/attack-source-breakdown.json",
+        "sha256": "a15e0d8d4f4eeec8bd4a83f21079d2737278f60591b4a82bf10a9977f3d6fed0",
+        "bytes": 5733
+      },
+      {
+        "path": "scripts/calculateTwoMinuteAttackModes.js",
+        "sha256": "b5e2cac0d16a56008033021d48e7f90243ac810124eed45046fdbb6a9a73e237",
+        "bytes": 6452
+      },
+      {
+        "path": "scripts/calculateTenMinuteFullBuffAttackModes.js",
+        "sha256": "4312e9bf0a14b39674db434b02e61cf32ee833f332f15f302ba64538840acf6e",
+        "bytes": 14308
+      },
+      {
+        "path": "scripts/calculateTenMinuteSkillPreferredDamage.js",
+        "sha256": "2656f77a1572d22261c232bb09cd74478efdb4bd2c9fd260809d24ae02bd9188",
+        "bytes": 12719
+      },
+      {
+        "path": "scripts/checkTenMinuteSkillPreferredDamage.js",
+        "sha256": "64b709a837c5e0baab8ef250abe2394ea0a5087d28236e8336d0d9e418f60a4d",
+        "bytes": 2194
+      },
+      {
+        "path": "scripts/buildAttackSourceBreakdown.js",
+        "sha256": "5ba4bcb5585edb914251ceac1fdf1dfd72cfa71ababf80ad0e7e9229f700b22b",
+        "bytes": 6949
+      },
+      {
+        "path": "scripts/preserveTimedDamageBaselineBeforeEnergyChange.js",
+        "sha256": "3b059e97bab298f4d3492acae142c5e1b1b837d8427e601c736e22977f3528ef",
+        "bytes": 1132
+      },
+      {
+        "path": "data/balancing/history/before-buffed-refresh-1792362629744/all-class-buffed-timed-damage.json",
+        "sha256": "834f47c951747344d8b4fdb1a4cb84ade3ca8bf576d460f27359e2dba1d16b19",
+        "bytes": 6080023
+      },
+      {
+        "path": "data/balancing/history/before-buffed-refresh-1792362629744/all-class-buffed-timed-damage.md",
+        "sha256": "a5e8b7a4e4eb1e1daa4ccce33f6ecd9a63dfe34538b0b4281827768413867ba4",
+        "bytes": 27183
+      },
+      {
+        "path": "data/balancing/history/before-excluding-provoke-damage-1792364144146/all-class-buffed-timed-damage.json",
+        "sha256": "240d04d3ed0319d4dafcd65a117669b693050a5756659d62c4ef8e3b93353fb0",
+        "bytes": 11717443
+      },
+      {
+        "path": "data/balancing/history/before-excluding-provoke-damage-1792364144146/all-class-buffed-timed-damage.md",
+        "sha256": "beb208759d6ac85b81b1bcdb2526b81af7d97f338aac5203ec81ee788437b791",
+        "bytes": 27959
+      },
+      {
+        "path": "data/balancing/history/before-speed-two-minute-1792371051398/all-class-two-minute-attack-modes.json",
+        "sha256": "fffec8d964bf7edbf8313492b2ad0aa4f9721268a290f8404cf57b1a5b865819",
+        "bytes": 1745777
+      },
+      {
+        "path": "data/balancing/history/before-speed-two-minute-1792371051398/all-class-two-minute-attack-modes.md",
+        "sha256": "8097ee9600973b153574b7658ee5462dc7a592ee816c41946e109391e9190f52",
+        "bytes": 13635
+      },
+      {
+        "path": "data/balancing/history/before-strict-self-buffs-1792363442438/all-class-buffed-timed-damage.json",
+        "sha256": "e04eab6630d9b192f7a739516f674d6e6ee376d934eb699c5da05dc89f82cd92",
+        "bytes": 11888492
+      },
+      {
+        "path": "data/balancing/history/before-strict-self-buffs-1792363442438/all-class-buffed-timed-damage.md",
+        "sha256": "47e86e7c3ae7399767583aa87edd6e13addcf44c87a6c9e1fc70b8a3aa89fe26",
+        "bytes": 27211
+      },
+      {
+        "path": "data/balancing/history/before-ten-minute-skill-preferred-1792373414037/all-class-ten-minute-full-buff-attack-modes.json",
+        "sha256": "2ff169bf8b253d15c72ffa7b4e43a5ce6d5f7c4c02368f11abefd9073520b9d7",
+        "bytes": 9915568
+      },
+      {
+        "path": "data/balancing/history/before-ten-minute-skill-preferred-1792373414037/all-class-ten-minute-full-buff-attack-modes.md",
+        "sha256": "5f09ba55fcdc8872d1571134984c3a46434db75712e1c276e1b5db1ff58a28c9",
+        "bytes": 35081
+      },
+      {
+        "path": "data/balancing/history/retired-markdown/all-class-ten-minute-full-buff-attack-modes.md",
+        "sha256": "8cebcf65581fc5ee8922d651fabb7a79d996c019a3869b826556e775554336b2",
+        "bytes": 69679
+      },
+      {
+        "path": "data/balancing/history/retired-markdown/all-class-timed-damage-baseline-2s-before-energy-change.md",
+        "sha256": "aa2eb42569d0fe91d05d222769551848d7387397acb1f84e303d8c0433100fc3",
+        "bytes": 46559
+      },
+      {
+        "path": "data/balancing/history/retired-markdown/all-class-timed-damage-before-action-lock.md",
+        "sha256": "965137042d015294218558f7ce39ab90feaa163d0c10f788516ec807f3c12331",
+        "bytes": 46540
+      },
+      {
+        "path": "data/balancing/history/retired-markdown/all-class-two-minute-attack-modes.md",
+        "sha256": "9ebeea283a58e024b9adf7b907762f22bd0498eb6d0b82e6d527b6aee2c07858",
+        "bytes": 14094
+      }
+    ],
+    "removedCount": 26,
+    "historicalFilesRemoved": 14,
+    "activeDataFilesRemoved": 6,
+    "obsoleteScriptsRemoved": 6,
+    "refreshedClassSnapshots": 13,
+    "sourceCatalogCount": 261,
+    "preservedSearchInputs": "data/balancing/party-buff-search-inputs.json",
+    "protectedCalculationHashes": {
+      "data/skills.json": "00b3050cfdfffa4538360f9becfbbcbf6e59d21708185b24631d019c5fa209a3",
+      "data/skills.manifest.json": "7c7f69c50a1ac36046fe1b45cbe68f003e6afb99577a3eae4bfe30eb74748e07",
+      "data/class-templates.json": "cf89facc84e8462b2a8c54d59f49d675727cbe95e7b354a413c6443834525ead",
+      "data/balancing/attribute-model.json": "e06e32999426432bdc5a2b2ddfd1c403bfe8362c371bdbd522b988d9b3552b9c",
+      "data/balancing/class-comparison-level60.json": "1d3ff39cd5a1cfdb3eae52effbb1f04cae730123195f67926c6c6a9570c1549e",
+      "data/balancing/all-class-timed-damage.json": "a67d5463f8ddc2314240b27ee99e0a7ee8839613d2fb1ea124fa6542b4fd9aef",
+      "data/balancing/all-class-buff-scenarios.json": "f1a02b7229d2dfe57ca423ee62dd2890a2a09112f85a4b242df72b3436ef3c2e",
+      "data/balancing/all-class-damage-rotations.json": "b274d7e7a30f6da989ce647a6bbde846b03085d4c3891ee453543202add5acd3",
+      "data/balancing/all-class-ten-minute-party-buff-final.json": "aca0c8274cc7a75877c407d3222907026d29e88172fd47321e56fc08624e199c",
+      "data/balancing/level100-r6-comparison.json": "1d37ed1adff4dca5f3391f949262f00acffba2f7c59f3b4ed473e7c8c04ad78b",
+      "services/timedDamageSimulation.js": "de024e2dba38d0af64396f9e2c591830678e5005115757d320fc249b13934ab7",
+      "services/rotationDamage.js": "c1dc5118f6cb127d73b13a5b9296f2863016f4a29c70ac6b608a4e4f2fb739a2",
+      "services/combatDefense.js": "3db486c4fc238debda27f2054c613d3f2508acb18cd74eef246abd8ad4565f4d"
+    },
+    "temporaryRecoveryBackup": "tmp/damage-retirement-backup",
+    "gameValuesChanged": false,
+    "databaseWritten": false,
+    "validation": {
+      "tests": 41,
+      "passed": 41,
+      "failed": 0,
+      "all13SearchInputsIdentical": true,
+      "full600SecondChecks": [
+        {
+          "key": "gladiator",
+          "duration": 600,
+          "totalDamage": 284208.66000000003,
+          "identical": true
+        },
+        {
+          "key": "hunter",
+          "duration": 600,
+          "totalDamage": 624734.700000008,
+          "identical": true
+        },
+        {
+          "key": "ritualist",
+          "duration": 600,
+          "totalDamage": 912780.4766999995,
+          "identical": true
+        }
+      ],
+      "numericalClassSkillFieldsPreserved": true,
+      "classAssignmentsUnchanged": true,
+      "obsoleteReferencesRemoved": true,
+      "oldReportRedirectsUpdated": true,
+      "gameRestarted": false,
+      "logs": [
+        "tmp/damage-cleanup-before-tests.log",
+        "tmp/damage-cleanup-after-tests.log",
+        "tmp/party-search-input-verification.json"
+      ]
+    },
+    "retainedComparisonScope": "Saved benchmark snapshots remain; no full balance rerun or claim of live-game damage parity. Calculation kernels and live skill definitions unchanged."
+  }
+}

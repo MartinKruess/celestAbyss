@@ -109,7 +109,7 @@ Aktuell **33** unterschiedliche Skills für Grundklasse und Weiterentwicklung zu
 | ---: | --- | --- | ---: |
 | 2 | Überleben | Passiv | 20 |
 | 7 | Armbursttraining | Passiv | 10 |
-| 21 | Dash | Sonstige | 10 |
+| 14 | Ausweichrolle | Sonstige | 2 |
 | 24 | Doppelschuss | Offensiv | 10 |
 | 43 | Erweiterung der Sinne | Passiv | 10 |
 | 47 | Explosionspfeil | Offensiv | 10 |

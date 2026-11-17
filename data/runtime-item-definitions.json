@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "key": "pet-card-world-gray-wolf",
+      "name": "Begleiterkarte · Grauwolf",
+      "stackLimit": 1,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": false
+    },
+    {
+      "key": "binding-stone-common",
+      "name": "Gewöhnlicher Bindungsstein",
+      "stackLimit": 99,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "thumbnail": "ItemImages/Originals/gewöhnlich.png",
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": false
+    },
+    {
+      "key": "item-x",
+      "name": "Item X",
+      "stackLimit": 1,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": false
+    },
+    {
+      "key": "small-heal-potion",
+      "sourceItemId": "6acc1c7d4826525c70d04b29",
+      "name": "Kleiner Heiltrank",
+      "stackLimit": 500,
+      "minimumLevel": 1,
+      "health": 25,
+      "mana": 0,
+      "cooldownSeconds": 60,
+      "thumbnail": "ItemImages/Originals/heal0.png",
+      "sellable": true,
+      "sellPrice": 12,
+      "questItem": false
+    },
+    {
+      "key": "small-mana-potion",
+      "sourceItemId": "6acc1c7d4826525c70d04b2f",
+      "name": "Kleiner Manatrank",
+      "stackLimit": 500,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 20,
+      "cooldownSeconds": 60,
+      "thumbnail": "ItemImages/Originals/mana0.png",
+      "sellable": true,
+      "sellPrice": 14,
+      "questItem": false
+    },
+    {
+      "key": "test-small-heal-potion",
+      "sourceItemId": "6acc1c7d4826525c70d04b29",
+      "name": "Kleiner Heiltrank (Test)",
+      "stackLimit": 500,
+      "minimumLevel": 1,
+      "health": 25,
+      "mana": 0,
+      "cooldownSeconds": 60,
+      "thumbnail": "ItemImages/Originals/heal0.png",
+      "sellable": true,
+      "sellPrice": 12,
+      "questItem": false
+    },
+    {
+      "key": "test-small-mana-potion",
+      "sourceItemId": "6acc1c7d4826525c70d04b2f",
+      "name": "Kleiner Manatrank (Test)",
+      "stackLimit": 500,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 20,
+      "cooldownSeconds": 60,
+      "thumbnail": "ItemImages/Originals/mana0.png",
+      "sellable": true,
+      "sellPrice": 14,
+      "questItem": false
+    },
+    {
+      "key": "test-wolf-tail",
+      "name": "Wolfschwanz (Quest-Test)",
+      "stackLimit": 500,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": true
+    }
+  ]
+}

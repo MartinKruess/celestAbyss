@@ -1,0 +1,31 @@
+import 'dotenv/config';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import mongoose from 'mongoose';
+import {SkillDataModel} from '../models/skillSchema.js';
+import {namesByClass,buildCharacterSkills} from '../services/characterSkills.js';
+try {
+ assert.equal(process.env.MONGODB_DB_NAME,'celestabyss_dev');
+ await mongoose.connect(process.env.DB_MONGO_URL||process.env.MONGODB_URI,{dbName:'celestabyss_dev',autoIndex:false,serverSelectionTimeoutMS:10000});
+ const col=SkillDataModel.collection;
+ const before=await col.find({}).sort({nr:1,_id:1}).toArray();
+ const normalize=rows=>rows.map(s=>{const v=JSON.parse(JSON.stringify(s));delete v.__v;return v;});
+ assert.deepEqual(normalize(before),JSON.parse(await fs.readFile('data/skills.json','utf8')));
+ const roll=before.find(s=>s.nr===14),dash=before.find(s=>s.nr===21);
+ assert.equal(roll.skillName_de,'Ausweichrolle');assert.equal(dash.skillName_de,'Dash');
+ const aliases=namesByClass.summoner;
+ assert.deepEqual(aliases,['Summoner','Soulseeker']);
+ assert(aliases.every(n=>dash.charClass.includes(n)&&!roll.charClass.includes(n)));
+ const affected=await mongoose.connection.db.collection('characters').countDocuments({class:{$in:['summoner','Summoner','Soulseeker','soulseeker']},$or:[{'learnedSkills.number':21},{'toolbarSkills.number':21},{skills:dash._id}]});
+ assert.equal(affected,0,'Existing learned Dash needs an explicit rank/point migration');
+ const backup='data/balancing/history/before-soulseeker-dodge-'+Date.now();await fs.mkdir(backup,{recursive:true});await fs.writeFile(backup+'/skills.json',JSON.stringify([roll,dash],null,2)+'\n');
+ const expected=before.map(s=>s.nr===14?{...s,charClass:[...s.charClass,...aliases]}:s.nr===21?{...s,charClass:s.charClass.filter(n=>!aliases.includes(n))}:s);
+ for(const s of expected.filter(s=>[14,21].includes(s.nr)))await new SkillDataModel(s).validate();
+ await col.bulkWrite(expected.filter(s=>[14,21].includes(s.nr)).map(s=>({updateOne:{filter:{_id:s._id,charClass:before.find(b=>b.nr===s.nr).charClass},update:{$set:{charClass:s.charClass}}}})));
+ const after=await col.find({}).sort({nr:1,_id:1}).toArray();assert.deepEqual(normalize(after),normalize(expected));
+ const catalog=key=>after.filter(s=>s.charClass.some(n=>namesByClass[key].includes(n)));
+ assert(catalog('summoner').some(s=>s.nr===14));assert(!catalog('summoner').some(s=>s.nr===21));assert(catalog('adventurer').some(s=>s.nr===21));
+ const transport=buildCharacterSkills(catalog('summoner'),'summoner');assert(transport.some(s=>s.number===14||s.nr===14));
+ await fs.writeFile('data/balancing/soulseeker-dodge-replacement.json',JSON.stringify({status:'appliedAndVerified',backup,replacedSkill:21,replacementSkill:14,aliases,existingLearnedDashReferences:affected,otherDefinitionsUnchanged:true,generalDashImplemented:false},null,2)+'\n');
+ console.log('Summoner/Soulseeker now has Dodge Roll instead of Dash. Other classes and all skill values unchanged; no learned Dash references.');
+}catch(e){console.error('Swap failed ('+e.name+'); '+(e.name==='AssertionError'?e.message:'credentials omitted'));process.exitCode=1;}finally{await mongoose.disconnect();}

@@ -12,6 +12,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const settings = { ...dotenv.parse(readFileSync(path.join(root, '.env'))), ...process.env };
 const config = dedicatedConfiguration(settings);
 if (!config) throw new Error('Dedicated configuration missing; run node scripts/configureDedicated.js.');
+const soulTrainingTest=process.argv.includes('--soul-training-test');
+if(soulTrainingTest&&(config.serverID!=='local'||!config.address.startsWith('127.0.0.1:')))throw new Error('Soul training test is restricted to the local loopback Dedicated.');
 const editor = settings.CELEST_UNREAL_EDITOR || 'E:/Unreal_Engine_5.8/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe';
 const project = settings.CELEST_UNREAL_PROJECT || 'E:/CelestAbyss_UE/CelestAbyss/CelestAbyss.uproject';
 if (!existsSync(editor) || !existsSync(project)) throw new Error('Unreal editor or project path missing.');
@@ -24,6 +26,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
   const output = openSync(path.join(logDir, 'dedicated-process.log'), 'a');
   if (!process.argv.includes('--supervise')) {
     const args = [fileURLToPath(import.meta.url), '--supervise'];
+    if(soulTrainingTest)args.push('--soul-training-test');
     if (process.argv.includes('--reset-restart-guard')) args.push('--reset-restart-guard');
     const child = spawn(process.execPath, args, { cwd: root, detached: true, windowsHide: true, stdio: ['ignore', output, output] });
     child.on('error', () => console.error('Dedicated supervisor failed to launch.'));
@@ -42,7 +45,8 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
         headers: { authorization: `Bearer ${config.key}`, 'content-type': 'application/json', 'x-celest-instance': instanceID },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
-      if (!response.ok) throw new Error('DEDICATED_BACKEND_UNAVAILABLE');
+      if (!response.ok) console.error('Dedicated runtime:', route, response.status);
+      if (!response.ok) throw new Error('DEDICATED_BACKEND_UNAVAILABLE ' + route + ' HTTP ' + response.status);
       return response.json();
     };
     const portFree = () => new Promise((resolve, reject) => {
@@ -62,7 +66,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
       if (process.argv.includes('--reset-restart-guard')) { writeState({ recoveryAttempted: false, blocked: false }); log('restart_guard_reset_by_operator'); }
       process.exitCode = await superviseDedicated({ readState, writeState, newInstance: randomUUID, log,
         register: async instanceID => {
-          await portFree();
+          try { await portFree(); } catch (error) { console.error("Dedicated UDP bind:", error.code); throw error; }
           const previous = await call('', instanceID);
           const result = await call('/start', instanceID, { expectedInstanceID: previous.instanceID });
           if (!result.ready || result.instanceID !== instanceID) throw new Error('STORAGE_NOT_READY');
@@ -71,7 +75,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
         },
         launch: ({ instanceID, recoveryAttempted }) => new Promise(resolve => {
           const exitFile = path.join(logDir, `dedicated-exit-${instanceID}.json`);
-          const child = spawn(editor, [project, '/Game/ThirdPerson/Lvl_ThirdPerson?game=/Script/CelestFrontendApi.CelestGameMode', '-server', '-CelestInventoryTestPickups', '-unattended', '-nosound', '-NullRHI', '-nosplash', '-DisablePlugins=ModelContextProtocol,EditorToolset,UMGToolSet,ToolsetRegistry,PythonScriptPlugin', `-port=${config.address.split(':')[1]}`, `-abslog=${path.join(logDir, 'dedicated-unreal.log')}`],
+          const child = spawn(editor, [project, '/Game/ThirdPerson/Lvl_ThirdPerson?game=/Script/CelestFrontendApi.CelestGameMode', '-server', '-CelestInventoryTestPickups', ...(soulTrainingTest?['-CelestSoulTrainingTest']:[]), '-unattended', '-nosound', '-NullRHI', '-nosplash', '-DisablePlugins=ModelContextProtocol,EditorToolset,UMGToolSet,ToolsetRegistry,PythonScriptPlugin', `-port=${config.address.split(':')[1]}`, `-abslog=${path.join(logDir, 'dedicated-unreal.log')}`],
             { cwd: path.dirname(project), windowsHide: true, stdio: ['ignore', output, output], env: { ...process.env,
               CELEST_DEDICATED_API_KEY: config.key, CELEST_BACKEND_URL: backend, CELEST_DEDICATED_INSTANCE_ID: instanceID,
               CELEST_STORAGE_EXIT_FILE: exitFile,

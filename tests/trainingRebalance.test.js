@@ -8,7 +8,7 @@ const before=JSON.parse(fs.readFileSync(decision.backup+'/skills.json'));
 test('training changes preserve assignments and skill levels and match requested maximum bonuses',()=>{
  for(const [nr,expected]of Object.entries(decision.maximumBonuses)){
   const s=catalog.find(s=>s.nr===Number(nr)),old=before.find(s=>s.nr===Number(nr));
-  assert.equal(s.maxSkillLv,old.maxSkillLv);assert.deepEqual(s.charClass,old.charClass);assert.equal(s._id,old._id);
+  assert.equal(s.maxSkillLv,old.maxSkillLv);assert.deepEqual(s.charClass,old.charClass.map(c=>c==='Knife'?'Knight':c));assert.equal(s._id,old._id);
   const r=resolveSkillAtLevel(s,s.maxSkillLv);for(const [k,v]of Object.entries(expected))assert.equal(r[k],v);
  }
  const p=JSON.parse(fs.readFileSync('data/balancing/class-skill-points.json')).classes;assert.equal(p.length,13);for(const c of p){assert.equal(c.sp,280);assert.equal(c.skillCount,32);}

@@ -1,0 +1,214 @@
+#include "CelestMagicProjectile.h"
+#include "CelestProjectileCollision.h"
+#include "CelestCometStyle.h"
+#include "CelestCreature.h"
+#include "CelestCombatHit.h"
+#include "CelestPlayerState.h"
+#include "GameFramework/Controller.h"
+#include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "GameFramework/GameStateBase.h"
+#include "Engine/DamageEvents.h"
+#include "Materials/MaterialInterface.h"
+#include "Net/UnrealNetwork.h"
+#include "UObject/ConstructorHelpers.h"
+ACelestMagicProjectile::ACelestMagicProjectile()
+{
+    bReplicates=true; SetReplicateMovement(false); SetNetUpdateFrequency(60);
+    PrimaryActorTick.bCanEverTick=true;
+    Sphere=CreateDefaultSubobject<USphereComponent>(TEXT("ProjectileCollision")); SetRootComponent(Sphere);
+    Sphere->InitSphereRadius(8); Sphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    CelestProjectileCollision::Configure(Sphere);
+    Orb=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnergyOrb")); Orb->SetupAttachment(Sphere);
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Mesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    if(Mesh.Succeeded()) Orb->SetStaticMesh(Mesh.Object);
+    Orb->SetRelativeScale3D(FVector(CelestMagic::OrbScale)); Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Orb->SetCastShadow(false);Orb->SetAffectDistanceFieldLighting(false);
+    CometHalo=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CometHalo"));CometHalo->SetupAttachment(Orb);
+    if(Mesh.Succeeded())CometHalo->SetStaticMesh(Mesh.Object);
+    CometHalo->SetRelativeScale3D(FVector(CelestMagic::CometHaloDiameterCm/CelestMagic::OrbDiameterCm));
+    CometHalo->SetCollisionEnabled(ECollisionEnabled::NoCollision);CometHalo->SetCastShadow(false);CometHalo->SetAffectDistanceFieldLighting(false);
+    CometTail=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CometTail"));CometTail->SetupAttachment(Sphere);
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
+    if(Cone.Succeeded())CometTail->SetStaticMesh(Cone.Object);
+    CometTail->SetRelativeScale3D(FVector(.035,.035,CelestMagic::CometTailLengthCm/100.));
+    CometTail->SetRelativeLocation(FVector(-CelestMagic::CometTailOffsetCm,0,0));
+    CometTail->SetRelativeRotation(FRotationMatrix::MakeFromZ(-FVector::ForwardVector).Rotator());
+    CometTail->SetCollisionEnabled(ECollisionEnabled::NoCollision);CometTail->SetCastShadow(false);CometTail->SetAffectDistanceFieldLighting(false);
+    for(int32 I=0;I<3;++I)
+    {
+        auto* Spark=CreateDefaultSubobject<UStaticMeshComponent>(*FString::Printf(TEXT("CometSpark%d"),I));Spark->SetupAttachment(Sphere);
+        if(Mesh.Succeeded())Spark->SetStaticMesh(Mesh.Object);
+        Spark->SetRelativeScale3D(FVector(.005));Spark->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Spark->SetCastShadow(false);Spark->SetAffectDistanceFieldLighting(false);CometSparks.Add(Spark);
+    }
+    InitialLifeSpan=4;
+}
+void ACelestMagicProjectile::BeginPlay()
+{
+    Super::BeginPlay();
+    if(GetNetMode()!=NM_DedicatedServer)
+    {
+    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_AutoAttackCometCore.M_AutoAttackCometCore")))Orb->SetMaterial(0,Material);
+    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_AutoAttackCometGlow.M_AutoAttackCometGlow"))) { CometHalo->SetMaterial(0,Material);for(const auto& Spark:CometSparks)Spark->SetMaterial(0,Material); }
+    if(auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Combat/Materials/M_AutoAttackCometTail.M_AutoAttackCometTail")))CometTail->SetMaterial(0,Material);
+        ApplyCometPalette();
+    }
+    PreviousVisualLocation=GetActorLocation();VisualDirection=GetActorForwardVector();
+    if(GetInstigator()) Sphere->IgnoreActorWhenMoving(GetInstigator(),true);
+}
+void ACelestMagicProjectile::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{ Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestMagicProjectile,Flight); }
+void ACelestMagicProjectile::ApplyLaunch()
+{
+    Path.Build(Flight.Origin,Flight.End,Flight.SurfaceNormal,Flight.Variant);SimulatedAge=0;Travelled=0;DepartureProgress=0;
+    LastHomingDirection=(Flight.End-Flight.Origin).GetSafeNormal();ApplyCometPalette();
+}
+void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 Variant,FVector SurfaceNormal)
+{
+    if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<0 || Damage>1e12 || AimPoint.ContainsNaN() || SurfaceNormal.ContainsNaN()) return;
+    CombatSource.Capture(GetInstigator());
+    DamageSnapshot=Damage; LaunchOrigin=GetActorLocation(); LaunchTime=GetWorld()->GetTimeSeconds();
+    if(const auto* Controller=GetInstigatorController())if(const auto* State=Controller->GetPlayerState<ACelestPlayerState>())AttackerLevelSnapshot=State->Progress.Level;
+    Flight.Origin=LaunchOrigin; Flight.End=AimPoint; Flight.SurfaceNormal=SurfaceNormal;
+    Flight.HomingTarget=nullptr;Flight.MaximumTravel=0;
+    SetReplicateMovement(false);
+    Flight.ServerTime=LaunchTime; Flight.Variant=Variant%3; Flight.bActive=true;
+    ApplyLaunch(); SetLifeSpan(Path.Length/FlightSpeed()+.25); ForceNetUpdate();
+    UE_LOG(LogTemp,Display,TEXT("[CelestMagic] launch variant=%d origin=%s aim=%s speed=%.2fcm/s pathLength=%.2fcm flight=%.4fs damage=%.4f"),Flight.Variant,*LaunchOrigin.ToString(),*AimPoint.ToString(),FlightSpeed(),Path.Length,Path.Length/FlightSpeed(),DamageSnapshot);
+}
+void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target,double Damage,double AttackRange,uint8 Variant,FVector SurfaceNormal,uint8 VisualStyle)
+{
+    if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(AttackRange)||AttackRange<=0||AttackRange>1000000
+        ||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12||AimPoint.ContainsNaN()||SurfaceNormal.ContainsNaN())return;
+    Launch(AimPoint,Damage,Variant,SurfaceNormal);
+    Flight.VisualStyle=FMath::Min<uint8>(VisualStyle,3);ApplyCometPalette();
+    Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
+    SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
+    UE_LOG(LogTemp,Display,TEXT("[CelestMagic] homing target=%s normalRange=%.2fcm maxTravel=%.2fcm"),*GetNameSafe(Target),AttackRange,Flight.MaximumTravel);
+}
+bool ACelestMagicProjectile::MoveFlight(const FVector& Destination)
+{
+    const FVector Previous=GetActorLocation();FHitResult Hit;
+    Sphere->MoveComponent(Destination-Previous,GetActorQuat(),true,&Hit);
+    Travelled+=FVector::Distance(Previous,GetActorLocation());
+    if(Hit.bBlockingHit){Impact(Hit);return false;}return true;
+}
+void ACelestMagicProjectile::AdvanceHoming(double EndAge)
+{
+    if(!HasAuthority()||!Flight.bActive||Flight.MaximumTravel<=0||bImpacted||IsActorBeingDestroyed())return;
+    EndAge=FMath::Clamp(EndAge,0.,Flight.MaximumTravel/FlightSpeed());
+    // Preserve the authored curved departure. After its final approach begins,
+    // pursue the current actor position; the target may be a creature or a pawn.
+    const double DepartureLength=Path.Distances.Num()>1?Path.Distances[Path.Distances.Num()-2]:0.;
+    while(SimulatedAge<EndAge&&Travelled<Flight.MaximumTravel)
+    {
+        const double NextAge=FMath::Min(EndAge,SimulatedAge+1./120.);
+        double Step=FMath::Min((NextAge-SimulatedAge)*FlightSpeed(),Flight.MaximumTravel-Travelled);SimulatedAge=NextAge;
+        if(DepartureProgress<DepartureLength)
+        {
+            const double DepartureStep=FMath::Min(Step,DepartureLength-DepartureProgress);
+            DepartureProgress+=DepartureStep;Step-=DepartureStep;
+            if(!MoveFlight(Path.AtDistance(DepartureProgress)))return;
+        }
+        if(Step>UE_DOUBLE_SMALL_NUMBER)
+        {
+            if(IsValid(Flight.HomingTarget)&&!Flight.HomingTarget->IsActorBeingDestroyed())
+            {
+                const FVector Direction=(Flight.HomingTarget->GetActorLocation()-GetActorLocation()).GetSafeNormal();
+                if(!Direction.IsNearlyZero())LastHomingDirection=Direction;
+            }
+            const double Distance=FMath::Min(Step,FMath::Max(0.,Flight.MaximumTravel-Travelled));
+            if(!MoveFlight(GetActorLocation()+LastHomingDirection*Distance))return;
+        }
+    }
+    if(Travelled>=Flight.MaximumTravel-1e-6||SimulatedAge>=Flight.MaximumTravel/FlightSpeed())
+    {
+        UE_LOG(LogTemp,Display,TEXT("[CelestMagic] range_expired position=%s traveled=%.2fcm maxTravel=%.2fcm"),*GetActorLocation().ToString(),Travelled,Flight.MaximumTravel);
+        Destroy();
+    }
+}
+void ACelestMagicProjectile::Tick(float Seconds)
+{
+    Super::Tick(Seconds);
+    if(GetNetMode()!=NM_DedicatedServer)UpdateCometVisual();
+    if(!Flight.bActive || bImpacted) return;
+    if(Flight.MaximumTravel>0)
+    {
+        // Homing position is authoritative and replicated; clients do not chase
+        // their own potentially delayed copy of the moving target.
+        if(HasAuthority())AdvanceHoming(GetWorld()->GetTimeSeconds()-Flight.ServerTime);
+        return;
+    }
+    double Now=GetWorld()->GetTimeSeconds();
+    if(!HasAuthority()) if(auto* State=GetWorld()->GetGameState()) Now=State->GetServerWorldTimeSeconds();
+    const double EndAge=FMath::Clamp(Now-Flight.ServerTime,0.,Path.Length/FlightSpeed());
+    if(!HasAuthority())
+    {
+        SetActorLocation(Path.AtDistance(EndAge*FlightSpeed()),false);
+        return;
+    }
+    // Sweep small sections of the actual curve, including after a slow frame.
+    while(SimulatedAge<EndAge && !bImpacted)
+    {
+        SimulatedAge=FMath::Min(EndAge,SimulatedAge+1./120.);
+        const FVector Next=Path.AtDistance(SimulatedAge*FlightSpeed());
+        if(!MoveFlight(Next))return;
+    }
+    if(SimulatedAge>=Path.Length/FlightSpeed())
+    {
+        UE_LOG(LogTemp,Display,TEXT("[CelestMagic] no_hit endpoint=%s traveled=%.2fcm elapsed=%.4fs"),*GetActorLocation().ToString(),Path.Length,Now-LaunchTime);
+        Destroy();
+    }
+}
+void ACelestMagicProjectile::ApplyCometPalette()
+{
+    if(GetNetMode()==NM_DedicatedServer)return;
+    CelestMagic::ApplyCometStyle(Orb,Flight.VisualStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,Flight.VisualStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,Flight.VisualStyle,TEXT("Tail"));
+    for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,Flight.VisualStyle,TEXT("Glow"));
+}
+void ACelestMagicProjectile::UpdateCometVisual()
+{
+    const FVector Current=GetActorLocation(),Movement=Current-PreviousVisualLocation;
+    if(Movement.SizeSquared()>.0001)VisualDirection=Movement.GetSafeNormal();
+    PreviousVisualLocation=Current;
+    // Orient only the cosmetic tail. Never resize registered Lumen primitives.
+    CometTail->SetWorldLocation(Current-VisualDirection*(CelestMagic::CometTailOffsetCm*VisualScale));
+    CometTail->SetWorldRotation(FRotationMatrix::MakeFromZ(-VisualDirection).Rotator());
+    FVector Side=FVector::CrossProduct(VisualDirection,FVector::UpVector).GetSafeNormal();
+    if(Side.IsNearlyZero())Side=FVector::RightVector;
+    const FVector Up=FVector::CrossProduct(Side,VisualDirection).GetSafeNormal();
+    for(int32 I=0;I<CometSparks.Num();++I)
+    {
+        const double Phase=FMath::Frac(GetWorld()->GetTimeSeconds()*2.2+I/3.);
+        const double Angle=Phase*5.+I*2.094;
+        const double Radius=(1.1+.8*Phase)*VisualScale;
+        CometSparks[I]->SetWorldLocation(Current-VisualDirection*((2.+2.7*Phase)*VisualScale)+(Side*FMath::Cos(Angle)+Up*FMath::Sin(Angle))*Radius);
+    }
+}
+void ACelestMagicProjectile::Impact(const FHitResult& Hit)
+{
+    if(!HasAuthority() || bImpacted) return; bImpacted=true;
+    const double Elapsed=GetWorld()->GetTimeSeconds()-LaunchTime;
+    const double Distance=FVector::Distance(LaunchOrigin,Hit.Location);
+    double Applied=0;
+    if(auto* Target=Cast<ACelestCreature>(Hit.GetActor()))
+    {
+        auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;Event.HitEffects=HitEffects;
+        Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;
+        CombatSource.Apply(Event);
+        Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,CombatSource.ActiveController(),this);
+    }
+    UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
+    Destroy();
+}
+
+ACelestSkillProjectile::ACelestSkillProjectile() { ConfigureLargeSkillVisual(); }
+void ACelestMagicProjectile::ConfigureLargeSkillVisual()
+{
+    VisualScale=2.;
+    Orb->SetRelativeScale3D(FVector(CelestMagic::OrbScale*VisualScale));
+    CometTail->SetRelativeScale3D(CometTail->GetRelativeScale3D()*VisualScale);
+    CometTail->SetRelativeLocation(CometTail->GetRelativeLocation()*VisualScale);
+    for(const auto& Spark:CometSparks)Spark->SetRelativeScale3D(Spark->GetRelativeScale3D()*VisualScale);
+}

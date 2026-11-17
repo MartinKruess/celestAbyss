@@ -10,9 +10,9 @@ const refreshSpeed=process.argv.includes('--refresh-speed');
 const refreshCasters=process.argv.includes('--refresh-casters')||refreshSpeed;
 const refreshKeys=refreshSpeed?['herbalist','healer','luminet','ritualist','hunter','summoner']:['healer','druid','luminet','ritualist'];
 const previousReport=await read('data/balancing/all-class-ten-minute-party-buff-final.json');
-if(refreshCasters){const backup='data/balancing/history/before-party-buff-caster-refresh-'+Date.now();await fs.mkdir(backup,{recursive:true});for(const [name,path]of [['report.json','data/balancing/all-class-ten-minute-party-buff-final.json'],['report.md','docs/balancing/all-class-ten-minute-party-buff-final.md']])await fs.copyFile(path,backup+'/'+name);}
+if(refreshCasters){const backup='data/balancing/history/before-party-buff-caster-refresh-'+Date.now();await fs.mkdir(backup,{recursive:true});for(const [name,path]of [['report.json','data/balancing/all-class-ten-minute-party-buff-final.json']])await fs.copyFile(path,backup+'/'+name);}
 const [reference,comparison,skills,model,rotations]=await Promise.all([
- 'data/balancing/all-class-ten-minute-full-buff-attack-modes.json','data/balancing/class-comparison-level60.json','data/skills.json','data/balancing/attribute-model.json','data/balancing/all-class-damage-rotations.json',
+ 'data/balancing/party-buff-search-inputs.json','data/balancing/class-comparison-level60.json','data/skills.json','data/balancing/attribute-model.json','data/balancing/all-class-damage-rotations.json',
 ].map(read));
 const get=n=>skills.find(s=>s.nr===n),damage=r=>r.autoDamage+r.skillDamage;
 const groups=reference.providers.map(p=>p.nr);
@@ -135,5 +135,6 @@ for(const c of classes){md+=`\n## ${c.name}\n`;
   md+='\nErste 30 protokollierte Aktionen; vollständige Reihenfolge in der JSON-Datei. Im Auto-only-Modus protokolliert die Reihenfolge Buffs und Beschwörungen; Auto-Attack-Zeitpunkte stehen im Auto-Attack-Ledger.\n\n| Zeit (s) | Aktion | Mana danach |\n| ---: | --- | ---: |\n';for(const a of r.actionTimeline.slice(0,30))md+=`| ${a.time.toFixed(2)} | ${a.name} | ${f(a.manaAfter)} |\n`;
  }
 }
-await fs.writeFile('docs/balancing/all-class-ten-minute-party-buff-final.md',md);
+// Optional view only; current comparisons live together in all-class-timed-damage.md.
+if(process.argv.includes('--markdown'))process.stdout.write(md);
 console.log('Saved final ten-minute party-buff comparison.');

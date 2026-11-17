@@ -14,7 +14,7 @@ test('class drafts preserve source structure without invented stats or skill map
   for (const record of classes.records) {
     const rules = record.statConversions.defaults;
     assert.equal(rules.overrideRule.mode, 'replaceAttributeConversion');
-    for (const [attribute,target,amount] of [['vitality','healthRegen',4],['wisdom','manaRegen',0.9],['luck','critChanceRating',1.6]]) {
+    for (const [attribute,target,amount] of [['vitality','healthRegen',0.9],['wisdom','manaRegen',0.9],['luck','critChanceRating',1.6]]) {
       assert.equal(rules.conversions.find(c=>c.attribute===attribute && c.target===target)?.amountPerPoint,amount);
     }
     assert.ok(!rules.conversions.some(c=>['faith','victim'].includes(c.attribute) && c.target==='magicalAttack'));
@@ -36,7 +36,7 @@ test('class drafts preserve source structure without invented stats or skill map
     assert.equal(rules.criticalHitRules.example.normalDamage * (1 + rules.criticalHitRules.baseDamageBonus),rules.criticalHitRules.example.criticalDamage);
     assert.equal(rules.operativeDisplayNames.critChanceRating,'Kritische Treffer');
     assert.equal(rules.operativeDisplayNames.criticalDamageBonus,'Kritischer Schaden');
-    assert.deepEqual(rules.offensiveAttributeEligibility.confirmedMatchingAttributes,{hunter:['dexterity'],summoner:['dexterity'],villian:['strength'],ritualist:['intelligence'],luminet:['intelligence']});
+    assert.equal(Object.keys(rules.offensiveAttributeEligibility.confirmedMatchingAttributes).length,13);for(const [key,attributes]of Object.entries(rules.offensiveAttributeEligibility.confirmedMatchingAttributes))assert.deepEqual(attributes,[['hunter','summoner'].includes(key)?'dexterity':'strength','intelligence']);
     assert.ok(!rules.conversions.some(c=>['ambush','faith','victim'].includes(c.attribute)&&['physicalAttack','magicalAttack'].includes(c.target)));
     assert.equal(rules.specialAttributeProgression.directAttackConversion,false);
     assert.deepEqual(rules.strengthAttackClassModifiers.classMultipliers,{butcher:1.1,gladiator:1.05,shaman:1.05});

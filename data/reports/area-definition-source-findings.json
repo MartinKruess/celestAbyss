@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-01",
+  "filesScanned": 1609,
+  "scope": [
+    "data/**/*.json",
+    "data/**/*.md",
+    "data/**/*.txt",
+    "docs/**/*.json",
+    "docs/**/*.md",
+    "docs/**/*.txt"
+  ],
+  "rawEvidence": "tmp/area-deep-source-search.json",
+  "findings": {
+    "etherRain": "Existing per-tick enemy count follows own group members currently inside; independent damage per recipient, healing 75 + 10% one target damage + 1% up to four additional targets. New diameter 6m target-centered.",
+    "auroraWaves": "6m long x 4m wide; left/center/right widths 30/40/30. Size is defined. Placement and hit count remain explicitly pending in source.",
+    "vacuumImpulse": "No numeric zone boundaries found. Historical R10 and later R2 superseded by user R4 pull/R5 explosion. 110/100/90 confirmed; 30/40/30 documented for Aurora, not Vacuum.",
+    "soulPlague": "Forward rectangle, up to six distinct enemies once; no numeric length/width found.",
+    "infernalCyclone": "No numeric hit-area dimensions found; new target tracking at 90% normal movement saved."
+  }
+}

@@ -13,6 +13,8 @@ Die Entwicklungsdatenbank enthält pro `classTemplates`-Dokument eine `statFound
 
 Die bestehenden `statConversions` bleiben die Quelle für bestätigte Umrechnungsfaktoren und Klassenmodifikatoren. Regenerationsgrundwerte bleiben in `regeneration`, die kritische Grundschadenszugabe in den vorhandenen Regeln. Es wird keine neue Regenerations-Tickfrequenz erfunden.
 
+Faith und Victim sind als zusätzliche Angriffsattribute abgelöst und werden nicht wieder eingeführt. Luminet und Ritualist verwenden Intelligenz mit dem bestätigten Faktor 1,8; Seelenspeicher und der explizite Angriffsbonus von Zahl der Opfer sind davon getrennte Mechaniken. Alte Faith-/Victim-Zahlenexperimente und ihre abgeschlossenen Migrationssicherungen wurden am 29. Oktober 2026 entfernt. Ambush/Hinterhalt steht noch in aktuellen Skilldefinitionen und Buffwerten; diese Werte wurden bei der Dateibereinigung nicht geändert. Die frühere angenommene Ambush-Freischaltung in R6-Vergleichen ist keine aktive Attributumrechnung des Dedicated-Profils.
+
 `baseStats` bleibt als historische nackte Level-1-Referenz für die vorhandenen Balancing-Skripte erhalten; der neue Runtime-Ladepfad verwendet dieses Feld nicht. Vorberechnete Ausrüstungs-/Passivvergleiche sind Analyseergebnisse und keine Charaktergrundwerte. Die Bestandsaufnahme hat keine im Charakter gespeicherten Gesamtattribute gefunden; die Migration zieht deshalb keine vermuteten Rüstungsanteile ab.
 
 Charaktere speichern weiterhin Klasse, Level, Fortschritt und aktuelle HP/Mana. Abgeleitete Maximalwerte werden nicht als zweite Wahrheit zurückgespeichert. Inventar und Skilldefinitionen verbleiben in ihren eigenen Systemen. Ausrüstungszuordnung und individuell gelernte Passive sind noch nicht an die Bonusquellen angeschlossen.

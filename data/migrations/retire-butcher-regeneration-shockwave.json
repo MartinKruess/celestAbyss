@@ -1,0 +1,11 @@
+{
+  "id": "retire-butcher-regeneration-shockwave",
+  "collection": "skills",
+  "filter": {
+    "nr": 98
+  },
+  "set": {
+    "charClass": []
+  },
+  "expectedHash": "606f8287f22b9385823fdf2713455c44db727a1993ed7e1dc48ea873ebe04832"
+}

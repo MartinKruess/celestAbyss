@@ -1,0 +1,155 @@
+CelestAbyss: Abschluss-Audit nach Kampfrefactoring, 06.11.2026
+
+Aktueller Status: Alle vier Befunde sind behoben und nachgeprueft.
+Die urspruenglichen Befunde bleiben unten als Verlauf erhalten; Abschlussnachweise
+stehen im letzten Abschnitt. Die Gruppenphase bleibt separat.
+
+Historisches Ergebnis vor der Korrektur
+Noch keine uneingeschraenkte Abschlussfreigabe: zwei konkrete P2-Verhaltensfehler,
+zwei P3-Struktur-/Vertragsprobleme. Kein P0/P1 in den untersuchten Pfaden gefunden.
+Das ist eine gezielte Codepruefung des Umbaus, keine vollstaendige Sicherheits-
+oder Mehrspielerfreigabe. Kein Laufzeitcode geaendert oder neu installiert.
+
+Umfang und Methode
+Geprueft: gemeinsamer Schadensaufbau, Cast-/Familienzustand und Cleanup,
+Cooldownschreibpfad, DoT-Verarbeitung samt Rueckrufen, Flachenkandidaten und
+Sichtfilter, typisierte Flaechenplaene, Client-Eingabe/Annaeherung gegen die
+serverseitige Kostenberechnung sowie die beim Umbau beruehrten Replikations-
+und RPC-Grenzen. Backend-Katalogdaten wurden fuer die Manareproduktion gelesen.
+Die vorangegangenen 38 nativen Gruppen und normalen/gestoerten Beitritte sind
+vorhandene Nachweise; sie wurden in diesem Audit nicht pauschal wiederholt.
+Eine isolierte native Diagnose wurde neu gebaut/ausgefuehrt; anschliessend
+wurde ihr Quelltext aus dem Testmodul entfernt und der Host regulaer neu gebaut.
+Das installierte Spielprojekt bleibt beim zuvor geprueften Stand.
+
+P2-1: Faellige DoT-Ticks koennen bei Listenmutation verloren gehen
+Ort: Private/CelestDebuffs.cpp:175-190; Private/CelestCreatureDebuffs.cpp:71-79;
+     Private/CelestCreature.cpp:42-46; Private/CelestDamageReplay.cpp:42.
+ProcessPeriodic iteriert per Index und erlaubt einen Schaden-Callback. Dieser
+kann ueber TakeDamage -> ProcessReplayMarks einen frueheren Replay-Debuff aus
+DERSELBEN Liste entfernen. Dann verschiebt sich der laufende DoT nach vorne;
+der bisherige Index ist nicht mehr seine Identitaet. Faellige Nachhol-Ticks
+werden uebersprungen und bei anschliessendem Ablauf des DoT endgueltig entfernt.
+Native Minimalreproduktion am echten ProcessPeriodic: Liste [Replay, DoT],
+DoT faellig bei 10, 11, 12; Now=12. Callback entfernt den Replay-Eintrag wie
+der reale Replay-Pfad. Erwartet 3 Ticks; beobachtet 1, NextTick bleibt 11.
+Die Diagnose prueft den gemeinsamen Helper; kein interaktiver Kampf reproduziert.
+Evidenz: tmp/closure-audit-probe.cpp und tmp/closure-audit-probe.log.
+Empfehlung: stabile Effektidentitaet oder vorbereitete faellige Ereignisse mit
+Lebenszykluspruefung; nach Callback niemals blind beim alten Index fortfahren.
+Nicht einfach alle Effekte vorab blind anwenden: Tod und entfernte Effekte
+muessen weitere Ticks weiterhin verhindern. Regression mit Replay plus DoT
+und lethalem Callback ergaenzen. Bereits vor der Extraktion aehnlicher Ablauf;
+kein Nachweis, dass dieser Fehler erst durch den Umbau entstanden ist.
+
+P2-2: Client verlangt Grundmana statt effektiver Manakosten
+Ort: Private/CelestPlayerController.cpp:142 und Private/CelestTargeting.cpp:84;
+     korrekter Dedicated-Pfad Private/CelestProjectileSkills.cpp:89;
+     gemeinsamer Helfer Private/CelestSkillModifiers.cpp:64.
+Toolbar-Eingabe und fortlaufende Annaeherung vergleichen Mana mit Rank.Mana.
+Dedicated und Tooltip beruecksichtigen dagegen den passiven Manamultiplikator.
+Mit aktivem Rabatt kann der Client einen bezahlbaren Skill blockieren oder die
+Annaeherung abbrechen, bevor der Dedicated ueberhaupt einen Auftrag erhaelt.
+Beispiel mit echten Katalogwerten: Verbrennen #202 maximaler Rang kostet 159;
+Weisheit des Salamanders #254 maximaler Rang reduziert um 3 Prozent auf 154,23.
+Bei 155 Mana sagt der Client nein, die effektive Kostenpruefung ja.
+Evidenz: tmp/closure-audit-mana.json. Statisch belegter Kontrollfluss plus
+Katalogberechnung; kein zusaetzlicher interaktiver Toolbar-Reproduktionstest.
+Empfehlung: beide Clientpfade verwenden EffectiveSkillMana; gemeinsame
+Eingabevorpruefung fuer Toolbar und Annaeherung. Dedicated bleibt verbindlich.
+
+P3-1: Eingelesene Flaechenparameter sind teilweise wirkungslos
+Ort: Private/CelestBatchArea.cpp:102-103, 650-653;
+     services/areaExecution.js (Splitterplan und pullSpeeds/pullZones).
+Splinters.Max/Fraction werden uebertragen, validiert und eingelesen, aber die
+Ausfuehrung verwendet weiterhin 4 und 0.1. Pull-Zonen/-Geschwindigkeiten werden
+im Backend als Arrays erzeugt, waehrend C++ dieselben Zahlen fest einbaut.
+Aktuelle Katalogwerte stimmen ueberein: kein nachgewiesener aktueller
+Schadensunterschied. Eine spaetere Definitionsaenderung wuerde jedoch ignoriert.
+Empfehlung: Werte wirklich aus dem Plan verwenden oder bewusst unveraenderliche
+Mechanikkonstanten nur an einer Stelle definieren und redundante Felder entfernen.
+Geometrische Suchgrenzen dabei aus der erlaubten Plangeometrie ableiten.
+
+P3-2: Ungenutzter Buff-Ranksnapshot im neuen Castkontext
+Ort: Public/CelestCharacter.h:16;
+     Private/CelestMovementBuff.cpp:119,133; Private/CelestCharacter.cpp:386.
+CastAction.BuffRank wird gespeichert und geloescht, aber nirgendwo gelesen.
+CompleteMovementBuffCast liest den Rang erneut aus dem Katalog. Der Kontext
+suggeriert damit eine Snapshot-Semantik, die dieser Pfad gar nicht verwendet,
+und kopiert unnoetig einen umfangreichen Rang. Aktuell kein belegter Spielfehler.
+Empfehlung: Snapshot entfernen, wenn der Freigabezeitpunkt bewusst aktuell
+berechnet wird; andernfalls seine Nutzung und das Verhalten bei Rang-/Stat-
+Aenderungen explizit festlegen. Nicht blind auf den Snapshot umstellen.
+
+Kein neuer Umbauauftrag aus blossen Zeilenzahlen
+Der gemeinsame Schadensaufbau ist sinnvoll wiederverwendbar. Einziger Runtime-
+SkillCooldowns.Add-Aufruf bleibt der zentrale Helper. Die abgegrenzten
+Familienzustaende sind klarer als lose Felder. Eine weitere generische
+Skillmaschine oder pauschale Komponentenzerlegung ist aus dieser Stichprobe
+nicht begruendet. Kleine JSON-/Spec-Zuordnungen bleiben teilweise doppelt;
+ohne abweichendes Verhalten kein zusaetzlicher dringender Befund.
+
+Bewusst offen / Nachweisgrenzen
+Gruppen, Fremdheilung/-buffs, Beobachtereffekte und Sonderressourcen bleiben
+zurueckgestellt. Die globale Tarnungs-Bedrohungsbereinigung ist beabsichtigt.
+Die vorigen Paketverlusttests pruefen Beitritt und replizierten Zustand,
+nicht gleichzeitigen Gruppenkampf, RPC-Darstellung in allen Kampfszenarien oder
+Serverkapazitaet. Keine Aussage, dass die gesamte Codebase fehlerfrei sei.
+
+Empfohlene Reihenfolge
+1. P2-1 und P2-2 beheben und gezielt absichern.
+2. P3-1 bereinigen, bevor Balancing-/Planaenderungen darauf aufbauen.
+3. P3-2 als kleine Zustandsbereinigung mitnehmen.
+4. Danach gezielte Nachpruefung dieser Befunde, keine weitere pauschale
+   Neustrukturierung ohne konkreten Anlass.
+
+Korrektur und Abschlussnachweise, 06.11.2026
+P2-1 BEHOBEN: ProcessPeriodic arbeitet mit stabilen, nicht replizierten
+Laufzeitkennungen und loest den aktuellen Eintrag nach jedem Callback neu auf.
+Die Kandidatenliste wird vor der Verarbeitung festgelegt; entfernte/ersetzte
+Anwendungen werden nicht fortgesetzt. Abbruch bei Tod bleibt erhalten.
+Regressionen: alle drei faelligen Ticks trotz entfernter Replay-Markierung;
+Entfernen des aktuellen Effekts; lethal endender Callback; Ersatz mit gleichem
+Schluessel; Umsortierung zweier gleichzeitig faelliger DoTs ohne Verlust/Dopplung.
+
+P2-2 BEHOBEN: CanAffordSkillMana nutzt EffectiveSkillMana. Toolbar und laufende
+Annaeherung verwenden diesen gemeinsamen Vorcheck. Der Dedicated entscheidet
+und zahlt weiter verbindlich beim Release. Native Integration prueft Eingabe,
+Annaeherung und Ausfuehrung mit 159 Grundmana, 3 Prozent Rabatt und 155 Mana:
+Abbuchung 154,23, Rest 0,77. Zusaetzlich wird die Clientrolle ohne replizierte
+Ausfuehrungsmodifikatoren geprueft: die aufbereiteten Anzeigewerte reichen aus.
+
+P3-1 BEHOBEN: Splitter-Maximum und Schadensanteil kommen aus dem Plan;
+Suchradius und Sicht-Ignorierbereich beruecksichtigen seine Geometrie.
+Pull-Zonen und Geschwindigkeiten werden validiert, eingelesen und verwendet.
+Nicht ganzzahlige Ziellimits, unpassende Arraylaengen, unsortierte/unvollstaendige
+Zonen und ungueltige Werte werden abgewiesen. Regression veraendert Splitter
+auf ein Ziel, 40 Prozent und 1.200 cm Tiefe; die Wirkung folgt diesen Werten.
+Weitere Regression prueft geaenderte Pull-Zonen/-Geschwindigkeiten und ungueltige
+Plaene. Bestehende Katalogwerte und aktuelle Balance bleiben unveraendert.
+
+P3-2 BEHOBEN: CastAction.BuffRank samt Schreib-/Resetstellen entfernt.
+Buffs lesen ihren Rang weiterhin beim Release aus dem Katalog; keine Aenderung
+von Snapshot-Semantik, Kosten oder Buffwirkung eingefuehrt.
+
+Validierung und Installation
+- Unreal-Build erfolgreich; alle 40 nativen Regressiongruppen bestanden,
+  einschliesslich Celest.Combat.AuditFixes und Celest.Targeting.Approach.
+- Vollstaendige 13-Klassen-Katalog- und Replikationspruefungen bestehen weiterhin.
+- Sechs normale Dedicated-Beitritte mit Pawn, bereiten Werten, vollstaendigem
+  sichtbarem Skillkatalog und HUD bestanden: Herby, Lumi, Heili, Schurki, Tanky,
+  Schatti. Kein neuer Paketverlust-/Gruppenkampftest in dieser Korrekturrunde.
+- 16 Dateien mit Hashpruefung ins Spielprojekt uebernommen. Backup:
+  E:/CelestAbyss_UE/CelestAbyss/Saved/CombatReuseBackup/20261106-154020-126.
+- Nachweise: tmp/audit-remediation-build.log, tmp/audit-remediation-tests.log,
+  tmp/combat-reuse-native.log, tmp/audit-remediation-live.log,
+  tmp/all-classes-live-entries.json, tmp/audit-remediation-installed.json.
+- Keine der vier festgestellten Auffaelligkeiten bleibt offen. Diese Aussage
+  bezieht sich auf die dokumentierten Befunde und ersetzt keine Freigabe der
+  noch nicht implementierten Gruppen-/Sonderressourcensysteme.
+
+Persoenlicher Spieltest am 06.11.2026
+- Nach erneutem Build und Start bis zur Charakterauswahl hat der Nutzer
+  Schatti ausprobiert. Die dabei getesteten Skills scheinen zu funktionieren.
+- In diesem persoenlichen Durchlauf wurde nur dieser eine Charakter getestet;
+  daraus folgt keine vollstaendige Abnahme aller sechs Charaktere/Klassen.

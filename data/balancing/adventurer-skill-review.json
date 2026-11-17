@@ -36,12 +36,16 @@
       "charClass": [
         "Witcher",
         "Herbalist",
-        "Knife",
+        "Knight",
         "Templar",
         "Archer",
         "Hunter",
         "Gladiator",
-        "Berserker"
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
@@ -286,7 +290,7 @@
       "classificationVersion": 1,
       "effectKind": "movement",
       "target": "self",
-      "type": "buff",
+      "type": "movement",
       "learningRequirements": {
         "minimumCharacterLevel": 8,
         "status": "defined",
@@ -527,7 +531,7 @@
       "classificationVersion": 1,
       "effectKind": "movement",
       "target": "self",
-      "type": "buff",
+      "type": "movement",
       "learningRequirements": {
         "minimumCharacterLevel": 8,
         "status": "defined",
@@ -696,7 +700,7 @@
       "classificationVersion": 1,
       "effectKind": "movement",
       "target": "self",
-      "type": "buff",
+      "type": "movement",
       "learningRequirements": {
         "minimumCharacterLevel": 8,
         "status": "defined",
@@ -866,7 +870,7 @@
       "skillName_eng": "Expansion of the Body",
       "category": "passive",
       "charClass": [
-        "Knife",
+        "Knight",
         "Templar",
         "Gladiator",
         "Berserker",
@@ -1194,7 +1198,7 @@
       "category": "active",
       "cd": 60,
       "charClass": [
-        "Knife",
+        "Knight",
         "Templar",
         "Gladiator",
         "Berserker",
@@ -1478,7 +1482,7 @@
       "category": "passive",
       "cd": 30,
       "charClass": [
-        "Knife",
+        "Knight",
         "Templar",
         "Gladiator",
         "Berserker",
@@ -1768,7 +1772,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -1791,8 +1795,8 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert eine zur Kreaturenvariante passende Zähmungskarte. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Kartenzuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
-      "description_eng": "Attempts to tame a creature. Requires a taming card matching the creature variant. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, card mappings, item consumption, target distance and interruption conditions remain to be defined.",
+      "description_de": "Versucht, eine Kreatur zu zähmen. Erfordert einen zur Kreatur passenden Bindungsstein; die genaue Steinzuordnung ist noch festzulegen. Die Grundchance wird von der jeweiligen Kreaturenvariante vorgegeben. Tamen multipliziert diese Chance auf Stufe 1 mit 1,0, auf Stufe 2 mit 1,1 und auf Stufe 3 mit 1,2; keine zusätzlichen Prozentpunkte und keine eigene feste Grunderfolgschance. Bei 1 Prozent Grundchance ergeben sich 1 / 1,1 / 1,2 Prozent Erfolgschance je Versuch. Die Formel steigt bei später autorisierten zusätzlichen effektiven Skillstufen um 0,1 je Stufe weiter. Die Definition hat weiterhin drei lernbare Stufen: normale Klassen maximal Stufe 1, Abenteurer maximal Stufe 3; eine zweite Spezialklasse ist noch nicht festgelegt. Mana 100 / 125 / 150, Castzeit 3 / 2,5 / 2 Sekunden und Cooldown 60 / 50 / 40 Sekunden. Kein Schaden und keine anschließende Effektdauer. Konkrete Kreaturen-Grundchancen, Bindungsstein-Zuordnungen, Itemverbrauch, Zieldistanz und Abbruchbedingungen sind noch festzulegen.",
+      "description_eng": "Attempts to tame a creature. Requires a binding stone suitable for the creature; the exact stone mapping remains to be defined. The base chance belongs to the specific creature variant. Tame multiplies this chance by 1.0 at level 1, 1.1 at level 2 and 1.2 at level 3; it adds no percentage points and supplies no fixed base success chance. A 1 percent base chance becomes 1 / 1.1 / 1.2 percent per attempt. The formula continues by 0.1 per additional effective level when separately authorized. The definition still has three learnable levels: ordinary classes are capped at level 1 and the Adventurer at level 3; a second specialist remains undefined. Mana is 100 / 125 / 150, cast time 3 / 2.5 / 2 seconds and cooldown 60 / 50 / 40 seconds. No damage or subsequent effect duration. Creature base chances, binding stone mappings, item consumption, target distance and interruption conditions remain to be defined.",
       "dmgType": "spell",
       "maxSkillLv": 3,
       "maxUpgradeLv": 10,
@@ -1941,7 +1945,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2102,7 +2106,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2134,7 +2138,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2157,7 +2161,7 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 4. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
+      "description_de": "Permanenter passiver Kreaturen-Skill. Die gelernte Skillstufe bestimmt die Anzahl gleichzeitig kontrollierbarer Kreaturen: eine auf Stufe 1, zwei auf Stufe 2. Alle anderen Klassen können maximal Stufe 1 lernen; nur der Abenteurer und seine Weiterentwicklung maximal Stufe 2 und damit zwei Kreaturen gleichzeitig kontrollieren. Freischaltung ab Charakterlevel 3. Die Charakterlevel-Voraussetzung für Skillstufe 2 ist noch offen.",
       "description_eng": "Permanent passive creature skill. The learned skill level determines the number of simultaneously controlled creatures: one at level 1, two at level 2. All other classes can learn up to level 1; only the Adventurer and its advancement can learn up to level 2 and control two creatures simultaneously. First unlock at character level 5; the character-level requirement for skill rank 2 remains pending.",
       "dmgType": "passive",
       "maxSkillLv": 2,
@@ -2183,7 +2187,7 @@
         ]
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2221,7 +2225,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2315,7 +2319,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2408,7 +2412,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2485,7 +2489,7 @@
         "extensionNeedsDefinition": []
       },
       "learningRequirements": {
-        "minimumCharacterLevel": 4,
+        "minimumCharacterLevel": 3,
         "status": "defined",
         "furtherSkillLevelsStatus": "pending"
       },
@@ -2517,7 +2521,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -2639,7 +2643,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3114,14 +3118,14 @@
       ],
       "currentSkillLv": 0,
       "currentUpgradeLv": 0,
-      "description_de": "Abenteurer-Variante: P-Angriff 20/30/40 statt 30/45/60; Stärke unverändert 3/4/5. Dauer 1200 Sekunden, Cooldown 60 Sekunden, feste Castzeit 0,1 Sekunden. Mana 50/63/76 vor Rabatten. Der Schamane behält seine bisherigen Werte.",
-      "description_eng": "Adventurer variant: physical attack 20/30/40 instead of 30/45/60; Strength remains 3/4/5. Duration 1200 seconds, cooldown 60 seconds, fixed 0.1-second cast. Mana 50/63/76 before discounts. Shaman keeps its existing values.",
+      "description_de": "Eigenbuff für Abenteurer und Schamane, Dauer 1200 Sekunden. Stärke 3 +1 je weiterer Stufe bis 5 und P-Angriff 30 +15 je weiterer Stufe bis 60 auf Stufe 3. Kein Intelligenzbonus. Cooldown 60 Sekunden. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 76 auf Stufe 3, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet. Abenteurer-Variante: P-Angriff 20/30/40 statt 30/45/60; Stärke unverändert 3/4/5. Dauer 1200 Sekunden, Cooldown 60 Sekunden, feste Castzeit 0,1 Sekunden. Mana 50/63/76 vor Rabatten. Der Schamane behält seine bisherigen Werte.",
+      "description_eng": "Self buff for Adventurer and Shaman lasting 1200 seconds. Strength starts at 3 and increases by 1 to 5; physical attack starts at 30 and increases by 15 to 60 at level 3. No Intelligence bonus. Cooldown 60 seconds. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 76 at level 3, before discounts. Ongoing Mana drain is calculated separately. Adventurer variant: physical attack 20/30/40 instead of 30/45/60; Strength remains 3/4/5. Duration 1200 seconds, cooldown 60 seconds, fixed 0.1-second cast. Mana 50/63/76 before discounts. Shaman keeps its existing values.",
       "dmgType": "selfbuff",
       "dur": 1200,
       "maxSkillLv": 3,
       "maxUpgradeLv": 10,
       "nr": 149,
-      "patk": 20,
+      "patk": 30,
       "skillName_de": "Macht der Wildnis",
       "skillpoints": 1,
       "str": 3,
@@ -3152,8 +3156,8 @@
         },
         "patk": {
           "type": "linear",
-          "base": 20,
-          "perLevel": 10
+          "base": 30,
+          "perLevel": 15
         }
       },
       "durationScaling": {
@@ -3200,8 +3204,8 @@
             ],
             "rule": {
               "kind": "linear",
-              "base": 20,
-              "perLevel": 10
+              "base": 30,
+              "perLevel": 15
             },
             "source": "storedFormula"
           },
@@ -3490,7 +3494,7 @@
         "Destroyer",
         "Gladiator",
         "Berserker",
-        "Knife",
+        "Knight",
         "Templar",
         "Herbalist",
         "Witcher",
@@ -3920,7 +3924,10 @@
       "learningRequirements": {
         "minimumCharacterLevel": 10,
         "status": "defined",
-        "furtherSkillLevelsStatus": "pending"
+        "furtherSkillLevelsStatus": "pending",
+        "classOverrides": {
+          "adventurer": 6
+        }
       },
       "skillPointCosts": {
         "firstLevel": 10,
@@ -4502,5 +4509,7 @@
       }
     }
   ],
-  "sourceStatus": "Current local database-exported catalog; no skill mutations"
+  "sourceStatus": "Current local database-exported catalog; no skill mutations",
+  "sourceCatalogHash": "54804af033b6c0b73670aa61df032912a1a41d8bf52ba9d502afe1cd49018d99",
+  "source": "Generated from current data/skills.json; notes retained."
 }

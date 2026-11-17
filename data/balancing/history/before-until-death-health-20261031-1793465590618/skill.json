@@ -1,0 +1,156 @@
+{
+  "_id": "6acc1c7e4826525c70d04c12",
+  "skillName_eng": "Until Death",
+  "category": "active",
+  "cd": 150,
+  "charClass": [
+    "Butcher",
+    "Destroyer"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Eigenbuff für 15 Sekunden. Erhöht das Angriffstempo auf allen Stufen um 15 Prozent. Tauscht auf Stufe 1 vorübergehend 1 Prozent der aktuellen Vitalität gegen dieselbe Anzahl zusätzlicher Stärkepunkte. Je weiterer Stufe steigt der getauschte Vita-Anteil um 1 Prozentpunkt, bis zu 10 Prozent auf Stufe 10. Berechnung einmalig bei Aktivierung vor dem eigenen Effekt; kein prozentualer Stärke-Bonus und kein wiederholtes Abziehen. Beispiel: 100 Vita und 200 Stärke werden auf Stufe 10 zu 90 Vita und 210 Stärke. Beide Änderungen enden nach 15 Sekunden. Der alte feste Bonus von 55 P-Angriff und die Zweikampf-/Boss-Bedingung entfallen. Aktivierung kostet 50 Mana auf Stufe 1, +13 je weiterer Stufe bis 167. Cooldown 150 Sekunden, je weiterer Stufe 1 Sekunde weniger bis 141. Castzeit fest 0,1 Sekunden. Vita-Abzug senkt entsprechend Max-Leben, P-Abwehr und HP-Regeneration; Umgang mit aktuellen HP beim Wechsel des Max-Lebens bleibt offen. Kein Wiederbelebungseffekt. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 167 auf Stufe 10, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
+  "description_eng": "Self buff for 15 seconds. Grants 15 percent attack speed at every level. Temporarily exchanges 1 percent of current vitality at level 1 for the same number of additional Strength points. Each additional level raises the exchanged vitality fraction by 1 percentage point, reaching 10 percent at level 10. Calculated once on activation before its own effect; not a percentage Strength bonus or repeated drain. Example: 100 vitality and 200 Strength become 90 vitality and 210 Strength at level 10. Both changes end after 15 seconds. Removes the old fixed 55 physical attack bonus and duel/boss condition. Activation costs 50 Mana plus 13 per additional level to 167. Cooldown 150 seconds minus 1 per additional level to 141. Fixed cast time 0.1 seconds. Reduced vitality lowers maximum HP, physical defense and HP regeneration; current-HP adjustment when maximum HP changes remains pending. No resurrection. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 167 at level 10, before discounts. Ongoing Mana drain is calculated separately.",
+  "dmgType": "selfbuff",
+  "dur": 15,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 175,
+  "skillName_de": "Bis in den Tot",
+  "skillpoints": 1,
+  "castTimeSeconds": 0.1,
+  "mana": 50,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 50,
+        "perLevel": 13
+      }
+    }
+  ],
+  "atkSpeed": 0.15,
+  "attributeExchangeSettings": {
+    "sourceStat": "vita",
+    "destinationStat": "str",
+    "sourceFractionScaling": {
+      "type": "linear",
+      "base": 0.01,
+      "perLevel": 0.01
+    },
+    "destinationPointsPerSourcePoint": 1,
+    "sampling": "onActivationBeforeOwnEffect",
+    "durationSeconds": 15,
+    "currentHealthAdjustmentStatus": "pending"
+  },
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 150,
+    "perLevel": -1
+  },
+  "effects": [
+    {
+      "key": "until-death-attack-speed",
+      "type": "statModifier",
+      "target": "self",
+      "stat": "atkSpeed",
+      "value": 0.15,
+      "unit": "fraction",
+      "durationSeconds": 15
+    }
+  ],
+  "statBonusUnits": {
+    "atkSpeed": "fraction"
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 50,
+            "perLevel": 13
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "attributeExchangeSettings",
+          "sourceFractionScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 0.01,
+          "perLevel": 0.01
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 150,
+            "perLevel": -1
+          }
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "castTimeStatus": "defined",
+  "timingModifiers": {
+    "castTimeIsFixed": true,
+    "affectedByAttackSpeed": false,
+    "affectedByCastSpeed": false
+  },
+  "manaPricing": {
+    "category": "selfbuff",
+    "basis": "skillLevel",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "classificationVersion": 1,
+  "target": "self",
+  "type": "selfBuff",
+  "learningRequirements": {
+    "minimumCharacterLevel": 25,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

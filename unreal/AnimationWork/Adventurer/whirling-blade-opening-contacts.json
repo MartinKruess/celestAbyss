@@ -1,0 +1,32 @@
+{
+  "asset": "/Game/Combat/Animations/Adventurer/Drafts/A_Adventurer_WhirlingBlade_Assembly_Draft",
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Adventurer\\BeforeOpeningContacts-1794007832712667300",
+  "supportContacts": {
+    "left": [
+      [
+        0,
+        60
+      ],
+      [
+        104,
+        140
+      ]
+    ],
+    "right": [
+      [
+        0,
+        104
+      ]
+    ]
+  },
+  "leftLiftedReturnFrames": [
+    140,
+    164
+  ],
+  "maxFootTargetErrorCm": 4.6053313825113494e-05,
+  "maxFootMarkerErrorCm": 4.6927328101063875e-05,
+  "maxPreservedLocalComponentError": 1.8402934074401855e-06,
+  "maxRequiredPelvisLoweringCm": 3.9859986738533877,
+  "unchangedFromFrame": 165,
+  "status": "foot-contact draft; visual review pending"
+}

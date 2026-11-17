@@ -1,0 +1,15 @@
+{
+  "asset": "/Game/Combat/Animations/Adventurer/Drafts/A_Adventurer_WhirlingBlade_Assembly_Draft",
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Adventurer\\BeforeFirstInPlace-1794007567255734100",
+  "firstSegmentFrames": [
+    0,
+    279
+  ],
+  "beforeHorizontalTravelCm": 157.99768167146186,
+  "afterHorizontalTravelCm": 0.0,
+  "maxHeightChangeCm": 0.0,
+  "maxOtherPositionChangeCm": 0.0,
+  "maxLaterSegmentPositionChangeCm": 0.0,
+  "maxRotationDotError": 8.24749257777313e-08,
+  "seconds": 11.0
+}

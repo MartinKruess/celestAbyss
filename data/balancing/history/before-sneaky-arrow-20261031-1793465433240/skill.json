@@ -1,0 +1,165 @@
+{
+  "_id": "6acc1c7e4826525c70d04c1b",
+  "skillName_eng": "Sneaky Trap",
+  "category": "active",
+  "cd": 120,
+  "charClass": [
+    "Summoner",
+    "Soulseeker"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Ein Trickschuss markiert bei einem Treffer den Gegner. Auf Skilllevel 1 beträgt die Trefferchance 50 %. Während der nächsten 20 Sekunden wird der Schaden gesammelt, den du selbst diesem Gegner zufügst. Anschließend werden 80 % dieses Schadens erneut auf ihn angewendet. Auf Skilllevel 10 beträgt die Trefferchance 60 %, das Sammelfenster 30 Sekunden und der erneut angewendete Anteil 90 %. Der Cooldown startet bei 120 Sekunden und sinkt pro weiterem Skilllevel um 2 Sekunden auf 102 Sekunden. Der erneut angewendete Schaden wird nicht nochmals gesammelt. Der anfängliche Schuss verursacht 37 physischen Grundschaden, plus 3 je weiterer Stufe, bis zu 64 auf Stufe 10. Mana-Kosten 9 auf Stufe 1, +1 je weiterer Stufe, maximal 18 auf Stufe 10. Zusätzliche Castzeit 0 Sekunden, vorläufige Fluganimation 0,5 Sekunden. Die Fluganimation ist von der anschließenden Markierungsdauer getrennt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+  "description_eng": "A trick shot marks the enemy on a successful hit. At skill level 1, the hit chance is 50%. Damage you personally deal to that enemy is collected for the next 20 seconds, then 80% of it is applied again. At skill level 10, the hit chance is 60%, the collection window is 30 seconds and the repeated share is 90%. The cooldown starts at 120 seconds and decreases by 2 seconds per additional skill level to 102 seconds. Repeated damage is not collected again. The initial shot deals 37 physical base damage, increasing by 3 per additional level to 64 at level 10. Mana cost 9 at level 1, maximum 18 at level 10. Additional cast time is 0 seconds; provisional travel animation is 0.5 seconds. Travel animation and the subsequent mark duration are separate.",
+  "dmgType": "physical",
+  "dur": 20,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 184,
+  "skillName_de": "Hinterhältiger Pfeil",
+  "skillpoints": 1,
+  "activation": "manual",
+  "cooldownScaling": {
+    "type": "linear",
+    "base": 120,
+    "perLevel": -2
+  },
+  "effects": [
+    {
+      "damageBasis": "actualHealthDamage",
+      "applyMitigationAgain": false,
+      "cancelOnCasterDeath": true,
+      "cancelOnTargetDeath": true,
+      "disablesEffects": [],
+      "hitChance": 0.5,
+      "hitChanceAtMaxLevel": 0.6,
+      "valueAtMaxLevel": 0.9,
+      "durationAtMaxLevelSeconds": 30,
+      "progressionStatus": "pending",
+      "damageSource": "caster",
+      "excludeReplayDamage": true,
+      "valueScaling": {
+        "values": []
+      },
+      "durationScaling": {
+        "values": []
+      },
+      "type": "damageReplay",
+      "target": "enemy",
+      "allowedRaces": [],
+      "value": 0.8,
+      "unit": "fraction",
+      "damageTypes": [],
+      "durationSeconds": 20,
+      "key": "collected-damage-replay"
+    }
+  ],
+  "effectsVersion": 1,
+  "castTimeSeconds": 0,
+  "animationDurationSeconds": 0.5,
+  "animationTimingStatus": "provisional",
+  "mana": 9,
+  "patk": 37,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 9,
+        "perLevel": 1
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 37,
+      "perLevel": 3
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "linear",
+            "base": 120,
+            "perLevel": -2
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 9,
+            "perLevel": 1
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 37,
+          "perLevel": 3
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 21,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-31",
+  "number": 202,
+  "status": "confirmedAndStored",
+  "rule": "Exactly one selected enemy, no area, no initial damage, ten ticks at one-second intervals with first tick after one second. Existing tick values, cast time, mana and cooldown retained.",
+  "runtimeStatus": "implementedTestedAndInstalled",
+  "installation": "tmp/catalog-modifiers-installed.json",
+  "nativeTests": "20 groups passed in host and installed game project"
+}

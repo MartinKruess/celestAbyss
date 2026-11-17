@@ -9,9 +9,9 @@ const catalog=JSON.parse(fs.readFileSync(new URL('../data/skills.json',import.me
 const get=nr=>structuredClone(catalog.find(s=>s.nr===nr));
 const column=(t,key)=>t.tooltipRows.find(r=>r.key===key)?.values;
 
-test('all 263 definitions have short player descriptions and bounded rank columns without mutating rules',()=>{
+test('all catalog definitions have short player descriptions and bounded rank columns without mutating rules',()=>{
  const before=structuredClone(catalog), names=new Map(catalog.map(s=>[s.nr,s.skillName_de]));
- assert.equal(catalog.length,263);
+ assert(!catalog.some(s=>[198,199].includes(s.nr)));
  for(const s of catalog){
   const t=buildSkillTooltip(s,undefined,names);
   assert(t.description.length>=25&&t.description.length<=320,`${s.nr}: concise description`);

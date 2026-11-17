@@ -1,0 +1,200 @@
+[
+  {
+    "key": "druid",
+    "creationClass": "Druide",
+    "race": "Aurora",
+    "baseName": "Druide",
+    "advancedName": "Erzdruide",
+    "baseAliases": [
+      "Druide"
+    ],
+    "advancedAliases": [
+      "Alchemist",
+      "Erzdruide"
+    ]
+  },
+  {
+    "key": "healer",
+    "creationClass": "Healer",
+    "race": "Aurora",
+    "baseName": "Heiler-Adept",
+    "advancedName": "Erzbischof",
+    "baseAliases": [
+      "Healer",
+      "Heiler Adept",
+      "Heiler-Adept"
+    ],
+    "advancedAliases": [
+      "Erzbischof",
+      "Priest"
+    ]
+  },
+  {
+    "key": "luminet",
+    "creationClass": "Luminet",
+    "race": "Aurora",
+    "baseName": "Luminet",
+    "advancedName": "Lichtmagier",
+    "baseAliases": [
+      "Luminet"
+    ],
+    "advancedAliases": [
+      "Lichtmagier",
+      "Lightmage"
+    ]
+  },
+  {
+    "key": "shaman",
+    "creationClass": "Shamane",
+    "race": "Aurora",
+    "baseName": "Schamane",
+    "advancedName": "Hochelfe",
+    "baseAliases": [
+      "Shamane",
+      "Schamane"
+    ],
+    "advancedAliases": [
+      "Hochelfe",
+      "High Elves"
+    ]
+  },
+  {
+    "key": "butcher",
+    "creationClass": "Butcher",
+    "race": "Umbra",
+    "baseName": "Schlächter",
+    "advancedName": "Zerstörer",
+    "baseAliases": [
+      "Butcher",
+      "Schlächter"
+    ],
+    "advancedAliases": [
+      "Destroyer",
+      "Zerstörer"
+    ]
+  },
+  {
+    "key": "ritualist",
+    "creationClass": "Ritualist",
+    "race": "Umbra",
+    "baseName": "Ritualist",
+    "advancedName": "Blutmagier",
+    "baseAliases": [
+      "Ritualist",
+      "Ritualiost"
+    ],
+    "advancedAliases": [
+      "Blutmagier",
+      "Bloodmage"
+    ]
+  },
+  {
+    "key": "summoner",
+    "creationClass": "Summoner",
+    "race": "Umbra",
+    "baseName": "Schattenjäger",
+    "advancedName": "Seelenjäger",
+    "baseAliases": [
+      "Summoner",
+      "Beschwörer",
+      "Schattenjäger"
+    ],
+    "advancedAliases": [
+      "Seelenjäger",
+      "Soulseeker"
+    ]
+  },
+  {
+    "key": "villian",
+    "creationClass": "Villian",
+    "race": "Umbra",
+    "baseName": "Schurke",
+    "advancedName": "Schattenklinge",
+    "baseAliases": [
+      "Villian",
+      "Schurke"
+    ],
+    "advancedAliases": [
+      "Schattenkrieger",
+      "Schattenklinge",
+      "Shadowwarrior"
+    ]
+  },
+  {
+    "key": "adventurer",
+    "creationClass": "Adventurer",
+    "race": "Human",
+    "baseName": "Abenteurer",
+    "advancedName": "Späher",
+    "baseAliases": [
+      "Adventurer",
+      "Adventure",
+      "Abenteurer",
+      "Abenteuer"
+    ],
+    "advancedAliases": [
+      "Scout",
+      "Späher"
+    ]
+  },
+  {
+    "key": "gladiator",
+    "creationClass": "Gladiator",
+    "race": "Human",
+    "baseName": "Gladiator",
+    "advancedName": "Berserker",
+    "baseAliases": [
+      "Gladiator"
+    ],
+    "advancedAliases": [
+      "Berserker"
+    ]
+  },
+  {
+    "key": "herbalist",
+    "creationClass": "Herbalist",
+    "race": "Human",
+    "baseName": "Kräuterkundler",
+    "advancedName": "Hexer",
+    "baseAliases": [
+      "Herbalist",
+      "Kräuterkundler"
+    ],
+    "advancedAliases": [
+      "Witcher",
+      "Hexer"
+    ]
+  },
+  {
+    "key": "knight",
+    "creationClass": "Knight",
+    "race": "Human",
+    "baseName": "Ritter",
+    "advancedName": "Templer",
+    "baseAliases": [
+      "Knight",
+      "Ritter",
+      "Knife"
+    ],
+    "advancedAliases": [
+      "Tempelritter",
+      "Templar",
+      "Templer"
+    ]
+  },
+  {
+    "key": "hunter",
+    "creationClass": "Hunter",
+    "race": "Human",
+    "baseName": "Jäger",
+    "advancedName": "Schütze",
+    "baseAliases": [
+      "Hunter",
+      "Jäger"
+    ],
+    "advancedAliases": [
+      "Schütze",
+      "Archer"
+    ]
+  }
+]

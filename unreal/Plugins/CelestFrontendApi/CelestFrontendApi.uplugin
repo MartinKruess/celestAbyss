@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Celest Frontend API",
+  "Description": "Frontend account and character flow, Dedicated admission and authoritative scalar persistence against the Node backend.",
+  "Category": "Networking",
+  "CanContainContent": false,
+  "EnabledByDefault": false,
+  "Plugins": [ { "Name": "EnhancedInput", "Enabled": true } ],
+  "Modules": [
+    { "Name": "CelestFrontendApi", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}

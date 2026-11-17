@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-31",
+  "number": 184,
+  "name": "Hinterhältiger Pfeil",
+  "status": "confirmedValuesInDevelopmentCatalog",
+  "initialArrow": "Normal physical hit resolution. Miss, dodge or block prevents the damage mark.",
+  "markProcChance": {
+    "firstRank": 0.5,
+    "lastRank": 0.6,
+    "interpolation": "linearAcrossTenRanks",
+    "separateRollAfterSuccessfulArrow": true
+  },
+  "collectionSeconds": {
+    "firstRank": 5,
+    "lastRank": 15,
+    "interpolation": "linearAcrossTenRanks"
+  },
+  "replayFraction": {
+    "firstRank": 0.6,
+    "lastRank": 0.75,
+    "interpolation": "linearAcrossTenRanks"
+  },
+  "damageAccounting": "Subsequent actual health damage dealt by the caster to the marked target, including skills and basic attacks. Replay damage excluded. No second hit or proc roll or mitigation pass on expiry. Existing caster/target death cancellation retained.",
+  "cooldownSeconds": {
+    "firstRank": 120,
+    "lastRank": 102,
+    "perAdditionalRank": -2,
+    "status": "retainedPendingGameplayBalance"
+  },
+  "example": {
+    "collectedDamage": 20000,
+    "rankOneReplay": 12000,
+    "rankTenReplay": 15000
+  },
+  "runtime": "Implemented in authoritative Unreal combat, built and installed with backup. All 19 native regression groups passed in host and installed game project. Manifest: tmp/special-mechanics-installed.json; logs: tmp/special-mechanics-host-native.log and tmp/special-mechanics-native.log. Personal play review pending.",
+  "runtimeStatus": "implementedTestedAndInstalled"
+}

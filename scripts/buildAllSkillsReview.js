@@ -27,8 +27,8 @@ for(const s of skills){
 if(passiveOnly){
  md=md.replace('# Alle Skills – vollständige Gesamtliste','# Alle passiven Skills').replace('Aktive Skills, Passive und Reserve-Skills sind enthalten.','Enthalten sind ausschließlich als passiv klassifizierte Skills, einschließlich automatisch ausgelöster Effekte.');
  if(remainingPassives)md=md.replace('# Alle passiven Skills','# Verbleibende passive Skills – Auswahl zur Durchsicht').replace('Enthalten sind ausschließlich als passiv klassifizierte Skills, einschließlich automatisch ausgelöster Effekte.','Gefilterte Auswahl nach Absprache: Rassen-, Waffen-, Rüstungs- und Erweiterungsskills sowie die ausdrücklich ausgeschlossenen Einzel-Skills sind ausgeblendet. Auch Passive mit Angriffs-, Treffer- oder Todesauslöser sind ausgeblendet. Die Auswahl enthält die vier zuletzt besprochenen gemeinsamen Passiven mit ihren aktuellen Werten. Die vollständige passive Gesamtliste bleibt separat erhalten.');
- await fs.writeFile(remainingPassives?'docs/balancing/remaining-passive-skills.md':'docs/balancing/passive-skills.md',md);
- console.log(`Generated passive Markdown catalog with ${skills.length} skills.`);
+ // Filtered views are on-demand output; all-skills.md remains the single full catalog.
+ process.stdout.write(md);
 }else{
 const allSkillsPath='docs/balancing/all-skills.md';
 if(await fs.readFile(allSkillsPath,'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;}) !== md){

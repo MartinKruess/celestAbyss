@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createCharacterService } from '../services/characters.js';
 import { characterRace } from '../services/characterPolicy.js';
 import { classRaces } from '../services/characterPolicy.js';
+import { classDefinitionNames, withClassIdentity } from '../services/classIdentity.js';
 import { createCharacterControllers } from '../controllers/characterController.js';
 import { createApp } from '../app.js';
 import { once } from 'node:events';
@@ -35,7 +36,7 @@ test('Adventurer creation uses Human and its existing Abenteuer skill documents'
   await service.create({ accountID: 'account', charName: 'Wanderer', class: 'Adventurer' });
   assert.equal(calls[1].character.class, 'Adventurer');
   assert.equal(calls[1].character.race, 'Human');
-  assert.deepEqual(calls.skillQuery, { charClass: 'Abenteuer' });
+  assert.deepEqual(calls.skillQuery, { charClass: { $in: classDefinitionNames.adventurer } });
   assert.deepEqual(calls[1].character.skills, ['skill1']);
 });
 
@@ -44,7 +45,7 @@ test('Ritter creation uses the Knight API key and existing skill references', as
   await service.create({ accountID: 'account', charName: 'Rittertest', class: 'Knight' });
   assert.equal(calls[1].character.class, 'Knight');
   assert.equal(calls[1].character.race, 'Human');
-  assert.deepEqual(calls.skillQuery, { charClass: 'Knight' });
+  assert.deepEqual(calls.skillQuery, { charClass: { $in: classDefinitionNames.knight } });
   assert.deepEqual(calls[1].character.skills, ['skill1']);
 });
 
@@ -88,8 +89,17 @@ test('character list selects only authenticated owner summaries without populati
   const response = { json(body) { this.body = body; }, status(code) { this.code = code; return this; } };
   await api.list({ auth: { accountID: 'owner' }, query: { accountID: 'foreign' }, body: { accountID: 'forged' } }, response);
   assert.deepEqual(calls.filter, { accountID: 'owner' });
-  assert.equal(calls.fields, '_id charName class race server level');
-  assert.deepEqual(response.body, { characters: rows, classes: Object.keys(classRaces) });
+  assert.equal(calls.fields, '_id charName class race server level highestLevel completedSkillQuests');
+  assert.deepEqual(response.body, { characters: rows.map(withClassIdentity), classes: Object.keys(classRaces) });
+});
+
+test('create and delete roster responses retain advancement for existing characters', async () => {
+  const account={_id:'owner',characters:[{class:'Healer',level:39,highestLevel:60,completedSkillQuests:['foundation','specialization']}]};
+  const query={select(){return this;},populate(){return this;},lean:async()=>account};
+  const service=createCharacterService({users:{findById:()=>query}});
+  const response=await service.account('owner');
+  assert.equal(response.characters[0].classProgression.displayName,'Erzbischof');
+  assert.equal(response.characters[0].classProgression.stage,'advanced');
 });
 
 test('character list returns an empty list and does not reveal storage errors', async () => {

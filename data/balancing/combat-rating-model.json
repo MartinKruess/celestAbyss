@@ -4,20 +4,82 @@
   "scaleMeaning": "Curvature parameter; curve is normalized to reach maximum at capRating",
   "capMeaning": "350 rating reaches the configured maximum; additional rating gives no further chance",
   "ratings": {
-    "critChanceRating": {"scale": 350, "capRating": 350, "maximum": 0.8},
-    "dodge": {"scale": 350, "capRating": 350, "maximum": 0.6},
-    "block": {"scale": 350, "capRating": 350, "maximum": 0.6},
-    "accuracy": {"scale": 350, "capRating": 350, "maximum": 0.8},
-    "penetration": {"scale": 350, "capRating": 350, "maximum": 0.6}
+    "critChanceRating": {
+      "scale": 350,
+      "capRating": 350,
+      "maximum": 0.8
+    },
+    "dodge": {
+      "scale": 350,
+      "capRating": 350,
+      "maximum": 0.6
+    },
+    "block": {
+      "scale": 350,
+      "capRating": 350,
+      "maximum": 0.6
+    },
+    "accuracy": {
+      "scale": 350,
+      "capRating": 350,
+      "maximum": 0.5
+    },
+    "penetration": {
+      "scale": 350,
+      "capRating": 350,
+      "maximum": 0.6
+    }
   },
   "accuracyMeaning": "Bonus in probability points, not final hit chance",
-  "penetrationMeaning": "Provisional counter-strength only; block interaction not yet defined",
+  "penetrationMeaning": "Subtract converted penetration from total block chance, including additional block chance outside the rating curve.",
   "baseHitChance": 0.8333333333333334,
+  "creatureBaseHitChance": 0.9,
+  "bossBaseHitChance": 0.95,
+  "criticalHitRule": {
+    "status": "implementedNative",
+    "eligible": "Direct damage only; never periodic damage, healing, resurrection, buffs, self-buffs or other support effects.",
+    "baseDamageBonus": 0.8,
+    "formula": "directDamage * (1 + criticalDamageBonus)",
+    "dotInheritsTriggerCriticalMultiplier": false,
+    "supportInheritsTriggerCriticalMultiplier": false
+  },
+  "hitChanceRule": {
+    "status": "implementedNative",
+    "formula": "clamp(baseHitChance + accuracyBonus - targetDodgeChance, 0, 1)",
+    "accuracyMaximum": 0.5,
+    "dodgeMaximum": 0.6,
+    "notes": "Combine before clamping; no additional minimum hit chance."
+  },
+  "blockRule": {
+    "status": "implementedNative",
+    "formula": "clamp(targetBlockChanceFromRating + targetAdditionalBlockChance - attackerPenetrationChance, 0, 1)",
+    "additionalBlockMeaning": "Direct probability-point bonus outside the rating curve; does not consume the 350 rating cap and is reduced by penetration.",
+    "damagePreventedOnSuccess": 1,
+    "eligibleDamageTypes": [
+      "physical",
+      "magical"
+    ],
+    "eligibleRanges": [
+      "melee",
+      "ranged"
+    ],
+    "rollScope": "Each individual direct hit; each arrow of a volley separately.",
+    "additionalArmorOnBlock": 0
+  },
+  "dotApplicationRule": {
+    "status": "nativeTickRulesImplementedTriggerApplicationPendingDotSkills",
+    "requiresSuccessfulTriggerHit": true,
+    "blockedTriggerAppliesDot": false,
+    "ticksRollHitDodgeOrBlock": false,
+    "notes": "After the triggering hit succeeds, apply the DoT without a second application roll. Damage mitigation is separate; DoT critical-hit rules remain undecided."
+  },
   "combatRollsEnabled": false,
   "notes": [
     "Primary attribute conversion factors remain unchanged.",
     "Critical damage bonus is not diminished by this model.",
     "No random critical, block, dodge or hit rolls are added to damage simulations.",
-    "Weapon critical and shield block units remain unresolved and are not silently combined with ratings."
-  ]
+    "Weapon critical and shield block units remain unresolved and are not silently combined with ratings.",
+    "Native server combat resolves hit, block and critical rolls; legacy balancing simulations remain deterministic. Additional block chance is stored as an additive fraction, not rating points."
+  ],
+  "nativeCombatRollsEnabled": true
 }

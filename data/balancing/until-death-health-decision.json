@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-31",
+  "number": 175,
+  "name": "Bis in den Tot",
+  "status": "confirmedHealthRule",
+  "currentHealthPolicy": "preserveAbsoluteClampToMaximum",
+  "activation": "Preserve absolute current HP; reduce them only if they exceed the recalculated maximum.",
+  "expiry": "Restore the maximum without adding current HP. No proportional rescaling or free healing.",
+  "examples": [
+    {
+      "before": [
+        1000,
+        1000
+      ],
+      "during": [
+        900,
+        900
+      ],
+      "after": [
+        900,
+        1000
+      ]
+    },
+    {
+      "before": [
+        300,
+        1000
+      ],
+      "during": [
+        300,
+        900
+      ],
+      "after": [
+        300,
+        1000
+      ]
+    }
+  ],
+  "maximumHealthExampleIsIllustrative": true,
+  "note": "The skill exchanges up to 10 percent vitality at learned rank ten. Actual maximum HP follow the stat formula and are not defined as a direct ten-percent HP cost.",
+  "runtime": "Implemented in authoritative Unreal combat, built and installed with backup. All 19 native regression groups passed in host and installed game project. Manifest: tmp/special-mechanics-installed.json; logs: tmp/special-mechanics-host-native.log and tmp/special-mechanics-native.log. Personal play review pending.",
+  "runtimeStatus": "implementedTestedAndInstalled"
+}

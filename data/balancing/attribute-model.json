@@ -48,7 +48,7 @@
     {
       "attribute": "vitality",
       "target": "healthRegen",
-      "amountPerPoint": 4,
+      "amountPerPoint": 0.9,
       "status": "confirmedFactor"
     },
     {
@@ -81,7 +81,7 @@
       "amountPerPoint": 1.5,
       "status": "confirmedFactor",
       "unit": "ratingPoints",
-      "note": "Penetration rating counters Block rating. Neither is a direct percentage; no fixed 100 percent Block stat. Exact counter-formula remains pending."
+      "note": "Penetration rating is converted using the combat-rating-model curve and subtracted from normal plus additional block chance."
     },
     {
       "attribute": "dexterity",
@@ -247,7 +247,7 @@
   "criticalHitRules": {
     "ratingStat": "critChanceRating",
     "ratingUnit": "ratingPoints",
-    "probabilityFormulaStatus": "pending",
+    "probabilityFormulaStatus": "implementedNativeSeeCombatRatingModel",
     "damageBonusStat": "criticalDamageBonus",
     "baseDamageBonus": 0.8,
     "baseDamageMultiplier": 1.8,
@@ -256,8 +256,8 @@
       "normalDamage": 1000,
       "criticalDamage": 1800
     },
-    "stackingRulesStatus": "pending",
-    "damageMitigationOrderStatus": "pending"
+    "stackingRulesStatus": "additiveDamageBonuses",
+    "damageMitigationOrderStatus": "criticalMultiplierThenArmorAndDamageReduction"
   },
   "weaponCalculationRules": {
     "offHandDirectAttackFactor": 0.9,

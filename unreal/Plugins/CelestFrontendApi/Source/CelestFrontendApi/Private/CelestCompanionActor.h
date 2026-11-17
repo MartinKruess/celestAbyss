@@ -1,0 +1,91 @@
+#pragma once
+
+#include "GameFramework/Actor.h"
+#include "CelestCombatDamage.h"
+#include "CelestCompanionState.h"
+#include "CelestCompanionActor.generated.h"
+
+UCLASS()
+class ACelestCompanionActor : public AActor
+{
+    GENERATED_BODY()
+public:
+    ACelestCompanionActor();
+    void Configure(const struct FCelestCompanionRecord& Record, class ACelestCharacter* Pawn,int32 Index);
+    FString PetId;
+    void UpdateLevel(int32 NewLevel);
+    void AssistAgainst(class ACelestCreature* Target);
+    class ACelestCreature* RecentAssistTarget() const;
+    int32 GetHudFormationSlot() const { return HudFormationSlot; }
+    float GetHealthFraction() const { return HealthFraction; }
+    bool IsAlive() const { return (HasAuthority() ? CurrentHealth>0. : HealthFraction>0.f) && !IsActorBeingDestroyed(); }
+    uint8 GetBuffMask() const { return (SupportRanks&15 ? 1 : 0) | (SupportRanks>>4 ? 2 : 0); }
+    CelestCompanions::FSupportBonus SupportBonus() const;
+    void ApplySupportBuff(int32 Number,int32 Rank,double Duration);
+    void ReceiveMonsterHit(class ACelestCreature& Source, const CelestCombat::FDamageParts& Damage);
+    void Heal(double Amount);
+    bool UsesFirstSide() const { return Side==1; }
+    virtual void Tick(float Seconds) override;
+    virtual void EndPlay(EEndPlayReason::Type Reason) override;
+private:
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestInventorySliceTest;
+#endif
+    void Step();
+    void MoveAlongGround(class ACelestCharacter& Pawn,class ACelestCreature* Target,const FVector& Follow,double Speed);
+    void SetHealth(double Value);
+    void RefreshCombatHealth(int32 Trust);
+    void RefreshSupport(int32 Trust);
+    uint8 ActiveSupportRanks() const;
+    UPROPERTY(ReplicatedUsing=RefreshOwnerHud) uint8 SupportRanks=0;
+    struct FSupportBuff { int32 Rank=0; double EndsAt=0.; };
+    FSupportBuff BodyBuff,PetBuff;
+    UPROPERTY(ReplicatedUsing=RefreshOwnerHud) float HealthFraction=1.f;
+    double CurrentHealth=0.;
+    double MaxHealth=0.;
+    UPROPERTY(ReplicatedUsing=RefreshOwnerHud) int32 HudFormationSlot=INDEX_NONE;
+    UFUNCTION() void RefreshOwnerHud();
+    virtual void OnRep_Owner() override;
+    UPROPERTY() TObjectPtr<class UTextRenderComponent> Label;
+    UPROPERTY(ReplicatedUsing=RefreshName) FString DisplayName;
+    UFUNCTION() void RefreshName();
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+    TWeakObjectPtr<class ACelestCharacter> OwnerPawn;
+    FString Variant;
+    FTimerHandle StepTimer;
+    UPROPERTY(ReplicatedUsing=RefreshSize) int32 Level=1;
+    UFUNCTION() void RefreshSize();
+    int32 Side=1;
+    TArray<FVector> WalkingRoute;
+    int32 WalkingWaypoint=0;
+    FVector RouteGoal=FVector::ZeroVector;
+    TWeakObjectPtr<class ACelestCreature> RouteTarget;
+    bool bRouteForCombat=false;
+    double NextPathSearch=0.;
+    int32 FailedPathSearches=0;
+    TWeakObjectPtr<class ACelestCreature> UnreachableTarget;
+    FVector UnreachableTargetLocation=FVector::ZeroVector;
+    double RetryUnreachableAt=0.;
+    double LastCloseToOwner=0.;
+    double NextAttack=0.;
+    TWeakObjectPtr<class ACelestCreature> AssistTarget;
+    double AssistUntil=0.;
+};
+
+UCLASS()
+class ACelestCompanionPortal : public AActor
+{
+    GENERATED_BODY()
+public:
+    ACelestCompanionPortal();
+    void Initialize(bool bIsRecall);
+    virtual void Tick(float Seconds) override;
+    virtual void BeginPlay() override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+private:
+    void AddLayer(const TCHAR* Shape,const TCHAR* Material,const FVector& Location,
+        const FRotator& Rotation,const FVector& Scale,int32 SortPriority);
+    UPROPERTY(Replicated) bool bRecall=false;
+    UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> PortalMaterials;
+    float VisualAge=0.f;
+};

@@ -93,3 +93,67 @@ Familienstartwerte und Levelzuwächse stehen einmal in `data/balancing/creature-
 Die Beispielprofile Pet ×1 und Monster ×2,5 sind getrennt. Profile können einzelne Kampfwerte später unterschiedlich verändern. Echte Bosse sind hier nicht angelegt.
 
 [Vogelvorlagen und Varianten](pet-birds.md). Neu erzeugen: `node scripts/buildCreatureFamilyDraft.js`.
+
+## Grauwolf-Zähmtest
+
+Die drei Stufe-50-Monsterwürfel der lokalen Testarena verwenden die vorhandene
+Grauwolf-Vorlage. Für diesen Test ist der gewöhnliche Bindungsstein der passende
+Stein. Jeder besiegte Würfel hat zusätzlich zur Trankbeute eine vorläufige
+Chance von 50 Prozent auf einen Stein. Der Zähmtest verwendet 5 Meter Reichweite
+und eine maximale Grundchance von 70 Prozent. Bei höchstens 10 Prozent Leben
+gilt die volle Grundchance, bei 100 Prozent Leben die halbe. Dazwischen wird
+linear interpoliert und anschließend der Tamen-Rangfaktor angewendet. Der
+Dedicated hält diese Chance beim Castbeginn fest und prüft bei Abschluss
+erneut, ob das Ziel noch lebt und zur selben Kreatureninstanz vor einem
+möglichen Respawn gehört. Der zuerst verarbeitete Tod bricht den Cast ohne
+Steinverbrauch ab. Ein gültiger abgeschlossener Versuch verbraucht einen Stein.
+Ein gültiger Caststart deckt Tarnung auf und erzeugt einen Punkt Aggro ohne
+Schaden. Bei einem Fehlwurf bleibt der Wolf lebend in der Welt.
+
+Der frühere Test speicherte nur die Stufe der wilden Kreatur. Beim Laden
+überführt der neue Begleiterstand einen solchen Fang auf Level 1 in den ersten
+Formationsplatz. Danach speichert jede Instanz eine eigene ID, Variante, Stufe,
+EP und Skillpunkte. Drei Plätze stehen in der Formation bereit. Weitere Fänge
+landen als nicht stapelbare Karten im Inventar. Die Karte behält ihre ID auch
+im Lager. Bei voller Formation und vollem Inventar wird die Zähmung abgelehnt.
+
+`node scripts/buildCompanionCatalog.js` leitet die Startwerte aus der wilden
+Level-1-Variante ab. Kampfwerte werden halbiert. Angriffsfrequenz und
+Bewegungstempo bleiben als Tempoangaben der Vorlage erhalten.
+Beschwören und Zurückrufen wirken auf den gewählten Formationsplatz. Beim
+Abenteurer sind zwei Begleiter gleichzeitig möglich, bei den übrigen Klassen
+einer. Aktive Begleiter folgen dem Besitzer und verwenden den normalen
+Kampfresolver für ihren Auto-Attack gegen dessen Auto-Attack-Ziel.
+Wachstum, EP-Auszahlung, erlernbare Begleiterfähigkeiten und eigene Darstellung
+bleiben getrennte Aufgaben.
+
+## Kampf und Unterstützung beschworener Begleiter
+
+### Namensvergabe nach erfolgreicher Zähmung
+
+Die vereinbarte Namensvergabe erfolgt einmal direkt nach einer erfolgreichen
+Zähmung. Bereits gefangene Begleiter erhalten dadurch keine nachträgliche
+Umbenennung. Eine spätere Namensänderung über ein Item oder eine Freischaltung
+bleibt eine gesonderte Erweiterung. Die Eingabe, Speicherung und Anzeige des
+individuellen Namens erfolgen über ein einmaliges Pop-up mit vorausgefülltem
+Artnamen und Bestätigen. Der Dedicated akzeptiert die Eingabe ausschließlich
+für den zuletzt erfolgreich gezähmten Begleiter derselben Sitzung und schließt
+die Freigabe nach der ersten Bestätigung. Ein Verbindungsende vor Bestätigung
+belässt den Artnamen. Erlaubt sind wie bei Charakternamen Unicode-Buchstaben,
+Ziffern, Unterstrich und Bindestrich, bei Pets mit 3 bis 20 Zeichen. Leerzeichen
+sind durch diese bestehende Zeichenregel ausgeschlossen. Namen bleiben an
+der individuellen Karten-ID im Inventar und Lager erhalten.
+
+Aggressive Testwölfe können einen sichtbaren Begleiter in ihrer Aggro-Reichweite
+als Ziel wählen. Der Dedicated wertet Treffer und Rüstung über die Spielerformel
+aus und überträgt den Lebensanteil an den Besitzer. Bei null LP endet die
+Beschwörung. Die Karte bleibt in der Formation und eine erneute Beschwörung
+startet mit vollen LP. Der gespeicherte Beschwörungszustand wird beim Tod gelöscht.
+
+Verstärkung des Körpers (75) erfasst den Zaubernden und seine beschworenen
+Begleiter. Macht des Begleiters (150) erfasst ausschließlich seine beschworenen
+Begleiter. Die beiden Buffs erscheinen beim jeweiligen Begleiter im HUD.
+Lebenstransfer (250) verwendet den ausgewählten eigenen Begleiter vom Caststart
+für alle Impulse. Jeder ausgeführte Impuls zahlt die im Skillkatalog definierten
+Kosten. Der erste Impuls startet die Abklingzeit. Die Heilung bleibt auf die
+aktuellen maximalen LP begrenzt und der Skill lässt sich bei vollen LP einsetzen.

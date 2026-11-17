@@ -1,0 +1,194 @@
+{
+  "date": "2026-11-01",
+  "policy": "User-stated numeric values are binding. Do not request reconfirmation. Fully specified provisional numeric mechanics are implementable; animation polishing and missing runtime code are not definition questions. Preserve deferred group/companion/resource scope. One shared build/install checkpoint.",
+  "summary": {
+    "skillsInBatch": 22,
+    "skillsNotConnected": 4,
+    "rulesDefined": 21,
+    "specificRulesMissing": 1
+  },
+  "rows": [
+    {
+      "number": 8,
+      "name": "Astralkörper",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 9,
+      "name": "Ätherregen",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 31,
+      "name": "Elektrisches Feld",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 40,
+      "name": "Erlösendes Feld",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 48,
+      "name": "Feuer der Verdammten",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 56,
+      "name": "Geladener Nebel",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 62,
+      "name": "Infernal Zyklon",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 99,
+      "name": "Schrei der Unterwelt",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 106,
+      "name": "Sprungschlag",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 109,
+      "name": "Sturm der Wut",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [
+        "Existing rage cost and Ausbruch-der-Wut buff dependency: deferred resource/runtime work, not an unanswered definition."
+      ],
+      "implementationStatus": "notConnected"
+    },
+    {
+      "number": 110,
+      "name": "Sturm des Feuers",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 118,
+      "name": "Vakuumimpuls",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 127,
+      "name": "Wutexplosion",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [
+        "Existing rage cost and Ausbruch-der-Wut buff dependency: deferred resource/runtime work, not an unanswered definition."
+      ],
+      "implementationStatus": "notConnected"
+    },
+    {
+      "number": 180,
+      "name": "Seelenplage",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "notConnected"
+    },
+    {
+      "number": 211,
+      "name": "Aurora Wellen",
+      "definitionStatus": "specificRulesMissing",
+      "missingRules": [
+        "Drei Wellen beschlossen; Platzierung, Zeitabstände und Schadensaufteilung werden wie vom Nutzer gewünscht bei der Sichtprüfung abgestimmt."
+      ],
+      "separateDependencies": [],
+      "implementationStatus": "notConnected"
+    },
+    {
+      "number": 217,
+      "name": "Göttliche Nova",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 227,
+      "name": "Dämonische Schockwelle",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 235,
+      "name": "Meteoritenschauer",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 239,
+      "name": "Frostschauer",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 256,
+      "name": "Felsensalve",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    },
+    {
+      "number": 258,
+      "name": "Erdsäule",
+      "definitionStatus": "rulesDefined",
+      "missingRules": [],
+      "separateDependencies": [],
+      "implementationStatus": "installed"
+    }
+  ]
+}

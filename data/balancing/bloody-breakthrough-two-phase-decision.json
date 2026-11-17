@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-01",
+  "skill": 230,
+  "name": "Blutiger Durchbruch",
+  "status": "attackMovementInstalledSpecialResourceDeferred",
+  "supersedes": "Old three-phase axe throw, frontal followup and circular final hit; old five-target and three-meter final-circle metadata",
+  "confirmed": {
+    "phaseCount": 2,
+    "first": {
+      "maxTargets": 1,
+      "rangeMeters": 2,
+      "direction": "forward"
+    },
+    "movement": {
+      "distanceMeters": 2,
+      "direction": "forward",
+      "keepsFacing": true,
+      "passesThroughCreatureBodies": true
+    },
+    "second": {
+      "maxTargets": 3,
+      "rangeMeters": 2,
+      "direction": "forwardFromNewCasterPosition",
+      "shape": "forwardHalfCircle",
+      "halfAngleDegrees": 90,
+      "selection": "nearestFirst",
+      "excludesInitialTarget": true
+    },
+    "maxRecipients": 4,
+    "damageFractions": [
+      0.3333333333333333,
+      0.6666666666666666
+    ]
+  },
+  "existingValuesToPreserveUnlessChanged": {
+    "totalSkillBaseDamage": "540 +540 per additional rank, maximum 5400",
+    "mana": "216 +216 per additional rank, maximum 2160",
+    "castSeconds": 0.4,
+    "cooldownSeconds": "90 to 81",
+    "rageOnFirstSuccessfulDamage": 5
+  },
+  "pending": [
+    "Deferred special-resource runtime: once-only five rage gain"
+  ],
+  "databaseUpdated": true,
+  "unrealConnected": true,
+  "reason": "Confirmed attack and movement sequence built, passed native tests and installed. Final animation timing remains provisional; special-resource gain remains deferred.",
+  "provisionalTiming": "Existing one-second interval between first and second phase retained for advance; not a new approved animation.",
+  "rageConnected": false
+}

@@ -1,0 +1,170 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerState.h"
+#include "CelestCreature.h"
+#include "CelestMagicProjectile.h"
+#include "CelestItemSlotWidget.h"
+#include "CelestSkillTooltipWidget.h"
+#include "CelestSkillIcons.h"
+#include "Components/Border.h"
+#include "Components/TextBlock.h"
+#include "Components/ProgressBar.h"
+#include "Components/Image.h"
+#include "Components/SizeBox.h"
+#include "Components/Overlay.h"
+#include "WidgetBlueprint.h"
+#include "Blueprint/WidgetBlueprintGeneratedClass.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "Components/StaticMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/StaticMesh.h"
+#include "EngineUtils.h"
+#include "Engine/World.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestProjectileSkillTest,"Celest.ProjectileSkills.Execution",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestProjectileSkillTest::RunTest(const FString&)
+{
+ auto* World=UWorld::CreateWorld(EWorldType::Game,false);
+ auto* Pawn=World->SpawnActor<ACelestCharacter>(FVector(0,0,150),FRotator::ZeroRotator);
+ auto* State=World->SpawnActor<ACelestPlayerState>();Pawn->SetPlayerState(State);
+ State->bCharacterLoaded=true;State->Character.ClassKey=TEXT("luminet");State->Health=CelestStats::ClampVital(100,100);State->Mana=CelestStats::ClampVital(100,100);
+ FCelestStatValue Attack;Attack.Key=TEXT("magicalAttack");Attack.Value=13;State->Stats.Values.Add(Attack);
+ FCelestSkillSummary Skill;Skill.Number=36;Skill.LearnedLevel=1;Skill.bLearnedLevelKnown=true;
+ FCelestProjectileRank Rank;Rank.BaseDamage=63;Rank.Mana=16;Rank.CastSeconds=.1;Rank.CooldownSeconds=12;Skill.ProjectileRanks.Add(Rank);State->Skills.Add(Skill);
+ FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=36;State->Progress.ToolbarSkills.Add(Binding);
+ auto* Target=World->SpawnActor<ACelestCreature>(FVector(500,0,150),FRotator::ZeroRotator);Target->InitializeCreature(1,1000,0,0);
+ Pawn->ServerCastToolbarSkill_Implementation(1,1,Target);TestEqual(TEXT("Empty slot cannot cast"),Pawn->CastingSkill,0);
+ State->Skills[0].LearnedLevel=0;Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);TestEqual(TEXT("Unlearned skill cannot cast"),Pawn->CastingSkill,0);State->Skills[0].LearnedLevel=1;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);TestEqual(TEXT("Bound learned skill starts a cast"),Pawn->CastingSkill,36);
+ TestEqual(TEXT("Cast start is free"),State->Mana.Current,100.);TestEqual(TEXT("No cooldown before release"),State->SkillCooldowns.Num(),0);
+ Pawn->GetCharacterMovement()->Velocity=FVector(50,0,0);Pawn->Tick(.01f);Pawn->GetCharacterMovement()->Velocity=FVector::ZeroVector;
+ TestEqual(TEXT("Movement cancels pending cast"),Pawn->CastingSkill,0);TestEqual(TEXT("Cancel consumes no mana"),State->Mana.Current,100.);
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);Target->SetActorLocation(FVector(1500,0,150));Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Out-of-range release is free"),State->Mana.Current,100.);TestEqual(TEXT("Invalid target starts no cooldown"),State->SkillCooldowns.Num(),0);
+ Target->SetActorLocation(FVector(500,0,150));Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);State->Mana.Current=0;Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Mana is rechecked at release"),State->SkillCooldowns.Num(),0);State->Mana.Current=100;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Successful release spends configured mana once"),State->Mana.Current,84.);TestTrue(TEXT("Cooldown starts on release"),State->SkillCooldownRemaining(36,World->GetTimeSeconds())>0);
+ ACelestSkillProjectile* Shot=nullptr;for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)Shot=*It;
+ TestNotNull(TEXT("Skill spawns its own large projectile"),Shot);
+ if(Shot)
+ {
+   TestEqual(TEXT("Damage includes base plus current magical attack"),Shot->DamageSnapshot,76.);
+   TestTrue(TEXT("Actual mesh has twelve-centimetre core"),FMath::IsNearlyEqual(Shot->Orb->GetStaticMesh()->GetBounds().BoxExtent.X*2*Shot->Orb->GetComponentScale().X,12.,.01));
+   TestEqual(TEXT("Skill projectile travels eight metres per second"),static_cast<ACelestMagicProjectile*>(Shot)->FlightSpeed(),800.);
+   TestEqual(TEXT("Luminet uses light palette"),Shot->Flight.VisualStyle,uint8(2));
+   TestEqual(TEXT("Launch itself does not damage target"),Target->Health,1000.);
+   FHitResult Hit;Hit.HitObjectHandle=FActorInstanceHandle(Target);Shot->Impact(Hit);Shot->Impact(Hit);
+   TestEqual(TEXT("Impact applies damage exactly once"),Target->Health,924.);
+ }
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);TestEqual(TEXT("Cooldown prevents repeat casting"),Pawn->CastingSkill,0);TestEqual(TEXT("Rejected retry spends no mana"),State->Mana.Current,84.);
+ const double Deadline=State->SkillCooldowns[0].Until;
+ TestEqual(TEXT("Owner cooldown reports the exact remaining seconds"),State->SkillCooldownRemaining(36,Deadline-3),3.);
+ TestEqual(TEXT("Cooldown display reaches ready exactly at its deadline"),State->SkillCooldownRemaining(36,Deadline),0.);
+ State->Progress.ToolbarSkills[0].Index=8;Pawn->ServerCastToolbarSkill_Implementation(1,8,Target);
+ TestEqual(TEXT("Moving a skill to another hotkey cannot reset its cooldown"),Pawn->CastingSkill,0);
+ TestEqual(TEXT("Moving a skill never spends additional mana"),State->Mana.Current,84.);
+ State->Progress.ToolbarSkills[0].Index=0;
+
+ // Same path for Ritualist, selected by the authoritative binding and catalog.
+ State->Character.ClassKey=TEXT("ritualist");State->Skills[0].Number=232;State->Skills[0].ProjectileRanks[0].BaseDamage=42;State->Skills[0].ProjectileRanks[0].Mana=11;State->Progress.ToolbarSkills[0].Number=232;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);Pawn->CompleteSkillCast();
+ for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)if(!It->IsActorBeingDestroyed()){TestEqual(TEXT("Dark pulse uses dark palette"),It->Flight.VisualStyle,uint8(1));TestEqual(TEXT("Dark pulse uses its own base damage"),It->DamageSnapshot,55.);}
+ TestEqual(TEXT("Dark pulse has its own cooldown"),State->SkillCooldowns.Num(),2);
+ // Inspect the real slot widgets, including restoration after cooldown expiry.
+ auto* BP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestItemSlotWidget::StaticClass(),GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("CooldownSlotFixture")),BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
+ BP->bCanCallInitializedWithoutPlayerContext=true;FKismetEditorUtilities::CompileBlueprint(BP);
+ auto* Slot=NewObject<UCelestItemSlotWidget>(GetTransientPackage(),BP->GeneratedClass);Slot->Initialize();const auto SlotSlate=Slot->TakeWidget();Slot->State=State;Slot->SkillNumber=232;
+ State->SkillCooldowns.Last().Until=5;Slot->RefreshSkillCooldown();
+ TestEqual(TEXT("Cooldown shade permits hit testing through to the draggable slot"),Slot->CooldownShade->GetVisibility(),ESlateVisibility::HitTestInvisible);
+ TestEqual(TEXT("Slot displays remaining seconds"),Slot->CooldownLabel->GetText().ToString(),FString(TEXT("5")));
+ TestTrue(TEXT("Cooldown progress uses the skill duration"),FMath::IsNearlyEqual(Slot->CooldownProgress->GetPercent(),float(5./12.),.001f));
+ TestTrue(TEXT("Cooling skill icon is dimmed"),Slot->SkillIcon->GetRenderOpacity()<1.f);
+ State->SkillCooldowns.Last().Until=-1;Slot->RefreshSkillCooldown();
+ TestEqual(TEXT("Expiry removes cooldown shade"),Slot->CooldownShade->GetVisibility(),ESlateVisibility::Collapsed);
+ TestEqual(TEXT("Ready skill returns to full opacity"),Slot->SkillIcon->GetRenderOpacity(),1.f);
+ State->Mana.Current=0;Slot->RefreshSkillCooldown();TestTrue(TEXT("Insufficient mana dims skill independently of cooldown"),Slot->SkillIcon->GetRenderOpacity()<1.f);
+ // Regeneration refreshes must retain the Slate tooltip, not just its UWidget.
+ // Supply the tooltip directly because this fixture has no local player.
+ Slot->SkillTooltip=NewObject<UCelestSkillTooltipWidget>();Slot->SkillTooltip->Initialize();
+ Slot->Configure(1,0);
+ const auto HoverTooltip=SlotSlate->GetToolTip();
+ TestTrue(TEXT("Bound skill installs a Slate tooltip"),HoverTooltip.IsValid());
+ for(int32 Update=0;Update<20;++Update)
+ {
+   State->Mana.Current=Update;Slot->Refresh();
+   TestTrue(TEXT("Vital refresh preserves the open skill tooltip"),SlotSlate->GetToolTip()==HoverTooltip);
+ }
+ Slot->Configure(1,9);
+ TestFalse(TEXT("Clearing a binding removes the previous tooltip"),SlotSlate->GetToolTip().IsValid());
+ // A newly supplied executable rank needs no native skill-number registration.
+ State->Character.ClassKey=TEXT("herbalist");State->Skills[0].Number=16;State->Progress.ToolbarSkills[0].Number=16;
+ auto& WaterRank=State->Skills[0].ProjectileRanks[0];WaterRank.BaseDamage=89;WaterRank.Mana=22;WaterRank.CastSeconds=.2;WaterRank.CooldownSeconds=35.8889;
+ State->Mana.Current=100;Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("New single-target skill enters generic cast path"),Pawn->CastingSkill,16);
+ Pawn->CompleteSkillCast();TestEqual(TEXT("New skill pays its configured mana exactly once"),State->Mana.Current,78.);
+ TestTrue(TEXT("New skill retains unrounded gameplay cooldown"),State->SkillCooldownRemaining(16,World->GetTimeSeconds())>35.88);
+ bool FoundWater=false;
+ for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
+  if(!It->IsActorBeingDestroyed()&&FMath::IsNearlyEqual(It->DamageSnapshot,89+State->Stats.Get(TEXT("magicalAttack")),1e-8))FoundWater=true;
+ TestTrue(TEXT("New skill uses generic base-plus-attack construction"),FoundWater);
+ // Physical prototype: genuine short-range hit, no ranged substitute or dash.
+ State->Character.ClassKey=TEXT("villian");State->Skills[0].Number=27;State->Progress.ToolbarSkills[0].Number=27;
+ FCelestStatValue PhysicalAttack;PhysicalAttack.Key=TEXT("physicalAttack");PhysicalAttack.Value=80;State->Stats.Values.Add(PhysicalAttack);
+ auto& MeleeRank=State->Skills[0].ProjectileRanks[0];MeleeRank.BaseDamage=100;MeleeRank.Mana=10;MeleeRank.CastSeconds=.1;MeleeRank.CooldownSeconds=8;MeleeRank.bPhysicalDirect=true;MeleeRank.RangeCentimeters=200;
+ State->Mana.Current=100;Target->SetActorLocation(FVector(500,0,150));
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("Physical skill refuses a ranged target without cost"),State->Mana.Current,100.);TestEqual(TEXT("No distant melee cast"),Pawn->CastingSkill,0);
+ Target->SetActorLocation(FVector(250,0,150));Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("Melee can start at exactly two metres from surface"),Pawn->CastingSkill,27);
+ Target->SetActorLocation(FVector(300,0,150));Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Leaving melee range during cast is free"),State->Mana.Current,100.);
+ Target->SetActorLocation(FVector(250,0,150));Target->bUseMonsterArmor=true;Target->MagicalDefense=1e6;
+ const double BeforeMelee=Target->Health;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Physical hit pays once"),State->Mana.Current,90.);
+ TestTrue(TEXT("Physical base plus physical attack uses physical armor, not magical armor"),FMath::IsNearlyEqual(Target->Health,BeforeMelee-162.,1e-4));
+ TestEqual(TEXT("Melee prototype does not teleport or dash the caster"),Pawn->GetActorLocation(),FVector(0,0,150));
+ // Real drag creation must retain the source slot, never inventory slot zero.
+ FCelestItemDefinition ManaDef;ManaDef.Key=TEXT("drag-mana");ManaDef.Name=TEXT("Mana");ManaDef.Thumbnail=TEXT("ItemImages/Originals/mana0.png");ManaDef.Mana=100;ManaDef.StackLimit=500;
+ FCelestItemDefinition HealDef=ManaDef;HealDef.Key=TEXT("drag-heal");HealDef.Name=TEXT("Heal");HealDef.Thumbnail=TEXT("ItemImages/Originals/heal0.png");HealDef.Mana=0;HealDef.Health=100;
+ auto& Bag=State->Progress.Inventory;Bag.Definitions={ManaDef,HealDef};Bag.Entries.Reset();Bag.StorageEntries.Reset();
+ FCelestInventoryEntry First;First.InstanceId=TEXT("first-360");First.DefinitionId=ManaDef.Key;First.Slot=0;First.Amount=360;Bag.Entries.Add(First);
+ FCelestInventoryEntry Second=First;Second.InstanceId=TEXT("second-20");Second.DefinitionId=HealDef.Key;Second.Slot=9;Second.Amount=20;Bag.Entries.Add(Second);
+ FCelestInventoryEntry Stored=Second;Stored.InstanceId=TEXT("stored-140");Stored.Slot=14;Stored.Amount=140;Bag.StorageEntries.Add(Stored);Bag.Toolbar[4]=Second.InstanceId;
+ auto CheckDrag=[&](int32 Bar,int32 Index,const FString& ExpectedCount,bool bSkill)
+ {
+     // No owning local player exists in this headless fixture, so configure the
+     // skill appearance directly rather than constructing its unrelated tooltip.
+     if(bSkill){Slot->Bar=Bar;Slot->Index=Index;Slot->SkillNumber=27;Slot->InstanceId.Empty();Slot->Label->SetText(FText::GetEmpty());Slot->SkillIcon->SetBrushFromTexture(CelestSkillIcon(27));Slot->SkillIcon->SetVisibility(ESlateVisibility::HitTestInvisible);}
+     else Slot->Configure(Bar,Index);
+     UDragDropOperation* Operation=nullptr;
+     Slot->NativeOnDragDetected(FGeometry(),FPointerEvent(),Operation);
+     if(!TestNotNull(TEXT("Nonempty source creates drag"),Operation))return;
+     auto* Visual=Cast<USizeBox>(Operation->DefaultDragVisual);if(!TestNotNull(TEXT("Drag is a stateless size box, never another inventory widget"),Visual))return;
+     Visual->TakeWidget();auto* Frame=Cast<UBorder>(Visual->GetChildAt(0));auto* Overlay=Frame?Cast<UOverlay>(Frame->GetChildAt(0)):nullptr;
+     if(!TestNotNull(TEXT("Preview contains icon and amount overlay"),Overlay))return;
+     auto* Image=Cast<UImage>(Overlay->GetChildAt(0));auto* Count=Cast<UTextBlock>(Overlay->GetChildAt(1));
+     TestEqual(TEXT("Preview copies source icon resource"),Image->GetBrush().GetResourceObject(),Slot->SkillIcon->GetBrush().GetResourceObject());
+     TestEqual(TEXT("Preview copies the actual source count, never 360 from slot zero"),Count->GetText().ToString(),ExpectedCount);
+     TestEqual(TEXT("Preview retains skill or item payload"),Cast<UCelestItemDragOperation>(Operation)->SkillNumber,bSkill?27:0);
+     Bag.Entries[0].Amount=499;State->StatsChanged.Broadcast();Visual->TakeWidget();
+     TestEqual(TEXT("Inventory updates cannot overwrite an existing drag preview"),Count->GetText().ToString(),ExpectedCount);
+ };
+ CheckDrag(-1,9,TEXT("20"),false);CheckDrag(-2,14,TEXT("140"),false);CheckDrag(0,4,TEXT("20"),false);CheckDrag(1,0,TEXT(""),true);
+ Slot->Configure(-1,9);auto* ItemInfo=Slot->GetToolTip();
+ TestNotNull(TEXT("Inventory item has an actual hover information card"),ItemInfo);
+ TestTrue(TEXT("Item information includes its real name"),Slot->GetToolTipText().ToString().Contains(HealDef.Name));
+ Slot->Refresh();Slot->Refresh();
+ TestEqual(TEXT("Repeated inventory refresh never clears an unchanged item tooltip"),Slot->GetToolTip(),ItemInfo);
+ FCelestItemDefinition QuestItem=HealDef;QuestItem.Key=TEXT("quest-tail");QuestItem.Name=TEXT("Wolfschwanz");QuestItem.Health=0;QuestItem.bQuestItem=true;QuestItem.bSellable=false;QuestItem.SellPrice=0;Bag.Definitions.Add(QuestItem);
+ FCelestInventoryEntry QuestEntry=Second;QuestEntry.InstanceId=TEXT("quest-info");QuestEntry.DefinitionId=QuestItem.Key;QuestEntry.Slot=12;QuestEntry.Amount=3;Bag.Entries.Add(QuestEntry);
+ Slot->Configure(-1,12);const FString QuestInfo=Slot->GetToolTipText().ToString();
+ TestTrue(TEXT("Quest card names the actual quest item"),QuestInfo.Contains(TEXT("Wolfschwanz")));
+ TestTrue(TEXT("Quest card identifies its type and sale restriction"),QuestInfo.Contains(TEXT("Questgegenstand"))&&QuestInfo.Contains(TEXT("Nicht verkaufbar")));
+ TestFalse(TEXT("Nonconsumable quest item does not show fake zero healing or mana"),QuestInfo.Contains(TEXT("Stellt 0")));
+ Slot->Configure(-1,63);TestNull(TEXT("Empty inventory slot removes the previous item's card"),Slot->GetToolTip());
+ World->DestroyWorld(false);return true;
+}
+#endif

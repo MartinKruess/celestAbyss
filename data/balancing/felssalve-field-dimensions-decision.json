@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-felssalve-field-dimensions-1793499709066",
+  "status": "databaseDefinedUnrealPending",
+  "reference": "data/balancing/references/felssalve-splitterfelder.png",
+  "fields": {
+    "attackExecution": {
+      "hitCount": 5,
+      "hitCountScaling": {
+        "type": "table",
+        "values": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "damageValueScope": "perHit",
+      "targetMode": "singleEnemy",
+      "hitTimingStatus": "pending",
+      "secondarySplinters": {
+        "damageFractionOfPrimaryHit": 0.1,
+        "maxTargetsPerProjectile": 4,
+        "reselectEachProjectile": true,
+        "distinctWithinProjectile": true,
+        "excludesPrimaryTarget": true,
+        "unusedSlotsExpire": true,
+        "canCauseFurtherSplinters": false,
+        "region": "behindPrimaryTarget",
+        "geometryStatus": "defined",
+        "separateLateralFields": true,
+        "excludesCentralGap": true,
+        "selectionAcrossFields": "randomFromUnionWithoutReplacement",
+        "fieldNearWidthMeters": 2,
+        "fieldFarWidthMeters": 3,
+        "fieldDepthMeters": 2
+      }
+    },
+    "description_de": "Hebt Felsplatten aus dem Boden und schleudert sie auf ein Hauptziel. Beschwört fünf Felsplatten um den Anwender und schießt sie nacheinander auf das anvisierte Hauptziel; vor der letzten Platte liegt eine etwas längere Pause. Es gibt fünf Hauptzieltreffer. Jede Platte verursacht 611 physischen Grundschaden, +150 je weiterer Skillstufe bis 2711, zuzüglich einmal des aktuellen P-Angriffs. Jeder Einschlag erzeugt eine Splitterwelle hinter dem Hauptziel: bis zu vier verschiedene zufällige Nebenziele erhalten jeweils 10 Prozent des Schadens der jeweiligen Platte. Die Auswahl erfolgt je Platte neu aus den dann im Gebiet stehenden Gegnern. Das Hauptziel erhält keinen zusätzlichen Splitterschaden. Fehlende Nebenziele lassen Trefferplätze verfallen; keine Umverteilung auf bereits getroffene Gegner und keine weiteren Splitter aus Splittern. Die Splitter treffen zwei getrennte trapezförmige Felder seitlich hinter dem Hauptziel gemäß der Flächenreferenz: jedes Feld ist am Anfang 2 Meter breit, am Ende 3 Meter breit und 2 Meter tief. Diese bemaßte Form ersetzt den früheren Dreiecks-/30-Grad-Entwurf. Die normale Reichweite zum Hauptziel bleibt unverändert. Castzeit 0,6 Sekunden. Cooldown 65 Sekunden, −1 je weiterer Stufe bis 51 Sekunden. Vorläufige Animationsdauer 2,5 Sekunden; genaue Trefferzeitpunkte bleiben offen. Mana pro gesamter Anwendung: gerundet 25 Prozent des gesamten Grundschadens der Hauptziel-Platten, ohne Charakterangriff oder zusätzliche Gegnerzahl; 306 bis 3389. Kein DoT oder Kontrolleffekt. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten. Verbindliche Flächenreferenz: zwei getrennte seitliche Splitterfelder hinter dem Hauptziel entsprechend der Skizze; der Zwischenraum gehört nicht zum Splitterbereich. Bei jedem Platteneinschlag werden aus den Gegnern innerhalb dieser beiden Felder insgesamt bis zu vier verschiedene Nebenziele zufällig ausgewählt. Keine Treffer außerhalb der Felder und kein zusätzliches Kontingent pro Feld."
+  },
+  "placement": "Two separate lateral fields behind primary target per user sketch; near edge begins beside/behind target. Normal primary-target skill range unchanged. Existing random union selection and total secondary target limit retained.",
+  "supersedes": "Earlier triangular shape and 30-degree fan; use explicit trapezoid dimensions.",
+  "supersededBy": "data/balancing/felssalve-annotated-dimensions-decision.json"
+}

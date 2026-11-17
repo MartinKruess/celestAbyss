@@ -1,0 +1,21 @@
+{
+  "id": "demonic-blast-wider-cone",
+  "collection": "skills",
+  "filter": {
+    "nr": 227
+  },
+  "set": {
+    "attackArea": {
+      "shape": "cone",
+      "center": "caster",
+      "rangeMeters": 3.5,
+      "halfAngleDegrees": 60,
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "geometryStatus": "defined"
+    },
+    "description_de": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3,50 Metern Reichweite und 120 Grad Gesamtwinkel. Keine Zielbegrenzung. Physischer Grundangriff 272 auf Rang 1, +147 pro Rang bis 1.595 auf Rang 10. Magischer Grundangriff ab Rang 5: 153, danach +44 pro Rang bis 373 auf Rang 10. Mana: 25 Prozent des kombinierten Grundangriffs, gerundet, von 68 bis 492. Castzeit 0,2 Sekunden. Abklingzeit 135 Sekunden auf Rang 1, −2 Sekunden pro Rang bis 117 Sekunden.",
+    "description_eng": "Strikes all enemies in a 3.5-meter forward cone with a total angle of 120 degrees. Physical base attack starts at 272 and increases by 147 per rank to 1,595 at rank 10. Magical base attack starts at 153 on rank 5 and increases by 44 per rank to 373 at rank 10. Mana is 25 percent of combined base attack, rounded, from 68 to 492. Cast time 0.2 seconds. Cooldown starts at 135 seconds and drops by 2 per rank to 117 seconds."
+  },
+  "expectedHash": "39c663b1200fa44c9966d97df241419efb673f9c04b9faa2882e5522ff728a9f"
+}

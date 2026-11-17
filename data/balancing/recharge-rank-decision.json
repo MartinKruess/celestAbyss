@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-31",
+  "number": 123,
+  "name": "Wiederaufladung",
+  "class": "Herbalist/Witcher",
+  "rankReductionsSeconds": [
+    5,
+    8,
+    12
+  ],
+  "scope": "Permanent passive reduction for all own skills; no specific skill list or exclusions added.",
+  "burnOutSeparate": "The HP regeneration comparison does not authorize changing Ausbrennen cost amounts or intervals yet.",
+  "runtime": "Native cooldown reduction connected for offensive skills, healing and buffs. Short cooldowns clamp to zero. Tooltip shows effective cooldown with learned passives; no basic-attack or item cooldown modification."
+}

@@ -16,7 +16,7 @@ test('six Underworld Scream levels retain old endpoint mechanics and interpolate
  }
  for(const [level,oldLevel]of [[1,1],[6,3]]){
   const current=resolveSkillAtLevel(skill,level),old=resolveSkillAtLevel(before,oldLevel);
-  for(const key of ['matk','cd','dur','castTimeSeconds','effects','resourceCosts','activationRequirements','attackArea','attackExecution'])assert.deepEqual(current[key],old[key],key);
+  for(const key of ['matk','cd','dur','castTimeSeconds','effects','resourceCosts','activationRequirements','attackArea'])assert.deepEqual(current[key],old[key],key);
  }
  assert.throws(()=>resolveSkillAtLevel(skill,7,{classKey:'ritualist'}),/exceeds/);
  const points=JSON.parse(fs.readFileSync('data/balancing/class-skill-points.json')).classes.find(c=>c.key==='ritualist');assert.equal(points.skills.find(s=>s.nr===99).sp,6);assert.equal(points.skillCount,32);

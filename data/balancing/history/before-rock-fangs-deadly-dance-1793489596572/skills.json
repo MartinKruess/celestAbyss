@@ -1,0 +1,347 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04bd4",
+    "skillName_eng": "Deadly Dance",
+    "__v": 0,
+    "category": "active",
+    "cd": 68,
+    "charClass": [
+      "Villian",
+      "Shadowwarrior"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Trefferzeitpunkte und Bewegungsanimation werden im Spiel geprüft. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Leaps to an enemy and rapidly moves between sufficiently close enemies. Hit counts at skill levels 1 through 10 are 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Each reachable enemy is hit once before targets repeat. A single enemy receives every hit, including a boss. Three hits against two enemies distribute as 2 and 1; eight hits against eight enemies give one each. Base physical damage per hit increases from 138 by 37 per additional level to 471. At level 10 eight hits total 3768 skill base damage before character attack and defense. The Rogue finishes at the last target. Against a single target, ends on the opposite side of the enemy from the starting position. Mana cost 104 at level 1, maximum 942 at level 10. Cooldown is 68 seconds, cast time is 0.1 seconds. Existing 0.3 second execution remains provisional; target search radius is 3.5 meters around the player, not around an enemy. Each subsequent jump searches again within 3.5 meters of the current player position. The search radius follows the player. Hit timings and movement animation will be reviewed in game.",
+    "dmgType": "physical",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 113,
+    "patk": 138,
+    "skillName_de": "Tödlicher Tanz",
+    "skillpoints": 1,
+    "animationDurationSeconds": 0.3,
+    "animationTimingStatus": "provisional",
+    "castTimeSeconds": 0.1,
+    "hasLingeringDamage": false,
+    "mana": 104,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            104,
+            131,
+            212,
+            249,
+            358,
+            404,
+            540,
+            596,
+            760,
+            942
+          ],
+          "base": 104
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 138,
+        "perLevel": 37
+      }
+    },
+    "attackExecution": {
+      "hitCount": 3,
+      "hitCountScaling": {
+        "type": "table",
+        "values": [
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          8
+        ]
+      },
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "pending",
+      "targetDistribution": "roundRobinBeforeRepeating",
+      "canRepeatTarget": true
+    },
+    "movement": {
+      "type": "targetChain",
+      "finishAt": "lastTarget",
+      "singleTargetFinishSide": "oppositeStartingSide"
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "caster",
+      "centerTracking": "casterCurrentPosition",
+      "radiusMeters": 3.5,
+      "target": "enemiesInArea",
+      "evaluation": "perHit",
+      "timingStatus": "pending"
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 138,
+            "perLevel": 37
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "attackExecution",
+            "hitCountScaling"
+          ],
+          "rule": {
+            "kind": "rounded",
+            "mode": "round",
+            "rule": {
+              "kind": "linear",
+              "base": 2.5,
+              "perLevel": 0.5555555555555556
+            }
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 65,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 13,
+      "rankCosts": [
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49,
+        55,
+        61,
+        67
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6ad4d5ac4b9572cb1e0ce934",
+    "nr": 255,
+    "skillName_de": "Felszähne",
+    "skillName_eng": "Rock Fangs",
+    "category": "active",
+    "dmgType": "physical",
+    "charClass": [
+      "Shamane",
+      "High Elves"
+    ],
+    "maxSkillLv": 20,
+    "maxUpgradeLv": 10,
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "skillpoints": 1,
+    "patk": 73,
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 73,
+        "perLevel": 46
+      }
+    },
+    "mana": 18,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "base": 18,
+          "values": [
+            18,
+            30,
+            41,
+            53,
+            64,
+            76,
+            87,
+            99,
+            110,
+            122,
+            133,
+            145,
+            156,
+            168,
+            179,
+            191,
+            202,
+            214,
+            225,
+            237
+          ]
+        }
+      }
+    ],
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "castTimeSeconds": 0.1,
+    "cd": 34,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 34,
+      "perLevel": -1
+    },
+    "hasLingeringDamage": false,
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "defined"
+    },
+    "attackArea": {
+      "shape": "circle",
+      "center": "selectedTarget",
+      "geometryStatus": "pending",
+      "target": "enemiesInArea",
+      "evaluation": "atImpact"
+    },
+    "description_de": "Lässt große, überkreuzte Felsspitzen um das anvisierte Ziel aus dem Boden schießen. Verursacht einmalig physischen Schaden an Gegnern in einem kleinen kreisförmigen Bereich um das Ziel; eng beieinanderstehende Gegner können gemeinsam getroffen werden. Grundschaden 73 auf Stufe 1, +46 je weiterer Stufe bis 947 auf Stufe 20, zuzüglich einmal des aktuellen P-Angriffs je getroffenem Gegner. Keine Verlangsamung, kein DoT und kein zusätzlicher Kontroll- oder Mehrfachtreffereffekt. Castzeit 0,1 Sekunden. Cooldown 34 Sekunden auf Stufe 1, −1 je weiterer Stufe bis 15 auf Stufe 20. Mana-Kosten entsprechen je Stufe gerundet 25 Prozent des Skill-Grundschadens, ohne Charakterangriff oder Gegnerzahl: 18 bis 237 Mana. Genauer Flächenradius, Reichweite und Animation noch offen. Weisheit des Salamanders erhöht den physischen Schaden und reduziert als allgemeiner Skillrabatt auch die Mana-Kosten.",
+    "description_eng": "Crossing rock spikes erupt around the selected target, dealing one physical hit to enemies in a small circular area. Closely grouped enemies can be hit together. Base damage 73 at level 1 plus 46 per additional level to 947 at level 20, plus full current physical attack once per target. No slow, damage over time, additional control or multi-hit effect. Cast time 0.1 seconds. Cooldown 34 seconds minus 1 per additional level to 15. Mana per level is rounded from 25 percent of skill base damage, excluding character attack and target count: 18 to 237. Exact area radius, range and animation remain undefined. Wisdom of the Salamander boosts physical damage and its general skill Mana discount applies.",
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 73,
+            "perLevel": 46
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 34,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 37,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 5,
+      "rankCosts": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Skill227BladeUpDown/A_DemonischeSchockwelle_SchneidenSenkrecht",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Skill227BladeUpDown/L_DemonischeSchockwelle_SchneidenSenkrecht",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Skill227BladeUpDown/LS_DemonischeSchockwelle_SchneidenSenkrecht",
+  "fps": 60,
+  "duration": 1.9,
+  "rightRelease": 17,
+  "axeFree": 30,
+  "catch": 62,
+  "impact": 81,
+  "wave": 85,
+  "rotationDegrees": 600,
+  "stanceReturn": 114,
+  "leftGripErrorCmAtDip": 7.105427357601002e-15,
+  "gripErrorCmAtCatch": [
+    1.6428758572409246,
+    7.105427357601002e-15
+  ],
+  "gripErrorCmAtImpact": [
+    2.5618982671915014e-14,
+    1.7763568394002505e-14
+  ],
+  "axeMinimumHeightCm": -2.5,
+  "waveHeightCm": 60.64516081005859,
+  "dustPreview": {
+    "groundDrawFrame": 80,
+    "bladeRiseFrames": [
+      84,
+      90
+    ],
+    "frontReleaseFrame": 90
+  },
+  "plantedHoldThroughFrame": 95,
+  "recoveryFrames": [
+    96,
+    114
+  ]
+}

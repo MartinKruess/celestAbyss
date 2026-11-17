@@ -1,0 +1,24 @@
+{
+  "clip": "/Game/Combat/Animations/CrystalGreataxe/Skill227SideThrow/A_DemonischeSchockwelle_Seitwurf",
+  "level": "/Game/Combat/Animations/CrystalGreataxe/Skill227SideThrow/L_DemonischeSchockwelle_Seitwurf",
+  "sequence": "/Game/Combat/Animations/CrystalGreataxe/Skill227SideThrow/LS_DemonischeSchockwelle_Seitwurf",
+  "fps": 60,
+  "duration": 1.9,
+  "rightRelease": 17,
+  "axeFree": 30,
+  "catch": 62,
+  "impact": 81,
+  "wave": 85,
+  "rotationDegrees": 600,
+  "stanceReturn": 114,
+  "leftGripErrorCmAtDip": 7.105427357601002e-15,
+  "gripErrorCmAtCatch": [
+    7.652779469160725e-14,
+    0.24623002753851017
+  ],
+  "gripErrorCmAtImpact": [
+    7.105427357601002e-15,
+    1.5888218580782548e-14
+  ],
+  "axeMinimumHeightCm": -2.5
+}

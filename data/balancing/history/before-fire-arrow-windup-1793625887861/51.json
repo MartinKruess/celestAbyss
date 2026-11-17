@@ -1,0 +1,219 @@
+{
+  "_id": "6acc1c7e4826525c70d04b96",
+  "skillName_eng": "Fire Arrow",
+  "__v": 0,
+  "category": "active",
+  "cd": 23,
+  "charClass": [
+    "Summoner",
+    "Soulseeker",
+    "Archer",
+    "Hunter"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Schießt einen brennenden Pfeil auf dein Ziel. Verursacht einmalig physischen Grundschaden von 67, plus 19 je weiterer Stufe, bis zu 428 auf Stufe 20. Mana-Kosten 17 auf Stufe 1, +5 je weiterer Stufe, maximal 112 auf Stufe 20. Cooldown 23 Sekunden auf Stufe 1, sinkend gemäß ganzzahliger Stufentabelle bis auf 9 Sekunden auf Stufe 20. Zusätzliche Castzeit 0 Sekunden, vorläufige Flug-/Ausführungsanimation 0,8 Sekunden. Kein zusätzlicher DoT festgelegt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+  "description_eng": "Shoots a burning arrow at your target, dealing physical damage once. Base damage starts at 67 and increases by 19 per additional level to 428 at level 20. Mana cost 17 at level 1, maximum 112 at level 20. Cooldown 23 seconds at level 1, decreasing through an integer level table to 9 seconds at level 20. Additional cast time is 0 seconds; provisional travel/execution animation is 0.8 seconds. No additional damage over time is defined.",
+  "dmgType": "physical",
+  "maxSkillLv": 20,
+  "maxUpgradeLv": 10,
+  "nr": 51,
+  "patk": 67,
+  "skillName_de": "Feuerpfeil",
+  "skillpoints": 1,
+  "castTimeSeconds": 0,
+  "animationDurationSeconds": 0.8,
+  "animationTimingStatus": "provisional",
+  "cooldownScaling": {
+    "type": "table",
+    "values": [
+      23,
+      23,
+      22,
+      21,
+      20,
+      20,
+      19,
+      18,
+      17,
+      17,
+      16,
+      15,
+      14,
+      14,
+      13,
+      12,
+      11,
+      11,
+      10,
+      9
+    ]
+  },
+  "hasLingeringDamage": false,
+  "mana": 17,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 17,
+        "perLevel": 5
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 67,
+      "perLevel": 19
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "cooldownScaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0.1,
+          "rule": {
+            "kind": "periodicSteps",
+            "base": 23,
+            "steps": [
+              0,
+              -1,
+              -1,
+              -1
+            ]
+          }
+        },
+        "source": "verifiedExistingLevels"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 17,
+            "perLevel": 5
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 67,
+          "perLevel": 19
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending",
+    "classOverrides": {
+      "hunter": 6,
+      "summoner": 6
+    }
+  },
+  "skillPointCosts": {
+    "firstLevel": 5,
+    "rankCosts": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "classRankCosts": {
+      "hunter": [
+        12,
+        12,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16,
+        17,
+        17,
+        17,
+        18,
+        18
+      ],
+      "summoner": [
+        12,
+        12,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16,
+        17,
+        17,
+        17,
+        18,
+        18
+      ]
+    },
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

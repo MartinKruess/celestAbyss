@@ -1,0 +1,153 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestBatchArea.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerState.h"
+#include "CelestPlayerController.h"
+#include "CelestCreature.h"
+#include "Components/BoxComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/World.h"
+#include "Engine/Engine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/CommandLine.h"
+#include "Serialization/JsonSerializer.h"
+#include "TimerManager.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBatchAreaTest,"Celest.Skills.BatchArea",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestBatchAreaTest::RunTest(const FString&)
+{
+ FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;
+ if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
+ FCelestAdmission A;TMap<int32,FCelestSkillSummary> Skills;
+ for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
+ TestEqual(TEXT("All twenty-one defined plans cross real admission protocol"),Skills.Num(),21);
+ auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
+ const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
+ const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestTrue(TEXT("Cone includes its widened side"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{150,200,0}));
+ TestFalse(TEXT("Cone excludes beyond sixty degrees"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{100,200,0}));
+ TestTrue(TEXT("Cone includes extended range"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{349,0,0}));
+ TestFalse(TEXT("Cone excludes beyond 3.5 meters"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{351,0,0}));
+ TestEqual(TEXT("High rank exports the magic channel"),Cone->GetNumberField(TEXT("magicalBaseDamage")),373.);
+ const auto& LowRank=Skills[227].ProjectileRanks[3];
+ TSharedPtr<FJsonObject> LowCone;
+ FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(LowRank.AreaExecutionJson),LowCone);
+ TestEqual(TEXT("Rank four has no magic channel"),LowCone->GetNumberField(TEXT("magicalBaseDamage")),0.);
+ auto Invalid=Parse(31);Invalid->SetNumberField(TEXT("radius"),-1);TestFalse(TEXT("Negative radius rejected"),CelestBatchArea::Validate(Invalid,31));TestFalse(TEXT("Plan cannot substitute another skill"),CelestBatchArea::Validate(Rect,31));
+ auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
+ auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);auto* State=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(State);PC->Possess(C);C->SetPlayerState(State);State->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ for(const auto& Pair:Skills){State->Skills.RemoveAll([&](const auto& X){return X.Number==Pair.Key;});State->Skills.Add(Pair.Value);}State->Mana.Current=State->Mana.Maximum;
+ auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
+ auto* First=Spawn({3200,0,100});auto* Second=Spawn({3300,0,100});auto* Behind=Spawn({2900,0,100});auto Rank=Skills[8].ProjectileRanks.Last();Rank.CastSeconds=0;const double ManaBefore=State->Mana.Current;FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=8;State->Progress.ToolbarSkills={Binding};State->Skills.FindByPredicate([](const auto& X){return X.Number==8;})->ProjectileRanks.Last().CastSeconds=0;
+ C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestTrue(TEXT("Real toolbar cast hits all rectangle recipients"),First->Health<1e7&&Second->Health<1e7);TestEqual(TEXT("Behind enemy is outside rectangle"),Behind->Health,1e7);TestTrue(TEXT("Activation pays mana once"),FMath::IsNearlyEqual(State->Mana.Current,ManaBefore-Rank.Mana,.01));TestTrue(TEXT("One shared cooldown starts"),State->SkillCooldownRemaining(8,W->TimeSeconds)>0);const double After=First->Health;C->CompleteBatchArea();TestEqual(TEXT("Repeated completion does not hit again"),First->Health,After);
+ const FString OriginalClass = State->Character.ClassKey;
+ State->Character.ClassKey = TEXT("butcher");
+ State->Mana.Current = State->Mana.Maximum;
+ auto ShockwaveRank = Skills[227].ProjectileRanks.Last();
+ ShockwaveRank.CastSeconds = .2; // An older admission must still match the approved release frame.
+ const double BeforeShockwave = State->Mana.Current;
+ C->StartBatchArea(Skills[227], ShockwaveRank, nullptr);
+ TestEqual(TEXT("Butcher shockwave uses the authored release time"),
+           W->GetTimerManager().GetTimerRate(C->CastAction.Timer), 1.5f);
+ TestEqual(TEXT("Windup does not spend mana"), State->Mana.Current, BeforeShockwave);
+ C->CancelSkillCast();
+ TestEqual(TEXT("Cancelling the windup clears the cast"), C->CastingSkill, 0);
+ TestEqual(TEXT("Cancelled shockwave does not spend mana"), State->Mana.Current, BeforeShockwave);
+ C->SetActorLocation({5000,0,100});
+ auto* MixedTarget=Spawn({5200,0,100});
+ ShockwaveRank.HitEffects.bGuaranteedCritical=true;
+ auto* MixedPulse=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Mixed shockwave initializes"),MixedPulse->Initialize(C,nullptr,227,ShockwaveRank,Cone,0));
+ const double MixedHealth=MixedTarget->Health;
+ MixedPulse->Destroy();
+ MixedTarget->Destroy();
+ auto* PhysicalTarget=Spawn({5200,0,100});
+ auto PhysicalCone=Parse(227);PhysicalCone->SetNumberField(TEXT("magicalBaseDamage"),0);
+ auto* PhysicalPulse=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Physical-only shockwave initializes"),PhysicalPulse->Initialize(C,nullptr,227,ShockwaveRank,PhysicalCone,0));
+ TestTrue(TEXT("The same shockwave pulse deals its magical component"),MixedHealth<PhysicalTarget->Health);
+ PhysicalPulse->Destroy();
+ PhysicalTarget->Destroy();
+ State->Character.ClassKey = OriginalClass;
+ C->SetActorLocation({10000,0,100});auto* Center=Spawn({10100,0,100});auto* Other=Spawn({10200,0,100});auto* Leaving=Spawn({10000,100,100});auto* Entering=Spawn({11000,0,100});auto Electric=Parse(31);auto ElectricRank=Skills[31].ProjectileRanks.Last();auto* Field=W->SpawnActor<ACelestBatchArea>();Field->Initialize(C,Center,31,ElectricRank,Electric,0);TestTrue(TEXT("Field origin captures selected target"),Field->GetActorLocation().Equals(Center->GetActorLocation(),.01));const double OtherInitial=Other->Health,LeaveInitial=Leaving->Health;Leaving->SetActorLocation({11000,100,100});Entering->SetActorLocation({10100,100,100});Center->SetActorLocation({12000,0,100});W->TimeSeconds+=2;Field->Tick(.02f);TestTrue(TEXT("Stationary field does not follow initial target"),FMath::IsNearlyEqual(Field->GetActorLocation().X,10100.,.01));TestTrue(TEXT("New entrant receives next tick"),Entering->Health<1e7);TestEqual(TEXT("Leaver receives no further tick"),Leaving->Health,LeaveInitial);TestTrue(TEXT("Remaining target receives next tick"),Other->Health<OtherInitial);Field->Destroy();
+ C->SetActorLocation({20000,0,100});auto* HealTarget=Spawn({20100,0,100});auto Ether=Parse(9);auto EtherRank=Skills[9].ProjectileRanks.Last();auto* Rain=W->SpawnActor<ACelestBatchArea>();Rain->Initialize(C,HealTarget,9,EtherRank,Ether,0);State->Health.Current=State->Health.Maximum*.25;const double HP=State->Health.Current,TargetHP=HealTarget->Health;TestEqual(TEXT("No initial rain hit"),TargetHP,1e7);W->TimeSeconds+=2;Rain->Tick(.02f);const double Damage=TargetHP-HealTarget->Health;TestTrue(TEXT("Rain deals damage after two seconds"),Damage>0);TestTrue(TEXT("Rain heals fifteen percent of actual health damage"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));Rain->Destroy();
+ auto Pillar=Parse(258);TestFalse(TEXT("Pillar excludes its platform footprint"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{50,0,0}));TestTrue(TEXT("Pillar hits one-meter ring beyond platform"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{150,0,0}));TestFalse(TEXT("Pillar excludes beyond outer four-meter diameter"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{201,0,0}));
+ State->SkillCooldowns.Empty();State->Mana.Current=State->Mana.Maximum;Binding.Number=180;State->Progress.ToolbarSkills={Binding};const double ResourceBefore=State->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestEqual(TEXT("Deferred soul skill cannot execute without resource runtime"),State->Mana.Current,ResourceBefore);TestEqual(TEXT("Deferred resource skill cannot start cooldown"),State->SkillCooldownRemaining(180,W->TimeSeconds),0.);
+
+ // Cast transitions use the real toolbar and completion path on the same pawn.
+ FCelestSkillSummary Heal;Heal.Number=9001;Heal.LearnedLevel=1;Heal.bLearnedLevelKnown=true;
+ FCelestHealingRank Healing;Healing.Mana=7;Healing.CastSeconds=.1;Healing.CooldownSeconds=1;
+ FCelestHealPulse HealingPulse;HealingPulse.Flat=50;Healing.Pulses.Add(HealingPulse);Heal.HealingRanks.Add(Healing);
+ FCelestSkillSummary Buff;Buff.Number=9002;Buff.LearnedLevel=1;Buff.bLearnedLevelKnown=true;
+ FCelestMovementBuffRank BuffRank;BuffRank.Mana=11;BuffRank.CastSeconds=.1;BuffRank.CooldownSeconds=1;BuffRank.DurationSeconds=10;
+ Buff.MovementBuffRanks.Add(BuffRank);State->Skills.Add(Heal);State->Skills.Add(Buff);
+ FCelestSkillSummary Physical=Skills[8];Physical.Number=9003;Physical.ProjectileRanks.Last().AreaExecutionJson.Empty();Physical.ProjectileRanks.Last().AreaRadiusCentimeters=300;
+ Physical.ProjectileRanks.Last().BaseDamage=20;Physical.ProjectileRanks.Last().CastSeconds=0;Physical.ProjectileRanks.Last().bPhysicalDirect=true;State->Skills.Add(Physical);
+ C->SetActorLocation({3000,0,100});
+ for(int32 AttackNumber:{8,9003})for(bool CancelAttack:{false,true})for(int32 NextNumber:{9001,9002})
+ {
+  W->TimeSeconds+=100;State->SkillCooldowns.Reset();State->ActiveBuffs.Reset();State->Mana.Current=State->Mana.Maximum;State->Health.Current=State->Health.Maximum;
+  auto* Attack=State->Skills.FindByPredicate([=](const auto& V){return V.Number==AttackNumber;});Attack->ProjectileRanks.Last().CastSeconds=CancelAttack?.1:0;
+  Binding.Number=AttackNumber;State->Progress.ToolbarSkills={Binding};C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+  if(CancelAttack)C->CancelSkillCast();
+  TestEqual(TEXT("Previous area cast ends"),C->CastingSkill,0);
+  const double EnemyHealth=First->Health;const double Mana=State->Mana.Current;
+  State->Health.Current=State->Health.Maximum-100;
+  const double Health=State->Health.Current;
+  Binding.Number=NextNumber;State->Progress.ToolbarSkills={Binding};C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();
+  TestEqual(TEXT("Support cast ends after area cast"),C->CastingSkill,0);
+  TestEqual(TEXT("Support cast never repeats old area damage"),First->Health,EnemyHealth);
+  TestTrue(TEXT("Support cast pays its own mana once"),FMath::IsNearlyEqual(State->Mana.Current,Mana-(NextNumber==9001?7:11),.01));
+  TestTrue(TEXT("Support cast starts its own cooldown"),State->SkillCooldownRemaining(NextNumber,W->TimeSeconds)>0);
+  if(NextNumber==9001)TestEqual(TEXT("Healing after an area cast restores health"),State->Health.Current,Health+50);
+  else TestTrue(TEXT("Buff after an area cast becomes active"),State->ActiveBuffs.ContainsByPredicate([](const auto& V){return V.Number==9002;}));
+ }
+
+ // A real collision wall must block both damage and aura, including newly acquired cover.
+ C->SetActorLocation({30000,0,100});
+ auto* AuraCenter=Spawn({30000,0,100});auto* Covered=Spawn({30200,0,100});auto* Open=Spawn({30000,200,100});
+ auto AuraPlan=Parse(31);
+ auto Effect=MakeShared<FJsonObject>();Effect->SetStringField(TEXT("key"),TEXT("audit-cover"));Effect->SetStringField(TEXT("kind"),TEXT("stat"));Effect->SetStringField(TEXT("stat"),TEXT("movementSpeed"));
+ Effect->SetNumberField(TEXT("value"),.2);Effect->SetNumberField(TEXT("seconds"),1);Effect->SetNumberField(TEXT("stack"),0);Effect->SetNumberField(TEXT("cap"),0);Effect->SetBoolField(TEXT("aura"),true);
+ AuraPlan->SetArrayField(TEXT("effects"),{MakeShared<FJsonValueObject>(Effect)});AuraPlan->SetNumberField(TEXT("duration"),10);
+ auto* Wall=W->SpawnActor<AActor>();auto* Box=NewObject<UBoxComponent>(Wall);Wall->SetRootComponent(Box);Box->InitBoxExtent({10,60,200});Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();Wall->SetActorLocation({30100,0,100});
+ auto* Aura=W->SpawnActor<ACelestBatchArea>();Aura->Initialize(C,AuraCenter,31,ElectricRank,AuraPlan,0);
+ TestEqual(TEXT("Wall blocks area damage"),Covered->Health,1e7);
+ TestTrue(TEXT("Wall blocks aura application"),Covered->Debuffs.IsEmpty());
+ TestTrue(TEXT("Unobstructed target receives damage and aura"),Open->Health<1e7&&!Open->Debuffs.IsEmpty());
+ Box->SetCollisionEnabled(ECollisionEnabled::NoCollision);Aura->Tick(.05);
+ TestTrue(TEXT("Removing cover enables aura"),!Covered->Debuffs.IsEmpty());
+ FCelestDebuffSpec Independent;Independent.Key=TEXT("independent");Independent.Kind=TEXT("stat");Independent.Stat=TEXT("movementSpeed");Independent.Value=.1;Independent.Seconds=10;
+ Covered->ApplyDebuffEffect(9004,State,PC,Independent);
+ Box->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);Aura->Tick(.05);
+ TestEqual(TEXT("New cover removes only this field's aura"),Covered->Debuffs.Num(),1);
+ TestTrue(TEXT("Unrelated debuff survives cover"),Covered->Debuffs.ContainsByPredicate([](const auto& D){return D.Key==TEXT("independent");}));
+ Aura->Destroy();Wall->Destroy();
+ // Changed plan data must control execution, including geometry beyond the old 1000cm query.
+ State->Skills.Reset();State->ActiveBuffs.Reset();C->SetActorLocation({50000,0,100});
+ auto PlatePlan=Parse(256);auto SP=PlatePlan->GetObjectField(TEXT("splinters"));
+ SP->SetNumberField(TEXT("max"),1);SP->SetNumberField(TEXT("fraction"),.4);SP->SetNumberField(TEXT("depth"),1200);
+ auto* PlateMain=Spawn({50100,0,100});auto* SplinterA=Spawn({51200,300,100});auto* SplinterB=Spawn({51200,-300,100});
+ auto PlateRank=Skills[256].ProjectileRanks.Last();PlateRank.HitEffects={};PlateRank.HitEffects.bGuaranteedHit=true;PlateRank.HitEffects.bGuaranteedCritical=true;
+ auto* Plate=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Modified splitter plan initializes"),Plate->Initialize(C,PlateMain,256,PlateRank,PlatePlan,0));
+ const int32 SplinterHits=int32(SplinterA->Health<1e7)+int32(SplinterB->Health<1e7);
+ TestEqual(TEXT("Configured maximum one replaces hardcoded four"),SplinterHits,1);
+ const double MainLoss=1e7-PlateMain->Health,SplitLoss=(1e7-SplinterA->Health)+(1e7-SplinterB->Health);
+ TestTrue(TEXT("Configured forty percent replaces hardcoded ten percent"),MainLoss>0&&FMath::IsNearlyEqual(SplitLoss,MainLoss*.4,.01));
+ Plate->Destroy();SP->SetNumberField(TEXT("max"),1.5);
+ TestFalse(TEXT("Fractional target limit is rejected"),CelestBatchArea::Validate(PlatePlan,256));
+
+ C->SetActorLocation({60000,0,100});auto* PullMain=Spawn({60000,0,100});auto PullPlan=Parse(118);
+ PullPlan->SetArrayField(TEXT("pullZones"),{MakeShared<FJsonValueNumber>(.5),MakeShared<FJsonValueNumber>(1.)});
+ PullPlan->SetArrayField(TEXT("pullSpeeds"),{MakeShared<FJsonValueNumber>(.2),MakeShared<FJsonValueNumber>(.6)});
+ auto* Pull=W->SpawnActor<ACelestBatchArea>();TestTrue(TEXT("Variable pull zones initialize"),Pull->Initialize(C,PullMain,118,Skills[118].ProjectileRanks.Last(),PullPlan,0));
+ TestEqual(TEXT("Inner speed comes from plan"),Pull->Execution.PullSpeed(.5),.2);
+ TestEqual(TEXT("Outer speed comes from plan"),Pull->Execution.PullSpeed(.75),.6);Pull->Destroy();
+ PullPlan->SetArrayField(TEXT("pullSpeeds"),{MakeShared<FJsonValueNumber>(.2)});
+ TestFalse(TEXT("Mismatched zone and speed counts are rejected"),CelestBatchArea::Validate(PullPlan,118));
+ PullPlan->SetArrayField(TEXT("pullSpeeds"),{MakeShared<FJsonValueNumber>(.2),MakeShared<FJsonValueNumber>(.6)});
+ PullPlan->SetArrayField(TEXT("pullZones"),{MakeShared<FJsonValueNumber>(.8),MakeShared<FJsonValueNumber>(.5)});
+ TestFalse(TEXT("Unordered or incomplete zones are rejected"),CelestBatchArea::Validate(PullPlan,118));
+ GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
+}
+#endif

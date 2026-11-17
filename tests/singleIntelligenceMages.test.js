@@ -2,20 +2,37 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import skills from '../data/skills.json' with {type:'json'};
 import model from '../data/balancing/attribute-model.json' with {type:'json'};
-import decision from '../data/balancing/single-intelligence-mages-decision.json' with {type:'json'};
 import {conversionDelta,simulateClass} from '../services/timedDamageSimulation.js';
-test('mixed INT passives lose only the special attribute; pure sources convert to INT',()=>{
- for(const nr of [60,208,236]){const before=decision.beforeSkills.find(s=>s.nr===nr),after=skills.find(s=>s.nr===nr);assert.deepEqual(after.statScaling.int,before.statScaling.int);assert.equal(after.faith,undefined);assert.equal(after.vic,undefined);}
- assert.deepEqual(skills.find(s=>s.nr===116).statScaling.int,decision.beforeSkills.find(s=>s.nr===116).statScaling.faith);
- assert.equal(skills.find(s=>s.nr===120).soulStorageSettings.bonusStat,'int');
- for(const key of ['luminet','ritualist'])assert.equal(conversionDelta(model,key,'intelligence',10).magicalAttack,18);
+import {soulReserveAttackBonus} from '../services/soulReserveBonus.js';
+
+test('current skills cannot grant the retired Faith or Victim attributes',()=>{
+ const retired=new Set(['faith','vic','victim']);
+ const inspect=(value,path)=>{
+  if(!value||typeof value!=='object')return;
+  for(const [key,child] of Object.entries(value)){
+   if(retired.has(key))assert.ok(child===0||child===null,`${path}.${key} must not grant a retired attribute`);
+   if(['attribute','sourceStat','targetStat','bonusStat','stat'].includes(key))assert.equal(retired.has(child),false,`${path}.${key}`);
+   inspect(child,`${path}.${key}`);
+  }
+ };
+ for(const skill of skills)inspect(skill,`skill ${skill.nr}`);
 });
-test('all six weapons preserve their bonus amount without retaining Faith or Victim',()=>{
- for(const before of decision.beforeItems){const after=decision.afterItems.find(i=>i._id===before._id);assert.equal(after.attributes.int,(before.attributes.faith??0)+(before.attributes.victim??0));assert.equal(after.attributes.faith,undefined);assert.equal(after.attributes.victim,undefined);}
+
+test('Luminet and Ritualist use Intelligence without a second Faith or Victim attack conversion',()=>{
+ for(const key of ['luminet','ritualist']){
+  assert.equal(conversionDelta(model,key,'intelligence',10).magicalAttack,18);
+  for(const attribute of ['faith','victim'])assert.equal(conversionDelta(model,key,attribute,1000).magicalAttack??0,0);
+ }
 });
-test('Reaper grants live INT conversion and the full-reserve comparison does not count it twice',()=>{
+
+test('Reaper stores souls without implicit attack attributes; Zahl der Opfer grants its explicit bonus',()=>{
+ const reaper=skills.find(s=>s.nr===120),reserve=skills.find(s=>s.nr===241);
+ assert.equal(reaper.soulStorageSettings.resource,'soulFragments');
+ assert.equal(reaper.soulStorageSettings.bonusStat,undefined);
+ for(const [souls,expected] of [[0,0],[9,0],[10,3],[19,3],[100,30],[1000,30]])
+  assert.equal(soulReserveAttackBonus(reserve,souls),expected);
  const stats={maxHealth:10000,maxMana:100,physicalAttack:0,magicalAttack:100,attackSpeed:1,healthRegen:0,manaRegen:0};
- const reaper=skills.find(s=>s.nr===120);const attack={nr:900,skillName_de:'Fixture',maxSkillLv:1,matk:10,cd:10,castTimeSeconds:0,resourceCosts:[]};
- const run=full=>simulateClass({pre:{key:'ritualist',name:'Fixture',weapons:[],includedSkills:full?[120]:[],stats:{...stats,magicalAttack:100+(full?36:0)}},skills:[reaper,attack],model,attackNumbers:[900],config:{duration:.1,attackMode:'skillsOnly'}});
- assert.equal(run(false).skillDamage,329.26);assert.equal(run(true).skillDamage,329.26);
+ const attack={nr:900,skillName_de:'Fixture',maxSkillLv:1,matk:10,cd:10,castTimeSeconds:0,resourceCosts:[]};
+ const run=includedSkills=>simulateClass({pre:{key:'ritualist',name:'Fixture',weapons:[],includedSkills,stats},skills:[reaper,attack],model,attackNumbers:[900],config:{duration:.1,attackMode:'skillsOnly'}});
+ assert.equal(run([120]).skillDamage,run([]).skillDamage);
 });

@@ -1,3 +1,6 @@
+import catalog from '../data/skills.json' with {type:'json'};
+import {resolveSkillAtLevel} from './skillLevel.js';
+import {learnableSkillLevel} from './skillLearningLimits.js';
 import {isPassiveSkill} from './skillClassification.js';
 import {curveValue} from './rotationDamage.js';
 
@@ -24,4 +27,21 @@ export function targetedSkillModifiers(skills,includedSkills,skillNumber){
   }
  }
  return {damageMultiplier,physicalDamageMultiplier,magicalDamageMultiplier,manaMultiplier,cooldownReduction,castTimeReduction,extraFlatDamage,replacementSkillName_de,replacementSkillName_eng};
+}
+
+export function buildTargetedModifierRanks(skill,classKey){
+ if(!isPassiveSkill(skill))return [];
+ const eligible=e=>!e.damageSchool&&!e.applicationTrigger&&((e.appliesTo==='specificSkill'&&Number.isInteger(e.targetSkillNumber))||(e.appliesTo==='allSkills'&&['damageBonus','resourceCostReduction'].includes(e.type)))
+  &&['damageBonus','resourceCostReduction','cooldownReduction','castTimeReduction'].includes(e.type)
+  &&(e.type!=='resourceCostReduction'||e.resource==='mana');
+ if(!(skill.effects??[]).some(eligible))return [];
+ return Array.from({length:learnableSkillLevel(skill,classKey)},(_,i)=>{
+  const s=resolveSkillAtLevel(skill,i+1,{classKey});
+  return {effects:(s.effects??[]).filter(e=>eligible(e)&&(!e.minimumSkillLevel||i+1>=e.minimumSkillLevel)).map(e=>({
+   skillNumber:e.appliesTo==='specificSkill'?e.targetSkillNumber:0,
+   kind:e.type==='damageBonus'?(e.unit==='flat'?'damageFlat':'damageFraction'):e.type==='resourceCostReduction'?'manaFraction':e.type==='cooldownReduction'?'cooldownSeconds':'castSeconds',
+   physical:e.damageTypes?.length?e.damageTypes.includes('physical'):!(e.type==='damageBonus'&&e.unit==='flat'&&catalog.find(t=>t.nr===e.targetSkillNumber)?.damageType==='magical'),magical:e.damageTypes?.length?e.damageTypes.includes('magical'):!(e.type==='damageBonus'&&e.unit==='flat'&&catalog.find(t=>t.nr===e.targetSkillNumber)?.damageType==='physical'),
+   value:e.value,replacementName:e.replacementSkillName_de??''
+  }))};
+ });
 }

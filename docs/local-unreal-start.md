@@ -1,0 +1,103 @@
+# Lokaler Unreal-Start
+
+Stand 1. November 2026: aktueller Build ins eigentliche Spielprojekt installiert,
+Backend bereit, Dedicated unter dem vorhandenen Supervisor und Editor bis zur
+normalen Charakterauswahl gestartet. Kein zusätzlicher Testlauf beim Deploy.
+
+Spielprojekt: `E:/CelestAbyss_UE/CelestAbyss/CelestAbyss.uproject`.
+Nach Charaktereinstieg öffnet **K** den Skillbaum der jeweiligen Klasse.
+Die gespeicherten Definitionen und Ausführungen sind angebunden; persönliche
+Lernstände und Toolbar-Belegungen werden aus dem normalen Charakterstand geladen.
+
+Vorhandene Startpunkte aus `D:/Projects/celestAbyss`:
+
+- Backend: `node server.js`.
+- Dedicated: `node unreal/StartDedicated.mjs --start`. Dieser Starter übernimmt
+  Authentifizierung, Instanzregistrierung und Speicherprüfung; keine Schlüssel
+  in Befehlszeilen oder Clientassets kopieren.
+- Editor/Charakterauswahl: `powershell -ExecutionPolicy Bypass -File unreal/StartDevelopment.ps1 -Mode Selection`.
+
+Bereits laufende Komponenten nicht zusätzlich starten. Der Editor verwendet
+`/Game/Frontend/L_Frontend`, der Dedicated `/Game/ThirdPerson/Lvl_ThirdPerson`.
+Logs und Startnachweis: `tmp/deploy-start.json`, `tmp/dedicated-supervisor.log`,
+`tmp/dedicated-unreal.log`; Editor unter Saved/Logs im Spielprojekt.
+Mechanikübersichten: `single-target-runtime.md`, `physical-melee-areas.md`.
+
+## Charaktereinstieg nach Replikationsfix (2026-11-01)
+
+Der Dedicated lief beim gemeldeten Ladehänger bereits. Die Übertragung des
+PlayerState scheiterte an 90.726 Byte gegenüber maximal 65.536 Byte pro Bunch.
+FCelestProjectileRank repliziert jetzt ausschließlich elf vom Client benötigte
+Felder; vollständige Ausführungswerte bleiben auf dem Dedicated vorhanden.
+Eine Reflection-Prüfung sichert die vollständige Feldliste gegen Erweiterungen ab.
+
+Neu gebaut, installiert und alle 30 nativen Testgruppen erfolgreich geprüft.
+Danach Schurki über den normalen Login und Charaktereinstieg geladen:
+Clientmeldung am 2026-11-01 00:25:19 UTC:
+`[CelestDev] Dedicated Server admitted the test character; gameplay ready.`
+Charakter im Testlevel, Lebens-/Manawerte und Skilltoolbar anschließend visuell
+bestätigt. Kein Kampf-/Balancingtest. Charakterauswahl oder ein offener Port allein
+reichen künftig nicht als Nachweis für einen funktionierenden Spieleinstieg.
+Nachweise: `tmp/replication-start-fix-tests.log`,
+`tmp/replication-start-fix-installed.json`, Clientlog im Spielprojekt.
+
+
+## Klassenübergreifende Replikationsprüfung
+
+Ein erfolgreicher Beitritt mit einer Klasse gilt nicht als Nachweis für die
+anderen Skillkataloge. Der Tank meldete nach dem ersten ProjectileRank-Fix noch
+75.010 Byte im PlayerState-Bunch (Grenze 65.536 Byte).
+
+Die native Stealth-Testgruppe serialisiert deshalb zusätzlich die vollständigen
+Skillkataloge aller Klassen aus `buildSkillLearningFixtures.js` mit
+`FRepLayout::SerializePropertiesForStruct`. Pro Katalog gilt ein Budget unter
+48.000 Byte, damit Platz für übrigen PlayerState und Protokoll bleibt. Das ist
+eine Katalogmessung, keine Messung des vollständigen Actor-Bunches; den normalen
+Dedicated-Beitritt weiterhin zusätzlich prüfen. Messwerte erscheinen als
+`[CelestCatalogueBudget]` im nativen Testlog.
+
+Dedicated-only sind insbesondere passive Kampftrigger, Schutz-/Lebensraubwerte,
+permanente Statberechnungen und Buff-Ausführungswerte. Kosten, Cast-/Cooldownwerte,
+Toggle-/Daueranzeige sowie tatsächlich vom Client benötigte Modifikatoren für
+Mana-, Cooldown- und Dash-Tooltips bleiben verfügbar. Reflection-Tests prüfen
+ProjectileRank, MovementBuffRank und ausgeschlossene Katalogfelder.
+
+
+2026-11-01, klassenübergreifender Nachtrag: Tank-Ladehänger ebenfalls durch ein
+übergroßes PlayerState-Paket verursacht (75.010 Byte). Buff-Ausführungsdaten und
+rein serverseitige passive Katalogfelder von Replikation ausgeschlossen; benötigte
+Clientdaten für Tooltips und Eingabe erhalten. Alle 13 vollständigen Klassenkataloge
+per FRepLayout gemessen: 32.320–43.167 Byte, Knight 37.666 Byte, Budget unter
+48.000 Byte. 31 native Gruppen und 19 gezielte JS-Tests grün, alle 261 Definitionen
+DB-identisch. 89 installierte Dateien per Hash bestätigt.
+
+Echter normaler Login und Dedicated-Beitritt für Herby, Lumi, Heili, Schurki,
+Jürgen und Tanky erfolgreich, jeweils mit Charakter, Werten und vollständigem
+Skillkatalog. Getrennte PIE-Sitzungen; der Menüwechsel wurde vom Python-Testhelfer
+nicht zuverlässig ausgelöst und gilt ausdrücklich nicht als geprüft. Im frischen
+Dedicated-Log keine Meldung über übergroße Bunches.
+
+Dunkler Schleier deaktiviert beim Castbeginn einen zuvor laufenden Autoangriff
+samt ausstehendem Nahkampfschlag, damit dieser nicht ungewollt die Tarnung bricht.
+Native Regression prüft diesen Fall sowie Monstererkennung, Fokusverlust und
+Wiedererkennung. Der konkrete gemeldete Sichttest beim Monster bleibt erneut
+im Spiel zu prüfen; die genaue damalige Abbruchursache ist nicht protokolliert.
+ChangeHealth meldet tatsächlich erhaltene Heilung als getrennte grüne +Zahl,
+begrenzt auf den effektiven Lebensgewinn. Visuelle Sichtprüfung noch offen.
+Nachweis: `tmp/all-classes-fix-proof.json`, `tmp/all-classes-live-entries.log`.
+
+
+## Gemeinsamer Flächen-Batch (1. November 2026)
+
+18 weitere Flächen-/Mehrfachangriffe mechanisch angebunden und gemeinsam installiert.
+21 Dedicated-Pläne vorhanden; Sturm der Wut, Wutexplosion und Seelenplage bleiben
+bis zum Sonderressourcenanschluss gegen kostenlose Aktivierung gesperrt.
+Aurora Wellen bleibt zur vereinbarten Sichtabstimmung vertagt. Gruppenempfänger
+sind weiterhin im separaten Gruppenschritt; Selbstwirkung ist angeschlossen.
+
+40 gezielte JS-Tests und 33 native Gruppen erfolgreich; vollständige 13 Klassenkataloge
+unter 48.000 Byte. 94 installierte Dateien per Hash bestätigt. Normaler Dedicated-Beitritt
+mit Charakter, Werten und vollständigem Skillkatalog für Herby, Lumi, Heili, Schurki,
+Jürgen und Tanky erfolgreich. Vor der Installation Schurki regulär gespeichert
+(Level 64 in Charakterauswahl bestätigt). Editor nach Prüfungen geschlossen.
+Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runtime.md`.

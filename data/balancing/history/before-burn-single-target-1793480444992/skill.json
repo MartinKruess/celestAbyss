@@ -1,0 +1,162 @@
+{
+  "_id": "6acc1c7e4826525c70d04c2d",
+  "skillName_eng": "Burn",
+  "__v": 0,
+  "category": "active",
+  "cd": 22,
+  "charClass": [
+    "Shamane",
+    "High Elves"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Lässt einen Gegner für 10 Sekunden brennen: zehn magische Schadensticks, einer je Sekunde, erster Tick nach einer Sekunde, kein Initialtreffer. Fünf Skillstufen mit 16/39/61/84/106 Grundschaden je Tick, insgesamt 160/390/610/840/1060 Grundschaden. Kein zusätzlicher Charakterangriff je Tick. Mana-Kosten: 24/59/92/126/159, gerundet 15 Prozent des gesamten Grundschadens vor passiven Rabatten. Weisheit des Salamanders verstärkt Feuerschaden und reduziert Mana-Kosten. Castzeit 0,2 Sekunden, Cooldown 22 Sekunden. Die Maximalwerte entsprechen der vorherigen Stufe 10. Zielanzahl und Trefferbereich werden später geprüft.",
+  "description_eng": "Burns an enemy for 10 seconds: ten magical damage ticks, one per second, first tick after one second, no initial hit. Five skill levels deal 16/39/61/84/106 base damage per tick, totaling 160/390/610/840/1060. No additional character attack per tick. Mana costs 24/59/92/126/159, rounded 15% of total base damage before passive discounts. Wisdom of the Salamander boosts fire damage and reduces Mana cost. Cast time 0.2 seconds, cooldown 22 seconds. Maximum values match the previous level 10. Target count and area remain subject to later review.",
+  "dmgType": "spell",
+  "dur": 10,
+  "matk": 12,
+  "maxSkillLv": 5,
+  "maxUpgradeLv": 10,
+  "nr": 202,
+  "skillName_de": "Verbrennen",
+  "skillpoints": 1,
+  "castTimeSeconds": 0.2,
+  "effects": [
+    {
+      "key": "burn-dot",
+      "type": "periodicDamage",
+      "target": "enemy",
+      "value": 16,
+      "unit": "flat",
+      "damageTypes": [
+        "magical"
+      ],
+      "intervalSeconds": 1,
+      "firstTickAfterSeconds": 1,
+      "durationSeconds": 10,
+      "valueScaling": {
+        "type": "table",
+        "values": [
+          16,
+          39,
+          61,
+          84,
+          106
+        ]
+      },
+      "periodicDamageKind": "residualDot",
+      "addsCasterMagicalAttack": false
+    }
+  ],
+  "hasLingeringDamage": true,
+  "mana": 24,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "table",
+        "base": 24,
+        "values": [
+          24,
+          59,
+          92,
+          126,
+          159
+        ]
+      }
+    }
+  ],
+  "statScaling": {
+    "matk": {
+      "type": "table",
+      "values": [
+        12,
+        26,
+        39,
+        53,
+        66
+      ]
+    }
+  },
+  "manaPricing": {
+    "category": "dot",
+    "factor": 0.15,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "effects",
+          "0",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "periodicSteps",
+          "base": 16,
+          "steps": [
+            23,
+            22
+          ]
+        },
+        "source": "verifiedExistingLevels"
+      },
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "outputCost",
+          "factor": 0.15,
+          "basis": "damage",
+          "minimum": 0
+        },
+        "source": "verifiedManaPricing"
+      },
+      {
+        "path": [
+          "statScaling",
+          "matk"
+        ],
+        "rule": {
+          "kind": "periodicSteps",
+          "base": 12,
+          "steps": [
+            14,
+            13
+          ]
+        },
+        "source": "verifiedExistingLevels"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "magical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 30,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 30,
+    "rankCosts": [
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

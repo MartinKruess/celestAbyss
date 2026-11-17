@@ -5,6 +5,7 @@ import { initializeChatStore } from './chat/store.js';
 import { createApp } from './app.js';
 import { SessionModel } from './models/sessionSchema.js';
 import { PlayTicketModel } from './models/playTicketSchema.js';
+import { PlayAdmissionModel } from './models/playAdmissionSchema.js';
 import { initializeModeration, moderationService } from './moderation/service.js';
 import { pendingWork } from './services/pendingWork.js';
 import { PlaySaveReceiptModel } from './models/playSaveReceiptSchema.js';
@@ -51,6 +52,7 @@ export async function startBackend(config, { database = mongoose, logger = conso
     if (database === mongoose) await ensureIdentityIndexes();
     if (database === mongoose) await SessionModel.createIndexes();
     if (database === mongoose) await PlayTicketModel.createIndexes();
+    if (database === mongoose) await PlayAdmissionModel.createIndexes();
     if (database === mongoose) await PlaySaveReceiptModel.createIndexes();
     if (database === mongoose) await DedicatedRuntimeModel.createCollection();
     if (database === mongoose) await initializeChatStore();

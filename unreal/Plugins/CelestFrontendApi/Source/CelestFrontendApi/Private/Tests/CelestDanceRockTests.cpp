@@ -1,0 +1,47 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestCharacter.h"
+#include "CelestPlayerState.h"
+#include "CelestPlayerController.h"
+#include "CelestCreature.h"
+#include "CelestCombatHit.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/World.h"
+#include "Engine/Engine.h"
+#include "Engine/EngineBaseTypes.h"
+#include "Misc/FileHelper.h"
+#include "Misc/CommandLine.h"
+#include "Serialization/JsonSerializer.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestDanceRockTest,"Celest.Skills.DanceRock",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestDanceRockTest::RunTest(const FString&)
+{
+ FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;TMap<FString,FCelestAdmission> Admissions;
+ if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
+ for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission A;if(!CelestPlayProtocol::ParseAdmission(J,A))return false;for(auto& Skill:A.Skills)if(Skill.Number==113||Skill.Number==255){Skill.LearnedLevel=Skill.MaximumLevel;A.State.LearnedSkills.Add({Skill.Number,Skill.MaximumLevel});for(auto& R:Skill.ProjectileRanks){R.HitEffects.bGuaranteedHit=true;R.HitEffects.bGuaranteedCritical=true;}}Admissions.Add(A.Character.ClassKey,A);}
+ if(!Admissions.Contains(TEXT("shaman"))||!Admissions.Contains(TEXT("villian")))return false;
+ auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
+ auto* Ground=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(Ground);Ground->SetRootComponent(Floor);Floor->InitBoxExtent({25000,25000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();Ground->SetActorLocation({0,0,-10});
+ auto* C=W->SpawnActor<ACelestCharacter>(FVector(5000,0,100),FRotator::ZeroRotator);const double Z=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2.15;C->SetActorLocation({5000,0,Z});auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);S->Load(Admissions.FindChecked(TEXT("shaman")));auto* M=C->GetCharacterMovement();M->SetMovementMode(MOVE_Walking);
+ auto Spawn=[&](FVector P){auto* N=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);N->InitializeCreature(100,1e6,0,0);return N;};auto Bind=[&](int32 N){FCelestToolbarSkill B;B.Bar=1;B.Index=0;B.Number=N;S->Progress.ToolbarSkills={B};S->SkillCooldowns.Empty();S->Mana.Current=S->Mana.Maximum;};auto Close=[&](const TCHAR* L,double X,double Y){TestTrue(L,FMath::IsNearlyEqual(X,Y,.03));};
+ auto* Inside=Spawn({5400,180,52});auto* Rear=Spawn({4800,0,52});auto* Side=Spawn({5300,300,52});auto* Far=Spawn({5600,0,52});Bind(255);const double MP=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();TestTrue(TEXT("Rock Fangs hits forward rectangular area"),Inside->Health<1e6);Close(TEXT("Rock Fangs excludes rear"),Rear->Health,1e6);Close(TEXT("Rock Fangs excludes outside width"),Side->Health,1e6);Close(TEXT("Rock Fangs excludes beyond length"),Far->Health,1e6);Close(TEXT("Rock Fangs pays once"),S->Mana.Current,MP-237);const double RockAfter=Inside->Health;C->CompleteSkillCast();Close(TEXT("Rock Fangs no repeated fang damage"),Inside->Health,RockAfter);
+ TArray<double> HitPositions;
+ auto Drive=[&](){int32 Guard=0;while(C->CastingSkill==113&&Guard++<256){if(C->bDashActive){const double End=C->DashUntil;PC->UnPossess();C->SetPlayerState(S);M->bRunPhysicsWithNoController=true;const double Duration=FMath::Max(.001,End-W->TimeSeconds);const int32 Steps=FMath::Max(1,FMath::CeilToInt(Duration/.005));for(int32 I=0;I<Steps;++I)M->TickComponent(Duration/Steps,LEVELTICK_All,nullptr);PC->Possess(C);C->SetPlayerState(S);W->TimeSeconds=End+.0001;C->TickDash();}else{W->TimeSeconds=FMath::Max(W->TimeSeconds+.001,C->Dance.HitAt);if(C->Dance.bPaid){HitPositions.Add(C->GetActorLocation().X);C->CompleteDanceHit();}else C->BeginDanceHop();}}TestTrue(TEXT("Dance sequence terminates"),Guard<256);};
+ S->Load(Admissions.FindChecked(TEXT("villian")));C->SetActorLocation({8000,0,Z});M->SetMovementMode(MOVE_Walking);auto* Solo=Spawn({8300,0,52});Solo->bBoss=true;Bind(113);const double DanceMP=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,Solo);C->CompleteSkillCast();Close(TEXT("Generic completion cannot bypass dance movement"),Solo->Health,1e6);C->BeginDanceHop();TestTrue(TEXT("Dance begins real root motion"),C->bDashActive);Close(TEXT("No damage before movement"),Solo->Health,1e6);Drive();TestTrue(TEXT("Single boss receives dance damage"),Solo->Health<1e6);TestTrue(TEXT("Single-target dance ends opposite the starting side"),C->GetActorLocation().X>Solo->GetActorLocation().X);TestEqual(TEXT("Single boss has eight separate contact positions"),HitPositions.Num(),8);
+ for(int32 Hit=0;Hit<HitPositions.Num();++Hit)
+  TestTrue(TEXT("Boss contacts alternate sides"),(HitPositions[Hit]>Solo->GetActorLocation().X)==(Hit%2==1));
+ Close(TEXT("Dance mana paid once for all hits"),S->Mana.Current,DanceMP-942);TestEqual(TEXT("One Dance cooldown"),S->SkillCooldowns.Num(),1);
+ const double SoloLoss=1e6-Solo->Health;auto* Reference=Spawn({19000,19000,52});Reference->bBoss=true;const auto* DanceSkill=S->Skills.FindByPredicate([](const auto& V){return V.Number==113;});const auto ReferenceRank=DanceSkill->ProjectileRanks[9];auto ReferenceEvent=CelestCombat::HitEvent({ReferenceRank.BaseDamage+S->CombatStat(TEXT("physicalAttack")),0},S->Progress.Level);ReferenceEvent.HitEffects=ReferenceRank.HitEffects;const double SingleReference=Reference->TakeDamage(float(ReferenceEvent.Parts.Total()),ReferenceEvent,PC,C);Close(TEXT("Single boss receives all eight full hits"),SoloLoss,SingleReference*8);C->SetActorLocation({11000,0,Z});M->SetMovementMode(MOVE_Walking);S->Load(Admissions.FindChecked(TEXT("villian")));for(auto& Skill:S->Skills)if(Skill.Number==113)Skill.LearnedLevel=1;auto* A=Spawn({11300,0,52});auto* B=Spawn({11300,300,52});Bind(113);C->ServerCastToolbarSkill_Implementation(1,0,A);C->BeginDanceHop();Drive();const double LossA=1e6-A->Health,LossB=1e6-B->Health;TestTrue(TEXT("Dance visits both enemies before repeating"),LossA>0&&LossB>0);Close(TEXT("Three hits distribute two to one"),FMath::Max(LossA,LossB),2*FMath::Min(LossA,LossB));TestTrue(TEXT("Eight-hit boss damage exceeds rank-one three-hit total"),SoloLoss>LossA+LossB);
+ C->SetActorLocation({14000,0,Z});M->SetMovementMode(MOVE_Walking);Bind(113);auto* CancelTarget=Spawn({14300,0,52});auto* Intervening=Spawn({14120,0,52});C->ServerCastToolbarSkill_Implementation(1,0,CancelTarget);C->BeginDanceHop();
+ TestTrue(TEXT("Dance ignores a creature in the direct dash path"),C->GetCapsuleComponent()->GetMoveIgnoreActors().Contains(Intervening));
+ const double Paid=S->Mana.Current;C->CancelSkillCast();
+ TestFalse(TEXT("Dance restores creature collision after cancel"),C->GetCapsuleComponent()->GetMoveIgnoreActors().Contains(Intervening));
+ TestFalse(TEXT("Cancel stops dance root motion"),C->bDashActive);Close(TEXT("Cancel does not refund committed mana"),S->Mana.Current,Paid);Close(TEXT("Canceled movement deals no hit"),CancelTarget->Health,1e6);TestTrue(TEXT("Cooldown remains after committed cancel"),S->SkillCooldownRemaining(113,W->TimeSeconds)>0);
+ Bind(113);C->ServerCastToolbarSkill_Implementation(1,0,CancelTarget);C->BeginDanceHop();S->CombatLifeId++;C->TickDash();TestEqual(TEXT("Old-life dance is canceled"),C->CastingSkill,0);Close(TEXT("Life change does not deal a late hit"),CancelTarget->Health,1e6);
+ C->SetActorLocation({17000,0,Z});M->SetMovementMode(MOVE_Walking);Bind(113);auto* Dying=Spawn({17300,0,52});C->ServerCastToolbarSkill_Implementation(1,0,Dying);C->BeginDanceHop();Dying->Health=0;Dying->bDead=true;Drive();TestEqual(TEXT("No valid remaining targets ends dance"),C->CastingSkill,0);Close(TEXT("Dead target receives no late damage"),Dying->Health,0);
+ C->SetActorLocation({20000,0,Z});M->SetMovementMode(MOVE_Walking);Bind(113);auto* Unsupported=Spawn({20300,0,52});const double BeforeReject=S->Mana.Current;const auto FloorCollision=Floor->GetCollisionEnabled();Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->ServerCastToolbarSkill_Implementation(1,0,Unsupported);C->BeginDanceHop();Close(TEXT("Unsafe path rejected before payment"),S->Mana.Current,BeforeReject);TestTrue(TEXT("Unsafe path has no cooldown"),S->SkillCooldowns.IsEmpty());Floor->SetCollisionEnabled(FloorCollision);
+ S->Load(Admissions.FindChecked(TEXT("villian")));C->SetActorLocation({22000,0,Z});M->SetMovementMode(MOVE_Walking);Bind(113);auto* LargeBoss=Spawn({22700,0,52});LargeBoss->SetActorScale3D(FVector(8));LargeBoss->bBoss=true;C->ServerCastToolbarSkill_Implementation(1,0,LargeBoss);C->BeginDanceHop();Drive();Close(TEXT("Large boss also receives all eight melee hits"),1e6-LargeBoss->Health,SoloLoss);TestTrue(TEXT("Large boss ends on opposite side"),C->GetActorLocation().X>LargeBoss->GetActorLocation().X);
+ GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
+}
+#endif

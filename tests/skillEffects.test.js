@@ -4,22 +4,24 @@ import {skills} from '../scripts/skilldata.js';
 import {mapSkill} from '../scripts/seedData.js';
 import {SkillDataModel} from '../models/skillSchema.js';
 import {skillEffectFingerprint} from '../services/skillDescriptions.js';
+import {resolveSkillAtLevel} from '../services/skillLevel.js';
+const end=(s,key)=>resolveSkillAtLevel(s,s.maxSkillLv)[key];
 const skill=name=>mapSkill(skills.find(s=>s.S_Name_de===name),0);
 test('Charge is a self buff and replaces magical attack with physical attack',async()=>{
 const value=skill('Aufladung');const doc=new SkillDataModel(value);await doc.validate();
 assert.equal(value.dmgType,'selfbuff');assert.equal(doc.matk,undefined);
 assert.equal(value.maxSkillLv,1);
-for(const[k,end]of Object.entries({str:25,health:240,patk:200})){assert.equal(value.statScaling[k].base,end);assert.equal(value.statScaling[k].perLevel,0);}
+assert.equal(value.str??0,0);assert.equal(value.health,240);assert.equal(end(value,'patk'),80);
 assert.equal(value.resourceCosts[0].scaling.base,102);
 assert.equal(value.resourceCosts[0].scaling.perLevel,0);
 assert.equal(value.cooldownScaling.base,122);assert.equal(value.cooldownScaling.perLevel,0);
 assert.equal(value.castTimeSeconds,0.1);assert.equal(value.dur,15);
 });
-test('Smash Strike increases only its upper endpoint without changing base attack or costs',async()=>{
+test('Smash Strike exports the reviewed three-ray damage and costs',async()=>{
 const value=skill('Schmetterschlag');await new SkillDataModel(value).validate();
-assert.equal(value.patk,111);assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,1068);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,441);
-assert.equal(value.castTimeSeconds,0.4);assert.equal(value.cd,43);
+assert.equal(end(value,'patk'),1368);assert.equal(value.attackExecution.hitCount,3);
+assert.equal(end(value,'mana'),343);
+assert.equal(value.castTimeSeconds,0.2);assert.equal(end(value,'cd'),41);
 });
 test('Two-handed Axe Training starts at three Strength and reaches twelve',async()=>{
 const value=skill('Zweihändiges Axttraining');await new SkillDataModel(value).validate();
@@ -30,7 +32,7 @@ assert.equal(new SkillDataModel(value).agi,undefined);
 test('Regeneration Shockwave heals damage dealt rather than increasing maximum Health',async()=>{
 const value=skill('Schockwelle der Regeneration');const doc=new SkillDataModel(value);await doc.validate();
 assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,940);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,1011);
+assert.equal(end(value,'mana'),633);
 assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,68);
 const effect=value.effects[0];assert.equal(effect.reference,'damageDealt');assert.equal(effect.value*1000,15);
 assert.ok(Math.abs(effect.valueScaling.base+9*effect.valueScaling.perLevel-0.024)<1e-10);
@@ -38,16 +40,16 @@ assert.equal(effect.target,'self');assert.equal(doc.health,undefined);
 });
 test('Skullsplitter applies stepped daze to one enemy without persistent damage',async()=>{
 const value=skill('Schädelspalter');await new SkillDataModel(value).validate();
-assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,1854);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,993);
+assert.equal(end(value,'patk'),2556);
+assert.equal(end(value,'mana'),637);
 assert.equal(value.castTimeSeconds,0.3);assert.equal(value.attackExecution.targetMode,'singleEnemy');
 assert.deepEqual(value.effects[0].durationScaling.values,[1,1,1,1,2,2,2,2,2,3]);
-assert.equal(value.hasLingeringDamage,false);assert.equal(skill('Mächtiger Hieb').castTimeSeconds,0.6);
+assert.equal(value.hasLingeringDamage,false);assert.equal(skill('Mächtiger Hieb').castTimeSeconds,0.2);
 });
 test('Earthbreaker scales independently and keeps the swapped duration',async()=>{
 const value=skill('Erdbrecher');await new SkillDataModel(value).validate();
-assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,1013);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,566);
+assert.equal(end(value,'patk'),6000);
+assert.equal(end(value,'mana'),2396);
 assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,61);
 assert.equal(value.castTimeSeconds,0.3);assert.equal(value.dur,5);
 });
@@ -55,7 +57,7 @@ test('Earthquake scales physical and magical base attack independently',async()=
 const value=skill('Erdbeben');await new SkillDataModel(value).validate();
 assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,644);
 assert.equal(value.statScaling.matk.base+9*value.statScaling.matk.perLevel,260);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,465);
+assert.equal(end(value,'mana'),231);
 assert.equal(value.castTimeSeconds,0.1);assert.equal(value.cd,55);assert.equal(value.dur,3);
 assert.equal(value.attackArea.radiusMeters,5);assert.equal(value.attackArea.center,'caster');
 const slow=value.effects.find(e=>e.key==='earthquakeSlow');
@@ -73,20 +75,20 @@ assert.ok(Math.abs(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].
 test('Charged Strike keeps provisional total animation separate from zero extra cast time',async()=>{
 const value=skill('Aufgeladener Schlag');await new SkillDataModel(value).validate();
 assert.equal(value.statScaling.patk.base+14*value.statScaling.patk.perLevel,855);
-assert.equal(value.resourceCosts[0].scaling.base+14*value.resourceCosts[0].scaling.perLevel,597);
+assert.equal(end(value,'mana'),217);
 assert.equal(value.animationDurationSeconds,0.8);assert.equal(value.castTimeSeconds,0);
 assert.equal(new SkillDataModel(value).dur,undefined);
 });
 test('Sweeper has confirmed attack and Mana curves without overwriting unreviewed timing',async()=>{
 const value=skill('Abräumer');await new SkillDataModel(value).validate();
 assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,543);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,252);
+assert.equal(end(value,'mana'),136);
 assert.equal(value.castTimeSeconds,0.6);assert.equal(value.cd,46);assert.equal(value.dur,2);
 });
 test('Steadfast grants two Vitality and one Wisdom per learned level',async()=>{
 const value=skill('Standhaft');await new SkillDataModel(value).validate();
-assert.equal(value.statScaling.vita.base+9*value.statScaling.vita.perLevel,20);
-assert.equal(value.statScaling.wis.base+9*value.statScaling.wis.perLevel,10);
+assert.equal(end(value,'vita'),10);
+assert.equal(end(value,'wis'),5);
 assert.deepEqual(value.resourceCosts,[]);
 });
 test('For Honor increases Agility only on even skill levels and keeps self targets',async()=>{
@@ -96,14 +98,11 @@ assert.equal(value.statScaling.amb.base+9*value.statScaling.amb.perLevel,12);
 assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,499);
 assert.equal(value.statBonusTargets.agi,'self');assert.equal(value.castTimeSeconds,0.6);
 });
-test('Sharp Instinct stores fractional attack speed rather than a threefold speed bonus',async()=>{
-const value=skill('Scharfer Instinkte');await new SkillDataModel(value).validate();
-assert.equal(value.atkSpeed,0.01);assert.equal(value.statBonusUnits.atkSpeed,'fraction');
-assert.ok(Math.abs(value.statScaling.atkSpeed.base+9*value.statScaling.atkSpeed.perLevel-0.11)<1e-10);
-assert.equal(value.statScaling.amb.base+9*value.statScaling.amb.perLevel,11);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,256);
-assert.equal(value.castTimeSeconds,0);assert.equal(value.dur,300);assert.equal(value.cd,60);
+test('Removed Sharp Instinct does not seed duplicate Rogue buffs',async()=>{
+assert.ok(!skills.some(s=>s.S_Name_de==='Scharfer Instinkte'));assert.deepEqual(skills.find(s=>s.nr===155).charClass,[]);
+const cunning=skill('List des Schurken');await new SkillDataModel(cunning).validate();assert.equal(end(cunning,'amb'),15);assert.equal(cunning.atkSpeed??0,0);
 });
+
 test('shared defensive training separates direct defense from attribute conversion',async()=>{
 const endurance=skill('Ausdauertraining');const armor=skill('Rüstungstraining');
 await new SkillDataModel(endurance).validate();const armorDoc=new SkillDataModel(armor);await armorDoc.validate();
@@ -131,30 +130,30 @@ assert.deepEqual(value.resourceCosts,[]);
 test('Taming separates base chance from creature counter and preserves three cast levels',async()=>{
 const value=skill('Tamen');await new SkillDataModel(value).validate();
 assert.equal(value.maxSkillLv,3);assert.equal(value.taming.requiresMatchingItem,true);
-assert.equal(value.taming.creatureCounterStatus,'pending');assert.equal(value.taming.itemConsumptionStatus,'pending');
+assert.equal(value.taming.baseChanceSource,'creatureVariant');assert.equal(value.taming.itemConsumptionStatus,'pending');
 const cost=value.resourceCosts[0].scaling;
 assert.deepEqual([0,1,2].map(i=>cost.base+i*cost.perLevel),[100,125,150]);
 assert.deepEqual([0,1,2].map(i=>value.castTimeScaling.base+i*value.castTimeScaling.perLevel),[3,2.5,2]);
 assert.deepEqual([0,1,2].map(i=>value.cooldownScaling.base+i*value.cooldownScaling.perLevel),[60,50,40]);
-assert.ok(Math.abs(value.taming.successChanceScaling.base+2*value.taming.successChanceScaling.perLevel-0.8)<1e-10);
+assert.equal(value.taming.chanceFormula,'baseChanceTimesSkillMultiplier');assert.equal(value.taming.chanceMultiplierScaling.base+2*value.taming.chanceMultiplierScaling.perLevel,1.2);
 });
-test('Bladestorm attacks five times in front of the caster rather than in a circle',async()=>{
+test('Bladestorm exports its current moving circular area and per-hit damage',async()=>{
 const value=skill('Wirbelnde Klinge');await new SkillDataModel(value).validate();
-assert.equal(value.attackArea.shape,'frontal');assert.equal(value.attackArea.rangeMeters,3);
-assert.equal(value.attackArea.radiusMeters,undefined);assert.equal(value.attackArea.geometryStatus,'pending');
-assert.equal(value.attackExecution.hitCount,5);
+assert.equal(value.attackArea.shape,'circle');assert.equal(value.attackArea.radiusMeters,4);
+assert.equal(value.attackArea.centerTracking,'casterCurrentPosition');assert.equal(value.attackArea.geometryStatus,'defined');
+assert.equal(value.attackExecution.hitCount,1);
 const perHit=value.statScaling.patk.base+9*value.statScaling.patk.perLevel;
 assert.equal(perHit,592);assert.equal(perHit*5,2960);
-assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,389);
+assert.equal(end(value,'mana'),742);
 assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,57);
 assert.deepEqual(value.animationDurationRangeSeconds,{min:0.8,max:1});
 });
 test('Supersonic Blade has one hit and constant paralysis duration rather than damage over time',async()=>{
 const value=skill('Überschallklinge');const doc=new SkillDataModel(value);await doc.validate();
-assert.equal(value.statScaling.patk.base+4*value.statScaling.patk.perLevel,1556);
-assert.equal(value.resourceCosts[0].scaling.base+4*value.resourceCosts[0].scaling.perLevel,527);
-assert.equal(value.cooldownScaling.base+4*value.cooldownScaling.perLevel,108);
-assert.equal(value.castTimeSeconds,1);assert.equal(value.attackExecution.hitCount,1);
+assert.equal(value.maxSkillLv,10);assert.equal(end(value,'patk'),1786);
+assert.equal(end(value,'mana'),447);
+assert.equal(end(value,'cd'),105);
+assert.equal(value.castTimeSeconds,0.1);assert.equal(value.attackExecution.hitCount,1);
 assert.equal(value.effects[0].durationSeconds,0.5);assert.equal(value.effects[0].controlKind,'paralysis');
 assert.equal(value.effects[0].actionRestrictionsStatus,'pending');
 doc.effects[0].controlKind=undefined;await assert.rejects(doc.validate());
@@ -170,13 +169,13 @@ assert.equal(value.triggerCondition.requiresCooldownReady,true);
 assert.equal(value.cd,30);assert.equal(value.dur,12);
 });
 test('rotating and leap strikes separate animation from costs and Sword Training removes Wisdom',async()=>{
-for(const[name,damage,mana,animation]of [['Rotier Schlag',198,132,0.7],['Sprungschlag',1570,1002,0.5]]){
+for(const[name,damage,mana,animation]of [['Rotier Schlag',594,153,0.7],['Sprungschlag',1606,404,0.5]]){
 const value=skill(name);await new SkillDataModel(value).validate();
 assert.equal(value.statScaling.patk.base+9*value.statScaling.patk.perLevel,damage);
 assert.equal(value.resourceCosts[0].scaling.base+9*value.resourceCosts[0].scaling.perLevel,mana);
 assert.equal(value.animationDurationSeconds,animation);assert.equal(value.castTimeSeconds,0);
 if(name==='Sprungschlag'){
-assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,38);
+assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,36);
 assert.equal(value.attackArea.radiusMeters,2);assert.equal(value.attackArea.center,'caster');
 assert.equal(value.attackArea.evaluation,'atImpact');assert.equal(value.movement.forwardDistanceMeters,0);
 assert.deepEqual(value.effects,[]);
@@ -201,34 +200,25 @@ const body=skill('Körperbeherrschung');const buff=skill('Verstärkung des Körp
 const bodyDoc=new SkillDataModel(body);await bodyDoc.validate();await new SkillDataModel(buff).validate();
 assert.equal(bodyDoc.vita,undefined);
 assert.equal(body.statScaling.str,undefined);
-assert.equal(body.statScaling.dex.base+9*body.statScaling.dex.perLevel,23);
-assert.equal(body.statScaling.agi.base+9*body.statScaling.agi.perLevel,12);
+assert.equal(end(body,'dex'),10);
+assert.equal(end(body,'agi'),5);
 assert.equal(buff.resourceCosts[0].scaling.base+9*buff.resourceCosts[0].scaling.perLevel,254);
-assert.equal(buff.castTimeSeconds,0.3);assert.equal(buff.statBonusTargets.vita,'selfGroupAndCompanions');
+assert.equal(buff.castTimeSeconds,0.2);assert.equal(buff.statBonusTargets.vita,'selfGroupAndCompanions');
 });
-test('passive expansions double level nine without an extra level ten increment',async()=>{
-for(const name of ['Erweiterung des Körpers','Erweiterung des Geistes','Erweiterung der Sinne']){
- const value=skill(name);await new SkillDataModel(value).validate();
- for(const[k,curve]of Object.entries(value.statScaling)){
-  if(name==='Erweiterung der Sinne'&&k==='vita'){assert.equal(curve.base+9*curve.perLevel,16);continue;}
-  assert.equal(curve.values.length,10);
-  assert.equal(curve.values[9],curve.values[8]*2);
-  const stepped=name==='Erweiterung des Geistes'&&['faith','vic'].includes(k);
-  assert.equal(curve.values[8],curve.values[0]+(stepped?4:8)*(k==='health'?50:1));
- }
+test('Passive expansions retain reviewed permanent attributes at all ten ranks',async()=>{
+for(const [name,expected]of [['Erweiterung des Körpers',{vita:10,str:10,wis:10}],['Erweiterung des Geistes',{int:10,wis:10,dex:10}],['Erweiterung der Sinne',{vita:5,wis:5,agi:10,dex:10}]]){
+ const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.maxSkillLv,10);
+ for(const [key,max]of Object.entries(expected)){assert.equal(end(s,key),max);for(let level=1;level<=10;level++)assert(Number.isFinite(resolveSkillAtLevel(s,level)[key]));}
+ assert.equal(s.health??0,0);assert.equal(s.faith??0,0);assert.equal(s.vic??0,0);
 }
-const body=skill('Erweiterung des Körpers');
-assert.equal(body.statScaling.health,undefined);assert.equal(body.statScaling.agi,undefined);
-assert.equal(body.statScaling.vita.values[9],20);assert.equal(body.statScaling.str.values[9],20);
-assert.equal(skill('Erweiterung des Geistes').statScaling.faith,undefined);
-assert.equal(skill('Erweiterung des Geistes').statScaling.vic,undefined);
 });
+
 test('First Aid uses flat self healing without a duplicate magic attack bonus',async()=>{
 const value=skill('Erste Hilfe');await new SkillDataModel(value).validate();
 const heal=value.effects.find(e=>e.type==='heal');
 assert.equal(heal.target,'self');assert.equal(heal.unit,'flat');assert.equal(heal.durationSeconds,0);
 assert.equal(heal.valueScaling.base+9*heal.valueScaling.perLevel,275);
-const cost=value.resourceCosts[0].scaling;assert.equal(cost.base+9*cost.perLevel,164);
+const cost=value.resourceCosts[0].scaling;assert.equal(end(value,'mana'),99);
 assert.equal(value.cooldownScaling.base+9*value.cooldownScaling.perLevel,26);
 assert.equal(value.castTimeSeconds,0.2);
 assert.ok(!value.catalogRecord);assert.equal(new SkillDataModel(value).matk,undefined);
@@ -255,8 +245,8 @@ test('Tremor scales damage and Mana and steps its slow at levels five through tw
 const value=skill('Beben');const doc=new SkillDataModel(value);await doc.validate();
 assert.equal(value.maxSkillLv,20);
 assert.equal(value.statScaling.patk.base+19*value.statScaling.patk.perLevel,822);
-const cost=value.resourceCosts[0].scaling;assert.equal(cost.base+19*cost.perLevel,229);
-assert.equal(value.cooldownScaling.base+19*value.cooldownScaling.perLevel,30);
+const cost=value.resourceCosts[0].scaling;assert.equal(end(value,'mana'),210);
+assert.equal(value.cooldownScaling.base+19*value.cooldownScaling.perLevel,29);
 assert.equal(value.effects[0].value,-0.05);
 assert.equal(value.effects[0].durationStatus,'defined');
 assert.equal(value.effects[0].durationSeconds,1);
@@ -284,7 +274,7 @@ const elemental=skill('Elementarenergie');const outburst=skill('Energieausbruch'
 await new SkillDataModel(elemental).validate();await new SkillDataModel(outburst).validate();
 assert.equal(elemental.int,0);assert.equal(elemental.mdef,0);
 assert.deepEqual(elemental.effects.map(e=>[e.type,e.target,e.value]),[['statModifier','self',2],['statModifier','enemy',-0.1]]);
-assert.equal(outburst.health,0);assert.equal(outburst.mana,0);
+assert.equal(outburst.health,0);assert.equal(outburst.mana,50);
 assert.equal(outburst.effects[0].reference,'maxHealth');assert.equal(outburst.effects[1].appliesTo,'basicAttack');assert.equal(outburst.effects[2].reference,'maxMana');
 assert.equal(outburst.effects[2].intervalSource,'manaRegenerationTick');assert.equal(outburst.effects[2].endWith,'shield');
 assert.notEqual(skillEffectFingerprint(outburst),skillEffectFingerprint({...outburst,effects:[]}));
@@ -295,18 +285,16 @@ const record=new SkillDataModel({...skill('Energieausbruch'),effects:[effect]});
 }
 });
 
-test('Divine Protection defines both levels and removes legacy stat bonuses',async()=>{
+test('Divine Protection keeps one learned rank and the reviewed shield effect',async()=>{
 const s=skill('Göttlicher Schutz');await new SkillDataModel(s).validate();const e=s.effects[0];
-assert.equal(s.maxSkillLv,2);assert.equal(e.target,'alliesBehindCaster');assert.equal(e.type,'damageReduction');
-assert.equal(e.durationScaling.base,5);assert.equal(e.durationScaling.base+e.durationScaling.perLevel,7);
-assert.equal(e.valueScaling.base,0.3);assert.ok(Math.abs(e.valueScaling.base+e.valueScaling.perLevel-0.35)<1e-12);
-for(const key of ['health','vita','pdef','mdef'])assert.equal(s[key],0);
+assert.equal(s.maxSkillLv,1);assert.equal(e.target,'alliesBehindCaster');assert.equal(e.type,'damageReduction');assert.equal(e.value,.3);assert.equal(e.durationSeconds,5);
+assert.equal(end(s,'mana'),215);assert.equal(s.castTimeSeconds,.5);for(const key of ['health','vita','pdef','mdef'])assert.equal(s[key]??0,0);
 });
 
-test('Infernal Cyclone duration spans six to ten seconds with confirmed one-second cast',async()=>{
+test('Infernal Cyclone spans six to ten seconds with its reviewed cast time',async()=>{
 const s=skill('Infernal Zyklon');await new SkillDataModel(s).validate();
 assert.equal(s.maxSkillLv,5);assert.equal(s.dur,6);assert.equal(s.durationScaling.base+(s.maxSkillLv-1)*s.durationScaling.perLevel,10);
-assert.equal(s.castTimeSeconds,1);
+assert.equal(s.castTimeSeconds,0.4);
 });
 
 test('Life Essence heals target max health from 3 to 5 percent and reduces cooldown',async()=>{
@@ -325,37 +313,37 @@ assert.equal(s.durationScaling.base+9*s.durationScaling.perLevel,24.5);
 assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,102);
 });
 
-test('Soul Separation heals self 150 to 750 and Recharge reduces cooldown by 5/10/15',async()=>{
-const soul=skill('Seelenernte');const recharge=skill('Wiederaufladung');await new SkillDataModel(soul).validate();await new SkillDataModel(recharge).validate();
+test('Soul Separation heals self 150 to 750',async()=>{
+const soul=skill('Seelenernte');await new SkillDataModel(soul).validate();
 assert.equal(soul.maxSkillLv,5);assert.equal(soul.effects[0].target,'self');assert.equal(soul.effects[0].valueScaling.base+4*soul.effects[0].valueScaling.perLevel,750);assert.equal(soul.cooldownScaling.base+4*soul.cooldownScaling.perLevel,180);
-assert.equal(recharge.maxSkillLv,3);assert.equal(recharge.effects[0].appliesTo,'allSkills');assert.deepEqual([0,1,2].map(i=>recharge.effects[0].valueScaling.base+i*recharge.effects[0].valueScaling.perLevel),[5,10,15]);assert.equal(recharge.dur,0);
+});
+test('Recharge reduces cooldown by the confirmed 5/8/12 through legacy seed mapping',async()=>{
+const recharge=skill('Wiederaufladung');await new SkillDataModel(recharge).validate();
+assert.equal(recharge.maxSkillLv,3);assert.equal(recharge.effects[0].appliesTo,'allSkills');assert.deepEqual([1,2,3].map(rank=>resolveSkillAtLevel(recharge,rank).effects[0].value),[5,8,12]);assert.equal(recharge.dur??0,0);
 });
 
-test('Iron Will retains permanent block rating and the confirmed 4/16/16/20 progression',async()=>{
+test('Iron Will keeps block rating and permanent Strength without old Vitality bonuses',async()=>{
 const s=skill('Eiserner Wille');await new SkillDataModel(s).validate();assert.equal(s.dmgType,'passive');assert.equal(s.statBonusUnits.block,'flat');
-for(const[k,v]of Object.entries({str:4,vita:16,wis:16}))assert.equal(s.statScaling[k].values[9],v);
-assert.deepEqual(s.statScaling.vita.values,[2,2,4,6,8,10,12,14,16,16]);
-assert.equal(s.statScaling.block.base+9*s.statScaling.block.perLevel,20);
-assert.equal(skill('Erweckung der Leidenschaft').agi,2);
+assert(Math.abs(end(s,'str')-3)<1e-9);assert.equal(end(s,'block'),20);assert.equal(s.vita??0,0);assert.equal(s.wis??0,0);
 });
 
 test('the three attribute expansions are permanent passive skills without duration',async()=>{
 for(const name of ['Erweiterung des Körpers','Erweiterung des Geistes','Erweiterung der Sinne']){
-const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.category,'passive');assert.equal(s.dmgType,'passive');assert.equal(s.dur,0);assert.equal(s.cd,0);
+const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.category,'passive');assert.equal(s.dmgType,'passive');assert.equal(s.dur??0,0);assert.equal(s.cd??0,0);
 }
 });
 
-test('three support buffs share per-level attribute bonuses and target self plus allies',async()=>{
-for(const[name,stats,max]of [['Verstärkung des Körpers',['str','vita'],10],['Festigung des Geistes',['int','wis'],10],['Erweckung der Leidenschaft',['dex','agi'],5]]){
-const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.maxSkillLv,max);assert.equal(s.dmgType,'buff');assert.equal(s.dur,300);
-for(const k of stats){assert.equal(s[k],2);assert.equal(s.statScaling[k].base+(max-1)*s.statScaling[k].perLevel,2*max);assert.equal(s.statBonusTargets[k],s.nr===75?'selfGroupAndCompanions':'selfAndAllies');}
+test('Support buffs keep reviewed attribute gains and recipient scopes',async()=>{
+for(const[name,stats,max,factor]of [['Verstärkung des Körpers',['str','vita'],10,1],['Alles im Fluss',['int','wis'],10,1],['Erweckung der Leidenschaft',['dex','agi'],5,2]]){
+const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.maxSkillLv,max);assert.equal(s.dmgType,'buff');assert.equal(s.dur,s.nr===166?1800:600);
+for(const k of stats){assert.equal(s[k],factor);assert.equal(end(s,k),factor*max);assert.equal(s.statBonusTargets[k],s.nr===75?'selfGroupAndCompanions':'selfAndAllies');}
 }
 });
 
 test('Sneaky Trap records confirmed endpoints and excludes recursive replay',async()=>{
 const s=skill('Hinterhältiger Pfeil');await new SkillDataModel(s).validate();const e=s.effects[0];
-assert.equal(s.maxSkillLv,10);assert.equal(e.value,0.8);assert.equal(e.valueAtMaxLevel,0.9);assert.equal(e.hitChance,0.5);assert.equal(e.hitChanceAtMaxLevel,0.6);
-assert.equal(e.durationSeconds,20);assert.equal(e.durationAtMaxLevelSeconds,30);assert.equal(e.damageSource,'caster');assert.equal(e.excludeReplayDamage,true);assert.equal(e.progressionStatus,'pending');
+assert.equal(s.maxSkillLv,10);assert.equal(e.value,0.6);assert.equal(e.valueAtMaxLevel,0.75);assert.equal(e.hitChance,0.5);assert.equal(e.hitChanceAtMaxLevel,0.6);
+assert.equal(e.durationSeconds,5);assert.equal(e.durationAtMaxLevelSeconds,15);assert.equal(e.damageSource,'caster');assert.equal(e.excludeReplayDamage,true);assert.equal(e.progressionStatus,'defined');
 assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,102);
 const invalid=new SkillDataModel({...s,effects:[{...e,excludeReplayDamage:false}]});await assert.rejects(invalid.validate());
 });
@@ -376,16 +364,16 @@ for(const k of ['str','vita'])assert.equal(s.statScaling[k].base+9*s.statScaling
 assert.ok(!(s.effects??[]).some(e=>e.type==='deathReprieve'||e.type==='heal'));
 });
 
-test('Ether Rain caps healing contributors without capping damage recipients',async()=>{
+test('Ether Rain heals each own-group recipient from total actual damage',async()=>{
 const s=skill('Ätherregen');await new SkillDataModel(s).validate();
 const [damage,heal]=s.effects;
 assert.equal(damage.type,'periodicDamage');assert.equal(damage.target,'enemiesInArea');
 assert.equal(damage.intervalSeconds,2);assert.equal(damage.firstTickAfterSeconds,2);
 assert.equal(damage.valueScaling.base+9*damage.valueScaling.perLevel,957);
 assert.equal(heal.damageSourceEffectKey,damage.key);assert.equal(heal.recipientGroup,'ownGroup');
-assert.equal(heal.distribution,'fullAmountToEachRecipient');assert.equal(heal.value,75);
-assert.deepEqual(heal.healingFromDamage,{primaryTargetFraction:0.1,additionalTargetFraction:0.01,maxAdditionalTargets:4,capsDamageTargets:false});
-assert.equal(heal.durationScaling.values[9],8);assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,123);
+assert.equal(heal.distribution,'fullAmountToEachRecipient');assert.equal(heal.value,0);
+assert.deepEqual(heal.healingFromDamage,{sourceTargets:'allHitEnemiesPerTick',formulaStatus:'defined',totalDamageFraction:0.15,capsDamageTargets:false});
+assert.equal(heal.durationScaling.values[9],8);assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,125);
 assert.equal(s.health,0);
 });
 
@@ -395,11 +383,11 @@ assert.equal(s.statScaling.patk.base+19*s.statScaling.patk.perLevel,20);assert.e
 });
 
 test('merged Aurora blessing preserves scaling and replaces separate healer blessings',async()=>{
-for(const[name,stats]of [['Aurora-Segen',{patk:18,matk:18,str:2,manaRegen:18,int:2,wis:2,pdef:18,mdef:18,vita:2}]]){
+for(const[name,stats]of [['Aurora-Segen',{str:2,manaRegen:2,int:2,wis:2,vita:2}]]){
 const s=skill(name);await new SkillDataModel(s).validate();assert.equal(s.maxSkillLv,10);
 for(const[k,v]of Object.entries(stats)){assert.equal(s[k],v);assert.equal(s.statScaling[k].base+9*s.statScaling[k].perLevel,v*10);}
 }
-for(const name of ['Segen der Mentalität','Segen der Verteidigung'])assert.ok(!skill(name).charClass.includes('Healer'));
+for(const name of ['Segen der Mentalität','Segen der Verteidigung'])assert.ok(!skills.some(s=>s.S_Name_de===name));
 });
 
 test('catalysts share exclusive area rules and scale to 125/250 over five levels',async()=>{
@@ -416,14 +404,14 @@ assert.equal(s.maxSkillLv,1);assert.equal(s.cd,300);assert.equal(s.dur,9);assert
 assert.equal(25000*(1-0.35)*(1-e.value),13000);
 });
 
-test('Wild Power keeps its balancing attack bonus and Pet Power scales four combat stats',async()=>{
-const wild=skill('Macht der Wildnis');const pet=skill('Macht des Begleiters');await new SkillDataModel(wild).validate();await new SkillDataModel(pet).validate();assert.equal(wild.patk,120);assert.ok(wild.description_de.includes('120'));
-for(const k of ['patk','matk','pdef','mdef'])assert.equal(pet.statScaling[k].base+9*pet.statScaling[k].perLevel,50);
+test('Wild Power and Pet Power retain separate attack and attribute bonuses',async()=>{
+const wild=skill('Macht der Wildnis'),pet=skill('Macht des Begleiters');await new SkillDataModel(wild).validate();await new SkillDataModel(pet).validate();
+assert.equal(wild.patk,30);assert.equal(end(wild,'patk'),60);for(const k of ['dex','vita','wis'])assert.equal(end(pet,k),20);for(const k of ['patk','matk','pdef','mdef'])assert.equal(pet[k]??0,0);
 });
 
 test('Burn Out uses flat health drain every 1.5 seconds with confirmed endpoints',async()=>{
 const s=skill('Ausbrennen');await new SkillDataModel(s).validate();const[bonus,drain]=s.effects;
-assert.equal(bonus.valueScaling.base+9*bonus.valueScaling.perLevel,80);const end=drain.valueScaling.base+9*drain.valueScaling.perLevel;assert.equal(end,72);assert.equal(drain.intervalSeconds,1.5);assert.equal(drain.unit,'flat');assert.equal(end*30/drain.intervalSeconds,1440);assert.equal(end*30/drain.intervalSeconds*0.5,720);
+assert.equal(bonus.valueScaling.base+9*bonus.valueScaling.perLevel,40);const end=drain.valueScaling.base+9*drain.valueScaling.perLevel;assert.equal(end,72);assert.equal(drain.intervalSeconds,1.5);assert.equal(drain.unit,'flat');assert.equal(end*30/drain.intervalSeconds,1440);assert.equal(end*30/drain.intervalSeconds*0.5,720);
 assert.equal(s.matk,0);assert.equal(s.health,0);
 });
 
@@ -434,7 +422,7 @@ const s=skill('Wasserfesseln');await new SkillDataModel(s).validate();assert.equ
 test('Energy Outburst upgrades its shield at levels 5 and 10; mana loss preserves shield',async()=>{
 const s=skill('Energieausbruch');await new SkillDataModel(s).validate();const[shield,bonus,drain]=s.effects;
 assert.deepEqual([1,4,5,9,10].map(level=>shield.valueScaling.values[level-1]),[0.1,0.1,0.12,0.12,0.15]);
-assert.equal(s.durationScaling.values[8],15);assert.equal(s.durationScaling.values[9],18);assert.equal(s.cd,120);assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,90);
+assert.equal(s.durationScaling.values[8],15);assert.equal(s.durationScaling.values[9],20);assert.equal(s.cd,120);assert.equal(s.cooldownScaling.base+9*s.cooldownScaling.perLevel,90);
 assert.equal(drain.onInsufficientResource,'disableEffects');assert.deepEqual(drain.disablesEffects,['basic-attack-bonus','mana-drain']);assert.equal(bonus.endWith,'shield');
 });
 

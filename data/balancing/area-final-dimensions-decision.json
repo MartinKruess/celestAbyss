@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-01",
+  "backup": "data/balancing/history/before-area-final-dimensions-1793498586589",
+  "implementationStatus": "databaseDefinedUnrealPendingBatch",
+  "interpretations": [
+    "Vacuum 30/40/30 means radial widths from inner strong zone to outer weak zone, not fractions of circle area.",
+    "Cyclone initial damage in the center means selected central enemy; periodic damage covers entire five-meter diameter."
+  ],
+  "decisions": [
+    {
+      "number": 62,
+      "fields": {
+        "attackArea": {
+          "center": "selectedTarget",
+          "centerTracking": "selectedTargetCurrentPosition",
+          "trackingSpeedFractionOfStandardMovement": 0.9,
+          "geometryStatus": "defined",
+          "shape": "circle",
+          "radiusMeters": 2.5
+        },
+        "attackExecution": {
+          "initialDamageTarget": "selectedEnemyAtCenter"
+        },
+        "description_de": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft beim Auslösen einmal das anvisierte Ziel in der Mitte. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Der Zyklon folgt dem anvisierten Ziel mit 90 Prozent der normalen Laufgeschwindigkeit. Die kreisförmige Schadensfläche hat 5 Meter Durchmesser (2,5 Meter Radius). Die periodischen Treffer erfassen alle Gegner darin. Optischer Entwurf: Tornado unten ungefähr 0,2 Meter, oben ungefähr 1,5 bis 2 Meter breit; diese sichtbare Form begrenzt nicht die Schadensfläche. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+        "description_eng": "Creates a cyclone of hellfire in the affected area. Existing magical base damage increases from 368 by 142 per additional level to 936 at level 5. Mana cost 234 at level 1, maximum 746 at level 5. Duration increases from 6 by 1 second per additional level to 10 seconds. Cooldown decreases from 119 by 2 seconds per additional level to 111 seconds. Cast time is 0.4 seconds. The stated base damage hits once on activation. Additional magical damage ticks every 2 seconds: 72 at level 1 plus 28.5 per additional level to 186 at level 5, adding current caster magical attack to each tick. First tick after 2 seconds. Full duration gives three ticks at level 1 (2/4/6 seconds) and five at level 5 (2/4/6/8/10 seconds). The cyclone follows the selected target at 90 percent of standard movement speed. Damage area diameter is 5 meters (radius 2.5 meters). Initial damage hits the selected enemy at the center; periodic damage hits all enemies within the area."
+      }
+    },
+    {
+      "number": 118,
+      "fields": {
+        "effects": [
+          {
+            "key": "vacuum-impulse-pull",
+            "type": "control",
+            "controlKind": "pull",
+            "target": "enemiesInArea",
+            "pullCenter": "skillCenter",
+            "actionRestrictionsStatus": "pending",
+            "durationSeconds": 7,
+            "durationScaling": {
+              "type": "linear",
+              "base": 7,
+              "perLevel": -0.75
+            },
+            "pullSpeed": 110,
+            "pullSpeedReference": "standardMovement100",
+            "combinesWithVoluntaryMovement": true,
+            "stopsAtCenter": true,
+            "airbornePullStatus": "pending",
+            "pullSpeedTiers": [
+              110,
+              100,
+              90
+            ],
+            "pullZoneBoundariesStatus": "defined",
+            "pullZoneRadialFractions": [
+              0.3,
+              0.4,
+              0.3
+            ],
+            "pullZoneOrder": "innerToOuter"
+          }
+        ],
+        "description_de": "Nach 0,4 Sekunden Castzeit trifft ausschließlich das anvisierte Ziel ein physischer Initialschlag: 266 +178,5 je weiterer Stufe bis 980 Grundschaden, zuzüglich vollem aktuellen P-Angriff. Gegner innerhalb von 4 Metern Ansaugradius (8 Meter Durchmesser) werden zum Skillzentrum gezogen. Drei Ansaugzonen mit Zugstärken 110 (stark), 100 (mittel) und 90 (schwach), bei Standard-Lauftempo 100. Die Ansaugzonen teilen den Radius von innen nach außen in 30/40/30 Prozent: stark bis 1,2 Meter, mittel über 1,2 bis 2,8 Meter, schwach über 2,8 bis 4 Meter. Der Zug wird mit freiwilliger Bewegung kombiniert und endet am Zentrum. Ansaugdauer und zugehörige Animation werden mit höheren Stufen schneller: 7 / 6,25 / 5,5 / 4,75 / 4 Sekunden. Kein wiederholter Schaden während des Ansaugens. Danach trifft eine einmalige magische Explosion alle Gegner innerhalb von 5 Metern Explosionsradius, einschließlich des ursprünglichen Ziels, falls es noch dort ist: 532 +357 bis 1960 Grundschaden zuzüglich vollem aktuellen M-Angriff je Ziel. Die Ansauganimation folgt der Wirkdauer; die abschließende Explosionsanimation ist noch nicht zeitlich festgelegt und keine zusätzliche definierte Aktionssperre. Verhalten in der Luft und Unreal-Bewegungseinheiten werden später getestet. Mana unverändert 133 +89 bis 489. Cooldown 100 −2 je weiterer Stufe bis 92 Sekunden.",
+        "description_eng": "After a 0.4-second cast, only the selected target takes physical base damage 266 +178.5 per additional level to 980, plus full current physical attack. Enemies within a 4-meter pull radius (8-meter diameter) are pulled toward the skill center in three tiers of strength 110, 100 and 90 relative to standard movement 100, with radial zone widths of 30/40/30 percent from the center outward (boundaries 1.2/2.8/4 meters), combined with voluntary movement and stopping at the center. Pull duration and its animation shorten with level: 7 / 6.25 / 5.5 / 4.75 / 4 seconds. No repeated damage during pulling. Then one magical explosion hits enemies within a 5-meter explosion radius, including the original target if still present: base 532 +357 to 1960, plus full current magical attack per target. Pull animation follows effect duration; final explosion animation timing and any additional action lock remain undefined. Pull zones, airborne behavior and Unreal movement units will be tested later. Mana unchanged at 133 +89 to 489. Cooldown 100 minus 2 per additional level to 92 seconds."
+      }
+    },
+    {
+      "number": 180,
+      "fields": {
+        "attackArea": {
+          "shape": "rectangle",
+          "center": "caster",
+          "maxTargets": 6,
+          "target": "enemiesInArea",
+          "evaluation": "atImpact",
+          "geometryStatus": "defined",
+          "lengthMeters": 5,
+          "widthMeters": 4
+        },
+        "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Das Rechteck beginnt direkt vor dem Anwender in Blickrichtung, ist 5 Meter lang und 4 Meter breit. Genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation werden später abgestimmt.",
+        "description_eng": "Independent one-time magical area attack in a rectangle in front of the caster, hitting up to six enemies. No persistent field, seed marks or Soul Shackle/Torment/Harvest requirement. Consumes 3 soul fragments at level 1 plus 3 per additional level, reaching 30 at level 10; no Mana cost. Requires sufficient fragments and ready cooldown. Magical base damage per hit enemy 171 plus 58 per additional level, reaching 693. Cooldown 85 minus 1 per additional level, reaching 76 seconds. Cast time 0.3 seconds, provisional animation 4 seconds at every level. Exactly one hit per enemy, no damage over time. The rectangle starts directly ahead of the caster along the facing direction and is 5 meters long and 4 meters wide. Animation timing and action blocking remain for later review."
+      }
+    }
+  ]
+}

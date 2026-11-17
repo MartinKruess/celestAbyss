@@ -1,3 +1,4 @@
+import './lib/retiredMigration.js';
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import mongoose from 'mongoose';

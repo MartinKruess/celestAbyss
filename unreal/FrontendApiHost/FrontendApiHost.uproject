@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "Category": "Development",
+  "Description": "Isolated build and native-test host. No gameplay or user accounts.",
+  "AdditionalPluginDirectories": [ "../Plugins" ],
+  "Plugins": [ { "Name": "CelestFrontendApi", "Enabled": true }, { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] }, { "Name": "Fab", "Enabled": false } ]
+}

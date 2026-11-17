@@ -1,0 +1,49 @@
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "CelestPlayerState.h"
+#include "CelestPlayerController.h"
+#include "CelestCharacter.h"
+#include "CelestCreature.h"
+#include "CelestCombatHit.h"
+#include "Engine/World.h"
+#include "Misc/FileHelper.h"
+#include "Misc/CommandLine.h"
+#include "Serialization/JsonSerializer.h"
+#include "GameFramework/CharacterMovementComponent.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestRemainingMechanicsTest,"Celest.Skills.RemainingMechanics",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCelestRemainingMechanicsTest::RunTest(const FString&)
+{
+ FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;TMap<FString,FCelestAdmission> Admissions;
+ if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases)){AddError(TEXT("Missing fixtures"));return false;}
+ for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission A;if(TestTrue(TEXT("Remaining mechanics catalogue parses"),CelestPlayProtocol::ParseAdmission(J,A)))Admissions.Add(A.Character.ClassKey,A);}
+ auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
+ auto* S=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(S);auto* C=W->SpawnActor<ACelestCharacter>(FVector(0,0,150),FRotator::ZeroRotator);PC->Possess(C);C->SetPlayerState(S);
+ auto Load=[&](const TCHAR* Key,const TArray<int32>& Numbers){if(!Admissions.Contains(Key)){AddError(TEXT("Missing class"));return false;}auto A=Admissions.FindChecked(Key);for(int32 N:Numbers){auto* K=A.Skills.FindByPredicate([=](const auto& V){return V.Number==N;});if(!K){AddError(TEXT("Missing skill"));return false;}K->LearnedLevel=K->MaximumLevel;A.State.LearnedSkills.Add({N,K->MaximumLevel});}C->StopAutoAttack();C->CancelSkillCast();C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);S->Load(A);return S->bCharacterLoaded;};
+ auto Skill=[&](int32 N)->FCelestSkillSummary*{return S->Skills.FindByPredicate([=](const auto& V){return V.Number==N;});};auto Near=[&](const TCHAR* L,double A,double B){TestTrue(L,FMath::IsNearlyEqual(A,B,1e-5));};
+ auto Bind=[&](int32 N){FCelestToolbarSkill B;B.Number=N;B.Bar=1;B.Index=0;S->Progress.ToolbarSkills={B};};
+ if(!Load(TEXT("gladiator"),{34})){W->DestroyWorld(false);return false;}
+ Bind(34);const double Mana=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();TestTrue(TEXT("Energy shield actual cast activates"),S->IsToggleActive(34));Near(TEXT("Energy activation pays exact mana"),S->Mana.Current,Mana-167);const double Capacity=S->Health.Maximum*.15;Near(TEXT("Shield capacity based on max health"),S->ActiveBuffs.Last().ShieldRemaining,Capacity);Near(TEXT("Basic bonus active"),S->BasicAttackDamageMultiplier(),1.1);
+ CelestCombat::FHitRules Tick;Tick.bPeriodic=true;const double HP=S->Health.Current;Near(TEXT("Fully absorbed hit has no life damage"),S->ReceiveCombatHit({0,1},100,{},Tick),0);Near(TEXT("Absorption keeps health"),S->Health.Current,HP);Near(TEXT("Absorption spends capacity"),S->ActiveBuffs.Last().ShieldRemaining,Capacity-1);
+ S->Mana.Current=S->Mana.Maximum;const double Full=S->Mana.Current;S->ProcessToggleManaDrains();Near(TEXT("Shield drain one percent max mana"),S->Mana.Current,Full*.99);S->Mana.Current=0;S->ProcessToggleManaDrains();TestTrue(TEXT("Mana loss keeps shield"),S->IsToggleActive(34));Near(TEXT("Mana loss disables bonus"),S->BasicAttackDamageMultiplier(),1);S->Mana.Current=S->Mana.Maximum;S->ProcessToggleManaDrains();Near(TEXT("Disabled shield support does not restart or drain"),S->Mana.Current,S->Mana.Maximum);
+ auto Saved=S->Snapshot();FString Save;TestTrue(TEXT("Shield state serializes"),CelestPlayProtocol::SaveBody(FString::ChrN(43,'x'),1,TEXT("remaining-shield"),false,Saved,Save));TestTrue(TEXT("Shield support flag persisted"),Save.Contains(TEXT("shieldSupport")));S->ReceiveCombatHit({0,Capacity+10},100,{},Tick);TestFalse(TEXT("Breaking shield ends all bound effects"),S->IsToggleActive(34));TestTrue(TEXT("Overflow reaches health"),S->Health.Current<HP);
+ if(!Load(TEXT("butcher"),{177})){W->DestroyWorld(false);return false;}
+ S->ReceiveCombatHit({0,1e6},100,{},Tick);TestFalse(TEXT("First lethal hit starts reprieve instead of death"),S->bDead);TestTrue(TEXT("Last stand active"),S->IsToggleActive(177));Near(TEXT("Last stand restores eighty percent"),S->Health.Current,S->Health.Maximum*.8);S->ChangeHealth(5);TestTrue(TEXT("Healing allowed during last stand"),S->Health.Current>S->Health.Maximum*.8);
+ Saved=S->Snapshot();Near(TEXT("Cooldown saved"),Saved.UnbrokenCooldownRemaining,300);auto Rejoin=Admissions.FindChecked(TEXT("butcher"));for(auto& K:Rejoin.Skills)if(K.Number==177)K.LearnedLevel=10;Rejoin.State=Saved;S->Load(Rejoin);TestTrue(TEXT("Last stand survives rejoining"),S->IsToggleActive(177));Near(TEXT("Rejoining does not reset internal cooldown"),S->UnbrokenCooldownUntil-W->TimeSeconds,300);
+ W->TimeSeconds+=30;S->RefreshMovementBuffs();TestTrue(TEXT("Phase expiration forces normal death even after healing"),S->bDead);TestEqual(TEXT("Expired last stand health zero"),S->Health.Current,0.);
+ if(!Load(TEXT("butcher"),{177})){W->DestroyWorld(false);return false;}S->ReceiveCombatHit({0,1e6},100,{},Tick);S->ReceiveCombatHit({0,1e6},100,{},Tick);TestTrue(TEXT("Second lethal hit during phase kills normally"),S->bDead);
+ if(!Load(TEXT("druid"),{222,29,30,9})){W->DestroyWorld(false);return false;}
+ const double Base=Skill(29)->ProjectileRanks.Last().BaseDamage;const int32 Purchased=Skill(29)->LearnedLevel;TestFalse(TEXT("Cannot select grant itself"),S->SelectForgottenSpellTarget(222));TestFalse(TEXT("Cannot select unknown skill"),S->SelectForgottenSpellTarget(999));TestTrue(TEXT("Select learned ice spell"),S->SelectForgottenSpellTarget(29));TestEqual(TEXT("Purchased rank remains unchanged"),Skill(29)->LearnedLevel,Purchased);TestTrue(TEXT("Actual numeric attack rank increases above maximum"),Skill(29)->ProjectileRanks.Last().BaseDamage>Base);TestTrue(TEXT("Effective bonus marked for UI"),Skill(29)->bHasLevelBonus);const double Improved=Skill(29)->ProjectileRanks.Last().BaseDamage;S->RefreshLearnedStats();Near(TEXT("Repeated refresh cannot stack bonus"),Skill(29)->ProjectileRanks.Last().BaseDamage,Improved);
+ Saved=S->Snapshot();TestEqual(TEXT("Selection included in save"),Saved.ForgottenSpellTarget,29);Rejoin=Admissions.FindChecked(TEXT("druid"));for(auto& K:Rejoin.Skills)for(const auto& L:Saved.LearnedSkills)if(K.Number==L.Number)K.LearnedLevel=L.Level;Rejoin.State=Saved;S->Load(Rejoin);Near(TEXT("Rejoining restores effective extra rank"),Skill(29)->ProjectileRanks.Last().BaseDamage,Improved);TestTrue(TEXT("Can change target to another learned skill"),S->SelectForgottenSpellTarget(30));Near(TEXT("Previous target returns to purchased values"),Skill(29)->ProjectileRanks.Last().BaseDamage,Base);
+ if(!Load(TEXT("knight"),{19,55,94,158})){W->DestroyWorld(false);return false;}
+ auto* Other=W->SpawnActor<ACelestPlayerState>();auto* OtherPC=W->SpawnActor<ACelestPlayerController>();OtherPC->SetPlayerState(Other);auto* OtherPawn=W->SpawnActor<ACelestCharacter>(FVector(300,0,150),FRotator::ZeroRotator);OtherPC->Possess(OtherPawn);OtherPawn->SetPlayerState(Other);Other->Load(Admissions.FindChecked(TEXT("knight")));
+ auto* T=W->SpawnActor<ACelestCreature>(FVector(0,180,150),FRotator::ZeroRotator);T->InitializeCreature(100,1e6,0,0);
+ // Commit the real shield attack against a fully blocking target: flat threat still applies.
+ S->ActivateMovementBuff(158,2,0);T->AdditionalBlockChance=1;for(auto& V:S->Stats.Values)if(V.Key==TEXT("penetration"))V.Value=0;Bind(19);C->ServerCastToolbarSkill_Implementation(1,0,T);C->BeginShieldAnimation();C->CompleteShieldImpact();Near(TEXT("Actual blocked breaker adds exactly 500 activation threat"),T->Threat.FindRef(PC).Value,500);Near(TEXT("Fully blocked breaker deals no life damage"),T->Health,1e6);T->AdditionalBlockChance=0;T->ClearThreat();
+T->AddThreat(OtherPC,400);S->ActivateMovementBuff(158,2,0);T->AddThreat(PC,100);TestTrue(TEXT("Threefold damage threat still below rival"),T->HighestThreatTarget()==OtherPC);T->AddThreat(PC,500,false);Near(TEXT("Flat breaker threat ignores multiplier"),T->Threat.FindChecked(PC).Value,800);TestTrue(TEXT("Highest threat becomes actual target"),T->HighestThreatTarget()==PC);
+ T->AddThreat(OtherPC,1000);const auto Taunt=Skill(94)->ProjectileRanks.Last().Debuffs.FindByPredicate([](const auto& D){return D.Kind==TEXT("taunt");});if(TestNotNull(TEXT("Maximum shield strike carries taunt"),Taunt)){TestTrue(TEXT("Taunt applies on target"),T->ApplyDebuffEffect(94,S,PC,*Taunt));TestTrue(TEXT("Taunt overrides greater threat"),T->HighestThreatTarget()==PC);Near(TEXT("Taunted creature cannot attack another player"),T->AttackPlayer(Other,{10,0},Tick),0);Near(TEXT("Taunted creature cannot use skills"),T->AttackPlayer(S,{10,0},Tick,19),0);TestTrue(TEXT("Taunted creature may still basic-attack the forced target"),T->AttackPlayer(S,{10,0},Tick)>0);W->TimeSeconds+=2.01;TestTrue(TEXT("After taunt threat order resumes"),T->HighestThreatTarget()==OtherPC);}
+ Other->EnterDeath();Other->Health.Current=0;Other->EnterDeath();TestTrue(TEXT("Dead threat owner removed"),T->HighestThreatTarget()==PC);
+ S->Mana.Current=44;S->ProcessToggleManaDrains();TestFalse(TEXT("Provoke ends without sufficient drain mana"),S->IsToggleActive(158));
+ if(!Load(TEXT("herbalist"),{165})){W->DestroyWorld(false);return false;}S->ActivateMovementBuff(165,10,180);Near(TEXT("Aura reduces actual damage threat by five percent"),S->DamageThreatMultiplier(),.95);
+ W->DestroyWorld(false);return true;
+}
+#endif

@@ -63,3 +63,14 @@ test('all 13 classes use current comparison stats and include the legacy physica
  assert.equal(report.spamVariants.find(r=>r.key==='summoner').repeatCount,25);
  assert.equal(report.classes.find(r=>r.key==='summoner').rows.find(s=>s.nr===186).applications,25);
 });
+
+
+test('Explosive Arrow includes an initial hit and three explosions without repricing Mana',async()=>{
+ const catalog=JSON.parse(await fs.readFile(new URL('../data/skills.json',import.meta.url),'utf8'));
+ const skill=catalog.find(s=>s.nr===47);
+ const first=resolveSkillAtLevel(skill,1),last=resolveSkillAtLevel(skill,10);
+ assert.equal(evaluateDamageSkill(first,stats).damage,4*(334+100));
+ assert.equal(evaluateDamageSkill(last,stats).damage,4*(712+100));
+ assert.equal(first.mana,251);assert.equal(last.mana,534);
+ assert.equal(first.attackExecution.hitCount,1);assert.equal(first.attackExecution.empoweredBasicAttacks,3);
+});

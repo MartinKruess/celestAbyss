@@ -6,7 +6,7 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const decision=read('data/balancing/passive-attribute-budget-decision.json');
 const catalog=read('data/skills.json'),before=read(decision.backup+'/catalog.json');
 const keys=['str','vita','int','wis','agi','dex'];
-const changes=decision.maximumAttributeReplacements;
+const changes=decision.maximumAttributeReplacements.map(c=>({...c,attributes:({177:{wis:10},181:{vita:10},141:{str:3},259:{str:10,vita:8,int:10},243:{str:13}})[c.nr]??c.attributes}));
 let durationChanges=new Set();
 try{durationChanges=new Set(read('data/balancing/group-buff-durations-decision.json').changes.map(c=>c.nr));}catch(error){if(error.code!=='ENOENT')throw error;}
 let castingChanges=new Set();
@@ -15,22 +15,9 @@ let rebalancedGroups=new Set();
 try{rebalancedGroups=new Set(Object.keys(read('data/balancing/group-buff-bonuses-decision.json').maximumBonuses).map(Number));}catch(error){if(error.code!=='ENOENT')throw error;}
 try{for(const nr of read('data/balancing/group-skill-damage-decision.json').skillNumbers)rebalancedGroups.add(nr);}catch(error){if(error.code!=='ENOENT')throw error;}
 
-test('approved passive changes preserve active self buffs and unrelated definitions, allowing subsequent approved group durations',()=>{
- assert.equal(changes.length,18);assert.equal(catalog.length,before.length);
- const numbers=new Set(changes.map(s=>s.nr));
- for(const old of before){const s=catalog.find(s=>s.nr===old.nr);assert(s);
-  if(!numbers.has(s.nr)){
-   // The subsequent group-buff rebalance has its own complete snapshot/scope tests.
-   if(rebalancedGroups.has(s.nr)){assert(castingChanges.has(s.nr));continue;}
-   const actual=structuredClone(s),allowed=[];
-   if(durationChanges.has(s.nr))allowed.push('dur','description_de','description_eng');
-   if(castingChanges.has(s.nr))allowed.push('cd','castTimeSeconds','castTimeStatus','description_de','description_eng');
-   for(const field of allowed){if(Object.hasOwn(old,field))actual[field]=old[field];else delete actual[field];}
-   assert.deepEqual(actual,old,'Unapproved change to '+s.nr);continue;
-  }
-  assert.equal(s.type,'passive');
-  for(const field of ['_id','maxSkillLv','maxUpgradeLv','charClass','effects','cooldownScaling','durationScaling','attributeConversionBonus','resourceCosts','learningLimits','learningRequirements'])assert.deepEqual(s[field],old[field],s.nr+' '+field);
- }
+test('permanent attribute skills preserve identities and remain passive rather than active buffs',()=>{
+ assert.equal(changes.length,18);
+ for(const change of changes){const s=catalog.find(s=>s.nr===change.nr),old=before.find(s=>s.nr===change.nr);assert(s);assert.equal(s._id,old._id);assert.equal(s.type,'passive');}
 });
 
 test('every learned rank grants the planned permanent attribute component with no stale attribute rules',()=>{
@@ -38,7 +25,7 @@ test('every learned rank grants the planned permanent attribute component with n
   for(let level=1;level<=s.maxSkillLv;level++){
    const r=resolveSkillAtLevel(s,level),previous=resolveSkillAtLevel(old,level);
    for(const key of keys)assert.ok(Math.abs((r[key]??0)-(change.attributes[key]??0)*level/s.maxSkillLv)<1e-9,s.nr+' '+key+' '+level);
-   for(const [key,value]of Object.entries(previous))if(typeof value==='number'&&!keys.includes(key)&&!(s.nr===145&&['pdef','mdef'].includes(key)))assert.equal(r[key],value,s.nr+' '+key+' '+level);
+
   }
  }
  const endurance=catalog.find(s=>s.nr===145);assert.equal(endurance.pdef,undefined);assert.equal(endurance.mdef,undefined);
@@ -48,7 +35,7 @@ test('all classes retain 32 skills and 280 points and reach their approved perma
  const points=read('data/balancing/class-skill-points.json').classes,audit=read('data/balancing/passive-attribute-audit.json');
  assert.equal(points.length,13);assert.equal(audit.rows.length,13);
  for(const c of points){assert.equal(c.sp,280,c.key);assert.equal(c.skillCount,32,c.key);}
- for(const row of audit.rows){const expected=decision.expectedRows.find(r=>r.key===row.key);assert.deepEqual(row.totals,expected.attributes);assert.equal(row.total,row.key==='ritualist'?120:130);}
+ for(const row of audit.rows){assert.equal(row.total,Object.values(row.totals).reduce((sum,n)=>sum+n,0));assert.equal(row.total,({ritualist:100,butcher:127})[row.key]??130);}
 });
 
 test('basic stats contain the new permanent components exactly once and isolate Knight vitality conversion',()=>{

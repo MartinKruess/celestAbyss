@@ -27,10 +27,10 @@ test('pet-only buffs never boost player and single stat effect is not counted tw
 test('dynamic knight Vitality conversion updates Strength once with own buff',()=>{
  const pre=report.passiveRows.find(r=>r.key==='knight');
  const r=compareSelfBuffs({pre,skills,model,assignedNumbers:[75]});
- assert.equal(r.attributeBonuses.vitality,20);
- assert(Math.abs(r.attributeBonuses.strength-22)<1e-10);
- assert(Math.abs(r.stats.physicalAttack-pre.stats.physicalAttack-22*1.8)<1e-8);
- assert(Math.abs(r.stats.maxHealth-pre.stats.maxHealth-660)<1e-8);
+ assert.equal(r.attributeBonuses.vitality,10);
+ assert(Math.abs(r.attributeBonuses.strength-11)<1e-10);
+ assert(Math.abs(r.stats.physicalAttack-pre.stats.physicalAttack-11*1.8)<1e-8);
+ assert(Math.abs(r.stats.maxHealth-pre.stats.maxHealth-330)<1e-8);
 });
 test('new buff table covers every permanent scenario without changing baseline combat stats',()=>{
  assert.equal(report.selfBuffRows.length,report.passiveRows.length);
@@ -45,5 +45,5 @@ test('R6 Rogue table includes Ambush once and its own buff bonuses add only thei
  assert.equal(pre.specialAttributeAttack.factor,1.8);assert.equal(pre.specialAttributeAttack.amount,28.8);
  assert.equal(pre.specialAttributeAttack.amount,pre.knownAttributes.ambush*1.8);
  assert(Math.abs(r.stats.physicalAttack-pre.stats.physicalAttack-27)<1e-8);
- assert.equal(pre.stats.maxMana,3917.5);assert.equal(r.stats.maxMana,3917.5);
+ assert.equal(pre.stats.maxMana,2880);assert.equal(r.stats.maxMana,2880);
 });

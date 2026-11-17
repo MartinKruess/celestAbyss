@@ -222,6 +222,11 @@
       "version": 1,
       "status": "draft",
       "spawnable": false,
+      "capabilities": { "tamable": true },
+      "taming": { "maximumBaseChance": 0.7, "bindingStoneKey": "binding-stone-common" },
+      "companionType_de": "Grauwolf",
+      "companionRarity_de": "Gewöhnlich",
+      "companionDescription_de": "Ein wachsamer Grauwolf, der sein Rudel im Nahkampf unterstützt.",
       "description_de": "Erster World-Monster-Entwurf, auf Level 63 mit 6300 Leben abgestimmt. Angriff und Abwehr sind vorläufige Vorschläge.",
       "statMultipliers": {
         "maxHealth": 0.6930098350743327,
@@ -230,7 +235,7 @@
         "magicalDefense": 0.7690259882885653
       },
       "pending": [
-        "Abilities, elemental damage, spawning areas, rarity, tame chance and drops remain open"
+        "Abilities, elemental damage, spawning areas, rarity and normal world drops remain open"
       ]
     },
     {

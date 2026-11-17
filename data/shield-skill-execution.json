@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "animationAndSingleTargetPrototype",
+  "skills": [
+    {"number": 19, "animation": "shieldStrike", "delivery": "direct", "rangeCentimeters": 200},
+    {"number": 55, "animation": "shieldStrike", "delivery": "direct", "rangeCentimeters": 200},
+    {"number": 94, "animation": "shieldStrike", "delivery": "direct", "rangeCentimeters": 200},
+    {"number": 23, "animation": "shieldStorm", "delivery": "charge", "rangeCentimeters": 500, "provisional": true},
+    {"number": 95, "animation": "shieldStorm", "delivery": "charge", "rangeCentimeters": 500, "provisional": true}
+  ],
+  "note": "Charge range is a provisional five-metre surface range for this test. Stored damage/mana/cooldown remain authoritative; defense reductions, taunt, daze, flat threat and equipment requirements remain separate pending mechanics."
+}

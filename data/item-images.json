@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "status": "approvedCatalogAssignments",
+  "notes": [
+    "Potion source indices: 0 small, 1 medium, 2 large, 3 reserve.",
+    "Alchemist brews: Elixiere0, left small / center medium / right large. Regions are source pixel rectangles; original files are unchanged.",
+    "Elixiere1/2/3 are retained alternatives.",
+    "Catalog assignment does not imply that Unreal textures or inventory rendering have been installed."
+  ],
+  "assets": [
+    {
+      "source": "ItemImages/Originals/heal0.png",
+      "sha256": "9bc3d96ca791133536c6f63428ff6165aa4f7a726411953dfad5a7c259ff3bc5",
+      "width": 1263,
+      "height": 1246,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/heal1.png",
+      "sha256": "f66385e4182b26d25a094ca9055c1f94545b555c92d3ca9f86fe9c433675350f",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/heal2.png",
+      "sha256": "9a2d7eb2b84b99b81253390f1dddde8d0ffa5257bde1ce1be29c2889ba37c211",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/heal3.png",
+      "sha256": "25dcb672aad96790529e15b091d5a8b053bda3c5820805b5478d56790e9069a1",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/mana0.png",
+      "sha256": "2a6b7d7153830ee3b4fb8cd9dbce7687daf5167f65ede834c14bcf3bfc81c189",
+      "width": 1261,
+      "height": 1247,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/mana1.png",
+      "sha256": "e5020f6e509bc3c6727352ea11beb369046f0a171ad7f4bc6cb68cbc055eabf6",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/mana2.png",
+      "sha256": "5bb73a4a04f164d299896ec3e1f08000a8419c72f145716a9565a48c59d16517",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/mana3.png",
+      "sha256": "ffb0e64c39c0347853d927d8e60a7e865369404588d83f39fa504ffce137d55d",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/Elixiere0.png",
+      "sha256": "bc2398941016b145c0b35c5ddc1a4f31863c8c7dcb6e4d86e254805b2f652d9a",
+      "width": 1536,
+      "height": 1024,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/Elixiere1.png",
+      "sha256": "c84c015b3729ff5bb685100967f3fd054df44a438604274b61ac7950b4731563",
+      "width": 1536,
+      "height": 1024,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/Elixiere2.png",
+      "sha256": "b368be0f1838b0c9b3eef9c4f1981dd9e32c8431a684e9a405749d5de9c512e8",
+      "width": 2172,
+      "height": 724,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/Elixiere3.png",
+      "sha256": "bd6c05b88529e3c4aa26c81b2cbd06c6ae1303258661ac2886e295beeb56eb52",
+      "width": 2172,
+      "height": 724,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/gewöhnlich.png",
+      "sha256": "2565a8f0a4bef2a9b607ed090d32718d0dbda50cec71ef18826e03403f1b7bc7",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/ungewöhnlich.png",
+      "sha256": "39a78c18bc901b0d35c0020bf3196a5c4a62293ec3fc4d4e77cb1a309e914c50",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/selten.png",
+      "sha256": "36ca35b2b6caafc502664c00bec9b713ae86b03f2f337f7a040a05f19d60151a",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "source": "ItemImages/Originals/unique bindungsstein.png",
+      "sha256": "2a0bb4811f753f3653fd5a71f699cf914c958a17402a7c8035b6c0c6300ffb40",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "itemName": "Small Heal Potion",
+      "source": "ItemImages/Originals/heal0.png"
+    },
+    {
+      "itemName": "Medium Heal Potion",
+      "source": "ItemImages/Originals/heal1.png"
+    },
+    {
+      "itemName": "Big Heal Potion",
+      "source": "ItemImages/Originals/heal2.png"
+    },
+    {
+      "itemName": "Small Mana Potion",
+      "source": "ItemImages/Originals/mana0.png"
+    },
+    {
+      "itemName": "Medium Mana Potion",
+      "source": "ItemImages/Originals/mana1.png"
+    },
+    {
+      "itemName": "Big Mana Potion",
+      "source": "ItemImages/Originals/mana2.png"
+    },
+    {
+      "itemName": "Small Brew of the Shamane",
+      "source": "ItemImages/Originals/Elixiere0.png",
+      "region": {
+        "x": 12,
+        "y": 478,
+        "width": 360,
+        "height": 520
+      }
+    },
+    {
+      "itemName": "Medium Brew of the Shamane",
+      "source": "ItemImages/Originals/Elixiere0.png",
+      "region": {
+        "x": 410,
+        "y": 226,
+        "width": 545,
+        "height": 770
+      }
+    },
+    {
+      "itemName": "Big Brew of the Shamane",
+      "source": "ItemImages/Originals/Elixiere0.png",
+      "region": {
+        "x": 968,
+        "y": 0,
+        "width": 568,
+        "height": 1024
+      }
+    },
+    {
+      "itemName": "Common Binding Stone",
+      "source": "ItemImages/Originals/gewöhnlich.png"
+    },
+    {
+      "itemName": "Uncommon Binding Stone",
+      "source": "ItemImages/Originals/ungewöhnlich.png"
+    },
+    {
+      "itemName": "Rare Binding Stone",
+      "source": "ItemImages/Originals/selten.png"
+    },
+    {
+      "itemName": "Unique Binding Stone",
+      "source": "ItemImages/Originals/unique bindungsstein.png"
+    }
+  ]
+}

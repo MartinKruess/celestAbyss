@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-05",
+  "selectedSkillImages": 186,
+  "retainedReferences": 62,
+  "assetsInAssigned": 248,
+  "addedSkillIdsVerified": 34,
+  "build": "Succeeded",
+  "nativeTest": "Celest.SkillIcons.AssignedAssets",
+  "result": "Success",
+  "installedHashesVerified": true,
+  "sourceHashesVerified": true,
+  "html": "SkillImages/status.html",
+  "visibleGameReview": "not run; editor intentionally closed"
+}

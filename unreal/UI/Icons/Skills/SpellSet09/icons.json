@@ -1,0 +1,92 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "source": "Source/spell-icons-source.png",
+  "outputSize": 512,
+  "sourceSha256": "C7F71E7EC1D0B39FFAA625540D82982101F13E406E6F61FB07ED3A8C0BB99863",
+  "icons": [
+    {
+      "number": 201,
+      "width": 494,
+      "paddingY": 15,
+      "paddingX": 9,
+      "position": 1,
+      "x": 10,
+      "file": "waffentraining-201.png",
+      "height": 481,
+      "sha256": "8A18B37FFF74944D742C89C9ABA2CC47A904E4C227EF92F6747E9DC5B6715964",
+      "y": 8,
+      "name": "Waffentraining",
+      "status": "assigned"
+    },
+    {
+      "number": 144,
+      "width": 496,
+      "paddingY": 15,
+      "paddingX": 8,
+      "position": 2,
+      "x": 520,
+      "file": "ruestungstraining-144.png",
+      "height": 481,
+      "sha256": "F94088C635057483FF512A150D21ED3FD605B55049FE82186EE0473D9AA6C958",
+      "y": 8,
+      "name": "Rüstungstraining",
+      "status": "assigned"
+    },
+    {
+      "number": 45,
+      "width": 495,
+      "paddingY": 15,
+      "paddingX": 8,
+      "position": 3,
+      "x": 1032,
+      "file": "erweiterung-des-koerpers-045.png",
+      "height": 481,
+      "sha256": "7BC822460B0B6EF9C30C92CCCDB96BF815E146E4A985928BFBA9B221FE4CECD9",
+      "y": 8,
+      "name": "Erweiterung des Körpers",
+      "status": "assigned"
+    },
+    {
+      "number": 44,
+      "width": 494,
+      "paddingY": 5,
+      "paddingX": 9,
+      "position": 4,
+      "x": 10,
+      "file": "erweiterung-des-geistes-044.png",
+      "height": 502,
+      "sha256": "2900382FE9DC6D65038D5007940C122091018698442853D7A70F24F80C8E08B9",
+      "y": 506,
+      "name": "Erweiterung des Geistes",
+      "status": "assigned"
+    },
+    {
+      "number": 139,
+      "width": 496,
+      "paddingY": 5,
+      "paddingX": 8,
+      "position": 5,
+      "x": 520,
+      "file": "ausdauertraining-139.png",
+      "height": 502,
+      "sha256": "77B3AF2F47FB0DA18E41656E0FA954AB6474E855789EADB41EE04E6BA10C9683",
+      "y": 506,
+      "name": "Ausdauertraining",
+      "status": "assigned"
+    },
+    {
+      "number": 43,
+      "width": 495,
+      "paddingY": 5,
+      "paddingX": 8,
+      "position": 6,
+      "x": 1032,
+      "file": "erweiterung-der-sinne-043.png",
+      "height": 502,
+      "sha256": "9F4C031FF302DA2BA022D19E2E83534232314429695BA2F7E1862287443D3CB3",
+      "y": 506,
+      "name": "Erweiterung der Sinne",
+      "status": "assigned"
+    }
+  ]
+}

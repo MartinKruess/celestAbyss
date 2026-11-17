@@ -1,6 +1,6 @@
 {
   "source": "data/skills.json",
-  "catalogCount": 263,
+  "catalogCount": 255,
   "grouping": "Union of base and advancement class; shared skill counted once",
   "defensive": "Additional non-exclusive active protection/avoidance tag",
   "starterIncluded": "Six creature skills 133-138 counted according to actual class assignment",
@@ -310,7 +310,7 @@
       "skillNumbers": [
         2,
         7,
-        21,
+        14,
         24,
         43,
         47,
@@ -702,7 +702,11 @@
         "Archer",
         "Hunter",
         "Gladiator",
-        "Berserker"
+        "Berserker",
+        "Adventurer",
+        "Adventure",
+        "Abenteuer",
+        "Scout"
       ],
       "category": "passive",
       "activeDefensive": false
@@ -806,7 +810,9 @@
       "classes": [
         "Hunter",
         "Archer",
-        "Abenteuer"
+        "Abenteuer",
+        "Summoner",
+        "Soulseeker"
       ],
       "category": "utility",
       "activeDefensive": true
@@ -882,8 +888,6 @@
       "id": "6acc1c7e4826525c70d04b78",
       "name": "Dash",
       "classes": [
-        "Summoner",
-        "Soulseeker",
         "Abenteuer"
       ],
       "category": "utility",
@@ -2128,14 +2132,6 @@
       "activeDefensive": false
     },
     {
-      "nr": 130,
-      "id": "6acc1c7e4826525c70d04be5",
-      "name": "Zielschuss",
-      "classes": [],
-      "category": "offensive",
-      "activeDefensive": false
-    },
-    {
       "nr": 131,
       "id": "6acc1c7e4826525c70d04be6",
       "name": "Zweihändiges Axttraining",
@@ -2517,7 +2513,7 @@
     {
       "nr": 148,
       "id": "6acc1c7e4826525c70d04bf7",
-      "name": "Scharfer Instinkte",
+      "name": "Scharfer Instinkt",
       "classes": [
         "Summoner",
         "Soulseeker",
@@ -2735,14 +2731,6 @@
       "activeDefensive": true
     },
     {
-      "nr": 168,
-      "id": "6acc1c7e4826525c70d04c0b",
-      "name": "Widerliches Gebräu",
-      "classes": [],
-      "category": "self",
-      "activeDefensive": false
-    },
-    {
       "nr": 169,
       "id": "6acc1c7e4826525c70d04c0c",
       "name": "Innere Unruhe",
@@ -2752,14 +2740,6 @@
       ],
       "category": "self",
       "activeDefensive": false
-    },
-    {
-      "nr": 170,
-      "id": "6acc1c7e4826525c70d04c0d",
-      "name": "Energie des Lebens",
-      "classes": [],
-      "category": "self",
-      "activeDefensive": true
     },
     {
       "nr": 171,
@@ -2847,14 +2827,6 @@
         "Ritualist"
       ],
       "category": "self",
-      "activeDefensive": false
-    },
-    {
-      "nr": 179,
-      "id": "6acc1c7e4826525c70d04c16",
-      "name": "Dunkle Macht",
-      "classes": [],
-      "category": "group",
       "activeDefensive": false
     },
     {
@@ -3049,30 +3021,6 @@
       "activeDefensive": false
     },
     {
-      "nr": 198,
-      "id": "6acc1c7e4826525c70d04c29",
-      "name": "Segen der Mentalität",
-      "classes": [],
-      "category": "group",
-      "activeDefensive": false
-    },
-    {
-      "nr": 199,
-      "id": "6acc1c7e4826525c70d04c2a",
-      "name": "Segen der Verteidigung",
-      "classes": [],
-      "category": "group",
-      "activeDefensive": true
-    },
-    {
-      "nr": 200,
-      "id": "6acc1c7e4826525c70d04c2b",
-      "name": "Mana Umwandlung",
-      "classes": [],
-      "category": "utility",
-      "activeDefensive": false
-    },
-    {
       "nr": 201,
       "id": "6acc1c7e4826525c70d04c2c",
       "name": "Waffentraining",
@@ -3194,14 +3142,6 @@
         "Ritualist"
       ],
       "category": "passive",
-      "activeDefensive": false
-    },
-    {
-      "nr": 210,
-      "id": "6acc1c7e4826525c70d04c35",
-      "name": "Lichtblitz",
-      "classes": [],
-      "category": "offensive",
       "activeDefensive": false
     },
     {

@@ -1,0 +1,5 @@
+Diese frühere Teilliste wurde ersetzt.
+
+Einzige Bestandsliste: SkillImages/Listen/skillbilder.txt
+Maßgeblich: der tatsächliche Unreal-Ordner /Game/UI/Icons/Skills/Assigned.
+Quell- und Entscheidungsdetails bleiben intern im Register erhalten.

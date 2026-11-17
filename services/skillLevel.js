@@ -1,3 +1,4 @@
+import {classDefinitionNames} from './classIdentity.js';
 import {attachProgressionRules,curveValue,evaluateProgression,getPath,setPath,UndefinedProgressionError} from './skillProgression.js';
 import {evaluateDamageSkill} from './rotationDamage.js';
 import {learnableSkillLevel} from './skillLearningLimits.js';
@@ -18,6 +19,7 @@ export function skillOutputAtLevel(definition,level,basis){
 
 export function resolveSkillAtLevel(definition,learnedLevel,{classKey,bonusLevels=0,authorizedBonusLevels=0}={}){
  definition=skillClassVariant(definition,classKey);
+ if(definition._runtimeLevelBonus===1){bonusLevels+=1;authorizedBonusLevels+=1;}
  if(!Number.isInteger(learnedLevel)||learnedLevel<1)throw RangeError('Invalid learned level');
  if(!Number.isInteger(bonusLevels)||bonusLevels<0||bonusLevels>authorizedBonusLevels)throw RangeError('Unauthorized bonus level');
  const cap=classKey?learnableSkillLevel(definition,classKey):definition.maxSkillLv;
@@ -39,8 +41,9 @@ export function resolveSkillAtLevel(definition,learnedLevel,{classKey,bonusLevel
  const output=basis=>baseOutput(out,basis);
  for(const entry of entries.filter(e=>e.rule.kind==='outputCost'))setPath(out,entry.path,{type:'fixed',base:evaluateProgression(entry.rule,level,{output})});
  for(const [stat,curve]of Object.entries(out.statScaling??{}))out[stat]=curveValue(curve,level);
- for(const [field,path]of Object.entries({cd:'cooldownScaling',dur:'durationScaling',castTimeSeconds:'castTimeScaling'}))if(out[path])out[field]=curveValue(out[path],level);
- for(const e of out.effects??[]){if(e.valueScaling)e.value=curveValue(e.valueScaling,level);if(e.durationScaling)e.durationSeconds=curveValue(e.durationScaling,level);}
+ for(const [field,path]of Object.entries({cd:'cooldownScaling',dur:'durationScaling',castTimeSeconds:'castTimeScaling'}))if(out[path]?.type)out[field]=curveValue(out[path],level);
+ for(const e of out.effects??[]){if(e.valueScaling?.type)e.value=curveValue(e.valueScaling,level);if(e.durationScaling?.type)e.durationSeconds=curveValue(e.durationScaling,level);if(e.hitChanceScaling?.type)e.hitChance=curveValue(e.hitChanceScaling,level);}
+ if(out.triggerCondition?.chancePerCheckScaling?.type)out.triggerCondition.chancePerCheck=curveValue(out.triggerCondition.chancePerCheckScaling,level);
  for(const [attribute,curve]of Object.entries(out.skillLevelGrant?.attributeCostScaling??{}))out.skillLevelGrant.attributeCost[attribute]=curveValue(curve,level);
  if(out.resurrectionSettings?.restoredHealthScaling)out.resurrectionSettings.restoredHealth=curveValue(out.resurrectionSettings.restoredHealthScaling,level);
  if(out.attributeConversionBonus?.amountPerPointScaling)out.attributeConversionBonus.amountPerPoint=curveValue(out.attributeConversionBonus.amountPerPointScaling,level);
@@ -50,7 +53,7 @@ export function resolveSkillAtLevel(definition,learnedLevel,{classKey,bonusLevel
 
 // Called with trusted character state, never a client-authorized level grant.
 export function resolveCharacterSkillLevels({catalog,classKey,learnedSkills,forgottenSpellTargetId}){
- const classes={druid:['Druide','Alchemist'],shaman:['Shamane','High Elves'],healer:['Healer','Priest'],gladiator:['Gladiator','Berserker'],butcher:['Butcher','Destroyer'],knight:['Knight','Templar','Ritter','Tempelritter'],adventurer:['Adventure','Adventurer','Abenteuer','Scout'],hunter:['Hunter','Archer'],summoner:['Summoner','Soulseeker'],villian:['Villian','Shadowwarrior'],herbalist:['Herbalist','Witcher'],luminet:['Luminet','Lightmage'],ritualist:['Ritualist','Bloodmage']};
+ const classes=classDefinitionNames;
  if(!classes[classKey])throw Error('Unknown class');
  const records=new Map();
  for(const state of learnedSkills){const definition=catalog.find(s=>String(s._id)===String(state.skillId));if(!definition||records.has(String(state.skillId)))throw Error('Unknown or duplicate learned skill');if(!definition.charClass.some(c=>classes[classKey].includes(c)))throw Error('Skill not allowed for class');records.set(String(state.skillId),{definition,level:state.level});}

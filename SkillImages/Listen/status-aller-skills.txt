@@ -1,0 +1,265 @@
+VERBINDLICHER SKILLBILD-STATUS
+
+Quelle: SkillImages/registry.json. Keine Zuordnung aus Dateinamen abgeleitet.
+Ungeklärt ist kein Auftrag, ein Bild neu zu erstellen. Auch vorhandene, noch nicht zugeordnete Bilder sind zentral erfasst.
+
+Installierte Bilder: 195
+Importe offen: 0
+Zuordnung offen: 60
+
+NR | SKILL | KATEGORIE | STATUS | KLASSE
+001 | Erleuchtung | Passive | Installierte Bilder | zugeordnet
+002 | Überleben | Passive | Installierte Bilder | zugeordnet
+003 | Abräumer | Aktive | Zuordnung offen | zugeordnet
+004 | Abschöpfen | Passive | Installierte Bilder | zugeordnet
+005 | Adaption | Passive | Installierte Bilder | zugeordnet
+006 | Adrenalin | Passive | Installierte Bilder | zugeordnet
+007 | Armbrusttraining | Passive | Installierte Bilder | zugeordnet
+008 | Astralkörper | Aktive | Installierte Bilder | zugeordnet
+009 | Ätherregen | Aktive | Installierte Bilder | zugeordnet
+010 | Auf der Jagd | Passive | Installierte Bilder | zugeordnet
+011 | Aufgeladener Schlag | Aktive | Installierte Bilder | zugeordnet
+012 | Aufladung | Selbstbuffs | Zuordnung offen | zugeordnet
+013 | Ausbruch der Wut | Aktive | Installierte Bilder | zugeordnet
+014 | Ausweichrolle | Aktive | Installierte Bilder | zugeordnet
+015 | Beben | Aktive | Installierte Bilder | zugeordnet
+016 | Wasserfesseln | Aktive | Installierte Bilder | zugeordnet
+017 | Blutklinge | Aktive | Installierte Bilder | zugeordnet
+018 | Bogenschießtraining | Passive | Installierte Bilder | zugeordnet
+019 | Rüstungsbrecher | Aktive | Installierte Bilder | zugeordnet
+020 | Brecher des Lichts | Aktive | Installierte Bilder | zugeordnet
+021 | Dash | Aktive | Installierte Bilder | zugeordnet
+022 | Dolchtraining | Passive | Installierte Bilder | zugeordnet
+023 | Donnernde Lanze | Aktive | Installierte Bilder | zugeordnet
+024 | Doppelschuss | Aktive | Installierte Bilder | zugeordnet
+025 | Doppelsprung | Aktive | Installierte Bilder | zugeordnet
+026 | Dual Axttraining | Passive | Installierte Bilder | zugeordnet
+027 | Dunkler Schlag | Aktive | Zuordnung offen | zugeordnet
+028 | Eiserner Schild | Passive | Installierte Bilder | zugeordnet
+029 | Eislanze | Aktive | Installierte Bilder | zugeordnet
+030 | Eisranken | Aktive | Installierte Bilder | zugeordnet
+031 | Elektrisches Feld | Aktive | Installierte Bilder | zugeordnet
+032 | Elementarenergie | Passive | Installierte Bilder | zugeordnet
+033 | Energie Umwandler | Passive | Installierte Bilder | zugeordnet
+034 | Energieausbruch | Selbstbuffs | Zuordnung offen | zugeordnet
+035 | Energieentladung | Aktive | Installierte Bilder | zugeordnet
+036 | Energieschlag | Aktive | Installierte Bilder | zugeordnet
+037 | Entzugspfeil | Aktive | Installierte Bilder | zugeordnet
+038 | Erdbeben | Aktive | Installierte Bilder | zugeordnet
+039 | Erdbrecher | Aktive | Installierte Bilder | zugeordnet
+040 | Erlösendes Feld | Aktive | Installierte Bilder | zugeordnet
+041 | Erste Hilfe | Aktive | Installierte Bilder | zugeordnet
+042 | Erwachen | Passive | Installierte Bilder | zugeordnet
+043 | Erweiterung der Sinne | Passive | Installierte Bilder | zugeordnet
+044 | Erweiterung des Geistes | Passive | Installierte Bilder | zugeordnet
+045 | Erweiterung des Körpers | Passive | Installierte Bilder | zugeordnet
+046 | Ewiges Eis | Aktive | Zuordnung offen | zugeordnet
+047 | Explosionspfeil | Aktive | Installierte Bilder | zugeordnet
+048 | Feuer der Verdammten | Aktive | Zuordnung offen | zugeordnet
+049 | Feuerball | Aktive | Installierte Bilder | zugeordnet
+050 | Feuerlanze | Aktive | Installierte Bilder | zugeordnet
+051 | Feuerpfeil | Aktive | Installierte Bilder | zugeordnet
+052 | Glück des Narrens | Passive | Installierte Bilder | zugeordnet
+053 | Gebundener Schuss | Aktive | Installierte Bilder | zugeordnet
+054 | Gefrierbrand | Passive | Installierte Bilder | zugeordnet
+055 | Brecher des Geistes | Aktive | Installierte Bilder | zugeordnet
+056 | Geladener Nebel | Aktive | Installierte Bilder | zugeordnet
+057 | Gezielter Blitz | Aktive | Installierte Bilder | zugeordnet
+058 | Kuss der Aurora | Aktive | Installierte Bilder | zugeordnet
+059 | Göttlicher Schutz | Aktive | Installierte Bilder | zugeordnet
+060 | Hoffnungsschimmer | Passive | Installierte Bilder | zugeordnet
+061 | Holzspalter | Aktive | Zuordnung offen | zugeordnet
+062 | Infernal Zyklon | Aktive | Installierte Bilder | zugeordnet
+063 | Kettenschuss | Aktive | Installierte Bilder | zugeordnet
+064 | Heilung | Aktive | Installierte Bilder | zugeordnet
+065 | Klingentornado | Aktive | Installierte Bilder | zugeordnet
+066 | Kopfschuss | Aktive | Zuordnung offen | zugeordnet
+067 | Körperbeherrschung | Passive | Installierte Bilder | zugeordnet
+068 | Kristallisierte Wasserspähre | Aktive | Installierte Bilder | zugeordnet
+069 | Kugelblitz | Aktive | Installierte Bilder | zugeordnet
+070 | Kunai Todesstoß | Aktive | Installierte Bilder | zugeordnet
+071 | Lebensessenz | Aktive | Zuordnung offen | zugeordnet
+072 | Lebenssauger | Aktive | Installierte Bilder | zugeordnet
+073 | Lucky Strike | Passive | Installierte Bilder | keine Klassenzuordnung
+074 | Festigung des Glaubens | Selbstbuffs | Installierte Bilder | zugeordnet
+075 | Verstärkung des Körpers | Buffs | Installierte Bilder | zugeordnet
+076 | Infernaler Kreuzschlag | Aktive | Zuordnung offen | zugeordnet
+077 | Mächtiger Hieb | Aktive | Installierte Bilder | zugeordnet
+078 | Göttliche Heilung | Aktive | Installierte Bilder | zugeordnet
+079 | Mentale Erweiterung | Selbstbuffs | Installierte Bilder | keine Klassenzuordnung
+080 | Beweglichkeit | Selbstbuffs | Installierte Bilder | zugeordnet
+081 | Naturgewalt | Passive | Installierte Bilder | zugeordnet
+082 | Schutz Aura | Selbstbuffs | Installierte Bilder | zugeordnet
+083 | Opfergabe | Passive | Installierte Bilder | zugeordnet
+084 | Lähmung | Passive | Installierte Bilder | zugeordnet
+085 | Pforte der Verbannung | Aktive | Zuordnung offen | keine Klassenzuordnung
+086 | Präzisionsschuss | Aktive | Zuordnung offen | zugeordnet
+087 | Rotier Schlag | Aktive | Installierte Bilder | zugeordnet
+088 | Salve | Aktive | Installierte Bilder | zugeordnet
+089 | Schädelspalter | Aktive | Zuordnung offen | zugeordnet
+090 | Schattendolch | Aktive | Installierte Bilder | zugeordnet
+091 | Schattenfalle | Aktive | Installierte Bilder | zugeordnet
+092 | Schattenschlag | Aktive | Installierte Bilder | zugeordnet
+093 | Schildangriffstraining | Passive | Installierte Bilder | zugeordnet
+094 | Schildstoß | Aktive | Installierte Bilder | zugeordnet
+095 | Schildsturm | Aktive | Zuordnung offen | zugeordnet
+096 | Schmetterschlag | Aktive | Installierte Bilder | zugeordnet
+097 | Schockschuss | Aktive | Installierte Bilder | zugeordnet
+098 | Schockwelle der Regeneration | Aktive | Zuordnung offen | zugeordnet
+099 | Schrei der Unterwelt | Aktive | Zuordnung offen | zugeordnet
+100 | Schwäche des Fleisches | Aktive | Zuordnung offen | zugeordnet
+101 | Schwerter des Lichtes | Aktive | Zuordnung offen | zugeordnet
+102 | Schwerttraining | Passive | Installierte Bilder | zugeordnet
+103 | Seelenfessel | Aktive | Installierte Bilder | zugeordnet
+104 | Seelenqual | Aktive | Installierte Bilder | zugeordnet
+105 | Seelenernte | Aktive | Zuordnung offen | zugeordnet
+106 | Sprungschlag | Aktive | Zuordnung offen | zugeordnet
+107 | Stählerne Rüstung | Buffs | Installierte Bilder | zugeordnet
+108 | Strahlendes Aurafeld | Aktive | Zuordnung offen | zugeordnet
+109 | Sturm der Wut | Aktive | Installierte Bilder | zugeordnet
+110 | Sturm des Feuers | Aktive | Zuordnung offen | zugeordnet
+111 | Sturmklinge | Aktive | Zuordnung offen | zugeordnet
+112 | Tobender Sturm | Aktive | Zuordnung offen | zugeordnet
+113 | Tödlicher Tanz | Aktive | Installierte Bilder | zugeordnet
+114 | Überlebenswille | Passive | Installierte Bilder | zugeordnet
+115 | Überschallklinge | Aktive | Installierte Bilder | zugeordnet
+116 | Unerschöpfliche Hoffnung | Passive | Installierte Bilder | zugeordnet
+117 | Urteil des Himmels | Aktive | Zuordnung offen | zugeordnet
+118 | Vakuumimpuls | Aktive | Installierte Bilder | zugeordnet
+119 | Verbessertes Nachladen | Passive | Installierte Bilder | zugeordnet
+120 | Reaper | Passive | Installierte Bilder | zugeordnet
+121 | Verstärkter Pfeil | Aktive | Installierte Bilder | zugeordnet
+122 | Voll Durchziehen | Passive | Installierte Bilder | zugeordnet
+123 | Wiederaufladung | Passive | Installierte Bilder | zugeordnet
+124 | Wiederherstellung | Aktive | Installierte Bilder | zugeordnet
+125 | Windfesseln | Aktive | Installierte Bilder | zugeordnet
+126 | Wirbelnde Klinge | Aktive | Installierte Bilder | zugeordnet
+127 | Wutexplosion | Aktive | Zuordnung offen | zugeordnet
+128 | Wutklinge | Aktive | Installierte Bilder | zugeordnet
+129 | Ewige Verderbnis | Passive | Installierte Bilder | keine Klassenzuordnung
+131 | Zweihändiges Axttraining | Passive | Installierte Bilder | zugeordnet
+132 | Zweihändiges Streitkolbentraining | Passive | Installierte Bilder | zugeordnet
+133 | Tamen | Aktive | Installierte Bilder | zugeordnet
+134 | Bindung | Passive | Installierte Bilder | zugeordnet
+135 | Kontrolle | Passive | Installierte Bilder | zugeordnet
+136 | Beschwören | Aktive | Installierte Bilder | zugeordnet
+137 | Zurückrufen | Aktive | Installierte Bilder | zugeordnet
+138 | Zucht | Passive | Installierte Bilder | zugeordnet
+139 | Ausdauertraining | Passive | Installierte Bilder | zugeordnet
+140 | Standhaft | Passive | Installierte Bilder | zugeordnet
+141 | Eiserner Wille | Passive | Installierte Bilder | zugeordnet
+142 | Ausweichtraining | Passive | Installierte Bilder | zugeordnet
+143 | Immunität | Passive | Installierte Bilder | zugeordnet
+144 | Rüstungstraining | Passive | Installierte Bilder | zugeordnet
+145 | Durchhalten | Passive | Installierte Bilder | zugeordnet
+146 | List des Schurken | Selbstbuffs | Installierte Bilder | zugeordnet
+147 | Erweckung der Leidenschaft | Buffs | Installierte Bilder | zugeordnet
+148 | Scharfer Instinkt | Selbstbuffs | Zuordnung offen | zugeordnet
+149 | Macht der Wildnis | Selbstbuffs | Installierte Bilder | zugeordnet
+150 | Macht des Begleiters | Buffs | Installierte Bilder | zugeordnet
+151 | Für die Ehre | Selbstbuffs | Zuordnung offen | keine Klassenzuordnung
+152 | Giftpfeil | Selbstbuffs | Installierte Bilder | zugeordnet
+153 | Treffsicherheit | Selbstbuffs | Zuordnung offen | zugeordnet
+154 | Auge des Falken | Selbstbuffs | Zuordnung offen | zugeordnet
+155 | Sechster Sinn | Selbstbuffs | Installierte Bilder | keine Klassenzuordnung
+156 | Waldläufer | Selbstbuffs | Installierte Bilder | zugeordnet
+157 | Pfeil der Vorfahren | Selbstbuffs | Installierte Bilder | zugeordnet
+158 | Provozieren | Selbstbuffs | Installierte Bilder | zugeordnet
+159 | Kritische Schläge | Selbstbuffs | Zuordnung offen | keine Klassenzuordnung
+160 | Stolz des Kriegers | Selbstbuffs | Zuordnung offen | zugeordnet
+161 | Energie der Wut | Selbstbuffs | Installierte Bilder | zugeordnet
+162 | Innere Kraft | Selbstbuffs | Zuordnung offen | zugeordnet
+163 | Volles Potential | Selbstbuffs | Zuordnung offen | zugeordnet
+164 | Natürlicher Schutz | Selbstbuffs | Installierte Bilder | zugeordnet
+165 | Aura Unterdrückung | Selbstbuffs | Installierte Bilder | zugeordnet
+166 | Alles im Fluss | Buffs | Installierte Bilder | zugeordnet
+167 | Entgiftung | Selbstbuffs | Installierte Bilder | zugeordnet
+169 | Innere Unruhe | Selbstbuffs | Zuordnung offen | zugeordnet
+171 | Aktive Deckung | Selbstbuffs | Installierte Bilder | zugeordnet
+172 | Kampfinstinkt | Selbstbuffs | Installierte Bilder | zugeordnet
+173 | Geist des Kriegers | Selbstbuffs | Zuordnung offen | zugeordnet
+174 | Blutrausch | Selbstbuffs | Installierte Bilder | zugeordnet
+175 | Bis in den Tot | Selbstbuffs | Zuordnung offen | zugeordnet
+176 | Ewiger Sieger | Passive | Installierte Bilder | zugeordnet
+177 | Ungebrochen | Passive | Installierte Bilder | zugeordnet
+178 | Geist des Feuers | Selbstbuffs | Installierte Bilder | zugeordnet
+180 | Seelenplage | Aktive | Zuordnung offen | zugeordnet
+181 | Arkane Aufladung | Passive | Installierte Bilder | zugeordnet
+182 | Macht der Seelen | Passive | Zuordnung offen | keine Klassenzuordnung
+183 | Gute Reflexe | Selbstbuffs | Installierte Bilder | zugeordnet
+184 | Hinterhältiger Pfeil | Aktive | Installierte Bilder | zugeordnet
+185 | Seelenschuss | Aktive | Zuordnung offen | zugeordnet
+186 | Seelensammler | Aktive | Installierte Bilder | zugeordnet
+187 | Hartes Training | Passive | Installierte Bilder | zugeordnet
+188 | Dunkler Schleier | Selbstbuffs | Installierte Bilder | zugeordnet
+189 | Herz des Verräters | Selbstbuffs | Installierte Bilder | zugeordnet
+190 | Keine Gnade | Selbstbuffs | Installierte Bilder | zugeordnet
+191 | Flinke Füße | Buffs | Installierte Bilder | zugeordnet
+192 | Macht des Felsens | Buffs | Installierte Bilder | zugeordnet
+193 | Macht des Wassers | Buffs | Installierte Bilder | zugeordnet
+194 | Herr der Elemente | Selbstbuffs | Installierte Bilder | zugeordnet
+195 | Lichtwaffe | Buffs | Installierte Bilder | keine Klassenzuordnung
+196 | Strahlende Rüstung | Buffs | Installierte Bilder | keine Klassenzuordnung
+197 | Aurora-Segen | Buffs | Installierte Bilder | zugeordnet
+201 | Waffentraining | Passive | Installierte Bilder | zugeordnet
+202 | Verbrennen | Aktive | Zuordnung offen | zugeordnet
+203 | Kanalisierung | Passive | Installierte Bilder | zugeordnet
+204 | Katalysator Rein | Aktive | Zuordnung offen | zugeordnet
+205 | Katalysator Unrein | Aktive | Zuordnung offen | zugeordnet
+206 | Lunare Inkanation | Aktive | Zuordnung offen | zugeordnet
+207 | Himmlische Aufopferung | Aktive | Zuordnung offen | zugeordnet
+208 | Das ewige Wissen | Passive | Installierte Bilder | zugeordnet
+209 | Verloren in der Dunkelheit | Passive | Installierte Bilder | zugeordnet
+211 | Aurora Wellen | Aktive | Zuordnung offen | zugeordnet
+212 | Himmelsbrecher | Aktive | Installierte Bilder | zugeordnet
+213 | Strafendes Licht | Aktive | Zuordnung offen | zugeordnet
+214 | Ausbrennen | Passive | Installierte Bilder | zugeordnet
+215 | Heiliges Kreuz | Aktive | Zuordnung offen | zugeordnet
+216 | Heilige Vernichtung | Aktive | Zuordnung offen | zugeordnet
+217 | Göttliche Nova | Aktive | Zuordnung offen | zugeordnet
+218 | Licht kristallenes Gefängnis | Aktive | Zuordnung offen | zugeordnet
+219 | Manaexplosion | Aktive | Zuordnung offen | zugeordnet
+220 | Bannmagie | Aktive | Installierte Bilder | zugeordnet
+221 | Windschlitzer | Aktive | Installierte Bilder | zugeordnet
+222 | Vergessener Zauber | Passive | Installierte Bilder | zugeordnet
+223 | Geschwindigkeit der Dox | Buffs | Installierte Bilder | zugeordnet
+224 | Macht des Feuers | Buffs | Installierte Bilder | zugeordnet
+225 | Macht des Geistes | Buffs | Installierte Bilder | zugeordnet
+226 | Seelenbegleiter | Aktive | Installierte Bilder | zugeordnet
+227 | Dämonische Schockwelle | Aktive | Zuordnung offen | zugeordnet
+228 | Geheiligte Barriere | Aktive | Installierte Bilder | zugeordnet
+229 | Spektralketten | Aktive | Zuordnung offen | zugeordnet
+230 | Blutiger Durchbruch | Aktive | Installierte Bilder | zugeordnet
+231 | Luminus | Aktive | Installierte Bilder | zugeordnet
+232 | Dunkler Impuls | Aktive | Zuordnung offen | zugeordnet
+233 | Kriegerischer Ansturm | Aktive | Zuordnung offen | zugeordnet
+234 | Zorn des Henkers | Aktive | Installierte Bilder | zugeordnet
+235 | Meteoritenschauer | Aktive | Installierte Bilder | zugeordnet
+236 | Teufelspakt | Selbstbuffs | Installierte Bilder | zugeordnet
+237 | Morrak´s Meister | Passive | Installierte Bilder | zugeordnet
+238 | Attentäter | Selbstbuffs | Installierte Bilder | zugeordnet
+239 | Frostschauer | Aktive | Zuordnung offen | zugeordnet
+240 | Permafrost | Selbstbuffs | Installierte Bilder | zugeordnet
+241 | Zahl der Opfer | Passive | Installierte Bilder | zugeordnet
+242 | Assimilation | Selbstbuffs | Installierte Bilder | zugeordnet
+243 | Technische Perfektion | Passive | Installierte Bilder | zugeordnet
+244 | Naturgeist | Aktive | Installierte Bilder | zugeordnet
+245 | Breitschwert-Training | Passive | Installierte Bilder | zugeordnet
+246 | Wilde Bindung | Passive | Installierte Bilder | zugeordnet
+247 | Beharrlichkeit | Passive | Installierte Bilder | zugeordnet
+248 | Kreuzhieb | Aktive | Zuordnung offen | zugeordnet
+249 | Rudelangriff | Aktive | Installierte Bilder | zugeordnet
+250 | Lebenstransfer | Aktive | Installierte Bilder | zugeordnet
+251 | Blutender Schnitt | Aktive | Installierte Bilder | zugeordnet
+252 | Streitkolbentraining | Passive | Installierte Bilder | zugeordnet
+253 | Gunst der Sylphen | Passive | Installierte Bilder | zugeordnet
+254 | Weisheit des Salamanders | Passive | Installierte Bilder | zugeordnet
+255 | Felszähne | Aktive | Installierte Bilder | zugeordnet
+256 | Felsensalve | Aktive | Installierte Bilder | zugeordnet
+257 | Feurige Leidenschaft | Passive | Installierte Bilder | zugeordnet
+258 | Erdsäule | Aktive | Installierte Bilder | zugeordnet
+259 | Weisheit des Erdweisen | Passive | Installierte Bilder | zugeordnet
+260 | Läuterung | Passive | Installierte Bilder | zugeordnet
+261 | Dornige Rose | Passive | Installierte Bilder | zugeordnet
+262 | Durchdringender Schuss | Aktive | Zuordnung offen | zugeordnet
+263 | Stoßgebet | Aktive | Zuordnung offen | zugeordnet

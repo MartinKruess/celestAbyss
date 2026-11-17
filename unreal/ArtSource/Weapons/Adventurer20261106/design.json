@@ -1,0 +1,13 @@
+{
+  "totalLengthCm": 145,
+  "bladeMaxWidthCm": 8.2,
+  "gripLengthCm": 26,
+  "guardWidthCm": 30,
+  "knightReference": {
+    "totalLengthCm": 100,
+    "bladeMaxWidthCm": 5.7,
+    "gripLengthCm": 13
+  },
+  "idle": "diagonal on back, grip above right shoulder",
+  "status": "separate cosmetic draft; no gameplay binding"
+}

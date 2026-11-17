@@ -9,6 +9,8 @@ import { skills } from './skilldata.js';
 import { ItemModel } from '../models/itemSchema.js';
 import { SkillDataModel } from '../models/skillSchema.js';
 import { applyDescriptionOverride } from '../services/skillDescriptions.js';
+import {equipmentNpcSaleFields} from '../services/equipmentSalePrices.js';
+import {itemImageFields} from '../services/itemImages.js';
 
 export function mapItem(source) {
   const data = { ...source, tradable: source.tradable ?? source.tadable, attributes: {} };
@@ -18,7 +20,7 @@ export function mapItem(source) {
       data.attributes[field] = source.attributes?.[field] ?? source[field === 'maxLevel' ? 'maxlevel' : field];
     }
   }
-  for (const [name, fields] of Object.entries({ boni: ['description', 'type', 'value'], set: ['amount', 'description', 'type', 'value'], effect: ['description', 'type', 'chance', 'value', 'duration'] })) {
+  for (const [name, fields] of Object.entries({ boni: ['description', 'type', 'value'], set: ['amount', 'description', 'type', 'value'], effect: ['description', 'type', 'chance', 'value', 'duration','resurrectionTarget','experienceRestorationFraction','restorationValuesStatus'] })) {
     const target = name === 'boni' ? data.attributes : data;
     target[name] = Object.fromEntries(fields.map(field => [field, source[name]?.[field] ?? source[`${name}_${field}`]]));
   }
@@ -33,6 +35,8 @@ export function mapItem(source) {
   for(const [field,value] of Object.entries(missingItemTranslations[data.name]??{})){
     if(typeof data[field]!=='string'||!data[field].trim())data[field]=value;
   }
+  Object.assign(data,equipmentNpcSaleFields(data));
+  Object.assign(data,itemImageFields(data.name));
   return data;
 }
 

@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-01",
+  "status": "implemented, stored, installed and natively verified",
+  "klingentornado": {
+    "number": 65,
+    "radiusMeters": 5,
+    "totalHitSlots": 6,
+    "maxDistinctTargets": 6,
+    "maxHitSlotsPerTarget": 3,
+    "distribution": "unvisited eligible enemies before repeats; re-evaluate each slot",
+    "examples": {
+      "oneEnemy": [
+        3
+      ],
+      "twoEnemies": [
+        3,
+        3
+      ],
+      "threeEnemies": [
+        2,
+        2,
+        2
+      ],
+      "fourEnemies": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "fiveEnemies": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sixEnemies": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "unusedSlots": "expire when no eligible target at the scheduled slot",
+    "duration": "clamp(4 / effective attack speed, 1, 4), snapshot at sequence start",
+    "slotOffsets": "i * duration / 5 for i=0..5 after cast completion",
+    "movement": "no forward movement; normal movement interrupts sequence",
+    "damagePerHit": "existing skill base + current physical attack; same full amount for all recipients",
+    "mana": "existing 113 +41 per rank preserved; no automatic repricing from new hit count"
+  },
+  "wirbelndeKlinge": {
+    "number": 126,
+    "selectedVariant": "B replaces A",
+    "radiusMeters": 4,
+    "hitCountPerTarget": 1,
+    "maxTargets": null,
+    "movement": "none",
+    "timing": "initial hit at cast completion",
+    "mana": "existing 346 +44 per rank preserved"
+  },
+  "payment": "one activation cost and cooldown; no repayment per slot",
+  "verification": {
+    "javascriptTests": 57,
+    "databaseDefinitionsMatched": 261,
+    "nativeGroupsHost": 30,
+    "nativeGroupsInstalled": 30,
+    "installedFiles": 86,
+    "hashMismatches": 0,
+    "manifest": "tmp/rogue-area-installed.json"
+  }
+}

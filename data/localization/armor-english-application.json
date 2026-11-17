@@ -1,0 +1,17 @@
+{
+  "status": "appliedAndReadBackVerified",
+  "appliedAtUtc": "2026-10-29T21:02:25.378Z",
+  "database": "celestabyss_dev",
+  "items": 442,
+  "fields": [
+    "name_eng",
+    "description_eng"
+  ],
+  "dictionary": "data/localization/armor-english.json",
+  "definitionHash": "7de25828290da111b8ce0654814aa0091181747b3529864450e04012e94197a7",
+  "recovery": "tmp/armor-english-recovery.json",
+  "pricesAndTradeFlagsUnchanged": true,
+  "statisticsAndDraftStatusesUnchanged": true,
+  "unrelatedItemsVerifiedUnchanged": 208,
+  "historicalLocalizationFixture": "data/localization/items.json remains the original 208-item localization fixture; current complete review reads Mongo directly."
+}

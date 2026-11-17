@@ -1,0 +1,603 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04ba1",
+    "skillName_eng": "Infernal Cyclone",
+    "__v": 0,
+    "category": "active",
+    "cd": 119,
+    "charClass": [
+      "Shamane",
+      "High Elves"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erzeugt einen Zyklon aus Höllenfeuer im betroffenen Gebiet. Der bisherige magische Grundschadenswert steigt von 368 um 142 je weiterer Stufe auf 936 auf Stufe 5. Mana-Kosten 234 auf Stufe 1, Stufenwerte 234, 325, 467, 570, 746, maximal 746 auf Stufe 5. Die Dauer steigt von 6 um 1 Sekunde je weiterer Stufe auf 10 Sekunden. Der Cooldown sinkt von 119 um 2 Sekunden je weiterer Stufe auf 111 Sekunden. Castzeit 0,4 Sekunden. Der genannte Grundschaden trifft einmal beim Auslösen. Danach verursacht der Zyklon alle 2 Sekunden zusätzlichen magischen Schaden: 72 auf Stufe 1, je weiterer Stufe +28,5 bis 186 auf Stufe 5, zuzüglich des aktuellen Charakter-M-Angriffs bei jedem Tick. Der erste zusätzliche Tick erfolgt nach 2 Sekunden. Bei voller Laufzeit trifft der DoT auf Stufe 1 dreimal (2/4/6 Sekunden) und auf Stufe 5 fünfmal (2/4/6/8/10 Sekunden). Der Zyklon folgt dem anvisierten Ziel mit 90 Prozent der normalen Laufgeschwindigkeit. Größe und Form des Trefferbereichs werden anhand der ursprünglichen Unterlagen geprüft. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Creates a cyclone of hellfire in the affected area. Existing magical base damage increases from 368 by 142 per additional level to 936 at level 5. Mana cost 234 at level 1, maximum 746 at level 5. Duration increases from 6 by 1 second per additional level to 10 seconds. Cooldown decreases from 119 by 2 seconds per additional level to 111 seconds. Cast time is 0.4 seconds. The stated base damage hits once on activation. Additional magical damage ticks every 2 seconds: 72 at level 1 plus 28.5 per additional level to 186 at level 5, adding current caster magical attack to each tick. First tick after 2 seconds. Full duration gives three ticks at level 1 (2/4/6 seconds) and five at level 5 (2/4/6/8/10 seconds). Hit area and behavior when the target moves remain pending.",
+    "dmgType": "spell",
+    "dur": 6,
+    "matk": 368,
+    "maxSkillLv": 5,
+    "maxUpgradeLv": 10,
+    "nr": 62,
+    "skillName_de": "Infernal Zyklon",
+    "skillpoints": 1,
+    "durationScaling": {
+      "type": "linear",
+      "base": 6,
+      "perLevel": 1
+    },
+    "castTimeSeconds": 0.4,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 119,
+      "perLevel": -2
+    },
+    "mana": 234,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "table",
+          "values": [
+            234,
+            325,
+            467,
+            570,
+            746
+          ],
+          "base": 234
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 368,
+        "perLevel": 142
+      }
+    },
+    "effects": [
+      {
+        "key": "infernal-cyclone-periodic",
+        "type": "periodicDamage",
+        "target": "enemiesInArea",
+        "value": 72,
+        "unit": "flat",
+        "valueScaling": {
+          "type": "linear",
+          "base": 72,
+          "perLevel": 28.5
+        },
+        "durationSeconds": 6,
+        "durationScaling": {
+          "type": "linear",
+          "base": 6,
+          "perLevel": 1
+        },
+        "firstTickAfterSeconds": 2,
+        "intervalSeconds": 2,
+        "addsCasterMagicalAttack": true,
+        "damageTypes": [
+          "magical"
+        ],
+        "periodicDamageKind": "areaAttack"
+      }
+    ],
+    "manaPricing": {
+      "category": "finisher",
+      "factor": 0.4,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 6,
+            "perLevel": 1
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 119,
+              "perLevel": -2
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.4,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 368,
+            "perLevel": 142
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 72,
+            "perLevel": 28.5
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 6,
+            "perLevel": 1
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 55,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 40,
+      "rankCosts": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    },
+    "attackArea": {
+      "center": "selectedTarget",
+      "centerTracking": "selectedTargetCurrentPosition",
+      "trackingSpeedFractionOfStandardMovement": 0.9,
+      "geometryStatus": "pending"
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04bd9",
+    "skillName_eng": "Vacuum Impulse",
+    "__v": 0,
+    "category": "active",
+    "cd": 100,
+    "charClass": [
+      "Druide",
+      "Alchemist"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Nach 0,4 Sekunden Castzeit trifft ausschließlich das anvisierte Ziel ein physischer Initialschlag: 266 +178,5 je weiterer Stufe bis 980 Grundschaden, zuzüglich vollem aktuellen P-Angriff. Gegner innerhalb von 4 Metern Ansaugradius (8 Meter Durchmesser) werden zum Skillzentrum gezogen. Drei Ansaugzonen mit Zugstärken 110 (stark), 100 (mittel) und 90 (schwach), bei Standard-Lauftempo 100. Die genauen Grenzen dieser Zonen sind noch nicht festgelegt. Der Zug wird mit freiwilliger Bewegung kombiniert und endet am Zentrum. Ansaugdauer und zugehörige Animation werden mit höheren Stufen schneller: 7 / 6,25 / 5,5 / 4,75 / 4 Sekunden. Kein wiederholter Schaden während des Ansaugens. Danach trifft eine einmalige magische Explosion alle Gegner innerhalb von 5 Metern Explosionsradius, einschließlich des ursprünglichen Ziels, falls es noch dort ist: 532 +357 bis 1960 Grundschaden zuzüglich vollem aktuellen M-Angriff je Ziel. Die Ansauganimation folgt der Wirkdauer; die abschließende Explosionsanimation ist noch nicht zeitlich festgelegt und keine zusätzliche definierte Aktionssperre. Zugzonen, Verhalten in der Luft und Unreal-Bewegungseinheiten werden später getestet. Mana unverändert 133 +89 bis 489. Cooldown 100 −2 je weiterer Stufe bis 92 Sekunden.",
+    "description_eng": "After a 0.4-second cast, only the selected target takes physical base damage 266 +178.5 per additional level to 980, plus full current physical attack. Enemies within a 4-meter pull radius (8-meter diameter) are pulled toward the skill center in three tiers of strength 110, 100 and 90 relative to standard movement 100, with zone boundaries still pending, combined with voluntary movement and stopping at the center. Pull duration and its animation shorten with level: 7 / 6.25 / 5.5 / 4.75 / 4 seconds. No repeated damage during pulling. Then one magical explosion hits enemies within a 5-meter explosion radius, including the original target if still present: base 532 +357 to 1960, plus full current magical attack per target. Pull animation follows effect duration; final explosion animation timing and any additional action lock remain undefined. Pull zones, airborne behavior and Unreal movement units will be tested later. Mana unchanged at 133 +89 to 489. Cooldown 100 minus 2 per additional level to 92 seconds.",
+    "dmgType": "spell",
+    "dur": 7,
+    "matk": 532,
+    "maxSkillLv": 5,
+    "maxUpgradeLv": 10,
+    "nr": 118,
+    "skillName_de": "Vakuumimpuls",
+    "skillpoints": 1,
+    "attackArea": {
+      "shape": "circle",
+      "center": "skillCenter",
+      "radiusMeters": 5,
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "timingStatus": "defined"
+    },
+    "attackExecution": {
+      "hitCount": 2,
+      "damageValueScope": "perApplication",
+      "hitTimingStatus": "defined",
+      "damagePhases": [
+        {
+          "stat": "patk",
+          "timing": "castEnd",
+          "target": "enemy",
+          "addsCasterAttack": true
+        },
+        {
+          "stat": "matk",
+          "timing": "afterSkillDuration",
+          "target": "enemiesInArea",
+          "addsCasterAttack": true
+        }
+      ],
+      "animationFollowsSkillDuration": true
+    },
+    "castTimeSeconds": 0.4,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 100,
+      "perLevel": -2
+    },
+    "durationScaling": {
+      "type": "linear",
+      "base": 7,
+      "perLevel": -0.75
+    },
+    "effects": [
+      {
+        "key": "vacuum-impulse-pull",
+        "type": "control",
+        "controlKind": "pull",
+        "target": "enemiesInArea",
+        "pullCenter": "skillCenter",
+        "actionRestrictionsStatus": "pending",
+        "durationSeconds": 7,
+        "durationScaling": {
+          "type": "linear",
+          "base": 7,
+          "perLevel": -0.75
+        },
+        "pullSpeed": 110,
+        "pullSpeedReference": "standardMovement100",
+        "combinesWithVoluntaryMovement": true,
+        "stopsAtCenter": true,
+        "airbornePullStatus": "pending",
+        "pullSpeedTiers": [
+          110,
+          100,
+          90
+        ],
+        "pullZoneBoundariesStatus": "pending"
+      }
+    ],
+    "hasLingeringDamage": false,
+    "mana": 133,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 133,
+          "perLevel": 89
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 532,
+        "perLevel": 357
+      },
+      "patk": {
+        "type": "linear",
+        "base": 266,
+        "perLevel": 178.5
+      }
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "patk": 266,
+    "areaSettings": {
+      "radiusMeters": 4
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 100,
+              "perLevel": -2
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 7,
+            "perLevel": -0.75
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 7,
+            "perLevel": -0.75
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 133,
+              "perLevel": 89
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 532,
+            "perLevel": 357
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 266,
+            "perLevel": 178.5
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "mixed",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 65,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 40,
+      "rankCosts": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04c17",
+    "skillName_eng": "Soul Plague",
+    "__v": 0,
+    "category": "active",
+    "cd": 85,
+    "charClass": [
+      "Bloodmage",
+      "Ritualist"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Unabhängiger einmaliger magischer Flächenangriff in einem rechteckigen Bereich vor dem Anwender, trifft bis zu sechs Gegner. Kein anhaltendes Feld, keine Keim-Markierungen und keine Voraussetzung durch Seelenfessel, Seelenqual oder Seelenernte. Verbraucht 3 Seelenfragmente auf Stufe 1 und +3 je weiterer Stufe, auf Stufe 10 30; kostet kein Mana. Der benötigte Seelenvorrat muss vorhanden und der Cooldown bereit sein. Magischer Grundschaden je getroffenem Gegner 171, +58 je weiterer Stufe, auf Stufe 10 693. Cooldown 85 Sekunden, -1 je weiterer Stufe, auf Stufe 10 76 Sekunden. Castzeit 0,3 Sekunden, vorläufige Animation 4 Sekunden auf allen Stufen. Genau ein Treffer je Gegner, kein Schaden über Zeit. Länge und Breite des Rechtecks, genauer Trefferzeitpunkt und Blockieren anderer Aktionen während der Animation bleiben offen.",
+    "description_eng": "Independent one-time magical area attack in a rectangle in front of the caster, hitting up to six enemies. No persistent field, seed marks or Soul Shackle/Torment/Harvest requirement. Consumes 3 soul fragments at level 1 plus 3 per additional level, reaching 30 at level 10; no Mana cost. Requires sufficient fragments and ready cooldown. Magical base damage per hit enemy 171 plus 58 per additional level, reaching 693. Cooldown 85 minus 1 per additional level, reaching 76 seconds. Cast time 0.3 seconds, provisional animation 4 seconds at every level. Exactly one hit per enemy, no damage over time. Rectangle length/width, hit timing and action blocking during animation remain pending.",
+    "dmgType": "spell",
+    "matk": 171,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 180,
+    "skillName_de": "Seelenplage",
+    "skillpoints": 1,
+    "animationDurationSeconds": 4,
+    "animationTimingStatus": "provisional",
+    "attackArea": {
+      "shape": "rectangle",
+      "center": "caster",
+      "maxTargets": 6,
+      "target": "enemiesInArea",
+      "evaluation": "atImpact",
+      "geometryStatus": "pending"
+    },
+    "attackExecution": {
+      "hitCount": 1,
+      "damageValueScope": "perHit"
+    },
+    "castTimeSeconds": 0.3,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 85,
+      "perLevel": -1
+    },
+    "durationScaling": {
+      "type": "table",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "hasLingeringDamage": false,
+    "resourceCosts": [
+      {
+        "resource": "soulFragments",
+        "reference": "currentSoulFragments",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 3,
+          "perLevel": 3
+        }
+      }
+    ],
+    "statScaling": {
+      "matk": {
+        "type": "linear",
+        "base": 171,
+        "perLevel": 58
+      }
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 85,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "durationScaling"
+          ],
+          "rule": {
+            "kind": "constant",
+            "value": 0
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 3,
+              "perLevel": 3
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "matk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 171,
+            "perLevel": 58
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "magical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 65,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 13,
+      "rankCosts": [
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49,
+        55,
+        61,
+        67
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

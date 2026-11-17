@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-31",
+  "number": 183,
+  "dashNumber": 21,
+  "staminaReduction": 0.2,
+  "minimumCost": 0,
+  "status": "confirmedAndStored",
+  "warriorChargeNext": {
+    "number": 233,
+    "reuse": "existingShieldCharge",
+    "knockbackMeters": 1,
+    "bossesDisplace": false,
+    "implementation": "laterMovementPass"
+  }
+}

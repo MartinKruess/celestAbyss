@@ -13,7 +13,7 @@ const get=n=>skills.find(s=>s.nr===n),damage=`);
 source=source.replace('for(const ref of reference.classes){',"for(const ref of reference.classes.filter(c=>['luminet','ritualist'].includes(c.key))){");
 source=source.replace("['autoOnly','skillsPreferred']","['skillsPreferred']");
 source=source.replace('attacks:ref.skillsPreferred.search.priorityPoolAttackNumbers??ref.skillsPreferred.search.selectedAttackNumbers','attacks:(ref.skillsPreferred.search.priorityPoolAttackNumbers??ref.skillsPreferred.search.selectedAttackNumbers).filter(n=>all.includes(n))');
-source=source.replace('const initial=[initialCandidate,',`const previousReport=JSON.parse(await fs.readFile(ref.key==='luminet'?'data/balancing/luminet-paired-spells-scenario.json':'data/balancing/single-intelligence-mages-damage-comparison.json','utf8'));
+source=source.replace('const initial=[initialCandidate,',`const previousReport=JSON.parse(await fs.readFile(ref.key==='luminet'?'data/balancing/luminet-paired-spells-scenario.json':'data/balancing/caster-search-seeds.json','utf8'));
  const previous=previousReport.classes.find(c=>c.key===ref.key)[mode];
  const previousCandidate={name:'previousBestPolicy',attacks:previous.search.priorityPoolAttackNumbers.filter(n=>all.includes(n)),own:previous.search.selectedOwnBuffNumbers,scores:previous.search.priorityScores,lookahead:previous.search.lookaheadSeconds,ratio:previous.result.config.skillWaitPriorityRatio,reserve:previous.result.config.reserveManaForPriority};const initial=[previousCandidate,initialCandidate,`);
 source=source.replaceAll(/from '(\.\.\/services\/[^']+)'/g,(_,p)=>'from '+JSON.stringify(new URL(p,pathToFileURL(process.cwd()+'/scripts/calculateTenMinutePartyBuffFinal.js')).href));

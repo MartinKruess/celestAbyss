@@ -1,0 +1,485 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04ba9",
+    "skillName_eng": "Kunai Deathblow",
+    "category": "active",
+    "cd": 16,
+    "charClass": [
+      "Villian",
+      "Shadowwarrior"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Kunai-Angriff mit fünf Skillstufen und ganzzahligem physischem Grundschaden von 17/25/34/42/50. Start- und Maximalwirkung bleiben erhalten. Außerhalb der Lebensschwelle ist eine normale Anwendung ohne Schadensmultiplikator oder Rüstungsignorierung möglich. Stufe 1 erlaubt gegen Ziele unter 5 Prozent Leben zwei Anwendungen. Ab Stufe 2 liegt die Schwelle unter 6 Prozent und nur darunter verursacht jede Anwendung 1,5-fachen Schaden. Ab Stufe 4 sind unter dieser Schwelle drei Anwendungen möglich. Auf Stufe 5 wird im PvE und PvP unter derselben 6-Prozent-Schwelle zusätzlich die gegnerische Rüstung vollständig ignoriert. Kein doppelter Schadensmultiplikator. Zwischen Anwendungen liegen 0,5 Sekunden, nach der Folge 16 Sekunden Cooldown. Keine Mana-Kosten, Castzeit 0 Sekunden, vorläufige Animation 1 Sekunde. Im PvP und vorläufig auch gegen Bosse einsetzbar. Finisher- und Boss-Balancing sowie allgemeiner PvP-Schadensfaktor bleiben offen. Rüstungsignorierung ist kein garantierter Todesstoß und ignoriert nicht automatisch Schilde oder andere Schadensreduktionen. Verhalten bei Heilung des Ziels über die Schwelle, Unterbrechung und unvollständigen Folgen bleibt offen.",
+    "description_eng": "Kunai attack with five levels and integer physical base damage of 17/25/34/42/50. Starting and maximum effects are retained. Outside the target Health threshold, one normal use is possible without a damage multiplier or armor ignore. Level 1 allows two uses below 5 percent Health. From level 2, the threshold is below 6 percent and each use deals 1.5 times damage only below it. From level 4, three uses are allowed below the threshold. At level 5, PvE and PvP attacks additionally ignore all enemy armor below the same 6-percent threshold. No double-damage multiplier. Uses are separated by 0.5 seconds, followed by a 16-second cooldown. No Mana cost, cast time 0 seconds, provisional animation 1 second. Allowed in PvP and provisionally against bosses. Finisher and boss balancing and general PvP damage factor remain pending. Armor ignore is not a guaranteed kill and does not bypass shields or other damage reductions automatically. Target healing above threshold, interruption and partial-sequence behavior remain pending.",
+    "dmgType": "physical",
+    "maxSkillLv": 5,
+    "maxUpgradeLv": 10,
+    "nr": 70,
+    "patk": 17,
+    "skillName_de": "Kunai Todesstoß",
+    "skillpoints": 1,
+    "animationDurationSeconds": 1,
+    "animationTimingStatus": "provisional",
+    "castTimeSeconds": 0,
+    "hasLingeringDamage": false,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "fixed",
+          "base": 0
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "table",
+        "base": 17,
+        "values": [
+          17,
+          25,
+          34,
+          42,
+          50
+        ]
+      }
+    },
+    "burstUsage": {
+      "usesPerBurst": 1,
+      "belowTargetHealthFractionByLevel": [
+        0.05,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "usesBelowThresholdByLevel": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "betweenUsesCooldownSeconds": 0.5,
+      "afterBurstCooldownSeconds": 16,
+      "partialBurstResetStatus": "pending"
+    },
+    "attackExecution": {
+      "targetMode": "singleEnemy",
+      "hitCount": 1,
+      "damageValueScope": "perHit",
+      "hitTimingStatus": "pending",
+      "damageMultiplierScaling": {
+        "type": "table",
+        "values": [
+          1,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ]
+      },
+      "damageMultiplierCondition": "targetBelowBurstHealthThreshold",
+      "armorIgnoreFractionByLevel": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "armorIgnoreCondition": "targetBelowBurstHealthThreshold",
+      "armorIgnoreMode": "pveAndPvp"
+    },
+    "usageRestrictions": {
+      "allowPvp": true,
+      "allowBossTargets": true,
+      "pvpDamageFactorStatus": "pending"
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "constant",
+              "value": 0
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "rounded",
+            "mode": "round",
+            "rule": {
+              "kind": "linear",
+              "base": 17,
+              "perLevel": 8.25
+            }
+          },
+          "source": "verifiedExistingLevels"
+        },
+        {
+          "path": [
+            "attackExecution",
+            "damageMultiplierScaling"
+          ],
+          "rule": {
+            "kind": "thresholds",
+            "base": 1,
+            "changes": [
+              {
+                "level": 2,
+                "value": 1.5
+              }
+            ]
+          },
+          "source": "verifiedExistingLevels"
+        }
+      ],
+      "extensionNeedsDefinition": [
+        "burstUsage.belowTargetHealthFractionByLevel",
+        "burstUsage.usesBelowThresholdByLevel",
+        "attackExecution.armorIgnoreFractionByLevel"
+      ]
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 10,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 30,
+      "rankCosts": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04bb6",
+    "skillName_eng": "Sacrifice",
+    "category": "passive",
+    "charClass": [
+      "Bloodmage",
+      "Ritualist"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Permanenter passiver Skill. Bei jeder eigenen Angriffsskill-Anwendung werden je gelerntem Skilllevel 0,05 Prozent des maximalen Lebens geopfert und der gesamte Schaden dieses Angriffsskills um 0,1 Prozent erhöht. Auf Stufe 10: 0,5 Prozent Max-Leben Kosten pro Anwendung für 1 Prozent mehr gesamten Angriffsskill-Schaden, einschließlich Waffen-/Charakteranteil; nicht nur Skill-Grundschaden. Auto-Attacks sind ausgeschlossen. Lebenspreis einmal pro Anwendung, nicht je Mehrfachtreffer oder Feldtick. Jede wiederholte Seelenqual-Anwendung zählt separat. Beispiele auf Stufe 10: Bei 5000 Max-HP kostet jede Anwendung 25 HP; 15 Anwendungen kosten 375 HP vor Regeneration und Heilung. Ein Angriff mit 1000 Schaden gewinnt 10, mit 10000 Schaden 100 zusätzlichen Schaden, vor etwaigen noch offenen Verrechnungsregeln. Der bisherige feste Victim-Bonus entfällt. Der Lebenspreis wird einmal bei erfolgreicher Auslösung zusammen mit den Manakosten bezahlt. Würde der Lebenspreis den Anwender töten, wird die gesamte Anwendung verhindert: Aktuelle HP müssen strikt größer als die HP-Kosten sein. Eine so verhinderte Anwendung verbraucht weder HP noch Mana und startet keinen Cooldown. Nicht offensive Skills und die genaue Reihenfolge der Schadensmultiplikatoren bleiben offen. Normale Heilung und HP-Regeneration bleiben erhalten. Keine eigene aktive Nutzung, Castzeit oder Cooldown.",
+    "description_eng": "Permanent passive. Each own attack-skill activation sacrifices 0.05 percent of maximum health per learned level and increases that skill’s total damage by 0.1 percent per learned level. At level 10: 0.5 percent max-health cost per activation for 1 percent additional total attack-skill damage, including weapon/character contribution, not just skill base damage. Basic attacks are excluded. Health cost once per activation, not per multi-hit or field tick. Every repeated Soul Torment activation counts separately. Level-10 examples: at 5000 max HP each activation costs 25 HP; 15 activations cost 375 before regeneration or healing. An attack dealing 1000 gains 10 damage, one dealing 10000 gains 100, subject to damage-order rules still pending. Replaces the old fixed Victim bonus. Pay the health cost once on successful release together with Mana. Reject the whole application if its health cost would kill the caster: current HP must strictly exceed the health cost. Such a rejected release spends neither health nor Mana and starts no cooldown. Non-offensive skill interaction and multiplier order remain pending. Normal healing and HP regeneration remain available. No manual activation, cast time or cooldown.",
+    "dmgType": "passive",
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 83,
+    "skillName_de": "Opfergabe",
+    "skillpoints": 1,
+    "attackSacrificeSettings": {
+      "healthReference": "maxHealth",
+      "healthCostFractionScaling": {
+        "type": "linear",
+        "base": 0.0005,
+        "perLevel": 0.0005
+      },
+      "oncePerAttackSkillActivation": true,
+      "costsPerHit": false,
+      "basicAttackInteractionStatus": "defined",
+      "nonAttackSkillInteractionStatus": "pending",
+      "lethalCostPolicyStatus": "defined",
+      "damageBonusBasis": "totalAttackSkillDamage",
+      "damageBonusFractionScaling": {
+        "type": "linear",
+        "base": 0.001,
+        "perLevel": 0.001
+      },
+      "excludesBasicAttacks": true,
+      "lethalCostPolicy": "rejectApplicationWhenCostWouldKill",
+      "healthCostTiming": "onSuccessfulReleaseWithMana"
+    },
+    "resourceCosts": [],
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "attackSacrificeSettings",
+            "healthCostFractionScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 0.0005,
+            "perLevel": 0.0005
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "attackSacrificeSettings",
+            "damageBonusFractionScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 0.001,
+            "perLevel": 0.001
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "type": "passive",
+    "learningRequirements": {
+      "minimumCharacterLevel": 27,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04bcf",
+    "skillName_eng": "Radiant Aura Field",
+    "category": "active",
+    "cd": 73,
+    "charClass": [
+      "Healer",
+      "Priest"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Aktiviert sofort ein 12 Sekunden dauerndes, mit dem Heiler mitbewegtes Aurafeld mit 4 Metern Radius. Der Heiler erhält Selbstheilung bei Sekunde 1, 3, 5, 7, 9 und 11. Verbündete im Feld erhalten jeweils 30 Prozent des Selbstheilungswerts bei Sekunde 2, 4, 6, 8, 10 und 12; der Heiler erhält diese zusätzlichen Verbündeten-Ticks nicht. Selbstheilung je Tick 10 HP je gelerntem Skilllevel, auf Stufe 10 100 HP. Verbündetenheilung je Tick 3 HP je gelerntem Skilllevel, auf Stufe 10 30 HP je Empfänger. Über die volle Laufzeit insgesamt 60 bis 600 HP für den Heiler und 18 bis 180 HP je durchgehend anwesendem Verbündeten. Mana-Kosten 21 auf Stufe 1, +21 je weiterer Stufe, maximal 210 auf Stufe 10. Cooldown 73 Sekunden auf Stufe 1 und 46 Sekunden auf Stufe 10. Castzeit 0 Sekunden. Bewegung ist erlaubt; ein eigener Angriff oder eine andere aktive Heilung bricht das gesamte Feld und alle verbleibenden Ticks ab. Die eigenen Aura-Heilticks lösen keinen Abbruch aus. Eingehende Angriffe und erlittener Schaden brechen das Aurafeld nicht ab. Regeln für andere Aktionen und ausdrückliche Unterbrechungseffekte bleiben zu prüfen. Kein zusätzlicher Faith-Bonus. Eine Skalierung mit Waffen- oder Charakter-M-Angriff ist noch nicht festgelegt. Aktuelle Mana-Gruppe: heal (35 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Instantly activates a 12-second aura field with a 4-meter radius that moves with the healer. Self-healing occurs at seconds 1, 3, 5, 7, 9 and 11. Allies within the field receive 30 percent of the self-healing value at seconds 2, 4, 6, 8, 10 and 12; the caster does not receive these additional allied ticks. Self-healing per tick is 10 HP per learned skill level, reaching 100 at level 10. Allied healing per tick is 3 HP per learned skill level, reaching 30 per recipient at level 10. Full-duration totals: 60–600 HP for the healer and 18–180 per continuously present ally. Mana cost 21 at level 1, maximum 210 at level 10. Cooldown 73 seconds at level 1 and 46 seconds at level 10. Movement is allowed; an own attack or another active healing action cancels the whole field and all remaining ticks. The aura’s own healing ticks do not cancel it. Incoming attacks and damage do not cancel the aura. Other actions and explicit interruption effects remain to be reviewed. No additional Faith bonus. Weapon/character magical-attack scaling remains undefined.",
+    "dmgType": "spell",
+    "dur": 12,
+    "health": 10,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 108,
+    "skillName_de": "Strahlendes Aurafeld",
+    "skillpoints": 1,
+    "areaSettings": {
+      "center": "caster",
+      "movesWithCaster": true,
+      "membership": "whileInside",
+      "includeCaster": false,
+      "radiusMeters": 4
+    },
+    "castTimeSeconds": 0,
+    "effects": [
+      {
+        "key": "radiant-aura-self-heal",
+        "type": "heal",
+        "target": "self",
+        "value": 10,
+        "unit": "flat",
+        "valueScaling": {
+          "type": "linear",
+          "base": 10,
+          "perLevel": 10
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 1,
+        "durationSeconds": 12
+      },
+      {
+        "key": "radiant-aura-allied-heal",
+        "type": "heal",
+        "target": "alliesInArea",
+        "excludesCaster": true,
+        "onlyWhileTargetInsideArea": true,
+        "value": 3,
+        "unit": "flat",
+        "valueScaling": {
+          "type": "linear",
+          "base": 3,
+          "perLevel": 3
+        },
+        "intervalSeconds": 2,
+        "firstTickAfterSeconds": 2,
+        "durationSeconds": 12
+      }
+    ],
+    "effectsVersion": 1,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 21,
+          "perLevel": 21
+        }
+      }
+    ],
+    "statScaling": {
+      "health": {
+        "type": "linear",
+        "base": 10,
+        "perLevel": 10
+      }
+    },
+    "sustainedActionSettings": {
+      "allowsMovement": true,
+      "cancelsOnOwnAttack": true,
+      "cancelsOnOtherHealingAction": true,
+      "ignoresOwnHealingTicksForCancellation": true,
+      "otherActionCancellationStatus": "pending",
+      "incomingDamageCancellationStatus": "defined",
+      "cancelsOnIncomingDamage": false
+    },
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 73,
+      "perLevel": -3
+    },
+    "manaPricing": {
+      "category": "heal",
+      "factor": 0.35,
+      "basis": "healingPerRecipient",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 10,
+            "perLevel": 10
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "1",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 3,
+            "perLevel": 3
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 21,
+              "perLevel": 21
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "health"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 10,
+            "perLevel": 10
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 73,
+              "perLevel": -3
+            }
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 23,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

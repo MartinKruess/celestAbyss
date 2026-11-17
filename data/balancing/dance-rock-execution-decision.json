@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-01",
+  "status": "implemented, stored, installed and natively verified",
+  "rockFangs": {
+    "number": 255,
+    "shape": "rectangle",
+    "center": "caster",
+    "direction": "casterFacing",
+    "widthMeters": 4,
+    "lengthMeters": 5,
+    "hitCountPerTarget": 1,
+    "maxTargets": null,
+    "visibleFangs": "3 or 4, visual choice later; never damage multiplier"
+  },
+  "deadlyDance": {
+    "number": 113,
+    "hitCounts": [
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7,
+      8
+    ],
+    "searchRadiusMeters": 3.5,
+    "searchCenter": "currentCasterPosition",
+    "targetPolicy": "least previously attempted hits among currently reachable targets; unvisited before repeats",
+    "initialTarget": "selected enemy",
+    "singleTargetFinish": "opposite original starting side",
+    "nominalExecutionSeconds": 0.3,
+    "nominalTimingStatus": "existing provisional; collision-safe waypoints and server frames can extend actual time",
+    "manaAndCooldown": "once at first valid movement",
+    "interruption": "stop on death, root/stun, life change, cancellation or no valid path/target"
+  },
+  "verification": {
+    "javascriptTests": 55,
+    "databaseDefinitionsMatched": 261,
+    "nativeGroupsHost": 29,
+    "nativeGroupsInstalled": 29,
+    "installedFiles": 83,
+    "hashMismatches": 0,
+    "manifest": "tmp/dance-rock-installed.json",
+    "largeBossEightHits": true
+  }
+}

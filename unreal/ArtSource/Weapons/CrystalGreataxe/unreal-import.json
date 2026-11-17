@@ -1,0 +1,16 @@
+{
+  "asset": "/Game/Combat/Weapons/CrystalGreataxe/Draft/SM_CrystalGreataxe.SM_CrystalGreataxe",
+  "sizeCm": [
+    85.766,
+    10.22,
+    164.637
+  ],
+  "materialSlots": [
+    "Head",
+    "Edge",
+    "Metalwork",
+    "Grip",
+    "Crystal"
+  ],
+  "reviewProject": "DownloadedAnimationReview"
+}

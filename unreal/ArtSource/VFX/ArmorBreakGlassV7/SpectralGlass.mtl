@@ -1,0 +1,15 @@
+newmtl Glass
+Kd 0.7 0.1 0.05
+d 1.0
+
+newmtl CutEdge
+Kd 0.7 0.1 0.05
+d 1.0
+
+newmtl Crack
+Kd 0.7 0.1 0.05
+d 1.0
+
+newmtl Rim
+Kd 0.7 0.1 0.05
+d 1.0

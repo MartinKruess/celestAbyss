@@ -1,0 +1,249 @@
+{
+  "_id": "6ad16dcf22dc4aad4f9a76fd",
+  "activationRequirements": {
+    "targetHealthBelowFractionScaling": {
+      "values": []
+    }
+  },
+  "tetherSettings": {
+    "worldAnchorKinds": []
+  },
+  "collectedPointScaling": {
+    "thresholds": [],
+    "durationSecondsByTier": [],
+    "baseDamageBonusFractionByTier": []
+  },
+  "castTimeSeconds": 0.1,
+  "attackExecution": {
+    "hitCountScaling": {
+      "values": []
+    },
+    "damageMultiplierScaling": {
+      "values": []
+    },
+    "armorIgnoreFractionByLevel": []
+  },
+  "movement": {
+    "distanceScaling": {
+      "values": []
+    },
+    "hopDirections": []
+  },
+  "durationScaling": {
+    "values": []
+  },
+  "cooldownScaling": {
+    "values": []
+  },
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 50,
+        "perLevel": 13
+      }
+    }
+  ],
+  "effectsVersion": 1,
+  "effects": [
+    {
+      "targetCreatureTypes": [],
+      "damageSchool": "ice",
+      "requiredActiveSkillNumbers": [],
+      "disablesEffects": [],
+      "valueScaling": {
+        "type": "linear",
+        "base": 2,
+        "perLevel": 2,
+        "values": []
+      },
+      "durationScaling": {
+        "values": []
+      },
+      "type": "cooldownReduction",
+      "target": "self",
+      "allowedRaces": [],
+      "value": 2,
+      "unit": "flat",
+      "appliesTo": "allSkills",
+      "damageTypes": [],
+      "durationSeconds": 0,
+      "key": "permafrost-ice-cooldown"
+    },
+    {
+      "targetCreatureTypes": [],
+      "damageSchool": "ice",
+      "requiredActiveSkillNumbers": [],
+      "disablesEffects": [],
+      "valueScaling": {
+        "values": []
+      },
+      "durationScaling": {
+        "values": []
+      },
+      "type": "procChanceBonus",
+      "controlKind": "freeze",
+      "target": "self",
+      "allowedRaces": [],
+      "value": 0.01,
+      "unit": "fraction",
+      "damageTypes": [],
+      "durationSeconds": 0,
+      "key": "permafrost-freeze-chance"
+    },
+    {
+      "targetCreatureTypes": [],
+      "requiredActiveSkillNumbers": [],
+      "intervalSource": "manaRegenerationTick",
+      "disablesEffects": [],
+      "valueScaling": {
+        "type": "table",
+        "values": [
+          13,
+          21,
+          29
+        ]
+      },
+      "durationScaling": {
+        "values": []
+      },
+      "type": "resourceDrain",
+      "target": "self",
+      "allowedRaces": [],
+      "value": 13,
+      "unit": "flat",
+      "resource": "mana",
+      "damageTypes": [],
+      "durationSeconds": 0,
+      "key": "permafrost-mana-drain"
+    }
+  ],
+  "activation": "toggle",
+  "toggleSettings": {
+    "durationMode": "whileEnabled",
+    "onInsufficientResource": "deactivate",
+    "minimumCooldownSeconds": 1,
+    "affectsRunningCooldowns": false
+  },
+  "burstUsage": {
+    "usesPerBurstScaling": {
+      "values": []
+    },
+    "afterBurstCooldownScaling": {
+      "values": []
+    },
+    "belowTargetHealthFractionByLevel": [],
+    "usesBelowThresholdByLevel": []
+  },
+  "triggerCondition": {
+    "chancePerCheckScaling": {
+      "values": []
+    },
+    "chancePerCheck": null,
+    "healthThresholds": []
+  },
+  "allowedRaces": [],
+  "isClassCore": false,
+  "nr": 240,
+  "skillName_eng": "Permafrost",
+  "skillName_de": "Permafrost",
+  "charClass": [
+    "Healer",
+    "Priest"
+  ],
+  "currentSkillLv": 0,
+  "maxSkillLv": 3,
+  "currentUpgradeLv": 0,
+  "maxUpgradeLv": 10,
+  "category": "active",
+  "description_eng": "Instant-toggle self buff with three levels and no fixed duration. Remains enabled until manually switched off or Mana is insufficient for the next drain tick. Costs 13/21/29 Mana per Mana regeneration tick at levels 1/2/3, plus upfront activation costs of 50/63/76 Mana at levels 1/2/3. Reduces ice spell cooldowns by 2/4/6 seconds while enabled. Adds one percentage point to ice-attack freeze chance at every level, raising maximum Frostburn chance from 10 to 11 percent. No separate freeze rolls or independent freeze duration. Fixed cast time 0.1 seconds. Benefits and drain end on deactivation. Toggle cooldown is zero seconds. Minimum ice-spell cooldown and handling of already running cooldowns remain pending. Fixed cast time of 0.1 seconds at every level, unaffected by attack or cast speed. Animation duration is separate. Activation cost: 50 Mana at level 1 plus 13 per additional level, reaching 76 at level 3, before discounts. Ongoing Mana drain is calculated separately. Affected ice spells have a minimum cooldown of 1 second after all reductions. The reduction applies only to newly started cooldowns; existing cooldowns remain unchanged.",
+  "description_de": "Sofort umschaltbarer Eigenbuff mit drei Stufen und ohne feste Laufzeit. Bleibt aktiv, bis er manuell ausgeschaltet wird oder das Mana für den nächsten Verbrauchstick nicht reicht. Bei jedem Mana-Regenerationstick kostet er auf Stufe 1/2/3 jeweils 13/21/29 Mana; zusätzlich einmalige Aktivierungskosten 50/63/76 Mana auf Stufe 1/2/3. Eiszauber haben bei aktivem Buff 2/4/6 Sekunden weniger Cooldown. Zusätzlich steigt die Einfrierchance von Eisangriffen auf allen drei Stufen um einen Prozentpunkt; Gefrierbrand erreicht damit auf Maximalstufe 11 statt 10 Prozent. Keine zusätzlichen Einfrierwürfe oder eigene Einfrierdauer. Castzeit fest 0,1 Sekunden. Beim Abschalten enden die Boni und der laufende Verbrauch. Umschalt-Cooldown 0 Sekunden. Die Abklingzeit betroffener Eiszauber beträgt nach allen Verringerungen mindestens 1 Sekunde. Der Rabatt gilt nur für neu gestartete Cooldowns; bereits laufende werden durch Ein- oder Ausschalten nicht verändert. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 76 auf Stufe 3, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
+  "dmgType": "selfbuff",
+  "skillpoints": 1,
+  "__v": 0,
+  "cd": 0,
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 50,
+            "perLevel": 13
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "0",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 2,
+          "perLevel": 2
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "effects",
+          "2",
+          "valueScaling"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 13,
+          "perLevel": 8
+        },
+        "source": "verifiedExistingLevels"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "castTimeStatus": "defined",
+  "timingModifiers": {
+    "castTimeIsFixed": true,
+    "affectedByAttackSpeed": false,
+    "affectedByCastSpeed": false
+  },
+  "mana": 50,
+  "manaPricing": {
+    "category": "selfbuff",
+    "basis": "skillLevel",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "classificationVersion": 1,
+  "target": "self",
+  "type": "selfBuff",
+  "learningRequirements": {
+    "minimumCharacterLevel": 27,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 80,
+    "rankCosts": [
+      80,
+      100,
+      120
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  }
+}

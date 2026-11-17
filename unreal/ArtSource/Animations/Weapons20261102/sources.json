@@ -1,0 +1,18 @@
+[
+  {
+    "file": "Rifle Idle.fbx",
+    "sha256": "4be69ccfc2ee59f3eca5ba5cecbf88b6cb49bd7a230e2fe9a4c04125243f7d98"
+  },
+  {
+    "file": "Rifle Run.fbx",
+    "sha256": "2d7144d5d80c09c538a20cfc5629e93a30b54317da592ce7d4cd110bbcac4b01"
+  },
+  {
+    "file": "crossbow_Run_Forward.fbx",
+    "sha256": "437572fa9800e7f54cb3400bf0d769df88aaa43b40f2f14b89f7bcbf967b34e6"
+  },
+  {
+    "file": "crossbow_Run_Forward_ersatz.fbx",
+    "sha256": "c19e738a0076a0eaa9fb2e0f06e77e0beb00524ec964303dea60f0e4ccef16d2"
+  }
+]

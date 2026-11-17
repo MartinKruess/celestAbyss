@@ -1,0 +1,9 @@
+# Original CelestAbyss spectral shield fragment, centimeters
+o SM_ArmorGlass_21
+v 0 -11.654792 0.839929
+v 0 -4.432433 -20.718493
+v 0 16.087224 19.878564
+vt 0 0
+vt 1 0
+vt 0 1
+f 1/1 2/2 3/3

@@ -1,0 +1,34 @@
+param([string]$ProjectRoot='E:/CelestAbyss_UE/CelestAbyss')
+$ErrorActionPreference='Stop'
+$repoRoot=Split-Path $PSScriptRoot
+$targetRoot=(Resolve-Path -LiteralPath $ProjectRoot).Path.TrimEnd('\')
+if(!(Test-Path -LiteralPath (Join-Path $targetRoot 'CelestAbyss.uproject'))){throw 'Unexpected project root'}
+$running=@(Get-CimInstance Win32_Process -Filter "Name = 'UnrealEditor.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Replace('/','\').Contains($targetRoot)})
+if($running.Count){throw 'Save and close editor and dedicated before installing'}
+$testLog=Get-Item (Join-Path $repoRoot 'tmp/melee-auto-native.log')
+$text=Get-Content -LiteralPath $testLog.FullName -Raw
+if($text -match 'Result=\{Fail\}' -or $text -notmatch 'Result=\{Success\}[^\r\n]*Path=\{Celest.AutoAttack.Melee\}') {throw 'Successful native tests required'}
+$sources=@('Public/CelestMeleeAutoAttack.h','Public/CelestCharacter.h','Public/CelestCombatRange.h','Private/CelestMeleeAutoAttack.cpp','Private/CelestCharacter.cpp','Private/CelestPlayerController.cpp','Private/Tests/CelestMeleeAutoAttackTests.cpp')
+$jobs=@()
+foreach($source in $sources){$relative='Plugins/CelestFrontendApi/Source/CelestFrontendApi/'+$source;$jobs+=@{source=(Join-Path $PSScriptRoot $relative);relative=$relative}}
+foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFrontendApi.pdb','UnrealEditor.modules')){
+ $jobs+=@{source=(Join-Path $PSScriptRoot ('FrontendApiHost/Binaries/Win64/'+$name));relative=('Plugins/CelestFrontendApi/Binaries/Win64/'+$name)}
+}
+foreach($job in $jobs){
+ if(!(Test-Path -LiteralPath $job.source)){throw ('Source missing: '+$job.source)}
+ if((Get-Item -LiteralPath $job.source).LastWriteTimeUtc -gt $testLog.LastWriteTimeUtc){throw ('Source changed after tests: '+$job.source)}
+ $job.target=[IO.Path]::GetFullPath((Join-Path $targetRoot $job.relative))
+ if(!$job.target.StartsWith($targetRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Target outside project'}
+}
+$backup=Join-Path $targetRoot ('Saved/MeleeAutoAttackBackup/'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+$files=@()
+foreach($job in $jobs){
+ if(Test-Path -LiteralPath $job.target){$saved=Join-Path $backup $job.relative;New-Item -ItemType Directory -Path (Split-Path $saved) -Force | Out-Null;Copy-Item -LiteralPath $job.target -Destination $saved}
+ New-Item -ItemType Directory -Path (Split-Path $job.target) -Force | Out-Null
+ Copy-Item -LiteralPath $job.source -Destination $job.target -Force
+ $hash=(Get-FileHash -LiteralPath $job.source).Hash
+ if((Get-FileHash -LiteralPath $job.target).Hash -ne $hash){throw 'Installed hash differs'}
+ $files+=@{path=$job.target;sha256=$hash}
+}
+@{backup=$backup;files=$files;installedAtUtc=[DateTime]::UtcNow.ToString('o');personalReview='pending'} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $repoRoot 'tmp/melee-auto-installed.json') -Encoding utf8
+Write-Output "Melee autoattack installed; backup: $backup"

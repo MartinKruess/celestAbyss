@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-31",
+  "number": 214,
+  "name": "Ausbrennen",
+  "class": "Ritualist/Bloodmage",
+  "classification": "passive",
+  "status": "currentDamageAndDrainValuesConfirmedUnchanged",
+  "magicalAttackBonus": {
+    "rankOne": 4,
+    "perAdditionalRank": 4,
+    "rankTen": 40
+  },
+  "healthDrain": {
+    "intervalSeconds": 1.5,
+    "rankOne": 18,
+    "perAdditionalRank": 6,
+    "rankTen": 72
+  },
+  "rejectedIntervalChange": "Do not change the drain interval to two or three seconds based on the preceding regeneration comparison.",
+  "reason": "Retain the current cost considering self-healing and future equipment, additional Vitality/regeneration sources and buffs. These future sources are not counted as already implemented.",
+  "regenerationReference": {
+    "characterLevel": 60,
+    "assumptions": "No equipment or skill bonuses",
+    "healthPerThreeSeconds": 65.1
+  },
+  "runtime": "Native permanent magical-attack bonus and 1.5-second HP drain connected and tested. User explicitly permits lethal drain; regular death, snapshot, checkpoint revival and admission paths are used. No offline/dead-time catchup or additional regeneration pause.",
+  "lethalDrainAllowed": true
+}

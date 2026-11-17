@@ -1,3 +1,4 @@
+import {classLineage} from '../services/classIdentity.js';
 import fs from 'node:fs/promises';
 import { classRaces } from '../services/characterPolicy.js';
 import { canonicalStatClass } from '../services/characterStats.js';
@@ -11,7 +12,7 @@ const quote = s => `TEXT(${JSON.stringify(s)})`;
 const records = Object.entries(classRaces).map(([key, race]) => {
   const t = templates.find(c => c.key === canonicalStatClass(key));
   const role = t?.roleNotes?.map(v => roles[v] || v).join(' · ') || '';
-  return [key, race, t?.displayName_de || t?.displayName || key, role,
+  return [key, race, classLineage(key)?.baseName || key, role,
     t ? `${t.attributeNotes ? `Schwerpunkt: ${attributes[t.attributeNotes] || t.attributeNotes}.` : 'Wähle diese Klasse für deine neue Spielfigur.'}`
       : 'Für diese Klasse ist die Charaktererstellung noch nicht vorbereitet.',
     t?.weaponNotes ? `Waffen: ${weapons[t.weaponNotes] || t.weaponNotes}` : 'Waffenprofil folgt.', Boolean(t)];

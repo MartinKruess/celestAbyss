@@ -1,0 +1,47 @@
+{
+  "backup": "D:\\Projects\\celestAbyss\\unreal\\AnimationWork\\Adventurer\\BeforeFootIK-1794091761968524200",
+  "clips": [
+    {
+      "name": "A_Standing_Melee_Combo_Attack_Ver_2",
+      "frames": 253,
+      "previousFootMarkerErrorCm": 98.42070419121062,
+      "footMarkerErrorCm": 4.398902997816046e-06,
+      "rootTravelCm": 0.0
+    },
+    {
+      "name": "A_Standing_Melee_Attack_Backhand",
+      "frames": 191,
+      "previousFootMarkerErrorCm": 101.09639937409565,
+      "footMarkerErrorCm": 4.323568203614121e-06,
+      "rootTravelCm": 0.0
+    },
+    {
+      "name": "A_Great_Sword_High_Spin_Attack",
+      "frames": 113,
+      "previousFootMarkerErrorCm": 104.01920771831632,
+      "footMarkerErrorCm": 4.213785252691495e-06,
+      "rootTravelCm": 0.0
+    },
+    {
+      "name": "A_Great_Sword_Jump_Attack",
+      "frames": 131,
+      "previousFootMarkerErrorCm": 102.28266832663236,
+      "footMarkerErrorCm": 4.277745299389263e-06,
+      "rootTravelCm": 0.0
+    },
+    {
+      "name": "A_Great_Sword_Slash_2",
+      "frames": 77,
+      "previousFootMarkerErrorCm": 101.37615137049515,
+      "footMarkerErrorCm": 4.209871126110701e-06,
+      "rootTravelCm": 0.0
+    },
+    {
+      "name": "A_Great_Sword_Slide_Attack",
+      "frames": 128,
+      "previousFootMarkerErrorCm": 99.97309554634901,
+      "footMarkerErrorCm": 3.910516829047748e-06,
+      "rootTravelCm": 336.5939082650314
+    }
+  ]
+}

@@ -1,9 +1,26 @@
+import {skillAreaLabel} from './skillArea.js';
 import { resolveSkillAtLevel } from './skillLevel.js';
 import { curveValue } from './skillProgression.js';
 import { learnableSkillLevel } from './skillLearningLimits.js';
 
 // Presentation only. These strings never change combat definitions or formulas.
 const summaries = {
+  227:'Eine Schockwelle trifft alle Gegner in einem nach vorne gerichteten Kegel mit physischem und magischem Schaden.',
+  258:'Eine Steinsäule hebt dich an. Felsspitzen treffen nahe Gegner, stoßen sie zurück und betäuben sie kurz; auf höheren Stufen folgt beim Ausfahren ein weiterer Schadenstreffer.',
+  256:'Schleudert fünf Felsplatten nacheinander auf das Hauptziel. Jeder Einschlag trifft bis zu vier zufällige weitere Gegner in zwei seitlichen Splitterfeldern dahinter mit schwächerem Splitterschaden. Das Hauptziel erhält keinen zusätzlichen Splittertreffer.',
+  255:'Felszähne fahren direkt vor dir durch einen rechteckigen Bereich in Blickrichtung. Jeder Gegner darin erhält einmal physischen Schaden.',
+  230:'Trifft einen Gegner vor dir, bewegt dich geradeaus durch die Gegner und trifft anschließend bis zu drei weitere Gegner im vorderen Halbkreis. Das erste Ziel wird nicht erneut getroffen. Der erste Hieb verursacht ein Drittel, jeder Folgetreffer zwei Drittel des Grundschadens.',
+  217:'Eine Lichtkugel entsteht beim anvisierten Gegner und explodiert nach einer Verzögerung. Die Explosion trifft mehrere Gegner im Zielgebiet einmal magisch.',
+  211:'Eine rechteckige Lichtwelle trifft Gegner vor dir. In der Mitte verursacht sie vollen Schaden, an den seitlichen Rändern halben Schaden.',
+  106:'Springt senkrecht hoch und trifft beim Bodenschlag Gegner rund um dich einmal physisch, ohne Vorwärtsbewegung.',
+  96:'Schlägt drei schmale Stränge nach vorne. Jeder Strang kann mehrere hintereinander stehende Gegner treffen; wer mehrere Stränge berührt, erhält je Strang einen Treffer.',
+  87:'Ein rotierender Hieb trifft alle Gegner rund um dich einmal mit physischem Schaden.',
+  62:'Ein Höllenfeuer-Zyklon trifft Gegner im betroffenen Gebiet zunächst einmal und verursacht danach wiederholt magischen Schaden.',
+  40:'Trifft Gegner rund um dich einmal physisch und erzeugt zusätzliche Aggro. Das bleibende Feld schwächt die Verteidigung von Gegnern und stärkt den magischen Angriff deiner Gruppenmitglieder darin.',
+  9:'Trifft alle zwei Sekunden zufällige Gegner, höchstens einen pro eigenem Gruppenmitglied im Feld. Jedes Gruppenmitglied im Feld erhält einen Anteil des gesamten tatsächlichen Lebensschadens je Tick als Heilung.',
+  8:'Ein Abbild von dir fliegt geradlinig nach vorne und trifft alle Gegner innerhalb seiner rechteckigen Flugbahn höchstens einmal.',
+  65:'Verteilt insgesamt sechs physische Einzeltreffer auf Gegner um dich herum. Jeder verfügbare Gegner wird zuerst einmal angegriffen; übrige Treffer werden verteilt, höchstens drei pro Gegner. Das Angriffstempo verkürzt die Folge.',
+  126:'Trifft alle Gegner rund um dich einmal gleichzeitig mit physischem Schaden. Du bleibst dabei an deiner Position.',
   1:'Die innere Kraft der Aurora stärkt dauerhaft deine Intelligenz und Willenskraft und verbessert deine Manaregeneration.',
   2:'Deine Überlebenskraft stärkt dauerhaft deine Attribute und deine natürliche Regeneration.',
   5:'Deine Anpassungsfähigkeit stärkt dauerhaft Vitalität, Willenskraft und deine natürliche Regeneration.',
@@ -16,7 +33,7 @@ const summaries = {
   19:'Ein Schildangriff verletzt den Gegner und schwächt seine physische Verteidigung.',
   28:'Stärkt dauerhaft deine Vitalität und deinen Umgang mit dem Schild.',
   29:'Eine Eislanze durchbohrt das Ziel und schwächt kurzzeitig seine Rüstung.',
-  31:'Ein elektrisches Bodenfeld verletzt und verlangsamt Gegner, solange sie darin stehen.',
+  31:'Ein elektrisches Bodenfeld verursacht beim Entstehen Schaden und verletzt Gegner danach wiederholt. Es verlangsamt sie nur, solange sie im Feld stehen.',
   32:'Eigene Angriffe können deine Intelligenz erhöhen und die magische Verteidigung des Gegners schwächen.',
   33:'Erhöht dauerhaft deinen physischen und magischen Angriff.',
   34:'Ein Schild fängt Schaden ab und verstärkt während seiner Wirkung deine normalen Angriffe. Dabei wird fortlaufend Mana verbraucht.',
@@ -33,7 +50,7 @@ const summaries = {
   48:'Astrale Flammen umhüllen das Ziel und verletzen Gegner im Wirkungsbereich wiederholt.',
   52:'Erhöht dauerhaft dein Glück und deine kritische Trefferwertung.',
   54:'Verstärkt deine Eiszauber und lässt treffende Eisangriffe mit einer Chance Einfrieren und Gefrierbrand auslösen.',
-  56:'Geladener Nebel verletzt Gegner, senkt ihre Genauigkeit und macht sie im Nebel anfälliger für Elektroangriffe.',
+  56:'Geladener Nebel verursacht beim Entstehen einmal Schaden. Gegner im Nebel verlieren Genauigkeit und werden anfälliger für Elektroangriffe.',
   57:'Ein gezielter Blitzschlag trifft einen Gegner mit magischem Schaden.',
   59:'Ein schützendes Schildabbild verringert den Schaden abgefangener Angriffe auf Verbündete hinter dir.',
   60:'Stärkt dauerhaft deine Intelligenz und Willenskraft.',
@@ -51,21 +68,21 @@ const summaries = {
   80:'Erhöht vorübergehend deine Laufgeschwindigkeit und Agilität.',
   81:'Stärkt dauerhaft deine Intelligenz und Vitalität.',
   82:'Eine schützende Aura erhöht deine physische und magische Verteidigung.',
-  83:'Deine Angriffsskills opfern einen Teil deines maximalen Lebens und verursachen dafür mehr Schaden.',
+  83:'Deine offensiven Skills opfern Leben und verursachen dafür mehr Skillschaden. Würde der Lebenspreis dich töten, ist die Anwendung gesperrt. Andere Fähigkeiten und Autoangriffe bleiben davon unberührt.',
   84:'Deine elektrischen Angriffe können den getroffenen Gegner paralysieren.',
   86:'Ein präziser Schuss trifft garantiert kritisch und verlangsamt den Gegner.',
-  88:'Feuert mehrere Pfeilwellen auf den Gegner ab.',
+  88:'Verteilt Pfeilwellen auf Gegner im Bereich um das anvisierte Ziel. Sind wenige Gegner vorhanden, können mehrere Pfeile denselben Gegner treffen.',
   90:'Stürme aus der Tarnung auf einen Gegner zu und verletze ihn mit einem Dolchangriff. Der Angriff beendet deine Tarnung.',
   91:'Platziert während der Tarnung eine verborgene Falle, die einen Gegner verletzt und benommen macht. Das Platzieren deckt dich nicht auf.',
   92:'Greift aus der Tarnung an und macht dich kurz sichtbar. Anschließend kehrt eine noch laufende Tarnung zurück.',
   94:'Ein Schildstoß verletzt den Gegner und zieht seine Aufmerksamkeit auf dich.',
   98:'Eine Schockwelle verletzt nahe Gegner und heilt dich abhängig vom verursachten Schaden.',
-  99:'Opfert einen Teil deines maximalen Lebens für einen Angriff gegen den Gegner.',
+  99:'Opfert einen Teil deines maximalen Lebens, sammelt Energie und entfesselt eine einmalige Explosion rund um dich. Getroffene Gegner werden zurückgestoßen; Bosse bleiben stehen.',
   100:'Opfert eigenes Leben und Mana, um die physische und magische Verteidigung eines Gegners zu schwächen.',
-  101:'Ein gewaltiges Lichtschwert spießt den Gegner auf und verursacht magischen Schaden.',
+  101:'Ein Lichtschwert trifft das anvisierte Ziel einmal magisch. Das zurückbleibende Feld erhöht die Intelligenz von dir und Verbündeten, solange sie darin stehen.',
   107:'Erhöht vorübergehend die physische und magische Verteidigung naher Verbündeter.',
-  108:'Ein mit dir wanderndes Aurafeld heilt deine Gruppe in der Nähe.',
-  109:'Entfesselt während Ausbruch der Wut einen Sturm gegen den Gegner.',
+  108:'Ein mit dir wanderndes Aurafeld heilt dich und nahe Verbündete. Eigene Angriffe, jede andere aktive Fähigkeit und handlungsunterbrechende Kontrolle wie Betäubung beenden es. Bewegung, reine Fesseln und erlittener Schaden brechen es nicht ab.',
+  109:'Trifft Gegner rund um dich einmal physisch. Kann nur eingesetzt werden, solange der Buff Ausbruch der Wut aktiv ist.',
   110:'Ein zunächst ruhiges Feuerfeld verdichtet sich und verbrennt Gegner im Zielgebiet.',
   112:'Eine Gewitterwolke trifft wiederholt wechselnde Gegner in ihrem Wirkungsbereich mit Blitzschaden.',
   113:'Springt zwischen nahen Gegnern umher und trifft sie mit schnellen Klingenangriffen. Bei einem einzelnen Gegner treffen ihn alle Angriffe.',
@@ -73,7 +90,7 @@ const summaries = {
   115:'Eine schnelle Überschallklinge verletzt den Gegner und paralysiert ihn kurz.',
   116:'Stärkt dauerhaft deine Vitalität und deinen magischen Angriff und erhöht auf höheren Stufen dein Glück.',
   117:'Ein Himmelsstrahl trifft das Zielgebiet und verursacht kurz darauf einen weiteren Treffer.',
-  118:'Ein Wirbelsturm zieht Gegner zur Mitte und fügt ihnen Windschaden zu.',
+  118:'Trifft zunächst das anvisierte Ziel physisch, zieht nahe Gegner zum Skillzentrum und verursacht zum Abschluss magischen Flächenschaden.',
   119:'Verbessert dauerhaft deinen physischen Angriff und auf der höchsten Stufe dein Angriffstempo.',
   120:'Erweitert dauerhaft deinen Speicher für gesammelte Seelen.',
   121:'Ein verstärkter Pfeil trifft einen Gegner mit physischem Schaden.',
@@ -81,7 +98,7 @@ const summaries = {
   123:'Verkürzt dauerhaft die Abklingzeiten deiner Skills.',
   124:'Stellt das Leben eines verbündeten Ziels über Zeit wieder her.',
   125:'Windmagie verletzt den Gegner und verlangsamt seine Angriffe.',
-  127:'Eine Wutexplosion trifft den Gegner, solange Ausbruch der Wut auf dir wirkt.',
+  127:'Trifft Gegner rund um dich einmal mit physischem Schaden, solange der Buff Ausbruch der Wut aktiv ist. Erzeugt selbst keine Wut.',
   128:'Ein wütender Klingenangriff trifft den Gegner, solange Ausbruch der Wut auf dir wirkt.',
   135:'Erhöht die Anzahl der Kreaturen, die du gleichzeitig kontrollieren kannst.',
   136:'Ruft deine Kreatur an deine Seite.',
@@ -110,8 +127,7 @@ const summaries = {
   165:'Erhöht vorübergehend deine Intelligenz und verringert die durch deinen Schaden erzeugte Aggro.',
   166:'Stärkt vorübergehend Intelligenz und Willenskraft deiner Gruppe.',
   167:'Verringert während der Wirkung die Wahrscheinlichkeit, neu vergiftet zu werden. Bereits laufende Vergiftungen werden nicht entfernt.',
-  169:'Verstärkt deine magischen Skills mit einem zufälligen Schadensbonus je Anwendung. Der Bonus gilt auch für ihre Mehrfachtreffer und Schadensticks.',
-  170:'Erhöht vorübergehend dein maximales Leben und deine Vitalität.',
+  169:'Würfelt beim Aktivieren einmal zusätzlichen magischen Skillschaden aus. Derselbe Bonus gilt während der gesamten Buffdauer für deine Skilltreffer und Schadensticks. Autoangriffe und Begleiter sind ausgeschlossen.',
   171:'Erhöht kurzzeitig deine physische und magische Verteidigung.',
   172:'Dein Kampfinstinkt stärkt dich vorübergehend.',
   173:'Der Geist des Kriegers stärkt dich vorübergehend.',
@@ -214,7 +230,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
       if(!numeric(s[key]))continue;
       const damage=s.type==='skill'&&['patk','matk'].includes(key)&&Boolean(s.damageType);
       const name=damage?(key==='patk'?'Physischer Grundschaden':'Magischer Grundschaden'):label;
-      const unit=key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
+      const unit=key==='movementSpeed'&&s.nr===191?' cm/s':key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
       put('stat.'+key,name,damage?Math.floor(s[key]):s[key]*(s.statBonusUnits?.[key]==='fraction'?100:1),unit,!damage&&key!=='health');
     }
     for(const cost of s.resourceCosts??[]) {
@@ -265,6 +281,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
       if(numeric(e.applicationChance))add(rank,key+'.applicationChance','Auslösechance',percent(e.applicationChance));
       put(key+'.interval','Tickabstand',e.intervalSeconds,durationUnit);
       put(key+'.firstTick','Erster Tick nach',e.firstTickAfterSeconds,durationUnit);
+      if(e.healingFromDamage?.totalDamageFraction!==undefined)add(rank,key+'.totalHealing','Heilung je Gruppenmitglied',percent(e.healingFromDamage.totalDamageFraction)+' des gesamten tatsächlichen Lebensschadens je Tick');
       if(e.initialCalculatedDamageFraction!==undefined)add(rank,key+'.portion','Schaden pro Tick',percent(e.initialCalculatedDamageFraction)+' des ersten Treffers');
       if(e.additionalProjectileCount)put(key+'.projectiles','Zusatzgeschosse',e.additionalProjectileCount);
       if(e.randomDamageRange){const r=e.randomDamageRange;add(rank,key+'.range','Zusätzlicher magischer Skillschaden',num(Math.floor(r.minimum+(rank-1)*r.minimumPerAdditionalLevel))+'–'+num(Math.floor(r.maximum+(rank-1)*r.maximumPerAdditionalLevel)));}
@@ -273,7 +290,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
       if(e.requiredActiveSkillNumbers?.length)add(rank,key+'.active','Benötigte aktive Buffs',e.requiredActiveSkillNumbers.map(n=>skillNames.get(n)).filter(Boolean).join(', '));
     }
     const attack=s.attackExecution??{};
-    put('hits','Treffer',at(attack.hitCountScaling,attack.hitCount,rank));
+    put('hits',s.nr===230?'Trefferphasen':'Treffer',at(attack.hitCountScaling,attack.hitCount,rank));
     if(attack.hitSequence?.length)put('hits','Treffer',attack.hitSequence.length);
     if(attack.meteorWaveSequence?.length)put('waves','Trefferwellen',attack.meteorWaveSequence.length);
     if(attack.guaranteedCriticalHit)add(rank,'critical','Treffer','Garantiert kritisch');
@@ -284,8 +301,10 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
     put('range','Reichweite',s.movement?.distanceScaling?.type?curveValue(s.movement.distanceScaling,rank):s.movement?.distanceMeters,' m');
     put('height','Sprunghöhe',at(s.movement?.heightScaling,s.movement?.heightMeters,rank),' m');
     put('radius','Radius',at(s.attackArea?.radiusScaling,s.attackArea?.radiusMeters??s.areaSettings?.radiusMeters,rank),' m');
+    if(s.attackArea?.shape==='cone'){put('area.coneRange','Kegelreichweite',s.attackArea.rangeMeters,' m');put('area.coneAngle','Kegelwinkel gesamt',s.attackArea.halfAngleDegrees*2,'°');}
     put('diameter','Durchmesser',s.attackArea?.diameterMeters??s.areaSettings?.diameterMeters,' m');
-    put('targets','Maximale Ziele',at(s.attackArea?.maxTargetsScaling,s.attackArea?.maxTargets,rank));
+    put('targets',s.nr===230?'Maximale Ziele zweiter Hieb':'Maximale Ziele',at(s.attackArea?.maxTargetsScaling,s.attackArea?.maxTargets,rank));
+    if(s.nr===230){put('breakthrough.first','Grundschaden erster Hieb',s.patk/3);put('breakthrough.second','Grundschaden je Ziel zweiter Hieb',s.patk*2/3);put('breakthrough.targets','Maximale verschiedene Ziele insgesamt',4);put('breakthrough.advance','Vorwärtsbewegung',s.movement?.distanceMeters,' m');}
     const cap=byRank(s.companionControlSettings?.maximumControlledCreaturesByLevel,rank);
     put('companions','Gleichzeitig kontrollierte Kreaturen',cap);
     put('souls','Seelenspeicher',at(s.soulStorageSettings?.capacityScaling,s.soulStorageSettings?.capacity,rank));
@@ -317,6 +336,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
   }
   const tooltipRows=[...columns.values()];
   const tooltipCategory=(skill.effectKind==='movement'?'Bewegung':skill.type==='passive'?'Passiv':skill.type==='selfBuff'?'Selbstbuff':skill.type==='buff'?'Gruppenbuff':'Aktiv')
-    +(skill.category==='creature'?' · Begleiter':skill.unlockPhase==='race'?' · '+skill.category:skill.damageType?' · '+({physical:'Physischer Angriff',magical:'Magischer Angriff',mixed:'Physischer und magischer Angriff'}[skill.damageType]):'');
+    +(skill.category==='creature'?' · Begleiter':skill.unlockPhase==='race'?' · '+skill.category:skill.damageType?' · '+({physical:'Physischer Angriff',magical:'Magischer Angriff',mixed:'Physischer und magischer Angriff'}[skill.damageType]):'')
+    +(skillAreaLabel(skill)?' · '+skillAreaLabel(skill):'');
   return {description:playerSkillDescription(skill),tooltipCategory,tooltipRows};
 }

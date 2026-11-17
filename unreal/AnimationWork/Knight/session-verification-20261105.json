@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-05",
+  "nativeBuild": "Succeeded",
+  "nativeTestsPassed": [
+    "Celest.AutoAttack.Melee",
+    "Celest.ShieldSkills.Execution",
+    "Celest.Skills.Stealth"
+  ],
+  "normalDedicatedAdmission": {
+    "character": "Tanky",
+    "level": 65,
+    "statsReady": true,
+    "skillsLoaded": 32
+  },
+  "autoattackFootFixUserConfirmed": true,
+  "autoattackInPlaceSamples": 219,
+  "autoattackHorizontalRootTravelBeforeCm": 210.41258547774015,
+  "autoattackHorizontalRootTravelAfterCm": 0,
+  "runtimeClipHashesMatchRepository": true,
+  "shutdown": {
+    "editorAllSaved": true,
+    "activeTankySessions": 0,
+    "localDedicatedStopped": true
+  },
+  "remaining": [
+    "Mighty Blow animation",
+    "Redeeming Field animation and magic-circle integration",
+    "Divine Protection deferred",
+    "Further weapon variants and hit reactions",
+    "Further joint visual and multiplayer acceptance"
+  ]
+}

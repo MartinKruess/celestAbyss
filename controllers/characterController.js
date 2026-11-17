@@ -1,3 +1,4 @@
+import {withClassIdentity} from '../services/classIdentity.js';
 import { characterService } from '../services/characters.js';
 import { classRaces } from '../services/characterPolicy.js';
 
@@ -13,7 +14,7 @@ export function createCharacterControllers(service = characterService) {
     get: async (req, res) => {
       try {
         const character = await service.get({ accountID: req.auth.accountID, characterID: req.params.id });
-        return character ? res.json(character) : res.status(404).json({ error: 'CHARACTER_NOT_FOUND' });
+        return character ? res.json(withClassIdentity(character)) : res.status(404).json({ error: 'CHARACTER_NOT_FOUND' });
       } catch (error) { return failure(error, res); }
     },
     create: async (req, res) => {

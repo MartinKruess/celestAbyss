@@ -1,0 +1,122 @@
+{
+  "_id": "6acc1c7e4826525c70d04b98",
+  "skillName_eng": "Bound Shot",
+  "__v": 0,
+  "category": "active",
+  "cd": 17,
+  "charClass": [
+    "Hunter",
+    "Archer"
+  ],
+  "currentSkillLv": 0,
+  "currentUpgradeLv": 0,
+  "description_de": "Zwei gleichzeitige Pfeile: einer trifft den Gegner, einer verankert die Leine einen Meter vor dessen Abschussposition in Richtung des Schützen im Boden. Der Körperpfeil verursacht den gesamten bisherigen Skill-Schaden; der Bodenpfeil keinen zusätzlichen Schaden. Nach beiden Treffern wird nur dieses Ziel im Radius von 1,5 Metern um den Bodenanker verlangsamt: Small um 40 Prozent, Medium um 20 Prozent, Large und Bosse gar nicht. Die Verbindung reißt beim Verlassen des Radius oder spätestens nach 3 Sekunden. Keine Rolle, keine Bewegungssperre und keine zusätzliche Angriffspause nach dem Doppelschuss. Schaden, Mana, Castzeit und Cooldown bleiben unverändert.",
+  "description_eng": "Two simultaneous arrows: one hits the target and deals the existing total skill damage, the other anchors a rope one meter toward the shooter from the target position at release. After both impacts, only the hit target is slowed within 1.5 meters of the anchor: Small 40 percent, Medium 20 percent, Large and bosses immune. Breaks permanently on leaving that radius or after 3 seconds. No roll or root; damage, mana, cast time and cooldown unchanged.",
+  "dmgType": "physical",
+  "dur": 3,
+  "maxSkillLv": 10,
+  "maxUpgradeLv": 10,
+  "nr": 53,
+  "patk": 37,
+  "skillName_de": "Gebundener Schuss",
+  "skillpoints": 1,
+  "castTimeSeconds": 0.4,
+  "effects": [],
+  "mana": 9,
+  "resourceCosts": [
+    {
+      "resource": "mana",
+      "reference": "maxMana",
+      "unit": "flat",
+      "scaling": {
+        "type": "linear",
+        "base": 9,
+        "perLevel": 5
+      }
+    }
+  ],
+  "statScaling": {
+    "patk": {
+      "type": "linear",
+      "base": 37,
+      "perLevel": 18
+    }
+  },
+  "manaPricing": {
+    "category": "normal",
+    "factor": 0.25,
+    "basis": "skillBaseDamagePerTarget",
+    "usesCharacterAttack": false,
+    "version": 1
+  },
+  "levelProgression": {
+    "version": 1,
+    "rules": [
+      {
+        "path": [
+          "resourceCosts",
+          "0",
+          "scaling"
+        ],
+        "rule": {
+          "kind": "bounded",
+          "min": 0,
+          "rule": {
+            "kind": "linear",
+            "base": 9,
+            "perLevel": 5
+          }
+        },
+        "source": "storedFormula"
+      },
+      {
+        "path": [
+          "statScaling",
+          "patk"
+        ],
+        "rule": {
+          "kind": "linear",
+          "base": 37,
+          "perLevel": 18
+        },
+        "source": "storedFormula"
+      }
+    ],
+    "extensionNeedsDefinition": []
+  },
+  "classificationVersion": 1,
+  "damageType": "physical",
+  "type": "skill",
+  "learningRequirements": {
+    "minimumCharacterLevel": 17,
+    "status": "defined",
+    "furtherSkillLevelsStatus": "pending"
+  },
+  "skillPointCosts": {
+    "firstLevel": 10,
+    "rankCosts": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+    ],
+    "classRankCosts": {},
+    "furtherLevelsStatus": "defined",
+    "version": 2
+  },
+  "groundTether": {
+    "anchorOffsetMeters": 1,
+    "radiusMeters": 1.5,
+    "maxSeconds": 3,
+    "smallSlowFraction": 0.4,
+    "mediumSlowFraction": 0.2,
+    "largeImmune": true,
+    "bossImmune": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "butcher-dodge-roll",
+  "collection": "skills",
+  "filter": {
+    "nr": 14
+  },
+  "set": {
+    "charClass": [
+      "Hunter",
+      "Archer",
+      "Abenteuer",
+      "Summoner",
+      "Soulseeker",
+      "Butcher",
+      "Destroyer"
+    ]
+  },
+  "expectedHash": "c59a23bee3bc40add69ab7099edaedcd26100fad18c6e7fe87188f948c984e1e"
+}

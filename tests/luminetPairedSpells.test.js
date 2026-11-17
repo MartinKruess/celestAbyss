@@ -22,7 +22,7 @@ test('shared Energy Strike retains Healer and Druid values, learning caps and or
  assert.equal(skillValue(resolveSkillAtLevel(current,10,{classKey:'luminet'}),'matk'),279);
  assert.equal(curveValue(skillForClass(current,'healer').cooldownScaling,5),2.2);
  assert.deepEqual(skills.find(s=>s.nr===231).charClass,['Luminet','Lightmage']);
- assert(!skills.find(s=>s.nr===210).charClass.includes('Luminet'));
+ assert(!skills.find(s=>s.nr===210)?.charClass.includes('Luminet'));
 });
 test('Fireball and Luminet Energy Strike retain identical integer base damage at all twenty levels',()=>{
  for(let level=1;level<=20;level++)for(const [nr,key]of [[49,'ritualist'],[36,'luminet']]){

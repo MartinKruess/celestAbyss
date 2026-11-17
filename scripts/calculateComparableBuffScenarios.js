@@ -56,7 +56,5 @@ await fs.writeFile('data/balancing/all-class-buff-scenarios.json',JSON.stringify
 let merged=insertBuffComparisonSections(original,report,baseline).replace('[Separater Buff-Vergleich](all-class-ten-minute-party-buff-final.md).','Die beiden aktuellen Buff-Vergleiche stehen direkt unter der Haupttabelle.');
 await fs.writeFile(mdPath,merged);
 // Existing entry points remain navigable without retaining contradictory old tables.
-await fs.writeFile('docs/balancing/all-class-buffed-timed-damage.md','# Selbstbuff-Vergleich\n\nDer aktuelle Vergleich steht zusammen mit dem ungebufften Lauf und dem Gruppenbuff-Test in [All Class Timed Damage](all-class-timed-damage.md#mit-regulär-aktivierten-eigenbuffs). Eigenbuffs werden innerhalb des Tests regulär aktiviert und bezahlt. Die frühere separate Auswertung ist historisch.\n');
-await fs.writeFile('docs/balancing/all-class-ten-minute-party-buff-final.md','# Eigenbuffs und permanente Gruppenbuffs\n\nDie aktuellen Tabellen stehen gemeinsam in [All Class Timed Damage](all-class-timed-damage.md#eigenbuffs-plus-permanente-gruppenbuffs). Gleiche feste Angriffspriorität wie im Basislauf; keine neue Rotationsoptimierung. Frühere separate Suchläufe in den alten JSON-Dateien sind historische Vergleichsszenarien.\n');
 console.log('Verified 13 unchanged controls and 26 fresh buff runs. Main report now contains all three scenario tables.');
 

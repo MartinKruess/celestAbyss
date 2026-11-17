@@ -1,0 +1,113 @@
+{
+  "source": "Source/spell-icons-source.png",
+  "sourceSha256": "905A258EDD738713FD4ACEE3206BFE65F4F283F8494A59A4DAB46138F24A99F7",
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "icons": [
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 10,
+      "width": 494,
+      "candidates": [
+        "Feuer der Verdammten (48); Farbgebung weicht von bläulich-schwarzen Astralflammen ab"
+      ],
+      "paddingX": 9,
+      "file": "Unassigned/flammen-und-verdammte.png",
+      "name": "Vorschlag: flammen-und-verdammte",
+      "height": 481,
+      "y": 8,
+      "sha256": "64E4DEF54E5F7587E7A9D0259639548114241A84AFCC8171F4797E978F3B990E",
+      "position": 1,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 520,
+      "width": 496,
+      "candidates": [
+        "Schrei der Unterwelt (99)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/schrei-mit-seelen.png",
+      "name": "Vorschlag: schrei-mit-seelen",
+      "height": 481,
+      "y": 8,
+      "sha256": "7FDF694594EB581EB64913842BF8E094A9E5AD2B0A1290B173BEFD2B562C0BA8",
+      "position": 2,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 1032,
+      "width": 495,
+      "candidates": [
+        "Standhaft (140)",
+        "Stählerne Rüstung (107)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/steinerner-krieger.png",
+      "name": "Vorschlag: steinerner-krieger",
+      "height": 481,
+      "y": 8,
+      "sha256": "1D71F4BD08128E23E9439D44E45155EF31AA3E9A3A36C5EDBCB98CEF62B76805",
+      "position": 3,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 10,
+      "width": 494,
+      "candidates": [
+        "Volles Potential (163)",
+        "Stolz des Kriegers (160)"
+      ],
+      "paddingX": 9,
+      "file": "Unassigned/krieger-mit-attributsymbolen.png",
+      "name": "Vorschlag: krieger-mit-attributsymbolen",
+      "height": 502,
+      "y": 506,
+      "sha256": "EEA26E0495CA824ED5D8A2FE36577735860796EF806ED6203DCF33E706F03795",
+      "position": 4,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 520,
+      "width": 496,
+      "candidates": [
+        "Energie der Wut (161)",
+        "Ausbruch der Wut (13)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/rote-wutaura.png",
+      "name": "Vorschlag: rote-wutaura",
+      "height": 502,
+      "y": 506,
+      "sha256": "11100B3360DBDED920988DE5CEDA3811CE696D610B802346D9EF2C530305B5B7",
+      "position": 5,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 1032,
+      "width": 495,
+      "candidates": [
+        "Wutklinge (128)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/rote-klinge.png",
+      "name": "Vorschlag: rote-klinge",
+      "height": 502,
+      "y": 506,
+      "sha256": "9CD15AC98BC88E6A44F27814F270169FAF63F28865AB93EA5CE01CD9CAE1A9BA",
+      "position": 6,
+      "status": "unassigned"
+    }
+  ],
+  "outputSize": 512
+}

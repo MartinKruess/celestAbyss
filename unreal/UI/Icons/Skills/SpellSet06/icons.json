@@ -1,0 +1,111 @@
+{
+  "source": "Source/spell-icons-source.png",
+  "sourceSha256": "BC30D6DF45F95A7E2DFD8DFFCDCA3553EA657CD8B696E062F71E4F7BDA9FB9EF",
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "icons": [
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 10,
+      "width": 494,
+      "candidates": [
+        "Schildstoß (94)",
+        "Aktive Deckung (171)"
+      ],
+      "paddingX": 9,
+      "file": "Unassigned/schildtreffer.png",
+      "name": "Vorschlag: schildtreffer",
+      "height": 481,
+      "y": 8,
+      "sha256": "2DE3C8536913211DC9516C6FBBD0EA81383AB714030BF527E0E62653A35F8EA9",
+      "position": 1,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 520,
+      "width": 496,
+      "candidates": [
+        "Göttlicher Schutz (59)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/gefluegelter-schild.png",
+      "name": "Vorschlag: gefluegelter-schild",
+      "height": 481,
+      "y": 8,
+      "sha256": "2EDB0182E3E2997462A7CAF8CBF2F435DC238080CB74B0862262DFBB21B91C0F",
+      "position": 2,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 15,
+      "x": 1032,
+      "width": 495,
+      "candidates": [
+        "Schildsturm (95)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/schildansturm.png",
+      "name": "Vorschlag: schildansturm",
+      "height": 481,
+      "y": 8,
+      "sha256": "A34CB61088DD93A9475F6831995B7B314AABBD5A448752474EAC7BC10EC891CE",
+      "position": 3,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 10,
+      "width": 494,
+      "candidates": [
+        "Schutz Aura (82)"
+      ],
+      "paddingX": 9,
+      "file": "Unassigned/kreisende-schilde.png",
+      "name": "Vorschlag: kreisende-schilde",
+      "height": 502,
+      "y": 506,
+      "sha256": "68B967CA843F7A3A7588BE539A09C98C21686AD8B27DBD9391EC0902AA4D8928",
+      "position": 4,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 520,
+      "width": 496,
+      "candidates": [
+        "Sturm des Feuers (110)"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/feuerwirbel-mit-krieger.png",
+      "name": "Vorschlag: feuerwirbel-mit-krieger",
+      "height": 502,
+      "y": 506,
+      "sha256": "F6085F9A898289AC70014A0F75EB83ADC1545FDA65A4414F3121D689279C1939",
+      "position": 5,
+      "status": "unassigned"
+    },
+    {
+      "number": null,
+      "paddingY": 5,
+      "x": 1032,
+      "width": 495,
+      "candidates": [
+        "Feuerball (49); alternatives Motiv, vorhandenes Icon erhalten"
+      ],
+      "paddingX": 8,
+      "file": "Unassigned/feuergeschoss.png",
+      "name": "Vorschlag: feuergeschoss",
+      "height": 502,
+      "y": 506,
+      "sha256": "2699E0E1E6E4354A9D76ABA8476DA7318C05A568C56DAE57BEFD36E28D2EF35F",
+      "position": 6,
+      "status": "unassigned"
+    }
+  ],
+  "outputSize": 512
+}

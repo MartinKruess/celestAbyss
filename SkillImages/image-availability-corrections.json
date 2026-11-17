@@ -1,0 +1,109 @@
+{
+  "generatedFrom": "SkillImages/registry.json; do not edit",
+  "confirmedExistingByUser": [
+    {
+      "number": 158,
+      "name": "Provozieren"
+    },
+    {
+      "number": 28,
+      "name": "Eiserner Schild"
+    },
+    {
+      "number": 42,
+      "name": "Erwachen"
+    },
+    {
+      "number": 60,
+      "name": "Hoffnungsschimmer"
+    },
+    {
+      "number": 120,
+      "name": "Reaper"
+    },
+    {
+      "number": 134,
+      "name": "Bindung"
+    },
+    {
+      "number": 135,
+      "name": "Kontrolle"
+    },
+    {
+      "number": 139,
+      "name": "Ausdauertraining"
+    },
+    {
+      "number": 237,
+      "name": "Morrak´s Meister"
+    },
+    {
+      "number": 50,
+      "name": "Feuerlanze"
+    },
+    {
+      "number": 112,
+      "name": "Tobender Sturm"
+    },
+    {
+      "number": 230,
+      "name": "Blutiger Durchbruch"
+    }
+  ],
+  "possiblyExistingByUser": [
+    {
+      "number": 10,
+      "name": "Auf der Jagd"
+    },
+    {
+      "number": 67,
+      "name": "Körperbeherrschung"
+    },
+    {
+      "number": 81,
+      "name": "Naturgewalt"
+    },
+    {
+      "number": 140,
+      "name": "Standhaft"
+    },
+    {
+      "number": 176,
+      "name": "Ewiger Sieger"
+    },
+    {
+      "number": 201,
+      "name": "Waffentraining"
+    },
+    {
+      "number": 246,
+      "name": "Wilde Bindung"
+    },
+    {
+      "number": 253,
+      "name": "Gunst der Sylphen"
+    },
+    {
+      "number": 111,
+      "name": "Sturmklinge"
+    },
+    {
+      "number": 206,
+      "name": "Lunare Inkanation"
+    },
+    {
+      "number": 215,
+      "name": "Heiliges Kreuz"
+    },
+    {
+      "number": 248,
+      "name": "Kreuzhieb",
+      "note": "Möglicherweise mit Kreuzi gemeint; exakten Skill noch abgleichen."
+    },
+    {
+      "number": 141,
+      "name": "Eiserner Wille",
+      "note": "Nutzer erinnert sich möglicherweise an ein bereits erstelltes Bild; Quelle und Zuordnung noch ungeklärt."
+    }
+  ]
+}

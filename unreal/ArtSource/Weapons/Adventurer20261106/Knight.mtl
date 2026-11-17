@@ -1,0 +1,11 @@
+newmtl Steel
+Kd 0.24 0.28 0.33
+
+newmtl Trim
+Kd 0.20 0.16 0.10
+
+newmtl Leather
+Kd 0.035 0.022 0.018
+
+newmtl Black
+Kd 0.008 0.009 0.012

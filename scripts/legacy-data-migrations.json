@@ -1,0 +1,1725 @@
+{
+  "purpose": "Historical data programs; documentation only, never an execution queue. New changes use runDataMigration.js with a reviewed expectedHash.",
+  "entries": [
+    {
+      "path": "scripts/applyActiveAttackSpeedReview.js",
+      "status": "historical-review-required",
+      "sha256": "416cc4eeee9501f475720ac53ffbe54182e267e2169b376c100c971883fbaa54"
+    },
+    {
+      "path": "scripts/applyAncestorTargetFollowing.mjs",
+      "status": "historical-review-required",
+      "sha256": "1864beae34915df9d640fda97854f79f872de7e419aaf0b2ffea4d6d4f0434d8"
+    },
+    {
+      "path": "scripts/applyApprovedSelfBuffBalance.js",
+      "status": "historical-review-required",
+      "sha256": "15d426fe21dafad5be8259a4894aeb8314f9b54ae3aac6f2614c3984a991b524"
+    },
+    {
+      "path": "scripts/applyArmorEnglish.js",
+      "status": "historical-review-required",
+      "sha256": "3879d2c13092fc83093e3bbd8d31a001d4d1b59e2708613ddf88d3b340139afe"
+    },
+    {
+      "path": "scripts/applyBuffConsolidationRound.js",
+      "status": "historical-review-required",
+      "sha256": "83e1dd99bd956e914da7849c84b4b5ab563149f0f5d4be28a9b2760aaf186d69"
+    },
+    {
+      "path": "scripts/applyCompanionTenPercentBases.js",
+      "status": "historical-review-required",
+      "sha256": "49ff683a8134559f3a3379c90df3435fff4ddafd8486b9079070b23d898086ae"
+    },
+    {
+      "path": "scripts/applyConfirmedItemTexts.js",
+      "status": "historical-review-required",
+      "sha256": "5057a99440bed3a3a81dcda5c1277690ff9ad9f307bbe51125c006bf22753ba5"
+    },
+    {
+      "path": "scripts/applyConfirmedLocalizationNames.js",
+      "status": "historical-review-required",
+      "sha256": "494ac4228212443cc689f7cea493ea5aef22d817b2a03326be06dbeb5b5b5b1b"
+    },
+    {
+      "path": "scripts/applyConfirmedWaterAndAuraRules.js",
+      "status": "historical-review-required",
+      "sha256": "f377e9a17407c5e6ca9a995ef250b423ffc535ae9d629c7139c2afbe89664739"
+    },
+    {
+      "path": "scripts/applyDefenseConversion12.js",
+      "status": "historical-review-required",
+      "sha256": "989fbfd0cabbfa9db98baa3f7616665a4d11389f6581d9a0d6e0db4389911fc9"
+    },
+    {
+      "path": "scripts/applyDruidShamanSkillTransfers.js",
+      "status": "historical-review-required",
+      "sha256": "d209b6cb2355e36b289f8f9333f175ccd64f69227662c333cc63af393552c72b"
+    },
+    {
+      "path": "scripts/applyExactAttackManaAndBurn.js",
+      "status": "historical-review-required",
+      "sha256": "4a44fe0d187f635890512128e43fee069161c403b8e7be554129f5370afc9567"
+    },
+    {
+      "path": "scripts/applyFullSkillPointCosts.js",
+      "status": "historical-review-required",
+      "sha256": "01f8b8cb5534736fc3a107d4f3bee535efa2253593cda669d1c2f7bec556d124"
+    },
+    {
+      "path": "scripts/applyHerbalistAuraInt.js",
+      "status": "historical-review-required",
+      "sha256": "412876550cc499bbce4ebc75bcc1712b7b4998545351a6d8d093589840b38c61"
+    },
+    {
+      "path": "scripts/applyItemImages.mjs",
+      "status": "historical-review-required",
+      "sha256": "ffd51aa7e509425c17ac41d268f00e93b2adf97efec578a6001c36eb59cc373a"
+    },
+    {
+      "path": "scripts/applyKnightCooldownCombination.js",
+      "status": "historical-review-required",
+      "sha256": "a9c65f5ba00d50485524e591ec52a9af768d8609a70538c089c6dcfecc499226"
+    },
+    {
+      "path": "scripts/applyKnightIronWillAndCast.js",
+      "status": "historical-review-required",
+      "sha256": "9ae44e4e2e25ce2e70e1b2027b211e328567fcbafa40d28308634b65264ab8ca"
+    },
+    {
+      "path": "scripts/applyLuminetAttackReduction.js",
+      "status": "historical-review-required",
+      "sha256": "1a0030a2224603f0ab4661a80d2ddaf7bbee3980907dc66f21d37bbbb36188b5"
+    },
+    {
+      "path": "scripts/applyLuminetPairedSpells.js",
+      "status": "historical-review-required",
+      "sha256": "d03180d02174f605d608a49911fc5a5ddff9be88817d8c1817576d09132db2d3"
+    },
+    {
+      "path": "scripts/applyMaceWeaponDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "a98a737f541da1c6c1808939f742010be43f5d827fc937dd3e211ae745123a68"
+    },
+    {
+      "path": "scripts/applyManaCostSavingProposals.js",
+      "status": "historical-review-required",
+      "sha256": "5725e0bf8ba87a014a8626b2588e43b801534c62dc51935f8fceea650f606ddf"
+    },
+    {
+      "path": "scripts/applyMissingLocalization.js",
+      "status": "historical-review-required",
+      "sha256": "a48cea4f8583c5f806b68101a3a5b9956db4dc7d8a66984626981eca51a26006"
+    },
+    {
+      "path": "scripts/applyPassiveAttackSpeedReview.js",
+      "status": "historical-review-required",
+      "sha256": "8a2b103ad550bf453f42c7766ee84c94690781aee78c54dbff89f5f9d46bfdfb"
+    },
+    {
+      "path": "scripts/applyPassiveAttributeBudget.js",
+      "status": "historical-review-required",
+      "sha256": "5bb82b768be47b7da969c17d52aa1c833eb38698035f51e1689427cc6913e090"
+    },
+    {
+      "path": "scripts/applyPotionValues.js",
+      "status": "historical-review-required",
+      "sha256": "dff6be2c1edc6e8c7d353be6b1f860235efbd6ed798aaff0d833ed3d46bd6c71"
+    },
+    {
+      "path": "scripts/applySelfBuffAlignment.js",
+      "status": "historical-review-required",
+      "sha256": "e976745dea2279a3f2869c5284b3a21ded67976eede458257c1ba439491d196c"
+    },
+    {
+      "path": "scripts/applySelfBuffManaRule.js",
+      "status": "historical-review-required",
+      "sha256": "6ac9d5709632676d6ba78ffdc1acf967f788c4c3c2fba4a1396708ed4a2f5253"
+    },
+    {
+      "path": "scripts/applyShamanArchdruidPackage.js",
+      "status": "historical-review-required",
+      "sha256": "c78cdead41d187869754a05f26f0d36a22051b17aff84a8e545886bf5ed5436d"
+    },
+    {
+      "path": "scripts/applyShamanCastTimes.js",
+      "status": "historical-review-required",
+      "sha256": "4723da335584742c662c5a28e4f11175c63eacb60d201167c31ddb5734874294"
+    },
+    {
+      "path": "scripts/applyShamanCooldownSweetspot.js",
+      "status": "historical-review-required",
+      "sha256": "273587c4f681d987e186ffe7974dc3a0ec6ae96cd42fb508bccf8aaf78add8d1"
+    },
+    {
+      "path": "scripts/applySkillDescriptions.js",
+      "status": "historical-review-required",
+      "sha256": "09dd8f7087387f7ce88bc676254ff81a7140663cf0575dda85a6c2a19d601999"
+    },
+    {
+      "path": "scripts/applyStarterSkillPointCosts.js",
+      "status": "historical-review-required",
+      "sha256": "b0502b59c43b2cf3f09062013be86e7b71dc5432c77767e1292859be705b1319"
+    },
+    {
+      "path": "scripts/applyStarterSkillUnlocks.js",
+      "status": "historical-review-required",
+      "sha256": "801e21516e94fccb44b429be2ed7c1df27f076df38a96d4a8f21865a0b98ddb5"
+    },
+    {
+      "path": "scripts/applySummonBaseStats.js",
+      "status": "historical-review-required",
+      "sha256": "1b5f27917a80dd7958cebb67dce54fc84ca354b91f594195efb126cbf35015bb"
+    },
+    {
+      "path": "scripts/applyThreeAttackCastTimes.js",
+      "status": "historical-review-required",
+      "sha256": "cc72f0b33e28533ac4d5dd8f9fc74d5f3eeabe1e510f0035b3aff835d254bb40"
+    },
+    {
+      "path": "scripts/applyThreeTierManaCosts.js",
+      "status": "historical-review-required",
+      "sha256": "8103c40cddf2166a4fa2c5f25ec909bccc7d163e2fb8aea4046faaf1532dd507"
+    },
+    {
+      "path": "scripts/applyWeaponGrowth77Curve.js",
+      "status": "historical-review-required",
+      "sha256": "3ee33137e0b203ac5928337568300b6fc09aa28990d3abf9a8082360c91316b6"
+    },
+    {
+      "path": "scripts/migrateInitialSkillEffects.js",
+      "status": "historical-review-required",
+      "sha256": "c376d6d4dc08d19eff44cc57b02950f3d2053a431989cc3c4f26424c1e8396d2"
+    },
+    {
+      "path": "scripts/migrateKnightClassName.js",
+      "status": "historical-review-required",
+      "sha256": "7e5adfee685c007c13aa69be88cd3852bbd89200f9044321725f359ad803425b"
+    },
+    {
+      "path": "scripts/migrateSkillClassification.js",
+      "status": "historical-review-required",
+      "sha256": "8337400582338e410328e7332674f0eff6fbcfd9941b6d695dd5577ab41fdd14"
+    },
+    {
+      "path": "scripts/migrateSkillProgression.js",
+      "status": "historical-review-required",
+      "sha256": "c786e18327a4f54bae228437f3d33eeb8117a262a59e34923336bd0c2d9d3b38"
+    },
+    {
+      "path": "scripts/migrateStatFoundations.js",
+      "status": "historical-review-required",
+      "sha256": "93b7ceecb112a3d755608d678f543a5931194c4755ec3ac7f038803842588d6c"
+    },
+    {
+      "path": "scripts/updateActiveCoverBlock.js",
+      "status": "historical-review-required",
+      "sha256": "cfda9b32662ccace27e1a2f501e20fc21d6b12b8fcfbc547509c3d66ce25a1d1"
+    },
+    {
+      "path": "scripts/updateAdrenalineDecision.js",
+      "status": "historical-review-required",
+      "sha256": "ae2cc35d7d04bb23288335cda1d18e7912200ccd8b2b9071515505a70ee790a3"
+    },
+    {
+      "path": "scripts/updateAdventurerFirstSkills.js",
+      "status": "historical-review-required",
+      "sha256": "e11b2d5c74939fe3e86d226416ad8645082f6ce2324114e2a39ff465c344f4eb"
+    },
+    {
+      "path": "scripts/updateAdventurerPackAttack.js",
+      "status": "historical-review-required",
+      "sha256": "041b5a59a9a1d73f862063cd2f576f3b7ce9db173f8319f989ee50f80be2a34a"
+    },
+    {
+      "path": "scripts/updateAdventurerStrikesAndSword.js",
+      "status": "historical-review-required",
+      "sha256": "6096f350f1069b1aa5ee6d0a0da0943ab6b94f82f590bfdc26761cb4df171e30"
+    },
+    {
+      "path": "scripts/updateAimedShot.js",
+      "status": "historical-review-required",
+      "sha256": "12ff3740c9665d74f20dc1444a7bb5f8837bd6e1e6004fdda4fed6f84b1cf60f"
+    },
+    {
+      "path": "scripts/updateAncestorArrowDurationTwelve.js",
+      "status": "historical-review-required",
+      "sha256": "c05d45382b2a1aec49c42eaba857594c9c83cedfee9549de1d6f2f0474907237"
+    },
+    {
+      "path": "scripts/updateAncestorArrowTrigger.js",
+      "status": "historical-review-required",
+      "sha256": "d247c48245a56a3db0cfdcd236b5588135f60ab4f376d4ba71daed16590f0657"
+    },
+    {
+      "path": "scripts/updateAssassinSynergy.js",
+      "status": "historical-review-required",
+      "sha256": "7c19e6f709f9a001c18d26ea407d3a822505e4c57c6eb94f8593e339f212144d"
+    },
+    {
+      "path": "scripts/updateAstralBodyImageAnimation.js",
+      "status": "historical-review-required",
+      "sha256": "06b3c11b7892208503af557ab5e87394571354b7b67e7336988b95b387774d27"
+    },
+    {
+      "path": "scripts/updateAuroraBlessingRemoveRedundantBuffs.js",
+      "status": "historical-review-required",
+      "sha256": "ee3fac5629b5a04d00127d6cee3b47452b31b072bcd30a16b164ef3ad33e33dd"
+    },
+    {
+      "path": "scripts/updateAuroraWavePrelude.js",
+      "status": "historical-review-required",
+      "sha256": "2d3132b5aa7dd59c214102cba1a668028e6d59f95bf5f3545f9d10ea848fe3b8"
+    },
+    {
+      "path": "scripts/updateAuroraWavesPunishingLight.js",
+      "status": "historical-review-required",
+      "sha256": "6d06977266fb34a4c9b0c0cd8468c4ba3131820b8b5c15d0edb055c6f3c90901"
+    },
+    {
+      "path": "scripts/updateBallLightning.js",
+      "status": "historical-review-required",
+      "sha256": "02cde924109e29c50dc6cdc128dd275d8ca2dbde32ce45b207888f88ef0cfe0e"
+    },
+    {
+      "path": "scripts/updateBarrierBubble.js",
+      "status": "historical-review-required",
+      "sha256": "7608e6cbd6cdaa481789ae5f14f99ceb092c0be7d40326700d9285c6b3c1c29d"
+    },
+    {
+      "path": "scripts/updateBarrierLuminus.js",
+      "status": "historical-review-required",
+      "sha256": "49d883a3809aeeb9b8b9882bb229650eaff903efb2614e47aab865927b4e9108"
+    },
+    {
+      "path": "scripts/updateBaseAttributeRules.js",
+      "status": "historical-review-required",
+      "sha256": "1b4c8260179239b56841f22fd691efceb567870a9341f243e75219b4f789b281"
+    },
+    {
+      "path": "scripts/updateBladestormSkill.js",
+      "status": "historical-review-required",
+      "sha256": "089fc249efe238c8cbed3fc0121a1ac560069728c71e87932730c2093cad0399"
+    },
+    {
+      "path": "scripts/updateBlessingDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "8c070202f4db2ffee87c7aa47879b7d6ee7251f3152396ba30f17f29c9f1261f"
+    },
+    {
+      "path": "scripts/updateBodyControlAndBuff.js",
+      "status": "historical-review-required",
+      "sha256": "f78521abfe0beed0b450c739900d661aba0bea5b8b1a0e08a5bcbd606c518415"
+    },
+    {
+      "path": "scripts/updateBodyControlDexterity.js",
+      "status": "historical-review-required",
+      "sha256": "b3b6a9ac9df2c66637f646ca04cec472d152c62810aa85f932ed979a312f8bef"
+    },
+    {
+      "path": "scripts/updateBodyControlManaEfficiency.js",
+      "status": "historical-review-required",
+      "sha256": "4ba7eaa6ae6ba4ac10e1db7f66676727d08e4960c79b0dd57c9db92b59e2c41a"
+    },
+    {
+      "path": "scripts/updateBodyControlManaTiers.js",
+      "status": "historical-review-required",
+      "sha256": "3b58de68c79162f61e6cca41793ae1b24cffc2ea1702a13b5ce6e759769ce1a8"
+    },
+    {
+      "path": "scripts/updateBoundShot.js",
+      "status": "historical-review-required",
+      "sha256": "3131da4be1d6f30a90981d5aac2f0afc42f99a77808d11e346b2c03e0cc81164"
+    },
+    {
+      "path": "scripts/updateBowTraining.js",
+      "status": "historical-review-required",
+      "sha256": "25d63459bbb958e6882b86e0edc099323b70da22e32d9ebdd9addb1e021b7bb1"
+    },
+    {
+      "path": "scripts/updateBreakerCover.js",
+      "status": "historical-review-required",
+      "sha256": "3dc95b85e6d99e1f83815cdc9d3c4d24ba44c0cf55963b2b28683b35335ddd94"
+    },
+    {
+      "path": "scripts/updateBreakerCritStormBlade.js",
+      "status": "historical-review-required",
+      "sha256": "87dd2b14f22a2438f728ddc876655b3cd970a88206eb9820fa5477f01f52535a"
+    },
+    {
+      "path": "scripts/updateBreakerLightDoubleHit.js",
+      "status": "historical-review-required",
+      "sha256": "fbb231c89d08b49957088dc1183b10a122c0db2aca724459731ccf5fc4a797b3"
+    },
+    {
+      "path": "scripts/updateBurnDot.js",
+      "status": "historical-review-required",
+      "sha256": "117e74f78dd929e8b955a58ac0b1a3d2382ec9b613589e795487a9742b8524d7"
+    },
+    {
+      "path": "scripts/updateBurnOutDecision.js",
+      "status": "historical-review-required",
+      "sha256": "c0f893849f9492224aac2b5f731ca715d810b414ee453670414a59549de0f9b6"
+    },
+    {
+      "path": "scripts/updateBurnTenSeconds.js",
+      "status": "historical-review-required",
+      "sha256": "d18207b68eb39e32aeb4fc124656adfb00f5748af7f329a303fcedb874697d71"
+    },
+    {
+      "path": "scripts/updateButcherWarriorSpirit.js",
+      "status": "historical-review-required",
+      "sha256": "94890d43fe0f5b36ac14a1ada41b2552fdefc5b3190ba8663f471cc5ffbdafef"
+    },
+    {
+      "path": "scripts/updateCatalystCastTime.js",
+      "status": "historical-review-required",
+      "sha256": "73af792d1894bb7c6fd5d697ba799426a608528605e390d5993e146393ad7e11"
+    },
+    {
+      "path": "scripts/updateCatalystDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "5f18d0e740d91a885ba4fffcf16fe1dd0c312eeda00fa64d34ef3ff5c4822207"
+    },
+    {
+      "path": "scripts/updateCatalystDurationCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "04549b155a0c8442346c573fcf8530390c798c3afc41b68cb68e12c7186e7347"
+    },
+    {
+      "path": "scripts/updateCatalystsMana.js",
+      "status": "historical-review-required",
+      "sha256": "02e81095f4758373af988a83358483ca38720580adad4ca28e3d51042d3715e5"
+    },
+    {
+      "path": "scripts/updateChainShotArcherWorld.js",
+      "status": "historical-review-required",
+      "sha256": "5fc0a9671c20d8fe9dc984f08743823378561c21307005ba9df0efa80b1c8bca"
+    },
+    {
+      "path": "scripts/updateChainShotBasicValues.js",
+      "status": "historical-review-required",
+      "sha256": "e346f79ec46673d0dc8f52f6fa25d7a09fc9c3407bb4fd36784b16963a3fc4b2"
+    },
+    {
+      "path": "scripts/updateChainShotBossHeight.js",
+      "status": "historical-review-required",
+      "sha256": "cb91ee127921b26d9aaf88cf562e4cc02c71426b6d73889ae4760413e0564b1b"
+    },
+    {
+      "path": "scripts/updateChainShotTetherDesign.js",
+      "status": "historical-review-required",
+      "sha256": "e0141a2a531d83cd43317eeb1344b0a0c879a0fdc51f28d71419151dd055b052"
+    },
+    {
+      "path": "scripts/updateChannelingPassive.js",
+      "status": "historical-review-required",
+      "sha256": "de8ab058138027883a7608a18f500780dd223d6063ca1dd559cae5f84167fa69"
+    },
+    {
+      "path": "scripts/updateChargedMistAreaImpact.js",
+      "status": "historical-review-required",
+      "sha256": "c8f9b530bf8449261ae47092ce45090d3be82a228ae99c3f95e1d4f1ef110abd"
+    },
+    {
+      "path": "scripts/updateChargedMistIceCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "af0081a1f5ddefa738e48100972aef1b33d1c2e5bff8d8b0f71297b514e02a82"
+    },
+    {
+      "path": "scripts/updateChargedStrike.js",
+      "status": "historical-review-required",
+      "sha256": "9604b6a20322435074f46ed11d07d0c0b39baaca16c2831ba86de9114ff207a9"
+    },
+    {
+      "path": "scripts/updateChargeSelfBuff.js",
+      "status": "historical-review-required",
+      "sha256": "ab340bf72de2c883e32030a02850f3103bb528a986fe2c13e4a169650e0c7e49"
+    },
+    {
+      "path": "scripts/updateClassBaseStats.js",
+      "status": "historical-review-required",
+      "sha256": "ae3ad9a9f8c734e685df588349a4b739e7db9fdb855eae1fc1aa56364d448e18"
+    },
+    {
+      "path": "scripts/updateCorruptedSoulStorage.js",
+      "status": "historical-review-required",
+      "sha256": "20c7517f9f4486eae5545bb6d502f2234e1bf565de0b71019711d6c41e52fcb9"
+    },
+    {
+      "path": "scripts/updateCreatureBond.js",
+      "status": "historical-review-required",
+      "sha256": "05b4b02ae0c588a6d6f5b71d9254e7d4de11980090acc7cb8a5ba6dc1130cc0d"
+    },
+    {
+      "path": "scripts/updateCreatureSummonRecallBreed.js",
+      "status": "historical-review-required",
+      "sha256": "97bcf7f6f6d5aeaccfdf7575ad2e5a6c9ab52a8c64a66ff819ed77c1220ab771"
+    },
+    {
+      "path": "scripts/updateCriticalStrikesCourage.js",
+      "status": "historical-review-required",
+      "sha256": "d0ed5ad9f079cece2d5ac56f7669a4917ccd2ee8b5b2335739ae81c98403bc52"
+    },
+    {
+      "path": "scripts/updateCrossbowTraining.js",
+      "status": "historical-review-required",
+      "sha256": "b8aba6855b3237ac104c2d4a40e0fa38c7e3a425f8c32fa7cd4866582aa42db9"
+    },
+    {
+      "path": "scripts/updateDamnedFireField.js",
+      "status": "historical-review-required",
+      "sha256": "f81783914a3fdc0d110af3fe935f6091b02b5439790ce081cce1ee4aff544a0e"
+    },
+    {
+      "path": "scripts/updateDarknessRemoveCorruption.js",
+      "status": "historical-review-required",
+      "sha256": "1d4411b47615854b436f3f6b369da3fdfa4edc89ccab202f033c0e81dd3a1fe1"
+    },
+    {
+      "path": "scripts/updateDarkPulse.js",
+      "status": "historical-review-required",
+      "sha256": "9dcad1b761e49c0e3388cb89f1194a51dd2e021f035b11156061f54fe627bb4a"
+    },
+    {
+      "path": "scripts/updateDashSkill.js",
+      "status": "historical-review-required",
+      "sha256": "9095c5c08dc4a7aa9fa3058e05ffe25335ebc5b7889e684c64e2a0c4b85e6b28"
+    },
+    {
+      "path": "scripts/updateDeadlyDanceBaseScaling.js",
+      "status": "historical-review-required",
+      "sha256": "7ea1ae0f64e9a6fbf9f67fdc66916edc75b5a2475051ce93093264c6e14a2715"
+    },
+    {
+      "path": "scripts/updateDeadlyDanceChain.js",
+      "status": "historical-review-required",
+      "sha256": "bcddebd07846d13713d0ce6b3acfd5839369eeb1ad300a97e3e75c0ada8e00c0"
+    },
+    {
+      "path": "scripts/updateDeadlyDanceCurrentPosition.js",
+      "status": "historical-review-required",
+      "sha256": "c59d7cbf0a0c1b523ecbcc677a3ddb454c767c8b6e45216f66d3ac12f8334bb9"
+    },
+    {
+      "path": "scripts/updateDeadlyDanceRadius.js",
+      "status": "historical-review-required",
+      "sha256": "be671eb58c376f602b0237fa7e2d2b5ae31f5accd95c3490ad53bd598ab41d45"
+    },
+    {
+      "path": "scripts/updateDevilsPactBuff.js",
+      "status": "historical-review-required",
+      "sha256": "0108bf3c7a595f3133769346924662d496aa3e598c45bb6a338fc0b90613f025"
+    },
+    {
+      "path": "scripts/updateDivineHealing.js",
+      "status": "historical-review-required",
+      "sha256": "e4ab350b307b2b4e85dc8c35489df4f0685d3ca8417dc67c99587002148ef369"
+    },
+    {
+      "path": "scripts/updateDivineProtectionDecision.js",
+      "status": "historical-review-required",
+      "sha256": "1b9fa634ef1b147c5ed56dea836a16db9e8d194491f9c811049a4d2d98f93925"
+    },
+    {
+      "path": "scripts/updateDoubleJumpSkill.js",
+      "status": "historical-review-required",
+      "sha256": "151b7131661e203f2781e7e4210104752be576cded644b17ea59c2ae10458a93"
+    },
+    {
+      "path": "scripts/updateDoubleStrikeCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "e1dcbaef6a4060f60ee1eedb7f2235beb56d4d3493c3aa0dd8989aa71cad5ff6"
+    },
+    {
+      "path": "scripts/updateDrainingArrow.js",
+      "status": "historical-review-required",
+      "sha256": "b7f0c76f9d2e86ff327c8a74d735bf127f2ecb7dadbdde6954a4e16afe378788"
+    },
+    {
+      "path": "scripts/updateDruidFirstAttacks.js",
+      "status": "historical-review-required",
+      "sha256": "73f9d94f6eceb626bf89986d3391c7f827712cd8e518a91f52cfc6364619cb5d"
+    },
+    {
+      "path": "scripts/updateDruidRockWater.js",
+      "status": "historical-review-required",
+      "sha256": "63c95e7f8cc39e4b60533d88f5dcbed292d8c0281f5662af03087ced77bd13f0"
+    },
+    {
+      "path": "scripts/updateDualAxeAlternating.js",
+      "status": "historical-review-required",
+      "sha256": "7bc6030b497b3baf5faadb3c941896468081dc3b252d22914485b5d8dc34924d"
+    },
+    {
+      "path": "scripts/updateDualAxeTraining.js",
+      "status": "historical-review-required",
+      "sha256": "e72d0b271e4c55fdf3e0ccdbda37c9b57a880f92e69d4892c385f96fd701c9ca"
+    },
+    {
+      "path": "scripts/updateEarthbreakerSkill.js",
+      "status": "historical-review-required",
+      "sha256": "fbdc67501f28792b92a6a34bac88bb5e68c9b358bef726e0e76aedcd78b1849b"
+    },
+    {
+      "path": "scripts/updateEarthquakeSkill.js",
+      "status": "historical-review-required",
+      "sha256": "74cd05e8021d5a85be832a16823bbb91e30d47f31f467c8c79275ffb9b367572"
+    },
+    {
+      "path": "scripts/updateEarthquakeSlow.js",
+      "status": "historical-review-required",
+      "sha256": "61cd9cd4bfae7cef441425d82400ba2144ea9505c621a13453454e60201449c4"
+    },
+    {
+      "path": "scripts/updateElectricField.js",
+      "status": "historical-review-required",
+      "sha256": "242cc79cd71571ccde29274e698369e88f38baee301499919d2db497b4ba415c"
+    },
+    {
+      "path": "scripts/updateElementalEnergyDecision.js",
+      "status": "historical-review-required",
+      "sha256": "c5e5e3df676b80ee5eaaa648d657cf944ef6540adb5bc7d74966bb5b1da9e0f4"
+    },
+    {
+      "path": "scripts/updateElementalEnergyLevelScaling.js",
+      "status": "historical-review-required",
+      "sha256": "a23fbc3d27df80e80d2b54811241cdbe0373c6264751db07c65afb42e4cad577"
+    },
+    {
+      "path": "scripts/updateElementalEnergyTrigger.js",
+      "status": "historical-review-required",
+      "sha256": "28d8d8578dd39ad99d4ae6d4772b9d6a12e42cb4b4fbbfc94d74936d46f21c49"
+    },
+    {
+      "path": "scripts/updateEnergyAngerRage.js",
+      "status": "historical-review-required",
+      "sha256": "81b24fb552ba7f7fbbd1d6d2c34eedd2d566391a33dc6bfb621d22b8f7e07063"
+    },
+    {
+      "path": "scripts/updateEnergyConverterPassive.js",
+      "status": "historical-review-required",
+      "sha256": "d0884f9fc3beb90d7d96f2c0c4c8ad3a43de185206d7fc5dd465dafc029b7252"
+    },
+    {
+      "path": "scripts/updateEnergyDischargeAttack.js",
+      "status": "historical-review-required",
+      "sha256": "fcf0754af353bf6ee8d72fe29f9c136ce8c9f3030ab4d5423def09b37017e886"
+    },
+    {
+      "path": "scripts/updateEnergyDischargeDecision.js",
+      "status": "historical-review-required",
+      "sha256": "44b931cd898455b4db807d72c2bb707e23692fa8593cd6e3a50b51b57141c1e5"
+    },
+    {
+      "path": "scripts/updateEnergyOutburstProgression.js",
+      "status": "historical-review-required",
+      "sha256": "855eee92f8f19514b1b7bd63dca8276e1fd24527009f8e530dec335fede10fc1"
+    },
+    {
+      "path": "scripts/updateEnergyOutburstTick.js",
+      "status": "historical-review-required",
+      "sha256": "82148872d8fcf826271551bda8177d3b459d7378ed970a55b1ed5e1326803ba6"
+    },
+    {
+      "path": "scripts/updateEnergyStrikeLinearCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "2df55874d1e75cc40bbc778897f73f690ad957adc2d4d62151f8627e4f6b4e99"
+    },
+    {
+      "path": "scripts/updateEnglishModeration.js",
+      "status": "historical-review-required",
+      "sha256": "1f14a8cce59cf830f30983d5d19d91be926d0fed1eb86a63826064cfc7536383"
+    },
+    {
+      "path": "scripts/updateEnlightenmentAstralBody.js",
+      "status": "historical-review-required",
+      "sha256": "5a0ec840f770895b3fb8ffbe529866c8b0c578f4f412712040e3a82c6885bdd1"
+    },
+    {
+      "path": "scripts/updateEternalIce.js",
+      "status": "historical-review-required",
+      "sha256": "1fff7f02e939ebd5c0deaa7ff8d73ecaac10cdc33011efd90ea67a0a4c2018b8"
+    },
+    {
+      "path": "scripts/updateEternalIceWaterSynergy.js",
+      "status": "historical-review-required",
+      "sha256": "b1dcd610651fcf8e2548eb5310d16a2a6f59cd74ed79da25b8f86433e69ba015"
+    },
+    {
+      "path": "scripts/updateEternalKnowledgeAndLightFlash.js",
+      "status": "historical-review-required",
+      "sha256": "af9a4a539bc756f4067add9834ee2e61ac0c8bda6ec6e798c07fde32430671ad"
+    },
+    {
+      "path": "scripts/updateEternalVictorProc.js",
+      "status": "historical-review-required",
+      "sha256": "17131bbe2d379e447083d2ae1420b01b16111cc0a5e69d0b40df83ad57816a6d"
+    },
+    {
+      "path": "scripts/updateEtherRainCappedHealing.js",
+      "status": "historical-review-required",
+      "sha256": "7d56427822aa6287631a75ca3e513d4d05a435edb48a24435381d55cc0f5f49e"
+    },
+    {
+      "path": "scripts/updateEtherRainConfirmedValues.js",
+      "status": "historical-review-required",
+      "sha256": "a53c576172fb7b69df55ae68498f2aa1fe39d306f7f271afb0fb014af265b9be"
+    },
+    {
+      "path": "scripts/updateEtherRainHealing.js",
+      "status": "historical-review-required",
+      "sha256": "75ab7fdbc2ea4593088b765d53c4c000dac08987b225d451a34ed17f9d3bfced"
+    },
+    {
+      "path": "scripts/updateEtherRainHealingRevision.js",
+      "status": "historical-review-required",
+      "sha256": "a629fa0460db4d12d1edb63c1baa4a0d6772138418b9cead3a1720fbf07f6edc"
+    },
+    {
+      "path": "scripts/updateExpansionDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "7456d781b971d54d42305dcaa10ce69820c1e32df024e73e77db22d2e4e7e34e"
+    },
+    {
+      "path": "scripts/updateFireLanceTargetedLightning.js",
+      "status": "historical-review-required",
+      "sha256": "7d22e68dfa8e80f0daeb2147f5a76375816448e9f891c18db100644326daa6f9"
+    },
+    {
+      "path": "scripts/updateFireSpiritArcaneCharge.js",
+      "status": "historical-review-required",
+      "sha256": "17442f6b87c7a9bc2cc44fb28350f3da5268ae9b522c17f3d1f12a84886f55c1"
+    },
+    {
+      "path": "scripts/updateFireStormFleshWeakness.js",
+      "status": "historical-review-required",
+      "sha256": "6f2a1c505a20f63b3e66a0682e7b14f6e8481871a6949eaa767f4b00d6181edd"
+    },
+    {
+      "path": "scripts/updateFirstAidSkill.js",
+      "status": "historical-review-required",
+      "sha256": "d4bd506a88486f1bde29f0205503566088a0d5e2d8327be15720984d99633cdc"
+    },
+    {
+      "path": "scripts/updateFlowCastRestlessnessMana.js",
+      "status": "historical-review-required",
+      "sha256": "528ffb8c8666528d56e028148b499128219beaa9e3bf9206fc4512c8df446518"
+    },
+    {
+      "path": "scripts/updateForceOfNature.js",
+      "status": "historical-review-required",
+      "sha256": "46ea7a7c5b76e321baa17117d1b9164809ee8b3a213387bba41df4e15a766dcd"
+    },
+    {
+      "path": "scripts/updateForgottenSpellPassive.js",
+      "status": "historical-review-required",
+      "sha256": "8bb76389ea182dea5f273c0cebaf1706ad7503966ef8bfcf394c25650699f1b2"
+    },
+    {
+      "path": "scripts/updateForHonorSkill.js",
+      "status": "historical-review-required",
+      "sha256": "7d18a48489a099436a245f583b74a2e27c3cbebbda4f3c674e0129ca586d9269"
+    },
+    {
+      "path": "scripts/updateFrostburnIcePassive.js",
+      "status": "historical-review-required",
+      "sha256": "8ab97d0b7e6a7757568eb9ce3cc6227fd5b94f64d10c3a17af6d6e9a8fe645c5"
+    },
+    {
+      "path": "scripts/updateFrostShowerSlow.js",
+      "status": "historical-review-required",
+      "sha256": "9be3c243ec017c8eacc61c92934ca962900d1a85f51bd337bf503647aa36c8a3"
+    },
+    {
+      "path": "scripts/updateFullDraw.js",
+      "status": "historical-review-required",
+      "sha256": "ff3d0b0ad6a02f46793bf5d84c0f9f5a6c61a06e2b40fef91a663d85587a960f"
+    },
+    {
+      "path": "scripts/updateFullPotentialMaxMana.js",
+      "status": "historical-review-required",
+      "sha256": "08523e1ce732e6cdd053af1d110c11ad0384e5978deb6703044a9e3ef6fdcee2"
+    },
+    {
+      "path": "scripts/updateFullPotentialScaling.js",
+      "status": "historical-review-required",
+      "sha256": "a73abc5c00936348f01b66c1127580e86bfddcb68a8b9390e622ef8eec4624ce"
+    },
+    {
+      "path": "scripts/updateGladiatorAreaCaps.js",
+      "status": "historical-review-required",
+      "sha256": "a00d10ffe62fe58828debef870c71c1566a3b8f3cd1a0652c458819b58f5d0e0"
+    },
+    {
+      "path": "scripts/updateGladiatorBuffCostsCasts.js",
+      "status": "historical-review-required",
+      "sha256": "6b81f8560f7ee0a67b9c360591fc2cd3a6f3e3d6ab51848af31dd3455edc5943"
+    },
+    {
+      "path": "scripts/updateGladiatorInnerStrengthTwenty.js",
+      "status": "historical-review-required",
+      "sha256": "9e2a4f0d69611c486bfe8936cb4748d5a3ce1fc17a19b39237385211aac6a556"
+    },
+    {
+      "path": "scripts/updateGladiatorLuckStrikes.js",
+      "status": "historical-review-required",
+      "sha256": "339b38f3a8e37368103c3cd68f7184322c7461a7c2bcea0d91a870e6b50e0319"
+    },
+    {
+      "path": "scripts/updateGlimmerOfHopeDescription.js",
+      "status": "historical-review-required",
+      "sha256": "635257234e5344eb848b397ac113652ce89fc65826bcb7c61098df4897425659"
+    },
+    {
+      "path": "scripts/updateHawkEye.js",
+      "status": "historical-review-required",
+      "sha256": "a68c8cb4d9d33798c22f1233828ec92f936a8dbf7de4e69c5bad6c114fb8394b"
+    },
+    {
+      "path": "scripts/updateHeavenlySacrifice.js",
+      "status": "historical-review-required",
+      "sha256": "a01a31c6019632eb04bbff9a72f79eef1b5ed62303cf37503eba13c5ef53f1dc"
+    },
+    {
+      "path": "scripts/updateHeavenlySacrificeEmergency.js",
+      "status": "historical-review-required",
+      "sha256": "bcc0486ab1ec4fe9da481bc1aaedabeb0555fb8db1c22ab34dcfe05e5b5f58c1"
+    },
+    {
+      "path": "scripts/updateHerbalistAuraFlowDetox.js",
+      "status": "historical-review-required",
+      "sha256": "e3136c5b84bac31daf8d0ed8834b1e11cad42acda08f4e3c1b34eb6e6d3f3648"
+    },
+    {
+      "path": "scripts/updateHolyCross.js",
+      "status": "historical-review-required",
+      "sha256": "ea1543fa18f610a18d91ed8e22fc3465126cbf28cacf16a6cabb7b869dbf5819"
+    },
+    {
+      "path": "scripts/updateHolyCrossLinearScaling.js",
+      "status": "historical-review-required",
+      "sha256": "81b904bbb2d97b59a758e492d986acb8fc725972f928c985e998ea1bebf4b2bf"
+    },
+    {
+      "path": "scripts/updateHolyDestructionDivineNova.js",
+      "status": "historical-review-required",
+      "sha256": "f00a90c1d1a039b8cceea4172c6de34ab46c44943c63978851fa33381e02e81e"
+    },
+    {
+      "path": "scripts/updateHunterAccuracySelfBuffCasts.js",
+      "status": "historical-review-required",
+      "sha256": "0464c80b2d574e540e4c4710484cd0e6154380456d1fb78398ebdcd75f695286"
+    },
+    {
+      "path": "scripts/updateHunterAttacksAndCompanionOct17.js",
+      "status": "historical-review-required",
+      "sha256": "9bec05d72a0b6c59a8283a8be5db99663a0d0a165a293b2105d6a802cf54a619"
+    },
+    {
+      "path": "scripts/updateHunterFinalCostsCooldowns.js",
+      "status": "historical-review-required",
+      "sha256": "7d364dfad7fd9f953b22c59fd610ab5899a30113d5b99935fd2a038ff102a135"
+    },
+    {
+      "path": "scripts/updateHunterHuntDodge.js",
+      "status": "historical-review-required",
+      "sha256": "8d17fe77b6065ee3ef8c9b883a0d624a3975bb35ebb8356b1c4f22e4c6f884f7"
+    },
+    {
+      "path": "scripts/updateIceThornsMana.js",
+      "status": "historical-review-required",
+      "sha256": "1bb71de6e2748d1359923813f4947fff49da2e681e0109467cd3ea303d9d1003"
+    },
+    {
+      "path": "scripts/updateIceThornsRootDot.js",
+      "status": "historical-review-required",
+      "sha256": "68122f11b6c39018a43fa7e3fb1ea022383b3b8a87e6c9bdf9eb3c1ac09c7f20"
+    },
+    {
+      "path": "scripts/updateImmunityCurseResistance.js",
+      "status": "historical-review-required",
+      "sha256": "1cd7dcae80690221c58b1c3ca192f746d61558602d6d2faec6ecf3144e278656"
+    },
+    {
+      "path": "scripts/updateInexhaustibleHope.js",
+      "status": "historical-review-required",
+      "sha256": "bfae17a8d521ead0113bf06db249068a89242287b53deb82281e66ac9b3658df"
+    },
+    {
+      "path": "scripts/updateInfernalCycloneScaling.js",
+      "status": "historical-review-required",
+      "sha256": "bd30767cbbf36810a0485bf6f9bb66619da6002a69bd14ede8ec1197067eee12"
+    },
+    {
+      "path": "scripts/updateInnerRestlessnessBalance.js",
+      "status": "historical-review-required",
+      "sha256": "aafd3e2742f7b5fe67683bc98aeb442e947bacc71410c41703db4a722000cff0"
+    },
+    {
+      "path": "scripts/updateInnerRestlessnessRandom.js",
+      "status": "historical-review-required",
+      "sha256": "eb0e014b669e2513d548a3cf98f4c7990ad57f3ba0b6e8e5eb3d53a8cb370406"
+    },
+    {
+      "path": "scripts/updateInnerStrengthAlternating.js",
+      "status": "historical-review-required",
+      "sha256": "7d3479c553300188449c98c937ad067fe0fb6d5c7c4b36737a4730f89234d78e"
+    },
+    {
+      "path": "scripts/updateInternalCycloneDecision.js",
+      "status": "historical-review-required",
+      "sha256": "f95cdd743a3eb9246cecc8a7f8ab6123ca87eda898e545c1313cd0989b3396de"
+    },
+    {
+      "path": "scripts/updateIronShieldBlock.js",
+      "status": "historical-review-required",
+      "sha256": "e3786eafa0feb7c143e2405c1444951411a6e3779481899684e5740bd7c10601"
+    },
+    {
+      "path": "scripts/updateIronShieldDecision.js",
+      "status": "historical-review-required",
+      "sha256": "4a4a063bb70d4aea7dabda71d4243b372cd586f3e763949231d522805e714136"
+    },
+    {
+      "path": "scripts/updateIronWillAndPassionDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "1f342ec65d6f94567aebca3d20fb556110f256aa412b84efba4b26261d47f929"
+    },
+    {
+      "path": "scripts/updateIronWillAttributes.js",
+      "status": "historical-review-required",
+      "sha256": "8a78a299ce17e27b7da00f371176eb316afc44eaf86a2b89ed5c1743ac8e9e33"
+    },
+    {
+      "path": "scripts/updateJudgementHeaven.js",
+      "status": "historical-review-required",
+      "sha256": "72465b37faa27de9bee89f8eb86279976091fa3becfe6a310de18208ac8b444c"
+    },
+    {
+      "path": "scripts/updateKnightAwakeningAuraJudgement.js",
+      "status": "historical-review-required",
+      "sha256": "0798bb8774db3a0ebd8f82c62872b3b60a350898ee63d8fa5e1c5fc18223b852"
+    },
+    {
+      "path": "scripts/updateKnightBreakersPhysical.js",
+      "status": "historical-review-required",
+      "sha256": "39adb8891278fdce653e8336131fb38fca421bb456dbcb1e29622fa942c8c5b3"
+    },
+    {
+      "path": "scripts/updateKnightCoverLance.js",
+      "status": "historical-review-required",
+      "sha256": "763e345fcf0c5960e37071ed6d6f6acbeb5ae50d6861e3dfafe3e51cbe3995af"
+    },
+    {
+      "path": "scripts/updateKnightDamageManaRound.js",
+      "status": "historical-review-required",
+      "sha256": "c029dc2711a8587aaaf4010e3c197a68735958c31416d8d9bbf6f982e54528f7"
+    },
+    {
+      "path": "scripts/updateKnightFirstPassivesProtection.js",
+      "status": "historical-review-required",
+      "sha256": "69cd3887ca9e3bead36b2c0e0ab42a6035fc9149369d7bc1e8c7482f1e2c3a6e"
+    },
+    {
+      "path": "scripts/updateKnightLifeCover.js",
+      "status": "historical-review-required",
+      "sha256": "948dbe194a755a131c0487c51942bab46436132aecaee95c771f29c171a96e85"
+    },
+    {
+      "path": "scripts/updateKunaiBurstThreshold.js",
+      "status": "historical-review-required",
+      "sha256": "773ea0d67efc59f74a69a819c84ace4d9c166d8e844761a73b3a36158135bfd0"
+    },
+    {
+      "path": "scripts/updateKunaiConditionalArmor.js",
+      "status": "historical-review-required",
+      "sha256": "3e14715fbf7a39758408550b5c9fe0374abfc8dd8d4b8fc455ab8a5a5c271e1b"
+    },
+    {
+      "path": "scripts/updateKunaiDeathblow.js",
+      "status": "historical-review-required",
+      "sha256": "e57019ee3a7974a91f759e8bd262f60956c8d4c58d05dee49955f0ce3cfff7f5"
+    },
+    {
+      "path": "scripts/updateKunaiDeathblowBoost.js",
+      "status": "historical-review-required",
+      "sha256": "8fa3933375667d8e37d6dbf14cb432b6774027f91c354f74f1008047bf4e3645"
+    },
+    {
+      "path": "scripts/updateKunaiFourLevels.js",
+      "status": "historical-review-required",
+      "sha256": "759345290a3756baffdb63bb27ec1d36a982cd50fc4e1d4b9a5d551113264b52"
+    },
+    {
+      "path": "scripts/updateKunaiMilestones.js",
+      "status": "historical-review-required",
+      "sha256": "6489590586fc3d080d7dec53e65f09e92f89ffeb9842d0b8b30ee6aa6a117a93"
+    },
+    {
+      "path": "scripts/updateLeapStrikeArea.js",
+      "status": "historical-review-required",
+      "sha256": "1c65c07f3d9305b709e47183452ccff3f8305a793323af0d9d696b1e269ecea4"
+    },
+    {
+      "path": "scripts/updateLifeDrainerAttackValues.js",
+      "status": "historical-review-required",
+      "sha256": "89e70113db34aaca76f7b8fa089516b661e6a0d1ed6136d3346947e7a2927719"
+    },
+    {
+      "path": "scripts/updateLifeEssenceDecision.js",
+      "status": "historical-review-required",
+      "sha256": "5ae1b96d2b9d5adbeaf294b41485fa3d9aca26675b8600e67d0bc4aa099ab747"
+    },
+    {
+      "path": "scripts/updateLifeEssenceManaCast.js",
+      "status": "historical-review-required",
+      "sha256": "4441f0064c96e30f3148ff76e694c6ae5c97a7b148bfc827c8288a36ba12ce42"
+    },
+    {
+      "path": "scripts/updateLightCrystalPrison.js",
+      "status": "historical-review-required",
+      "sha256": "11bec839098d817e343204eb3a64b6e96d6cb613690f0e6106632a9e1cc3c635"
+    },
+    {
+      "path": "scripts/updateLightPrisonBonusScaling.js",
+      "status": "historical-review-required",
+      "sha256": "b1c3a9c555500614e91cbe1e9477f9fed84863c6e2764410abfe82907a62415e"
+    },
+    {
+      "path": "scripts/updateLuminetAreasAndPrison.js",
+      "status": "historical-review-required",
+      "sha256": "b2b7a441566f6e34940bedbc21d3c9a559e7b934291032a089cc73374810bbd6"
+    },
+    {
+      "path": "scripts/updateLunarResurrection.js",
+      "status": "historical-review-required",
+      "sha256": "267fa1f8cd3a88fc92390213a26c770b9bc40497ba90631a9f7ce14c4fadd111"
+    },
+    {
+      "path": "scripts/updateMagicBan.js",
+      "status": "historical-review-required",
+      "sha256": "954161bc64fad356cb1b2b7f35546b866e3694cfc86ac50a6b7ebee0faac5d3f"
+    },
+    {
+      "path": "scripts/updateManaConversion.js",
+      "status": "historical-review-required",
+      "sha256": "e43dc059620278acf1c73585cc760458739bec569a8b702cfaeb75033a8b290d"
+    },
+    {
+      "path": "scripts/updateManaExplosion.js",
+      "status": "historical-review-required",
+      "sha256": "760b6b506dbc234801a228e3655e88e565a01be2de1c9557f2858e97654713cc"
+    },
+    {
+      "path": "scripts/updateManaExplosionResourceScaling.js",
+      "status": "historical-review-required",
+      "sha256": "d77a7859c9b7c450a1321f79ef11dadddafe1157228ae794fa8be5ffaa8cbef6"
+    },
+    {
+      "path": "scripts/updateMassHealing.js",
+      "status": "historical-review-required",
+      "sha256": "a1e9be2801242a83a35f8e9c8390aaeab3af3a422d3a8b80d2e047078810daeb"
+    },
+    {
+      "path": "scripts/updateMasterElements.js",
+      "status": "historical-review-required",
+      "sha256": "47eed5e420abd045e4997882d30e7ab32456f6207ce1739c1fe7386582a3fc1e"
+    },
+    {
+      "path": "scripts/updateMasterElementsComplete.js",
+      "status": "historical-review-required",
+      "sha256": "3bbd1bbb1be1b8d75d06061d02655824709a0519e8674bb244c539537f46ed7e"
+    },
+    {
+      "path": "scripts/updateMasterOfElementsAttributes.js",
+      "status": "historical-review-required",
+      "sha256": "311111924f92b75578dc1ce640703a37ef9dec6aa6192ddb8cada56233a5dcf8"
+    },
+    {
+      "path": "scripts/updateMentalExpansion.js",
+      "status": "historical-review-required",
+      "sha256": "7c1b74854869f8ee9f0ea94ca9996d8d7542132b01e6b6db213a65e832e2d77e"
+    },
+    {
+      "path": "scripts/updateMeteorShowerBaseValues.js",
+      "status": "historical-review-required",
+      "sha256": "11e48a17a409872a5765d15bbc55bd8dc6932707b48cbbb1bddbae6cc94b624e"
+    },
+    {
+      "path": "scripts/updateMightyDoubleStrike.js",
+      "status": "historical-review-required",
+      "sha256": "c6edc6872af86e6b3c185e99968d4d9cbdc86554bf413c9ffcaa43fc80fadd85"
+    },
+    {
+      "path": "scripts/updateMindbreakerDecision.js",
+      "status": "historical-review-required",
+      "sha256": "c07c4c83cd7750f29ed8a27a2be69fce06201854e8bdbdc62ced6dae6a878808"
+    },
+    {
+      "path": "scripts/updateMindFortificationSwordsLight.js",
+      "status": "historical-review-required",
+      "sha256": "b5c8c6f3b4a904a7119c2ca0e1517d8748ffd2115aaed07b494447e0f66bcd8e"
+    },
+    {
+      "path": "scripts/updateMinotaurMaceDescription.js",
+      "status": "historical-review-required",
+      "sha256": "ca5f53a038d9422cdd1adb9392e43c434a35b2a752802e6721544cfcf76b6fdb"
+    },
+    {
+      "path": "scripts/updateMorrakMasterRangedUpgrade.js",
+      "status": "historical-review-required",
+      "sha256": "4d6fc0ffeacb2e8f87b15e77d476c2b1b3cb255154c41431a036ed09a7bb4e3c"
+    },
+    {
+      "path": "scripts/updateMorrakSummon.js",
+      "status": "historical-review-required",
+      "sha256": "1d4d58c154671c47bdd97c1daff04a56d447492e60310ce2cac03cc2be6ce8a4"
+    },
+    {
+      "path": "scripts/updateMovabilityCostCast.js",
+      "status": "historical-review-required",
+      "sha256": "a42a288ce30e538f96e890f7701506952782dd3354b79acfe48cf249d558e2b2"
+    },
+    {
+      "path": "scripts/updateMovabilityDecision.js",
+      "status": "historical-review-required",
+      "sha256": "79afc408199200b9d5ca93981697f366483395c139742118de3c5ad2dd7d6b5c"
+    },
+    {
+      "path": "scripts/updateNaturalProtection.js",
+      "status": "historical-review-required",
+      "sha256": "95c5702396a3be48120d92c0b679cabc000c0f88f491ec4850e8201b04e43fb0"
+    },
+    {
+      "path": "scripts/updateParalysisChanceRanks.js",
+      "status": "historical-review-required",
+      "sha256": "804b71d15e1d7c6dfeb0877bfb9f793015d13c4629c064057e15ec44695f0a40"
+    },
+    {
+      "path": "scripts/updateParalysisElectricTrigger.js",
+      "status": "historical-review-required",
+      "sha256": "28a0f1aeed7d6a3321357358d3ec77da169158cb75bd7df3a450044135a92e15"
+    },
+    {
+      "path": "scripts/updatePassionAwakeningCosts.js",
+      "status": "historical-review-required",
+      "sha256": "5fdf5becc6613866424b3b117ad13d67c410175d639c2d8a7a9efd6bd98ca313"
+    },
+    {
+      "path": "scripts/updatePassiveExpansions.js",
+      "status": "historical-review-required",
+      "sha256": "ce0915eca3a395354c5d16f3486a685eaede48a1388bd8426bd1bba1451d1da5"
+    },
+    {
+      "path": "scripts/updatePoisonArrowProc.js",
+      "status": "historical-review-required",
+      "sha256": "aa918a7868badb68e8b5bd0ea45e40c824295c0e3e3ca68da0454494abdd9bd9"
+    },
+    {
+      "path": "scripts/updatePowerOfBodyDecision.js",
+      "status": "historical-review-required",
+      "sha256": "aca7eb5b9f7b8dbb1990477d005866f0aa50097648037fb44183dda052c88387"
+    },
+    {
+      "path": "scripts/updatePrecisionShot.js",
+      "status": "historical-review-required",
+      "sha256": "9739a42673b36e4081b1bb3df5e30a65d664f6b6e649a8d19879cabe607a4475"
+    },
+    {
+      "path": "scripts/updatePrecisionShotSpeedDebuff.js",
+      "status": "historical-review-required",
+      "sha256": "3f2fd95e5bd865bae87f2b9c36d49eebb521063a2a9095f956c5c89e8e4a1876"
+    },
+    {
+      "path": "scripts/updateProvokeCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "a0f05ffb8115a52a2fc4fc0cd77b77fbbcca601ac20844d49ff29eba101959e3"
+    },
+    {
+      "path": "scripts/updateProvokeInstantToggle.js",
+      "status": "historical-review-required",
+      "sha256": "6a4110385ff6e29f75b319fcaf03481baeacf31117ee1b263ab9295c34f14494"
+    },
+    {
+      "path": "scripts/updateProvokeToggle.js",
+      "status": "historical-review-required",
+      "sha256": "d336b7861563c91f132a5fa3692695a340896bd8f54d79b6a0d9a4bc1aa279c2"
+    },
+    {
+      "path": "scripts/updateQuickFeetDarkVeil.js",
+      "status": "historical-review-required",
+      "sha256": "4dff56159428b620272f82648bf00351fd36a30f3c2dcff4d108768bcbb70e82"
+    },
+    {
+      "path": "scripts/updateRaceCoreRegeneration.js",
+      "status": "historical-review-required",
+      "sha256": "0ea82afa8b9a7d059e2728ac10ae12e831aa5a4b5e179446dafc0f30cbc1db9b"
+    },
+    {
+      "path": "scripts/updateRadiantAuraCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "3a08070584b42746002ff0ea240a17f73083933fa52fcd1c5f7c55f62df3615b"
+    },
+    {
+      "path": "scripts/updateRadiantAuraField.js",
+      "status": "historical-review-required",
+      "sha256": "e029369f4a198ad5726251ba09e87a550e56c0d2d75f4244b1599d9d0a7ae694"
+    },
+    {
+      "path": "scripts/updateRageExplosionBlade.js",
+      "status": "historical-review-required",
+      "sha256": "88f7bed51821a568740d93f56497458a7fa0c16f42941a498fe872bd8d9c4e95"
+    },
+    {
+      "path": "scripts/updateRageOutburst.js",
+      "status": "historical-review-required",
+      "sha256": "619383cae49d7cb440dedd22aefa6e92f2b4d8fa65888a663bef4dc24a623a85"
+    },
+    {
+      "path": "scripts/updateRageOutburstStrength.js",
+      "status": "historical-review-required",
+      "sha256": "8c8b50a91afe21a8d0d9f8d74939dca4f05795beeeb2541e30419b148fdadb8d"
+    },
+    {
+      "path": "scripts/updateRagingStorm.js",
+      "status": "historical-review-required",
+      "sha256": "e771787dd9feb9b59fc352325f7313b10b86baa4f51457328c0085b00048d76c"
+    },
+    {
+      "path": "scripts/updateRagingStormCooldown162.js",
+      "status": "historical-review-required",
+      "sha256": "1c788996e5a664ddaffbec6cbe6ffa4e7741b660e469bbbd8b32cb30e4f69ff0"
+    },
+    {
+      "path": "scripts/updateRagingStormDurationFour.js",
+      "status": "historical-review-required",
+      "sha256": "f29600895c0096e5bfcf529eab5fd488f9ce3d8d5749f6c12f4b3a287d6fa559"
+    },
+    {
+      "path": "scripts/updateRangerBuff.js",
+      "status": "historical-review-required",
+      "sha256": "d8b7978e6299069079048004bc64b59b63a0924538cb75e8be67cc5a0eef7e09"
+    },
+    {
+      "path": "scripts/updateRayOfHopeAlternating.js",
+      "status": "historical-review-required",
+      "sha256": "a627d5b36d04b7d29803a118d05a92363f704bf40da6dc99885311730e50911f"
+    },
+    {
+      "path": "scripts/updateRechargeRankValues.js",
+      "status": "historical-review-required",
+      "sha256": "51581c1bda0fcb5fa2283380fda108ab68a17b71353be3310a26413cbb390492"
+    },
+    {
+      "path": "scripts/updateRecoveryCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "b73ef596adff19d655177e0781227ca1cd15ca6b5e1ab88d33b131c5cd4f8179"
+    },
+    {
+      "path": "scripts/updateRecoveryCumulativeScaling.js",
+      "status": "historical-review-required",
+      "sha256": "c2f89ccd2b2cd9f3f69954faffd987bbb1cfa52ee08f28a08cb8cc2b81fa2293"
+    },
+    {
+      "path": "scripts/updateRecoveryPeriodicHealing.js",
+      "status": "historical-review-required",
+      "sha256": "ea7d4073f2206b169620767b83c0985815d4919d90e928e4a71d0aff0857db58"
+    },
+    {
+      "path": "scripts/updateRedeemingField.js",
+      "status": "historical-review-required",
+      "sha256": "90ae8acf4bfa3749fd9db4f1cec5c212fe31a50356c544e9415f75f04e03d6f9"
+    },
+    {
+      "path": "scripts/updateRedeemingFieldThreatRadius.js",
+      "status": "historical-review-required",
+      "sha256": "4cf7e3f0de0444e65ff729df3fc838cfe265ce8d1275d317aa652c750f023d17"
+    },
+    {
+      "path": "scripts/updateRegenerationShockwave.js",
+      "status": "historical-review-required",
+      "sha256": "8d34f4f7ae32af5789f28b28243b1ea02fba9a37d08dc68e58cd5895b234dc7e"
+    },
+    {
+      "path": "scripts/updateRitualistFirstFireSkills.js",
+      "status": "historical-review-required",
+      "sha256": "ea44115389a39da556ef33a5b4e8fe9aef70dc5ea96e5c76aac28cb66b3031dc"
+    },
+    {
+      "path": "scripts/updateRogueCunning.js",
+      "status": "historical-review-required",
+      "sha256": "16323162956da78e2b9878866bd4e681ffdb8b4042e84d56e2281fedeeee37f8"
+    },
+    {
+      "path": "scripts/updateRogueFinalCostCast.js",
+      "status": "historical-review-required",
+      "sha256": "e90b04d8b48cfbd87a4bdd73fa530a04dd2bfaa539b7eaf3981e1e4f60cb5fef"
+    },
+    {
+      "path": "scripts/updateRogueFirstAttacksTraining.js",
+      "status": "historical-review-required",
+      "sha256": "526180c67be160415fcced41ea74a6ee91a48ec388999d4bc9d1646f4fc60c7e"
+    },
+    {
+      "path": "scripts/updateRogueTornadoMobilityKunai.js",
+      "status": "historical-review-required",
+      "sha256": "ed35537bd6cf29d3133b7baa8c0fda5864ec2077251d145e02de71cbb7232cb7"
+    },
+    {
+      "path": "scripts/updateSacrificeHealthPolicy.js",
+      "status": "historical-review-required",
+      "sha256": "74213f5ecfac637260cc76aa96a1b0982c9e874b7aad54b658a6c2a378138694"
+    },
+    {
+      "path": "scripts/updateSacrificePerAttack.js",
+      "status": "historical-review-required",
+      "sha256": "fb07efa4c2fcb8142ad2714c2b4c9401e62cd2cb8b62794d13a6fc3649933f05"
+    },
+    {
+      "path": "scripts/updateSacrificeTotalDamageBonus.js",
+      "status": "historical-review-required",
+      "sha256": "12e5b75aad74504543001b8981f85cc25bdd1e61585199976fa9dc2cf157723e"
+    },
+    {
+      "path": "scripts/updateSanctifiedBarrierDecision.js",
+      "status": "historical-review-required",
+      "sha256": "e851fc81390f43fe250ada5cbb557ddb9a22aea61c3e14f3aad641934bb632c3"
+    },
+    {
+      "path": "scripts/updateSensesAgilityStartThree.js",
+      "status": "historical-review-required",
+      "sha256": "dc34f0daddd7bce8515f15db089bed1ebaaec7e107aaac8b164f30b7596cb5d2"
+    },
+    {
+      "path": "scripts/updateShadowDaggerTrap.js",
+      "status": "historical-review-required",
+      "sha256": "c90e930a840aab3687f122dc23710ff870f1b6f6b06ede0b719211cd2969118c"
+    },
+    {
+      "path": "scripts/updateShadowHuntressDescription.js",
+      "status": "historical-review-required",
+      "sha256": "6847af5d713b18230fa18e39389ae5563e241b7c99636aea822986f561598598"
+    },
+    {
+      "path": "scripts/updateShadowStrike.js",
+      "status": "historical-review-required",
+      "sha256": "b1972a66fcc9a40e7bcdfda7699e80a5b6dd6765683a6758bf05520e7623ed29"
+    },
+    {
+      "path": "scripts/updateShadowTrapDamage.js",
+      "status": "historical-review-required",
+      "sha256": "68ae9707a006dd2b5a0707a5b31f83f9cb92abadf533e3bc4138d35305b557e0"
+    },
+    {
+      "path": "scripts/updateShamanFireMindScaling.js",
+      "status": "historical-review-required",
+      "sha256": "cbe93a94ddc8099229b06a839da8a6ba48ae25d13ee0a755efc74b161cdafde9"
+    },
+    {
+      "path": "scripts/updateShamanSkybreakerBuffs.js",
+      "status": "historical-review-required",
+      "sha256": "6db842c5beb247d21773117db87cbcf90c3000ea759a987d4b53259ed17cae3b"
+    },
+    {
+      "path": "scripts/updateSharedDefensiveTraining.js",
+      "status": "historical-review-required",
+      "sha256": "ed0c471620d267e1adac2bf5560888571c25327d320c6047b1f6fe395647652d"
+    },
+    {
+      "path": "scripts/updateSharpInstinct.js",
+      "status": "historical-review-required",
+      "sha256": "bc36936f50dbbb0d3e152766ce90a834d96ba0416ead8394aa1c1032f462e16f"
+    },
+    {
+      "path": "scripts/updateShieldStrikeStorm.js",
+      "status": "historical-review-required",
+      "sha256": "87c37b57b09b7ef4a337fcc3e1cd27314e15866ae6d802e8dec09e7d93c57a9b"
+    },
+    {
+      "path": "scripts/updateShockEmpoweredArrow.js",
+      "status": "historical-review-required",
+      "sha256": "514d3a23c865b4cd9af333b1aa9c0cb2eced80e0526662786066babaeff776fe"
+    },
+    {
+      "path": "scripts/updateSixthSenseHawkMana.js",
+      "status": "historical-review-required",
+      "sha256": "0ad21d95c70e98d1a5d84f2eb735e8a0dab529b89c71c0da1b474b584f8e18ec"
+    },
+    {
+      "path": "scripts/updateSkimmingDecision.js",
+      "status": "historical-review-required",
+      "sha256": "df46f2f4ea8480282a82be36be1927965e1330355637c7aee589557cb1cf8e5b"
+    },
+    {
+      "path": "scripts/updateSkullsplitterAndStrikeTiming.js",
+      "status": "historical-review-required",
+      "sha256": "90aba697811804aaf8254f5f58ed9ec5a39a62757ac65cd78a1ae22f32283977"
+    },
+    {
+      "path": "scripts/updateSkybreakerSecondHit.js",
+      "status": "historical-review-required",
+      "sha256": "7c55ce870b3dffd8c1e0114093489e4e5a8d599f290138646637840cbafe213b"
+    },
+    {
+      "path": "scripts/updateSmallHealingCastTime.js",
+      "status": "historical-review-required",
+      "sha256": "cb45a3423a811a141f545bdc2ad1042913f8b7937b29f3afe47d8cbd4e840f83"
+    },
+    {
+      "path": "scripts/updateSmallHealingCumulativeScaling.js",
+      "status": "historical-review-required",
+      "sha256": "5d30060d62c2aea4037656fe271e93ac51cbbf0c30a9f940eff9951c75b8ca24"
+    },
+    {
+      "path": "scripts/updateSmallHealingMana.js",
+      "status": "historical-review-required",
+      "sha256": "c88819a5f7749107aa7b22d37c168019136d5c3cb3ccf14531f506c084e6f2a9"
+    },
+    {
+      "path": "scripts/updateSmallHealingStartTwenty.js",
+      "status": "historical-review-required",
+      "sha256": "2575300619587c21c15cc8f5155aff0cb7ea76bc351b173ffea71ea0ec5c7014"
+    },
+    {
+      "path": "scripts/updateSmashStrikeSkill.js",
+      "status": "historical-review-required",
+      "sha256": "c0aa20b6f00879516cfbb65d05eeb3dbaf665afa695affd4497d0583ad1bacf8"
+    },
+    {
+      "path": "scripts/updateSneakyArrowBalance.js",
+      "status": "historical-review-required",
+      "sha256": "8ea3487468858c6eee6bdd5f3113b28e74b38a3b9043ccc80cf68d3809dd0516"
+    },
+    {
+      "path": "scripts/updateSneakyTrapDecision.js",
+      "status": "historical-review-required",
+      "sha256": "efdc68eaf009ad0233cc03d203f3d8ae6827391d88a8a090a556258bf8e2047a"
+    },
+    {
+      "path": "scripts/updateSneakyTrapShot.js",
+      "status": "historical-review-required",
+      "sha256": "a3077f03dcf1eb2204f3c26bc4054026e90e211cf15bf4809c187f307071763e"
+    },
+    {
+      "path": "scripts/updateSoulAndRechargeDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "1b1a8ab76cf6d0b47ced41d257af4576007e5788ab90561fe8336777b20c8e72"
+    },
+    {
+      "path": "scripts/updateSoulPlagueAreaAttack.js",
+      "status": "historical-review-required",
+      "sha256": "080ec99aa56a6d6c4ba3c087e69a22a22a87ad2b3b84d2c35890164b9576ecd8"
+    },
+    {
+      "path": "scripts/updateSoulSeparationFinisher.js",
+      "status": "historical-review-required",
+      "sha256": "9ba30f82ecc237f5db30cd03b0e503ed6cf7e7efb408bcda4cef39520a6cac23"
+    },
+    {
+      "path": "scripts/updateSoulShackleTorment.js",
+      "status": "historical-review-required",
+      "sha256": "68bbd01f828451069bdfeda1e8ed08a819a490be4834ffca83491a449b0c7aaf"
+    },
+    {
+      "path": "scripts/updateSoulshotCollectorConfirmed.js",
+      "status": "historical-review-required",
+      "sha256": "1f49500c4243d12597d0bd4a4ca776e980bef4602707e8c14485e1f237d9ce38"
+    },
+    {
+      "path": "scripts/updateSoulshotCooldownCollectorFree.js",
+      "status": "historical-review-required",
+      "sha256": "a17fd865c25ccbbdbe2deb5f5a22ff86703ef243edb5c9147e0cf4e9e40bfcd2"
+    },
+    {
+      "path": "scripts/updateSpecialSkillRules.js",
+      "status": "historical-review-required",
+      "sha256": "e7398e7961fb1e9f01a1ccabe576362ad9ae7cf97cb524796db7b52c8b9c7bd8"
+    },
+    {
+      "path": "scripts/updateSpectralChainBonuses4915.js",
+      "status": "historical-review-required",
+      "sha256": "21a3a877a5031550111e945ee6e55791ee54700b0d7bf8bc327bb7250cbc0f03"
+    },
+    {
+      "path": "scripts/updateSpectralChainConsumption.js",
+      "status": "historical-review-required",
+      "sha256": "657272edf83ca44ab11f432de0e4dafc864726e4bb6dbfe8236d1d1a8b61353a"
+    },
+    {
+      "path": "scripts/updateSpectralChainDamageCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "c2281b54c2af93001aae047fc2f92dc7e59ecdc1a34ee00de2225557be9c77c4"
+    },
+    {
+      "path": "scripts/updateSpectralChainThresholds.js",
+      "status": "historical-review-required",
+      "sha256": "18f669e4b496a1b033c8664dc8b9fade1427a459b2a38c9f7ad0758fc804a962"
+    },
+    {
+      "path": "scripts/updateSpiritCompanion.js",
+      "status": "historical-review-required",
+      "sha256": "0445e7b3f550bb19e9427d43d9dfffe766ef5d53be8278ba25d4562964c3e320"
+    },
+    {
+      "path": "scripts/updateSpiritCompanion30AndPetBuff.js",
+      "status": "historical-review-required",
+      "sha256": "5aff85ed094786d380583c8799e3825744fac792c3fa9242a9a1cfa254b315cd"
+    },
+    {
+      "path": "scripts/updateSpiritCompanionScaling.js",
+      "status": "historical-review-required",
+      "sha256": "cc27b81098ca53d5495a66528599158818ebbe8d8a4cf980b961f0716c400dde"
+    },
+    {
+      "path": "scripts/updateSpiritExpansionAndTremor.js",
+      "status": "historical-review-required",
+      "sha256": "b44846ce2746d3db7a3c2f37709e01fa5cd08f0f417db333f48632b418f4be68"
+    },
+    {
+      "path": "scripts/updateSteadfastSkill.js",
+      "status": "historical-review-required",
+      "sha256": "757e147b57cefa238e3e57aaf3da5b85b8f67018ee7582440f8ec49a12aa3dfa"
+    },
+    {
+      "path": "scripts/updateSteelArmor.js",
+      "status": "historical-review-required",
+      "sha256": "c23d72111e19c54d055a8abaed06798bbb1cce5a004f4d987732e63d39be3024"
+    },
+    {
+      "path": "scripts/updateSummonerArrowsReload.js",
+      "status": "historical-review-required",
+      "sha256": "07dee88e0a5ddde9452d972e04bfb04bc4ef45b5b59d6ec68e21b31c797d7dec"
+    },
+    {
+      "path": "scripts/updateSummonerDoubleShot.js",
+      "status": "historical-review-required",
+      "sha256": "7c5c2f4e3049e5903481c0f68023e0a2cf290383eb88427168a315336e4256f9"
+    },
+    {
+      "path": "scripts/updateSummonerHonorReflexes.js",
+      "status": "historical-review-required",
+      "sha256": "a5bb33d56c957186420d60f0373214ec2f4de3686ff85ac96d4ea903dd029999"
+    },
+    {
+      "path": "scripts/updateSummonerTrainingReflexesMercy.js",
+      "status": "historical-review-required",
+      "sha256": "ca0c019eb2bf40ed1be7aa672e850bd86147fe61ee64b11545017f54bee8deb9"
+    },
+    {
+      "path": "scripts/updateSupersonicBlade.js",
+      "status": "historical-review-required",
+      "sha256": "cfa19301db75c9d64b67031016d0f7b04322f93d36731160bcd1a05608e638ef"
+    },
+    {
+      "path": "scripts/updateSupersonicBladeIncrements.js",
+      "status": "historical-review-required",
+      "sha256": "b55c3576fe1bebfc4c06e540de450424d487efd7e4aa9c3e33601fdc56d894b2"
+    },
+    {
+      "path": "scripts/updateSupportBuffDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "ac5a46de041cba36f4eb90812d2b07b27992564eac9d9ad819d999599c584963"
+    },
+    {
+      "path": "scripts/updateSurvivalWill.js",
+      "status": "historical-review-required",
+      "sha256": "a1664bfddc52b4b23025e5d783660706f1e51040759180a5e852944093d157e2"
+    },
+    {
+      "path": "scripts/updateSweeperSkill.js",
+      "status": "historical-review-required",
+      "sha256": "09684be945bb28c2b8417a1078e96397d994255b1dc3ea0cef5323dc2b53ab57"
+    },
+    {
+      "path": "scripts/updateSylphFavorTenLevels.js",
+      "status": "historical-review-required",
+      "sha256": "63694039d316c3a2eea7a682991cf74ba5e06a0c0167ec4ec696e1e7ccb35707"
+    },
+    {
+      "path": "scripts/updateTamingSkill.js",
+      "status": "historical-review-required",
+      "sha256": "526a1ff43e9722dddf158e35e30eba79a6da51a1989e0b3d8718f98a513181c8"
+    },
+    {
+      "path": "scripts/updateTraitorHeart.js",
+      "status": "historical-review-required",
+      "sha256": "63e4c237e458f9ab06d7756e678d43842a0028fb87dd02d5c9ce25684e298307"
+    },
+    {
+      "path": "scripts/updateTraitorHeartCast.js",
+      "status": "historical-review-required",
+      "sha256": "39ea43f5a2529138147a0e14afdd9f78788ea19d15202b9c473c6095f3dd4431"
+    },
+    {
+      "path": "scripts/updateTremorSkill.js",
+      "status": "historical-review-required",
+      "sha256": "686b4863ef790f570900c29a2e65abd8b9df2e6bd5c33ad78a5511b4d4c8a00c"
+    },
+    {
+      "path": "scripts/updateTremorSlow.js",
+      "status": "historical-review-required",
+      "sha256": "827ba729f16ef1da7edf7e9927ac540723bea1bc2f1d106803d3c42a16faacde"
+    },
+    {
+      "path": "scripts/updateTwoHandAxeTraining.js",
+      "status": "historical-review-required",
+      "sha256": "002823247122fda178f58db8c5f7a7efdec2a14b03430c6cdc4ff9fdcb4e2376"
+    },
+    {
+      "path": "scripts/updateTwoHandedMaceTraining.js",
+      "status": "historical-review-required",
+      "sha256": "dae0e9697a28e321a2e23116afeb87d914403827605d8aeda817b0a5fb065fb4"
+    },
+    {
+      "path": "scripts/updateUmbraSurviveDexterity.js",
+      "status": "historical-review-required",
+      "sha256": "7b104195d192501e4d22d2a31cd379c2a821bb2f55c32ffb8809f7fd12b740f6"
+    },
+    {
+      "path": "scripts/updateUnbrokenDecision.js",
+      "status": "historical-review-required",
+      "sha256": "12712570d9d28e6bc9d4a327c5abd206a7f8b7c537947603e1200af60a0fa40b"
+    },
+    {
+      "path": "scripts/updateUnderworldScreamKnockback.js",
+      "status": "historical-review-required",
+      "sha256": "86fd34052d46fa96c67a8ce977c6162ffc313211b70cb3c10fac805d2f74e124"
+    },
+    {
+      "path": "scripts/updateUnderworldScreamPhases.js",
+      "status": "historical-review-required",
+      "sha256": "29fd443e65d452bc35af347596519007b96f16bb59294b49c0ee8dee03de3b01"
+    },
+    {
+      "path": "scripts/updateUnderworldScreamProtection.js",
+      "status": "historical-review-required",
+      "sha256": "3bfe1ae8949d863e6c306b5386c7dd3e87579c59d97711d83bd776e4e4e192f6"
+    },
+    {
+      "path": "scripts/updateUntilDeathHealthPolicy.js",
+      "status": "historical-review-required",
+      "sha256": "47a91a64de4cb2dee77ccbf2f1d4864b23753ebb304fe3507775eb192528c53b"
+    },
+    {
+      "path": "scripts/updateVacuumImpulsePull.js",
+      "status": "historical-review-required",
+      "sha256": "eade8cebbbac65055afebbc0f605a023bc040e0ac011d1d4cef089cb230b063c"
+    },
+    {
+      "path": "scripts/updateVolleyRepeatedTargets.js",
+      "status": "historical-review-required",
+      "sha256": "240568dcd37760715a4e80cf2e8b54ce4589d53da2e5a0100882a7aedda92186"
+    },
+    {
+      "path": "scripts/updateVolleyTargetArea.js",
+      "status": "historical-review-required",
+      "sha256": "8a4c614f87e937dfd5226816ae07f17cbed6f5b3af2771de28d844e38ca933f5"
+    },
+    {
+      "path": "scripts/updateVolleyWaves.js",
+      "status": "historical-review-required",
+      "sha256": "fa40390c90f861c6cf1fefa5f6df2e9cf86e5fc218d27d7a231125f2c9adb955"
+    },
+    {
+      "path": "scripts/updateWarriorAndWaterDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "fd5738d1f2565c4b5f0d5f81b70ed3a66a4c5cf35862ee8fe299e153813ab6bf"
+    },
+    {
+      "path": "scripts/updateWarriorChargeCast.js",
+      "status": "historical-review-required",
+      "sha256": "5d8e5af6e893464f07fcb451de1dc43ace52d5662e6e9da54e6e115b8569773a"
+    },
+    {
+      "path": "scripts/updateWarriorChargeSpeed.js",
+      "status": "historical-review-required",
+      "sha256": "f488f68e9d3f2bbf2e6a26b8a5852339307c223c1e631eae1c03da7a568528c2"
+    },
+    {
+      "path": "scripts/updateWarriorChargeSpeedEndpoint.js",
+      "status": "historical-review-required",
+      "sha256": "ea4f3807722ec9f65d83d18d932701544518d4c7716498e514346d62566f6f95"
+    },
+    {
+      "path": "scripts/updateWarriorPride.js",
+      "status": "historical-review-required",
+      "sha256": "90c6f7148076a10b80fd6e087cbf3907686f856383ad72869b0482021545f0fd"
+    },
+    {
+      "path": "scripts/updateWarriorSelfBuffs.js",
+      "status": "historical-review-required",
+      "sha256": "c5ccf97e6a9876eca31bd470883236849e4171f0ca941242d8b22aa3cd86f1cc"
+    },
+    {
+      "path": "scripts/updateWaterChainsCast.js",
+      "status": "historical-review-required",
+      "sha256": "4c90b69ed0b48b34a92d2a20e92c4677b18b0e644c34c1ff8834bfe28da5f2a9"
+    },
+    {
+      "path": "scripts/updateWaterChainsDecision.js",
+      "status": "historical-review-required",
+      "sha256": "384d9c50217999bbc4c5c05df7f505a2e97a06f3e675cc1dcba8e7b46b897d6b"
+    },
+    {
+      "path": "scripts/updateWaterChainsMana.js",
+      "status": "historical-review-required",
+      "sha256": "e9781c8736bd97eef74c812bffa5258e4f50ec7141c57c0f4431c1394a0d99c5"
+    },
+    {
+      "path": "scripts/updateWaterChainsScaling.js",
+      "status": "historical-review-required",
+      "sha256": "5bd22bca7d732925edb641f931fd02a9ab6986035d043e49cdc522a792b5053c"
+    },
+    {
+      "path": "scripts/updateWaterSphereCostsCooldown.js",
+      "status": "historical-review-required",
+      "sha256": "9d0dbc3ff703a224a830950de84135c2e4d8c73c41606808fba1b54e6941e73a"
+    },
+    {
+      "path": "scripts/updateWaterSphereDamage.js",
+      "status": "historical-review-required",
+      "sha256": "4219ebedcc4186df010c6a00d4dac918d86f7bfdc6833bfa95616305ef71beb2"
+    },
+    {
+      "path": "scripts/updateWaterSphereWindShackles.js",
+      "status": "historical-review-required",
+      "sha256": "6100d2578dd5f58aa00eb3456b83330fff9b8a745d83e4d145662eddefd9e219"
+    },
+    {
+      "path": "scripts/updateWeaponTrainingAndReadBlessings.js",
+      "status": "historical-review-required",
+      "sha256": "94793ba838869afa75d945782078752e07f1ada443a525e35242127375d70c22"
+    },
+    {
+      "path": "scripts/updateWeaponTrainingDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "f61842dd5b6048d65cbdd90dc309259f1b32e849839df8182fdc402ac2925c13"
+    },
+    {
+      "path": "scripts/updateWhirlwindWarriorCharge.js",
+      "status": "historical-review-required",
+      "sha256": "c10301e97363d39683e140958bd243dc66e83488e4f5680e1b186b7d87c26fea"
+    },
+    {
+      "path": "scripts/updateWildAndCompanionPower.js",
+      "status": "historical-review-required",
+      "sha256": "590c808061f4f96a19db04b9a81902c88fcef06ff12f447c9a0a050c82a3eaee"
+    },
+    {
+      "path": "scripts/updateWildAndPetPowerDecisions.js",
+      "status": "historical-review-required",
+      "sha256": "dac896971a620b36586775d7e02ff891d7ce9b1d883ccbaf3f1a40393a354a09"
+    },
+    {
+      "path": "scripts/updateWindSlasher.js",
+      "status": "historical-review-required",
+      "sha256": "53afccfd815262e5886c5caf9bea82b0da2e4141de3a6e94d93963c91e2be8f6"
+    },
+    {
+      "path": "scripts/updateWrathStorm.js",
+      "status": "historical-review-required",
+      "sha256": "628efd549c61a379056b87b4046cbc15c6543822deb6136cefc7b5d216084f52"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "method": "Exact frame crop, centred black padding, no resampling",
+  "sourceSha256": "722BF72BE9166954FDC71BD5C699F67F0A4F83ECFD8E9CC5D90AD4E1B0F7D83F",
+  "icons": [
+    {
+      "x": 12,
+      "number": 16,
+      "width": 488,
+      "position": 1,
+      "paddingY": 19,
+      "name": "Wasserfesseln",
+      "sha256": "58B59CE2219E6AB2116B9BBA7FE445E02756B52295A0708B0D4FC1A175F057F5",
+      "height": 473,
+      "paddingX": 12,
+      "file": "wasserfesseln-016.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "x": 520,
+      "number": 125,
+      "width": 498,
+      "position": 2,
+      "paddingY": 19,
+      "name": "Windfesseln",
+      "sha256": "E7A97CBD087E1D55FF3125A6D22F2F291C850EF9C7F11E5380F206BBDB34A897",
+      "height": 473,
+      "paddingX": 7,
+      "file": "windfesseln-125.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "x": 1037,
+      "number": 31,
+      "width": 489,
+      "position": 3,
+      "paddingY": 19,
+      "name": "Elektrisches Feld",
+      "sha256": "445824C770C95CE646A39EC898003A584D17DD7A07292624F5A7545CABDBFF3A",
+      "height": 473,
+      "paddingX": 11,
+      "file": "elektrisches-feld-031.png",
+      "y": 8,
+      "status": "assigned"
+    },
+    {
+      "x": 13,
+      "number": 56,
+      "width": 489,
+      "position": 4,
+      "paddingY": 2,
+      "name": "Geladener Nebel",
+      "sha256": "99FF9800B1F19DB6D85587D85CD02DF09D85CAA8F1D018AC03CC3DDD2CA77D8D",
+      "height": 508,
+      "paddingX": 11,
+      "file": "geladener-nebel-056.png",
+      "y": 500,
+      "status": "assigned"
+    },
+    {
+      "status": "unassigned",
+      "width": 498,
+      "x": 520,
+      "candidates": [
+        "Tobender Sturm (112)"
+      ],
+      "paddingY": 2,
+      "name": "Offen: Windtornado",
+      "sha256": "248D10B5975CA53354006D68C4270D94BE5FE837F00E381FB3329CFCDD4E5B92",
+      "paddingX": 7,
+      "file": "Unassigned/windtornado.png",
+      "position": 5,
+      "y": 500,
+      "height": 508,
+      "number": null
+    },
+    {
+      "x": 1037,
+      "number": 133,
+      "width": 489,
+      "position": 6,
+      "paddingY": 2,
+      "name": "Tamen",
+      "sha256": "6974BE3E1538F3C731F2612289D72AF060DE69214C60E41B2B9228DFE6FDB374",
+      "height": 508,
+      "paddingX": 11,
+      "file": "tamen-133.png",
+      "y": 500,
+      "status": "assigned"
+    }
+  ],
+  "outputSize": 512,
+  "source": "Source/spell-icons-source.png"
+}

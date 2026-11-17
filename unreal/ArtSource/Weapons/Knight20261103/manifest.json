@@ -1,0 +1,40 @@
+[
+  {
+    "asset": "/Game/Combat/Weapons/Knight/Prototype/SM_KnightSword.SM_KnightSword",
+    "slots": [
+      "Steel",
+      "Trim",
+      "Leather",
+      "Black"
+    ],
+    "origin": [
+      0.0,
+      0.0,
+      36.0
+    ],
+    "extent": [
+      13.0,
+      2.0,
+      50.0
+    ]
+  },
+  {
+    "asset": "/Game/Combat/Weapons/Knight/Prototype/SM_KnightShield.SM_KnightShield",
+    "slots": [
+      "Panel",
+      "Trim",
+      "Steel",
+      "Leather"
+    ],
+    "origin": [
+      0.0,
+      -7.074999988079071,
+      0.0
+    ],
+    "extent": [
+      24.0,
+      8.425000011920929,
+      34.0
+    ]
+  }
+]

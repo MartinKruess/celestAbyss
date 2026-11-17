@@ -16,7 +16,7 @@ test('Sylph favor modifies only its assigned wind attacks at the learned passive
  const favor=catalog.find(s=>s.skillName_eng==='Favor of the Sylphs');
  const wind={...attack(221,100,10,0,20)};
  const stats={maxHealth:1000,maxMana:100,physicalAttack:100,magicalAttack:0,attackSpeed:1,manaRegen:0,healthRegen:0,criticalDamageBonus:0.8};
- const simulate=level=>simulateClass({pre:{key:'adventurer',name:'Fixture',weapons:[],stats,includedSkills:level?[favor.nr]:[]},skills:[wind,{...favor,maxSkillLv:level||5}],model,attackNumbers:[221],config:{duration:6,targetHealth:1e9,reactionSeconds:0,skillToAutoSeconds:0,autoToSkillSeconds:0}}).skills.find(s=>s.nr===221);
+ const simulate=level=>simulateClass({pre:{key:'adventurer',name:'Fixture',weapons:[],stats,includedSkills:level?[favor.nr]:[]},skills:[wind,{...favor,maxSkillLv:level||5}],model,attackNumbers:[221],config:{duration:8,targetHealth:1e9,reactionSeconds:0,skillToAutoSeconds:0,autoToSkillSeconds:0}}).skills.find(s=>s.nr===221);
  const normal=simulate(0),first=simulate(1),max=simulate(10);
  assert.equal(normal.applications,1);assert.equal(normal.manaSpent,20);assert.equal(normal.damage,200);
  assert.equal(first.applications,1);assert.equal(first.manaSpent,19.9);assert.ok(Math.abs(first.damage-201)<1e-8);
@@ -169,20 +169,20 @@ test('resource-limited soul windows never exceed 25 casts and harvest follows 15
 test('funded soul combo fits 25 prepaid casts and separately paid finisher',()=>{
  const skills=JSON.parse(fs.readFileSync(new URL('../data/skills.json',import.meta.url))).filter(s=>[185,186,229].includes(s.nr));
  const pre={key:'summoner',name:'Fixture',weapons:[],includedSkills:[],knownAttributes:{dexterity:100},stats:{maxHealth:1000,maxMana:1000000,physicalAttack:100,magicalAttack:0,attackSpeed:1,healthRegen:0,manaRegen:0}};
- const r=simulateClass({pre,skills,model,attackNumbers:[186,229],config:{duration:6,targetHealth:1e9}});
+ const r=simulateClass({pre,skills,model,attackNumbers:[186,229],config:{duration:8,targetHealth:1e9}});
  assert.equal(r.skills.find(s=>s.nr===186).applications,25);
  assert.equal(r.skills.find(s=>s.nr===229).applications,1);
  assert.equal(r.manaSpent,1399);
 });
 
 
-test('Herbalist permanent recharge reduces Storm cooldown from91 to76 seconds',()=>{
+test('Herbalist permanent recharge reduces Storm cooldown from91 to79 seconds',()=>{
  const skills=JSON.parse(fs.readFileSync(new URL('../data/skills.json',import.meta.url))).filter(s=>[112,123].includes(s.nr));
  const pre={key:'herbalist',name:'Funded cooldown fixture',weapons:[],includedSkills:[123],knownAttributes:{},stats:{maxHealth:1000,maxMana:1e9,physicalAttack:100,magicalAttack:100,attackSpeed:1,healthRegen:0,manaRegen:0}};
  const report=simulateClass({pre,skills,model,attackNumbers:[112],config:{duration:600,targetHealth:1e12}});
  const storm=report.skills.find(s=>s.nr===112);
  assert(storm.applications>=7);
- for(let i=1;i<storm.useTimes.length;i++){assert(storm.useTimes[i]-storm.useTimes[i-1]>=76-1e-6);assert(storm.useTimes[i]-storm.useTimes[i-1]<78);}
+ for(let i=1;i<storm.useTimes.length;i++){assert(storm.useTimes[i]-storm.useTimes[i-1]>=79-1e-6);assert(storm.useTimes[i]-storm.useTimes[i-1]<81);}
 });
 
  test('all mage bases are 1.1 while melee bases remain 1.3',()=>{

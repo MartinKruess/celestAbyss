@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "delivery": "targetedMagicProjectile",
+  "damageType": "magical",
+  "damageValueScope": "perHit",
+  "casterAttackMultiplier": 1,
+  "rangeMeters": 10,
+  "status": "mechanicalSingleHitRuntimeWithVisualWorkRemaining",
+  "skills": [
+    {
+      "number": 16,
+      "name": "Wasserfesseln",
+      "pending": [
+        "Wasseranimation und Effekt"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Eislanze",
+      "pending": [
+        "Eislanzen-Effekt"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Energieschlag",
+      "pending": []
+    },
+    {
+      "number": 49,
+      "name": "Feuerball",
+      "pending": [
+        "Feuerball-Effekt"
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Feuerlanze",
+      "pending": [
+        "Feuerlanzen-Effekt"
+      ]
+    },
+    {
+      "number": 57,
+      "name": "Gezielter Blitz",
+      "pending": [
+        "Blitzeffekt"
+      ]
+    },
+    {
+      "number": 68,
+      "name": "Kristallisierte Wassersphaere",
+      "pending": [
+        "Eiskugel und Zerplatzen"
+      ]
+    },
+    {
+      "number": 69,
+      "name": "Kugelblitz",
+      "pending": [
+        "Kugelblitz-Effekt"
+      ]
+    },
+    {
+      "number": 125,
+      "name": "Windfesseln",
+      "pending": [
+        "Wind-Effekt"
+      ]
+    },
+    {
+      "number": 213,
+      "name": "Strafendes Licht",
+      "pending": [
+        "Lichteffekt"
+      ]
+    },
+    {
+      "number": 218,
+      "name": "Licht kristallenes Gefaengnis",
+      "pending": [
+        "Gefaengnis-Effekt"
+      ]
+    },
+    {
+      "number": 220,
+      "name": "Bannmagie",
+      "pending": [
+        "Banneffekt"
+      ]
+    },
+    {
+      "number": 221,
+      "name": "Windschlitzer",
+      "pending": [
+        "Windklingen-Effekt"
+      ]
+    },
+    {
+      "number": 231,
+      "name": "Luminus",
+      "pending": [
+        "Lichtimpuls-Effekt"
+      ]
+    },
+    {
+      "number": 232,
+      "name": "Dunkler Impuls",
+      "pending": []
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+[
+  {
+    "_id": "6acc1c7e4826525c70d04b66",
+    "skillName_eng": "Clearer",
+    "__v": 0,
+    "category": "active",
+    "cd": 46,
+    "charClass": [
+      "Butcher",
+      "Destroyer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Trifft zwei bis drei Gegner in deiner Nähe. Der physische Grundangriffswert steigt von 75 um 52 je weiterer Skillstufe auf 543 auf Level 10. Die Mana-Kosten 19 auf Stufe 1, +13 je weiterer Stufe, maximal 136 auf Stufe 10. Die Cast Time beträgt 0,6 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Hits two to three nearby enemies. Physical base attack increases from 75 by 52 per additional skill level to 543 at level 10. Mana cost 19 at level 1, maximum 136 at level 10. Cast time is 0.6 seconds.",
+    "dmgType": "physical",
+    "dur": 2,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 3,
+    "patk": 75,
+    "skillName_de": "Abräumer",
+    "skillpoints": 1,
+    "castTimeSeconds": 0.6,
+    "mana": 19,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 19,
+          "perLevel": 13
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 75,
+        "perLevel": 52
+      }
+    },
+    "manaPricing": {
+      "category": "normal",
+      "factor": 0.25,
+      "basis": "skillBaseDamagePerTarget",
+      "usesCharacterAttack": false,
+      "version": 1
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "outputCost",
+            "factor": 0.25,
+            "basis": "damage",
+            "minimum": 0
+          },
+          "source": "verifiedManaPricing"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 75,
+            "perLevel": 52
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 23,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  },
+  {
+    "_id": "6acc1c7e4826525c70d04bc5",
+    "skillName_eng": "Shockwave of Regeneration",
+    "__v": 0,
+    "category": "active",
+    "cd": 77,
+    "charClass": [
+      "Butcher",
+      "Destroyer"
+    ],
+    "currentSkillLv": 0,
+    "currentUpgradeLv": 0,
+    "description_de": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Der Flächenradius und der genaue Trefferzeitpunkt sind noch festzulegen.",
+    "description_eng": "After a 1 second cast time, creates a shockwave that deals physical damage to nearby enemies and heals you for 1.5 percent of actual damage dealt at level 1. The healing share increases by 0.1 percentage points per additional skill level to 2.4 percent at level 10. Physical base attack increases from 337 by 67 per additional skill level to 940 at level 10. Mana cost 183 at level 1, plus 50 per additional level, reaching 633 at level 10. Cooldown decreases from 77 by 1 second per additional level to 68 seconds. Stored execution duration is 1 second; there is no lingering damage over time. Area radius and exact hit timing remain to be defined.",
+    "dmgType": "physical",
+    "dur": 1,
+    "maxSkillLv": 10,
+    "maxUpgradeLv": 10,
+    "nr": 98,
+    "patk": 337,
+    "skillName_de": "Schockwelle der Regeneration",
+    "skillpoints": 1,
+    "castTimeSeconds": 1,
+    "cooldownScaling": {
+      "type": "linear",
+      "base": 77,
+      "perLevel": -1
+    },
+    "effects": [
+      {
+        "key": "shockwaveSelfHeal",
+        "type": "heal",
+        "target": "self",
+        "value": 0.015,
+        "unit": "fraction",
+        "reference": "damageDealt",
+        "damageBasis": "actualHealthDamage",
+        "durationSeconds": 0,
+        "progressionStatus": "defined",
+        "valueScaling": {
+          "type": "linear",
+          "base": 0.015,
+          "perLevel": 0.001
+        }
+      }
+    ],
+    "effectsVersion": 1,
+    "hasLingeringDamage": false,
+    "mana": 183,
+    "resourceCosts": [
+      {
+        "resource": "mana",
+        "reference": "maxMana",
+        "unit": "flat",
+        "scaling": {
+          "type": "linear",
+          "base": 183,
+          "perLevel": 50
+        }
+      }
+    ],
+    "statScaling": {
+      "patk": {
+        "type": "linear",
+        "base": 337,
+        "perLevel": 67
+      }
+    },
+    "levelProgression": {
+      "version": 1,
+      "rules": [
+        {
+          "path": [
+            "cooldownScaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0.1,
+            "rule": {
+              "kind": "linear",
+              "base": 77,
+              "perLevel": -1
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "effects",
+            "0",
+            "valueScaling"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 0.015,
+            "perLevel": 0.001
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "resourceCosts",
+            "0",
+            "scaling"
+          ],
+          "rule": {
+            "kind": "bounded",
+            "min": 0,
+            "rule": {
+              "kind": "linear",
+              "base": 183,
+              "perLevel": 50
+            }
+          },
+          "source": "storedFormula"
+        },
+        {
+          "path": [
+            "statScaling",
+            "patk"
+          ],
+          "rule": {
+            "kind": "linear",
+            "base": 337,
+            "perLevel": 67
+          },
+          "source": "storedFormula"
+        }
+      ],
+      "extensionNeedsDefinition": []
+    },
+    "classificationVersion": 1,
+    "damageType": "physical",
+    "type": "skill",
+    "learningRequirements": {
+      "minimumCharacterLevel": 35,
+      "status": "defined",
+      "furtherSkillLevelsStatus": "pending"
+    },
+    "skillPointCosts": {
+      "firstLevel": 10,
+      "rankCosts": [
+        10,
+        14,
+        19,
+        23,
+        28,
+        32,
+        37,
+        41,
+        46,
+        50
+      ],
+      "classRankCosts": {},
+      "furtherLevelsStatus": "defined",
+      "version": 2
+    }
+  }
+]

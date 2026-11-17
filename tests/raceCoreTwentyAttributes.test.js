@@ -14,7 +14,7 @@ test('racial core skills provide twenty total attributes at maximum and preserve
    for(const key of ['manaRegen','healthRegen','resourceCosts'])assert.deepEqual(r[key],previous[key]);
    assert.equal(['str','vita','int','wis','agi','dex'].reduce((n,k)=>n+(r[k]??0),0),level);
   }
-  assert.deepEqual(s.charClass,old.charClass);assert.deepEqual(s.allowedRaces,old.allowedRaces);
+  assert.deepEqual(s.charClass.filter(c=>!['Adventurer','Adventure','Abenteuer','Scout'].includes(c)),old.charClass.map(c=>c==='Knife'?'Knight':c).filter(c=>!['Adventurer','Adventure','Abenteuer','Scout'].includes(c)));if(nr===5)for(const name of ['Adventurer','Adventure','Abenteuer','Scout'])assert(s.charClass.includes(name));assert.deepEqual(s.allowedRaces,old.allowedRaces);
  }
  const aurora=catalog.find(s=>s.nr===1);assert.equal(aurora.dex,undefined);assert.equal(aurora.statScaling.dex,undefined);assert(!aurora.levelProgression.rules.some(r=>r.path.includes('dex')));
  const p=JSON.parse(fs.readFileSync('data/balancing/class-skill-points.json')).classes;assert.equal(p.length,13);for(const c of p){assert.equal(c.sp,280);assert.equal(c.skillCount,32);}

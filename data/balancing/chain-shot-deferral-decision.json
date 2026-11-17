@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-31",
+  "number": 63,
+  "name": "Kettenschuss",
+  "status": "currentMechanicRequiresRedesign",
+  "deferred": "Boss vault, prolonged aerial attack phase, altered gravity and moving-boss tether following are outside the current implementation scope.",
+  "possibleFutureUse": "Reconsider for selected boss phases or encounters after actual boss movement and mechanics are known.",
+  "existingCatalog": "Preserved as historical design, not an approved execution specification. Do not implement the old flight or traversal rules from this definition without a new review.",
+  "replacementMechanic": "Not decided; no substitute, deletion or class reassignment authorized by this decision.",
+  "runtime": "No active execution path was added or changed."
+}

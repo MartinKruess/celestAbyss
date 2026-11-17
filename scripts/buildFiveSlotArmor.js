@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {ARMOR_SLOTS,allocateArmorTotal} from '../services/armorAllocation.js';
 import {armorRanksFromAnchor,sumArmorDefense} from '../services/armorRankProgression.js';
+import {armorEnglishFields} from '../services/armorLocalization.js';
 
 const read = async path => JSON.parse(await fs.readFile(path, 'utf8'));
 const audit = await read('data/balancing/armor-source-audit.json');
@@ -160,6 +161,7 @@ for(const sourceClass of Object.keys(themes)) for(let rank=names.cloaks.firstRan
 assert.equal(definition.cloaks.length,52);
 for(const set of definition.armorSets) assert.equal(set.partIds.length,6);
 assert.equal(new Set([...parts,...definition.cloaks].map(p=>p.id)).size,442);
+for(const part of [...definition.parts,...definition.cloaks])Object.assign(part,armorEnglishFields(part));
 const manifest=await read('data/balancing/armor-database-manifest.json').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
 const definitionHash=createHash('sha256').update(JSON.stringify({parts:definition.parts,cloaks:definition.cloaks,sets:definition.armorSets})).digest('hex');
 const databaseVerified=manifest?.status==='importedAndVerified'&&manifest.definitionHash===definitionHash;
@@ -240,7 +242,6 @@ setMd=setMd.replace('# Rang-6-Rüstungssets – Morgenblüte und Dämmerblüte',
   .replace('Vier benannte Sets mit jeweils fünf Teilen.',`${definition.armorSets.length} benannte Sets beziehungsweise Arbeitsentwürfe mit jeweils fünf Rüstungsteilen und einem Umhang. Der Luminet trägt die Morgenblüten-Linie; für den Heiler ist das Numara-Set noch ein Arbeitsentwurf. Die Umhangwerte sind noch offen; die bestehende Abwehrverteilung gilt weiterhin nur für die fünf Rüstungsteile.`);
 await fs.writeFile('docs/balancing/r6-armor-sets.md',setMd);
 if(databaseVerified)await fs.writeFile('docs/balancing/r6-armor-sets.md',setMd.replace('Lokale Definitionen, noch keine Datenbank-Items.','Alle Teile, Umhänge und Setzuordnungen sind in MongoDB gespeichert und geprüft.'));
-await fs.writeFile('docs/balancing/r6-flower-armor-sets.md','# Rang-6-Rüstungssets\n\nDie aktuelle Übersicht enthält auch Schwarzstahl: [Rang-6-Rüstungssets](r6-armor-sets.md).\n');
 // Preserve the weapon section of the older R6 overview verbatim.
 const oldMd=await fs.readFile('docs/balancing/r6-equipment.md','utf8');
 const weaponSection=oldMd.slice(oldMd.indexOf('## Waffen'));
