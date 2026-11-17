@@ -17,6 +17,7 @@ double CelestPassiveMechanics::Cooldown(double BaseSeconds,const TArray<FCelestS
 }
 double ACelestPlayerState::EffectiveSkillCooldown(double BaseSeconds,int32 Number) const
 {
+    if (Number==136 || Number==137) return BaseSeconds; // Companion summon and recall have fixed cooldowns.
     const double IceReduction=PermafrostCooldownReduction(Number);
     const double Value=CelestPassiveMechanics::Cooldown(FMath::Max(0.,BaseSeconds-SkillModifiers(Number).CooldownSeconds-IceReduction),Skills);
     return IceReduction>0?FMath::Max(PermafrostMinimumCooldown(),Value):Value;

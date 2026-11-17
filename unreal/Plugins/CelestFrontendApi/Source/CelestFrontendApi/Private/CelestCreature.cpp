@@ -1,4 +1,7 @@
 #include "CelestCreature.h"
+#include "CelestCompanionActor.h"
+#include "CelestDevMonster.h"
+#include "EngineUtils.h"
 #include "CelestCombatHit.h"
 #include "CelestArrowProjectile.h"
 #include "Net/UnrealNetwork.h"
@@ -56,6 +59,9 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     if(Prepared.SkillNumber==186&&!bDamageImmune&&!Outcome.bMissed&&(Resolved>0||Outcome.bBlocked))
         if(auto* Arrow=Cast<ACelestArrowProjectile>(Causer);Arrow&&Arrow->SourceSkillNumber==186)
             if(auto* C=Cast<ACelestCharacter>(Arrow->GetInstigator()))C->ConfirmSoulHit(this,Arrow->SoulSession,false,Arrow->GetActorLocation());
+    const bool bCompanionAttack=Cast<ACelestCompanionActor>(Causer)!=nullptr;
+    if (bCompanionAttack && !bDamageImmune && Outcome.DamageMultiplier>0)
+        CompanionContributors.Add(Causer);
     if(Resolved<=0)
     {
         ReportMiss(Outcome,Prepared.SkillNumber,EventInstigator);
@@ -63,7 +69,12 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     }
     const double Applied = FMath::Min(Health,Resolved);
     Health -= Applied;
-    if(Health>0)AddThreat(EventInstigator,Applied);
+    if (!bCompanionAttack && Health>0 && !Prepared.bPeriodic && !Prepared.bReplay && IsValid(Cast<ACelestPlayerController>(EventInstigator)))
+        for (TActorIterator<ACelestCompanionActor> Pet(GetWorld()); Pet; ++Pet)
+            if (Pet->GetOwner()==EventInstigator && !Pet->IsActorBeingDestroyed()) Pet->AssistAgainst(this);
+    auto* Monster=Cast<ACelestDevMonster>(this);
+    if(Health>0 && (!bCompanionAttack || !Monster || !Monster->RegisterCompanionHit(Cast<ACelestCompanionActor>(Causer))))
+        AddThreat(EventInstigator,Applied);
     CollectReplayDamage(Applied,*Effective,EventInstigator);
     ApplyHitHealing(Applied,*Effective,EventInstigator);
     ReportDamageNumber(Applied,*Effective,EventInstigator,Outcome.bCritical);
@@ -72,6 +83,7 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
         // Fence death before invoking variant/reward code, including reentrant damage callbacks.
         Health = 0; bDead = true;CancelKnockback(); ClearThreat(); SetCanBeDamaged(false);
         Defeated(EventInstigator, Causer);
+        CompanionContributors.Reset();
         bSelected=false;
         if(bRespawnEnabled)
         {
@@ -87,6 +99,13 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     RefreshCreature();ForceNetUpdate();
     return static_cast<float>(Applied);
 }
+bool ACelestCreature::HasCompanionContribution(const AActor* Companion) const
+{
+    for (const auto& Contributor : CompanionContributors)
+        if (Contributor.Get()==Companion) return true;
+    return false;
+}
+
 void ACelestCreature::ApplyHitHealing(double ActualHealthDamage,const FDamageEvent& Event,AController* SourceController)
 {
     if(!HasAuthority()||!FMath::IsFinite(ActualHealthDamage)||ActualHealthDamage<=0||!SourceController||!Event.IsOfType(FCelestDamageEvent::ClassID))return;
@@ -234,6 +253,7 @@ void ACelestCreature::RespawnCreature()
 {
     if(!HasAuthority()||!bDead||!bRespawnEnabled)return;
     RemoveEmbeddedArrows();
+    CompanionContributors.Reset();
     GetWorldTimerManager().ClearTimer(CorpseTimer);GetWorldTimerManager().ClearTimer(RespawnTimer);
     SetActorTransform(HomeTransform,false,nullptr,ETeleportType::TeleportPhysics);
     CancelKnockback();ClearThreat();Health=MaxHealth;bDead=false;bCorpseHidden=false;bSelected=false;SetCanBeDamaged(true);RefreshCreature();ForceNetUpdate();

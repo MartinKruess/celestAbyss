@@ -3,6 +3,13 @@
 #include "CelestInventoryTypes.h"
 #include "CelestInventoryProtocol.h"
 #include "CelestCreature.h"
+#include "CelestCharacter.h"
+#include "CelestDevMonster.h"
+#include "CelestTamingChance.h"
+#include "CelestCompanionState.h"
+#include "CelestCompanionActor.h"
+#include "CelestCompanionNavigation.h"
+#include "CelestCombatHit.h"
 #include "CelestWorldPickup.h"
 #include "CelestStorageAccess.h"
 #include "CelestMerchant.h"
@@ -11,6 +18,7 @@
 #include "CelestItemSlotWidget.h"
 #include "CelestQuantityWidget.h"
 #include "Components/EditableTextBox.h"
+#include "Components/BoxComponent.h"
 #include "Components/TextBlock.h"
 #include "InputCoreTypes.h"
 #include "CelestGameMode.h"
@@ -22,6 +30,7 @@
 #include "Engine/World.h"
 #include "Engine/DamageEvents.h"
 #include "GameFramework/DefaultPawn.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Misc/CommandLine.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestInventorySliceTest,"Celest.InventorySlice.Core",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
@@ -310,6 +319,329 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     const int32 BeforeQuestLoot=DropCount();const FString BeforeLootCommand=FCommandLine::Get();FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
     Mode->RewardCreature(PC,QuestCreature);FCommandLine::Set(*BeforeLootCommand);
     TestEqual(TEXT("Defeating a configured quest-drop monster creates no quest item without an active quest"),DropCount(),BeforeQuestLoot);
+    auto* Wolf = World->SpawnActor<ACelestDevMonster>(FVector(3500,900,300), FRotator::ZeroRotator);
+    Wolf->Configure(false, 3);
+    Wolf->EnableGrayWolfTamingFixture();
+    auto* Tamer = World->SpawnActor<ACelestCharacter>(FVector(3300,900,300), FRotator::ZeroRotator);
+    PC->Possess(Tamer);
+    Tamer->SetPlayerState(PS);
+    Tamer->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    FCelestSkillSummary Tamen;
+    Tamen.Number = 133;
+    Tamen.Type = TEXT("skill");
+    Tamen.bLearnedLevelKnown = true;
+    Tamen.LearnedLevel = 1;
+    PS->Skills.Add(Tamen);
+    FCelestToolbarSkill TamenSlot;
+    TamenSlot.Number = Tamen.Number;
+    TamenSlot.Bar = 2;
+    PS->Progress.ToolbarSkills.Add(TamenSlot);
+    PS->Mana = CelestStats::ClampVital(200, 200);
+    Tamer->ServerCastToolbarSkill_Implementation(2, 0, Wolf);
+    TestFalse(TEXT("A cast without a matching stone cannot start"), Tamer->IsCastingSkill());
+    TestNull(TEXT("A cast without a matching stone does not generate aggro"), Wolf->HighestThreatTarget());
+    TestFalse(TEXT("Taming requires the matching stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    FCelestItemDefinition Stone;
+    Stone.Key = TEXT("binding-stone-common");
+    Stone.Name = TEXT("Gewöhnlicher Bindungsstein");
+    Stone.StackLimit = 99;
+    PS->Progress.Inventory.Definitions.Add(Stone);
+    TestTrue(TEXT("Three test stones fit in the bag"), PS->Progress.Inventory.AddItem(Stone.Key, 3));
+    const double HealthBeforeCast = Wolf->Health;
+    Tamer->ServerCastToolbarSkill_Implementation(2, 0, Wolf);
+    TestTrue(TEXT("Taming can begin against a neutral wolf"), Tamer->IsCastingSkill());
+    TestTrue(TEXT("Taming puts the neutral wolf in combat with the caster"),
+        Wolf->HighestThreatTarget() == PC && Wolf->Behavior == ECelestDevMonsterState::Chasing);
+    TestEqual(TEXT("Starting taming does not damage the wolf"), Wolf->Health, HealthBeforeCast);
+    const int32 BeforeTaming = PS->Progress.Inventory.Revision;
+    TestTrue(TEXT("At or below ten percent health use the full base chance"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .05, 1), .3) &&
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .1, 1), .3));
+    TestTrue(TEXT("At full health use half of the base chance"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, 1., 1), .15));
+    TestTrue(TEXT("Interpolate linearly and apply the Tamen rank multiplier"),
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .55, 1), .225) &&
+        FMath::IsNearlyEqual(CelestTaming::Chance(.3, .55, 3), .27));
+    auto* DeadWolf = World->SpawnActor<ACelestDevMonster>(FVector(3700,900,300), FRotator::ZeroRotator);
+    DeadWolf->Configure(false, 4);
+    DeadWolf->EnableGrayWolfTamingFixture();
+    DeadWolf->Health = 0.;
+    DeadWolf->bDead = true;
+    TestFalse(TEXT("A dead wolf aborts even if the configured chance would succeed"),
+        Mode->ResolveGrayWolfTaming(PC, DeadWolf, 100., 60., 1.));
+    TestEqual(TEXT("A dead wolf does not consume the stone"), PS->Progress.Inventory.Entries.Last().Amount, 3);
+    TestEqual(TEXT("A dead wolf does not consume mana"), PS->Mana.Current, 200.);
+    TestEqual(TEXT("A dead wolf does not mutate the inventory"), PS->Progress.Inventory.Revision, BeforeTaming);
+    const double HealthBeforeAttempt = Wolf->Health;
+    TestTrue(TEXT("Dedicated resolves a failed taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 0.));
+    TestTrue(TEXT("A failed attempt leaves the wolf alive and visible"), Wolf->IsAlive() && !Wolf->bCorpseHidden);
+    TestEqual(TEXT("A failed attempt does not damage the wolf"), Wolf->Health, HealthBeforeAttempt);
+    TestEqual(TEXT("A failed roll consumes one stone"), PS->Progress.Inventory.Entries.Last().Amount, 2);
+    TestTrue(TEXT("A failed attempt grants no companion"), PS->Progress.Companions.IsEmpty());
+    TestTrue(TEXT("Dedicated resolves a successful taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    if (!TestEqual(TEXT("The catch grants one companion"),PS->Progress.Companions.Num(),1)) return false;
+    TestEqual(TEXT("The caught wolf begins at level one"), PS->Snapshot().Companions[0].Level, 1);
+    TestEqual(TEXT("The caught wolf fills the first formation slot"), PS->Progress.Companions[0].FormationSlot, 0);
+    TestTrue(TEXT("Captured wolf is removed from combat without using the death loot path"), Wolf->bDead && Wolf->bCorpseHidden);
+    TestEqual(TEXT("A single stone is consumed"), PS->Progress.Inventory.Entries.Last().Amount, 1);
+    TestEqual(TEXT("Each resolved attempt advances revision once"), PS->Progress.Inventory.Revision, BeforeTaming + 2);
+    TestFalse(TEXT("Repeating a successful attempt cannot consume another stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    FCelestPlayState Pets=PS->Snapshot();
+    FCelestItemDefinition Card;
+    Card.Key=CelestCompanions::CardKey(TEXT("world-gray-wolf"));
+    Pets.Inventory.Definitions.Add(Card);
+    for (int32 Index=0; Index<3; ++Index)
+        TestTrue(TEXT("Fangs can fill three formation slots then create a card"),CelestCompanions::Catch(Pets,TEXT("world-gray-wolf")));
+    const FString CardId=Pets.Companions.Last().Id;
+    TestEqual(TEXT("Overflow card corresponds to the same ID"),Pets.Inventory.Entries.Last().InstanceId,CardId);
+    TestTrue(TEXT("Deposit preserves card identity"),Pets.Inventory.Transfer(CardId,true,1));
+    TestTrue(TEXT("Stored companion can be saved"),CelestCompanions::IsValid(Pets));
+    TestTrue(TEXT("Withdrawal preserves card identity"),Pets.Inventory.Transfer(CardId,false,1));
+    TestTrue(TEXT("Moving a card onto an occupied formation slot swaps those companions"),
+        CelestCompanions::Move(Pets,CardId,0,INDEX_NONE));
+    TestTrue(TEXT("Formation swap keeps one location per pet"),CelestCompanions::IsValid(Pets));
+    for (int32 Index=Pets.Inventory.Entries.Num(); Index<Pets.Inventory.Capacity; ++Index)
+        TestTrue(TEXT("Fill bag for taming space check"),Pets.Inventory.AddItem(TEXT("item-x"),1));
+    TestFalse(TEXT("A full formation and bag reject another catch"),CelestCompanions::CanCatch(Pets,TEXT("world-gray-wolf")));
+    auto* FloorActor=World->SpawnActor<AActor>();
+    auto* Floor=NewObject<UBoxComponent>(FloorActor);
+    FloorActor->SetRootComponent(Floor);
+    Floor->InitBoxExtent(FVector(800,800,10));
+    Floor->SetCollisionProfileName(TEXT("BlockAll"));
+    Floor->RegisterComponent();
+    FloorActor->SetActorLocation(FVector(3300,900,-10));
+    Tamer->SetActorLocation(FVector(3300,900,96));
+    PS->Progress=Pets;
+    PS->Mana=CelestStats::ClampVital(200,200);
+    PS->Character.ClassKey=TEXT("hunter");
+    const FString First=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==0;})->Id;
+    const FString Second=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==1;})->Id;
+    FCelestSkillSummary CooldownPassive;
+    CooldownPassive.Number=123;
+    CooldownPassive.Type=TEXT("passive");
+    CooldownPassive.bLearnedLevelKnown=true;
+    CooldownPassive.LearnedLevel=1;
+    CooldownPassive.PassiveCooldownReductions.Add(6.);
+    PS->Skills.Add(CooldownPassive);
+    TestEqual(TEXT("Ordinary skills still receive passive cooldown reductions"),PS->EffectiveSkillCooldown(5.,1),0.);
+    TestTrue(TEXT("Hunter can summon one pet"),Mode->UseCompanion(PC,First,false,5.,PS->EffectiveSkillCooldown(5.,136)));
+    TestEqual(TEXT("Summon records a five-second cooldown"),PS->SkillCooldownRemaining(136,World->GetTimeSeconds()),5.);
+    TestFalse(TEXT("Hunter cannot summon a second pet"),Mode->CanUseCompanion(PC,Second,false));
+    PS->Character.ClassKey=TEXT("adventurer");
+    TestTrue(TEXT("Adventurer can summon the second pet"),Mode->UseCompanion(PC,Second,false,5.,5.));
+    TestFalse(TEXT("Cannot summon an already active pet"),Mode->CanUseCompanion(PC,Second,false));
+    PC->SelectCompanionSlot(1);
+    TestEqual(TEXT("Selecting the second card uses the same target as summon and recall"),PC->SelectedCompanionId(),Second);
+    PC->SelectCompanionSlot(0);
+    TestEqual(TEXT("The first card can be selected again"),PC->SelectedCompanionId(),First);
+    TestEqual(TEXT("A formation selection does not set the support focus"),PC->GetCompanionFocus(),INDEX_NONE);
+    PC->SetCompanionFocus(1);
+    TestEqual(TEXT("The second active pet can be focused"),PC->GetCompanionFocus(),1);
+    TestEqual(TEXT("Focusing the second pet preserves the first formation selection"),PC->SelectedCompanionId(),First);
+    PC->SetCompanionFocus(2);
+    TestEqual(TEXT("A pet in the formation cannot be focused while stowed"),PC->GetCompanionFocus(),1);
+    PC->SetCompanionFocus(INDEX_NONE);
+    TSet<int32> ActiveCardSlots;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->GetOwner()==PC) ActiveCardSlots.Add(PetActor->GetHudFormationSlot());
+    TestTrue(TEXT("Two active pets expose their fixed formation slots to the HUD"),
+        ActiveCardSlots.Num()==2 && ActiveCardSlots.Contains(0) && ActiveCardSlots.Contains(1));
+    auto PetInSlot=[&](int32 Slot) -> const FCelestCompanionRecord&
+    {
+        return *PS->Progress.Companions.FindByPredicate([Slot](const auto& Pet){return Pet.FormationSlot==Slot;});
+    };
+    const FString BeforePetKills=FCommandLine::Get();
+    FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
+    ACelestCompanionActor* ContributingPet=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==First) ContributingPet=*PetActor;
+    TestNotNull(TEXT("First summoned pet can contribute to a kill"),ContributingPet);
+    const auto RewardKill=[&](bool bContributes=false)
+    {
+        auto* Enemy=World->SpawnActor<ACelestCreature>(FVector(3800,900,300),FRotator::ZeroRotator);
+        Enemy->InitializeCreature(1,80,0,1);
+        if (bContributes)
+        {
+            auto Hit=CelestCombat::HitEvent({1.,0.},1);
+            Hit.HitEffects.bGuaranteedHit=true;
+            Enemy->TakeDamage(1.f,Hit,PC,PC->GetPawn());
+            if (ContributingPet)
+                TestTrue(TEXT("A player hit signals the active pet without player auto-attacks"),ContributingPet->RecentAssistTarget()==Enemy);
+            Enemy->bUseMonsterArmor=true;
+            Enemy->PhysicalDefense=60.;
+            Hit.bHasAttackerRatings=true;
+            TestEqual(TEXT("A low-level pet can land a hit fully absorbed by monster armor"),
+                Enemy->TakeDamage(1.f,Hit,PC,ContributingPet),0.f);
+        }
+        Enemy->bDead=true;
+        Enemy->ItemRewardDefinition=Quest.Key;
+        Mode->RewardCreature(PC,Enemy);
+    };
+    RewardKill(true);
+    TestEqual(TEXT("A landed armor-absorbed hit grants trust independently of Zucht"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("Other active pets need to contribute to earn trust"),PetInSlot(1).Trust,0);
+    TestEqual(TEXT("Without Zucht, the active pet receives no experience"),PetInSlot(0).Experience,int64(0));
+    FCelestSkillSummary Breed;
+    Breed.Number=138;
+    Breed.LearnedLevel=1;
+    PS->Skills.Add(Breed);
+    for (int32 Kill=0; Kill<3; ++Kill) RewardKill();
+    TestEqual(TEXT("Three one-XP kills retain fractional experience"),PetInSlot(0).Experience,int64(330));
+    TestEqual(TEXT("Both active pets independently earn XP"),PetInSlot(1).Experience,int64(330));
+    TestEqual(TEXT("Inactive pets do not earn experience"),PetInSlot(2).Experience,int64(0));
+    for (int32 Kill=0; Kill<3; ++Kill) RewardKill();
+    FCommandLine::Set(*BeforePetKills);
+    TestEqual(TEXT("Six kills cross the level-two threshold"),PetInSlot(0).Level,2);
+    TestEqual(TEXT("The level up awards one pet skill point"),PetInSlot(0).Skillpoints,1);
+    TestEqual(TEXT("The fractional remainder carries forward"),PetInSlot(0).Experience,int64(60));
+    const auto* WolfDefinition=CelestCompanions::Definition(TEXT("world-gray-wolf"));
+    if (!TestNotNull(TEXT("Wolf growth definition exists"),WolfDefinition)) return false;
+    const auto Grown=CelestCompanions::StatsAtLevel(*WolfDefinition,2);
+    TestTrue(TEXT("Wolf health and attack use the monster multipliers"),
+        FMath::IsNearlyEqual(Grown.Health,67.6275) && FMath::IsNearlyEqual(Grown.PhysicalAttack,13.71063476263042));
+    TestEqual(TEXT("Kills without contribution did not grant more trust"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("The next milestone follows the experience table"),PetInSlot(0).ExperienceToNext,int64(12));
+    TestEqual(TEXT("Trust at 9 percent has no attribute bonus"),CelestCompanions::TrustAttributeBonus(9),0);
+    TestEqual(TEXT("Trust at 10 percent grants one point per attribute"),CelestCompanions::TrustAttributeBonus(10),1);
+    TestEqual(TEXT("Full trust grants ten points per attribute"),CelestCompanions::TrustAttributeBonus(100),10);
+    const auto Trusted=CelestCompanions::StatsAtLevel(*WolfDefinition,2,10);
+    TestTrue(TEXT("Trust increases health, mana and accuracy using the attribute conversions"),
+        FMath::IsNearlyEqual(Trusted.Health-Grown.Health,30.) && FMath::IsNearlyEqual(Trusted.Mana-Grown.Mana,30.) &&
+        FMath::IsNearlyEqual(Trusted.Accuracy-Grown.Accuracy,1.6));
+    ACelestCompanionActor* SecondPet=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==Second) SecondPet=*PetActor;
+    if (!TestNotNull(TEXT("First active companion"),ContributingPet) ||
+        !TestNotNull(TEXT("Second active companion"),SecondPet)) return false;
+    const double BeforeBuffHealth=SecondPet->MaxHealth;
+    Tamer->BuffActiveCompanions(75,2,600.);
+    Tamer->BuffActiveCompanions(150,1,600.);
+    TestEqual(TEXT("Both own pets receive both group buffs without a focus"),SecondPet->SupportBonus().Vitality,4.);
+    TestEqual(TEXT("Power of the Pet grants dexterity to the first pet too"),ContributingPet->SupportBonus().Dexterity,2.);
+    TestEqual(TEXT("Buff icons publish together with the larger health pool"),SecondPet->GetBuffMask(),uint8(3));
+    TestEqual(TEXT("Buff vitality raises actual maximum health while staying at full health"),SecondPet->MaxHealth,BeforeBuffHealth+120.);
+    TestEqual(TEXT("A larger full pool still displays 100 percent"),SecondPet->GetHealthFraction(),1.f);
+    FCelestSkillSummary Transfer;
+    Transfer.Number=250;
+    Transfer.Type=TEXT("skill");
+    Transfer.bLearnedLevelKnown=true;
+    Transfer.LearnedLevel=1;
+    PS->Skills.Add(Transfer);
+    FCelestToolbarSkill TransferBinding;
+    TransferBinding.Bar=1;
+    TransferBinding.Number=250;
+    PS->Progress.ToolbarSkills.Add(TransferBinding);
+    PS->Health=CelestStats::ClampVital(200,200);
+    PS->Mana=CelestStats::ClampVital(200,200);
+    Tamer->ServerCastLifeTransfer_Implementation(1,0,1);
+    TestTrue(TEXT("Life Transfer starts on a full-health companion"),Tamer->IsCastingSkill());
+    Tamer->CancelSkillCast();
+    TestEqual(TEXT("Cancellation before first pulse starts no cooldown"),PS->SkillCooldownRemaining(250,World->GetTimeSeconds()),0.);
+    ContributingPet->SetHealth(1.);
+    SecondPet->SetHealth(1.);
+    Tamer->ServerCastLifeTransfer_Implementation(1,0,1);
+    TestEqual(TEXT("Life Transfer costs nothing before first pulse"),PS->Health.Current,200.);
+    Tamer->PulseLifeTransfer();
+    TestEqual(TEXT("Life Transfer heals only the supplied active slot"),SecondPet->CurrentHealth,41.);
+    TestEqual(TEXT("Other companion is untouched"),ContributingPet->CurrentHealth,1.);
+    TestEqual(TEXT("One pulse pays health once"),PS->Health.Current,170.);
+    TestEqual(TEXT("One pulse pays mana once"),PS->Mana.Current,196.);
+    TestTrue(TEXT("First pulse begins cooldown"),PS->SkillCooldownRemaining(250,World->GetTimeSeconds())>0.);
+    SecondPet->Heal(1000.);
+    TestEqual(TEXT("Overhealing clamps to maximum health"),SecondPet->GetHealthFraction(),1.f);
+    Tamer->CancelSkillCast();
+    TestTrue(TEXT("Selected pet can be recalled"),Mode->UseCompanion(PC,First,true,5.,PS->EffectiveSkillCooldown(5.,137)));
+    TestEqual(TEXT("Recall records its own five-second cooldown"),PS->SkillCooldownRemaining(137,World->GetTimeSeconds()),5.);
+    TestTrue(TEXT("Recall leaves the second animal deployed"),Mode->CanUseCompanion(PC,Second,true));
+    TestFalse(TEXT("Recall clears the persistent summon state"),PS->Snapshot().Companions.FindByPredicate(
+        [&First](const auto& Pet){return Pet.Id==First;})->bSummoned);
+    TestTrue(TEXT("The remaining pet keeps its summon state"),PetInSlot(1).bSummoned);
+    Mode->RemoveCompanions(PC);
+    TestFalse(TEXT("Logout cleanup removes the actor"),Mode->CanUseCompanion(PC,Second,true));
+    const auto ManaBeforeRestore=PS->Mana.Current;
+    CelestCompanions::RestoreSummoned(PC);
+    CelestCompanions::RestoreSummoned(PC);
+    TestTrue(TEXT("World entry restores the pet that was summoned"),Mode->CanUseCompanion(PC,Second,true));
+    TestFalse(TEXT("World entry leaves the recalled pet in the formation"),Mode->CanUseCompanion(PC,First,true));
+    TestEqual(TEXT("Restoring a companion does not spend mana"),PS->Mana.Current,ManaBeforeRestore);
+    TestEqual(TEXT("Summon and recall preserve ownership"),PS->Progress.Companions.Num(),Pets.Companions.Num());
+    auto* Source=World->SpawnActor<ACelestCreature>();
+    Source->InitializeCreature(1,80,0,1);
+    Source->Accuracy=350.;
+    ACelestCompanionActor* Restored=nullptr;
+    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+        if (PetActor->PetId==Second && PetActor->IsAlive()) Restored=*PetActor;
+    if (!TestNotNull(TEXT("Restored pet can receive a combat hit"),Restored)) return false;
+    TestEqual(TEXT("A new summon starts without the previous actor's buffs"),Restored->GetBuffMask(),uint8(0));
+    const double RestoredBaseHealth=Restored->MaxHealth;
+    Restored->ApplySupportBuff(150,10,600.);
+    TestEqual(TEXT("Rebuffing the new summon increases its actual max health"),Restored->MaxHealth,RestoredBaseHealth+600.);
+    auto* PetEnemy=World->SpawnActor<ACelestDevMonster>(Restored->GetActorLocation()+FVector(90.,0.,0.),FRotator::ZeroRotator);
+    PetEnemy->Configure(true,11);
+    PetEnemy->StepAi();
+    TestEqual(TEXT("An aggressive monster acquires the nearby pet"),PetEnemy->Behavior,ECelestDevMonsterState::Chasing);
+    TestFalse(TEXT("The closer pet is targeted ahead of the player"),PetEnemy->Enemy.IsValid());
+    TestTrue(TEXT("A monster can retaliate against the companion itself"),PetEnemy->RegisterCompanionHit(Restored));
+    TestFalse(TEXT("Pet retaliation does not lock onto its owner"),PetEnemy->Enemy.IsValid());
+    Restored->ReceiveMonsterHit(*Source,{20.,0.});
+    TestTrue(TEXT("Incoming damage lowers the HUD health fraction"),Restored->GetHealthFraction()<1.f && Restored->IsAlive());
+    Restored->ReceiveMonsterHit(*Source,{100000.,0.});
+    TestFalse(TEXT("A lethal hit clears the saved summon state"),PetInSlot(1).bSummoned);
+    TestFalse(TEXT("A dead pet is no longer an active target"),Mode->CanUseCompanion(PC,Second,true));
+    const auto AddObstacle=[&](FVector Location,FVector Extent,FRotator Rotation=FRotator::ZeroRotator)
+    {
+        auto* Actor=World->SpawnActor<AActor>();
+        auto* Box=NewObject<UBoxComponent>(Actor);
+        Actor->SetRootComponent(Box);
+        Box->InitBoxExtent(Extent);
+        Box->SetCollisionProfileName(TEXT("BlockAll"));
+        Box->RegisterComponent();
+        Actor->SetActorLocationAndRotation(Location,Rotation);
+    };
+    AddObstacle(FVector(9000,0,-10),FVector(700,500,10));
+    AddObstacle(FVector(9000,0,100),FVector(25,150,100));
+    AddObstacle(FVector(9100,-125,100),FVector(95,25,100));
+    const FVector Start(8820,0,21),Goal(9240,0,21);
+    FCollisionQueryParams WalkingQuery;
+    TArray<FVector> Path;
+    const auto InReach=[&](const FVector& Point)
+    {
+        return FVector::DistSquared(Point,Goal)<FMath::Square(100.) &&
+            !World->LineTraceTestByChannel(Point,Goal,ECC_Visibility,WalkingQuery);
+    };
+    TestTrue(TEXT("Companion finds a walkable attack position around an L-shaped obstacle"),
+        CelestCompanions::FindWalkingPath(*World,Start,Goal,21.,WalkingQuery,InReach,Path));
+    TestTrue(TEXT("Path actually goes around the wall"),
+        Path.ContainsByPredicate([](const FVector& Point){return FMath::Abs(Point.Y)>150.;}));
+    if (!Path.IsEmpty())
+    {
+        TestTrue(TEXT("The path ends within melee range and line of sight"),InReach(Path.Last()));
+        FVector From=Start;
+        for (FVector To : Path)
+        {
+            TestTrue(TEXT("Route segments have ground and clearance"),
+                CelestCompanions::WalkStep(*World,From,To,21.,WalkingQuery));
+            From=To;
+        }
+    }
+    AddObstacle(FVector(9000,0,100),FVector(25,500,100));
+    TestFalse(TEXT("A wall across the entire platform yields no path"),
+        CelestCompanions::FindWalkingPath(*World,Start,Goal,21.,WalkingQuery,InReach,Path));
+    TestTrue(TEXT("An unreachable route leaves no stale waypoints"),Path.IsEmpty());
+    const FRotator RampRotation(38.,0.,0.);
+    const FVector RampSurface(11000.,0.,260.);
+    AddObstacle(RampSurface-RampRotation.RotateVector(FVector(0,0,12.)),FVector(300.,150.,12.),RampRotation);
+    const FVector RampFoot=RampSurface+RampRotation.RotateVector(FVector(-200.,0,0))+FVector(0,0,21.);
+    const FVector RampTop=RampSurface+RampRotation.RotateVector(FVector(180.,0,0))+FVector(0,0,21.);
+    const auto FindRampRoute=[&](const FVector& From,const FVector& To)
+    {
+        return CelestCompanions::FindWalkingPath(*World,From,To,21.,WalkingQuery,[&](const FVector& Point)
+        {
+            return FVector::DistSquared2D(Point,To)<=FMath::Square(50.) && FMath::Abs(Point.Z-To.Z)<=30.;
+        },Path);
+    };
+    TestTrue(TEXT("The pathfinder can walk up a 38-degree ramp"),FindRampRoute(RampFoot,RampTop));
+    TestTrue(TEXT("The pathfinder can walk down a 38-degree ramp"),FindRampRoute(RampTop,RampFoot));
     World->DestroyWorld(false);return true;
 }
 #endif

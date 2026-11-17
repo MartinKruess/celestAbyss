@@ -446,7 +446,8 @@ void ACelestCharacter::BeginSkillAction(double Duration)
         const bool bAdventurerAttack = State &&
             State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) &&
             (CastingSkill == 106 || CastingSkill == 126 || CastingSkill == 248 || CastingSkill == 249 || CastingSkill == 251);
-        const bool bRogueAttack = State && CelestRogue::IsClass(State->Character.ClassKey) && CelestRogue::SkillClip(CastingSkill);
+        const bool bRogueAttack = State && CelestRogue::IsClass(State->Character.ClassKey) &&
+            CelestRogue::SkillClip(CastingSkill) && (CastingSkill != 65 || AreaSequence.bPaid);
         if (bButcherAttack || bAdventurerAttack || bRogueAttack)
             MulticastAdventurerAttackAnimation(CastingSkill);
     }
@@ -613,6 +614,10 @@ void ACelestCharacter::Tick(float Seconds)
     UpdateSoulPresentation(Seconds);
     if (HasAuthority())
     {
+        if (CastingSkill==250 && (State->bDead || State->IsStunned() || State->IsSilenced() || bDashActive ||
+            !CastAction.SupportTarget.IsValid() || GetVelocity().SizeSquared2D()>25. ||
+            GetCharacterMovement()->IsFalling() || !GetCharacterMovement()->GetCurrentAcceleration().IsNearlyZero()))
+            CancelSkillCast();
         if (bSitting && (State->bDead || State->Health.Current <= 0 || CastingSkill || bDashActive ||
                          AutoAttack.bEnabled || !GetCharacterMovement()->IsMovingOnGround() ||
                          GetVelocity().SizeSquared2D() > 25.))

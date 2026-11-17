@@ -6,6 +6,7 @@
 #include "CelestDamagePreviewArea.h"
 #include "CelestTrainingTarget.h"
 #include "CelestCreature.h"
+#include "CelestCompanionState.h"
 #include "CelestStorageAccess.h"
 #include "CelestSkillQuestCube.h"
 #include "Misc/CommandLine.h"
@@ -87,6 +88,7 @@ void ACelestGameMode::Admit(ACelestPlayerController* Controller, const FString& 
         else Mode->RestartPlayer(PC.Get());
         if (!PC->GetPawn())
         { Mode->Disconnect(PC.Get()); PC->ClientAdmissionFailed(TEXT("Spielfigur konnte nicht erzeugt werden.")); return; }
+        CelestCompanions::RestoreSummoned(PC.Get());
         PC->ClientEnteredGame();
         Mode->SpawnInventoryTestItems(PC->GetPawn());
     });
@@ -191,6 +193,7 @@ void ACelestGameMode::EndParticipation(ACelestPlayerController* Controller,bool 
 {
     FCelestGameConnection Record;
     if (!Controller || !Connections.RemoveAndCopyValue(Controller,Record)) return;
+    RemoveCompanions(Controller);
     OpenStorages.Remove(Controller);
     OpenMerchants.Remove(Controller);
     const auto State=Snapshot(Controller,Record);

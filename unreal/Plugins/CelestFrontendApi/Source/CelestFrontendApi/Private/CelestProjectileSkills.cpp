@@ -56,6 +56,22 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         Notice(TEXT("Durch Debuff gerade nicht einsetzbar."));
         return;
     }
+    if (Skill->Number == 133)
+    {
+        StartTamingCast(*Skill, Target);
+        return;
+    }
+    if (Skill->Number == 136 || Skill->Number == 137)
+    {
+        StartCompanionCast(*Skill);
+        return;
+    }
+    if (Skill->Number == 150)
+    {
+        StartCompanionBuff(*Skill);
+        return;
+    }
+    if (Skill->Number == 250) return;
     if (!Skill->DashRanks.IsEmpty())
     {
         StartDash(*Skill);
@@ -301,6 +317,22 @@ void ACelestCharacter::CancelSkillCast()
 }
 void ACelestCharacter::CompleteSkillCast()
 {
+    if (CastingSkill == 150)
+    {
+        CompleteCompanionBuff();
+        return;
+    }
+    if (CastingSkill == 250) return;
+    if (CastingSkill == 133)
+    {
+        CompleteTamingCast();
+        return;
+    }
+    if (CastingSkill == 136 || CastingSkill == 137)
+    {
+        CompleteCompanionCast();
+        return;
+    }
     // These casts have their own rank data. Never dispatch them using a previous attack.
     if (CastAction.Kind == ECelestCastKind::Healing)
     {

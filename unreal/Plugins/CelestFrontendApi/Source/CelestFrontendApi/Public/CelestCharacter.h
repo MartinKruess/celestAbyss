@@ -15,6 +15,11 @@ struct FCelestCastContext
     FCelestProjectileRank AttackRank;
     int32 BuffLevel=0;
     int32 HealingLevel=0;
+    double TamingChance=0.;
+    uint32 TamingTargetLife=0;
+    FString CompanionId;
+    TWeakObjectPtr<class ACelestCompanionActor> SupportTarget;
+    int32 SupportPulses=0;
     TWeakObjectPtr<class ACelestCreature> Target;
     FTimerHandle Timer;
 };
@@ -33,6 +38,7 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     friend class FCelestDanceRockTest;
     friend class FCelestRogueAreaTest;
     friend class FCelestBreakthroughTest;
+    friend class FCelestInventorySliceTest;
 #endif
 public:
     bool IsBeforeWeaponDrawGrip() const;
@@ -143,12 +149,15 @@ public:
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveStart(int32 SkillNumber, float WindupSeconds);
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveRelease();
     void StopAutoAttack();
+    class ACelestCreature* CompanionAttackTarget() const;
     bool IsCastingSkill() const { return CastingSkill!=0; }
+    bool IsCastingLifeTransfer() const { return CastingSkill==250; }
     void EnforceDebuffControls();
     UFUNCTION(Server,Reliable) void ServerCancelCombatAction();
     UPROPERTY(Replicated) bool bCombatActionActive=false;
     UPROPERTY(Replicated) bool bAutoAttackActive=false;
     UFUNCTION(Server,Reliable) void ServerCastToolbarSkill(int32 Bar,int32 Index,class ACelestCreature* Target);
+    UFUNCTION(Server,Reliable) void ServerCastLifeTransfer(int32 Bar,int32 Index,int32 CompanionSlot);
     UFUNCTION(NetMulticast,Unreliable) void MulticastSkillWindup(FVector Aim,float CastSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastShieldSkill(FVector Aim,uint8 Phase,float PlayRate);
     UFUNCTION(NetMulticast,Unreliable) void MulticastArrowFacing(FVector Aim);
@@ -230,9 +239,17 @@ private:
     // The replicated skill number is presentation; this context is Dedicated-only.
     FCelestCastContext CastAction;
     void FinishSkillAction();
+    void StartCompanionBuff(const FCelestSkillSummary& Skill);
+    void CompleteCompanionBuff();
+    void PulseLifeTransfer();
+    void BuffActiveCompanions(int32 Number,int32 Rank,double Duration);
     void StartMovementBuffCast(const FCelestSkillSummary& Skill,class ACelestCreature* Target=nullptr);
     void CompleteMovementBuffCast();
     void StartHealingCast(const FCelestSkillSummary& Skill);
+    void StartTamingCast(const FCelestSkillSummary& Skill, ACelestCreature* Target);
+    void CompleteTamingCast();
+    void StartCompanionCast(const FCelestSkillSummary& Skill);
+    void CompleteCompanionCast();
     void CompleteHealingCast();
     struct FPendingHeal { int32 Number=0; double At=0; double Amount=0; bool bAura=false; };
     TArray<FPendingHeal> PendingHeals;

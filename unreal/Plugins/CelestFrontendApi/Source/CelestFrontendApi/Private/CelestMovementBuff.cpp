@@ -149,6 +149,7 @@ void ACelestCharacter::CompleteMovementBuffCast()
     {if(PC)PC->ClientInventoryNotice(TEXT("Buff abgebrochen: nicht genug Mana."));CancelSkillCast();return;}
     if(!S->SpendMana(R.Mana)){CancelSkillCast();return;}
     S->ActivateMovementBuff(Number,CastAction.BuffLevel,R.DurationSeconds);
+    if(Number==75) BuffActiveCompanions(Number,CastAction.BuffLevel,R.DurationSeconds);
     if(R.ArrowEffects.AncestorCount>0)
     {
         AncestorTarget.Reset();

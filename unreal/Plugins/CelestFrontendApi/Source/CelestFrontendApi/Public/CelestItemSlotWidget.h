@@ -24,6 +24,10 @@ class CELESTFRONTENDAPI_API UCelestItemSlotWidget : public UUserWidget
     GENERATED_BODY()
 public:
     // -2 = storage, -1 = inventory, 0 = F-row, 1 = number row.
+    static constexpr int32 CompanionBar=-3;
+    DECLARE_DELEGATE_OneParam(FCompanionSelected,int32);
+    FCompanionSelected CompanionSelected;
+    void SetCompanionHighlight(bool bSelected);
     void Configure(int32 InBar, int32 InIndex, const FString& InKey=TEXT(""),float Size=56);
     static ECelestItemClickAction ResolveItemClick(int32 SourceBar,bool bStorageOpen,bool bShift,bool bDoubleClick);
 protected:
@@ -46,6 +50,7 @@ private:
     void RefreshSkillCooldown();
     bool HandleItemClick(bool bShift,bool bDoubleClick);
     bool bItemDragStarted=false,bShiftItemPress=false,bDragPreview=false;
+    bool bCompanionCard=false;
     int32 Bar=-1, Index=0;
     FString InstanceId;
     int32 SkillNumber=0;

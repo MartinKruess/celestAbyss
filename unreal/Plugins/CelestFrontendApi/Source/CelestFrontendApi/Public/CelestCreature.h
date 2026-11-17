@@ -93,6 +93,7 @@ public:
     UPROPERTY(EditDefaultsOnly,Category="Celest|Respawn",meta=(ClampMin="0")) float CorpseSeconds=5;
     UPROPERTY(EditDefaultsOnly,Category="Celest|Respawn",meta=(ClampMin="1")) float RespawnSeconds=30;
     virtual void RespawnCreature();
+    bool HasCompanionContribution(const AActor* Companion) const;
     void DespawnCorpse();
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     UPROPERTY(ReplicatedUsing=RefreshCreature) int32 TargetNumber=1;
@@ -116,6 +117,7 @@ protected:
     UFUNCTION() virtual void RefreshCreature();
     UPROPERTY() TObjectPtr<class UTextRenderComponent> CreatureLabel;
     bool bSelected=false;
+    TSet<TWeakObjectPtr<AActor>> CompanionContributors;
     FTransform HomeTransform;
     FTimerHandle CorpseTimer,RespawnTimer;
 };

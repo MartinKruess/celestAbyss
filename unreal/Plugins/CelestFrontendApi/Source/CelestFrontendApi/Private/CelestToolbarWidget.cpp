@@ -2,6 +2,9 @@
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestToolbarLockIcon.h"
+#include "CelestCompanionState.h"
+#include "Components/Image.h"
+#include "Engine/Texture2D.h"
 #include "GameFramework/PlayerController.h"
 #include "CelestUiStyle.h"
 #include "CelestSlotLayout.h"
@@ -38,9 +41,28 @@ void UCelestToolbarWidget::NativeOnInitialized()
         T->SetFont(CelestUi::CompactFont(Font)); T->SetColorAndOpacity(Color); return T;
     };
     auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
+    auto* ToolbarRow = WidgetTree->ConstructWidget<UHorizontalBox>();
+    auto* Anchor = Canvas->AddChildToCanvas(ToolbarRow);
+    Anchor->SetAnchors(FAnchors(.5f, 1));
+    Anchor->SetAlignment(FVector2D(.5f, 1));
+    Anchor->SetPosition(FVector2D(0, -10));
+    Anchor->SetAutoSize(true);
+    constexpr float FormationWidth = 104.f;
+    constexpr float FormationGap = 18.f;
+    // Balance the formation column so the action slots stay centered.
+    auto* LeftSpace = WidgetTree->ConstructWidget<USpacer>();
+    LeftSpace->SetSize({FormationWidth + FormationGap, 0});
+    ToolbarRow->AddChildToHorizontalBox(LeftSpace);
     auto* Main = WidgetTree->ConstructWidget<UVerticalBox>();
-    auto* Anchor = Canvas->AddChildToCanvas(Main); Anchor->SetAnchors(FAnchors(.5f, 1));
-    Anchor->SetAlignment(FVector2D(.5f, 1)); Anchor->SetPosition(FVector2D(0, -10)); Anchor->SetAutoSize(true);
+    ToolbarRow->AddChildToHorizontalBox(Main)->SetVerticalAlignment(VAlign_Bottom);
+    auto* FormationSpace = WidgetTree->ConstructWidget<USizeBox>();
+    FormationSpace->SetWidthOverride(FormationWidth);
+    auto* FormationSlot = ToolbarRow->AddChildToHorizontalBox(FormationSpace);
+    FormationSlot->SetPadding(FMargin(FormationGap, 0, 0, 0));
+    FormationSlot->SetVerticalAlignment(VAlign_Bottom);
+    auto* Formation = WidgetTree->ConstructWidget<UVerticalBox>();
+    FormationSpace->AddChild(Formation);
+    BuildFormationCards(*Formation);
     auto* Frame = WidgetTree->ConstructWidget<UBorder>(); Frame->SetPadding(FMargin(14, 12));
     Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0C1926")).CopyWithNewOpacity(.5f), 8, CelestUi::Color(TEXT("496277"))));
     Frame->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
@@ -243,9 +265,84 @@ void UCelestToolbarWidget::NativeConstruct()
 { Super::NativeConstruct(); if (auto* PC = GetOwningPlayer()) BindState(PC->GetPlayerState<ACelestPlayerState>()); }
 void UCelestToolbarWidget::NativeDestruct()
 { if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle); ChangeHandle.Reset(); Super::NativeDestruct(); }
+void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
+{
+    auto* WolfPortrait=LoadObject<UTexture2D>(nullptr,
+        TEXT("/Game/UI/Icons/Inventory/T_CompanionGrayWolf.T_CompanionGrayWolf"),nullptr,LOAD_NoWarn);
+    for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+    {
+        auto* FormationCell=WidgetTree->ConstructWidget<USizeBox>();
+        FormationCell->SetWidthOverride(104);
+        FormationCell->SetHeightOverride(74);
+        Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,5));
+        auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),
+            FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
+        FormationCell->AddChild(FormationButton);
+        auto* FormationContent=WidgetTree->ConstructWidget<UVerticalBox>();
+        FormationContent->SetVisibility(ESlateVisibility::HitTestInvisible);
+        FormationButton->AddChild(FormationContent);
+        auto* PortraitBox=WidgetTree->ConstructWidget<USizeBox>();
+        PortraitBox->SetWidthOverride(48);
+        PortraitBox->SetHeightOverride(48);
+        auto* PortraitSlot=FormationContent->AddChildToVerticalBox(PortraitBox);
+        PortraitSlot->SetHorizontalAlignment(HAlign_Center);
+        PortraitSlot->SetPadding(FMargin(0,0,0,3));
+        auto* Portrait=WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(),
+            FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex)));
+        Portrait->SetBrushFromTexture(WolfPortrait);
+        PortraitBox->AddChild(Portrait);
+        auto* FormationLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),
+            FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex)));
+        FormationLabel->SetFont(CelestUi::CompactFont(10,true));
+        FormationLabel->SetColorAndOpacity(CelestUi::Ink());
+        FormationLabel->SetJustification(ETextJustify::Center);
+        FormationLabel->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
+        FormationContent->AddChildToVerticalBox(FormationLabel);
+        if (SlotIndex==0) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectFirstFormationCard);
+        if (SlotIndex==1) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectSecondFormationCard);
+        if (SlotIndex==2) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectThirdFormationCard);
+
+    }
+}
+
+void UCelestToolbarWidget::SelectFormationCard(int32 SlotIndex)
+{
+    if (auto* PC=GetOwningPlayer<ACelestPlayerController>()) PC->SelectCompanionSlot(SlotIndex);
+}
+
+void UCelestToolbarWidget::RefreshFormationCards()
+{
+    const auto* PC=GetOwningPlayer<ACelestPlayerController>();
+    const bool bReady=PC && State.IsValid() && State->bCharacterLoaded;
+    for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+    {
+        const auto* Pet=bReady ? State->Progress.Companions.FindByPredicate([SlotIndex](const auto& Entry)
+            {return Entry.FormationSlot==SlotIndex;}) : nullptr;
+        const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
+        auto* FormationButton=CastChecked<UButton>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex))));
+        FormationButton->GetParent()->SetVisibility(Data ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+        if (!Data) continue;
+
+        const auto Color=CelestUi::Color(PC->GetCompanionSelection()==SlotIndex ? TEXT("D8B77D") : TEXT("344D60"));
+        auto Style=CelestUi::Button(false);
+        Style.SetNormalPadding(FMargin(5,2)).SetPressedPadding(FMargin(5,2));
+        const auto Brush=CelestUi::Rounded(CelestUi::Color(TEXT("152A3A")),4,Color);
+        Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
+        FormationButton->SetStyle(Style);
+        auto* FormationLabel=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex))));
+        const FText FormationName=FText::FromString(Data->Type);
+        FormationLabel->SetText(FormationName);
+        FormationButton->SetToolTipText(FormationName);
+        auto* Portrait=CastChecked<UImage>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex))));
+        Portrait->SetVisibility(Pet->Variant==TEXT("world-gray-wolf") && Portrait->GetBrush().GetResourceObject()
+            ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+    }
+}
+
 void UCelestToolbarWidget::Refresh()
 {
     if (!ExperienceLabel) return;
+    RefreshFormationCards();
     // Apply admission settings once. Later stat replication must not undo local clicks
     // while their reliable RPC is still travelling to the Dedicated Server.
     if (!bSettingsLoaded && State.IsValid() && State->bCharacterLoaded)

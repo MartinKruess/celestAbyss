@@ -32,7 +32,12 @@ void ACelestGameMode::SpawnDevMapFixtures()
             {Target->SetTargetNumber(30+I);Target->ConfigureDpsTarget();}
         if(const auto P=Ground(CelestDevMap::monsterPositions[I],52);P.IsSet())
             if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(P.GetValue(),FRotator::ZeroRotator))
-            {Monster->Configure(I==0,3+I);Monster->ItemRewardDefinition=I==0?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion");Monster->ItemRewardAmount=5;}
+            {
+                Monster->Configure(I==0,3+I);
+                Monster->EnableGrayWolfTamingFixture();
+                Monster->ItemRewardDefinition=I==0?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion");
+                Monster->ItemRewardAmount=5;
+            }
     }
     // Keep the synthetic floating-number fixtures outside the expanded arena.
     GetWorld()->SpawnActor<ACelestDamagePreviewArea>(FVector(8500,0,0),FRotator::ZeroRotator);

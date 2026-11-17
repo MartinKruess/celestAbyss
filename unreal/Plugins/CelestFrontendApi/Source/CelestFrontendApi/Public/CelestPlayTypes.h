@@ -23,6 +23,21 @@ struct CELESTFRONTENDAPI_API FCelestToolbarSkill
     UPROPERTY() int32 Number=0;
 };
 
+USTRUCT()
+struct FCelestCompanionRecord
+{
+    GENERATED_BODY()
+    UPROPERTY() FString Id;
+    UPROPERTY() FString Variant;
+    UPROPERTY() int32 Level=1;
+    UPROPERTY() int32 FormationSlot=-1;
+    UPROPERTY() int64 Experience=0;
+    UPROPERTY() int32 Skillpoints=0;
+    UPROPERTY(NotReplicated) bool bSummoned=false;
+    UPROPERTY() int32 Trust=0;
+    UPROPERTY(Transient) int64 ExperienceToNext=0;
+};
+
 USTRUCT(BlueprintType)
 struct CELESTFRONTENDAPI_API FCelestPlayState
 {
@@ -45,6 +60,7 @@ struct CELESTFRONTENDAPI_API FCelestPlayState
     UPROPERTY(NotReplicated) TArray<FCelestSkillCooldown> SavedSkillCooldowns; // UTC; runtime SkillCooldowns supplies owner HUD.
     bool bHasVitals = false;
     UPROPERTY() int32 ForgottenSpellTarget=0;
+    UPROPERTY() TArray<FCelestCompanionRecord> Companions;
     double UnbrokenCooldownRemaining=0;
     double CurrentHealth = 0;
     double CurrentMana = 0;

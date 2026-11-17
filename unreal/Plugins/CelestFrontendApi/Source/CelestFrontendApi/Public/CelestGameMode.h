@@ -34,6 +34,10 @@ public:
     void AssignToolbarItem(ACelestPlayerController* Controller, const FString& Id, int32 Bar, int32 Index);
     void CompactInventory(ACelestPlayerController* Controller);
     void RewardCreature(ACelestPlayerController*,class ACelestCreature*);
+    bool ResolveGrayWolfTaming(ACelestPlayerController*, class ACelestDevMonster*, double Mana, double Cooldown, double Chance);
+    void MoveCompanion(ACelestPlayerController*, const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision);
+    bool CanUseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall);
+    bool UseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall,double Mana,double Cooldown);
     void UseItem(ACelestPlayerController*,const FString& Id,int32 Revision);
     void OpenStorage(ACelestPlayerController*,class ACelestStorageAccess*);
     void OpenMerchant(ACelestPlayerController*,class ACelestMerchant*);
@@ -52,6 +56,7 @@ private:
     friend class FCelestInventorySliceTest;
 #endif
     void SaveInventoryChange(ACelestPlayerController* Controller);
+    void RemoveCompanions(ACelestPlayerController*);
     class ACelestPlayerState* InteractionPlayer(ACelestPlayerController* Controller,bool bRequireAlive=true) const;
     void CompleteInventoryMutation(ACelestPlayerController* Controller,bool bIncrementRevision=true);
     void SpawnInventoryTestItems(APawn* Pawn);

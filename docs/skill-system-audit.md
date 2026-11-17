@@ -608,8 +608,8 @@ Wertespalten werden separat gezählt.
 | 133 | Tamen | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
 | 134 | Bindung | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
 | 135 | Kontrolle | Eigene Passivmechanik fehlt im Spielpfad | Keine aktive Geste pauschal erforderlich | generisch |
-| 136 | Beschwören | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
-| 137 | Zurückrufen | Kein aktiver Spielpfad | Mechanik und Darstellungsfamilie anschließen | generisch |
+| 136 | Beschwören | Ausgewählter Formationsbegleiter wird auf dem Dedicated beschworen. Abenteurer zwei gleichzeitig, übrige Klassen einer. Live mit Grauwolf-Platzhalter geprüft. | Bestätigten Spawn an die Portalvorlage aus `L_SummonPortalReview` anschließen. | generisch |
+| 137 | Zurückrufen | Der Dedicated nimmt den ausgewählten aktiven Begleiter aus der Welt und behält den gespeicherten Fang. Live geprüft. | Bestätigten Rückruf mit dem freigegebenen Ablauf aus `L_RecallPortalReview` / `LS_RecallPortalReview` verbinden. Festes horizontales Portal, Höhe mindestens 200 cm über Boden und 100 cm über der Pet-Oberkante. | generisch |
 | 138 | Zucht | Eigene Passivmechanik fehlt im Spielpfad; Pet-XP-Helfer vorhanden; Begleiter-Auszahlung fehlt | Keine aktive Geste pauschal erforderlich | zugeordnet |
 | 139 | Ausdauertraining | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |
 | 140 | Standhaft | Permanente Wertespalten; Sonderwirkungen separat | Keine aktive Geste pauschal erforderlich | generisch |

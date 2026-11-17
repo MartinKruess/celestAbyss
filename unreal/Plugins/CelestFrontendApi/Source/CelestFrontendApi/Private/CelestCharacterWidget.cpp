@@ -8,6 +8,10 @@
 #include "CelestCharacterHudLayout.h"
 #include "CelestClassEmblems.h"
 #include "CelestBuffStrip.h"
+#include "CelestCompanionActor.h"
+#include "CelestCompanionState.h"
+#include "CelestSkillIcons.h"
+#include "EngineUtils.h"
 #include "Components/Image.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -38,6 +42,7 @@ void UCelestCharacterWidget::NativeOnInitialized()
         ReleaseSlateResources(true);
         WidgetTree = NewObject<UWidgetTree>(this, TEXT("CelestRuntimeHUDTree"));
         BuildCelestCharacterHud(WidgetTree);
+        BuildCompanionCards();
         SetVisibility(ESlateVisibility::SelfHitTestInvisible);
         Title = Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("Title")));
         HUDLevel=Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("HUDLevel")));
@@ -181,6 +186,144 @@ void UCelestCharacterWidget::RefreshStatusPanel()
     }
 }
 
+void UCelestCharacterWidget::BuildCompanionCards()
+{
+    auto* Cards=CastChecked<UVerticalBox>(WidgetTree->FindWidget(TEXT("HudCompanionCards")));
+    UHorizontalBox* Row=nullptr;
+    for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+    {
+        if (SlotIndex%2==0)
+        {
+            Row=WidgetTree->ConstructWidget<UHorizontalBox>();
+            Cards->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,0,0,4));
+        }
+        auto* Cell=WidgetTree->ConstructWidget<USizeBox>();
+        Cell->SetMinDesiredHeight(36);
+        auto* CellSlot=Row->AddChildToHorizontalBox(Cell);
+        CellSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+        if (SlotIndex%2==0) CellSlot->SetPadding(FMargin(0,0,6,0));
+
+        const FName ButtonName(*FString::Printf(TEXT("HudCompanionButton%d"),SlotIndex));
+        auto* Button=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),ButtonName);
+        Cell->AddChild(Button);
+        Button->SetToolTipText(FText::FromString(TEXT("Begleiter fokussieren (B)")));
+        auto* Content=WidgetTree->ConstructWidget<UVerticalBox>();
+        Content->SetVisibility(ESlateVisibility::HitTestInvisible);
+        Button->AddChild(Content);
+        if (SlotIndex==0) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectFirstCompanion);
+        if (SlotIndex==1) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectSecondCompanion);
+        if (SlotIndex==2) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectThirdCompanion);
+
+        const FName TitleName(*FString::Printf(TEXT("HudCompanionName%d"),SlotIndex));
+        auto* Name=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TitleName);
+        Name->SetFont(CelestUi::CompactFont(11,true));
+        Name->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
+        Name->SetColorAndOpacity(CelestUi::Ink());
+        Content->AddChildToVerticalBox(Name);
+
+        auto* Track=WidgetTree->ConstructWidget<USizeBox>();
+        Track->SetHeightOverride(12);
+        Content->AddChildToVerticalBox(Track);
+        auto* Layer=WidgetTree->ConstructWidget<UOverlay>();
+        Track->AddChild(Layer);
+        const FName BarName(*FString::Printf(TEXT("HudCompanionHealth%d"),SlotIndex));
+        auto* Bar=WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(),BarName);
+        FProgressBarStyle Style;
+        Style.SetBackgroundImage(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),3,FLinearColor::Transparent,0));
+        Style.SetFillImage(CelestUi::Rounded(CelestUi::Color(TEXT("BE3B4C")),3,FLinearColor::Transparent,0));
+        Bar->SetWidgetStyle(Style);
+        Bar->SetFillColorAndOpacity(FLinearColor::White);
+        auto* BarSlot=Layer->AddChildToOverlay(Bar);
+        BarSlot->SetHorizontalAlignment(HAlign_Fill);
+        BarSlot->SetVerticalAlignment(VAlign_Fill);
+        const FName StatusName(*FString::Printf(TEXT("HudCompanionStatus%d"),SlotIndex));
+        auto* Status=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),StatusName);
+        Status->SetFont(CelestUi::CompactFont(9,true));
+        Status->SetColorAndOpacity(CelestUi::Ink());
+        auto* StatusSlot=Layer->AddChildToOverlay(Status);
+        StatusSlot->SetHorizontalAlignment(HAlign_Center);
+        StatusSlot->SetVerticalAlignment(VAlign_Center);
+
+        auto* Buffs=WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass(),
+            FName(*FString::Printf(TEXT("HudCompanionBuffs%d"),SlotIndex)));
+        Buffs->SetVisibility(ESlateVisibility::Collapsed);
+        Content->AddChildToVerticalBox(Buffs)->SetHorizontalAlignment(HAlign_Center);
+        for (int32 Number : {75,150})
+        {
+            auto* IconBox=WidgetTree->ConstructWidget<USizeBox>();
+            IconBox->SetWidthOverride(16);
+            IconBox->SetHeightOverride(16);
+            Buffs->AddChildToHorizontalBox(IconBox)->SetPadding(FMargin(1,2,1,0));
+            auto* Icon=WidgetTree->ConstructWidget<UImage>();
+            Icon->SetBrushFromTexture(CelestSkillIcon(Number));
+            IconBox->AddChild(Icon);
+        }
+    }
+    Row->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USizeBox>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+}
+
+void UCelestCharacterWidget::SelectCompanionCard(int32 SlotIndex)
+{
+    if (auto* PC=GetOwningPlayer<ACelestPlayerController>()) PC->SetCompanionFocus(SlotIndex);
+}
+
+void UCelestCharacterWidget::RefreshCompanionCards()
+{
+    auto* Cards=WidgetTree->FindWidget(TEXT("HudCompanionCards"));
+    if (!Cards) return;
+    const auto* PC=GetOwningPlayer<ACelestPlayerController>();
+    const bool bReady=PC && State.IsValid() && State->bCharacterLoaded;
+    const ACelestCompanionActor* Active[CelestCompanions::FormationCapacity]{};
+    if (bReady && GetWorld())
+        for (TActorIterator<ACelestCompanionActor> Pet(GetWorld()); Pet; ++Pet)
+        {
+            const int32 SlotIndex=Pet->GetHudFormationSlot();
+            if (Pet->GetOwner()==PC && !Pet->IsActorBeingDestroyed() && SlotIndex>=0 && SlotIndex<UE_ARRAY_COUNT(Active))
+                Active[SlotIndex]=*Pet;
+        }
+    bool bHasCards=false;
+    const auto SetCardStyle=[](UButton& Button,bool bSelected)
+    {
+        auto Style=CelestUi::Button(false);
+        Style.SetNormalPadding(FMargin(5,2)).SetPressedPadding(FMargin(5,2));
+        const auto Color=CelestUi::Color(bSelected ? TEXT("D8B77D") : TEXT("344D60"));
+        const auto Brush=CelestUi::Rounded(CelestUi::Color(TEXT("152A3A")),4,Color);
+        Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
+        Button.SetStyle(Style);
+    };
+    bool bHasThirdCard=false;
+    for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+    {
+        const auto* Pet=bReady ? State->Progress.Companions.FindByPredicate([SlotIndex](const auto& Entry)
+            {return Entry.FormationSlot==SlotIndex;}) : nullptr;
+        const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
+        auto* Button=CastChecked<UButton>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionButton%d"),SlotIndex))));
+        Button->SetVisibility(Data && Active[SlotIndex] ? ESlateVisibility::Visible : ESlateVisibility::Hidden);
+        if (!Data) continue;
+        if (!Active[SlotIndex]) continue;
+
+        bHasCards=true;
+        bHasThirdCard|=SlotIndex==2;
+        SetCardStyle(*Button,PC->GetCompanionFocus()==SlotIndex);
+
+        auto* Name=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionName%d"),SlotIndex))));
+        Name->SetText(FText::FromString(FString::Printf(TEXT("%d · %s"),SlotIndex+1,Data->Type)));
+        auto* Bar=CastChecked<UProgressBar>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionHealth%d"),SlotIndex))));
+        const float Health=Active[SlotIndex]->GetHealthFraction();
+        Bar->SetPercent(Health);
+        auto* Status=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionStatus%d"),SlotIndex))));
+        Status->SetText(FText::FromString(FString::Printf(TEXT("%d %%"),FMath::RoundToInt(Health*100.f))));
+        auto* Buffs=CastChecked<UHorizontalBox>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionBuffs%d"),SlotIndex))));
+        const uint8 Mask=Active[SlotIndex]->GetBuffMask();
+        Buffs->SetVisibility(Mask ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+        for (int32 Index=0; Index<2; ++Index)
+            Buffs->GetChildAt(Index)->SetVisibility(Mask&(1<<Index) ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+    }
+    auto* Group=CastChecked<UVerticalBox>(Cards);
+    Group->GetChildAt(1)->SetVisibility(bHasThirdCard ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+    Group->SetVisibility(bHasCards ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+}
+
 void UCelestCharacterWidget::BindState(ACelestPlayerState* NewState)
 {
     if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle);
@@ -196,6 +339,7 @@ void UCelestCharacterWidget::NativeDestruct()
 void UCelestCharacterWidget::Refresh()
 {
     RefreshStatusPanel();
+    if (!Detailed()) RefreshCompanionCards();
     if (Title && HPText && MPText && HPBar && MPBar)
     {
         const bool Ready = State.IsValid() && State->bCharacterLoaded && State->Stats.Revision > 0 && State->Health.bReady && State->Mana.bReady;

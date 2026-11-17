@@ -1,4 +1,5 @@
 #include "CelestInventoryTypes.h"
+#include "CelestCompanionState.h"
 
 namespace { bool ValidId(const FString& Id)
 {
@@ -82,7 +83,7 @@ bool FCelestInventoryState::Transfer(const FString& Id,bool bDeposit,int32 Count
     for(auto& D:Dest) if(D.DefinitionId==DefinitionId)
     {const int32 Added=FMath::Min(Remaining,Limit-D.Amount);D.Amount+=Added;Remaining-=Added;}
     for(int32 Slot=0;Remaining && Slot<Capacity;++Slot) if(!Dest.ContainsByPredicate([&](const auto& D){return D.Slot==Slot;}))
-    {auto New=*E;New.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();New.Slot=Slot;New.Amount=FMath::Min(Remaining,Limit);Remaining-=New.Amount;Dest.Add(New);}
+    {auto New=*E;if(!CelestCompanions::IsCard(DefinitionId))New.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();New.Slot=Slot;New.Amount=FMath::Min(Remaining,Limit);Remaining-=New.Amount;Dest.Add(New);}
     if(Remaining) return false;
     E->Amount-=Count;
     if(E->Amount==0)
@@ -167,7 +168,7 @@ bool FCelestInventoryState::AssignItem(const FString& Id, int32 Bar, int32 Index
 {
     // Row zero is F1-F10. Number/special bars must never accept inventory items.
     if (bLocked || Bar != 0 || Index < 0 || Index >= 10 || !IsValid()
-        || !Entries.ContainsByPredicate([&](const auto& E) { return E.InstanceId == Id; })) return false;
+        || !Entries.ContainsByPredicate([&](const auto& E) { return E.InstanceId == Id && !CelestCompanions::IsCard(E.DefinitionId); })) return false;
     const int32 Previous = Toolbar.IndexOfByKey(Id);
     if (Previous == Index) return true;
     // Moving between occupied slots swaps the two references, never the bag entries.

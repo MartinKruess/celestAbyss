@@ -48,6 +48,13 @@ const schema = new mongoose.Schema({
     tamable: {type: Boolean, default: undefined},
     mountable: {type: Boolean, default: undefined},
   },
+  taming: {
+    maximumBaseChance: {type: Number, min: 0, max: 1},
+    bindingStoneKey: String,
+  },
+  companionDescription_de: String,
+  companionType_de: String,
+  companionRarity_de: String,
   bodyTemplateKey: {type: String, default: undefined},
   skillNumbers: {type: [Number], default: undefined},
   pending: [String],

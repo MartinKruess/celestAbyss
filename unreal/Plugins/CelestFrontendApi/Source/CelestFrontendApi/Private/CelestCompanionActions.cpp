@@ -1,0 +1,404 @@
+#include "CelestCharacter.h"
+#include "CelestCompanionActor.h"
+#include "CelestCompanionState.h"
+#include "CelestCreature.h"
+#include "CelestGameMode.h"
+#include "CelestPlayerController.h"
+#include "CelestPlayerState.h"
+#include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "TimerManager.h"
+
+namespace
+{
+    constexpr int32 Summon=136, Recall=137;
+    constexpr int32 PowerOfPet=150, LifeTransfer=250;
+#include "CelestCompanionSupportRanks.inl"
+    bool IsCastingStationary(const ACelestCharacter& Pawn)
+    {
+        const auto* Movement=Pawn.GetCharacterMovement();
+        return Pawn.GetVelocity().SizeSquared2D()<=25. && !Movement->IsFalling() &&
+            Movement->GetCurrentAcceleration().IsNearlyZero();
+    }
+
+    TArray<ACelestCompanionActor*> ActivePets(UWorld* World,const AController* Player)
+    {
+        TArray<ACelestCompanionActor*> Result;
+        for (TActorIterator<ACelestCompanionActor> It(World); It; ++It)
+            if (IsValid(*It) && It->IsAlive() && It->GetOwner()==Player) Result.Add(*It);
+        return Result;
+    }
+
+    int32 SummonLimit(const ACelestPlayerState& State)
+    {
+        return State.Character.ClassKey.Equals(TEXT("adventurer"),ESearchCase::IgnoreCase) ? 2 : 1;
+    }
+
+    ACelestCompanionActor* SpawnCompanion(ACelestPlayerController* Player,ACelestCharacter* Pawn,
+        const FCelestCompanionRecord& Pet,const TArray<ACelestCompanionActor*>& Active,bool bRestoring)
+    {
+        const int32 Index=Active.ContainsByPredicate([](const auto* Actor){return Actor->UsesFirstSide();}) ? 1 : 0;
+        const FVector Origin=Pawn->GetActorLocation();
+        const FVector Forward=Pawn->GetActorForwardVector();
+        const FVector Side=Pawn->GetActorRightVector()*(Index==0 ? 1. : -1.);
+        const FVector Offsets[]={Forward*190.+Side*65.,Side*95.,-Forward*105.+Side*65.,-Side*95.};
+        auto* World=Pawn->GetWorld();
+        FCollisionQueryParams Query;
+        Query.AddIgnoredActor(Pawn);
+        for (int32 Attempt=0; Attempt<(bRestoring ? UE_ARRAY_COUNT(Offsets) : 1); ++Attempt)
+        {
+            FVector Spawn=Origin+Offsets[Attempt];
+            FHitResult Ground;
+            if (World->LineTraceTestByChannel(Origin,Spawn,ECC_WorldStatic,Query)
+                || !World->LineTraceSingleByChannel(Ground,Spawn+FVector(0,0,100),Spawn-FVector(0,0,300),ECC_WorldStatic,Query)
+                || Ground.ImpactNormal.Z<.65) continue;
+            Spawn.Z=Ground.ImpactPoint.Z+21.;
+            if (World->OverlapBlockingTestByChannel(Spawn,FQuat::Identity,ECC_WorldStatic,
+                FCollisionShape::MakeSphere(19.),Query)
+                || Active.ContainsByPredicate([&](const auto* Actor)
+                    {return FVector::DistSquared2D(Spawn,Actor->GetActorLocation())<FMath::Square(65.);})) continue;
+            FActorSpawnParameters Params;
+            Params.Owner=Player;
+            auto* Actor=World->SpawnActor<ACelestCompanionActor>(Spawn,Pawn->GetActorRotation(),Params);
+            if (Actor) Actor->Configure(Pet,Pawn,Index);
+            return Actor;
+        }
+        return nullptr;
+    }
+}
+
+void ACelestCharacter::BuffActiveCompanions(int32 Number,int32 Rank,double Duration)
+{
+    for (auto* Pet : ActivePets(GetWorld(),GetController())) Pet->ApplySupportBuff(Number,Rank,Duration);
+}
+
+void ACelestCharacter::StartCompanionBuff(const FCelestSkillSummary& Skill)
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* PC=Cast<ACelestPlayerController>(GetController());
+    const double Now=GetWorld()->GetTimeSeconds();
+    if (!State || !PC || !IsCastingStationary(*this) || Skill.LearnedLevel<1 || Skill.LearnedLevel>UE_ARRAY_COUNT(PetBuffRanks) ||
+        State->SkillCooldownRemaining(PowerOfPet,Now)>0.) return;
+    if (ActivePets(GetWorld(),PC).IsEmpty())
+    {
+        PC->ClientInventoryNotice(TEXT("Beschwöre zuerst einen Begleiter."));
+        return;
+    }
+    const auto& Rank=PetBuffRanks[Skill.LearnedLevel-1];
+    const double Mana=State->EffectiveSkillMana(Rank.Mana,PowerOfPet);
+    if (!State->Mana.bReady || State->Mana.Current<Mana) return;
+    CancelHealingAura();
+    CastingSkill=PowerOfPet;
+    CastAction.BuffLevel=Skill.LearnedLevel;
+    BeginSkillAction(Rank.CastSeconds);
+    GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::CompleteSkillCast,Rank.CastSeconds,false);
+}
+
+void ACelestCharacter::CompleteCompanionBuff()
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    const auto* Skill=State ? State->Skills.FindByPredicate([](const auto& Entry){return Entry.Number==PowerOfPet;}) : nullptr;
+    const int32 Level=CastAction.BuffLevel;
+    const double Now=GetWorld()->GetTimeSeconds();
+    if (!HasAuthority() || !State || !State->bCharacterLoaded || State->bDead || !Skill || !State->CanUseSkill(*Skill) ||
+        Skill->LearnedLevel!=Level || Level<1 || Level>UE_ARRAY_COUNT(PetBuffRanks) || !IsCastingStationary(*this) ||
+        State->SkillCooldownRemaining(PowerOfPet,Now)>0. || ActivePets(GetWorld(),GetController()).IsEmpty())
+    {
+        CancelSkillCast();
+        return;
+    }
+    const auto& Rank=PetBuffRanks[Level-1];
+    if (!State->SpendMana(State->EffectiveSkillMana(Rank.Mana,PowerOfPet)))
+    {
+        CancelSkillCast();
+        return;
+    }
+    BuffActiveCompanions(PowerOfPet,Level,Rank.Duration);
+    State->RecordSkillCooldown(PowerOfPet,State->EffectiveSkillCooldown(Rank.Cooldown,PowerOfPet),Now);
+    FinishSkillAction();
+    State->StatsChanged.Broadcast();
+    State->ForceNetUpdate();
+}
+
+void ACelestCharacter::ServerCastLifeTransfer_Implementation(int32 Bar,int32 Index,int32 CompanionSlot)
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* PC=Cast<ACelestPlayerController>(GetController());
+    if (!HasAuthority() || !PC || !State || !State->bCharacterLoaded || State->bDead || State->Health.Current<=0. ||
+        CastingSkill || bDashActive || GetWorldTimerManager().IsTimerActive(ArrowWaveTimer) || !IsCastingStationary(*this)) return;
+    const auto* Binding=State->Progress.ToolbarSkills.FindByPredicate([=](const auto& Entry)
+        {return Entry.Bar==Bar && Entry.Index==Index && Entry.Number==LifeTransfer;});
+    const auto* Skill=Binding ? State->Skills.FindByPredicate([](const auto& Entry){return Entry.Number==LifeTransfer;}) : nullptr;
+    if (!Skill || !Skill->bLearnedLevelKnown || Skill->LearnedLevel<1 ||
+        Skill->LearnedLevel>UE_ARRAY_COUNT(LifeTransferRanks) || !State->CanUseSkill(*Skill) ||
+        State->SkillCooldownRemaining(LifeTransfer,GetWorld()->GetTimeSeconds())>0.) return;
+    const auto Active=ActivePets(GetWorld(),PC);
+    auto* const* Target=Active.FindByPredicate([=](const auto* Pet){return Pet->GetHudFormationSlot()==CompanionSlot;});
+    if (!Target)
+    {
+        PC->ClientInventoryNotice(TEXT("Wähle einen beschworenen Begleiter für Lebenstransfer."));
+        return;
+    }
+    CancelHealingAura();
+    StopAutoAttack();
+    CastingSkill=LifeTransfer;
+    CastAction.HealingLevel=Skill->LearnedLevel;
+    CastAction.SupportTarget=*Target;
+    const auto& Rank=LifeTransferRanks[CastAction.HealingLevel-1];
+    BeginSkillAction(LifeTransferCastSeconds+LifeTransferPulseCount*Rank.Interval);
+    GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::PulseLifeTransfer,LifeTransferCastSeconds+Rank.Interval,false);
+}
+
+void ACelestCharacter::PulseLifeTransfer()
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* Target=CastAction.SupportTarget.Get();
+    const auto* Skill=State ? State->Skills.FindByPredicate([](const auto& Entry){return Entry.Number==LifeTransfer;}) : nullptr;
+    const int32 Level=CastAction.HealingLevel;
+    if (!HasAuthority() || CastingSkill!=LifeTransfer || !State || !State->bCharacterLoaded || State->bDead ||
+        !Skill || Skill->LearnedLevel!=Level || Level<1 || Level>UE_ARRAY_COUNT(LifeTransferRanks) ||
+        !State->CanUseSkill(*Skill) || !IsCastingStationary(*this) ||
+        bDashActive || !IsValid(Target) || !Target->IsAlive() || Target->GetOwner()!=GetController())
+    {
+        CancelSkillCast();
+        return;
+    }
+    const auto& Rank=LifeTransferRanks[Level-1];
+    if (State->Health.Current<=Rank.HealthCost || !State->Mana.bReady || !State->SpendMana(Rank.ManaCost))
+    {
+        CancelSkillCast();
+        return;
+    }
+    State->ChangeHealth(-Rank.HealthCost);
+    Target->Heal(Rank.Heal);
+    if (++CastAction.SupportPulses==1)
+    {
+        State->RecordSkillCooldown(LifeTransfer,State->EffectiveSkillCooldown(Rank.Cooldown,LifeTransfer),GetWorld()->GetTimeSeconds());
+        State->StatsChanged.Broadcast();
+        State->ForceNetUpdate();
+    }
+    if (CastAction.SupportPulses>=LifeTransferPulseCount) FinishSkillAction();
+    else GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::PulseLifeTransfer,Rank.Interval,false);
+}
+
+void CelestCompanions::RestoreSummoned(ACelestPlayerController* Player)
+{
+    auto* State=Player->GetPlayerState<ACelestPlayerState>();
+    auto* Pawn=Cast<ACelestCharacter>(Player->GetPawn());
+    if (!Pawn || !Pawn->HasAuthority() || !State || !State->bCharacterLoaded || State->bDead) return;
+    auto Active=ActivePets(Pawn->GetWorld(),Player);
+    for (int32 Slot=0; Slot<FormationCapacity && Active.Num()<SummonLimit(*State); ++Slot)
+    {
+        const auto* Pet=State->Progress.Companions.FindByPredicate([Slot](const auto& Entry)
+            {return Entry.FormationSlot==Slot && Entry.bSummoned;});
+        if (Pet && !Active.ContainsByPredicate([Pet](const auto* Actor){return Actor->PetId==Pet->Id;}))
+            if (auto* Actor=SpawnCompanion(Player,Pawn,*Pet,Active,true)) Active.Add(Actor);
+    }
+}
+
+void CelestCompanions::AwardActiveExperience(UWorld* World,ACelestPlayerController* Player,int64 Award,const ACelestCreature& Creature)
+{
+    auto* State=Player->GetPlayerState<ACelestPlayerState>();
+    const auto* Breed=State ? State->Skills.FindByPredicate([](const auto& Skill){return Skill.Number==138;}) : nullptr;
+    if (!State || Award<=0) return;
+    for (auto* Actor : ActivePets(World,Player))
+    {
+        auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Actor->PetId;});
+        if (!Pet) continue;
+        if (Pet->Trust<100 && Creature.HasCompanionContribution(Actor)) ++Pet->Trust;
+        if (Breed && GrantExperience(*Pet,State->GetStatProfile(),Award,Breed->LearnedLevel))
+            Actor->UpdateLevel(Pet->Level);
+    }
+}
+
+void ACelestPlayerController::SelectCompanionSlot(int32 Slot)
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    if (!State || !State->bCharacterLoaded || Slot<0 || Slot>=CelestCompanions::FormationCapacity) return;
+    CompanionSelection=Slot;
+    ServerSelectCompanion(Slot);
+    State->StatsChanged.Broadcast();
+}
+
+void ACelestPlayerController::SetCompanionFocus(int32 Slot)
+{
+    if (Slot==CompanionFocus) return;
+    if (Slot!=INDEX_NONE)
+    {
+        const auto Active=ActivePets(GetWorld(),this);
+        if (!Active.ContainsByPredicate([Slot](const auto* Pet){return Pet->GetHudFormationSlot()==Slot;})) return;
+        const bool bWasApproaching=ApproachTarget.IsValid();
+        CancelAttackApproach();
+        if (auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()); PawnCharacter && (PawnCharacter->bAutoAttackActive || bWasApproaching))
+            PawnCharacter->ServerCancelCombatAction();
+    }
+    CompanionFocus=Slot;
+    if (auto* Enemy=TrainingTarget.Get(); Enemy && Enemy->IsAlive())
+        Enemy->SetSelected(CompanionFocus==INDEX_NONE);
+    if (auto* State=GetPlayerState<ACelestPlayerState>()) State->StatsChanged.Broadcast();
+}
+
+void ACelestPlayerController::CycleCompanionSelection()
+{
+    if (!IsTrainingInputAllowed()) return;
+    const auto Active=ActivePets(GetWorld(),this);
+    for (int32 Slot=CompanionFocus+1; Slot<CelestCompanions::FormationCapacity; ++Slot)
+    {
+        if (Active.ContainsByPredicate([Slot](const auto* Pet){return Pet->GetHudFormationSlot()==Slot;}))
+        {
+            SetCompanionFocus(Slot);
+            return;
+        }
+    }
+    SetCompanionFocus(INDEX_NONE);
+}
+
+void ACelestPlayerController::ServerSelectCompanion_Implementation(int32 Slot)
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if (State && State->bCharacterLoaded && Slot>=0 && Slot<CelestCompanions::FormationCapacity)
+        CompanionSelection=Slot;
+}
+
+FString ACelestPlayerController::SelectedCompanionId() const
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    const auto* Pet=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry)
+        {return Entry.FormationSlot==CompanionSelection;}) : nullptr;
+    return Pet ? Pet->Id : FString{};
+}
+
+void ACelestPlayerController::RequestMoveCompanion(const FString& Id,int32 FormationSlot,int32 BagSlot)
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if (bEnteredGame && State) ServerMoveCompanion(Id,FormationSlot,BagSlot,State->Progress.Inventory.Revision);
+}
+
+void ACelestPlayerController::ServerMoveCompanion_Implementation(const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision)
+{
+    if (Id.Len()==32)
+        if (auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->MoveCompanion(this,Id,FormationSlot,BagSlot,Revision);
+}
+
+void ACelestGameMode::MoveCompanion(ACelestPlayerController* Player,const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision)
+{
+    auto* State=InteractionPlayer(Player);
+    if (!State || State->Progress.Inventory.Revision!=Revision) return;
+    const auto Active=ActivePets(GetWorld(),Player);
+    for (const auto* Actor : Active)
+    {
+        const auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Actor->PetId;});
+        if (Actor->PetId==Id || (Pet && FormationSlot>=0 && Pet->FormationSlot==FormationSlot))
+        {
+            Player->ClientInventoryNotice(TEXT("Rufe den Begleiter vor dem Verschieben zurück."));
+            return;
+        }
+    }
+    if (CelestCompanions::Move(State->Progress,Id,FormationSlot,BagSlot)) CompleteInventoryMutation(Player);
+}
+
+bool ACelestGameMode::CanUseCompanion(ACelestPlayerController* Player,const FString& Id,bool bRecall)
+{
+    const auto* State=InteractionPlayer(Player);
+    if (!State || !Cast<ACelestCharacter>(Player->GetPawn()) || Id.IsEmpty() ||
+        !State->Progress.Companions.ContainsByPredicate([&](const auto& Pet){return Pet.Id==Id && Pet.FormationSlot>=0;}))
+        return false;
+    const auto Active=ActivePets(GetWorld(),Player);
+    const bool bAlreadyOut=Active.ContainsByPredicate([&](const auto* Pet){return Pet->PetId==Id;});
+    if (bRecall) return bAlreadyOut;
+    return !bAlreadyOut && Active.Num()<SummonLimit(*State);
+}
+
+bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString& Id,bool bRecall,double Mana,double Cooldown)
+{
+    if (!CanUseCompanion(Player,Id,bRecall)) return false;
+    auto* Pawn=CastChecked<ACelestCharacter>(Player->GetPawn());
+    auto* State=Player->GetPlayerState<ACelestPlayerState>();
+    auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Id;});
+    const auto Active=ActivePets(GetWorld(),Player);
+    ACelestCompanionActor* Actor=nullptr;
+    if (bRecall) Actor=*Active.FindByPredicate([&](const auto* Pet){return Pet->PetId==Id;});
+    else
+    {
+        Actor=SpawnCompanion(Player,Pawn,*Pet,Active,false);
+        if (!Actor)
+        {
+            Player->ClientInventoryNotice(TEXT("Hier ist kein Platz zum Beschwören."));
+            return false;
+        }
+    }
+    if (!State->SpendMana(Mana))
+    {
+        if (!bRecall) Actor->Destroy();
+        return false;
+    }
+    const FTransform PortalTransform(FRotator(0,Pawn->GetActorRotation().Yaw-90.,0),Actor->GetActorLocation()-FVector(0,0,21));
+    if (auto* Portal=GetWorld()->SpawnActorDeferred<ACelestCompanionPortal>(ACelestCompanionPortal::StaticClass(),PortalTransform))
+    {
+        Portal->Initialize(bRecall);
+        Portal->FinishSpawning(PortalTransform);
+    }
+    for (auto& Entry : State->Progress.Companions)
+        Entry.bSummoned=Entry.Id==Id ? !bRecall : Active.ContainsByPredicate([&](const auto* Deployed){return Deployed->PetId==Entry.Id;});
+    if (bRecall) Actor->Destroy();
+    State->RecordSkillCooldown(bRecall ? Recall : Summon,Cooldown,GetWorld()->GetTimeSeconds());
+    State->StatsChanged.Broadcast();
+    State->ForceNetUpdate();
+    SaveInventoryChange(Player);
+    return true;
+}
+
+void ACelestGameMode::RemoveCompanions(ACelestPlayerController* Player)
+{
+    for (auto* Pet : ActivePets(GetWorld(),Player)) Pet->Destroy();
+}
+
+ACelestCreature* ACelestCharacter::CompanionAttackTarget() const
+{
+    auto* Target=AutoAttackTarget.Get();
+    return AutoAttack.bEnabled && IsValid(Target) && Target->IsAlive() ? Target : nullptr;
+}
+
+void ACelestCharacter::StartCompanionCast(const FCelestSkillSummary& Skill)
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* Player=Cast<ACelestPlayerController>(GetController());
+    auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>();
+    if (!State || !Player || !Mode) return;
+    const bool bRecall=Skill.Number==Recall;
+    const FString Id=Player->SelectedCompanionId();
+    if (!Mode->CanUseCompanion(Player,Id,bRecall))
+    {
+        Player->ClientInventoryNotice(bRecall ? TEXT("Der ausgewählte Begleiter ist nicht beschworen.")
+            : TEXT("Wähle einen Begleiter in der Formation und prüfe das Beschwörungslimit."));
+        return;
+    }
+    if (!State->CanAffordSkillMana(5.,Skill.Number) || State->SkillCooldownRemaining(Skill.Number,GetWorld()->GetTimeSeconds())>0. ||
+        (!bRecall && (GetVelocity().SizeSquared2D()>25. || GetCharacterMovement()->IsFalling()))) return;
+    const double Duration=bRecall ? 0. : State->EffectiveSkillCast(1.,Skill.Number);
+    CastAction=FCelestCastContext{};
+    CastAction.CompanionId=Id;
+    CastingSkill=Skill.Number;
+    BeginSkillAction(Duration);
+    if (Duration<=0.) CompleteCompanionCast();
+    else GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::CompleteSkillCast,Duration,false);
+}
+
+void ACelestCharacter::CompleteCompanionCast()
+{
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* Player=Cast<ACelestPlayerController>(GetController());
+    auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>();
+    const int32 Number=CastingSkill;
+    const auto* Skill=State ? State->Skills.FindByPredicate([Number](const auto& Entry){return Entry.Number==Number;}) : nullptr;
+    if (!Skill || Skill->LearnedLevel<1 || !State->CanUseSkill(*Skill) || !Mode ||
+        State->SkillCooldownRemaining(Number,GetWorld()->GetTimeSeconds())>0. ||
+        (Number==Summon && (GetVelocity().SizeSquared2D()>25. || GetCharacterMovement()->IsFalling())) ||
+        !Mode->UseCompanion(Player,CastAction.CompanionId,Number==Recall,State->EffectiveSkillMana(5.,Number),
+            State->EffectiveSkillCooldown(5.,Number)))
+    {
+        CancelSkillCast();
+        return;
+    }
+    FinishSkillAction();
+}

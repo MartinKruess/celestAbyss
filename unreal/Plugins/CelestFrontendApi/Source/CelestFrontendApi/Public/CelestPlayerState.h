@@ -136,6 +136,7 @@ public:
     void Deactivate();
     FCelestPlayState Snapshot() const;
     bool GrantExperience(int64 Amount);
+    const FCelestStatProfile& GetStatProfile() const { return Profile; }
     bool RefreshLearnedStats();
     int32 CompleteTestSkillQuests();
     void RegenerateVitals();

@@ -124,6 +124,17 @@ const characterSchema = mongoose.Schema({
         toolbar: { type: [String], default: () => Array(10).fill('') },
     }, { _id: false }), default: () => ({}) },
     currentHealth: { type: Number, min: 0 },
+    grayWolfCompanionLevel: { type: Number, min: 1, max: 200 },
+    companions: { type: [new Schema({
+        id: {type: String, required: true},
+        variant: {type: String, required: true},
+        level: {type: Number, min: 1, max: 200, required: true},
+        experience: {type: Number, min: 0, required: true},
+        skillpoints: {type: Number, min: 0, required: true},
+        formationSlot: {type: Number, min: -1, max: 2, required: true},
+        summoned: {type: Boolean},
+        trust: {type: Number, min: 0, max: 100},
+    }, {_id: false})], default: undefined },
     currentMana: { type: Number, min: 0 },
     // Only the Dedicated API may set these fields; hidden from ordinary character replies.
     activePlay: { type: new Schema({

@@ -127,6 +127,7 @@ void ACelestPlayerController::EscapeCombat()
     if(StorageWindow&&StorageWindow->IsInViewport()){CloseStorage();return;}
     if(IsMerchantOpen()){CloseMerchant();return;}
     if(InventoryWindow&&InventoryWindow->IsInViewport()){ToggleInventory();return;}
+    if(CompanionFocus!=INDEX_NONE){SetCompanionFocus(INDEX_NONE);return;}
     if(auto* C=Cast<ACelestCharacter>(GetPawn()))
     {
         if(!C->bCombatActionActive)bAwaitingCombatCancel=false;

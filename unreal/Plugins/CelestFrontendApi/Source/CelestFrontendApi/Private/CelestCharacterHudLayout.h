@@ -6,6 +6,7 @@
 #include "Components/SizeBox.h"
 #include "Components/Border.h"
 #include "Components/VerticalBox.h"
+#include "Components/HorizontalBox.h"
 #include "Components/VerticalBoxSlot.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -24,7 +25,7 @@ inline void BuildCelestCharacterHud(UWidgetTree* Tree)
     Panel->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")).CopyWithNewOpacity(.94f), 7, CelestUi::Color(TEXT("344D60"))));
     auto* HudColumn=Tree->ConstructWidget<UVerticalBox>();Width->AddChild(HudColumn);
     auto* Frame=Tree->ConstructWidget<UOverlay>();HudColumn->AddChildToVerticalBox(Frame);
-    Frame->SetVisibility(ESlateVisibility::HitTestInvisible);
+    Frame->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
     auto* PanelSlot=Frame->AddChildToOverlay(Panel); PanelSlot->SetHorizontalAlignment(HAlign_Fill); PanelSlot->SetVerticalAlignment(VAlign_Fill);
     auto* Column = Tree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
     auto* Title = Tree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Title"));
@@ -49,7 +50,11 @@ inline void BuildCelestCharacterHud(UWidgetTree* Tree)
     };
     AddResource(TEXT("HPBar"), TEXT("HPText"), CelestUi::Color(TEXT("BE3B4C")),24);
     AddResource(TEXT("MPBar"), TEXT("MPText"), CelestUi::Color(TEXT("3377C5")),22);
+    auto* CompanionCards=Tree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(),TEXT("HudCompanionCards"));
+    Column->AddChildToVerticalBox(CompanionCards)->SetPadding(FMargin(0,4,0,0));
+    CompanionCards->SetVisibility(ESlateVisibility::Collapsed);
     auto* Badges=Tree->ConstructWidget<UCanvasPanel>();
+    Badges->SetVisibility(ESlateVisibility::HitTestInvisible);
     auto* BadgeLayer=Frame->AddChildToOverlay(Badges); BadgeLayer->SetHorizontalAlignment(HAlign_Fill); BadgeLayer->SetVerticalAlignment(VAlign_Fill);
     auto* ClassIcon=Tree->ConstructWidget<UImage>(UImage::StaticClass(),TEXT("ClassEmblem"));
     ClassIcon->SetVisibility(ESlateVisibility::Hidden);

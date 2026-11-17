@@ -92,6 +92,19 @@ public:
     UFUNCTION(Client, Reliable) void ClientInventoryNotice(const FString& Message);
     class ACelestWorldPickup* FindNearbyPickup() const;
     bool RequestToolbarItem(const FString& Id, int32 Bar, int32 Index);
+    void SelectCompanionSlot(int32 Slot);
+    int32 GetCompanionSelection() const { return CompanionSelection; }
+    int32 GetCompanionFocus() const { return CompanionFocus; }
+    void SetCompanionFocus(int32 Slot);
+    UFUNCTION(Server,Reliable) void ServerSelectCompanion(int32 Slot);
+    UFUNCTION(Server,Reliable) void ServerMoveCompanion(const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision);
+    void RequestMoveCompanion(const FString& Id,int32 FormationSlot,int32 BagSlot);
+    FString SelectedCompanionId() const;
+private:
+    void CycleCompanionSelection();
+    int32 CompanionSelection=0;
+    int32 CompanionFocus=INDEX_NONE;
+public:
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMouseControl();
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PrintCharacterData();
 private:

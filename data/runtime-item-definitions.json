@@ -2,6 +2,31 @@
   "version": 1,
   "items": [
     {
+      "key": "pet-card-world-gray-wolf",
+      "name": "Begleiterkarte · Grauwolf",
+      "stackLimit": 1,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": false
+    },
+    {
+      "key": "binding-stone-common",
+      "name": "Gewöhnlicher Bindungsstein",
+      "stackLimit": 99,
+      "minimumLevel": 1,
+      "health": 0,
+      "mana": 0,
+      "cooldownSeconds": 0,
+      "thumbnail": "ItemImages/Originals/gewöhnlich.png",
+      "sellable": false,
+      "sellPrice": 0,
+      "questItem": false
+    },
+    {
       "key": "item-x",
       "name": "Item X",
       "stackLimit": 1,

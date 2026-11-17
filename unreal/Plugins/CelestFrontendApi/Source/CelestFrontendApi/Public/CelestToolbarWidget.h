@@ -11,6 +11,7 @@ class UButton;
 class UCelestToolbarLockIcon;
 class UCelestToolbarDockIcon;
 class UHorizontalBox;
+class UVerticalBox;
 
 UENUM(BlueprintType)
 enum class ECelestToolbarBar : uint8 { Skills, ItemsAndSkills, LeftSpecialSkills, RightSpecialSkills };
@@ -41,6 +42,12 @@ protected:
     virtual void NativeOnMouseLeave(const FPointerEvent& Event) override;
 private:
     void Refresh();
+    void BuildFormationCards(UVerticalBox& Formation);
+    void RefreshFormationCards();
+    void SelectFormationCard(int32 Slot);
+    UFUNCTION() void SelectFirstFormationCard() { SelectFormationCard(0); }
+    UFUNCTION() void SelectSecondFormationCard() { SelectFormationCard(1); }
+    UFUNCTION() void SelectThirdFormationCard() { SelectFormationCard(2); }
     void UpdateExperienceHover(const FPointerEvent& Event);
     void RefreshDockMode();
     void RefreshExperienceVisibility();

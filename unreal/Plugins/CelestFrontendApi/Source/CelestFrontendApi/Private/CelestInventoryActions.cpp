@@ -1,6 +1,8 @@
 #include "CelestInteraction.h"
 #include "CelestGameMode.h"
 #include "CelestCreature.h"
+#include "CelestDevMonster.h"
+#include "CelestCompanionState.h"
 #include "CelestWorldPickup.h"
 #include "CelestStorageAccess.h"
 #include "CelestPlayerController.h"
@@ -19,9 +21,25 @@ void ACelestGameMode::RewardCreature(ACelestPlayerController* PC,ACelestCreature
     const int32 Count=Creature->ItemRewardAmount;
     const auto* Definition=Bag.Definition(Key);if(!Definition||Count<1||Count>1000000)return;
     const bool DropAllowed=CelestLoot::MayReceiveWorldDrop(*Definition);
+    const int32 PreviousLevel=PS->Progress.Level;
+    const int64 PreviousXp=PS->Progress.Experience;
     if(!PS->GrantExperience(Creature->ExperienceReward))return;
+    int64 Granted=PS->Progress.Experience-PreviousXp;
+    for (int32 Level=PreviousLevel; Level<PS->Progress.Level; ++Level)
+        Granted+=PS->GetStatProfile().ExperienceToNext.FindRef(Level);
+    CelestCompanions::AwardActiveExperience(GetWorld(),PC,Granted,*Creature);
     Bag.Gold+=Creature->GoldReward;++Bag.Revision;
     if(DropAllowed)if(auto* Drop=GetWorld()->SpawnActor<ACelestWorldPickup>(Creature->GetActorLocation()+FVector(70,0,-25),FRotator::ZeroRotator))Drop->SetItem(Key,PS->Character.CharacterId,Count);
+    const auto* Wolf = Cast<ACelestDevMonster>(Creature);
+    const auto* Companion = Wolf ? CelestCompanions::Definition(Wolf->TamingVariant()) : nullptr;
+    const auto* Stone = Companion ? Bag.Definition(Companion->Stone) : nullptr;
+    if (Wolf && Wolf->IsGrayWolfTamingFixture() && Stone && CelestLoot::MayReceiveWorldDrop(*Stone)
+        && FMath::RandBool())
+    {
+        if (auto* Drop = GetWorld()->SpawnActor<ACelestWorldPickup>(
+            Creature->GetActorLocation() + FVector(-70,0,-25), FRotator::ZeroRotator))
+            Drop->SetItem(Stone->Key, PS->Character.CharacterId, 1);
+    }
     PC->ClientInventoryNotice(FString::Printf(TEXT("+%lld Gold · +%lld XP"),Creature->GoldReward,Creature->ExperienceReward));
     CompleteInventoryMutation(PC,false);
 }

@@ -2,6 +2,7 @@
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
 #include "CelestCharacter.h"
+#include "CelestCompanionState.h"
 #include "CelestDedicatedApiSubsystem.h"
 #include "Engine/World.h"
 #include "Engine/GameInstance.h"
@@ -27,5 +28,7 @@ void ACelestGameMode::RespawnPlayer(ACelestPlayerController* PC)
     }
     if(!GetWorld()->FindTeleportSpot(Pawn,Point,Rotation)||!Pawn->TeleportTo(Point,Rotation))
     {PC->ClientInventoryNotice(TEXT("Der Wiederbelebungspunkt ist blockiert. Bitte erneut versuchen."));return;}
-    PS->Progress.Position=Point;PS->ReviveAtCheckpoint();SaveLifecycle(PC);
+    PS->Progress.Position=Point;PS->ReviveAtCheckpoint();
+    CelestCompanions::RestoreSummoned(PC);
+    SaveLifecycle(PC);
 }

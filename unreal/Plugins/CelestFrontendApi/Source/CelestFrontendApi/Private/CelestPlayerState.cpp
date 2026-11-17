@@ -46,6 +46,8 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     ClearDebuffs();
     UnbrokenCooldownUntil=GetWorld()->GetTimeSeconds()+Admission.State.UnbrokenCooldownRemaining;
     Character = Admission.Character; Progress = Admission.State; Profile = Admission.StatProfile;
+    for (auto& Pet : Progress.Companions)
+        Pet.ExperienceToNext=Profile.ExperienceToNext.FindRef(Pet.Level);
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.Level);
     Progress.HighestLevel=FMath::Max(Progress.HighestLevel,Progress.CompletedSkillQuests.Contains(TEXT("specialization"))?40:Progress.CompletedSkillQuests.Contains(TEXT("foundation"))?10:1);
     Character.ClassKey=CelestClasses::LineageKey(Character.ClassKey);

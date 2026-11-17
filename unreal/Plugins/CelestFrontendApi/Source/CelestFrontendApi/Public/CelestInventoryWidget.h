@@ -28,6 +28,7 @@ protected:
     TWeakObjectPtr<ACelestPlayerState> State;
     FDelegateHandle Changed;
     UPROPERTY(Transient) TArray<TObjectPtr<class UCelestItemSlotWidget>> ItemSlots;
+    UPROPERTY(Transient) TArray<TObjectPtr<class UCelestItemSlotWidget>> FormationItems;
     UPROPERTY(Transient) TObjectPtr<class UButton> AllButton;
     UPROPERTY(Transient) TObjectPtr<class UButton> EquipmentButton;
     UPROPERTY(Transient) TObjectPtr<class UButton> MaterialButton;
@@ -41,5 +42,18 @@ protected:
     UFUNCTION() void ToggleEquipment();
     UFUNCTION() void ToggleMaterials();
     UFUNCTION() void CompactInventory();
+    UFUNCTION() void ToggleCompanions();
+    UFUNCTION() void CloseCompanions();
+    UFUNCTION() void ShowCompanionInfo();
+    UFUNCTION() void ShowCompanionAttributes();
+    UFUNCTION() void ShowCompanionAbilities();
+    UFUNCTION() void ShowActiveCompanionAbilities();
+    UFUNCTION() void ShowPassiveCompanionAbilities();
+    void BuildCompanionDetails(UVerticalBox* Column);
+    void SelectCompanionPage(int32 Index);
+    void SelectCompanionAbilityPage(int32 Index);
+    void SelectCompanionSlot(int32 Index);
+    void RefreshCompanionDetails();
+    int32 SelectedCompanionSlot=0;
     UFUNCTION() void Close();
 };

@@ -102,6 +102,8 @@ void ACelestCharacter::ServerCastDodgeRoll_Implementation(FVector Direction)
     if (!Roll || !Roll->bLearnedLevelKnown || Roll->LearnedLevel < 1)
         return;
 
+    if (CastingSkill==250 && Roll->DashRanks.IsValidIndex(Roll->LearnedLevel-1) && State->CanUseSkill(*Roll))
+        CancelSkillCast();
     PendingDashDirection = Direction.GetSafeNormal2D();
     StartDash(*Roll);
     PendingDashDirection = FVector::ZeroVector;
@@ -110,6 +112,15 @@ void ACelestCharacter::ServerCastDodgeRoll_Implementation(FVector Direction)
 void ACelestCharacter::ServerCastMovementSkill_Implementation(int32 Bar,int32 Index,FVector Direction)
 {
  if(!HasAuthority()||Direction.ContainsNaN()||Direction.SizeSquared()>1.01)return;
+ if(CastingSkill==250)
+ {
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    const auto* Binding=State ? State->Progress.ToolbarSkills.FindByPredicate([=](const auto& Entry)
+        {return Entry.Bar==Bar && Entry.Index==Index;}) : nullptr;
+    const auto* Skill=Binding ? State->Skills.FindByPredicate([&](const auto& Entry){return Entry.Number==Binding->Number;}) : nullptr;
+    if(!Skill || !Skill->DashRanks.IsValidIndex(Skill->LearnedLevel-1) || !State->CanUseSkill(*Skill))return;
+    CancelSkillCast();
+ }
  PendingDashDirection=FVector(Direction.X,Direction.Y,0).GetSafeNormal();
  ServerCastToolbarSkill_Implementation(Bar,Index,nullptr);PendingDashDirection=FVector::ZeroVector;
 }

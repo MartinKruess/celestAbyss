@@ -20,6 +20,7 @@ import { publicBanReason } from '../security/accountBan.js';
 import { runtimeItemCatalog } from './runtimeItems.js';
 import { normalizeActiveBuffs } from './buffSkills.js';
 import { normalizeSkillCooldowns } from './skillCooldowns.js';
+import { normalizeCompanions } from './companionState.js';
 
 const id = value => typeof value === 'string' && /^[a-f\d]{24}$/i.test(value);
 const secret = value => typeof value === 'string' && /^[A-Za-z\d_-]{43}$/.test(value);
@@ -30,8 +31,13 @@ export const inactivePlay = () => ({ 'activePlay.closed': { $ne: false } });
 // Scalar gameplay fields and the bounded HUD profile. Inventories/skills stay in their own systems.
 export function normalizePlayState(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state)
-    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['skillCooldowns', 'hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills', 'completedSkillQuests', 'activeBuffs','isDead','highestLevel','respawnPoint','unbrokenCooldownRemaining','forgottenSpellTarget'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
+    || !['experience,level,moral,position,skillpoints', 'currentHealth,currentMana,experience,level,moral,position,skillpoints'].includes(Object.keys(state).filter(key => !['skillCooldowns', 'hudProfile', 'inventoryState', 'learnedSkills', 'toolbarSkills', 'completedSkillQuests', 'activeBuffs','isDead','highestLevel','respawnPoint','unbrokenCooldownRemaining','forgottenSpellTarget','grayWolfCompanionLevel','companions'].includes(key)).sort().join(','))) throw characterError('INVALID_SAVE_STATE', 400);
   const lifecycle = {};
+  if ('grayWolfCompanionLevel' in state) {
+    const level = state.grayWolfCompanionLevel;
+    if (!Number.isInteger(level) || level < 1 || level > 200) throw characterError('INVALID_COMPANION_LEVEL', 400);
+    lifecycle.grayWolfCompanionLevel = level;
+  }
   if ('skillCooldowns' in state) lifecycle.skillCooldowns = normalizeSkillCooldowns(state.skillCooldowns);
   if('unbrokenCooldownRemaining' in state){if(!Number.isFinite(state.unbrokenCooldownRemaining)||state.unbrokenCooldownRemaining<0||state.unbrokenCooldownRemaining>86400)throw characterError('INVALID_SAVE_STATE',400);lifecycle.unbrokenCooldownRemaining=state.unbrokenCooldownRemaining;}
   if ('highestLevel' in state) {
@@ -48,6 +54,8 @@ export function normalizePlayState(state) {
   }
   const hud = 'hudProfile' in state ? { hudProfile: normalizeHudProfile(state.hudProfile) } : {};
   const inventory = 'inventoryState' in state ? { inventoryState: normalizeInventoryState(state.inventoryState) } : {};
+  if ('companions' in state) lifecycle.companions = normalizeCompanions(state.companions, inventory.inventoryState);
+  else if (inventory.inventoryState) normalizeCompanions([], inventory.inventoryState);
   const ranks = 'learnedSkills' in state ? { learnedSkills: normalizeLearnedSkills(state.learnedSkills) } : {};
   if('forgottenSpellTarget' in state){const n=state.forgottenSpellTarget;if(!Number.isInteger(n)||n<0||n===222||n>263||(n>0&&(!ranks.learnedSkills?.some(r=>r.number===222)||!ranks.learnedSkills?.some(r=>r.number===n))))throw characterError('INVALID_FORGOTTEN_TARGET',400);lifecycle.forgottenSpellTarget=n;}
   const buffs = 'activeBuffs'  in state ? { activeBuffs: normalizeActiveBuffs(state.activeBuffs,ranks.learnedSkills) } : {};
@@ -124,6 +132,11 @@ export function createPlayService({ tickets = PlayTicketModel, characters = Char
         document.classProgression=characterClassIdentity(document);
         document.hudProfile = document.hudProfile ? normalizeHudProfile(document.hudProfile) : defaultHudProfile();
         document.inventoryState = document.inventoryState ? normalizeInventoryState(document.inventoryState, { upgradeLegacy: true }) : emptyInventoryState();
+        const legacyWolf = document.grayWolfCompanionLevel > 0 ? [{
+          id: digest('legacy-gray-wolf:' + characterID).slice(0,32), variant: 'world-gray-wolf',
+          level: 1, experience: 0, skillpoints: 0, formationSlot: 0,
+        }] : [];
+        document.companions = normalizeCompanions(document.companions ?? legacyWolf, document.inventoryState);
         document.toolbarSkills = normalizeToolbarSkills(document.toolbarSkills ?? [], document.learnedSkills ?? [], document.inventoryState);
         return { playSessionId, sequence: 0, leaseExpiresAt: expiresAt.toISOString(), character: document, statProfile, skillCatalog, skillBonusCatalog:await loadCharacterSkillBonusCatalog(document), itemCatalog: runtimeItemCatalog };
       });

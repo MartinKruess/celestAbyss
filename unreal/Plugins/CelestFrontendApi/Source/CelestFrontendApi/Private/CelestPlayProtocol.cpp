@@ -3,6 +3,7 @@
 #include "CelestArrowProjectile.h"
 #include "CelestBatchArea.h"
 #include "CelestPlayTypes.h"
+#include "CelestCompanionState.h"
 #include "CelestInventoryProtocol.h"
 #include "CelestFrontendProtocol.h"
 #include "Dom/JsonObject.h"
@@ -646,6 +647,33 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
     Parsed.bHasSavedPosition = (*Character)->TryGetStringField(TEXT("lastSavedAt"), LastSaved) || !Parsed.State.Position.IsNearlyZero();
     if(Parsed.State.bDead&&(!Parsed.State.bHasVitals||Parsed.State.CurrentHealth!=0||!Parsed.State.ActiveBuffs.IsEmpty()))return false;
     if((*Character)->HasField(TEXT("forgottenSpellTarget"))){double TargetNumber;if(!Integer(*Character,TEXT("forgottenSpellTarget"),0,263,TargetNumber)||TargetNumber==222)return false;Parsed.State.ForgottenSpellTarget=int32(TargetNumber);if(TargetNumber>0&&(!Parsed.State.LearnedSkills.ContainsByPredicate([](const auto& R){return R.Number==222;})||!Parsed.State.LearnedSkills.ContainsByPredicate([=](const auto& R){return R.Number==TargetNumber;})))return false;}
+    if ((*Character)->HasField(TEXT("companions")))
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Pets;
+        if (!(*Character)->TryGetArrayField(TEXT("companions"), Pets) || Pets->Num()>CelestCompanions::Capacity) return false;
+        for (const auto& Value : *Pets)
+        {
+            const TSharedPtr<FJsonObject>* Item;
+            FCelestCompanionRecord Pet;
+            double PetLevel, PetXp, PetPoints, Formation;
+            if (!Value->TryGetObject(Item) || !(*Item)->TryGetStringField(TEXT("id"),Pet.Id) ||
+                !(*Item)->TryGetStringField(TEXT("variant"),Pet.Variant) ||
+                !Integer(*Item,TEXT("level"),1,200,PetLevel) ||
+                !(*Item)->TryGetNumberField(TEXT("experience"),PetXp) ||
+                !FMath::IsFinite(PetXp) || PetXp<0. || PetXp>90071992547409. ||
+                !Integer(*Item,TEXT("skillpoints"),0,199,PetPoints) ||
+                !Integer(*Item,TEXT("formationSlot"),-1,2,Formation)) return false;
+            const int64 Hundredths=FMath::RoundToInt64(PetXp*100.);
+            if (double(Hundredths)/100.!=PetXp) return false;
+            if ((*Item)->HasField(TEXT("summoned")) && !(*Item)->TryGetBoolField(TEXT("summoned"),Pet.bSummoned)) return false;
+            double Trust=0;
+            if ((*Item)->HasField(TEXT("trust")) && !Integer(*Item,TEXT("trust"),0,100,Trust)) return false;
+            Pet.Trust=int32(Trust);
+            Pet.Level=int32(PetLevel); Pet.Experience=Hundredths; Pet.Skillpoints=int32(PetPoints); Pet.FormationSlot=int32(Formation);
+            Parsed.State.Companions.Add(MoveTemp(Pet));
+        }
+    }
+    if (!CelestCompanions::IsValid(Parsed.State)) return false;
     for(auto& Skill:Parsed.Skills)Skill.bCanReceiveLevelBonus=Parsed.BonusSkills.ContainsByPredicate([&](const auto& V){return V.Number==Skill.Number;});
     Out = MoveTemp(Parsed); return true;
 }
@@ -658,6 +686,25 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
     if(!FMath::IsFinite(State.UnbrokenCooldownRemaining)||State.UnbrokenCooldownRemaining<0||State.UnbrokenCooldownRemaining>86400)return false;
     if(State.ForgottenSpellTarget<0||State.ForgottenSpellTarget>263||State.ForgottenSpellTarget==222)return false;
     Body->SetNumberField(TEXT("forgottenSpellTarget"),State.ForgottenSpellTarget);
+    if (!CelestCompanions::IsValid(State)) return false;
+    if (!State.Companions.IsEmpty())
+    {
+        TArray<TSharedPtr<FJsonValue>> Pets;
+        for (const auto& Pet : State.Companions)
+        {
+            auto Item = MakeShared<FJsonObject>();
+            Item->SetStringField(TEXT("id"),Pet.Id);
+            Item->SetStringField(TEXT("variant"),Pet.Variant);
+            Item->SetNumberField(TEXT("level"),Pet.Level);
+            Item->SetNumberField(TEXT("experience"),double(Pet.Experience)/100.);
+            Item->SetNumberField(TEXT("skillpoints"),Pet.Skillpoints);
+            Item->SetNumberField(TEXT("formationSlot"),Pet.FormationSlot);
+            if (Pet.bSummoned) Item->SetBoolField(TEXT("summoned"),true);
+            if (Pet.Trust>0) Item->SetNumberField(TEXT("trust"),Pet.Trust);
+            Pets.Add(MakeShared<FJsonValueObject>(Item));
+        }
+        Body->SetArrayField(TEXT("companions"),Pets);
+    }
     Body->SetNumberField(TEXT("unbrokenCooldownRemaining"),State.UnbrokenCooldownRemaining);
     Body->SetObjectField(TEXT("inventoryState"),CelestInventoryProtocol::Serialize(State.Inventory));
     TArray<TSharedPtr<FJsonValue>> Ranks; TSet<int32> Numbers;

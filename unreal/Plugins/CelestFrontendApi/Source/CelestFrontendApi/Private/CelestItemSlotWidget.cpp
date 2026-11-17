@@ -1,4 +1,5 @@
 #include "CelestItemSlotWidget.h"
+#include "CelestCompanionState.h"
 #include "CelestSkillIcons.h"
 #include "CelestItemIcons.h"
 #include "CelestPlayerState.h"
@@ -41,6 +42,13 @@ void UCelestItemSlotWidget::NativeOnInitialized()
 }
 void UCelestItemSlotWidget::Configure(int32 InBar,int32 InIndex,const FString& InKey,float Size)
 { if (auto* Box=Cast<USizeBox>(WidgetTree->RootWidget)) { Box->SetWidthOverride(Size); Box->SetHeightOverride(Size); } Bar=InBar; Index=InIndex; if (KeyLabel) KeyLabel->SetText(FText::FromString(InKey)); Refresh(); }
+void UCelestItemSlotWidget::SetCompanionHighlight(bool bSelected)
+{
+    auto* Box=CastChecked<USizeBox>(WidgetTree->RootWidget);
+    auto* Border=CastChecked<UBorder>(Box->GetChildAt(0));
+    Border->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("142737")),4,
+        CelestUi::Color(bSelected ? TEXT("D8B77D") : TEXT("3C5363"))));
+}
 void UCelestItemSlotWidget::NativeConstruct()
 {
     Super::NativeConstruct(); if(bDragPreview)return;
@@ -99,6 +107,23 @@ void UCelestItemSlotWidget::Refresh()
 {
     if (bDragPreview||!Label) return;
     InstanceId.Reset(); SkillNumber=0;
+    bCompanionCard=false;
+    if (Bar==CompanionBar)
+    {
+        const auto* Pet=State.IsValid() ? State->Progress.Companions.FindByPredicate([this](const auto& Entry)
+            {return Entry.FormationSlot==Index;}) : nullptr;
+        if (Pet) InstanceId=Pet->Id;
+        const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
+        Label->SetText(FText::FromString(Data ? FString::Printf(TEXT("Stufe %d"),Pet->Level) : TEXT("Leer")));
+        if (auto* Position=Cast<UOverlaySlot>(Label->Slot))
+        {
+            Position->SetHorizontalAlignment(HAlign_Center);
+            Position->SetVerticalAlignment(VAlign_Center);
+        }
+        SkillIcon->SetVisibility(ESlateVisibility::Collapsed);
+        SetToolTipText(Data ? FText::FromString(Data->Name) : FText::GetEmpty());
+        return;
+    }
     if (State.IsValid() && State->bCharacterLoaded)
     {
         const auto& Bag=State->Progress.Inventory;
@@ -108,7 +133,10 @@ void UCelestItemSlotWidget::Refresh()
     }
     const auto* Item=State.IsValid()?(Bar==-2?State->Progress.Inventory.StorageEntries:State->Progress.Inventory.Entries).FindByPredicate([&](const auto& E){return E.InstanceId==InstanceId;}):nullptr;
     const auto* ItemDef=Item?State->Progress.Inventory.Definition(Item->DefinitionId):nullptr;
-    Label->SetText(FText::FromString(Item&&ItemDef?FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount):TEXT("")));
+    bCompanionCard=ItemDef && CelestCompanions::IsCard(ItemDef->Key);
+    Label->SetText(FText::FromString(bCompanionCard ? FString(TEXT("Pet")) : Item&&ItemDef
+        ? FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount)
+        : FString{}));
     if (SkillNumber>0)
     {
         SkillIcon->SetBrush(FSlateBrush());
@@ -136,10 +164,27 @@ void UCelestItemSlotWidget::Refresh()
     }
     else
     {
-        const TCHAR* Help=Bar==-2?TEXT("Doppelklick: ganzen Stapel entnehmen · Shift+Klick: Menge wählen\nShift+Ziehen: aufteilen"):
-            Bar==-1?TEXT("Doppelklick: benutzen; bei offenem Lager: ganzen Stapel einlagern\nShift+Klick bei offenem Lager: Menge wählen · Shift+Ziehen: aufteilen"):
-            TEXT("Klick: benutzen");
-        const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,Help):FText::GetEmpty();
+        const bool bBindingStone = ItemDef && ItemDef->Key.StartsWith(TEXT("binding-stone-"), ESearchCase::CaseSensitive);
+        const bool bStoredMaterial = bBindingStone || bCompanionCard;
+        FString Help;
+        if (bBindingStone)
+            Help = TEXT("Zähmreagenz: Im Inventar mitführen, Kreatur auswählen und Tamen einsetzen.");
+        if (bCompanionCard)
+            Help = TEXT("Begleiterkarte: Ziehe sie aus dem Inventar in die Formation.");
+        if (Bar == -2)
+        {
+            if (!Help.IsEmpty()) Help += TEXT("\n\n");
+            Help += TEXT("Doppelklick: ganzen Stapel entnehmen · Shift+Klick: Menge wählen\nShift+Ziehen: aufteilen");
+        }
+        else if (Bar == -1)
+        {
+            Help += bStoredMaterial ? TEXT("\n\nBei offenem Lager per Doppelklick einlagern")
+                : TEXT("Doppelklick: benutzen; bei offenem Lager: ganzen Stapel einlagern");
+            Help += TEXT("\nShift+Klick bei offenem Lager: Menge wählen · Shift+Ziehen: aufteilen");
+        }
+        else if (!bStoredMaterial)
+            Help = TEXT("Klick: benutzen");
+        const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,*Help):FText::GetEmpty();
         if(Tooltip.IsEmpty()){SetToolTip(nullptr);SetToolTipText(FText::GetEmpty());}
         else if(!GetToolTipText().EqualTo(Tooltip)||!GetToolTip()||GetToolTip()==SkillTooltip)
         {SetToolTipText(Tooltip);SetToolTip(MakeCelestItemInfoBox(this,Tooltip));}
@@ -148,7 +193,13 @@ void UCelestItemSlotWidget::Refresh()
 FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPointerEvent& Event)
 {
     bItemDragStarted=false;bShiftItemPress=Event.IsShiftDown();
-    if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty())
+    if (Bar==CompanionBar && Event.GetEffectingButton()==EKeys::LeftMouseButton)
+    {
+        CompanionSelected.ExecuteIfBound(Index);
+        return InstanceId.IsEmpty() ? FReply::Handled() : UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
+    }
+    if (Bar==CompanionBar) return FReply::Handled();
+    if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty()&&(Bar==-2 || !bCompanionCard))
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())){if(Bar==-2)PC->RequestItemTransfer(InstanceId,false);else PC->RequestUseItem(InstanceId);}return FReply::Handled();}
     if (InstanceId.IsEmpty() && SkillNumber==0) return Bar>=0?FReply::Handled():FReply::Unhandled();
     if (Bar>=0 && State.IsValid() && State->Progress.ToolbarSettings.bIsLocked) return FReply::Handled();
@@ -186,6 +237,17 @@ bool UCelestItemSlotWidget::NativeOnDrop(const FGeometry&,const FDragDropEvent& 
 {
     auto* Drag=Cast<UCelestItemDragOperation>(Operation); auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());
     if (!Drag || !PC) return false;
+    if (Bar==CompanionBar)
+    {
+        if (Drag->SourceBar==CompanionBar || Drag->SourceBar==-1)
+            PC->RequestMoveCompanion(Drag->InstanceId,Index,INDEX_NONE);
+        return true;
+    }
+    if (Drag->SourceBar==CompanionBar)
+    {
+        if (Bar==-1) PC->RequestMoveCompanion(Drag->InstanceId,INDEX_NONE,Index);
+        return true;
+    }
     // An invalid target consumes the drop but never clears the source.
     if (Bar>=0) { if (Drag->SkillNumber>0) PC->RequestToolbarSkill(Drag->SkillNumber,Bar,Index); else PC->RequestToolbarItem(Drag->InstanceId,Bar,Index); }
     else if(Drag->SkillNumber==0)
@@ -213,7 +275,7 @@ bool UCelestItemSlotWidget::HandleItemClick(bool bShift,bool bDoubleClick)
     auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());if(!PC)return false;
     const auto Action=ResolveItemClick(Bar,PC->IsStorageOpen(),bShift,bDoubleClick);
     if(Action==ECelestItemClickAction::None)return false;
-    if(Action==ECelestItemClickAction::Use)PC->RequestUseItem(InstanceId);
+    if(Action==ECelestItemClickAction::Use){if(!bCompanionCard)PC->RequestUseItem(InstanceId);}
     else PC->RequestItemTransfer(InstanceId,Action==ECelestItemClickAction::DepositAll||Action==ECelestItemClickAction::DepositAmount,
         Action==ECelestItemClickAction::DepositAmount||Action==ECelestItemClickAction::WithdrawAmount);
     return true;

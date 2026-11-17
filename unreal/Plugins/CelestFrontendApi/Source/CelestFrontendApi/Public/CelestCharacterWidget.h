@@ -40,6 +40,12 @@ private:
     void BuildStatusPanel();
     void RefreshStatusPanel();
     void Refresh();
+    void BuildCompanionCards();
+    void RefreshCompanionCards();
+    void SelectCompanionCard(int32 Slot);
+    UFUNCTION() void SelectFirstCompanion() { SelectCompanionCard(0); }
+    UFUNCTION() void SelectSecondCompanion() { SelectCompanionCard(1); }
+    UFUNCTION() void SelectThirdCompanion() { SelectCompanionCard(2); }
     UFUNCTION() void Close();
 };
 UCLASS(Blueprintable)

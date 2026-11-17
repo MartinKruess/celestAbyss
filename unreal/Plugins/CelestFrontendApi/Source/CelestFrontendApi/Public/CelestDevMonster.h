@@ -13,6 +13,11 @@ class CELESTFRONTENDAPI_API ACelestDevMonster : public ACelestCreature
 public:
     ACelestDevMonster();
     void Configure(bool Aggressive,int32 Number);
+    bool IsGrayWolfTamingFixture() const { return bGrayWolfTamingFixture; }
+    uint32 GetTamingLife() const { return TamingLife; }
+    void EnableGrayWolfTamingFixture() { bGrayWolfTamingFixture = true; RefreshCreature(); }
+    void CompleteTaming();
+    const TCHAR* TamingVariant() const;
     virtual void BeginPlay() override;
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
     virtual void RespawnCreature() override;
@@ -22,17 +27,24 @@ public:
     virtual void AddThreat(AController* Source,double Amount,bool bFromDamage=true) override;
     void StepAi();
     bool Engage(class ACelestPlayerController* Player);
+    bool RegisterCompanionHit(class ACelestCompanionActor* Pet);
     void ReturnHome();
     UPROPERTY(ReplicatedUsing=RefreshCreature) bool bAggressive=false;
     UPROPERTY(ReplicatedUsing=RefreshCreature) ECelestDevMonsterState Behavior=ECelestDevMonsterState::Idle;
     FVector EngagementOrigin=FVector::ZeroVector;
     TWeakObjectPtr<class ACelestPlayerController> Enemy;
 private:
+    UPROPERTY(ReplicatedUsing=RefreshCreature) bool bGrayWolfTamingFixture=false;
+    uint32 TamingLife=0;
     FVector SpawnPoint=FVector::ZeroVector,WanderPoint=FVector::ZeroVector;
     double NextWander=0,NextAttack=0,LastProgress=0,PreviousDistance=0,IgnoreAggroUntil=0;
     FTimerHandle AiTimer;
+    TWeakObjectPtr<class ACelestCompanionActor> EnemyCompanion;
     bool bConfigured=false;
     bool MoveToward(FVector Goal,double Speed);
     bool VisiblePlayer(class ACelestPlayerController* Player) const;
+    bool CanTargetCompanion(const class ACelestCompanionActor* Pet) const;
+    bool CanSeeCompanion(const class ACelestCompanionActor* Pet) const;
+    void EngageCompanion(class ACelestCompanionActor* Pet);
     virtual void RefreshCreature() override;
 };

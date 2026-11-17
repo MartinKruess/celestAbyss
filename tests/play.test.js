@@ -224,6 +224,50 @@ test('nonstackable inventory and F-row references survive save, retry, logout an
   assert.deepEqual(f.doc.inventoryState,inventoryState);
 });
 
+test('a captured gray wolf and its spent binding stone persist together through admission', async () => {
+  const f=fixture(), play=await admit(f);
+  const inventoryState={...emptyInventoryState(),entries:[
+    {instanceId:'a'.repeat(32),definitionId:'binding-stone-common',slot:0,amount:1},
+  ]};
+  const body=saveBody(play,{state:{...state,inventoryState,grayWolfCompanionLevel:50},release:true});
+  await f.service.save({serverID:'local',characterID,body});
+  const next=await admit(f);
+  assert.equal(next.character.grayWolfCompanionLevel,50);
+  assert.deepEqual(next.character.companions.map(({level,variant,formationSlot})=>({level,variant,formationSlot})),
+    [{level:1,variant:'world-gray-wolf',formationSlot:0}]);
+  assert.deepEqual(next.character.inventoryState,inventoryState);
+});
+
+test('companion cards and formation records retain one identity across save and admission', async () => {
+  const f=fixture(), play=await admit(f);
+  const id='b'.repeat(32), variant='world-gray-wolf';
+  const inventoryState={...emptyInventoryState(),storageEntries:[{instanceId:id,definitionId:'pet-card-'+variant,slot:0,amount:1}]};
+  const companions=[{id,variant,level:1,experience:3.3,skillpoints:0,formationSlot:-1}];
+  const stateWithPet={...state,inventoryState,companions};
+  assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],formationSlot:0}]}),/INVALID_COMPANION_STATE/);
+  assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],experience:3.333}]}),/INVALID_COMPANION_STATE/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{state:stateWithPet,release:true})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,companions);
+  assert.deepEqual(next.character.inventoryState.storageEntries,inventoryState.storageEntries);
+});
+
+test('summoned formation companion survives release and readmission', async () => {
+  const f=fixture(), play=await admit(f);
+  const pet={id:'b'.repeat(32),variant:'world-gray-wolf',level:2,experience:0.6,skillpoints:1,formationSlot:0,summoned:true,trust:41};
+  const withPet={...state,inventoryState:emptyInventoryState(),companions:[pet]};
+  assert.throws(()=>normalizePlayState({...withPet,companions:[{...pet,summoned:1}]}),/INVALID_COMPANION_STATE/);
+  for (const trust of [-1,101,9.5,'10']) {
+    assert.throws(()=>normalizePlayState({...withPet,companions:[{...pet,trust}]}),/INVALID_COMPANION_STATE/);
+  }
+  const storedCard={instanceId:pet.id,definitionId:'pet-card-'+pet.variant,slot:0,amount:1};
+  assert.throws(()=>normalizePlayState({...withPet,inventoryState:{...withPet.inventoryState,storageEntries:[storedCard]},
+    companions:[{...pet,formationSlot:-1}]}),/INVALID_COMPANION_STATE/);
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{state:withPet,release:true})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,[pet]);
+});
+
 test('admission expands the old 20-slot bag without changing items or F bindings', async () => {
   const f=fixture(), instanceId='b'.repeat(32);
   f.doc.inventoryState={capacity:20,entries:[{instanceId,definitionId:'item-x',slot:19}],toolbar:Array(10).fill('')};

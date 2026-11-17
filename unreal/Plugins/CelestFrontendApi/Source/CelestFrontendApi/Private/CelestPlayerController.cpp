@@ -72,6 +72,7 @@ void ACelestPlayerController::SetupInputComponent()
     InputComponent->BindKey(EKeys::RightAlt, IE_Pressed, this, &ACelestPlayerController::ToggleMouseControl);
     InputComponent->BindKey(EKeys::LeftMouseButton,IE_Pressed,this,&ACelestPlayerController::SelectTrainingTarget);
     InputComponent->BindKey(EKeys::Tab,IE_Pressed,this,&ACelestPlayerController::CycleTrainingTarget);
+    InputComponent->BindKey(EKeys::B,IE_Pressed,this,&ACelestPlayerController::CycleCompanionSelection);
     InputComponent->BindKey(EKeys::Escape,IE_Pressed,this,&ACelestPlayerController::EscapeCombat);
     InputComponent->BindKey(EKeys::RightMouseButton,IE_Pressed,this,&ACelestPlayerController::ToggleAutoAttack);
     InputComponent->BindKey(EKeys::T,IE_Pressed,this,&ACelestPlayerController::TrainingSingleAttack);
@@ -146,10 +147,16 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     auto* CharacterPawn=Cast<ACelestCharacter>(GetPawn());if(!CharacterPawn)return;
     // A repeated skill key must not enqueue an approach that cancels its cast.
     // This check precedes target/range/velocity decisions, including charge motion.
-    if(CharacterPawn->IsCastingSkill())return;
     const auto* Skill=State->Skills.FindByPredicate([&](const auto& S){return S.Number==Binding->Number;});
     if(!Skill||!Skill->bLearnedLevelKnown||Skill->LearnedLevel<1)return;
+    if(CharacterPawn->IsCastingSkill() && (!CharacterPawn->IsCastingLifeTransfer() || Skill->DashRanks.IsEmpty()))return;
     if(!State->CanUseSkill(*Skill)){ClientInventoryNotice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
+    if(Skill->Number==250)
+    {
+        CancelAttackApproach();
+        CharacterPawn->ServerCastLifeTransfer(Bar,Index,CompanionFocus);
+        return;
+    }
     if(!Skill->DashRanks.IsEmpty())
     {
         CancelAttackApproach();
@@ -521,6 +528,7 @@ void ACelestPlayerController::SelectTrainingTarget()
 }
 void ACelestPlayerController::SetTrainingTarget(ACelestCreature* Selected)
 {
+    if (Selected) SetCompanionFocus(INDEX_NONE);
     if(TrainingTarget.Get()!=Selected)CancelAttackApproach();
     if(TrainingTarget.IsValid()) TrainingTarget->SetSelected(false);
     if(TrainingTarget.Get()!=Selected)if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))PawnCharacter->ServerUpdateAutoAttackTarget(Selected);
@@ -552,6 +560,7 @@ ACelestCreature* ACelestPlayerController::ResolveTrainingTarget()
 void ACelestPlayerController::ToggleAutoAttack()
 {
     if(!IsTrainingInputAllowed())return;
+    SetCompanionFocus(INDEX_NONE);
     if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))
     {
         if(ApproachTarget.IsValid()||PawnCharacter->bAutoAttackActive)

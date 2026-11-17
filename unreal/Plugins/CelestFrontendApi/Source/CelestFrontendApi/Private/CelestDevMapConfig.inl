@@ -14,6 +14,7 @@ namespace CelestDevMap
     constexpr double attackSpeed=0.7;
     constexpr double movementSpeed=0.95;
     constexpr int32 Level=50;
+    constexpr const TCHAR* monsterTemplate=TEXT("world-gray-wolf");
     const FVector storagePosition=FVector(1150,1400,50);
     const FVector skillNpcPosition=FVector(650,1400,50);
     const FVector merchantPosition=FVector(1100,-1400,50);
