@@ -100,14 +100,19 @@ public:
     UFUNCTION(Server,Reliable) void ServerMoveCompanion(const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision);
     void RequestMoveCompanion(const FString& Id,int32 FormationSlot,int32 BagSlot);
     FString SelectedCompanionId() const;
-private:
-    void CycleCompanionSelection();
-    int32 CompanionSelection=0;
-    int32 CompanionFocus=INDEX_NONE;
-public:
+    void OfferCaughtCompanionName(const FString& Id);
+    UFUNCTION(Server,Reliable) void ServerNameCaughtCompanion(const FString& Id,const FString& Name);
+    UFUNCTION(Client,Reliable) void ClientOfferCompanionName(const FString& Id,const FString& Original);
+    UFUNCTION(Client,Reliable) void ClientCompanionNameResult(const FString& Id,const FString& Error);
     UFUNCTION(BlueprintCallable, Category="Celest|Game") void ToggleMouseControl();
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PrintCharacterData();
 private:
+    void CycleCompanionSelection();
+    FString PendingPetName;
+    FString LastNamedPet;
+    UPROPERTY() TObjectPtr<class UCelestPetNameWidget> PetNameWindow;
+    int32 CompanionSelection=0;
+    int32 CompanionFocus=INDEX_NONE;
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestTargetingTest;
 #endif

@@ -135,7 +135,14 @@ Die vereinbarte Namensvergabe erfolgt einmal direkt nach einer erfolgreichen
 Zähmung. Bereits gefangene Begleiter erhalten dadurch keine nachträgliche
 Umbenennung. Eine spätere Namensänderung über ein Item oder eine Freischaltung
 bleibt eine gesonderte Erweiterung. Die Eingabe, Speicherung und Anzeige des
-individuellen Namens sind noch umzusetzen.
+individuellen Namens erfolgen über ein einmaliges Pop-up mit vorausgefülltem
+Artnamen und Bestätigen. Der Dedicated akzeptiert die Eingabe ausschließlich
+für den zuletzt erfolgreich gezähmten Begleiter derselben Sitzung und schließt
+die Freigabe nach der ersten Bestätigung. Ein Verbindungsende vor Bestätigung
+belässt den Artnamen. Erlaubt sind wie bei Charakternamen Unicode-Buchstaben,
+Ziffern, Unterstrich und Bindestrich, bei Pets mit 3 bis 20 Zeichen. Leerzeichen
+sind durch diese bestehende Zeichenregel ausgeschlossen. Namen bleiben an
+der individuellen Karten-ID im Inventar und Lager erhalten.
 
 Aggressive Testwölfe können einen sichtbaren Begleiter in ihrer Aggro-Reichweite
 als Ziel wählen. Der Dedicated wertet Treffer und Rüstung über die Spielerformel

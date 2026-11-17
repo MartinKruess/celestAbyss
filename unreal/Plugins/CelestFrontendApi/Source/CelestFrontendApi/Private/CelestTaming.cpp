@@ -130,6 +130,7 @@ bool ACelestGameMode::ResolveGrayWolfTaming(ACelestPlayerController* Player, ACe
     State->RecordSkillCooldown(Tamen, Cooldown, GetWorld()->GetTimeSeconds());
     if (bSuccess) Wolf->CompleteTaming();
     CompleteInventoryMutation(Player);
+    if (bSuccess) Player->OfferCaughtCompanionName(State->Progress.Companions.Last().Id);
     Player->ClientInventoryNotice(bSuccess ? FString::Printf(TEXT("%s gezähmt."), Definition->Name) : TEXT("Zähmung fehlgeschlagen."));
     return true;
 }

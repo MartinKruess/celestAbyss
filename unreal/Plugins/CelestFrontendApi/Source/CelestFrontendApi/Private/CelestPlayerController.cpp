@@ -18,6 +18,7 @@
 #include "CelestGameMenu.h"
 #include "CelestDeathScreen.h"
 #include "CelestCharacterWidget.h"
+#include "CelestPetNameWidget.h"
 #include "CelestSkillsWidget.h"
 #include "CelestToolbarWidget.h"
 #include "CelestInventoryWidget.h"
@@ -139,7 +140,7 @@ void ACelestPlayerController::ActivateSkillSlot(int32 Index)
 void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
 {
     const auto* State=GetPlayerState<ACelestPlayerState>();
-    if(!State || !State->bCharacterLoaded || (GameMenu&&GameMenu->IsInViewport()) || QuantityWindow)return;
+    if(!State || !State->bCharacterLoaded || (GameMenu&&GameMenu->IsInViewport()) || QuantityWindow || PetNameWindow)return;
     const auto* Binding=State->Progress.ToolbarSkills.FindByPredicate([=](const auto& B){return B.Bar==Bar&&B.Index==Index;});
     const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
     if(Binding&&State->SkillCooldownRemaining(Binding->Number,Now)>0)return;
@@ -433,6 +434,15 @@ void ACelestPlayerController::ApplyGameInputMode()
         else if(DeathScreen)Mode.SetWidgetToFocus(DeathScreen->TakeWidget());
         SetInputMode(Mode);return;
     }
+    if (PetNameWindow && PetNameWindow->IsInViewport())
+    {
+        StopRunning();
+        bShowMouseCursor=true;
+        FInputModeUIOnly Mode;
+        Mode.SetWidgetToFocus(PetNameWindow->TakeWidget());
+        SetInputMode(Mode);
+        return;
+    }
     UUserWidget* Window = nullptr;
     if (QuantityWindow && QuantityWindow->IsInViewport()) Window = QuantityWindow;
     else if (GameMenu && GameMenu->IsInViewport()) Window = GameMenu;
@@ -509,7 +519,7 @@ bool ACelestPlayerController::IsTrainingInputAllowed() const
 {
     return !IsDead() && bEnteredGame && GetPawn() && !(GameMenu && GameMenu->IsInViewport())
         && !(CharacterWindow && CharacterWindow->IsInViewport()) && !(SkillsWindow && SkillsWindow->IsInViewport())
-        && !(InventoryWindow && InventoryWindow->IsInViewport()) && !(StorageWindow && StorageWindow->IsInViewport()) && !IsMerchantOpen() && !(QuantityWindow && QuantityWindow->IsInViewport());
+        && !(InventoryWindow && InventoryWindow->IsInViewport()) && !(StorageWindow && StorageWindow->IsInViewport()) && !IsMerchantOpen() && !(QuantityWindow && QuantityWindow->IsInViewport()) && !PetNameWindow;
 }
 void ACelestPlayerController::SelectTrainingTarget()
 {

@@ -121,7 +121,7 @@ void UCelestItemSlotWidget::Refresh()
             Position->SetVerticalAlignment(VAlign_Center);
         }
         SkillIcon->SetVisibility(ESlateVisibility::Collapsed);
-        SetToolTipText(Data ? FText::FromString(Data->Name) : FText::GetEmpty());
+        SetToolTipText(Data ? FText::FromString(CelestCompanions::DisplayName(*Pet)) : FText::GetEmpty());
         return;
     }
     if (State.IsValid() && State->bCharacterLoaded)
@@ -170,7 +170,11 @@ void UCelestItemSlotWidget::Refresh()
         if (bBindingStone)
             Help = TEXT("Zähmreagenz: Im Inventar mitführen, Kreatur auswählen und Tamen einsetzen.");
         if (bCompanionCard)
+        {
             Help = TEXT("Begleiterkarte: Ziehe sie aus dem Inventar in die Formation.");
+            const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==InstanceId;});
+            if (Pet) Help=CelestCompanions::DisplayName(*Pet)+TEXT("\n")+Help;
+        }
         if (Bar == -2)
         {
             if (!Help.IsEmpty()) Help += TEXT("\n\n");

@@ -1,6 +1,7 @@
 #include "CelestCharacter.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionState.h"
+#include "CelestPetNameWidget.h"
 #include "CelestCreature.h"
 #include "CelestGameMode.h"
 #include "CelestPlayerController.h"
@@ -218,6 +219,65 @@ void ACelestPlayerController::SelectCompanionSlot(int32 Slot)
     CompanionSelection=Slot;
     ServerSelectCompanion(Slot);
     State->StatsChanged.Broadcast();
+}
+
+void ACelestPlayerController::OfferCaughtCompanionName(const FString& Id)
+{
+    if (!HasAuthority()) return;
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    const auto* Pet=State ? State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Id;}) : nullptr;
+    if (!Pet) return;
+    PendingPetName=Id;
+    ClientOfferCompanionName(Id,CelestCompanions::DisplayName(*Pet));
+}
+
+void ACelestPlayerController::ClientOfferCompanionName_Implementation(const FString& Id,const FString& Original)
+{
+    if (!IsLocalController() || !GetLocalPlayer()) return;
+    if (PetNameWindow) PetNameWindow->RemoveFromParent();
+    PetNameWindow=CreateWidget<UCelestPetNameWidget>(this);
+    if (!PetNameWindow) return;
+    PetNameWindow->Configure(Id,Original);
+    PetNameWindow->AddToViewport(60);
+    CancelAttackApproach();
+    if (auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn())) PawnCharacter->ServerCancelCombatAction();
+    ApplyGameInputMode();
+    PetNameWindow->FocusName();
+}
+
+void ACelestPlayerController::ServerNameCaughtCompanion_Implementation(const FString& Id,const FString& Name)
+{
+    if (Id==LastNamedPet && !Id.IsEmpty()) { ClientCompanionNameResult(Id,TEXT("")); return; }
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    auto* Pet=State ? State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Id;}) : nullptr;
+    if (!State || !State->bCharacterLoaded || Id.IsEmpty() || PendingPetName!=Id || !Pet || !Pet->Name.IsEmpty())
+    {
+        ClientCompanionNameResult(Id,TEXT("Dieser Begleiter kann gerade keinen Namen erhalten."));
+        return;
+    }
+    if (!CelestCompanions::IsValidName(Name))
+    {
+        ClientCompanionNameResult(Id,TEXT("Bitte 3–20 Buchstaben, Ziffern, _ oder - eingeben."));
+        return;
+    }
+    Pet->Name=Name;
+    PendingPetName.Reset();
+    LastNamedPet=Id;
+    for (auto* Actor : ActivePets(GetWorld(),this))
+        if (Actor->PetId==Id) Actor->UpdateLevel(Pet->Level);
+    State->StatsChanged.Broadcast();
+    State->ForceNetUpdate();
+    if (auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>()) Mode->SaveLifecycle(this);
+    ClientCompanionNameResult(Id,TEXT(""));
+}
+
+void ACelestPlayerController::ClientCompanionNameResult_Implementation(const FString& Id,const FString& Error)
+{
+    if (!PetNameWindow || !PetNameWindow->IsForPet(Id)) return;
+    if (!Error.IsEmpty()) { PetNameWindow->ShowError(Error); return; }
+    PetNameWindow->RemoveFromParent();
+    PetNameWindow=nullptr;
+    ApplyGameInputMode();
 }
 
 void ACelestPlayerController::SetCompanionFocus(int32 Slot)

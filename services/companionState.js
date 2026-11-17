@@ -10,7 +10,8 @@ export function normalizeCompanions(value, inventory) {
   const ids = new Set(), formation = new Set(), bound = new Set(inventory.toolbar);
   let summoned = 0;
   const result = value.map(pet => {
-    if (!pet || Object.keys(pet).filter(key => key !== 'summoned' && key !== 'trust').sort().join(',') !== 'experience,formationSlot,id,level,skillpoints,variant'
+    if (!pet || Object.keys(pet).filter(key => !['summoned','trust','name'].includes(key)).sort().join(',') !== 'experience,formationSlot,id,level,skillpoints,variant'
+      || (Object.hasOwn(pet, 'name') && (typeof pet.name !== 'string' || pet.name.length>20 || !/^[\p{L}\p{N}_-]{3,20}$/u.test(pet.name)))
       || (Object.hasOwn(pet, 'trust') && (!Number.isInteger(pet.trust) || pet.trust < 0 || pet.trust > 100))
       || (Object.hasOwn(pet, 'summoned') && typeof pet.summoned !== 'boolean')
       || typeof pet.id !== 'string' || !/^[a-f0-9]{32}$/.test(pet.id) || ids.has(pet.id)

@@ -17,6 +17,8 @@
 #include "EngineUtils.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestQuantityWidget.h"
+#include "CelestPetNameWidget.h"
+#include "CelestPlayTypes.h"
 #include "Components/EditableTextBox.h"
 #include "Components/BoxComponent.h"
 #include "Components/TextBlock.h"
@@ -386,6 +388,29 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestEqual(TEXT("A single stone is consumed"), PS->Progress.Inventory.Entries.Last().Amount, 1);
     TestEqual(TEXT("Each resolved attempt advances revision once"), PS->Progress.Inventory.Revision, BeforeTaming + 2);
     TestFalse(TEXT("Repeating a successful attempt cannot consume another stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    const FString NamedId=PS->Progress.Companions[0].Id;
+    TestFalse(TEXT("Spaces follow the character name restriction"),CelestCompanions::IsValidName(TEXT("Karl Marx")));
+    TestFalse(TEXT("Pet names stop at twenty characters"),CelestCompanions::IsValidName(FString::ChrN(21,TEXT('a'))));
+    TestTrue(TEXT("Unicode letters follow the character rule"),CelestCompanions::IsValidName(TEXT("Wölfchen")));
+    auto* NamePopup=NewObject<UCelestPetNameWidget>();
+    NamePopup->Initialize();
+    NamePopup->NativeOnInitialized();
+    NamePopup->TakeWidget();
+    NamePopup->Configure(NamedId,TEXT("Grauwolf"));
+    TestEqual(TEXT("Name field begins with the species name"),NamePopup->NameInput->GetText().ToString(),FString(TEXT("Grauwolf")));
+    NamePopup->NameInput->SetText(FText::FromString(FString::ChrN(21,TEXT('a'))));
+    NamePopup->NameInput->OnTextChanged.Broadcast(NamePopup->NameInput->GetText());
+    TestEqual(TEXT("Input field enforces its twenty-character limit"),NamePopup->NameInput->GetText().ToString().Len(),20);
+    PC->ServerNameCaughtCompanion_Implementation(NamedId,TEXT("Karl-Marx-der-Dritte"));
+    TestEqual(TEXT("The just-caught pet can be named"),PS->Progress.Companions[0].Name,FString(TEXT("Karl-Marx-der-Dritte")));
+    PC->ServerNameCaughtCompanion_Implementation(NamedId,TEXT("AndererName"));
+    TestEqual(TEXT("Repeated requests cannot rename the confirmed pet"),PS->Progress.Companions[0].Name,FString(TEXT("Karl-Marx-der-Dritte")));
+    FString NamedSave;
+    FCelestPlayState NamedState;
+    NamedState.Inventory=PS->Progress.Inventory;
+    NamedState.Companions=PS->Progress.Companions;
+    TestTrue(TEXT("Dedicated can serialize a confirmed pet name"),CelestPlayProtocol::SaveBody(FString::ChrN(43,TEXT('x')),1,TEXT("pet-name-test"),false,NamedState,NamedSave));
+    TestTrue(TEXT("Save contains the chosen name"),NamedSave.Contains(TEXT("Karl-Marx-der-Dritte")));
     FCelestPlayState Pets=PS->Snapshot();
     FCelestItemDefinition Card;
     Card.Key=CelestCompanions::CardKey(TEXT("world-gray-wolf"));
@@ -416,6 +441,9 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     PS->Character.ClassKey=TEXT("hunter");
     const FString First=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==0;})->Id;
     const FString Second=Pets.Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot==1;})->Id;
+    PC->ServerNameCaughtCompanion_Implementation(Second,TEXT("SpaeterName"));
+    TestTrue(TEXT("An existing pet cannot obtain the one-time naming permission"),
+        PS->Progress.Companions.FindByPredicate([&](const auto& Pet){return Pet.Id==Second;})->Name.IsEmpty());
     FCelestSkillSummary CooldownPassive;
     CooldownPassive.Number=123;
     CooldownPassive.Type=TEXT("passive");

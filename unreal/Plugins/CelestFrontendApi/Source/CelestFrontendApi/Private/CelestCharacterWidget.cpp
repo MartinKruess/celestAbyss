@@ -189,19 +189,14 @@ void UCelestCharacterWidget::RefreshStatusPanel()
 void UCelestCharacterWidget::BuildCompanionCards()
 {
     auto* Cards=CastChecked<UVerticalBox>(WidgetTree->FindWidget(TEXT("HudCompanionCards")));
-    UHorizontalBox* Row=nullptr;
+    auto* Row=WidgetTree->ConstructWidget<UHorizontalBox>();
+    Cards->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,0,0,4));
     for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
     {
-        if (SlotIndex%2==0)
-        {
-            Row=WidgetTree->ConstructWidget<UHorizontalBox>();
-            Cards->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,0,0,4));
-        }
         auto* Cell=WidgetTree->ConstructWidget<USizeBox>();
         Cell->SetMinDesiredHeight(36);
         auto* CellSlot=Row->AddChildToHorizontalBox(Cell);
         CellSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
-        if (SlotIndex%2==0) CellSlot->SetPadding(FMargin(0,0,6,0));
 
         const FName ButtonName(*FString::Printf(TEXT("HudCompanionButton%d"),SlotIndex));
         auto* Button=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),ButtonName);
@@ -259,7 +254,8 @@ void UCelestCharacterWidget::BuildCompanionCards()
             IconBox->AddChild(Icon);
         }
     }
-    Row->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USizeBox>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+    auto* EmptySide=WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(),TEXT("HudCompanionEmptySide"));
+    Row->AddChildToHorizontalBox(EmptySide)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
 }
 
 void UCelestCharacterWidget::SelectCompanionCard(int32 SlotIndex)
@@ -291,23 +287,26 @@ void UCelestCharacterWidget::RefreshCompanionCards()
         Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
         Button.SetStyle(Style);
     };
-    bool bHasThirdCard=false;
+    int32 VisibleCards=0;
     for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
     {
         const auto* Pet=bReady ? State->Progress.Companions.FindByPredicate([SlotIndex](const auto& Entry)
             {return Entry.FormationSlot==SlotIndex;}) : nullptr;
         const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
         auto* Button=CastChecked<UButton>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionButton%d"),SlotIndex))));
-        Button->SetVisibility(Data && Active[SlotIndex] ? ESlateVisibility::Visible : ESlateVisibility::Hidden);
+        auto* Cell=CastChecked<USizeBox>(Button->GetParent());
+        const bool bActive=Data && Active[SlotIndex];
+        Cell->SetVisibility(bActive ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+        CastChecked<UHorizontalBoxSlot>(Cell->Slot)->SetPadding(FMargin(VisibleCards>0 ? 6 : 0,0,0,0));
         if (!Data) continue;
         if (!Active[SlotIndex]) continue;
 
         bHasCards=true;
-        bHasThirdCard|=SlotIndex==2;
+        ++VisibleCards;
         SetCardStyle(*Button,PC->GetCompanionFocus()==SlotIndex);
 
         auto* Name=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionName%d"),SlotIndex))));
-        Name->SetText(FText::FromString(FString::Printf(TEXT("%d · %s"),SlotIndex+1,Data->Type)));
+        Name->SetText(FText::FromString(FString::Printf(TEXT("%d · %s"),SlotIndex+1,*CelestCompanions::DisplayName(*Pet))));
         auto* Bar=CastChecked<UProgressBar>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionHealth%d"),SlotIndex))));
         const float Health=Active[SlotIndex]->GetHealthFraction();
         Bar->SetPercent(Health);
@@ -320,7 +319,8 @@ void UCelestCharacterWidget::RefreshCompanionCards()
             Buffs->GetChildAt(Index)->SetVisibility(Mask&(1<<Index) ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
     }
     auto* Group=CastChecked<UVerticalBox>(Cards);
-    Group->GetChildAt(1)->SetVisibility(bHasThirdCard ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+    WidgetTree->FindWidget(TEXT("HudCompanionEmptySide"))->SetVisibility(
+        VisibleCards==1 ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
     Group->SetVisibility(bHasCards ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
 }
 

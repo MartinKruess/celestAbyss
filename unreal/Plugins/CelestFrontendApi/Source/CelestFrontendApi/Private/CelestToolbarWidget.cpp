@@ -330,7 +330,7 @@ void UCelestToolbarWidget::RefreshFormationCards()
         Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
         FormationButton->SetStyle(Style);
         auto* FormationLabel=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex))));
-        const FText FormationName=FText::FromString(Data->Type);
+        const FText FormationName=FText::FromString(CelestCompanions::DisplayName(*Pet));
         FormationLabel->SetText(FormationName);
         FormationButton->SetToolTipText(FormationName);
         auto* Portrait=CastChecked<UImage>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex))));

@@ -669,6 +669,8 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
             double Trust=0;
             if ((*Item)->HasField(TEXT("trust")) && !Integer(*Item,TEXT("trust"),0,100,Trust)) return false;
             Pet.Trust=int32(Trust);
+            if ((*Item)->HasField(TEXT("name")) && (!(*Item)->TryGetStringField(TEXT("name"),Pet.Name) ||
+                !CelestCompanions::IsValidName(Pet.Name))) return false;
             Pet.Level=int32(PetLevel); Pet.Experience=Hundredths; Pet.Skillpoints=int32(PetPoints); Pet.FormationSlot=int32(Formation);
             Parsed.State.Companions.Add(MoveTemp(Pet));
         }
@@ -695,6 +697,7 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
             auto Item = MakeShared<FJsonObject>();
             Item->SetStringField(TEXT("id"),Pet.Id);
             Item->SetStringField(TEXT("variant"),Pet.Variant);
+            if (!Pet.Name.IsEmpty()) Item->SetStringField(TEXT("name"),Pet.Name);
             Item->SetNumberField(TEXT("level"),Pet.Level);
             Item->SetNumberField(TEXT("experience"),double(Pet.Experience)/100.);
             Item->SetNumberField(TEXT("skillpoints"),Pet.Skillpoints);

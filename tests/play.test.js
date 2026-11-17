@@ -242,8 +242,11 @@ test('companion cards and formation records retain one identity across save and 
   const f=fixture(), play=await admit(f);
   const id='b'.repeat(32), variant='world-gray-wolf';
   const inventoryState={...emptyInventoryState(),storageEntries:[{instanceId:id,definitionId:'pet-card-'+variant,slot:0,amount:1}]};
-  const companions=[{id,variant,level:1,experience:3.3,skillpoints:0,formationSlot:-1}];
+  const companions=[{id,variant,name:'Karl-Marx-der-Dritte',level:1,experience:3.3,skillpoints:0,formationSlot:-1}];
   const stateWithPet={...state,inventoryState,companions};
+  for (const name of ['', 'ab', 'a'.repeat(21), 'Karl Marx', '<Wolf>', 'Wolf\n', 'Wоlf💀']) {
+    assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],name}]}),/INVALID_COMPANION_STATE/);
+  }
   assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],formationSlot:0}]}),/INVALID_COMPANION_STATE/);
   assert.throws(()=>normalizePlayState({...stateWithPet,companions:[{...companions[0],experience:3.333}]}),/INVALID_COMPANION_STATE/);
   await f.service.save({serverID:'local',characterID,body:saveBody(play,{state:stateWithPet,release:true})});

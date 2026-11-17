@@ -29,6 +29,7 @@ struct FCelestCompanionRecord
     GENERATED_BODY()
     UPROPERTY() FString Id;
     UPROPERTY() FString Variant;
+    UPROPERTY() FString Name;
     UPROPERTY() int32 Level=1;
     UPROPERTY() int32 FormationSlot=-1;
     UPROPERTY() int64 Experience=0;

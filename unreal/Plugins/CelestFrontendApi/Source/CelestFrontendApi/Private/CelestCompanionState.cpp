@@ -1,4 +1,13 @@
 #include "CelestCompanionState.h"
+#include "Internationalization/Regex.h"
+
+bool CelestCompanions::IsValidName(const FString& Name)
+{
+    if (Name.Len()<3 || Name.Len()>20) return false;
+    const FRegexPattern Pattern(TEXT("^[\\p{L}\\p{N}_-]{3,20}$"));
+    FRegexMatcher Matcher(Pattern,Name);
+    return Matcher.FindNext() && Matcher.GetMatchBeginning()==0 && Matcher.GetMatchEnding()==Name.Len();
+}
 
 namespace
 {
@@ -35,6 +44,7 @@ bool CelestCompanions::IsValid(const FCelestPlayState& State)
     for (const auto& Pet : State.Companions)
     {
         FGuid Guid;
+        if (!Pet.Name.IsEmpty() && !IsValidName(Pet.Name)) return false;
         if (!FGuid::ParseExact(Pet.Id, EGuidFormats::Digits, Guid) || Pet.Id != Pet.Id.ToLower() ||
             Ids.Contains(Pet.Id) || !Definition(Pet.Variant) || Pet.Level<1 || Pet.Level>200 ||
             Pet.Experience<0 || Pet.Experience>9007199254740991LL || Pet.Skillpoints<0 || Pet.Skillpoints>=Pet.Level ||

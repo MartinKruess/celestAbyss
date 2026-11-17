@@ -8,6 +8,7 @@ class ACelestCreature;
 
 namespace CelestCompanions
 {
+    bool IsValidName(const FString& Name);
     constexpr int32 FormationCapacity=3;
     constexpr int32 Capacity=FormationCapacity+2*FCelestInventoryState::Capacity;
 
@@ -54,6 +55,11 @@ namespace CelestCompanions
     }
 
     inline FString CardKey(const FString& Variant) { return TEXT("pet-card-") + Variant; }
+    inline FString DisplayName(const FCelestCompanionRecord& Pet)
+    {
+        const auto* Data=Definition(Pet.Variant);
+        return !Pet.Name.IsEmpty() ? Pet.Name : Data ? FString(Data->Type) : FString{};
+    }
     inline bool IsCard(const FString& Key) { return Key.StartsWith(TEXT("pet-card-"), ESearchCase::CaseSensitive); }
     bool IsValid(const FCelestPlayState& State);
     bool CanCatch(const FCelestPlayState& State, const FString& Variant);

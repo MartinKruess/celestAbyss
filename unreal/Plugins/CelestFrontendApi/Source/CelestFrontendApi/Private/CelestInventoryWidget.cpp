@@ -518,7 +518,7 @@ void UCelestInventoryWidget::RefreshCompanionDetails()
     };
     const bool bHasNextLevel=Pet->ExperienceToNext>0;
     Label(TEXT("CompanionSkillpoints"),FString::Printf(TEXT("Skillpunkte %d"),Pet->Skillpoints));
-    Label(TEXT("CompanionName"),Data->Name);
+    Label(TEXT("CompanionName"),CelestCompanions::DisplayName(*Pet));
     Label(TEXT("CompanionIdentification"),Data->Rarity[0]
         ? FString::Printf(TEXT("Typ %s · Seltenheit %s"),Data->Type,Data->Rarity)
         : FString::Printf(TEXT("Typ %s"),Data->Type));

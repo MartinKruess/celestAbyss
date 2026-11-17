@@ -128,6 +128,7 @@ const characterSchema = mongoose.Schema({
     companions: { type: [new Schema({
         id: {type: String, required: true},
         variant: {type: String, required: true},
+        name: {type: String, minlength: 3, maxlength: 20, match: /^[\p{L}\p{N}_-]{3,20}$/u},
         level: {type: Number, min: 1, max: 200, required: true},
         experience: {type: Number, min: 0, required: true},
         skillpoints: {type: Number, min: 0, required: true},

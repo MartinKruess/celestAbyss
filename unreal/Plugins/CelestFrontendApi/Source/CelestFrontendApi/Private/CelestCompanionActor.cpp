@@ -74,6 +74,8 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const auto* Pawn=OwnerPawn.Get();
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
+        const FString Name=Record ? CelestCompanions::DisplayName(*Record) : FString(Data->Type);
+        DisplayName=FString::Printf(TEXT("%s · Stufe %d"),*Name,Level);
         RefreshCombatHealth(Record ? Record->Trust : 0);
     }
     RefreshName();
