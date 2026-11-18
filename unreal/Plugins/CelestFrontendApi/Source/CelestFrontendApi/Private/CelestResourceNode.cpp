@@ -77,7 +77,7 @@ bool ACelestResourceNode::Claim()
 {
     if(!HasAuthority()||!IsAvailable())return false;
     bDepleted=true;RefreshAppearance();ForceNetUpdate();
-    GetWorldTimerManager().SetTimer(RespawnTimer,this,&ACelestResourceNode::RespawnResource,60.f,false);
+    GetWorldTimerManager().SetTimer(RespawnTimer,this,&ACelestResourceNode::RespawnResource,30.f,false);
     return true;
 }
 void ACelestResourceNode::RespawnResource()

@@ -841,7 +841,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         Mode->HarvestResource(PC,Node,AfterHarvest);
         TestEqual(TEXT("Another collector cannot duplicate an exhausted resource"),PS->Progress.Inventory.Revision,AfterHarvest);
         if(Kind==3)TestFalse(TEXT("Harvested berry bush remains visible without its berries"),Node->IsHidden());
-        TestTrue(TEXT("Resource respawn is scheduled after sixty seconds"),World->GetTimerManager().GetTimerRemaining(Node->RespawnTimer)>59.);
+        TestTrue(TEXT("Every test resource respawns after thirty seconds"),FMath::IsNearlyEqual(World->GetTimerManager().GetTimerRemaining(Node->RespawnTimer),30.f,.01f));
         Node->RespawnResource();
         TestTrue(TEXT("Respawn restores the shared resource"),Node->IsAvailable());
         Node->SetActorLocation(Tamer->GetActorLocation()+FVector(0,1000,0));

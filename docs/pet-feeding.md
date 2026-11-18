@@ -57,7 +57,9 @@ kommen als neue Basisressourcen hinzu. Geplante höhere Kräuter-/Pilzstufen und
 eine spätere Sammelquest werden dadurch nicht automatisch implementiert.
 
 Vier gemeinsame Sammelstellen sind für die Testwelt vorgesehen: Pilzgruppe,
-Erz, Heilkraut und Beerenbusch. Der erste Testrespawn beträgt 60 Sekunden.
+Erz, Heilkraut und Beerenbusch. Der aktuelle Testrespawn beträgt auf Nutzerwunsch
+30 Sekunden für alle vier Ressourcen, damit kleine Vorräte rasch gesammelt
+werden können. Diese Testzeit legt keinen späteren Produktionsrespawn fest.
 Der Beerenbusch bleibt nach dem Sammeln sichtbar und verliert seine Beeren.
 Die Paket-Meshes wählt der Nutzer zum Schluss aus; bis zur Zuordnung sind
 native Formen ausschließlich mechanische Platzhalter.
@@ -126,3 +128,10 @@ verkleinerte Kontaktverformung und eine rauere Oberfläche. Ihre neuen Angriffe,
 Gift-Debuffs, konkreten Werteboni und artspezifischen Skillkataloge sind noch
 nicht implementiert. Der vorhandene Kampfablauf bleibt bis zu dieser Arbeit
 auch nach dem gespeicherten Formwechsel bestehen.
+
+Nachtrag: Der Testrespawn aller vier Sammelressourcen ist auf 30 Sekunden
+verkürzt. Erneuter Build, InventorySlice einschließlich der vier genauen
+Timerprüfungen, alle 41 Kampfgruppen und 14 HTTP-Tests mit 29 Anfragen bestanden.
+Der Stand ist über den zentralen Installer übernommen und der eigene leere
+Testserver neu gestartet. Die zwei oben dokumentierten Backendfehler bleiben
+bekannt; Backendcode wurde für diese Zeitänderung nicht geändert.
