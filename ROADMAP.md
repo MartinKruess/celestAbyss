@@ -1,5 +1,88 @@
 # Celest Abyss – gemeinsame Projektübersicht
 
+## Tagesabschluss – 18. November 2026
+
+**Pet-/Slime-Grundstand erweitert, installiert und gemeinsam im Spiel geprüft.**
+Die heutigen Arbeiten umfassen Blue-Slime-Taming und Petanbindung, stündlichen
+Hunger ab Pet-Level 10 bei beschworener Onlinezeit, Futteraktionen und
+Vertrauensquellen sowie die futterabhängigen Slime-Entwicklungen. Ab der fünften
+gleichen Gabe steht die Richtung fest; nach 25 passenden Fütterungen folgt die
+Endform. Gift-, Metall- und Wasser-/Beeren-Optik sind einschließlich Gesichtern
+ab Level 10, Wachstum auf Level 10/40, Farbentwicklung und räumlichen
+Einschlüssen im Spiel. Normale wilde Slimes bleiben gesichtslos.
+
+Sammelressourcen für Eisenerz, Giftpilze, Heilkräuter und Beeren sowie kaufbares
+Wolfsfutter sind für Tests vorhanden. Ressourcen respawnen im Test nach
+30 Sekunden. Die Itembedienung besitzt Linksklick-Auswahl und feste Itemkarten.
+Pets haben getrenntes Kampf- und Folgetempo mit sanftem Aufholen; die sichtbare
+Bewegung von Körpern und Namensschildern wird zwischen Serverupdates geglättet.
+Die verbesserte Farbe und der geglättete schnelle Slime wurden vom Nutzer
+positiv beurteilt. [Slime-Stand](docs/slime-pet-runtime.md),
+[Folgetempo und Glättung](docs/pet-follow-speed.md).
+
+**Offen nach der gemeinsamen Spielprüfung:**
+
+- Ressourcen sammeln und automatisch anlaufen funktioniert weiterhin nicht
+  durchgehend zuverlässig; Erreichbarkeit, Positionierung und Interaktion
+  gezielt nacharbeiten. Der bisherige Ansatz gilt nicht als fertig abgenommen.
+- Ressourcen-Platzhalter durch passende Assets ersetzen; Ressourcen-/Itembilder
+  und Slime-Porträts ergänzen.
+- Charakter- und Waffenbewegungen weiter abstimmen, insbesondere das Gleiten
+  mit gezogenem Schwert und Übergänge beim Bewegen.
+- Weitere Pet-/Slime-Animationen und artspezifische aktive/passive Fähigkeiten
+  ausarbeiten. Die optischen Gift-/Wasserformen ersetzen noch kein vollständiges
+  zugehöriges Angriffsskillset. Spätere Reise-/Reittierdarstellung bleibt offen.
+
+Finaler Prüfstand: Build, Pet-/Inventarregression, 41 native Kampfgruppen und
+14 Frontendtests mit 29 isolierten HTTP-Anfragen bestanden. Normale
+Dedicated-Beitritte mit Pawn, Werten, vollständigem Skillkatalog und HUD sowie
+reale Client-Zwischenbewegungen sind geprüft. Bekannter letzter
+Backend-Gesamtstand: 763/765; die bestehenden Fehler bei Butcher-Skill 14 und
+Schmetterschlag bleiben dokumentiert. Kein neuer Backend-Gesamtlauf für die
+abschließenden Darstellungsänderungen.
+
+Alle heutigen Funktionsänderungen sind lokal nach `dev` integriert, zuletzt
+`b10e522` für die Glättung. Dieser Dokumentationsabschluss sichert auch die
+bislang offenen Pet-Projektnotizen. Die separaten Dash-/Animationsarbeiten auf
+`codex/feature-combat-polish` bleiben außerhalb dieses Abschlusses. Kein Push
+beauftragt. Die folgenden Abschnitte sind historische Zwischenstände.
+
+## Historischer Abgleich – 17. November 2026
+
+**Begleiter: Version 1 spielbar und gemeinsam geprüft.** Der erste Umfang umfasst
+Grauwolf-Taming mit Bindungsstein und Abbruchregeln, individuelle Karten mit drei
+Formationsplätzen, Inventar/Lager, Beschwören/Zurückrufen, Relog-Persistenz,
+Folgen und Auto-Attack, Hindernis-/Rampensuche, Aggro, Schaden und Tod. EP,
+Levelentwicklung, Skillpunkte und Vertrauen sind angebunden. Lebenstransfer,
+Verstärkung des Körpers und Macht des Begleiters wirken auf tatsächliche Pets.
+Einmalige Namenseingabe nach erfolgreicher Zähmung und individuelle Anzeige
+sind im Spiel geprüft. Formationskarten und Lebens-/Buffanzeigen haben
+getrennte Auswahlaufgaben; beschworene Pets stehen oben links nebeneinander.
+
+Die GitHub-Karte **Begleiter** erhält Status **Version** für diesen nutzbaren
+Grundumfang. Kreaturspezifische aktive/passive Fähigkeiten, Modelle,
+Animationen einschließlich Taming-Geste/VFX, weitere Arten, Entwicklungsstufen,
+zusätzliche Vertrauensaktivitäten und späteres Umbenennen sind Folgearbeiten.
+Gruppen-/Auktionshaus-/Supporter-Anbindung und umfassende Mehrclientabnahme
+folgen mit ihren jeweiligen Systemen. Ressourcenauffüllung beim Levelaufstieg
+bleibt für Spieler und Pets offen. [Begleiterdetails](docs/balancing/pet-wolves.md).
+
+**Nächster Fokus:** Charakter-Skills und deren Animationen/Effekte weiterführen.
+Bekannte Dash-/Bedienungsfehler sowie Waffen-Ziehen/Wegstecken und Bewegungs-
+übergänge bleiben gezielte offene Arbeiten. Die vorhandenen Animations- und
+Skillsystemkarten bleiben In Progress; weitere Pet-Inhalte sind vorerst später.
+
+Prüfstand des installierten Begleitercodes: Build, Inventory-/Taming-Prüfung,
+41 native Kampfgruppen, 14 native Frontendtests und 29 isolierte HTTP-Anfragen
+bestanden; normale Charakterbeitritte und gemeinsame Spieltests durchgeführt.
+Der Backend-Gesamtlauf hat 758 von 760 Tests bestanden. Die zwei bestehenden
+Butcher-Skillbaum-/Schadensvergleichsfehler bleiben offen.
+
+Der gemeinsame Stand ist lokal auf `dev` unter `0b0befd` integriert. Offene
+Dash-/Animationsarbeiten sind auf `codex/feature-combat-polish` separat gesichert.
+Ein Push des Integrationsstands ist noch nicht erfolgt. Ältere Abschnitte unten
+sind historische Zwischenstände und werden durch diesen Abgleich aktualisiert.
+
 ## Trefferpassiven: installiert und geprüft – 31. Oktober 2026
 
 Elementarenergie 32, Gefrierbrand 54 und Lähmung 84 sind am serverseitigen Trefferablauf angeschlossen und mit Sicherung im Spielprojekt installiert. 60 gezielte Backendtests und 16 native Testgruppen bestanden; alle 16 Gruppen auch im installierten Spielprojekt. Persönliche Spielabnahme bleibt offen. Elementarenergie zählt eigene Angriffsaktionen und wirkt nach dem Treffer; Lähmung betrifft tatsächlich getroffene Elektroziele, ohne Überspringen; Gefrierbrand addiert die Einfrierchance, gibt den Eisbonus und bindet seine beiden festen DoT-Ticks an das tatsächliche Einfrieren. Bosse erhalten weder Einfrieren/Paralyse noch den daran gebundenen Gefrierbrand-DoT. Installation: tmp/target-passives-installed.json.

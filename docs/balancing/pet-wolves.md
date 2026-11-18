@@ -2,6 +2,20 @@
 
 **Entwurf zur gemeinsamen Abstimmung. Nicht in der Datenbank angewendet.** Neue Grundwerte, Levelzuwächse, Grundfrequenz und Profilfaktoren sind Vorschläge. Bestehende Spieler- und Beschwörungswerte bleiben unverändert.
 
+## Spielstand zum Tagesabschluss – 18. November 2026
+
+Der spielbare Pet-Grundstand wurde um Fütterung/Vertrauen, Slimes und deren
+Entwicklungsdarstellung sowie getrenntes Kampf-/Folgetempo und geglättete
+sichtbare Bewegung erweitert. Dies übernimmt keine neuen Zahlen aus den
+nachfolgenden Balanceentwürfen. Aktueller Umfang und offene Arbeiten stehen
+in der [Roadmap](../../ROADMAP.md), die Bewegungsregeln und Prüfnachweise in
+[Pet-Folgetempo](../pet-follow-speed.md).
+
+Die heutige positive Sichtprüfung der Slimes schließt Ressourceninteraktion,
+Charakteranimationen und weitere Petfähigkeiten nicht ab. Insbesondere Sammeln
+und automatisches Anlaufen müssen nach der Rückmeldung weiter verbessert
+werden; Ressourcen-Assets, Itembilder und Slime-Porträts bleiben offen.
+
 ## Startvorlage
 
 Physischer Nahkämpfer, 1,0 Basisangriffe pro Sekunde vor dem kleinen Agilitätsbonus. Kein eigener Angriffsskill und keine automatische Vererbung von Spielerwerten in der Familienvorlage. Bindung und Wilde Bindung werden erst im gesonderten Level-60-Beispiel ergänzt.
@@ -124,8 +138,11 @@ Beschwören und Zurückrufen wirken auf den gewählten Formationsplatz. Beim
 Abenteurer sind zwei Begleiter gleichzeitig möglich, bei den übrigen Klassen
 einer. Aktive Begleiter folgen dem Besitzer und verwenden den normalen
 Kampfresolver für ihren Auto-Attack gegen dessen Auto-Attack-Ziel.
-Wachstum, EP-Auszahlung, erlernbare Begleiterfähigkeiten und eigene Darstellung
-bleiben getrennte Aufgaben.
+Wachstum und EP-Auszahlung sind inzwischen angebunden. Vertrauen verleiht je
+vollen zehn Prozent einen Punkt auf jedes der sechs Grundattribute. EP und
+Vertrauen sind im Fenster als Fortschrittsbalken sichtbar. Individuelle
+Begleiterfähigkeiten und die eigenen Kreaturenmodelle/Animationen folgen in
+späteren Versionen. Der gemeinsam geprüfte Grauwolf-Grundumfang ist Version 1.
 
 ## Kampf und Unterstützung beschworener Begleiter
 
