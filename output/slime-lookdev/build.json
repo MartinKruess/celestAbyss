@@ -10,15 +10,93 @@
     25
   ],
   "substrate": 1,
-  "materialStats": "<Struct 'MaterialStatistics' (0x0000022B14854120) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 1975, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "materialStats": "<Struct 'MaterialStatistics' (0x0000022AA775EAE0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
   "productionAssetsChanged": false,
   "gameplayBound": false,
   "poisonDesignApproved": false,
-  "depthTechnique": "Three local-position shader strata; approximate inclusions, not fluid simulation",
+  "inclusionAudit": [
+    {
+      "owner": "Slime Lookdev Main Gift - Entwurf",
+      "kind": "poison",
+      "count": 18,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Main Gift - Entwurf",
+      "kind": "air",
+      "count": 25,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 05",
+      "kind": "poison",
+      "count": 5,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 05",
+      "kind": "air",
+      "count": 8,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 10",
+      "kind": "poison",
+      "count": 8,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 10",
+      "kind": "air",
+      "count": 12,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 15",
+      "kind": "poison",
+      "count": 12,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 15",
+      "kind": "air",
+      "count": 16,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 20",
+      "kind": "poison",
+      "count": 15,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 20",
+      "kind": "air",
+      "count": 21,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 25",
+      "kind": "poison",
+      "count": 18,
+      "enclosedWith3cmMotionMargin": true
+    },
+    {
+      "owner": "Slime Lookdev Stage 25",
+      "kind": "air",
+      "count": 25,
+      "enclosedWith3cmMotionMargin": true
+    }
+  ],
+  "finalSilhouetteStartsAt": 25,
+  "finalCompileErrors": [],
+  "depthTechnique": "Actual instanced droplets, strands and bubble meshes inside a translucent shell; bounded continuous WPO motion",
   "assets": [
     "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev.L_SlimeLookdev",
+    "/Game/Creatures/Slimes/Lookdev/M_Jelly_AirBubbles.M_Jelly_AirBubbles",
     "/Game/Creatures/Slimes/Lookdev/M_Lookdev_Backdrop.M_Lookdev_Backdrop",
     "/Game/Creatures/Slimes/Lookdev/M_Lookdev_Floor.M_Lookdev_Floor",
+    "/Game/Creatures/Slimes/Lookdev/M_Poison_Droplets.M_Poison_Droplets",
     "/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev.M_Slime_Lookdev",
     "/Game/Creatures/Slimes/Lookdev/MI_Review_Berry.MI_Review_Berry",
     "/Game/Creatures/Slimes/Lookdev/MI_Review_Iron.MI_Review_Iron",

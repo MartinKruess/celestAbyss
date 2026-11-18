@@ -1,0 +1,6 @@
+{
+  "mean_abs_diff": 0.0046,
+  "max_abs_diff": 0.7255,
+  "changed_fraction": 0.02415,
+  "psnr_db": 30.79
+}
