@@ -1,6 +1,7 @@
 # Metall-Slime: erster Formentwurf
 
-Stand 18.11.2026, noch zur gemeinsamen Sichtabnahme. Die bestehende
+Stand 18.11.2026: Beide Metallformen und die Oberflächen wurden vom Nutzer
+optisch angenommen; die Augen bleiben zur Feinabstimmung offen. Die bestehende
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` ist geöffnet. In der Hauptreihe
 stehen jetzt Original-Blue, Gift, Metall-Ruheform, Metall-Kampfform und die
 Beeren-Farbreferenz; darunter bleiben die fünf Gift-Zwischenstände erhalten.

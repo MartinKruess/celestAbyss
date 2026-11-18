@@ -1,0 +1,18 @@
+[
+  {
+    "asset": "Lookdev\\L_SlimeLookdev.umap",
+    "sha256": "1045d960b2ed87be815f9ea6036434444dcb9cb8ba14915070956f5713225493"
+  },
+  {
+    "asset": "Lookdev\\Water\\M_WaterAir_Review.uasset",
+    "sha256": "8ab7f6f01c926ab8603d8a39a42dabdab94bbb680ed261800260971948118613"
+  },
+  {
+    "asset": "Lookdev\\Water\\M_WaterShell_Review.uasset",
+    "sha256": "a1125aef2635fbb226f082480bb8b485ab7a233624b9f06b9399eb79ff1e63a2"
+  },
+  {
+    "asset": "Lookdev\\Water\\MI_WaterSlime_Review.uasset",
+    "sha256": "420142b55d835c91208762df38bb1ff59d70cfa900ff835d2cfb650e12e0b5dd"
+  }
+]

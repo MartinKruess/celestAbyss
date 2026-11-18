@@ -1,0 +1,27 @@
+{
+  "map": "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev",
+  "airBubbles": 30,
+  "pigments": 0,
+  "blueTint": [
+    0.10999999940395355,
+    0.41999998688697815,
+    0.75
+  ],
+  "originalExteriorShape": true,
+  "finalForm": 0,
+  "bodyPosition": [
+    -425.0,
+    150.0,
+    0.0
+  ],
+  "bodyScale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "runtimeBound": false,
+  "designApproved": false,
+  "materialStats": "<Struct 'MaterialStatistics' (0x0000022618744B80) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "airStats": "<Struct 'MaterialStatistics' (0x00000226187412A0) {num_vertex_shader_instructions: 364, num_pixel_shader_instructions: 1826, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "substrate": 1
+}

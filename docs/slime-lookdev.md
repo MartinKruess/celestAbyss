@@ -2,7 +2,8 @@
 
 Arbeitsstand vom 18.11.2026. Die Giftoptik ist gestalterisch abgenommen und
 als eigene Laufzeitfassung übernommen. Metall besitzt jetzt einen ersten
-Ruhe-/Kampfform-Entwurf; Beeren bleibt eine Farbreferenz. Details zum
+Ruhe-/Kampfform-Entwurf; der Beeren-/Wasser-Slime besitzt nun blaue Luftbläschen
+als [eigenen Vergleichsentwurf](slime-water-lookdev.md). Details zum
 Metallentwurf stehen in [slime-metal-lookdev.md](slime-metal-lookdev.md).
 
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` enthält vier Slimes im

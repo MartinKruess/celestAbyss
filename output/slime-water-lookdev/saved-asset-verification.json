@@ -1,0 +1,14 @@
+{
+  "freshRenderingEditor": true,
+  "actors": 36,
+  "airBubbles": 30,
+  "occupiedOctants": 8,
+  "pigments": 0,
+  "originalColorAndShape": true,
+  "poisonAndMetalRetained": true,
+  "runtimeBound": false,
+  "materialStats": {
+    "M_WaterShell_Review": "<Struct 'MaterialStatistics' (0x000001BD93167980) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "M_WaterAir_Review": "<Struct 'MaterialStatistics' (0x000001BD931660A0) {num_vertex_shader_instructions: 364, num_pixel_shader_instructions: 1826, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  }
+}

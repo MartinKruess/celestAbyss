@@ -1,0 +1,75 @@
+{
+  "frames": [
+    {
+      "path": "output\\slime-water-lookdev\\01-water.png",
+      "checks": {
+        "path": "output\\slime-water-lookdev\\01-water.png",
+        "decoder": "pure",
+        "stats_engine": "numpy",
+        "width": 1400,
+        "height": 1000,
+        "samples": 350000,
+        "stride": 2,
+        "histogram": [
+          0.335051,
+          0.37132,
+          0.152363,
+          0.095269,
+          0.027311,
+          0.005123,
+          0.002189,
+          0.002151,
+          0.002809,
+          0.003143,
+          0.000651,
+          0.000609,
+          0.00064,
+          0.000723,
+          0.000631,
+          1.7e-05
+        ],
+        "histogram_bins": 16,
+        "mean_luma": 0.0985,
+        "median_luma": 0.0902,
+        "std_luma": 0.0953,
+        "p01_luma": 0.0,
+        "p99_luma": 0.4706,
+        "clipped_fraction": 0.0,
+        "any_channel_clipped_fraction": 0.0,
+        "crushed_fraction": 0.25692,
+        "mean_linear": 0.01713,
+        "mean_ev": -3.394,
+        "log_avg_ev": -5.525,
+        "centre_mean_linear": 0.04325,
+        "surround_mean_linear": 0.01388,
+        "centre_surround_stops": 1.639,
+        "alpha": {
+          "min": 255,
+          "max": 255,
+          "zero_fraction": 0.0
+        },
+        "thresholds": {
+          "clip_luma": 250,
+          "channel_clip": 254,
+          "crush_luma": 5,
+          "all_fraction": 0.98,
+          "uniform_std": 0.01,
+          "centre_frac": 0.3333333333333333,
+          "max_samples": 400000,
+          "bins": 16
+        },
+        "all_white": false,
+        "all_black": false,
+        "uniform": false,
+        "blank": false
+      },
+      "verdict": [
+        "warn: log-average exposure -5.53 EV from middle grey (band -2.5 to +1.5)",
+        "info: mean luma 0.10, log-avg -5.53 EV, centre vs surround +1.64 stops"
+      ]
+    }
+  ],
+  "errors": 0,
+  "warnings": 1,
+  "sheet": null
+}
