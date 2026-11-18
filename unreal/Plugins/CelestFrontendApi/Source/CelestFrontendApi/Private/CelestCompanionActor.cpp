@@ -13,6 +13,9 @@
 #include "CelestGameMode.h"
 #include "DrawDebugHelpers.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "CelestSlimePoisonVisual.h"
+#include "CelestSlimePoisonLayout.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
@@ -58,7 +61,27 @@ ACelestCompanionActor::ACelestCompanionActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> SlimeMesh(TEXT("/Game/Creatures/Slimes/Prototype/SM_Slime_Body.SM_Slime_Body"));
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SlimeJelly(TEXT("/Game/Creatures/Slimes/Prototype/MI_Slime_Blue.MI_Slime_Blue"));
     if(SlimeMesh.Succeeded())SlimeBody->SetStaticMesh(SlimeMesh.Object);
-    if(SlimeJelly.Succeeded())SlimeBody->SetMaterial(0,SlimeJelly.Object);
+    if(SlimeJelly.Succeeded()){BlueSlimeTemplate=SlimeJelly.Object;SlimeBody->SetMaterial(0,BlueSlimeTemplate);}
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> PoisonJelly(TEXT("/Game/Creatures/Slimes/Poison/MI_Slime_Poison.MI_Slime_Poison"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Pigment(TEXT("/Game/Creatures/Slimes/Poison/M_Poison_Pigments.M_Poison_Pigments"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Air(TEXT("/Game/Creatures/Slimes/Poison/M_Poison_Air.M_Poison_Air"));
+    if(PoisonJelly.Succeeded())PoisonSlimeTemplate=PoisonJelly.Object;
+    SlimePigments=CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("SlimePigments"));
+    SlimeAir=CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("SlimeAir"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    for(auto* Inclusions:{SlimePigments.Get(),SlimeAir.Get()})
+    {
+        Inclusions->SetupAttachment(SlimeBody);
+        Inclusions->SetMobility(EComponentMobility::Movable);
+        Inclusions->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Inclusions->SetCanEverAffectNavigation(false);
+        Inclusions->SetCastShadow(false);Inclusions->SetVisibility(false);
+        Inclusions->SetBoundsScale(1.3f);
+        if(Sphere.Succeeded())Inclusions->SetStaticMesh(Sphere.Object);
+    }
+    if(Pigment.Succeeded())SlimePigments->SetMaterial(0,Pigment.Object);
+    if(Air.Succeeded())SlimeAir->SetMaterial(0,Air.Object);
+    SlimeBody->SetBoundsScale(1.2f);
     Label=CreateDefaultSubobject<UTextRenderComponent>(TEXT("CompanionName"));
     Label->SetupAttachment(Mesh);
     Label->SetAbsolute(false,false,true);
@@ -99,9 +122,9 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
         SlimeEvolution=Record?uint8(Record->Evolution):0;
-        // Appearances 4/5/6 are early poison/iron/berry tints; saved evolution stays 0.
-        // Reuse the replicated display byte rather than exposing feeding counters.
-        if(Record&&SlimeEvolution==0&&Record->LockedDiet==3)SlimeEvolution=4;
+        // Poison 32..51 represents the visible stages 5..24; 3 is the final form.
+        // Reuse the display byte, without replicating the care record to viewers.
+        if(Record&&SlimeEvolution==0&&Record->LockedDiet==3)SlimeEvolution=CelestSlimePoison::Appearance(Record->TrustFeedings);
         if(Record&&SlimeEvolution==0&&Record->LockedDiet==2)SlimeEvolution=5;
         if(Record&&SlimeEvolution==0&&Record->LockedDiet==1)SlimeEvolution=6;
         if(bSlimePresentation)RefreshSlimeEvolution();
@@ -119,6 +142,7 @@ void ACelestCompanionActor::RefreshSize()
     if(auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent()))Mesh->SetVisibility(false,false);
     WolfBody->SetVisibility(!bSlimePresentation,false);
     SlimeBody->SetVisibility(bSlimePresentation,false);
+    RefreshSlimeEvolution();
 }
 
 void ACelestCompanionActor::RefreshName()
@@ -470,24 +494,83 @@ void ACelestCompanionActor::UpdateSlimeVisual()
         const double Z=1.+.1*FMath::Sin(PI*Q);Scale=FVector(1./FMath::Sqrt(Z),1./FMath::Sqrt(Z),Z);
     }
     else Offset.Z+=HungerHopOffset(Now);
+    // The final feeding becomes a mesh-only gather/release, not two stacked hops.
+    if(EvolutionStartedAt>=0.&&Now-EvolutionStartedAt<CelestSlimePoison::EvolutionSeconds&&
+        !(SlimeAttackStartedAt>=0&&Now-SlimeAttackStartedAt<SlimeAttackDuration))
+    {Offset=FVector(0,0,.25);Scale=CelestSlimePoison::EvolutionScale(Now-EvolutionStartedAt);}
     Scale*=CelestCompanions::GrowthScale(GrowthStartedAt<0.?-1.:Now-GrowthStartedAt,GrowthFromSize,TargetSize);
     SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
     if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent*(SlimeEvolution==2?.25:1.));
-    if(SlimeMaterial)SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),FMath::Lerp(SlimeTint(),FLinearColor(.65,.88,1.),float(Feeding.Glow*.45)));
+    if(SlimeMaterial)
+    {
+        if(bPoisonMaterial)
+        {
+            SlimeMaterial->SetScalarParameterValue(TEXT("FinalForm"),SlimeEvolution==3?
+                CelestSlimePoison::FormAlpha(EvolutionStartedAt<0.?-1.:Now-EvolutionStartedAt):0.f);
+            SlimeMaterial->SetScalarParameterValue(TEXT("InnerLight"),.25f+.25f*CelestSlimePoison::Progress(SlimeEvolution)+float(Feeding.Glow*.15));
+        }
+        else SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),FMath::Lerp(SlimeTint(),FLinearColor(.65,.88,1.),float(Feeding.Glow*.45)));
+    }
+    const float MotionScale=SlimeBody->GetComponentScale().GetMin();
+    if(SlimePigmentMaterial)SlimePigmentMaterial->SetScalarParameterValue(TEXT("MotionScale"),MotionScale);
+    if(SlimeAirMaterial)SlimeAirMaterial->SetScalarParameterValue(TEXT("MotionScale"),MotionScale);
     LastVisualPosition=GetActorLocation();
 }
 
 void ACelestCompanionActor::RefreshSlimeEvolution()
 {
-    if(!SlimeMaterial)SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+    if(GetNetMode()==NM_DedicatedServer)return;
+    const bool Poison=bSlimePresentation&&CelestSlimePoison::Feedings(SlimeEvolution)>0&&PoisonSlimeTemplate;
+    if(bSlimePresentation&&VisualSlimeAppearance!=INDEX_NONE&&CelestSlimePoison::Feedings(uint8(VisualSlimeAppearance))>0&&
+        VisualSlimeAppearance!=3&&SlimeEvolution==3)EvolutionStartedAt=CelestDebuffs::Now(this);
+    if(bSlimePresentation)VisualSlimeAppearance=SlimeEvolution;
+    if(!Poison||SlimeEvolution!=3)EvolutionStartedAt=-1.;
+    if(!SlimeMaterial||bPoisonMaterial!=Poison)
+    {
+        bPoisonMaterial=Poison;
+        SlimeBody->SetMaterial(0,Poison?PoisonSlimeTemplate:BlueSlimeTemplate);
+        SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+    }
+    RefreshSlimeInclusions();
     if(!SlimeMaterial)return;
-    SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),SlimeTint());
+    if(Poison)
+    {
+        const float Progress=CelestSlimePoison::Progress(SlimeEvolution);
+        SlimeMaterial->SetVectorParameterValue(TEXT("ReviewColor"),FLinearColor(.025,.27,.62));
+        SlimeMaterial->SetScalarParameterValue(TEXT("PoisonProgress"),Progress);
+        SlimeMaterial->SetScalarParameterValue(TEXT("PoisonTransmission"),Progress);
+        SlimeMaterial->SetScalarParameterValue(TEXT("InnerLight"),.25f+.25f*Progress);
+        SlimeMaterial->SetScalarParameterValue(TEXT("FinalForm"),SlimeEvolution==3?
+            CelestSlimePoison::FormAlpha(EvolutionStartedAt<0.?-1.:CelestDebuffs::Now(this)-EvolutionStartedAt):0.f);
+        SlimeMaterial->SetScalarParameterValue(TEXT("CenterOpacity"),.50f);
+        SlimeMaterial->SetScalarParameterValue(TEXT("RimOpacity"),.86f);
+    }
+    else SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),SlimeTint());
     SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),SlimeEvolution==2?.55:.16);
+}
+
+void ACelestCompanionActor::RefreshSlimeInclusions()
+{
+    const auto Update=[&](UInstancedStaticMeshComponent* Component,const CelestSlimePoison::FInclusion* Points,int32 Desired)
+    {
+        if(Component->GetInstanceCount()>Desired)Component->ClearInstances();
+        for(int32 Index=Component->GetInstanceCount();Index<Desired;++Index)
+        {
+            const auto& P=Points[Index];
+            Component->AddInstance(FTransform(FQuat::Identity,FVector(P.X,P.Y,P.Z),FVector(P.RX,P.RY,P.RZ)/50.));
+        }
+        Component->SetVisibility(Desired>0,false);
+    };
+    Update(SlimePigments,CelestSlimePoison::Pigments,bPoisonMaterial?CelestSlimePoison::PigmentCount(SlimeEvolution):0);
+    Update(SlimeAir,CelestSlimePoison::Air,bPoisonMaterial?CelestSlimePoison::AirCount(SlimeEvolution):0);
+    SlimeBody->SetTranslucentSortPriority(bPoisonMaterial?1:0);
+    if(bPoisonMaterial&&!SlimePigmentMaterial)SlimePigmentMaterial=SlimePigments->CreateDynamicMaterialInstance(0);
+    if(bPoisonMaterial&&!SlimeAirMaterial)SlimeAirMaterial=SlimeAir->CreateDynamicMaterialInstance(0);
 }
 
 FLinearColor ACelestCompanionActor::SlimeTint() const
 {
-    if(SlimeEvolution==4)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.12f,.48f,.055f),.3f);
+    if(CelestSlimePoison::Feedings(SlimeEvolution)>0)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.12f,.38f,.014f),CelestSlimePoison::Progress(SlimeEvolution));
     if(SlimeEvolution==5)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.27f,.3f,.34f),.3f);
     if(SlimeEvolution==6)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.11f,.42f,.75f),.3f);
     return SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):

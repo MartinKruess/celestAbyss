@@ -50,6 +50,12 @@ private:
     virtual void OnRep_Owner() override;
     UPROPERTY() TObjectPtr<class UTextRenderComponent> Label;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> SlimeBody;
+    UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> SlimePigments;
+    UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> SlimeAir;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> BlueSlimeTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> PoisonSlimeTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimePigmentMaterial;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimeAirMaterial;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> WolfBody;
     UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimeMaterial;
     // Remote clients need only the body style and synchronized attack phase.
@@ -58,6 +64,10 @@ private:
     UPROPERTY(Replicated) double SlimeAttackDuration=0;
     UPROPERTY(ReplicatedUsing=RefreshSlimeEvolution) uint8 SlimeEvolution=0;
     UFUNCTION() void RefreshSlimeEvolution();
+    bool bPoisonMaterial=false;
+    int32 VisualSlimeAppearance=INDEX_NONE;
+    double EvolutionStartedAt=-1.;
+    void RefreshSlimeInclusions();
     TWeakObjectPtr<class ACelestCreature> SlimeAttackTarget;
     bool bSlimeContactResolved=true;
     FVector LastVisualPosition=FVector::ZeroVector;

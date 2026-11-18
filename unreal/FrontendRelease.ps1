@@ -1,8 +1,12 @@
 $ErrorActionPreference='Stop'
+function Get-SlimePoisonAssetNames {
+    return @('M_Slime_Poison.uasset','MI_Slime_Poison.uasset','M_Poison_Pigments.uasset','M_Poison_Air.uasset')
+}
 function Get-FrontendSourceHashes {
     $root=Split-Path $PSScriptRoot
     $paths=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Plugins/CelestFrontendApi/Source') -Recurse -File | ForEach-Object FullName)
     $paths+=Join-Path $PSScriptRoot 'Config/CelestProjectileCollision.ini'
+    foreach($name in Get-SlimePoisonAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name)}
     $result=[ordered]@{}
     foreach($path in ($paths | Sort-Object)){$result[[IO.Path]::GetRelativePath($root,$path).Replace('\','/')]=(Get-FileHash -LiteralPath $path).Hash}
     return $result

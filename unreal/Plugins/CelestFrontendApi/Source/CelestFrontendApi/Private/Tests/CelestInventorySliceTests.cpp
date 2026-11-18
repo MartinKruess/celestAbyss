@@ -7,6 +7,10 @@
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "CelestSlimePoisonVisual.h"
+#include "CelestSlimePoisonLayout.h"
 #include "CelestTamingChance.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
@@ -744,12 +748,27 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     const FLinearColor BaseSlimeTint=SlimePet->SlimeTint();
     CaughtSlime.Level=10;CaughtSlime.LockedDiet=3;CaughtSlime.TrustFeedings=5;
     SlimePet->UpdateLevel(10);
-    TestEqual(TEXT("Bound poison food transmits only an early appearance state"),SlimePet->SlimeEvolution,uint8(4));
+    TestEqual(TEXT("Bound poison food transmits only its first visible stage"),SlimePet->SlimeEvolution,CelestSlimePoison::FirstAppearance);
     TestEqual(TEXT("Five poison feedings never grant the completed evolution"),CaughtSlime.Evolution,0);
     TestTrue(TEXT("Early poison tint increases green and preserves more blue than the final form"),
         SlimePet->SlimeTint().G>BaseSlimeTint.G&&SlimePet->SlimeTint().B>.3f);
+    TestTrue(TEXT("Approved poison materials are installed for runtime"),SlimePet->PoisonSlimeTemplate&&SlimePet->bPoisonMaterial);
+    UMaterialInstanceDynamic* FirstPoisonMaterial=SlimePet->SlimeMaterial;
+    for(int32 Feed=5;Feed<25;++Feed)
+    {
+        CaughtSlime.TrustFeedings=Feed;SlimePet->UpdateLevel(10);
+        TestEqual(TEXT("Each matching feed has a distinct compact appearance"),SlimePet->SlimeEvolution,CelestSlimePoison::Appearance(Feed));
+        TestEqual(TEXT("Partial poison stages preserve the actual base evolution"),CaughtSlime.Evolution,0);
+        TestEqual(TEXT("Feeding reuses the existing body material instance"),SlimePet->SlimeMaterial.Get(),FirstPoisonMaterial);
+        TestEqual(TEXT("The approved pigment prefix grows without duplicates"),SlimePet->SlimePigments->GetInstanceCount(),CelestSlimePoison::PigmentCount(SlimePet->SlimeEvolution));
+        TestEqual(TEXT("The approved air prefix grows without duplicates"),SlimePet->SlimeAir->GetInstanceCount(),CelestSlimePoison::AirCount(SlimePet->SlimeEvolution));
+        TestEqual(TEXT("No exterior evolution before the last matching feed"),SlimePet->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FinalForm")),0.f);
+        TestTrue(TEXT("Material receives the actual visible feed progress"),FMath::IsNearlyEqual(SlimePet->SlimeMaterial->K2_GetScalarParameterValue(TEXT("PoisonProgress")),CelestSlimePoison::Progress(SlimePet->SlimeEvolution)));
+        TestTrue(TEXT("Inner geometry follows the animated body"),SlimePet->SlimeAir->GetAttachParent()==SlimePet->SlimeBody);
+    }
     CaughtSlime.LockedDiet=2;SlimePet->UpdateLevel(10);
     TestEqual(TEXT("Bound iron food uses its own preliminary appearance"),SlimePet->SlimeEvolution,uint8(5));
+    TestEqual(TEXT("Leaving poison removes its client-only inclusions"),SlimePet->SlimeAir->GetInstanceCount(),0);
     TestTrue(TEXT("Iron preliminary tint reduces blue without applying the final gray form"),
         SlimePet->SlimeTint().B<BaseSlimeTint.B&&SlimePet->SlimeTint().B>.4f);
     CaughtSlime.LockedDiet=1;SlimePet->UpdateLevel(10);
@@ -760,6 +779,31 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     CaughtSlime.LockedDiet=3;CaughtSlime.Evolution=3;CaughtSlime.TrustFeedings=25;SlimePet->UpdateLevel(10);
     TestEqual(TEXT("Completed poison evolution replaces the preliminary appearance"),SlimePet->SlimeEvolution,uint8(3));
     TestTrue(TEXT("Completed poison slime has a stronger green appearance"),SlimePet->SlimeTint().B<.1f);
+    TestEqual(TEXT("Approved final poison has exactly eight dark pigments"),SlimePet->SlimePigments->GetInstanceCount(),8);
+    TestEqual(TEXT("Approved final poison has exactly thirty air bubbles"),SlimePet->SlimeAir->GetInstanceCount(),30);
+    // The transition must originate in the observed poison branch, not another diet.
+    CaughtSlime.Evolution=0;CaughtSlime.TrustFeedings=24;SlimePet->UpdateLevel(10);
+    CaughtSlime.Evolution=3;CaughtSlime.TrustFeedings=25;SlimePet->UpdateLevel(10);
+    TestTrue(TEXT("The final observed feed starts the local gather and release"),SlimePet->EvolutionStartedAt>=0.);
+    World->TimeSeconds+=2.;SlimePet->UpdateSlimeVisual();
+    TestEqual(TEXT("Evolution settles at the approved final silhouette"),SlimePet->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FinalForm")),1.f);
+    TestTrue(TEXT("Small pets scale the internal drift with their visible body"),FMath::IsNearlyEqual(
+        SlimePet->SlimeAirMaterial->K2_GetScalarParameterValue(TEXT("MotionScale")),float(SlimePet->SlimeBody->GetComponentScale().GetMin())));
+    auto* ViewerSlime=World->SpawnActor<ACelestCompanionActor>();
+    ViewerSlime->bSlimePresentation=true;ViewerSlime->SlimeEvolution=3;ViewerSlime->RefreshSize();
+    TestTrue(TEXT("A new viewer reconstructs the final look without care counters or replay"),ViewerSlime->EvolutionStartedAt<0.&&ViewerSlime->SlimeAir->GetInstanceCount()==30);
+    TestEqual(TEXT("A joining viewer immediately sees the completed body"),ViewerSlime->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FinalForm")),1.f);
+    FTransform FirstBubble;ViewerSlime->SlimeAir->GetInstanceTransform(0,FirstBubble,false);
+    TestTrue(TEXT("Runtime geometry retains the approved review coordinates"),FirstBubble.GetLocation().Equals(
+        FVector(CelestSlimePoison::Air[0].X,CelestSlimePoison::Air[0].Y,CelestSlimePoison::Air[0].Z),1e-5));
+    ViewerSlime->RefreshSlimeEvolution();
+    TestEqual(TEXT("Repeated replication does not duplicate inclusions"),ViewerSlime->SlimeAir->GetInstanceCount(),30);
+    ViewerSlime->Destroy();
+    for(int32 Frame=0;Frame<=170;++Frame)
+    {
+        const FVector Form=CelestSlimePoison::EvolutionScale(Frame/100.);
+        TestTrue(TEXT("Evolution compression stays finite and positive"),!Form.ContainsNaN()&&Form.GetMin()>.85&&Form.GetMax()<1.1);
+    }
     CaughtSlime=BeforeTint;SlimePet->UpdateLevel(CaughtSlime.Level);
     SlimePet->Destroy();CaughtSlime.bSummoned=false;
     TestTrue(TEXT("Slime card moves from formation to inventory"),CelestCompanions::Move(PS->Progress,CaughtSlime.Id,INDEX_NONE,1));

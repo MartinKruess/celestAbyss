@@ -216,3 +216,42 @@ Gespeicherte Fütterungszähler und angebrochene Zeit bleiben erhalten.
 Zusätzliche isolierte Modellansichten zeigen Ausgangs- und Zielgröße auf dem
 gleichen Boden. Sie inszenieren ausgewählte Skalierungsposen und ersetzen
 keine Sichtabnahme des zeitlichen Übergangs bei einem echten Levelaufstieg.
+
+## Freigegebene Giftoptik in der Laufzeit (18.11.2026)
+
+Der Begleiter nutzt nun die abgenommene Giftfassung aus
+`/Game/Creatures/Slimes/Poison`. Ab der Fünferbindung steuert jeder weitere
+passende Pilz den Farbregler; Pigmente und Luftblasen kommen schrittweise
+hinzu. Die Endform enthält acht weiche dunkelgrüne Pigmentvolumen und
+30 räumlich verteilte Luftblasen. Hülle und Inneres behalten unterschiedliche
+Grüntöne. Die Außenform bleibt bis zur Entwicklung die des Blue Slimes.
+
+Die bisherigen Vorzustände 4/5/6 werden präzisiert: 4 bleibt als früher
+Giftzustand lesbar, 5/6 bleiben Eisen/Beeren. Für Gift repräsentieren 32–51
+des bereits vorhandenen Darstellungsbytes die passenden Fütterungen 5–24;
+3 bleibt die fertige Giftform. Keine zusätzlichen Pflegezähler werden
+repliziert. Die gespeicherte Entwicklung bleibt vorher 0. Die 25. passende
+Fütterung startet lokal ein 1,7 Sekunden langes Zusammenziehen und Ausdehnen
+mit sanftem Einblenden der endgültigen Wölbungen. Neu beschworene Pets und
+neue Betrachter zeigen sofort den vorhandenen Zustand ohne Wiederholung.
+Fütterung, Vertrauen, Hungerzeit, Skills und Kampfausführung bleiben unverändert;
+Giftspucken und neue Giftangriffe gehören nicht zu dieser optischen Anbindung.
+
+Build, InventorySlice, alle 41 Kampf-/Replikationsgruppen und 14 HTTP-Tests
+bestanden. Die native Prüfung deckt jede Zwischenstufe, Materialwiederverwendung,
+Endform, neue Betrachter ohne Pflegezähler, identische Einschlusspositionen,
+wiederholte Aktualisierungen ohne Duplikate und die positive Umwandlungskurve ab.
+Ein frischer Rendering-Editor lädt die vier Produktionsmaterialien ohne
+Shaderfehler und ohne Lookdev-Abhängigkeiten. Der zentrale Installer prüft
+ihre Prüfsummen zusammen mit den getesteten Binärdateien.
+
+Normaler Dedicated-Beitritt mit Dieter erfolgreich: Pawn, 26 Werte, 32 Skills
+und HUD vorhanden. Slimie verwendet den Produktions-Materialparent, bei den
+gespeicherten 13 passenden Fütterungen mit Fortschritt 0,49, vier Pigmenten
+und 17 Luftblasen; im Livebild sichtbar. Die angebrochene Hungerzeit bleibt
+erhalten, der Dedicated meldet `intervalMs=3600000` ohne Minutentestparameter.
+Die tatsächliche 24→25-Bewegung wurde nativ geprüft; ihre gestalterische
+Sichtabnahme bei einer echten Fütterung bleibt offen. GPU-Kostenmessung und
+Cook-Prüfung stehen ebenfalls aus. Bekannte Backendfehler bleiben beim
+letzten Gesamtstand 763/765 (Butcher-Skill 14 und Schmetterschlag); der
+unveränderte Backendcode wurde dafür nicht erneut vollständig getestet.

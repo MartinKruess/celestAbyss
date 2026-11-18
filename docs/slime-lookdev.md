@@ -1,6 +1,7 @@
 # Slime-Vergleichsmap
 
-Arbeitsstand vom 18.11.2026, noch keine gestalterisch abgenommenen Endmaterialien.
+Arbeitsstand vom 18.11.2026. Die Giftoptik ist gestalterisch abgenommen und
+als eigene Laufzeitfassung übernommen; Eisen und Beeren bleiben Farbreferenzen.
 
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` enthält vier Slimes im
 Idle-Zustand unter gemeinsamem Licht: unverändertes Original, Giftentwurf,
@@ -16,8 +17,10 @@ Lufteinschlüsse. Der blaue Körper geht allmählich ins gelblich-grüne Gelee �
 Eine etwaige Formänderung beginnt erst mit der Entwicklung nach 25 passenden
 Fütterungen. Ob die erhöhte Silhouette aus der Bildreferenz zur Idle- oder nur
 zur Angriffsform gehört, bleibt offen. Eine Zusammenzieh-/Verformungsanimation
-für die Entwicklung wird erst nach der Materialabstimmung ausgearbeitet.
-Danach folgen Eisen, Beeren und die Konsistenz des Grundslimes.
+für die Entwicklung ist jetzt als lokale Mesh-Bewegung angebunden.
+Danach folgen Eisen, Beeren und die Konsistenz des Grundslimes. Für Eisen ist
+„dunkler Stahl mit leichtem Glanz“ vorgemerkt; die genauere Beschreibung folgt
+vom Nutzer vor der Gestaltung.
 
 ## Räumlicher Gelee-Entwurf
 
@@ -56,19 +59,27 @@ grün schimmernder Außenhaut und dem inneren Grünton bleibt erhalten.
 `FinalForm` bleibt vor 25 passenden Fütterungen exakt null. Dadurch bleibt die
 äußere Blue-Grundform samt bisheriger Bewegung erhalten. Nur die 25er-Instanz
 erhält zusätzliche weiche, asymmetrische Wölbungen und langsamere, versetzte
-Deformationen. Die Standfläche bleibt verankert. Die höhere Spuckform und die
-eigentliche Umwandlungsanimation sind separate, offene Arbeiten.
+Deformationen. Die Standfläche bleibt verankert. Die höhere Spuckform bleibt
+offen. Die Laufzeitfassung zieht sich bei der
+25. passenden Fütterung für 0,3 Sekunden zusammen und dehnt sich anschließend
+über 1,4 Sekunden zur endgültigen Giftform aus. Erneutes Beschwören und neue
+Betrachter zeigen sofort die gespeicherte Endform, ohne die Bewegung zu wiederholen.
 
 Original-Blue, Eisen und Beeren zeigen weiterhin die bisherigen Farben. Die
 beiden Blautöne wurden nicht vertauscht. Die geplante spätere Überarbeitung
 des Blue-Innenlebens verändert dessen Außenform nicht; das Original bleibt
 hier zunächst die unveränderte Vergleichsreferenz.
 
-Nur die Vergleichsmap verwendet diese neuen Materialien. Bestehende
-Produktionsassets, Fütterung, Persistenz, Replikation und Kampf bleiben auf dem
-bisher geprüften Stand. Die petseitige Anzeige ändert weiterhin bei der
-Fünferbindung und bei der vollständigen Entwicklung ihre Farbe; der neue
-kontinuierliche Regler ist noch nicht im Pet-Gameplay angebunden.
+Die freigegebene Giftfassung liegt getrennt unter `/Game/Creatures/Slimes/Poison`:
+`M_Slime_Poison`, `MI_Slime_Poison`, `M_Poison_Pigments` und `M_Poison_Air`.
+Sie referenziert keine Lookdev-Materialien. Weitere Vergleiche verändern die
+Spieloptik dadurch nicht. Die verbindliche räumliche Verteilung liegt in
+`unreal/ArtSource/Creatures/Slime/poison-inclusions.json`; der Builder und die
+mit `GenerateSlimePoisonLayout.py` erzeugte C++-Tabelle verwenden dieselben Punkte.
+Die räumliche Drift skaliert im Spiel mit der tatsächlichen Mesh-Größe.
+Fütterung, Persistenz und Kampfregeln bleiben unverändert. Das vorhandene
+Darstellungsbyte überträgt jetzt die Gift-Zwischenstände 5–24, sodass jeder
+weitere passende Pilz die Farbe und schrittweise die Einschlusszahl verändert.
 
 ## Reproduktion und Prüfung
 
@@ -101,20 +112,32 @@ Die Assets liegen verbindlich im Repository unter
 `unreal/FrontendApiHost/Content/Creatures/Slimes/Lookdev` und werden im
 Spielprojekt unter demselben `/Game`-Pfad verwendet.
 
+`unreal/VerifySlimePoison.py` prüft die vier gespeicherten Laufzeitmaterialien
+in einem frischen Rendering-Editor, einschließlich nichtleerer Shaderstatistiken,
+eindeutiger Thin-Translucent-Ausgabe und fehlender Lookdev-Abhängigkeiten.
+Der Bericht liegt unter `output/slime-lookdev/runtime-verification.json`.
+Der normale Dedicated-Beitritt mit geladenem Pawn, Werten, vollständigem
+Skillkatalog und HUD ist zusätzlich erfolgt; der gespeicherte 13er-Zwischenstand
+mit vier Pigmenten und 17 Luftblasen war im Spiel sichtbar.
+
 Die Materialkosten werden in `output/slime-lookdev/build.json` protokolliert.
 Ein gemessener GPU-Vergleich oder Cook-Nachweis steht aus; die geometrische
 Tiefe ist deshalb ein Arbeitsentwurf und noch keine freigegebene Spieloptimierung.
-Für diese reine Vergleichsmap wurden die Gameplay-Tests nicht erneut ausgeführt.
+Für die Laufzeitanbindung sind Build, InventorySlice, alle 41 Kampfgruppen
+einschließlich Replikationsvertrag und 13 Klassenkatalogen sowie 14 HTTP-Tests
+mit 29 isolierten Anfragen bestanden.
 Die Rendering-Vorschau wird in fünf Ansichten kontrolliert. Keine Aufnahme
 ist leer oder vollständig schwarz/weiß; die dunkle Umgebung erzeugt weiterhin
 Belichtungswarnungen in der automatischen Bildprüfung. Im eigentlichen
-Spielprojekt ist die Map geöffnet und die Kartenprüfung meldet 0 Fehler und
-0 Warnungen. Die übernommenen Assetdateien werden mit identischen SHA-256-Prüfsummen
-kontrolliert. Die vorhandenen Produktionsmaterialien bleiben unverändert.
+Spielprojekt meldete die Kartenprüfung 0 Fehler und 0 Warnungen.
+Die übernommenen Assetdateien werden mit identischen SHA-256-Prüfsummen
+kontrolliert. Der zentrale Installer prüft jetzt auch die vier neuen
+Gift-Materialdateien gegen die Build- und Testnachweise und sichert Vorgänger.
 Die identische Nahkamera zu zwei Zeitpunkten zeigt 1,102 Prozent veränderte
 Bildpunkte bei mittlerer absoluter Differenz 0,00255; Seitenansicht und
 Nahansichten zeigen die räumliche Anordnung. Das ist ein Bewegungsnachweis,
-noch keine gestalterische Freigabe. Der frühere harte Kulissenabschluss ist
+die gestalterische Freigabe erfolgte anschließend durch den Nutzer.
+Der frühere harte Kulissenabschluss ist
 aus der Sicht hinter den Slimes entfernt, damit er nicht als waagerechte Kante
 durch die transparente Hülle erscheint.
 Bekannter letzter Backend-Gesamtstand: 763/765, zwei bereits bestehende Fehler

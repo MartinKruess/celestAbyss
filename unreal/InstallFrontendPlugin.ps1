@@ -16,6 +16,9 @@ foreach($file in Get-ChildItem -LiteralPath $sourceRoot -File -Recurse){
 foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFrontendApi.pdb','UnrealEditor.modules')){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Binaries/Win64/'+$name));relative=('Plugins/CelestFrontendApi/Binaries/Win64/'+$name)}
 }
+foreach($name in Get-SlimePoisonAssetNames){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name));relative=('Content/Creatures/Slimes/Poison/'+$name)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source

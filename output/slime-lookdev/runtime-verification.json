@@ -1,0 +1,27 @@
+{
+  "freshRenderingEditor": true,
+  "materials": [
+    {
+      "name": "M_Slime_Poison",
+      "dependencies": [],
+      "stats": "<Struct 'MaterialStatistics' (0x000001F4AE204400) {num_vertex_shader_instructions: 460, num_pixel_shader_instructions: 1998, num_samplers: 7, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "name": "M_Poison_Pigments",
+      "dependencies": [],
+      "stats": "<Struct 'MaterialStatistics' (0x000001F4AE203AE0) {num_vertex_shader_instructions: 381, num_pixel_shader_instructions: 147, num_samplers: 2, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "name": "M_Poison_Air",
+      "dependencies": [],
+      "stats": "<Struct 'MaterialStatistics' (0x000001F4AE208BC0) {num_vertex_shader_instructions: 381, num_pixel_shader_instructions: 1964, num_samplers: 7, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "name": "MI_Slime_Poison",
+      "dependencies": [
+        "/Game/Creatures/Slimes/Poison/M_Slime_Poison"
+      ],
+      "stats": null
+    }
+  ]
+}

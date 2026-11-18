@@ -8,7 +8,6 @@ from pathlib import Path
 import json
 import time
 import math
-import random
 import runpy
 import re
 import unreal as u
@@ -235,7 +234,7 @@ def inner_material(name, tint, bubble=False, dark=False):
     normal = node(material, 'VertexNormalWS')
     movement = node(material, 'Custom', output_type=u.CustomMaterialOutputType.CMOT_FLOAT3)
     inputs = []
-    for name in ['T', 'Seed', 'N']:
+    for name in ['T', 'Seed', 'N', 'MotionScale']:
         entry = u.CustomInput()
         entry.set_editor_property('input_name', name)
         inputs.append(entry)
@@ -243,13 +242,14 @@ def inner_material(name, tint, bubble=False, dark=False):
     movement.set_editor_property('code', '''
 float phase = Seed*31.7;
 // Bounded slow drift, with no wrapping, respawn plane or cell transition.
-return float3(1.6*sin(T*.37+phase), 1.2*sin(T*.29+phase*1.31),
+return (float3(1.6*sin(T*.37+phase), 1.2*sin(T*.29+phase*1.31),
               2.2*sin(T*.25+phase*.87))
-       + N*(.70*sin(T*.61+phase+N.x*1.8+N.z*2.4));
+       + N*(.70*sin(T*.61+phase+N.x*1.8+N.z*2.4)))*MotionScale;
 ''')
     wire(clock, movement, 'T')
     wire(seed, movement, 'Seed')
     wire(normal, movement, 'N')
+    wire(param(material, 'MotionScale', 1.), movement, 'MotionScale')
     assert E.connect_material_property(movement, '', u.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     E.recompile_material(material)
     assert A.save_loaded_asset(material, False)
@@ -290,24 +290,10 @@ def inner_instances(owner, material, count, seed, is_bubble=False):
     component.set_editor_property('bounds_scale', 1.3)
     # Make the ISM follow the owner's scale/location, including the .8 specimens.
     component.set_relative_transform(u.Transform(), False, False)
-    rng = random.Random(seed)
+    layout = json.loads((ROOT / 'unreal/ArtSource/Creatures/Slime/poison-inclusions.json').read_text())
     transforms = []
-    attempts = 0
-    while len(transforms) < count:
-        attempts += 1
-        assert attempts < 10000, 'Unable to place enclosed inclusions'
-        # Cycle all eight spatial octants. Reject outside the body while
-        # retaining that octant, rather than clustering everything centrally.
-        octant = len(transforms) % 8
-        x = rng.uniform(8, 44) * (1 if octant & 1 else -1)
-        y = rng.uniform(8, 39) * (1 if octant & 2 else -1)
-        z = rng.uniform(38, 64) if octant & 4 else rng.uniform(9, 38)
-        radius = rng.uniform(1.4, 3.2) if is_bubble else rng.uniform(2.0, 3.6)
-        rx = radius * rng.uniform(.8, 1.1)
-        ry = radius * rng.uniform(.8, 1.1)
-        rz = radius * rng.uniform(.85, 1.15)
-        if not inside_shape(x, y, z, rx, ry, rz):
-            continue
+    for x, y, z, rx, ry, rz in layout['air' if is_bubble else 'pigments'][:count]:
+        assert inside_shape(x, y, z, rx, ry, rz)
         transforms.append(u.Transform(location=u.Vector(x, y, z), scale=u.Vector(rx/50., ry/50., rz/50.)))
     component.add_instances(transforms, False, False)
     assert component.get_instance_count() == count
@@ -410,6 +396,23 @@ report = {'map': MAP, 'mainSlimes': main_count, 'stageSlimes': stage_count, 'foo
           'assets': [str(path) for path in A.list_assets(DEST, True, False)]}
 (OUT / 'build.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 u.log('SLIME_LOOKDEV_SAVED ' + json.dumps(report))
+
+if '-ExportSlimePoisonRuntime' in u.SystemLibrary.get_command_line():
+    runtime = '/Game/Creatures/Slimes/Poison'
+    exported = []
+    for source, name in [(master, 'M_Slime_Poison'), (droplets, 'M_Poison_Pigments'),
+                         (bubbles, 'M_Poison_Air'), (poison, 'MI_Slime_Poison')]:
+        target = runtime + '/' + name
+        assert not A.does_asset_exist(target), 'Runtime export requires a fresh target or reviewed backup'
+        result = A.duplicate_asset(source.get_path_name(), target)
+        assert result
+        if name == 'MI_Slime_Poison':
+            E.set_material_instance_parent(result, u.load_asset(runtime + '/M_Slime_Poison'))
+            E.update_material_instance(result)
+        assert A.save_loaded_asset(result, False)
+        exported.append(result.get_path_name())
+    (ROOT / 'output/slime-lookdev/runtime-export.json').write_text(json.dumps(exported, indent=2), encoding='utf-8')
+    u.log('SLIME_POISON_RUNTIME_EXPORTED ' + json.dumps(exported))
 
 if '-SlimeLookdevCapture' in u.SystemLibrary.get_command_line():
     u.EditorPythonScripting.set_keep_python_script_alive(True)
