@@ -28,7 +28,7 @@ kontinuierlich. Der Entwurf verwendet 0,15 bei fünf und 1,0 bei 25 Pilzen,
 linear dazwischen. Die Anzahl räumlicher Einschlüsse steigt dazu passend.
 
 Die frühere Zelltextur mit aufgemalten Blasenringen ist vollständig entfernt.
-An ihrer Stelle liegen echte ellipsoide Giftkörper und dünne Luftblasen-Hüllen
+An ihrer Stelle liegen weiche dunkelgrüne Pigmentvolumen und dünne Luftblasen-Hüllen
 hinter einer getönten, durchscheinenden Außenhaut. Je Slime fassen zwei
 ISM-Komponenten die wiederholte Geometrie zusammen. Die Einschlüsse erhalten
 durch ihre räumlichen Positionen Parallaxe. Die Verteilung ist deterministisch
@@ -42,8 +42,16 @@ prüft die Ellipsoidgrenzen gegen das Körperprofil des unveränderten Blue-Mesh
 Das ist ein geometrisch animierter Entwurf, keine Flüssigkeitssimulation.
 Die zusätzliche weiche Eigenaufhellung hält die getönte Außenhaut in der
 dunklen Vergleichsumgebung lesbar; sie ist ein abstimmbarer Entwurfsparameter.
-Die Giftkörper sind zunächst deutlich getrennte, längliche Volumen. Wie weich
-sie später optisch ineinander übergehen sollen, bleibt Teil der Sichtabnahme.
+Die zuvor hellgrünen, glänzenden und länglichen Giftkörper wurden auf Wunsch
+entfernt. Die Endform enthält jetzt acht kleine, sehr dunkelgrüne Pigmentvolumen
+mit weichem Alpharand und ohne Glanz sowie 30 statt 25 Luftblasen. Frühere
+Fütterungsstände enthalten entsprechend weniger Pigmente und Blasen.
+Die Platzierung durchläuft alle acht räumlichen Oktanten des Körpers und
+verteilt damit auch nach hinten und in die obere Körperhälfte. Der Builder
+prüft Oktantenbelegung und schreibt Positionsgrenzen je Achse ins Protokoll.
+Die Hülle ist leicht dichter: zentrale Deckung 0,50 statt 0,42, Randdeckung
+0,86 statt 0,82 und etwas stärkere grüne Absorption. Der Unterschied zwischen
+grün schimmernder Außenhaut und dem inneren Grünton bleibt erhalten.
 
 `FinalForm` bleibt vor 25 passenden Fütterungen exakt null. Dadurch bleibt die
 äußere Blue-Grundform samt bisheriger Bewegung erhalten. Nur die 25er-Instanz
@@ -78,7 +86,8 @@ ein NullRHI-Lauf genügt dafür nicht.
 `unreal/VerifySlimeLookdev.py` lädt die gespeicherten Assets in einem frischen
 Rendering-Editor, prüft die eindeutige Thin-Translucent-Ausgabe, die fünf
 FinalForm-Zustände und die zwölf gespeicherten ISM-Komponenten an sechs
-Gift-Slimes. Die drei Materialfamilien kompilieren beim frischen Laden ohne
+Gift-Slimes, einschließlich genau acht dunkler Pigmente und 30 Luftblasen in
+beiden Exemplaren der Endform. Die drei Materialfamilien kompilieren beim frischen Laden ohne
 Shaderfehler. Der Builder leert Materialgraphen ausdrücklich über eine
 Momentaufnahme aller Knoten: Unreals `DeleteAllMaterialExpressions` kann in
 dieser Enginefassung beim Entfernen während der Iteration Knoten zurücklassen.
@@ -102,8 +111,8 @@ Belichtungswarnungen in der automatischen Bildprüfung. Im eigentlichen
 Spielprojekt ist die Map geöffnet und die Kartenprüfung meldet 0 Fehler und
 0 Warnungen. Die übernommenen Assetdateien werden mit identischen SHA-256-Prüfsummen
 kontrolliert. Die vorhandenen Produktionsmaterialien bleiben unverändert.
-Die identische Nahkamera zu zwei Zeitpunkten zeigt 2,415 Prozent veränderte
-Bildpunkte bei mittlerer absoluter Differenz 0,0046; Seitenansicht und
+Die identische Nahkamera zu zwei Zeitpunkten zeigt 1,102 Prozent veränderte
+Bildpunkte bei mittlerer absoluter Differenz 0,00255; Seitenansicht und
 Nahansichten zeigen die räumliche Anordnung. Das ist ein Bewegungsnachweis,
 noch keine gestalterische Freigabe. Der frühere harte Kulissenabschluss ist
 aus der Sicht hinter den Slimes entfernt, damit er nicht als waagerechte Kante

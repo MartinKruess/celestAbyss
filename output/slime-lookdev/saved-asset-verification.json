@@ -3,43 +3,43 @@
     {
       "name": "M_Slime_Lookdev",
       "expressions": 23,
-      "stats": "<Struct 'MaterialStatistics' (0x0000023818E10460) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+      "stats": "<Struct 'MaterialStatistics' (0x000001259637FBA0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
     },
     {
       "name": "M_Poison_Droplets",
-      "expressions": 9,
-      "stats": "<Struct 'MaterialStatistics' (0x0000023818E18D40) {num_vertex_shader_instructions: 171, num_pixel_shader_instructions: 194, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+      "expressions": 13,
+      "stats": "<Struct 'MaterialStatistics' (0x000001278CC8E6E0) {num_vertex_shader_instructions: 362, num_pixel_shader_instructions: 182, num_samplers: 2, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
     },
     {
       "name": "M_Jelly_AirBubbles",
       "expressions": 13,
-      "stats": "<Struct 'MaterialStatistics' (0x0000023818E18800) {num_vertex_shader_instructions: 362, num_pixel_shader_instructions: 1826, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+      "stats": "<Struct 'MaterialStatistics' (0x000001259C53E000) {num_vertex_shader_instructions: 362, num_pixel_shader_instructions: 1826, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
     }
   ],
   "inclusions": {
     "Slime Lookdev Main Gift - Entwurf": [
-      18,
-      25
+      8,
+      30
     ],
     "Slime Lookdev Stage 05": [
-      5,
-      8
+      1,
+      9
     ],
     "Slime Lookdev Stage 10": [
-      8,
-      12
+      3,
+      14
     ],
     "Slime Lookdev Stage 15": [
-      12,
-      16
+      5,
+      19
     ],
     "Slime Lookdev Stage 20": [
-      15,
-      21
+      6,
+      25
     ],
     "Slime Lookdev Stage 25": [
-      18,
-      25
+      8,
+      30
     ]
   },
   "finalFormOnlyAt25": true,

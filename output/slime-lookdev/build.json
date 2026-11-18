@@ -10,87 +10,310 @@
     25
   ],
   "substrate": 1,
-  "materialStats": "<Struct 'MaterialStatistics' (0x0000022AA775EAE0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "materialStats": "<Struct 'MaterialStatistics' (0x000001DC1C874D60) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1868, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
   "productionAssetsChanged": false,
   "gameplayBound": false,
   "poisonDesignApproved": false,
   "inclusionAudit": [
     {
       "owner": "Slime Lookdev Main Gift - Entwurf",
-      "kind": "poison",
-      "count": 18,
-      "enclosedWith3cmMotionMargin": true
+      "kind": "darkPigment",
+      "count": 8,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        10.469716890256624
+      ],
+      "xyzMax": [
+        17.754067851670765,
+        26.67462651832022,
+        56.97101678257984
+      ]
     },
     {
       "owner": "Slime Lookdev Main Gift - Entwurf",
       "kind": "air",
-      "count": 25,
-      "enclosedWith3cmMotionMargin": true
+      "count": 30,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -30.7738528825863,
+        13.914535890107299
+      ],
+      "xyzMax": [
+        40.405005460853616,
+        27.42685951996848,
+        61.40335435189762
+      ]
     },
     {
       "owner": "Slime Lookdev Stage 05",
-      "kind": "poison",
+      "kind": "darkPigment",
+      "count": 1,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        25.969117236670595
+      ],
+      "xyzMax": [
+        -32.628255809726845,
+        -23.788959531883222,
+        25.969117236670595
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 05",
+      "kind": "air",
+      "count": 9,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -27.610219543924284,
+        15.88438576979572
+      ],
+      "xyzMax": [
+        26.189467055662472,
+        19.054069339466412,
+        56.80985529807917
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 10",
+      "kind": "darkPigment",
+      "count": 3,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        10.469716890256624
+      ],
+      "xyzMax": [
+        17.51008408871433,
+        17.74400302438142,
+        27.735078613631202
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 10",
+      "kind": "air",
+      "count": 14,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -27.610219543924284,
+        15.88438576979572
+      ],
+      "xyzMax": [
+        38.617542477261665,
+        19.93081604433778,
+        56.80985529807917
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 15",
+      "kind": "darkPigment",
       "count": 5,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 05",
-      "kind": "air",
-      "count": 8,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 10",
-      "kind": "poison",
-      "count": 8,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 10",
-      "kind": "air",
-      "count": 12,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 15",
-      "kind": "poison",
-      "count": 12,
-      "enclosedWith3cmMotionMargin": true
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        10.469716890256624
+      ],
+      "xyzMax": [
+        17.754067851670765,
+        26.67462651832022,
+        50.08568246501906
+      ]
     },
     {
       "owner": "Slime Lookdev Stage 15",
       "kind": "air",
-      "count": 16,
-      "enclosedWith3cmMotionMargin": true
+      "count": 19,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -27.610219543924284,
+        15.88438576979572
+      ],
+      "xyzMax": [
+        38.617542477261665,
+        27.42685951996848,
+        56.80985529807917
+      ]
     },
     {
       "owner": "Slime Lookdev Stage 20",
-      "kind": "poison",
-      "count": 15,
-      "enclosedWith3cmMotionMargin": true
+      "kind": "darkPigment",
+      "count": 6,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        10.469716890256624
+      ],
+      "xyzMax": [
+        17.754067851670765,
+        26.67462651832022,
+        50.217367826238856
+      ]
     },
     {
       "owner": "Slime Lookdev Stage 20",
-      "kind": "air",
-      "count": 21,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 25",
-      "kind": "poison",
-      "count": 18,
-      "enclosedWith3cmMotionMargin": true
-    },
-    {
-      "owner": "Slime Lookdev Stage 25",
       "kind": "air",
       "count": 25,
-      "enclosedWith3cmMotionMargin": true
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -27.610219543924284,
+        13.914535890107299
+      ],
+      "xyzMax": [
+        40.405005460853616,
+        27.42685951996848,
+        61.40335435189762
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 25",
+      "kind": "darkPigment",
+      "count": 8,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -32.628255809726845,
+        -23.788959531883222,
+        10.469716890256624
+      ],
+      "xyzMax": [
+        17.754067851670765,
+        26.67462651832022,
+        56.97101678257984
+      ]
+    },
+    {
+      "owner": "Slime Lookdev Stage 25",
+      "kind": "air",
+      "count": 30,
+      "enclosedWith3cmMotionMargin": true,
+      "occupiedOctants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xyzMin": [
+        -34.107097651788656,
+        -30.7738528825863,
+        13.914535890107299
+      ],
+      "xyzMax": [
+        40.405005460853616,
+        27.42685951996848,
+        61.40335435189762
+      ]
     }
   ],
   "finalSilhouetteStartsAt": 25,
   "finalCompileErrors": [],
-  "depthTechnique": "Actual instanced droplets, strands and bubble meshes inside a translucent shell; bounded continuous WPO motion",
+  "depthTechnique": "Soft dark pigment volumes and air bubbles distributed through all octants; no opaque bright beans",
   "assets": [
     "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev.L_SlimeLookdev",
     "/Game/Creatures/Slimes/Lookdev/M_Jelly_AirBubbles.M_Jelly_AirBubbles",

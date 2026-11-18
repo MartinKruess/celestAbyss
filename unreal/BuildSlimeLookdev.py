@@ -10,6 +10,7 @@ import time
 import math
 import random
 import runpy
+import re
 import unreal as u
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +108,7 @@ transmission = node(master, 'Custom', output_type=u.CustomMaterialOutputType.CMO
 transmission_input = u.CustomInput()
 transmission_input.set_editor_property('input_name', 'Progress')
 transmission.set_editor_property('inputs', [transmission_input])
-transmission.set_editor_property('code', 'return lerp(float3(.72,.86,.98), float3(.48,.82,.17), saturate(Progress));')
+transmission.set_editor_property('code', 'return lerp(float3(.72,.86,.98), float3(.42,.79,.13), saturate(Progress));')
 wire(param(master, 'PoisonTransmission', 0.), transmission, 'Progress')
 thin = node(master, 'ThinTranslucentMaterialOutput')
 thin_inputs = E.get_material_expression_input_names(thin)
@@ -151,8 +152,8 @@ def instance(name, parent, tint, progress=0., rough=.16):
     actual = E.get_material_instance_vector_parameter_value(mi, color_name)
     assert max(abs(actual.r - tint[0]), abs(actual.g - tint[1]), abs(actual.b - tint[2])) < .0001
     for key, value in [('PoisonProgress', progress), ('PoisonTransmission', progress), ('InnerLight', .25+.25*progress if progress > 0. else 0.), ('Roughness', rough), ('WobbleCm', .9), ('FinalForm', 1. if progress >= 1. else 0.),
-                       ('CenterOpacity', .42 if progress > 0. else .8),
-                       ('RimOpacity', .82 if progress > 0. else .97)]:
+                       ('CenterOpacity', .50 if progress > 0. else .8),
+                       ('RimOpacity', .86 if progress > 0. else .97)]:
         E.set_material_instance_scalar_parameter_value(mi, key, value)
         assert abs(E.get_material_instance_scalar_parameter_value(mi, key) - value) < .0001, key
     E.update_material_instance(mi)
@@ -206,26 +207,27 @@ def text(label, content, xyz, size=15):
     return actor
 
 
-def inner_material(name, tint, bubble=False):
+def inner_material(name, tint, bubble=False, dark=False):
     material = asset(name, u.Material, u.MaterialFactoryNew())
     clear_material(material)
     material.set_editor_property('used_with_instanced_static_meshes', True)
-    material.set_editor_property('blend_mode', u.BlendMode.BLEND_TRANSLUCENT if bubble else u.BlendMode.BLEND_OPAQUE)
-    if bubble:
+    material.set_editor_property('blend_mode', u.BlendMode.BLEND_TRANSLUCENT)
+    material.set_editor_property('shading_model', u.MaterialShadingModel.MSM_UNLIT if dark else u.MaterialShadingModel.MSM_DEFAULT_LIT)
+    if not dark:
         material.set_editor_property('translucency_lighting_mode', u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
     pigment = node(material, 'Constant3Vector', constant=u.LinearColor(*tint, 1))
     assert E.connect_material_property(pigment, '', u.MaterialProperty.MP_BASE_COLOR)
-    assert E.connect_material_property(param(material, 'Roughness', .065 if bubble else .27), '', u.MaterialProperty.MP_ROUGHNESS)
-    assert E.connect_material_property(param(material, 'Specular', .5), '', u.MaterialProperty.MP_SPECULAR)
+    assert E.connect_material_property(param(material, 'Roughness', .85 if dark else .065), '', u.MaterialProperty.MP_ROUGHNESS)
+    assert E.connect_material_property(param(material, 'Specular', 0. if dark else .5), '', u.MaterialProperty.MP_SPECULAR)
     glow = node(material, 'Multiply')
     wire(pigment, glow, 'A')
-    wire(param(material, 'InnerLight', .06), glow, 'B')
+    wire(param(material, 'InnerLight', 1. if dark else .06), glow, 'B')
     assert E.connect_material_property(glow, '', u.MaterialProperty.MP_EMISSIVE_COLOR)
-    if bubble:
-        fresnel = node(material, 'Fresnel', exponent=2.5, base_reflect_fraction=0.)
+    if bubble or dark:
+        fresnel = node(material, 'Fresnel', exponent=1.3 if dark else 2.5, base_reflect_fraction=0.)
         opacity = node(material, 'LinearInterpolate')
-        wire(param(material, 'CenterOpacity', .035), opacity, 'A')
-        wire(param(material, 'RimOpacity', .75), opacity, 'B')
+        wire(param(material, 'CenterOpacity', .48 if dark else .035), opacity, 'A')
+        wire(param(material, 'RimOpacity', .025 if dark else .75), opacity, 'B')
         wire(fresnel, opacity, 'Alpha')
         assert E.connect_material_property(opacity, '', u.MaterialProperty.MP_OPACITY)
     clock = node(material, 'Time')
@@ -254,7 +256,7 @@ return float3(1.6*sin(T*.37+phase), 1.2*sin(T*.29+phase*1.31),
     return material
 
 
-droplets = inner_material('M_Poison_Droplets', (.055, .27, .006))
+droplets = inner_material('M_Poison_Droplets', (.003, .016, .001), dark=True)
 bubbles = inner_material('M_Jelly_AirBubbles', (.34, .53, .19), True)
 inclusion_audit = []
 
@@ -294,24 +296,35 @@ def inner_instances(owner, material, count, seed, is_bubble=False):
     while len(transforms) < count:
         attempts += 1
         assert attempts < 10000, 'Unable to place enclosed inclusions'
-        x, y, z = rng.uniform(-30, 30), rng.uniform(-26, 26), rng.uniform(13, 57)
-        radius = rng.uniform(1.4, 3.2) if is_bubble else rng.uniform(3.5, 6.5)
+        # Cycle all eight spatial octants. Reject outside the body while
+        # retaining that octant, rather than clustering everything centrally.
+        octant = len(transforms) % 8
+        x = rng.uniform(8, 44) * (1 if octant & 1 else -1)
+        y = rng.uniform(8, 39) * (1 if octant & 2 else -1)
+        z = rng.uniform(38, 64) if octant & 4 else rng.uniform(9, 38)
+        radius = rng.uniform(1.4, 3.2) if is_bubble else rng.uniform(2.0, 3.6)
         rx = radius * rng.uniform(.8, 1.1)
         ry = radius * rng.uniform(.8, 1.1)
-        rz = radius * (rng.uniform(.9, 1.25) if is_bubble else rng.uniform(1.3, 2.1))
+        rz = radius * rng.uniform(.85, 1.15)
         if not inside_shape(x, y, z, rx, ry, rz):
             continue
         transforms.append(u.Transform(location=u.Vector(x, y, z), scale=u.Vector(rx/50., ry/50., rz/50.)))
     component.add_instances(transforms, False, False)
     assert component.get_instance_count() == count
-    inclusion_audit.append({'owner': owner.get_actor_label(), 'kind': 'air' if is_bubble else 'poison',
-                            'count': component.get_instance_count(), 'enclosedWith3cmMotionMargin': True})
+    positions = [t.translation for t in transforms]
+    occupied_octants = sorted(set((1 if p.x > 0 else 0) | (2 if p.y > 0 else 0) | (4 if p.z >= 38 else 0) for p in positions))
+    assert count < 8 or len(occupied_octants) == 8
+    inclusion_audit.append({'owner': owner.get_actor_label(), 'kind': 'air' if is_bubble else 'darkPigment',
+                            'count': component.get_instance_count(), 'enclosedWith3cmMotionMargin': True,
+                            'occupiedOctants': occupied_octants,
+                            'xyzMin': [min(getattr(p, axis) for p in positions) for axis in ['x', 'y', 'z']],
+                            'xyzMax': [max(getattr(p, axis) for p in positions) for axis in ['x', 'y', 'z']]})
 
 
 def add_inclusions(owner, count):
     progress = .15 + .85 * (count-5) / 20.
-    inner_instances(owner, droplets, round(3+15*progress), 731)
-    inner_instances(owner, bubbles, round(5+20*progress), 191, True)
+    inner_instances(owner, droplets, max(1, round(8*progress)), 731)
+    inner_instances(owner, bubbles, round(5+25*progress), 191, True)
     owner.static_mesh_component.set_editor_property('translucency_sort_priority', 1)
     owner.static_mesh_component.set_editor_property('bounds_scale', 1.2)
 
@@ -375,7 +388,8 @@ levels.editor_set_game_view(True)
 actors.clear_actor_selection_set()
 assert levels.save_current_level()
 stats = E.get_statistics(master)
-compile_log = ROOT / 'tmp/slime-volume-build.log'
+log_match = re.search(r'-abslog=(?:"([^"]+)"|(\S+))', u.SystemLibrary.get_command_line(), re.IGNORECASE)
+compile_log = Path(log_match.group(1) or log_match.group(2)) if log_match else ROOT / 'tmp/slime-volume-build.log'
 compile_start = compile_log.stat().st_size if compile_log.exists() else 0
 for material in [master, droplets, bubbles]:
     E.recompile_material(material)
@@ -392,7 +406,7 @@ report = {'map': MAP, 'mainSlimes': main_count, 'stageSlimes': stage_count, 'foo
           'inclusionAudit': inclusion_audit,
           'finalSilhouetteStartsAt': 25,
           'finalCompileErrors': [],
-          'depthTechnique': 'Actual instanced droplets, strands and bubble meshes inside a translucent shell; bounded continuous WPO motion',
+          'depthTechnique': 'Soft dark pigment volumes and air bubbles distributed through all octants; no opaque bright beans',
           'assets': [str(path) for path in A.list_assets(DEST, True, False)]}
 (OUT / 'build.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 u.log('SLIME_LOOKDEV_SAVED ' + json.dumps(report))
