@@ -1,0 +1,17 @@
+{
+  "freshRenderingEditor": true,
+  "actors": 73,
+  "families": 4,
+  "expressionsPerFamily": 4,
+  "wildFaceless": true,
+  "under10Faceless": true,
+  "pet10HasFace": true,
+  "buttonEyesRemoved": true,
+  "runtimeBound": false,
+  "materialStatistics": {
+    "Blue": "<Struct 'MaterialStatistics' (0x0000026B9486E3E0) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 2034, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Poison": "<Struct 'MaterialStatistics' (0x0000026B9B9994C0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Metal": "<Struct 'MaterialStatistics' (0x0000026B9B99AFE0) {num_vertex_shader_instructions: 181, num_pixel_shader_instructions: 396, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Water": "<Struct 'MaterialStatistics' (0x0000026B9B99B0C0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  }
+}

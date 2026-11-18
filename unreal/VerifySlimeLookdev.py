@@ -18,7 +18,7 @@ for count in [5,10,15,20,25]:
     mi=u.load_asset('/Game/Creatures/Slimes/Lookdev/MI_Review_Poison%02d'%count)
     assert E.get_material_instance_scalar_parameter_value(mi,'FinalForm')==(1. if count==25 else 0.)
 actors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()
-counts={a.get_actor_label():[c.get_instance_count() for c in a.get_components_by_class(u.InstancedStaticMeshComponent)] for a in actors if a.get_components_by_class(u.InstancedStaticMeshComponent) and a.get_actor_label()!='Slime Lookdev Main Beeren - Farbreferenz'}
+counts={a.get_actor_label():[c.get_instance_count() for c in a.get_components_by_class(u.InstancedStaticMeshComponent)] for a in actors if a.get_components_by_class(u.InstancedStaticMeshComponent) and a.get_actor_label()!='Slime Lookdev Main Beeren - Farbreferenz' and not a.get_actor_label().startswith('Face Review ')}
 assert len(counts)==6 and all(len(v)==2 for v in counts.values())
 assert counts['Slime Lookdev Main Gift - Entwurf']==[8,30]
 assert counts['Slime Lookdev Stage 25']==[8,30]

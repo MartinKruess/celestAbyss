@@ -1,0 +1,138 @@
+[
+  {
+    "asset": "Lookdev\\L_SlimeLookdev.umap",
+    "sha256": "97ac3aec0e3138b398519ed3d6d512dcb5278f773f105ba1151697e81782ef51"
+  },
+  {
+    "asset": "Lookdev\\Faces\\M_Face_Blue.uasset",
+    "sha256": "78ec93ec80ba3fe2f611c57d6fdcc9f8ede068fa671d45008c9d910aeb83f351"
+  },
+  {
+    "asset": "Lookdev\\Faces\\M_Face_Metal.uasset",
+    "sha256": "69de443a718ae27aa3ced4a4f059cda795e2df186536bd3927757d4465aeec23"
+  },
+  {
+    "asset": "Lookdev\\Faces\\M_Face_Poison.uasset",
+    "sha256": "3eb09ef6b1ecfc01ec26ed4f8273a02ee1e2317beff66e4c73cfa9e61fbcfcbd"
+  },
+  {
+    "asset": "Lookdev\\Faces\\M_Face_Water.uasset",
+    "sha256": "0ce125074186932450f051e13152fb352698df672f9fc67bf2fa5cc44207b428"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Blue_Angry.uasset",
+    "sha256": "c2986cd6252d9f31a745d7000493a79bcafdd33afca4431dfba7a7c6056ffc95"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Blue_Friendly.uasset",
+    "sha256": "486a06c823b95abe94c64c6e2c12fc3cfd3dd790a97758b8b7eb205fae5418ee"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Blue_Happy.uasset",
+    "sha256": "9c8e72ba307e50594afd9bf8302895fea3d809fac48f5140a8fb8a3eac8cdeec"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Blue_Uncomfortable.uasset",
+    "sha256": "75c0fa2d52d15b45bd04a7f11cb79a5bbe0259ce5bff9250e9fb13794e979938"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_12.uasset",
+    "sha256": "50efb6acf493431781d516904feae1d89dd0db48125af93f228b9bf657220fe1"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_13.uasset",
+    "sha256": "d2bf8dca9188a722030183f98b4c1b201f9caefcaa4d145e0884346a348eda64"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_14.uasset",
+    "sha256": "836f1d52697da4a4370e2f2cc8328cb0890b0518e295a69efa690bc4eaf7c02e"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_15.uasset",
+    "sha256": "0716acb04d41baa926ea60200d87396e891f94227fdf5fe49f746888c051ccc0"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_16.uasset",
+    "sha256": "c5fff5d604f7d9bb510b7fdd35e45d53b757027ee8d364db898a0fcfccbda46c"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_17.uasset",
+    "sha256": "a3e152fdb6f1bc82147caac29e94e309cf595d36c3dec31c575122c3a95f172b"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_18.uasset",
+    "sha256": "55f326be0f58661d92bdabb0d4a2754ce5adcae5c17e4940651872fb90eb9c54"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_19.uasset",
+    "sha256": "15fffbd5952e672fb292465f3332a43a24ca377d991c130103dc1cd75f60d215"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_4.uasset",
+    "sha256": "e89f553ecb2b236abb04000205b7ab49eec0bad52f92b184510ec0319055f70c"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Existing_StaticMeshActor_5.uasset",
+    "sha256": "5122fc5675eb3b3f9f6d3baa45998d22404ced231787f5d72732c9a200ff3b95"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Metal_Angry.uasset",
+    "sha256": "a97f5c111bc0783b13dec205932581325ab78f1901325a3097d06c23e21101f2"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Metal_Friendly.uasset",
+    "sha256": "3f8bf824bb3ba26e7123d95cdfecc598f42da7f41b6ffaadc0a040426631b335"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Metal_Happy.uasset",
+    "sha256": "46b2b585a588f0e911c6f4ad86efb05e46be2925db7cc3193119e500214790fe"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Metal_Uncomfortable.uasset",
+    "sha256": "a6c4f296bb51d16a806c29defa2397621266c2db873221ae1ed59cce85a8ac43"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Pet_Level_10.uasset",
+    "sha256": "279f320df864fa8485f5398c25760b8fba4f1a0b8e443af1c241dc3a9a9bd555"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Pet_Level_9.uasset",
+    "sha256": "59ebdddecee43a758fc5c49d76e82133b65ff69ef6898f273f18144214f6e7db"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Poison_Angry.uasset",
+    "sha256": "f638b20925238f4a8a312be9ce94e5d5d8ac184a1dc9d1190303e9552aceabb7"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Poison_Friendly.uasset",
+    "sha256": "aeacb9b4f55f2eb59dbcbc649c711472bdcf6d7245376061bf3661b0cbef1164"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Poison_Happy.uasset",
+    "sha256": "c354b84a4a9706c1d775f7fa85c46a0ad7cf2d7f478f3cc4463766e6ea796afa"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Poison_Uncomfortable.uasset",
+    "sha256": "ec277dada3d3782995a38a47bcb28d83de79d71a4ee80494f8b9190cfc8b6f39"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Water_Angry.uasset",
+    "sha256": "bb77bbc4c3311e5f72e2b60b82a9f43b96ad15d03fda2747c41e8d0b22d1ab75"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Water_Friendly.uasset",
+    "sha256": "1c07c5d4676fbb8265b22b7f2b6c902c8198d221ed02ee9bb9631c05bc66cfcd"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Water_Happy.uasset",
+    "sha256": "d855d7b8760d87e08e081bd323bbbbc1e4ff9fa541fbd882b7ba45b23681e9d3"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Water_Uncomfortable.uasset",
+    "sha256": "a1f37b3f8b32d1f7e2b0736c44ffba2e191cac63e641f0f991c2cfed6d0b7e77"
+  },
+  {
+    "asset": "Lookdev\\Faces\\MI_Face_Wild_Level_50.uasset",
+    "sha256": "fc40ed99a747e1870df998a6800184514a4537a5b6ce3d509cca01f786b52f23"
+  }
+]

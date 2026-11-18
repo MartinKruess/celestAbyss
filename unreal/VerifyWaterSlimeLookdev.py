@@ -9,7 +9,8 @@ assert u.SystemLibrary.get_console_variable_int_value('r.Substrate')==1
 assert levels.load_level('/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev')
 actors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()
 by_label={a.get_actor_label():a for a in actors}
-assert len(actors)==36
+has_faces='Face Review Blue Friendly' in by_label
+assert len(actors)==(73 if has_faces else 36)
 body=by_label['Slime Lookdev Main Beeren - Farbreferenz']
 inclusions=body.get_components_by_class(u.InstancedStaticMeshComponent)
 assert len(inclusions)==1 and inclusions[0].get_instance_count()==30
@@ -38,7 +39,7 @@ for name in ['M_WaterShell_Review','M_WaterAir_Review']:
     statistic=E.get_statistics(material)
     assert statistic.num_vertex_shader_instructions>0 and statistic.num_pixel_shader_instructions>0
     stats[name]=str(statistic)
-report={'freshRenderingEditor':True,'actors':36,'airBubbles':30,'occupiedOctants':8,
+report={'freshRenderingEditor':True,'actors':len(actors),'airBubbles':30,'occupiedOctants':8,
         'pigments':0,'originalColorAndShape':True,'poisonAndMetalRetained':True,'runtimeBound':False,'materialStats':stats}
 (ROOT/'output/slime-water-lookdev/saved-asset-verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 u.SystemLibrary.execute_console_command(editor_world:=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world(),'MAP CHECK')

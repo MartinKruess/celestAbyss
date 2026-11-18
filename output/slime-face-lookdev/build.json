@@ -1,0 +1,162 @@
+{
+  "map": "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev",
+  "specimens": [
+    {
+      "family": "Blue",
+      "expression": "Friendly",
+      "position": [
+        255,
+        -340,
+        0
+      ]
+    },
+    {
+      "family": "Blue",
+      "expression": "Angry",
+      "position": [
+        85,
+        -340,
+        0
+      ]
+    },
+    {
+      "family": "Blue",
+      "expression": "Happy",
+      "position": [
+        -85,
+        -340,
+        0
+      ]
+    },
+    {
+      "family": "Blue",
+      "expression": "Uncomfortable",
+      "position": [
+        -255,
+        -340,
+        0
+      ]
+    },
+    {
+      "family": "Poison",
+      "expression": "Friendly",
+      "position": [
+        255,
+        -840,
+        0
+      ]
+    },
+    {
+      "family": "Poison",
+      "expression": "Angry",
+      "position": [
+        85,
+        -840,
+        0
+      ]
+    },
+    {
+      "family": "Poison",
+      "expression": "Happy",
+      "position": [
+        -85,
+        -840,
+        0
+      ]
+    },
+    {
+      "family": "Poison",
+      "expression": "Uncomfortable",
+      "position": [
+        -255,
+        -840,
+        0
+      ]
+    },
+    {
+      "family": "Metal",
+      "expression": "Friendly",
+      "position": [
+        255,
+        -1340,
+        0
+      ]
+    },
+    {
+      "family": "Metal",
+      "expression": "Angry",
+      "position": [
+        85,
+        -1340,
+        0
+      ]
+    },
+    {
+      "family": "Metal",
+      "expression": "Happy",
+      "position": [
+        -85,
+        -1340,
+        0
+      ]
+    },
+    {
+      "family": "Metal",
+      "expression": "Uncomfortable",
+      "position": [
+        -255,
+        -1340,
+        0
+      ]
+    },
+    {
+      "family": "Water",
+      "expression": "Friendly",
+      "position": [
+        255,
+        -1840,
+        0
+      ]
+    },
+    {
+      "family": "Water",
+      "expression": "Angry",
+      "position": [
+        85,
+        -1840,
+        0
+      ]
+    },
+    {
+      "family": "Water",
+      "expression": "Happy",
+      "position": [
+        -85,
+        -1840,
+        0
+      ]
+    },
+    {
+      "family": "Water",
+      "expression": "Uncomfortable",
+      "position": [
+        -255,
+        -1840,
+        0
+      ]
+    }
+  ],
+  "eligibility": [
+    "Wild Level 50: no face",
+    "Pet Level 9: no face",
+    "Pet Level 10: face"
+  ],
+  "productionAssetsChanged": false,
+  "runtimeBound": false,
+  "materialStats": {
+    "Blue": "<Struct 'MaterialStatistics' (0x0000023396D297E0) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 2034, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Poison": "<Struct 'MaterialStatistics' (0x0000023396770340) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Metal": "<Struct 'MaterialStatistics' (0x000002339677F1A0) {num_vertex_shader_instructions: 181, num_pixel_shader_instructions: 396, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+    "Water": "<Struct 'MaterialStatistics' (0x000002339677CD40) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  }
+}

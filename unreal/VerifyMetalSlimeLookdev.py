@@ -10,10 +10,14 @@ levels=u.get_editor_subsystem(u.LevelEditorSubsystem)
 assert levels.load_level('/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev')
 actors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()
 by_label={a.get_actor_label():a for a in actors}
-assert len(actors)==36,len(actors)
+has_faces='Face Review Blue Friendly' in by_label
+assert len(actors)==(73 if has_faces else 36),len(actors)
 assert len([a for a in actors if a.get_actor_label().startswith('Slime Lookdev Stage ')])==5
 for form,roughness,origin in [('Ruhe',.46,(-85,150,0)),('Kampf',.30,(-255,150,0))]:
-    assert sum(a.get_actor_label().startswith('Metal Review '+form+' Auge ') for a in actors)==2
+    if has_faces:
+        actor=by_label['Slime Lookdev Main Metall - Ruheform' if form=='Ruhe' else 'Metal Review Kampfform']
+        assert u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(actor.static_mesh_component.get_material(0),'FaceVisible')==1.
+    else:assert sum(a.get_actor_label().startswith('Metal Review '+form+' Auge ') for a in actors)==2
     material=u.load_asset('/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_'+form)
     assert abs(u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(material,'Roughness')-roughness)<1e-5
     value=u.MaterialEditingLibrary.get_material_instance_vector_parameter_value(material,'BodyOrigin')

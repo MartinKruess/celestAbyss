@@ -5,6 +5,9 @@ als eigene Laufzeitfassung übernommen. Metall besitzt jetzt einen ersten
 Ruhe-/Kampfform-Entwurf; der Beeren-/Wasser-Slime besitzt nun blaue Luftbläschen
 als [eigenen Vergleichsentwurf](slime-water-lookdev.md). Details zum
 Metallentwurf stehen in [slime-metal-lookdev.md](slime-metal-lookdev.md).
+Die [Gesichtstafel](slime-face-lookdev.md) ergänzt vier Ausdrücke für die
+gezähmten Varianten sowie gesichtslose Wild-/Level-9-Vergleiche. Diese
+Gesichter sind ausdrücklich noch nicht im Spiel implementiert.
 
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` enthält vier Slimes im
 Idle-Zustand unter gemeinsamem Licht: unverändertes Original, Giftentwurf,
