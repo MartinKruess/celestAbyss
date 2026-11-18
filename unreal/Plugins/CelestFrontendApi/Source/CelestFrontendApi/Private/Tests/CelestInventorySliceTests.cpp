@@ -7,6 +7,7 @@
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/TextRenderComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "CelestSlimePoisonVisual.h"
@@ -743,6 +744,41 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         TravelPet->MoveAlongGround(*Tamer,nullptr,StoppedGoal,TravelPet->LocomotionSpeed(*Tamer,false,StoppedGoal));
         TestTrue(TEXT("An arrived pet does not oscillate around its owner"),Rest.Equals(TravelPet->GetActorLocation()));
     }
+    // Model 10 Hz position packets at several display frame rates, with the real visual hierarchy.
+    for(double Speed:{450.,600.,900.})for(int32 Fps:{30,60,120})
+    {
+        TravelPet->SetActorLocationAndRotation(FVector(26000,10000,21),FRotator::ZeroRotator);
+        TravelPet->bVisualMotionInitialized=false;TravelPet->UpdateVisualMotion(0.f);
+        double LargestVisibleStep=0.;bool Reversed=false,ChangedAuthority=false;
+        for(int32 Frame=0;Frame<Fps*2;++Frame)
+        {
+            if(Frame%(Fps/10)==0)TravelPet->AddActorWorldOffset(FVector(Speed*.1,0,0));
+            const FVector Authority=TravelPet->GetActorLocation(),Previous=TravelPet->DisplayLocation;
+            TravelPet->UpdateVisualMotion(1.f/Fps);
+            LargestVisibleStep=FMath::Max(LargestVisibleStep,FVector::Dist(Previous,TravelPet->DisplayLocation));
+            Reversed|=TravelPet->DisplayLocation.X<Previous.X-.001;
+            ChangedAuthority|=!TravelPet->GetActorLocation().Equals(Authority,.001);
+        }
+        TestTrue(TEXT("Ten Hz server steps become frame-sized visual steps at walking, running and travel speeds"),LargestVisibleStep<=Speed/Fps+.05);
+        TestFalse(TEXT("Visual smoothing never reverses steady movement"),Reversed);
+        TestFalse(TEXT("Visual smoothing never changes the authoritative actor position"),ChangedAuthority);
+        TravelPet->UpdateVisualMotion(.1f);
+        TestTrue(TEXT("A stopped visual reaches its confirmed position without drift"),TravelPet->DisplayLocation.Equals(TravelPet->GetActorLocation(),.001));
+    }
+    TestTrue(TEXT("Slime and wolf share the smoothed visual root"),TravelPet->SlimeBody->GetAttachParent()==TravelPet->VisualRoot&&TravelPet->WolfBody->GetAttachParent()==TravelPet->VisualRoot);
+    TestTrue(TEXT("Name labels follow the same visual motion"),TravelPet->Label->GetAttachParent()==TravelPet->VisualRoot);
+    TestFalse(TEXT("The extra visual root adds no replicated component"),TravelPet->VisualRoot->GetIsReplicated());
+    TravelPet->SetActorRotation(FRotator(0,170,0));TravelPet->bVisualMotionInitialized=false;TravelPet->UpdateVisualMotion(0.f);
+    TravelPet->SetActorRotation(FRotator(0,-170,0));TravelPet->UpdateVisualMotion(.05f);
+    TestTrue(TEXT("Turning crosses the yaw boundary along the short arc"),FMath::Abs(FMath::Abs(TravelPet->DisplayRotation.Rotator().Yaw)-180.)<.01);
+    const FVector BeforeResize=TravelPet->DisplayLocation;
+    TravelPet->SetActorScale3D(FVector(.825));TravelPet->UpdateVisualMotion(.02f);
+    TestTrue(TEXT("Pet growth does not displace the smoothed world position"),TravelPet->VisualRoot->GetComponentLocation().Equals(BeforeResize,.001));
+    TestTrue(TEXT("Visual hierarchy retains the actual body growth scale"),TravelPet->VisualRoot->GetComponentScale().Equals(FVector(.825),.001));
+    TravelPet->AddActorWorldOffset(FVector(1000,0,0));TravelPet->UpdateVisualMotion(1.f/60);
+    TestTrue(TEXT("Real catch-up teleports snap instead of dragging the body through the world"),TravelPet->VisualRoot->GetComponentLocation().Equals(TravelPet->GetActorLocation(),.001));
+    TravelPet->AddActorWorldOffset(FVector(60,0,0));TravelPet->UpdateVisualMotion(.5f);
+    TestTrue(TEXT("Long pauses resume at the confirmed position without a visible trail"),TravelPet->DisplayLocation.Equals(TravelPet->GetActorLocation(),.001));
     TravelPet->Destroy();Tamer->SetActorLocationAndRotation(SavedOwnerLocation,SavedOwnerRotation);
     OwnerMovement->Velocity=SavedOwnerVelocity;OwnerMovement->MaxWalkSpeed=SavedOwnerMaxSpeed;
     TestTrue(TEXT("A faster owner produces shorter, bounded movement hops"),CelestCompanions::TravelHopSeconds(900.)<CelestCompanions::TravelHopSeconds(300.)&&CelestCompanions::TravelHopSeconds(900.)>=.42);

@@ -14,6 +14,7 @@
 #include "CelestGameMode.h"
 #include "DrawDebugHelpers.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SceneComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "CelestSlimePoisonVisual.h"
 #include "CelestSlimePoisonLayout.h"
@@ -47,14 +48,17 @@ ACelestCompanionActor::ACelestCompanionActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Shape.Succeeded()) Mesh->SetStaticMesh(Shape.Object);
     Mesh->SetVisibility(false,false); // The child body is visible even before the first client RepNotify.
+    VisualRoot=CreateDefaultSubobject<USceneComponent>(TEXT("PetVisualRoot"));
+    VisualRoot->SetupAttachment(Mesh);
+    VisualRoot->SetMobility(EComponentMobility::Movable);
     WolfBody=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WolfBody"));
-    WolfBody->SetupAttachment(Mesh);
+    WolfBody->SetupAttachment(VisualRoot);
     WolfBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     WolfBody->SetCanEverAffectNavigation(false);
     if(Shape.Succeeded())WolfBody->SetStaticMesh(Shape.Object);
     Mesh->SetRelativeScale3D(FVector(.65,.4,.4));
     SlimeBody=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("SlimeBody"));
-    SlimeBody->SetupAttachment(Mesh);
+    SlimeBody->SetupAttachment(VisualRoot);
     SlimeBody->SetRelativeLocation(FVector(0,0,-40));
     SlimeBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     SlimeBody->SetCanEverAffectNavigation(false);
@@ -99,7 +103,7 @@ ACelestCompanionActor::ACelestCompanionActor()
     if(Air.Succeeded())SlimeAir->SetMaterial(0,Air.Object);
     SlimeBody->SetBoundsScale(1.2f);
     Label=CreateDefaultSubobject<UTextRenderComponent>(TEXT("CompanionName"));
-    Label->SetupAttachment(Mesh);
+    Label->SetupAttachment(VisualRoot);
     Label->SetAbsolute(false,false,true);
     Label->SetRelativeLocation(FVector(0,0,90));
     Label->SetHorizontalAlignment(EHTA_Center);
@@ -171,6 +175,7 @@ void ACelestCompanionActor::RefreshName()
 void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if(GetNetMode()!=NM_DedicatedServer)UpdateVisualMotion(Seconds);
     if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual(Seconds);
     else if(GetNetMode()!=NM_DedicatedServer)
     {
@@ -191,11 +196,40 @@ void ACelestCompanionActor::Tick(float Seconds)
             Player->GetCompanionFocus()==HudFormationSlot)
         {
             const double Size=CelestCompanions::SizeAtLevel(Level);
-            const FVector Center=GetActorLocation()-FVector(0,0,20.*Size-2.);
+            const FVector Center=(bVisualMotionInitialized?DisplayLocation:GetActorLocation())-FVector(0,0,20.*Size-2.);
             DrawDebugCircle(GetWorld(),Center,45.*Size,40,FColor(216,183,125),false,-1,0,2,
                 FVector::ForwardVector,FVector::RightVector,false);
         }
     }
+}
+
+void ACelestCompanionActor::UpdateVisualMotion(float Seconds)
+{
+    if(GetNetMode()==NM_DedicatedServer)return;
+    const FVector Target=GetActorLocation();
+    const FQuat Rotation=GetActorQuat();
+    // Summoning, real catch-up teleports and long pauses must never draw a flight through the world.
+    const bool Snap=!bVisualMotionInitialized||Seconds>.35f||FVector::DistSquared(Target,VisualTargetLocation)>FMath::Square(600.);
+    if(Snap)
+    {
+        bVisualMotionInitialized=true;VisualMotionElapsed=.1;
+        DisplayLocation=VisualFromLocation=VisualTargetLocation=Target;
+        DisplayRotation=VisualFromRotation=VisualTargetRotation=Rotation;
+    }
+    else
+    {
+        if(!Target.Equals(VisualTargetLocation,.01)||!Rotation.Equals(VisualTargetRotation,1e-5))
+        {
+            // Use cached world coordinates: the parent has already moved when a packet arrives.
+            VisualFromLocation=DisplayLocation;VisualFromRotation=DisplayRotation;
+            VisualTargetLocation=Target;VisualTargetRotation=Rotation;VisualMotionElapsed=0.;
+        }
+        VisualMotionElapsed=FMath::Min(.1,VisualMotionElapsed+FMath::Max(0.,double(Seconds)));
+        const double Alpha=VisualMotionElapsed/.1;
+        DisplayLocation=FMath::Lerp(VisualFromLocation,VisualTargetLocation,Alpha);
+        DisplayRotation=FQuat::Slerp(VisualFromRotation,VisualTargetRotation,Alpha).GetNormalized();
+    }
+    VisualRoot->SetWorldLocationAndRotation(DisplayLocation,DisplayRotation,false,nullptr,ETeleportType::TeleportPhysics);
 }
 
 void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -517,7 +551,8 @@ void ACelestCompanionActor::UpdateSlimeVisual(float Seconds)
     if(VisualLevel>0&&CelestCompanions::SizeAtLevel(VisualLevel)<TargetSize)
     {GrowthFromSize=CelestCompanions::SizeAtLevel(VisualLevel);GrowthStartedAt=Now;}
     VisualLevel=Level;
-    const double Travel=LastVisualPosition.IsNearlyZero()?0.:FVector::Dist2D(LastVisualPosition,GetActorLocation());
+    const FVector VisiblePosition=bVisualMotionInitialized?DisplayLocation:GetActorLocation();
+    const double Travel=LastVisualPosition.IsNearlyZero()?0.:FVector::Dist2D(LastVisualPosition,VisiblePosition);
     if(Travel>1.)LastMovedAt=Now;
     // Average replicated position updates rather than treating each network step as a speed spike.
     if(Seconds>0.)
@@ -584,7 +619,7 @@ void ACelestCompanionActor::UpdateSlimeVisual(float Seconds)
     const float MotionScale=SlimeBody->GetComponentScale().GetMin();
     if(SlimePigmentMaterial)SlimePigmentMaterial->SetScalarParameterValue(TEXT("MotionScale"),MotionScale);
     if(SlimeAirMaterial)SlimeAirMaterial->SetScalarParameterValue(TEXT("MotionScale"),MotionScale);
-    LastVisualPosition=GetActorLocation();
+    LastVisualPosition=VisiblePosition;
 }
 
 void ACelestCompanionActor::RefreshSlimeEvolution()

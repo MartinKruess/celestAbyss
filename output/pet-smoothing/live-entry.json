@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "pawnPresent": true,
+  "hudInViewport": true,
+  "skills": 32,
+  "stats": 26,
+  "summonedPets": 1,
+  "intermediateMotionObserved": true,
+  "motion": {
+    "rootStepEvents": 16,
+    "visualFramesBetweenRootUpdates": 92,
+    "largestRootStepCm": 33.13608305156178,
+    "largestVisualStepCm": 9.025875853738171,
+    "visualRootsPresent": 1
+  }
+}

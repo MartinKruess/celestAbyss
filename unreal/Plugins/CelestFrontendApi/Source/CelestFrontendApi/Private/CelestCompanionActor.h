@@ -35,6 +35,13 @@ private:
     friend class FCelestInventorySliceTest;
 #endif
     void Step();
+    void UpdateVisualMotion(float Seconds);
+    UPROPERTY() TObjectPtr<class USceneComponent> VisualRoot;
+    // Local presentation only; the replicated actor remains the authoritative position.
+    bool bVisualMotionInitialized=false;
+    FVector DisplayLocation=FVector::ZeroVector,VisualFromLocation=FVector::ZeroVector,VisualTargetLocation=FVector::ZeroVector;
+    FQuat DisplayRotation=FQuat::Identity,VisualFromRotation=FQuat::Identity,VisualTargetRotation=FQuat::Identity;
+    double VisualMotionElapsed=.1;
     void MoveAlongGround(class ACelestCharacter& Pawn,class ACelestCreature* Target,const FVector& Follow,double Speed);
     double LocomotionSpeed(const class ACelestCharacter& Pawn,bool bCombat,const FVector& Follow);
     double CurrentFollowSpeed=0.; // Authority-local smoothing; movement already replicates.

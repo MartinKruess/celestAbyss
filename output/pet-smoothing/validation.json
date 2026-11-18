@@ -1,0 +1,50 @@
+{
+  "build": "passed",
+  "nativeInventory": "passed",
+  "nativeCombatGroups": 41,
+  "nativeFrontendTests": 14,
+  "isolatedHttpRequests": 29,
+  "speedsCmPerSecond": [
+    450,
+    600,
+    900
+  ],
+  "displayFrameRates": [
+    30,
+    60,
+    120
+  ],
+  "nativeSmoothingCombinations": 9,
+  "authorityMovementUnchanged": "passed",
+  "teleportsAndPause": "passed",
+  "turningAndGrowth": "passed",
+  "newReplicatedFields": 0,
+  "installedFiles": [
+    {
+      "file": "Plugins/CelestFrontendApi/Source/CelestFrontendApi\\Private\\CelestCompanionActor.cpp",
+      "sha256": "083F7F2EC4EFC5845364477F8F3D7651D04BEA26F147C80FE9B0FDC98ED4C845"
+    },
+    {
+      "file": "Plugins/CelestFrontendApi/Source/CelestFrontendApi\\Private\\CelestCompanionActor.h",
+      "sha256": "378C0D45C5D64775449AC3FDACAE26E8410754151539369A10BB54225D12CA2B"
+    },
+    {
+      "file": "Plugins/CelestFrontendApi/Source/CelestFrontendApi\\Private\\CelestCompanionLocomotion.h",
+      "sha256": "02E6FDF3B6813EFC6D0A28C6FB2A3DFCE192158DD718241E3423293F61BC2B31"
+    },
+    {
+      "file": "Plugins/CelestFrontendApi/Source/CelestFrontendApi\\Private\\Tests\\CelestInventorySliceTests.cpp",
+      "sha256": "03B7A7CA8A677D59A9E9687E38C7F6AC5022BDFEBEC1F2B224237F0F5B36B760"
+    },
+    {
+      "file": "Plugins/CelestFrontendApi/Binaries/Win64/UnrealEditor-CelestFrontendApi.dll",
+      "sha256": "3145C9751CB4A76225BC467A42E651A2F386D1F47F71B4FB827AA71494059815"
+    },
+    {
+      "file": "Plugins/CelestFrontendApi/Binaries/Win64/UnrealEditor-CelestFrontendApi.pdb",
+      "sha256": "D39146B185E2B02D32075C65C523E6A6EAD7476C3C3288AD14807C7D5B17113B"
+    }
+  ],
+  "liveClientMotion": "passed",
+  "nameLabels": "visible and smoothed"
+}
