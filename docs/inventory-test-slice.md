@@ -131,3 +131,46 @@ der Sichtprüfung erhalten. Für diese Menüprüfung wurde keine Fütterung oder
 Trankbenutzung ausgelöst. Der abschließende Stand wurde erneut gebaut und
 mit InventorySlice, 41 Kampfgruppen sowie 14 HTTP-Tests geprüft und installiert.
 Unreal bleibt mit offenem Inventar für den Nutzer bereit.
+
+## Gemeinsame Itemkarte nach Bildvorlage, 18. November 2026
+
+Die nächste Fassung verwendet eine größere, feststehende Popover-Karte neben
+dem angeklickten Slot. Der Slot behält seine Größe. Die Karte verwendet den
+gemeinsamen dunklen Rahmen, Akzentfarben und Spielschriften auch für ihre
+Aktionsbuttons. Ein X und ein Klick außerhalb schließen die Karte; die Auswahl
+eines anderen Items ersetzt die gesamte Karte einschließlich ihrer Aktionen.
+
+Hover ist die kompakte Vorschau derselben Gestaltung. Die Reihenfolge ist
+Name und vorhandenes Icon, Typ, aktuelle Menge ohne Stapelmaximum,
+Voraussetzung und Verkaufswert pro Stück. Die ausführliche Karte ergänzt
+Beschreibung, vorhandene Wirkungen und Verwendung. Leere oder unbekannte
+Angaben werden ausgelassen; insbesondere wird keine Seltenheit erfunden.
+Die beiden kleinen Testtränke zeigen ihren Namen ohne „(Test)“; interne
+Itemkennungen, Katalognamen und tatsächliche Werte bleiben erhalten.
+
+Aktionen stehen unter den Informationen. Benutzen und Verfüttern belassen die
+Karte offen, solange ihr Item existiert, und aktualisieren die angezeigte Menge.
+Futteranfragen verwenden dafür jeweils die aktuelle Inventarrevision.
+Aufteilen verwendet die bestehende Mengenwahl und den ersten freien Platz;
+ohne Platz beziehungsweise bei nur einem Stück ist die Aktion gesperrt.
+Einlagern und Entnehmen verwenden ebenfalls die vorhandene Mengenwahl.
+Nicht vorhandene Funktionen werden nicht als ausführbare Aktionen angeboten.
+Futter zeigt weder pauschale Vertrauensboni noch versteckte Entwicklungsregeln.
+
+Abschlussprüfung: Erneuter Build, InventorySlice, alle 41 Kampfgruppen und
+14 HTTP-Tests mit 29 Anfragen bestanden. Eine zwischenzeitliche Regression
+der Questkennzeichnung im Vorschautext wurde korrigiert; die vorhandene
+Quest-/Verkaufssperrenprüfung bleibt erhalten. Der finale Stand ist mit
+Hashprüfung und Sicherung installiert. Normaler Dieter-Beitritt mit 26 Werten,
+32 Skills, Begleitern und HUD bestätigt.
+
+Im Livebild zeigt der Manatrank seinen Namen ohne Testzusatz, 80 Stück ohne
+Stapelmaximum, die tatsächliche Wirkung und spielseitig gestaltete Buttons.
+Die ausführliche Karte steht neben dem Raster und verändert keine Slotgröße.
+Der direkte Wechsel von einer offenen Heilkrautkarte zur Giftpilzkarte ersetzt
+Name, Beschreibung, Verkaufsinformation und Aktionen vollständig; alte
+Trankwirkungen bleiben nicht stehen. Vorschau und Karte überlagern sich nicht.
+Die eigene Sichtprüfung hat keine Trankbenutzung, Fütterung oder Aufteilung
+bestätigt und keine Gegenstände verbraucht. Anschließend hat der Nutzer die
+laufende Sitzung wieder übernommen. Die beiden oben dokumentierten bestehenden
+Backendfehler bleiben unverändert offen; Backendcode wurde nicht geändert.

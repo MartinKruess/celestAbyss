@@ -99,6 +99,11 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
         SlimeEvolution=Record?uint8(Record->Evolution):0;
+        // Appearances 4/5/6 are early poison/iron/berry tints; saved evolution stays 0.
+        // Reuse the replicated display byte rather than exposing feeding counters.
+        if(Record&&SlimeEvolution==0&&Record->LockedDiet==3)SlimeEvolution=4;
+        if(Record&&SlimeEvolution==0&&Record->LockedDiet==2)SlimeEvolution=5;
+        if(Record&&SlimeEvolution==0&&Record->LockedDiet==1)SlimeEvolution=6;
         if(bSlimePresentation)RefreshSlimeEvolution();
         const FString Name=Record ? CelestCompanions::DisplayName(*Record) : FString(Data->Type);
         DisplayName=FString::Printf(TEXT("%s · Stufe %d"),*Name,Level);
@@ -442,6 +447,10 @@ void ACelestCompanionActor::UpdateSlimeVisual()
 {
     if(!SlimeMaterial)RefreshSlimeEvolution();
     const double Now=CelestDebuffs::Now(this);
+    const double TargetSize=CelestCompanions::SizeAtLevel(Level);
+    if(VisualLevel>0&&CelestCompanions::SizeAtLevel(VisualLevel)<TargetSize)
+    {GrowthFromSize=CelestCompanions::SizeAtLevel(VisualLevel);GrowthStartedAt=Now;}
+    VisualLevel=Level;
     if(!LastVisualPosition.IsNearlyZero()&&FVector::DistSquared2D(LastVisualPosition,GetActorLocation())>1.)LastMovedAt=Now;
     if(HopStartedAt<0&&Now-LastMovedAt<.2)HopStartedAt=Now;
     if(HopStartedAt>=0&&Now-HopStartedAt>=.8)
@@ -461,6 +470,7 @@ void ACelestCompanionActor::UpdateSlimeVisual()
         const double Z=1.+.1*FMath::Sin(PI*Q);Scale=FVector(1./FMath::Sqrt(Z),1./FMath::Sqrt(Z),Z);
     }
     else Offset.Z+=HungerHopOffset(Now);
+    Scale*=CelestCompanions::GrowthScale(GrowthStartedAt<0.?-1.:Now-GrowthStartedAt,GrowthFromSize,TargetSize);
     SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
     if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent*(SlimeEvolution==2?.25:1.));
     if(SlimeMaterial)SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),FMath::Lerp(SlimeTint(),FLinearColor(.65,.88,1.),float(Feeding.Glow*.45)));
@@ -477,6 +487,9 @@ void ACelestCompanionActor::RefreshSlimeEvolution()
 
 FLinearColor ACelestCompanionActor::SlimeTint() const
 {
+    if(SlimeEvolution==4)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.12f,.48f,.055f),.3f);
+    if(SlimeEvolution==5)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.27f,.3f,.34f),.3f);
+    if(SlimeEvolution==6)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.11f,.42f,.75f),.3f);
     return SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):
         SlimeEvolution==1?FLinearColor(.11,.42,.75):FLinearColor(.025,.27,.62);
 }

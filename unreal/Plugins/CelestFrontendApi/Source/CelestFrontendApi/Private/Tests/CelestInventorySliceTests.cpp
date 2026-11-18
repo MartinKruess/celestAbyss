@@ -21,6 +21,7 @@
 #include "CelestLootPolicy.h"
 #include "EngineUtils.h"
 #include "CelestItemSlotWidget.h"
+#include "CelestItemTooltip.h"
 #include "CelestQuantityWidget.h"
 #include "CelestPetNameWidget.h"
 #include "CelestPlayTypes.h"
@@ -45,6 +46,10 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestInventorySliceTest,"Celest.InventorySlic
 bool FCelestInventorySliceTest::RunTest(const FString&)
 {
     FCelestItemDefinition Heal;Heal.Key=TEXT("test-small-heal-potion");Heal.Name=TEXT("Kleiner Heiltrank (Test)");Heal.StackLimit=500;Heal.Health=100;Heal.CooldownSeconds=60;
+    TestEqual(TEXT("Test suffix is hidden only in the item presentation"),CelestItemDisplayName(Heal),FString(TEXT("Kleiner Heiltrank")));
+    TestTrue(TEXT("Master item name is preserved"),Heal.Name.EndsWith(TEXT(" (Test)")));
+    TestFalse(TEXT("Item preview omits the stack maximum"),CelestItemInfo(Heal,72,TEXT("")).ToString().Contains(TEXT("/ 500")));
+    TestTrue(TEXT("Displayed effect is derived from the actual item values"),CelestItemEffect(Heal).Contains(TEXT("100 Leben")));
     FCelestInventoryState Bag;Bag.Definitions.Add(Heal);
     FCelestInventoryState SplitBag;SplitBag.Definitions.Add(Heal);
     TestTrue(TEXT("Prepare a real 100-unit stack"),SplitBag.AddItem(Heal.Key,100));
@@ -717,6 +722,45 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Slime resolves contact once even if it misses"),SlimePet->bSlimeContactResolved);
     const double SlimeVictimHealth=SlimeVictim->Health;SlimePet->Step();
     TestEqual(TEXT("Same contact cannot deal damage twice"),SlimeVictim->Health,SlimeVictimHealth);
+    const auto BeforeTint=CaughtSlime;
+    SlimePet->UpdateSlimeVisual();
+    TestTrue(TEXT("An initially visible slime never replays growth"),SlimePet->GrowthStartedAt<0.);
+    CaughtSlime.Level=9;SlimePet->UpdateLevel(9);SlimePet->UpdateSlimeVisual();
+    TestTrue(TEXT("Growth does not start before the size threshold"),SlimePet->GrowthStartedAt<0.);
+    CaughtSlime.Level=10;SlimePet->UpdateLevel(10);SlimePet->UpdateSlimeVisual();
+    TestTrue(TEXT("Crossing level ten starts the local mesh transition"),SlimePet->GrowthStartedAt>=0.);
+    SlimePet->VisualLevel=0;SlimePet->GrowthStartedAt=-1.;SlimePet->UpdateSlimeVisual();
+    TestTrue(TEXT("Initial level ten presentation uses its saved size immediately"),SlimePet->GrowthStartedAt<0.);
+    const auto GrowthStart=CelestCompanions::GrowthScale(0.,1.,1.3);
+    const auto GrowthCrouch=CelestCompanions::GrowthScale(.25,1.,1.3);
+    TestTrue(TEXT("Growth begins at the old visible size"),GrowthStart.Equals(FVector(1./1.3),1e-6));
+    TestTrue(TEXT("Growth gently compresses before expanding"),GrowthCrouch.Z<GrowthStart.Z&&GrowthCrouch.X>GrowthStart.X);
+    for(int32 Frame=0;Frame<=200;++Frame)
+    {
+        const auto Scale=CelestCompanions::GrowthScale(Frame/100.,1.,1.3);
+        TestTrue(TEXT("Growth stays finite, positive and within the target size"),!Scale.ContainsNaN()&&Scale.GetMin()>0.&&Scale.GetMax()<=1.00001);
+    }
+    TestTrue(TEXT("Growth settles exactly at the new size"),CelestCompanions::GrowthScale(2.,1.,1.3).Equals(FVector(1.)));
+    const FLinearColor BaseSlimeTint=SlimePet->SlimeTint();
+    CaughtSlime.Level=10;CaughtSlime.LockedDiet=3;CaughtSlime.TrustFeedings=5;
+    SlimePet->UpdateLevel(10);
+    TestEqual(TEXT("Bound poison food transmits only an early appearance state"),SlimePet->SlimeEvolution,uint8(4));
+    TestEqual(TEXT("Five poison feedings never grant the completed evolution"),CaughtSlime.Evolution,0);
+    TestTrue(TEXT("Early poison tint increases green and preserves more blue than the final form"),
+        SlimePet->SlimeTint().G>BaseSlimeTint.G&&SlimePet->SlimeTint().B>.3f);
+    CaughtSlime.LockedDiet=2;SlimePet->UpdateLevel(10);
+    TestEqual(TEXT("Bound iron food uses its own preliminary appearance"),SlimePet->SlimeEvolution,uint8(5));
+    TestTrue(TEXT("Iron preliminary tint reduces blue without applying the final gray form"),
+        SlimePet->SlimeTint().B<BaseSlimeTint.B&&SlimePet->SlimeTint().B>.4f);
+    CaughtSlime.LockedDiet=1;SlimePet->UpdateLevel(10);
+    TestEqual(TEXT("Bound berries use their own preliminary appearance"),SlimePet->SlimeEvolution,uint8(6));
+    TestTrue(TEXT("Berry preliminary tint brightens the original blue"),
+        SlimePet->SlimeTint().G>BaseSlimeTint.G&&SlimePet->SlimeTint().B>BaseSlimeTint.B);
+    TestEqual(TEXT("No preliminary color creates a completed evolution"),CaughtSlime.Evolution,0);
+    CaughtSlime.LockedDiet=3;CaughtSlime.Evolution=3;CaughtSlime.TrustFeedings=25;SlimePet->UpdateLevel(10);
+    TestEqual(TEXT("Completed poison evolution replaces the preliminary appearance"),SlimePet->SlimeEvolution,uint8(3));
+    TestTrue(TEXT("Completed poison slime has a stronger green appearance"),SlimePet->SlimeTint().B<.1f);
+    CaughtSlime=BeforeTint;SlimePet->UpdateLevel(CaughtSlime.Level);
     SlimePet->Destroy();CaughtSlime.bSummoned=false;
     TestTrue(TEXT("Slime card moves from formation to inventory"),CelestCompanions::Move(PS->Progress,CaughtSlime.Id,INDEX_NONE,1));
     TestTrue(TEXT("Slime record/card identity is valid after moving"),CelestCompanions::IsValid(PS->Progress));

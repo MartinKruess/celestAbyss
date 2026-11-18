@@ -1,25 +1,104 @@
 #pragma once
 #include "CelestInventoryTypes.h"
 #include "CelestUiStyle.h"
+#include "CelestItemIcons.h"
 #include "Components/Border.h"
 #include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
+#include "Components/Image.h"
+#include "Components/VerticalBox.h"
+#include "Components/VerticalBoxSlot.h"
+#include "Components/HorizontalBox.h"
+#include "Components/HorizontalBoxSlot.h"
 
+inline FString CelestItemDisplayName(const FCelestItemDefinition& Item)
+{
+    FString Name=Item.Name;
+    if(Item.Key==TEXT("test-small-heal-potion")||Item.Key==TEXT("test-small-mana-potion"))Name.RemoveFromEnd(TEXT(" (Test)"));
+    return Name;
+}
+inline FString CelestItemKind(const FCelestItemDefinition& Item,ECelestItemCategory Category)
+{
+    if(Item.bQuestItem)return TEXT("Questgegenstand");
+    if(Item.Health>0||Item.Mana>0)return TEXT("Verbrauchsgegenstand");
+    if(Item.Key.StartsWith(TEXT("pet-card-")))return TEXT("Begleiterkarte");
+    if(Item.Key.StartsWith(TEXT("binding-stone-")))return TEXT("Zähmreagenz");
+    return Category==ECelestItemCategory::Material?TEXT("Material"):Category==ECelestItemCategory::Equipment?TEXT("Ausrüstung"):TEXT("Gegenstand");
+}
+inline FString CelestItemDescription(const FCelestItemDefinition& Item)
+{
+    if(Item.Health>0)return TEXT("Ein Trank zur Wiederherstellung von Leben.");
+    if(Item.Mana>0)return TEXT("Ein Trank zur Wiederherstellung von Mana.");
+    if(Item.Key==TEXT("poison-mushroom"))return TEXT("Ein giftiger Pilz.");
+    if(Item.Key==TEXT("iron-ore"))return TEXT("Unverarbeitetes Eisenerz.");
+    if(Item.Key==TEXT("healing-herb"))return TEXT("Ein frisch gesammeltes Heilkraut.");
+    if(Item.Key==TEXT("berries"))return TEXT("Frisch gesammelte Beeren.");
+    if(Item.Key==TEXT("test-pet-meat"))return TEXT("Ein Stück Fleisch.");
+    return {};
+}
+inline FString CelestItemEffect(const FCelestItemDefinition& Item)
+{
+    FString Effect;
+    if(Item.Health>0)Effect+=FString::Printf(TEXT("Stellt %.0f Leben wieder her"),Item.Health);
+    if(Item.Mana>0){if(!Effect.IsEmpty())Effect+=TEXT("\n");Effect+=FString::Printf(TEXT("Stellt %.0f Mana wieder her"),Item.Mana);}
+    if(Item.CooldownSeconds>0){if(!Effect.IsEmpty())Effect+=TEXT("\n");Effect+=FString::Printf(TEXT("Abklingzeit: %.0f Sekunden"),Item.CooldownSeconds);}
+    return Effect;
+}
+inline FString CelestItemSale(const FCelestItemDefinition& Item)
+{
+    return Item.bSellable&&!Item.bQuestItem&&Item.SellPrice>0
+        ?FString::Printf(TEXT("%lld Gold pro Stück"),Item.SellPrice):TEXT("Nicht verkaufbar");
+}
 inline FText CelestItemInfo(const FCelestItemDefinition& Item,int32 Amount,const TCHAR* Help)
 {
-    FString Text=FString::Printf(TEXT("%s\nMenge: %d / %d\nAb Level %d"),*Item.Name,Amount,Item.StackLimit,Item.MinimumLevel);
+    FString Text=FString::Printf(TEXT("%s\nMenge: %d\nAb Stufe %d"),*CelestItemDisplayName(Item),Amount,Item.MinimumLevel);
     if(Item.bQuestItem)Text+=TEXT("\nQuestgegenstand");
-    if(Item.Health>0)Text+=FString::Printf(TEXT("\nStellt %.0f Leben wieder her"),Item.Health);
-    if(Item.Mana>0)Text+=FString::Printf(TEXT("\nStellt %.0f Mana wieder her"),Item.Mana);
-    if(Item.CooldownSeconds>0)Text+=FString::Printf(TEXT("\nAbklingzeit: %.0f s"),Item.CooldownSeconds);
-    Text+=Item.bSellable&&!Item.bQuestItem&&Item.SellPrice>0?FString::Printf(TEXT("\nVerkaufswert: %lld Gold / Stueck"),Item.SellPrice):TEXT("\nNicht verkaufbar");
+    const FString Effect=CelestItemEffect(Item);if(!Effect.IsEmpty())Text+=TEXT("\n")+Effect;
+    Text+=TEXT("\nVerkaufswert: ")+CelestItemSale(Item);
     if(Help&&*Help)Text+=FString(TEXT("\n\n"))+Help;
     return FText::FromString(Text);
 }
-inline UWidget* MakeCelestItemInfoBox(UObject* Outer,const FText& Info)
+inline UWidget* MakeCelestItemInfoBox(UObject* Outer,const FCelestItemDefinition& Item,int32 Amount,
+    ECelestItemCategory Category,const TCHAR* Help,bool bDetailed=false)
 {
-    auto* Frame=NewObject<UBorder>(Outer);Frame->SetBrush(CelestUi::Panel());Frame->SetPadding(FMargin(12));Frame->SetVisibility(ESlateVisibility::HitTestInvisible);
-    auto* Size=NewObject<USizeBox>(Frame);Size->SetMaxDesiredWidth(350);Frame->AddChild(Size);
-    auto* Text=NewObject<UTextBlock>(Size);Text->SetText(Info);Text->SetFont(CelestUi::CompactFont(13));Text->SetColorAndOpacity(CelestUi::Ink());Text->SetWrapTextAt(326);Size->AddChild(Text);
+    auto* Frame=NewObject<UBorder>(Outer);
+    if(bDetailed)Frame->SetBrushColor(FLinearColor::Transparent);else Frame->SetBrush(CelestUi::Panel());
+    Frame->SetPadding(FMargin(14));Frame->SetVisibility(ESlateVisibility::HitTestInvisible);
+    const float Width=bDetailed?352.f:282.f;
+    auto* Size=NewObject<USizeBox>(Frame);Size->SetWidthOverride(Width);Frame->AddChild(Size);
+    auto* Body=NewObject<UVerticalBox>(Frame);Size->AddChild(Body);
+    auto AddText=[&](const FString& Text,int32 FontSize,FLinearColor Color,bool bBold=false)
+    {
+        auto* Label=NewObject<UTextBlock>(Frame);Label->SetText(FText::FromString(Text));
+        Label->SetFont(CelestUi::CompactFont(FontSize,bBold));Label->SetColorAndOpacity(Color);Label->SetWrapTextAt(Width);
+        Body->AddChildToVerticalBox(Label)->SetPadding(FMargin(0,0,0,6));return Label;
+    };
+    auto* Header=NewObject<UHorizontalBox>(Frame);Body->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,28,10));
+    FSlateBrush Icon;
+    if(CelestItemIconBrush(Item.Thumbnail,Icon,Item.ThumbnailRegion))
+    {
+        auto* Image=NewObject<UImage>(Frame);Image->SetBrush(Icon);
+        auto* IconSize=NewObject<USizeBox>(Frame);IconSize->SetWidthOverride(bDetailed?64:40);IconSize->SetHeightOverride(bDetailed?64:40);IconSize->AddChild(Image);
+        Header->AddChildToHorizontalBox(IconSize)->SetPadding(FMargin(0,0,12,0));
+    }
+    auto* Name=NewObject<UTextBlock>(Frame);Name->SetText(FText::FromString(CelestItemDisplayName(Item)));
+    Name->SetFont(CelestUi::HeadingFont(bDetailed?19:16));Name->SetColorAndOpacity(CelestUi::Accent());Name->SetAutoWrapText(true);
+    auto* NameSlot=Header->AddChildToHorizontalBox(Name);NameSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));NameSlot->SetVerticalAlignment(VAlign_Center);
+    AddText(CelestItemKind(Item,Category),12,CelestUi::Muted());
+    auto* Quantity=NewObject<UTextBlock>(Frame,TEXT("ItemAmount"));Quantity->SetText(FText::FromString(FString::Printf(TEXT("Menge: %d"),Amount)));
+    Quantity->SetFont(CelestUi::CompactFont(13));Quantity->SetColorAndOpacity(CelestUi::Ink());Body->AddChildToVerticalBox(Quantity)->SetPadding(FMargin(0,0,0,6));
+    AddText(FString::Printf(TEXT("Voraussetzung: Stufe %d"),Item.MinimumLevel),13,CelestUi::Muted());
+    AddText(TEXT("Verkaufswert: ")+CelestItemSale(Item),13,CelestUi::Muted());
+    auto Section=[&](const TCHAR* Title,const FString& Text)
+    {if(!Text.IsEmpty()){AddText(Title,14,CelestUi::Accent(),true);AddText(Text,13,CelestUi::Ink());}};
+    if(bDetailed)Section(TEXT("Beschreibung"),CelestItemDescription(Item));
+    const FString Effect=CelestItemEffect(Item);
+    if(bDetailed)Section(TEXT("Wirkung"),Effect);else if(!Effect.IsEmpty())AddText(Effect,13,CelestUi::Ink());
+    if(Help&&*Help)Section(TEXT("Verwendung"),Help);
     return Frame;
+}
+inline void UpdateCelestItemAmount(UWidget* Info,int32 Amount)
+{
+    if(auto* Label=Info?FindObject<UTextBlock>(Info,TEXT("ItemAmount")):nullptr)
+        Label->SetText(FText::FromString(FString::Printf(TEXT("Menge: %d"),Amount)));
 }

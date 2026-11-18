@@ -174,3 +174,45 @@ dem gemeinsamen Fütterungstest vorbehalten: Die zusätzliche isolierte
 Bildvorschau konnte private Darstellungsfelder nicht initialisieren und gilt
 daher ausdrücklich nicht als Sichtnachweis dieser Reaktion. Die zwei bekannten
 Backendfehler bleiben unverändert offen.
+
+Nachtrag zum frühen Giftfarbhinweis: Sobald Giftpilze die Fünferbindung
+erreichen, erhält der noch nicht entwickelte blaue Begleiter einen leichten
+türkisgrünen Stich. Erst die 25. passende Fütterung erzeugt die volle Giftform.
+Der Hinweis wird aus der gespeicherten Bindung abgeleitet und nutzt einen
+zusätzlichen Zustand des bestehenden replizierten Darstellungsbytes; weder
+Fütterungszähler noch Bindungsregeln werden dafür an andere Clients übertragen.
+Gespeicherte Entwicklung, Name und Kampfform bleiben bis zur Entwicklung
+unverändert. Native Prüfungen unterscheiden den frühen Hinweis ausdrücklich
+von der fertigen Form. Die Hunger-Doppelbewegung bleibt ausschließlich eine
+Stillstands-Geste; sie verschiebt nur das sichtbare Modell und bremst keine
+Fortbewegung.
+
+Der Farbhinweis gilt nun für alle drei Fünferbindungen: Gift wird leicht
+türkisgrün, Eisen leicht blaugrau und Beeren etwas heller blau. Die Zustände
+4/5/6 des vorhandenen Darstellungsbytes unterscheiden diese Vorstufen von den
+fertigen Formen 3/2/1; sie verändern keine Entwicklungs- oder Kampfregeln.
+Ein zusätzliches Pet-Level-25-Erfordernis besteht dafür nicht.
+Auf ausdrücklichen Nutzerwunsch wird der nächste lokale Serverstart wieder
+ohne Minutenschalter ausgeführt: normaler Hungerabstand 3.600.000 ms,
+gespeicherte angefangene Zeit und Fütterungsfortschritt bleiben erhalten.
+
+Der sichtbare Slime wechselt bei einem Größensprung, insbesondere von Level 9
+auf 10, über zwei Sekunden auf seine neue Größe: eine Viertelsekunde leichtes
+Zusammendrücken, anschließend sanftes Ausdehnen. Die Mesh-Skalierung startet
+bei der alten sichtbaren Größe und endet exakt bei der neuen. Der Dedicated
+behält seine bisherigen Größen- und Bewegungsregeln; die Übergangsdaten sind
+rein lokal und werden nicht repliziert. Ein neu beschworener oder beim Beitritt
+bereits größerer Slime zeigt sofort seine gespeicherte Größe. Native Prüfungen
+decken Schwelle, anfängliche Darstellung ohne Wiederholung und 201 Kurvenpunkte
+einschließlich positiver Skalierung und exaktem Endzustand ab. Die gestalterische
+Abnahme der Bewegung beim tatsächlichen Levelaufstieg bleibt separat offen.
+
+Abschlussprüfung: Build, InventorySlice mit allen drei Vorfärbungen und
+Wachstumsprüfungen, 41 Kampfgruppen und 14 HTTP-Tests bestanden. Nach zentraler
+Installation und normalem Charakterbeitritt ist der leichte Giftstich am
+Level-12-Pet im Livebild sichtbar. Der laufende Dedicated meldet
+`intervalMs=3600000`; der tatsächliche Prozess hat keinen Minutentestparameter.
+Gespeicherte Fütterungszähler und angebrochene Zeit bleiben erhalten.
+Zusätzliche isolierte Modellansichten zeigen Ausgangs- und Zielgröße auf dem
+gleichen Boden. Sie inszenieren ausgewählte Skalierungsposen und ersetzen
+keine Sichtabnahme des zeitlichen Übergangs bei einem echten Levelaufstieg.

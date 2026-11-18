@@ -62,6 +62,9 @@ private:
     bool bSlimeContactResolved=true;
     FVector LastVisualPosition=FVector::ZeroVector;
     double HopStartedAt=-1,LastMovedAt=-1;
+    // Local mesh transition only: initial replication never replays growth.
+    int32 VisualLevel=0;
+    double GrowthStartedAt=-1.,GrowthFromSize=1.;
     void UpdateSlimeVisual();
     void CancelSlimeAttack();
     // Clients consume only the start of an idle gesture, never the care counters.
