@@ -1,0 +1,16 @@
+{
+  "freshRenderingEditor": true,
+  "runtimeAssetsChanged": false,
+  "materials": [
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001F322F48580) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1949, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/Faces/M_Face_Poison",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001F322F4DD60) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2202, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    }
+  ],
+  "stagesAndProgressRetained": true,
+  "chromaInputsConnected": true
+}

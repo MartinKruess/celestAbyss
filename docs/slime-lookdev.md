@@ -8,6 +8,9 @@ Metallentwurf stehen in [slime-metal-lookdev.md](slime-metal-lookdev.md).
 Die [Gesichtstafel](slime-face-lookdev.md) ergänzt vier Ausdrücke für die
 gezähmten Varianten sowie gesichtslose Wild-/Level-9-Vergleiche. Diese
 Gesichter sind ausdrücklich noch nicht im Spiel implementiert.
+Der [aktuelle Giftfarb-Vergleich](slime-poison-colour.md) erhält die 5er-/25er-
+Farbanker und verstärkt die Zwischenstufen mit einer HSV-Kurve für Körperfarbe
+und Lichtdurchlässigkeit. Diese Farbfassung gilt zunächst nur für die Vorschau.
 
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` enthält vier Slimes im
 Idle-Zustand unter gemeinsamem Licht: unverändertes Original, Giftentwurf,

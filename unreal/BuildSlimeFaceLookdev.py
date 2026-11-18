@@ -31,7 +31,7 @@ def connection(m,pin):
     return n,E.get_material_property_input_node_output_name(m,prop)
 
 sources={'Blue':'/Game/Creatures/Slimes/Prototype/M_Slime_Jelly',
-         'Poison':'/Game/Creatures/Slimes/Poison/M_Slime_Poison',
+         'Poison':'/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev',
          'Metal':'/Game/Creatures/Slimes/Lookdev/Metal/M_MetalSlime_Review',
          'Water':'/Game/Creatures/Slimes/Lookdev/Water/M_WaterShell_Review'}
 masters={};stats={}
