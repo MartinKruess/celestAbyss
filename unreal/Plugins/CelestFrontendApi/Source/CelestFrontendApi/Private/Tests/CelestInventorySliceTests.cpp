@@ -798,6 +798,40 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         FVector(CelestSlimePoison::Air[0].X,CelestSlimePoison::Air[0].Y,CelestSlimePoison::Air[0].Z),1e-5));
     ViewerSlime->RefreshSlimeEvolution();
     TestEqual(TEXT("Repeated replication does not duplicate inclusions"),ViewerSlime->SlimeAir->GetInstanceCount(),30);
+    // A remote viewer reconstructs every presentation using only replicated results.
+    ViewerSlime->Level=9;ViewerSlime->RefreshSize();
+    TestEqual(TEXT("Pet faces are absent below level ten"),ViewerSlime->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FaceVisible")),0.f);
+    ViewerSlime->Level=10;ViewerSlime->RefreshSize();
+    TestEqual(TEXT("Pet faces appear at level ten"),ViewerSlime->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FaceVisible")),1.f);
+    const FVector AdolescentSize=ViewerSlime->SlimeBody->GetComponentScale();
+    ViewerSlime->Level=40;ViewerSlime->RefreshSize();
+    TestTrue(TEXT("The body containing the face grows again at forty"),ViewerSlime->SlimeBody->GetComponentScale().GetMin()>AdolescentSize.GetMin());
+    for(uint8 Form:{uint8(0),uint8(1),uint8(2),uint8(3)})
+    {
+        ViewerSlime->SlimeEvolution=Form;ViewerSlime->RefreshSlimeEvolution();
+        TestFalse(TEXT("Live pet templates never depend on lookdev assets"),ViewerSlime->SlimeMaterial->Parent->GetPathName().Contains(TEXT("Lookdev")));
+        TestEqual(TEXT("Water and poison have thirty spatial bubbles"),ViewerSlime->SlimeAir->GetInstanceCount(),Form==1||Form==3?30:0);
+        TestEqual(TEXT("Only poison contains dark pigments"),ViewerSlime->SlimePigments->GetInstanceCount(),Form==3?8:0);
+        TestEqual(TEXT("Every mature variant has its face"),ViewerSlime->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FaceVisible")),1.f);
+    }
+    ViewerSlime->SlimeEvolution=2;ViewerSlime->RefreshSlimeEvolution();
+    ViewerSlime->UpdateSlimeExpression(false);ViewerSlime->UpdateSlimeVisual(.5f);
+    TestFalse(TEXT("Metal plates remain submerged outside combat"),ViewerSlime->SlimeHeadScutes->IsVisible());
+    ViewerSlime->UpdateSlimeExpression(true);ViewerSlime->UpdateSlimeVisual(.5f);
+    TestTrue(TEXT("Combat forms the metal head plates"),ViewerSlime->SlimeHeadScutes->IsVisible());
+    TestEqual(TEXT("Combat face follows confirmed server state"),ViewerSlime->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FaceExpression")),1.f);
+    TestTrue(TEXT("Plates inherit body and face growth"),ViewerSlime->SlimeHeadScutes->GetAttachParent()==ViewerSlime->SlimeBody);
+    ViewerSlime->UpdateSlimeExpression(false);ViewerSlime->ConfirmFeeding();ViewerSlime->UpdateSlimeVisual(.5f);
+    TestEqual(TEXT("Confirmed food produces a happy face"),ViewerSlime->SlimeFaceExpression,uint8(2));
+    ViewerSlime->RejectFeeding();
+    TestEqual(TEXT("Rejected food produces a short uncomfortable face"),ViewerSlime->SlimeFaceExpression,uint8(3));
+    ViewerSlime->UpdateSlimeExpression(true);
+    TestEqual(TEXT("Combat takes priority over reactions"),ViewerSlime->SlimeFaceExpression,uint8(1));
+    World->TimeSeconds+=3.;ViewerSlime->UpdateSlimeExpression(false);ViewerSlime->UpdateSlimeVisual(.5f);
+    TestEqual(TEXT("Expired reactions return to friendly"),ViewerSlime->SlimeFaceExpression,uint8(0));
+    TestFalse(TEXT("Metal plates retract after combat"),ViewerSlime->SlimeHeadScutes->IsVisible());
+    const auto* FaceResult=FindFProperty<FByteProperty>(ACelestCompanionActor::StaticClass(),TEXT("SlimeFaceExpression"));
+    TestTrue(TEXT("Only a compact face result is replicated"),FaceResult&&FaceResult->HasAnyPropertyFlags(CPF_Net));
     ViewerSlime->Destroy();
     for(int32 Frame=0;Frame<=170;++Frame)
     {

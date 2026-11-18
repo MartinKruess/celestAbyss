@@ -1,0 +1,50 @@
+{
+  "installedAssets": [
+    {
+      "asset": "Content/Creatures/Slimes/Pets/M_Pet_Blue.uasset",
+      "sha256": "4AE2F4E015EB6733F571D78E962AAA5B53510266DE3B83B75CD6BE0E3EB2D03F"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/MI_Pet_Blue.uasset",
+      "sha256": "109745347E74812DFAECC4F2C1693552DC82BCEF32751B295F530CD526202794"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/M_Pet_Poison.uasset",
+      "sha256": "12723D8A97C6215098281818E5F7B1122219E88FFB14A81D5FD5F000C277F1F3"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/MI_Pet_Poison.uasset",
+      "sha256": "726353F4D86F69FA9EA8471028F51256CB79AFAB09A3A44717137D16EE02B4D5"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/M_Pet_Metal.uasset",
+      "sha256": "CFBE5B4479A58DDD619CD0AF3793D3B11F6C96F135186AE18183B637D02A06B8"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/MI_Pet_Metal.uasset",
+      "sha256": "03359806BCF0A7931273267994312130759FFB4C75445066AAAEDDEC488AD407"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/M_Pet_Water.uasset",
+      "sha256": "EE0427668EE27936511A7933F35E78CBFCA3E685C82AE62C700491EF71977596"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/MI_Pet_Water.uasset",
+      "sha256": "4650CE40D19554B6D5D591928D9BDC9843DC4D4F02EDB08CF2B044F31F1F8F4F"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/M_Pet_WaterAir.uasset",
+      "sha256": "0D9A9F8DDB2054F114BF91EC4F78893BF3CBE5A57081FBAA50B79000BACF4962"
+    },
+    {
+      "asset": "Content/Creatures/Slimes/Pets/SM_Pet_Metal_HeadScutes.uasset",
+      "sha256": "FD78D0FC91E10909FA11C548DCAF27100216B8D6881C63BA958693999AA45C32"
+    }
+  ],
+  "nativeInventory": "passed",
+  "nativeCombatGroups": 41,
+  "nativeFrontendTests": 14,
+  "isolatedHttpRequests": 29,
+  "normalDedicatedAdmission": "passed",
+  "hungerIntervalMilliseconds": 3600000
+}

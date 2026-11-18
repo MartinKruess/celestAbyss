@@ -1,0 +1,22 @@
+{
+  "Blue": {
+    "master": "/Game/Creatures/Slimes/Pets/M_Pet_Blue.M_Pet_Blue",
+    "instance": "/Game/Creatures/Slimes/Pets/MI_Pet_Blue.MI_Pet_Blue",
+    "statistics": "<Struct 'MaterialStatistics' (0x000001D557A58280) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 2034, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  },
+  "Poison": {
+    "master": "/Game/Creatures/Slimes/Pets/M_Pet_Poison.M_Pet_Poison",
+    "instance": "/Game/Creatures/Slimes/Pets/MI_Pet_Poison.MI_Pet_Poison",
+    "statistics": "<Struct 'MaterialStatistics' (0x000001D55688AF80) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2202, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  },
+  "Metal": {
+    "master": "/Game/Creatures/Slimes/Pets/M_Pet_Metal.M_Pet_Metal",
+    "instance": "/Game/Creatures/Slimes/Pets/MI_Pet_Metal.MI_Pet_Metal",
+    "statistics": "<Struct 'MaterialStatistics' (0x000001D55535BB20) {num_vertex_shader_instructions: 186, num_pixel_shader_instructions: 395, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  },
+  "Water": {
+    "master": "/Game/Creatures/Slimes/Pets/M_Pet_Water.M_Pet_Water",
+    "instance": "/Game/Creatures/Slimes/Pets/MI_Pet_Water.MI_Pet_Water",
+    "statistics": "<Struct 'MaterialStatistics' (0x000001D555588880) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+  }
+}

@@ -29,6 +29,7 @@ public:
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
     void UpdateCareClock();
     void ConfirmFeeding();
+    void RejectFeeding();
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestInventorySliceTest;
@@ -54,6 +55,11 @@ private:
     UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> SlimeAir;
     UPROPERTY() TObjectPtr<class UMaterialInterface> BlueSlimeTemplate;
     UPROPERTY() TObjectPtr<class UMaterialInterface> PoisonSlimeTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> MetalSlimeTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> WaterSlimeTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> PoisonAirTemplate;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> WaterAirTemplate;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> SlimeHeadScutes;
     UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimePigmentMaterial;
     UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimeAirMaterial;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> WolfBody;
@@ -63,6 +69,13 @@ private:
     UPROPERTY(Replicated) double SlimeAttackStartedAt=-1;
     UPROPERTY(Replicated) double SlimeAttackDuration=0;
     UPROPERTY(ReplicatedUsing=RefreshSlimeEvolution) uint8 SlimeEvolution=0;
+    // Final presentation result only: friendly / combat / happy / uncomfortable.
+    UPROPERTY(Replicated) uint8 SlimeFaceExpression=0;
+    void UpdateSlimeExpression(bool bCombat);
+    double HappyUntil=-1.,UncomfortableUntil=-1.;
+    bool bLevelInitialized=false;
+    uint8 VisualSlimeStyle=255;
+    float MetalCombatAlpha=0.f;
     UFUNCTION() void RefreshSlimeEvolution();
     bool bPoisonMaterial=false;
     int32 VisualSlimeAppearance=INDEX_NONE;
@@ -75,7 +88,7 @@ private:
     // Local mesh transition only: initial replication never replays growth.
     int32 VisualLevel=0;
     double GrowthStartedAt=-1.,GrowthFromSize=1.;
-    void UpdateSlimeVisual();
+    void UpdateSlimeVisual(float Seconds=0.f);
     void CancelSlimeAttack();
     // Clients consume only the start of an idle gesture, never the care counters.
     UPROPERTY(Replicated) double HungerHintStartedAt=-1;

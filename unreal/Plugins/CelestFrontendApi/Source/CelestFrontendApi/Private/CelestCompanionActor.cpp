@@ -59,13 +59,28 @@ ACelestCompanionActor::ACelestCompanionActor()
     SlimeBody->SetCanEverAffectNavigation(false);
     SlimeBody->SetVisibility(false);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> SlimeMesh(TEXT("/Game/Creatures/Slimes/Prototype/SM_Slime_Body.SM_Slime_Body"));
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SlimeJelly(TEXT("/Game/Creatures/Slimes/Prototype/MI_Slime_Blue.MI_Slime_Blue"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SlimeJelly(TEXT("/Game/Creatures/Slimes/Pets/MI_Pet_Blue.MI_Pet_Blue"));
     if(SlimeMesh.Succeeded())SlimeBody->SetStaticMesh(SlimeMesh.Object);
     if(SlimeJelly.Succeeded()){BlueSlimeTemplate=SlimeJelly.Object;SlimeBody->SetMaterial(0,BlueSlimeTemplate);}
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> PoisonJelly(TEXT("/Game/Creatures/Slimes/Poison/MI_Slime_Poison.MI_Slime_Poison"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> PoisonJelly(TEXT("/Game/Creatures/Slimes/Pets/MI_Pet_Poison.MI_Pet_Poison"));
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> Pigment(TEXT("/Game/Creatures/Slimes/Poison/M_Poison_Pigments.M_Poison_Pigments"));
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> Air(TEXT("/Game/Creatures/Slimes/Poison/M_Poison_Air.M_Poison_Air"));
     if(PoisonJelly.Succeeded())PoisonSlimeTemplate=PoisonJelly.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Metal(TEXT("/Game/Creatures/Slimes/Pets/MI_Pet_Metal.MI_Pet_Metal"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Water(TEXT("/Game/Creatures/Slimes/Pets/MI_Pet_Water.MI_Pet_Water"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> WaterAir(TEXT("/Game/Creatures/Slimes/Pets/M_Pet_WaterAir.M_Pet_WaterAir"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Scutes(TEXT("/Game/Creatures/Slimes/Pets/SM_Pet_Metal_HeadScutes.SM_Pet_Metal_HeadScutes"));
+    if(Metal.Succeeded())MetalSlimeTemplate=Metal.Object;
+    if(Water.Succeeded())WaterSlimeTemplate=Water.Object;
+    if(Air.Succeeded())PoisonAirTemplate=Air.Object;
+    if(WaterAir.Succeeded())WaterAirTemplate=WaterAir.Object;
+    SlimeHeadScutes=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("SlimeHeadScutes"));
+    SlimeHeadScutes->SetupAttachment(SlimeBody);
+    SlimeHeadScutes->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    SlimeHeadScutes->SetCanEverAffectNavigation(false);
+    SlimeHeadScutes->SetCastShadow(false);
+    SlimeHeadScutes->SetVisibility(false);
+    if(Scutes.Succeeded())SlimeHeadScutes->SetStaticMesh(Scutes.Object);
     SlimePigments=CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("SlimePigments"));
     SlimeAir=CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("SlimeAir"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
@@ -113,6 +128,8 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const double Delta=20.*(CelestCompanions::SizeAtLevel(NewLevel)-CelestCompanions::SizeAtLevel(Level));
         if (Delta!=0.) AddActorWorldOffset(FVector(0,0,Delta));
     }
+    if(HasAuthority()&&bLevelInitialized&&NewLevel>Level)HappyUntil=GetWorld()->GetTimeSeconds()+2.4;
+    bLevelInitialized=true;
     Level=NewLevel;
     RefreshSize();
     if (const auto* Data=CelestCompanions::Definition(Variant))
@@ -153,7 +170,7 @@ void ACelestCompanionActor::RefreshName()
 void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
-    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual();
+    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual(Seconds);
     else if(GetNetMode()!=NM_DedicatedServer)
     {
         const double Now=CelestDebuffs::Now(this);
@@ -189,6 +206,7 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackStartedAt);
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackDuration);
     DOREPLIFETIME(ACelestCompanionActor,SlimeEvolution);
+    DOREPLIFETIME(ACelestCompanionActor,SlimeFaceExpression);
     DOREPLIFETIME(ACelestCompanionActor,HungerHintStartedAt);
     DOREPLIFETIME(ACelestCompanionActor,FeedingStartedAt);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HudFormationSlot,COND_OwnerOnly);
@@ -350,6 +368,11 @@ void ACelestCompanionActor::Step()
     const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;});
     if (!Pet) { Destroy(); return; }
     const double Now=GetWorld()->GetTimeSeconds();
+    auto* ExpressionTarget=RecentAssistTarget();
+    if(!ExpressionTarget)ExpressionTarget=Pawn->CompanionAttackTarget();
+    const bool Combat=SlimeAttackStartedAt>=0&&Now<SlimeAttackStartedAt+SlimeAttackDuration;
+    UpdateSlimeExpression(Combat||(ExpressionTarget&&ExpressionTarget->IsAlive()&&
+        FVector::DistSquared(ExpressionTarget->GetActorLocation(),Pawn->GetActorLocation())<=FMath::Square(1200.)));
     RefreshSupport(Pet->Trust);
     const auto Stats=CelestCompanions::StatsAtLevel(*Data,Level,Pet->Trust,SupportBonus());
     const auto ApplyAttack=[&](ACelestCreature* Victim)
@@ -464,10 +487,28 @@ void ACelestCompanionActor::ConfirmFeeding()
 {
     if(!HasAuthority())return;
     FeedingStartedAt=GetWorld()->GetTimeSeconds();
+    HappyUntil=FeedingStartedAt+2.4;
+    UncomfortableUntil=-1.;
+    UpdateSlimeExpression(SlimeFaceExpression==1);
     HungerHintStartedAt=-1.;ForceNetUpdate();
 }
 
-void ACelestCompanionActor::UpdateSlimeVisual()
+void ACelestCompanionActor::RejectFeeding()
+{
+    if(!HasAuthority())return;
+    UncomfortableUntil=GetWorld()->GetTimeSeconds()+1.8;
+    UpdateSlimeExpression(SlimeFaceExpression==1);
+}
+
+void ACelestCompanionActor::UpdateSlimeExpression(bool bCombat)
+{
+    if(!HasAuthority())return;
+    const double Now=GetWorld()->GetTimeSeconds();
+    const uint8 Next=bCombat?1:Now<UncomfortableUntil?3:Now<HappyUntil?2:0;
+    if(Next!=SlimeFaceExpression){SlimeFaceExpression=Next;ForceNetUpdate();}
+}
+
+void ACelestCompanionActor::UpdateSlimeVisual(float Seconds)
 {
     if(!SlimeMaterial)RefreshSlimeEvolution();
     const double Now=CelestDebuffs::Now(this);
@@ -499,10 +540,18 @@ void ACelestCompanionActor::UpdateSlimeVisual()
         !(SlimeAttackStartedAt>=0&&Now-SlimeAttackStartedAt<SlimeAttackDuration))
     {Offset=FVector(0,0,.25);Scale=CelestSlimePoison::EvolutionScale(Now-EvolutionStartedAt);}
     Scale*=CelestCompanions::GrowthScale(GrowthStartedAt<0.?-1.:Now-GrowthStartedAt,GrowthFromSize,TargetSize);
+    MetalCombatAlpha=FMath::FInterpConstantTo(MetalCombatAlpha,SlimeFaceExpression==1?1.f:0.f,Seconds,2.5f);
+    if(VisualSlimeStyle==2)Scale*=FVector(1.06,1.06,FMath::Lerp(.82,.86,double(MetalCombatAlpha)));
     SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
+    SlimeHeadScutes->SetVisibility(bSlimePresentation&&VisualSlimeStyle==2&&MetalCombatAlpha>.001f);
+    SlimeHeadScutes->SetRelativeScale3D(FVector(1,1,FMath::Lerp(.65,1.,double(MetalCombatAlpha))));
     if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent*(SlimeEvolution==2?.25:1.));
     if(SlimeMaterial)
     {
+        SlimeMaterial->SetScalarParameterValue(TEXT("FaceVisible"),bSlimePresentation&&Level>=10?1.f:0.f);
+        SlimeMaterial->SetScalarParameterValue(TEXT("FaceExpression"),SlimeFaceExpression);
+        if(VisualSlimeStyle==2)SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),FMath::Lerp(.46f,.30f,MetalCombatAlpha));
+        if(VisualSlimeStyle==3)SlimeMaterial->SetScalarParameterValue(TEXT("InnerLight"),.30f+float(Feeding.Glow*.15));
         if(bPoisonMaterial)
         {
             SlimeMaterial->SetScalarParameterValue(TEXT("FinalForm"),SlimeEvolution==3?
@@ -521,18 +570,29 @@ void ACelestCompanionActor::RefreshSlimeEvolution()
 {
     if(GetNetMode()==NM_DedicatedServer)return;
     const bool Poison=bSlimePresentation&&CelestSlimePoison::Feedings(SlimeEvolution)>0&&PoisonSlimeTemplate;
-    if(bSlimePresentation&&VisualSlimeAppearance!=INDEX_NONE&&CelestSlimePoison::Feedings(uint8(VisualSlimeAppearance))>0&&
-        VisualSlimeAppearance!=3&&SlimeEvolution==3)EvolutionStartedAt=CelestDebuffs::Now(this);
+    if(bSlimePresentation&&VisualSlimeAppearance!=INDEX_NONE&&
+        ((CelestSlimePoison::Feedings(uint8(VisualSlimeAppearance))>0&&VisualSlimeAppearance!=3&&SlimeEvolution==3)||
+         (VisualSlimeAppearance==5&&SlimeEvolution==2)||(VisualSlimeAppearance==6&&SlimeEvolution==1)))
+        EvolutionStartedAt=CelestDebuffs::Now(this);
     if(bSlimePresentation)VisualSlimeAppearance=SlimeEvolution;
-    if(!Poison||SlimeEvolution!=3)EvolutionStartedAt=-1.;
-    if(!SlimeMaterial||bPoisonMaterial!=Poison)
+    if(SlimeEvolution<1||SlimeEvolution>3)EvolutionStartedAt=-1.;
+    const uint8 Style=Poison?1:SlimeEvolution==2?2:SlimeEvolution==1?3:0;
+    if(!SlimeMaterial||VisualSlimeStyle!=Style)
     {
         bPoisonMaterial=Poison;
-        SlimeBody->SetMaterial(0,Poison?PoisonSlimeTemplate:BlueSlimeTemplate);
+        VisualSlimeStyle=Style;
+        UMaterialInterface* Surface=Style==1?PoisonSlimeTemplate.Get():Style==2?MetalSlimeTemplate.Get():Style==3?WaterSlimeTemplate.Get():BlueSlimeTemplate.Get();
+        SlimeBody->SetMaterial(0,Surface);
+        SlimeAirMaterial=nullptr;
+        SlimeAir->SetMaterial(0,Style==3?WaterAirTemplate.Get():PoisonAirTemplate.Get());
         SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+        SlimeHeadScutes->SetMaterial(0,SlimeMaterial);
     }
     RefreshSlimeInclusions();
+    SlimeHeadScutes->SetVisibility(bSlimePresentation&&Style==2&&MetalCombatAlpha>.001f);
     if(!SlimeMaterial)return;
+    SlimeMaterial->SetScalarParameterValue(TEXT("FaceVisible"),bSlimePresentation&&Level>=10?1.f:0.f);
+    SlimeMaterial->SetScalarParameterValue(TEXT("FaceExpression"),SlimeFaceExpression);
     if(Poison)
     {
         const float Progress=CelestSlimePoison::Progress(SlimeEvolution);
@@ -546,7 +606,7 @@ void ACelestCompanionActor::RefreshSlimeEvolution()
         SlimeMaterial->SetScalarParameterValue(TEXT("RimOpacity"),.86f);
     }
     else SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),SlimeTint());
-    SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),SlimeEvolution==2?.55:.16);
+    SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),SlimeEvolution==2?.46:.16);
 }
 
 void ACelestCompanionActor::RefreshSlimeInclusions()
@@ -562,10 +622,10 @@ void ACelestCompanionActor::RefreshSlimeInclusions()
         Component->SetVisibility(Desired>0,false);
     };
     Update(SlimePigments,CelestSlimePoison::Pigments,bPoisonMaterial?CelestSlimePoison::PigmentCount(SlimeEvolution):0);
-    Update(SlimeAir,CelestSlimePoison::Air,bPoisonMaterial?CelestSlimePoison::AirCount(SlimeEvolution):0);
-    SlimeBody->SetTranslucentSortPriority(bPoisonMaterial?1:0);
+    Update(SlimeAir,CelestSlimePoison::Air,bPoisonMaterial?CelestSlimePoison::AirCount(SlimeEvolution):VisualSlimeStyle==3?30:0);
+    SlimeBody->SetTranslucentSortPriority(bPoisonMaterial||VisualSlimeStyle==3?1:0);
     if(bPoisonMaterial&&!SlimePigmentMaterial)SlimePigmentMaterial=SlimePigments->CreateDynamicMaterialInstance(0);
-    if(bPoisonMaterial&&!SlimeAirMaterial)SlimeAirMaterial=SlimeAir->CreateDynamicMaterialInstance(0);
+    if((bPoisonMaterial||VisualSlimeStyle==3)&&!SlimeAirMaterial)SlimeAirMaterial=SlimeAir->CreateDynamicMaterialInstance(0);
 }
 
 FLinearColor ACelestCompanionActor::SlimeTint() const

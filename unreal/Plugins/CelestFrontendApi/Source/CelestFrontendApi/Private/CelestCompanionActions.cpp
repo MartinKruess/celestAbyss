@@ -226,11 +226,15 @@ void ACelestGameMode::FeedCompanion(ACelestPlayerController* Player,const FStrin
     auto& Bag=State->Progress.Inventory;
     auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==PetId;});
     const auto* Item=Bag.Entries.FindByPredicate([&](const auto& Entry){return Entry.InstanceId==ItemId;});
-    if(!Pet||!Item||!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId))return;
+    if(!Pet||!Item)return;
     const auto Active=ActivePets(GetWorld(),Player);
     auto* const* Found=Active.FindByPredicate([&](const auto* Actor){return Actor->PetId==PetId&&Actor->IsAlive();});
     if(!Found)return;
     auto* Actor=*Found;
+    const int32 Diet=CelestCompanions::FoodDiet(Item->DefinitionId);
+    if(!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId)||
+        (Pet->Variant==TEXT("world-blue-slime")&&Pet->LockedDiet&&Diet!=Pet->LockedDiet))
+    {Actor->RejectFeeding();return;}
     Actor->UpdateCareClock();
     auto Updated=*Pet;
     if(!CelestCompanions::FeedFood(Updated,Item->DefinitionId)||!Bag.ConsumeOne(ItemId))return;

@@ -19,6 +19,9 @@ foreach($name in @('UnrealEditor-CelestFrontendApi.dll','UnrealEditor-CelestFron
 foreach($name in Get-SlimePoisonAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name));relative=('Content/Creatures/Slimes/Poison/'+$name)}
 }
+foreach($name in Get-SlimePetAssetNames){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name));relative=('Content/Creatures/Slimes/Pets/'+$name)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source

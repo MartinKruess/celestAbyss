@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "character": "Dieter",
+  "level": 65,
+  "stats": 26,
+  "skills": 32,
+  "hudInViewport": true,
+  "pawnPresent": true,
+  "slimes": [
+    {
+      "parent": "/Game/Creatures/Slimes/Pets/MI_Pet_Poison.MI_Pet_Poison",
+      "faceVisible": 1.0,
+      "faceExpression": 0.0,
+      "pigments": 4,
+      "air": 17,
+      "progress": 0.49000000953674316,
+      "transitionChroma": 1.0,
+      "bodyScale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    }
+  ]
+}

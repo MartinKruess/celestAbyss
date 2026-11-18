@@ -1,0 +1,61 @@
+{
+  "freshRenderingEditor": true,
+  "assets": [
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Blue.M_Pet_Blue",
+      "dependencies": [],
+      "statistics": "<Struct 'MaterialStatistics' (0x0000023533F559C0) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 2034, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Metal.M_Pet_Metal",
+      "dependencies": [],
+      "statistics": "<Struct 'MaterialStatistics' (0x0000023533F58260) {num_vertex_shader_instructions: 186, num_pixel_shader_instructions: 395, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Poison.M_Pet_Poison",
+      "dependencies": [],
+      "statistics": "<Struct 'MaterialStatistics' (0x0000023533F566C0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2202, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Water.M_Pet_Water",
+      "dependencies": [],
+      "statistics": "<Struct 'MaterialStatistics' (0x0000023533F570C0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2121, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_WaterAir.M_Pet_WaterAir",
+      "dependencies": [],
+      "statistics": "<Struct 'MaterialStatistics' (0x0000023533F55260) {num_vertex_shader_instructions: 364, num_pixel_shader_instructions: 1826, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/MI_Pet_Blue.MI_Pet_Blue",
+      "dependencies": [
+        "/Game/Creatures/Slimes/Pets/M_Pet_Blue"
+      ]
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/MI_Pet_Metal.MI_Pet_Metal",
+      "dependencies": [
+        "/Game/Creatures/Slimes/Pets/M_Pet_Metal"
+      ]
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/MI_Pet_Poison.MI_Pet_Poison",
+      "dependencies": [
+        "/Game/Creatures/Slimes/Pets/M_Pet_Poison"
+      ]
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/MI_Pet_Water.MI_Pet_Water",
+      "dependencies": [
+        "/Game/Creatures/Slimes/Pets/M_Pet_Water"
+      ]
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/SM_Pet_Metal_HeadScutes.SM_Pet_Metal_HeadScutes",
+      "dependencies": [
+        "/Script/NavigationSystem",
+        "/Game/Creatures/Slimes/Pets/MI_Pet_Metal"
+      ]
+    }
+  ]
+}
