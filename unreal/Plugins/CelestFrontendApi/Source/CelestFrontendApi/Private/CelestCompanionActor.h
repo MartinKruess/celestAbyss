@@ -36,6 +36,8 @@ private:
 #endif
     void Step();
     void MoveAlongGround(class ACelestCharacter& Pawn,class ACelestCreature* Target,const FVector& Follow,double Speed);
+    double LocomotionSpeed(const class ACelestCharacter& Pawn,bool bCombat,const FVector& Follow);
+    double CurrentFollowSpeed=0.; // Authority-local smoothing; movement already replicates.
     void SetHealth(double Value);
     void RefreshCombatHealth(int32 Trust);
     void RefreshSupport(int32 Trust);
@@ -85,6 +87,8 @@ private:
     bool bSlimeContactResolved=true;
     FVector LastVisualPosition=FVector::ZeroVector;
     double HopStartedAt=-1,LastMovedAt=-1;
+    double MovementHopSeconds=.8,VisualMovementSpeed=0.,ObservedMovementSpeed=0.;
+    double MovementSampleSeconds=0.,MovementSampleDistance=0.;
     // Local mesh transition only: initial replication never replays growth.
     int32 VisualLevel=0;
     double GrowthStartedAt=-1.,GrowthFromSize=1.;

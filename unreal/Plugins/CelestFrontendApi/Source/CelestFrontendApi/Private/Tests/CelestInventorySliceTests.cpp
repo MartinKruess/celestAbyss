@@ -18,6 +18,7 @@
 #include "CelestResourceNode.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionNavigation.h"
+#include "CelestCompanionLocomotion.h"
 #include "CelestCombatHit.h"
 #include "CelestWorldPickup.h"
 #include "CelestStorageAccess.h"
@@ -705,6 +706,48 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Successful capture removes the wild slime without kill loot"),WildSlime->bCorpseHidden);
     const auto* SlimeData=CelestCompanions::Definition(CaughtSlime.Variant);
     if(!TestNotNull(TEXT("The slime has a pet stat definition"),SlimeData))return false;
+    // Exercise actual ground movement, including acceleration, arrival and the teleport fallback.
+    AddObstacle(FVector(31000,10000,-10),FVector(6500,1500,10));
+    const FVector SavedOwnerLocation=Tamer->GetActorLocation();
+    const FRotator SavedOwnerRotation=Tamer->GetActorRotation();
+    auto* OwnerMovement=Tamer->GetCharacterMovement();
+    const FVector SavedOwnerVelocity=OwnerMovement->Velocity;
+    const float SavedOwnerMaxSpeed=OwnerMovement->MaxWalkSpeed;
+    auto* TravelPet=World->SpawnActor<ACelestCompanionActor>();
+    TravelPet->Variant=TEXT("world-blue-slime");TravelPet->bSlimePresentation=true;TravelPet->RefreshSize();
+    for(double Speed:{450.,600.,900.})
+    {
+        Tamer->SetActorLocationAndRotation(FVector(26000,10000,96),FRotator::ZeroRotator);
+        OwnerMovement->MaxWalkSpeed=Speed;OwnerMovement->Velocity=FVector(Speed,0,0);
+        TravelPet->SetActorLocation(FVector(25890,10090,21));TravelPet->CurrentFollowSpeed=0.;
+        double MaximumGap=0.;bool Teleported=false;
+        for(int32 Frame=0;Frame<100;++Frame)
+        {
+            Tamer->AddActorWorldOffset(FVector(Speed*.1,0,0));
+            const FVector Follow=Tamer->GetActorLocation()+FVector(-110,90,-75);
+            const FVector Before=TravelPet->GetActorLocation();
+            const double ChosenSpeed=TravelPet->LocomotionSpeed(*Tamer,false,Follow);
+            TravelPet->MoveAlongGround(*Tamer,nullptr,Follow,ChosenSpeed);
+            Teleported|=FVector::Dist2D(Before,TravelPet->GetActorLocation())>ChosenSpeed*.1+1.;
+            MaximumGap=FMath::Max(MaximumGap,FVector::Dist2D(Tamer->GetActorLocation(),TravelPet->GetActorLocation()));
+        }
+        TestTrue(TEXT("Walking, running and faster travel retain a nearby follower"),MaximumGap<350.);
+        TestFalse(TEXT("Unobstructed travelling never requires a catch-up teleport"),Teleported);
+        TestEqual(TEXT("Combat ignores the owner's faster travel speed"),TravelPet->LocomotionSpeed(*Tamer,true,Tamer->GetActorLocation()),300.*SlimeData->MovementSpeed);
+        OwnerMovement->Velocity=FVector::ZeroVector;
+        const FVector StoppedGoal=Tamer->GetActorLocation()+FVector(-110,90,-75);
+        for(int32 Frame=0;Frame<60;++Frame)
+            TravelPet->MoveAlongGround(*Tamer,nullptr,StoppedGoal,TravelPet->LocomotionSpeed(*Tamer,false,StoppedGoal));
+        TestTrue(TEXT("After the owner stops the pet arrives at its formation position"),FVector::Dist2D(StoppedGoal,TravelPet->GetActorLocation())<=51.);
+        const FVector Rest=TravelPet->GetActorLocation();
+        TravelPet->MoveAlongGround(*Tamer,nullptr,StoppedGoal,TravelPet->LocomotionSpeed(*Tamer,false,StoppedGoal));
+        TestTrue(TEXT("An arrived pet does not oscillate around its owner"),Rest.Equals(TravelPet->GetActorLocation()));
+    }
+    TravelPet->Destroy();Tamer->SetActorLocationAndRotation(SavedOwnerLocation,SavedOwnerRotation);
+    OwnerMovement->Velocity=SavedOwnerVelocity;OwnerMovement->MaxWalkSpeed=SavedOwnerMaxSpeed;
+    TestTrue(TEXT("A faster owner produces shorter, bounded movement hops"),CelestCompanions::TravelHopSeconds(900.)<CelestCompanions::TravelHopSeconds(300.)&&CelestCompanions::TravelHopSeconds(900.)>=.42);
+    TestEqual(TEXT("Movement hop is modestly higher than the former 24 centimetres"),CelestCompanions::TravelHopHeight(.5),30.);
+    TestTrue(TEXT("Movement hop starts and ends on the same ground plane"),FMath::IsNearlyZero(CelestCompanions::TravelHopHeight(0.))&&FMath::IsNearlyZero(CelestCompanions::TravelHopHeight(1.)));
     TestEqual(TEXT("Pet begins with half of 48 health"),SlimeData->Health,24.);
     TestTrue(TEXT("Pet begins with half of 8 attack"),FMath::IsNearlyEqual(SlimeData->PhysicalAttack,4.,1e-8));
     TestEqual(TEXT("Pet retains its 0.65 attack speed"),SlimeData->AttackSpeed,.65);

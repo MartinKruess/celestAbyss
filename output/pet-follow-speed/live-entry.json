@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "pawnPresent": true,
+  "hudInViewport": true,
+  "skills": 32,
+  "stats": 26,
+  "summonedPets": 1,
+  "followGroundMovementTest": "native regression; live movement remains for player review"
+}

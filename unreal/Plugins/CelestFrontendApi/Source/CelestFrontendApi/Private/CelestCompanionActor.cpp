@@ -6,6 +6,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "CelestCompanionNavigation.h"
+#include "CelestCompanionLocomotion.h"
 #include "CelestCombatRange.h"
 #include "CelestCreature.h"
 #include "CelestPlayerState.h"
@@ -428,7 +429,7 @@ void ACelestCompanionActor::Step()
         return;
     }
     const FVector Before=GetActorLocation();
-    MoveAlongGround(*Pawn,Target,Follow,300.*Data->MovementSpeed);
+    MoveAlongGround(*Pawn,Target,Follow,LocomotionSpeed(*Pawn,Target!=nullptr,Follow));
     UpdateHungerHint(!Target&&Pawn->GetVelocity().SizeSquared2D()<1.&&FVector::DistSquared2D(Before,GetActorLocation())<.01);
 }
 
@@ -516,11 +517,31 @@ void ACelestCompanionActor::UpdateSlimeVisual(float Seconds)
     if(VisualLevel>0&&CelestCompanions::SizeAtLevel(VisualLevel)<TargetSize)
     {GrowthFromSize=CelestCompanions::SizeAtLevel(VisualLevel);GrowthStartedAt=Now;}
     VisualLevel=Level;
-    if(!LastVisualPosition.IsNearlyZero()&&FVector::DistSquared2D(LastVisualPosition,GetActorLocation())>1.)LastMovedAt=Now;
-    if(HopStartedAt<0&&Now-LastMovedAt<.2)HopStartedAt=Now;
-    if(HopStartedAt>=0&&Now-HopStartedAt>=.8)
+    const double Travel=LastVisualPosition.IsNearlyZero()?0.:FVector::Dist2D(LastVisualPosition,GetActorLocation());
+    if(Travel>1.)LastMovedAt=Now;
+    // Average replicated position updates rather than treating each network step as a speed spike.
+    if(Seconds>0.)
     {
-        if(Now-LastMovedAt<.2)HopStartedAt+=FMath::FloorToDouble((Now-HopStartedAt)/.8)*.8;
+        MovementSampleSeconds+=Seconds;
+        if(Travel<500.)MovementSampleDistance+=Travel;
+        else {MovementSampleDistance=0.;HopStartedAt=-1.;}
+        if(MovementSampleSeconds>=.15)
+        {
+            ObservedMovementSpeed=MovementSampleDistance/MovementSampleSeconds;
+            MovementSampleDistance=MovementSampleSeconds=0.;
+        }
+        VisualMovementSpeed=FMath::FInterpTo(VisualMovementSpeed,ObservedMovementSpeed,double(Seconds),6.);
+    }
+    if(HopStartedAt<0&&Now-LastMovedAt<.2)
+    {HopStartedAt=Now;MovementHopSeconds=CelestCompanions::TravelHopSeconds(VisualMovementSpeed);}
+    if(HopStartedAt>=0&&Now-HopStartedAt>=MovementHopSeconds)
+    {
+        if(Now-LastMovedAt<.2)
+        {
+            const double Phase=FMath::Fmod(Now-HopStartedAt,MovementHopSeconds)/MovementHopSeconds;
+            MovementHopSeconds=CelestCompanions::TravelHopSeconds(VisualMovementSpeed);
+            HopStartedAt=Now-Phase*MovementHopSeconds;
+        }
         else HopStartedAt=-1;
     }
     FVector Offset(0,0,.25),Scale(1);double Dent=0;
@@ -531,7 +552,7 @@ void ACelestCompanionActor::UpdateSlimeVisual(float Seconds)
     {Offset.Z+=Feeding.Height;Scale=Feeding.Scale;}
     else if(HopStartedAt>=0)
     {
-        const double Q=FMath::Clamp((Now-HopStartedAt)/.8,0.,1.);Offset.Z+=24.*FMath::Sin(PI*Q);
+        const double Q=FMath::Clamp((Now-HopStartedAt)/MovementHopSeconds,0.,1.);Offset.Z+=CelestCompanions::TravelHopHeight(Q);
         const double Z=1.+.1*FMath::Sin(PI*Q);Scale=FVector(1./FMath::Sqrt(Z),1./FMath::Sqrt(Z),Z);
     }
     else Offset.Z+=HungerHopOffset(Now);
@@ -635,6 +656,19 @@ FLinearColor ACelestCompanionActor::SlimeTint() const
     if(SlimeEvolution==6)return FMath::Lerp(FLinearColor(.025f,.27f,.62f),FLinearColor(.11f,.42f,.75f),.3f);
     return SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):
         SlimeEvolution==1?FLinearColor(.11,.42,.75):FLinearColor(.025,.27,.62);
+}
+
+double ACelestCompanionActor::LocomotionSpeed(const ACelestCharacter& Pawn,bool bCombat,const FVector& Follow)
+{
+    const auto* Data=CelestCompanions::Definition(Variant);
+    const double CombatSpeed=Data?300.*Data->MovementSpeed:300.;
+    if(bCombat){CurrentFollowSpeed=CombatSpeed;return CombatSpeed;}
+    // Actual authoritative velocity includes running and movement buffs without
+    // mistaking the configured maximum for the owner's current walking tempo.
+    const double OwnerSpeed=Pawn.GetVelocity().Size2D();
+    const double Desired=CelestCompanions::FollowSpeed(CombatSpeed,OwnerSpeed,FVector::Dist2D(GetActorLocation(),Follow));
+    CurrentFollowSpeed=CelestCompanions::FollowAcceleration(CurrentFollowSpeed,Desired,.1);
+    return CurrentFollowSpeed;
 }
 
 void ACelestCompanionActor::MoveAlongGround(ACelestCharacter& Pawn,ACelestCreature* Target,const FVector& Follow,double Speed)
