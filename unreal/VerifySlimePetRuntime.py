@@ -2,7 +2,7 @@
 
 Uses DevelopmentEntry's opt-in local test account settings. Never changes pet records.
 """
-import json,runpy,time
+import json,runpy,time,os
 from pathlib import Path
 import unreal as u
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,7 +12,7 @@ started=time.monotonic();state={'success':False}
 def finish(error=None):
     u.unregister_slate_post_tick_callback(u._slime_runtime_tick)
     if error:state['error']=error
-    (ROOT/'output/slime-pet-runtime/live-admission.json').write_text(json.dumps(state,indent=2),encoding='utf-8')
+    Path(os.environ.get('CELEST_SLIME_RUNTIME_REPORT',str(ROOT/'output/slime-pet-runtime/live-admission.json'))).write_text(json.dumps(state,indent=2),encoding='utf-8')
     (u.log_error if error else u.log)('SLIME_PET_RUNTIME '+(error or 'normal Dedicated admission and received pet surfaces verified'))
 
 def tick(delta):
@@ -41,7 +41,8 @@ def tick(delta):
             details.append({'parent':parent,'faceVisible':scalar('FaceVisible'),'faceExpression':scalar('FaceExpression'),
                             'pigments':components['SlimePigments'].get_instance_count(),
                             'air':components['SlimeAir'].get_instance_count(),'progress':scalar('PoisonProgress'),
-                            'transitionChroma':scalar('TransitionChroma'),'bodyScale':list(body.get_world_scale().to_tuple())})
+                            'transitionChroma':scalar('TransitionChroma'),'bodyDensity':scalar('BodyDensity'),
+                            'colourCoverageBoost':scalar('ColourCoverageBoost'),'bodyScale':list(body.get_world_scale().to_tuple())})
         if not details or not all(d['faceVisible']==1. for d in details):return
         state.update(success=True,character=player.get_editor_property('character').character_name,
                      level=player.get_editor_property('progress').level,stats=len(player.get_editor_property('stats').values),

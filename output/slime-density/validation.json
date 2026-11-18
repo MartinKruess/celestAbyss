@@ -1,0 +1,10 @@
+{
+  "productionMaterial": "Content/Creatures/Slimes/Pets/M_Pet_Poison.uasset",
+  "sha256": "00E58A917FE51BC8B5A8F2F8C535BC6AE17BB4ADE92E109DFFE8BB06354C0916",
+  "nativeCombatGroups": 41,
+  "nativeFrontendTests": 14,
+  "isolatedHttpRequests": 29,
+  "freshRenderingVerification": "passed",
+  "normalCharacterAdmission": "observed with pawn and HUD",
+  "liveSummonedSlimeVerification": "pending player summon; automated observation timed out"
+}

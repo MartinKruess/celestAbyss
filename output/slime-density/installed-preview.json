@@ -1,0 +1,10 @@
+[
+  {
+    "sha256": "D10250B0BC7823EDE63F2EC99369255FF05B01768B9780538FE40D38C5A89101",
+    "asset": "Content/Creatures/Slimes/Lookdev/M_Slime_Lookdev.uasset"
+  },
+  {
+    "sha256": "E53BC5E40CF9156B28E543B2723605CC6D5F4CE8CEE7926796677300621E2A77",
+    "asset": "Content/Creatures/Slimes/Lookdev/Faces/M_Face_Poison.uasset"
+  }
+]

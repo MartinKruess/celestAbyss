@@ -3,7 +3,7 @@
 Run in the rendering SlimeLookdevHost; never edits the comparison materials.
 """
 from pathlib import Path
-import json
+import json,runpy
 import unreal as u
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,6 +46,7 @@ return wobble+float3(-23.*deformation,0,2.2*deformation);
         transform.set_editor_property('transform_type',u.MaterialVectorCoordTransform.TRANSFORM_WORLD)
         assert E.connect_material_expressions(motions[0],'',transform,str(E.get_material_expression_input_names(transform)[0]))
         assert E.connect_material_property(transform,'',u.MaterialProperty.MP_WORLD_POSITION_OFFSET)
+    if family=='Poison':runpy.run_path(str(ROOT/'unreal/SlimeDensity.py'))['apply'](master)
     E.recompile_material(master);assert A.save_loaded_asset(master,False)
     mi=u.load_asset(DEST+'/MI_Pet_'+family) or A.duplicate_asset(template,DEST+'/MI_Pet_'+family)
     E.set_material_instance_parent(mi,master)

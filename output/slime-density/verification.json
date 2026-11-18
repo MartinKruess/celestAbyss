@@ -1,0 +1,402 @@
+{
+  "freshRenderingEditor": true,
+  "materials": [
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Poison",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D26FAA5200) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2215, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D2700215E0) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1960, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/Faces/M_Face_Poison",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D26FCB1800) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2215, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    }
+  ],
+  "hueAndFaceCodeUnchanged": true,
+  "samples": [
+    {
+      "feeds": 5,
+      "bodyColourUnchanged": [
+        0.03925,
+        0.28650000000000003,
+        0.5291
+      ],
+      "transmissionBefore": [
+        0.6749999999999999,
+        0.8495,
+        0.8525
+      ],
+      "transmissionCentreAfter": [
+        0.42118054306536434,
+        0.6984887940339858,
+        0.7039270477041483
+      ]
+    },
+    {
+      "feeds": 6,
+      "bodyColourUnchanged": [
+        0.042283648748122446,
+        0.2953278195914936,
+        0.5043457812500001
+      ],
+      "transmissionBefore": [
+        0.656871813336897,
+        0.846525,
+        0.8191753134219404
+      ],
+      "transmissionCentreAfter": [
+        0.3966955952738456,
+        0.6931185699357914,
+        0.6448060195553
+      ]
+    },
+    {
+      "feeds": 7,
+      "bodyColourUnchanged": [
+        0.0409364788916631,
+        0.3209256639352934,
+        0.483995
+      ],
+      "transmissionBefore": [
+        0.6166113945107552,
+        0.84355,
+        0.7951764649801062
+      ],
+      "transmissionCentreAfter": [
+        0.3451639266599552,
+        0.6877709456978234,
+        0.6039760797178884
+      ]
+    },
+    {
+      "feeds": 8,
+      "bodyColourUnchanged": [
+        0.035283002169461064,
+        0.3601785493174938,
+        0.46804765624999994
+      ],
+      "transmissionBefore": [
+        0.5556901213745562,
+        0.840575,
+        0.7745068334820656
+      ],
+      "transmissionCentreAfter": [
+        0.2745565998740693,
+        0.6824459054128349,
+        0.5699746736313761
+      ]
+    },
+    {
+      "feeds": 9,
+      "bodyColourUnchanged": [
+        0.03013493079608872,
+        0.39340622589794344,
+        0.4517
+      ],
+      "transmissionBefore": [
+        0.4990489878329045,
+        0.8376,
+        0.7447159361326282
+      ],
+      "transmissionCentreAfter": [
+        0.21672798539462212,
+        0.6771434331286349,
+        0.5228527833094566
+      ]
+    },
+    {
+      "feeds": 10,
+      "bodyColourUnchanged": [
+        0.028036798013508585,
+        0.4125241523197185,
+        0.43235000000000007
+      ],
+      "transmissionBefore": [
+        0.45915063958301744,
+        0.834625,
+        0.7042706544506256
+      ],
+      "transmissionCentreAfter": [
+        0.1804269575731488,
+        0.6718635128478007,
+        0.462409878831545
+      ]
+    },
+    {
+      "feeds": 11,
+      "bodyColourUnchanged": [
+        0.026010919038287464,
+        0.413,
+        0.39744006240014457
+      ],
+      "transmissionBefore": [
+        0.42126170287810394,
+        0.83165,
+        0.6592921698604953
+      ],
+      "transmissionCentreAfter": [
+        0.14928437483818338,
+        0.6666061285273891,
+        0.39991843041570235
+      ]
+    },
+    {
+      "feeds": 12,
+      "bodyColourUnchanged": [
+        0.024057293870425468,
+        0.39365,
+        0.3458057628219225
+      ],
+      "transmissionBefore": [
+        0.38561306422944663,
+        0.828675,
+        0.6103332081910231
+      ],
+      "transmissionCentreAfter": [
+        0.1228948901682676,
+        0.6613712640786436,
+        0.33747950324722586
+      ]
+    },
+    {
+      "feeds": 13,
+      "bodyColourUnchanged": [
+        0.022208271037014227,
+        0.374846,
+        0.2977259605971405
+      ],
+      "transmissionBefore": [
+        0.35238342474774836,
+        0.8257,
+        0.5579842261257815
+      ],
+      "transmissionCentreAfter": [
+        0.1007938510195116,
+        0.6561589033666982,
+        0.277056426350676
+      ]
+    },
+    {
+      "feeds": 14,
+      "bodyColourUnchanged": [
+        0.021533069202866836,
+        0.3752755,
+        0.26634463533977143
+      ],
+      "transmissionBefore": [
+        0.3216952679020247,
+        0.822725,
+        0.5028518375543765
+      ],
+      "transmissionCentreAfter": [
+        0.08248562692468203,
+        0.6509690302102811,
+        0.22037792586389524
+      ]
+    },
+    {
+      "feeds": 15,
+      "bodyColourUnchanged": [
+        0.02085626359557939,
+        0.375705,
+        0.23476549805100874
+      ],
+      "transmissionBefore": [
+        0.29361224228813243,
+        0.81975,
+        0.4455364847038237
+      ],
+      "transmissionCentreAfter": [
+        0.06746882571275463,
+        0.6458016283814105,
+        0.16886638356624611
+      ]
+    },
+    {
+      "feeds": 16,
+      "bodyColourUnchanged": [
+        0.020177854215151864,
+        0.37613450000000004,
+        0.2029881193515943
+      ],
+      "transmissionBefore": [
+        0.26813801403410104,
+        0.816775,
+        0.3866101181162678
+      ],
+      "transmissionCentreAfter": [
+        0.05525714657183384,
+        0.6406566816050928,
+        0.12359504928478436
+      ]
+    },
+    {
+      "feeds": 17,
+      "bodyColourUnchanged": [
+        0.019497841061584212,
+        0.376564,
+        0.17101206986227033
+      ],
+      "transmissionBefore": [
+        0.2452166067668008,
+        0.8138,
+        0.3265946499109837
+      ],
+      "transmissionCentreAfter": [
+        0.04539517897665074,
+        0.6355341735590129,
+        0.0852746499668827
+      ]
+    },
+    {
+      "feeds": 18,
+      "bodyColourUnchanged": [
+        0.018816224134876505,
+        0.3769935,
+        0.1388369202037791
+      ],
+      "transmissionBefore": [
+        0.22473421017493267,
+        0.810825,
+        0.26594192091408436
+      ],
+      "transmissionCentreAfter": [
+        0.03746900957700261,
+        0.630434087873225,
+        0.05426639391496126
+      ]
+    },
+    {
+      "feeds": 19,
+      "bodyColourUnchanged": [
+        0.018133003435028716,
+        0.37742299999999995,
+        0.10646224099686281
+      ],
+      "transmissionBefore": [
+        0.20802892914361748,
+        0.8078500000000001,
+        0.20652240204160488
+      ],
+      "transmissionCentreAfter": [
+        0.03161347332019013,
+        0.625356408129838,
+        0.031111988442644005
+      ]
+    },
+    {
+      "feeds": 20,
+      "bodyColourUnchanged": [
+        0.01744817896204079,
+        0.37785250000000004,
+        0.07388760286226374
+      ],
+      "transmissionBefore": [
+        0.23664782390468614,
+        0.804875,
+        0.19036269407631093
+      ],
+      "transmissionCentreAfter": [
+        0.041978366371464425,
+        0.620301117862698,
+        0.026006388940907087
+      ]
+    },
+    {
+      "feeds": 21,
+      "bodyColourUnchanged": [
+        0.025818928641457864,
+        0.37651587200000003,
+        0.049006948472968354
+      ],
+      "transmissionBefore": [
+        0.28974909045128966,
+        0.8019000000000001,
+        0.18623708269638672
+      ],
+      "transmissionCentreAfter": [
+        0.06553126913604317,
+        0.6152682005570695,
+        0.024782524949692148
+      ]
+    },
+    {
+      "feeds": 22,
+      "bodyColourUnchanged": [
+        0.05353533690499719,
+        0.374228252,
+        0.042541049715425806
+      ],
+      "transmissionBefore": [
+        0.35803274559568654,
+        0.798925,
+        0.18960382033878748
+      ],
+      "transmissionCentreAfter": [
+        0.1043830656650385,
+        0.6102576396493097,
+        0.02577885265300018
+      ]
+    },
+    {
+      "feeds": 23,
+      "bodyColourUnchanged": [
+        0.09217200069745635,
+        0.373638832,
+        0.04786567718229131
+      ],
+      "transmissionBefore": [
+        0.40862360157558025,
+        0.79595,
+        0.18434664194667627
+      ],
+      "transmissionCentreAfter": [
+        0.1396084110120233,
+        0.6052694185265426,
+        0.02423246019473663
+      ]
+    },
+    {
+      "feeds": 24,
+      "bodyColourUnchanged": [
+        0.1130341005744115,
+        0.37576653200000004,
+        0.03714853570722366
+      ],
+      "transmissionBefore": [
+        0.42722930998714215,
+        0.792975,
+        0.16345715904661343
+      ],
+      "transmissionCentreAfter": [
+        0.15397644463668206,
+        0.6003035205263283,
+        0.018598960930973723
+      ]
+    },
+    {
+      "feeds": 25,
+      "bodyColourUnchanged": [
+        0.12,
+        0.38,
+        0.014000000000000012
+      ],
+      "transmissionBefore": [
+        0.42,
+        0.79,
+        0.13
+      ],
+      "transmissionCentreAfter": [
+        0.1483024886265502,
+        0.5953599289363289,
+        0.01123764672254476
+      ]
+    }
+  ],
+  "bodyDensity": 2.2,
+  "coverageBoost": 0.8,
+  "centreCoverage": 0.9,
+  "rimCoverage": 0.972
+}

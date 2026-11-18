@@ -1,0 +1,29 @@
+{
+  "hueCurveUnchanged": true,
+  "faceCodeUnchanged": true,
+  "materials": [
+    {
+      "asset": "/Game/Creatures/Slimes/Pets/M_Pet_Poison",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D61778F300) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2215, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D617535100) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 1960, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    },
+    {
+      "asset": "/Game/Creatures/Slimes/Lookdev/Faces/M_Face_Poison",
+      "statistics": "<Struct 'MaterialStatistics' (0x000001D616F8B540) {num_vertex_shader_instructions: 436, num_pixel_shader_instructions: 2215, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>"
+    }
+  ],
+  "bodyDensity": 2.2,
+  "coverageBoost": 0.8,
+  "feeds": [
+    13,
+    20,
+    25
+  ],
+  "grounds": [
+    "gray",
+    "green"
+  ]
+}
