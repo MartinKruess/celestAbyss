@@ -48,6 +48,10 @@ void UCelestMerchantWidget::NativeOnInitialized()
     auto* Column=WidgetTree->ConstructWidget<UVerticalBox>();Panel->AddChild(Column);
     auto* Title=WidgetTree->ConstructWidget<UTextBlock>();Title->SetText(FText::FromString(TEXT("Testhaendler · Verkaufen")));Title->SetFont(CelestUi::HeadingFont(20));Title->SetColorAndOpacity(CelestUi::Ink());Column->AddChildToVerticalBox(Title)->SetPadding(FMargin(0,0,0,12));
     Gold=WidgetTree->ConstructWidget<UTextBlock>();Gold->SetFont(CelestUi::CompactFont(14));Gold->SetColorAndOpacity(CelestUi::Stamina());Column->AddChildToVerticalBox(Gold)->SetPadding(FMargin(0,0,0,10));
+    auto* Buy=WidgetTree->ConstructWidget<UButton>();Buy->SetStyle(CelestUi::Button(false));
+    auto* BuyText=WidgetTree->ConstructWidget<UTextBlock>();BuyText->SetText(FText::FromString(TEXT("Fleisch · 10 Gold · 1 kaufen")));
+    BuyText->SetFont(CelestUi::CompactFont(14));BuyText->SetColorAndOpacity(CelestUi::Ink());Buy->AddChild(BuyText);
+    Buy->OnClicked.AddDynamic(this,&UCelestMerchantWidget::BuyMeat);Column->AddChildToVerticalBox(Buy)->SetPadding(FMargin(0,0,0,10));
     auto* Height=WidgetTree->ConstructWidget<USizeBox>();Height->SetMaxDesiredHeight(480);Column->AddChildToVerticalBox(Height);
     auto* Scroll=WidgetTree->ConstructWidget<UScrollBox>();Height->AddChild(Scroll);Items=WidgetTree->ConstructWidget<UVerticalBox>();Scroll->AddChild(Items);
     auto* Button=WidgetTree->ConstructWidget<UButton>();Button->SetStyle(CelestUi::Button(false));auto* Caption=WidgetTree->ConstructWidget<UTextBlock>();Caption->SetText(FText::FromString(TEXT("Schliessen")));Caption->SetFont(CelestUi::CompactFont(14));Caption->SetColorAndOpacity(CelestUi::Ink());Button->AddChild(Caption);Button->OnClicked.AddDynamic(this,&UCelestMerchantWidget::Close);Column->AddChildToVerticalBox(Button)->SetPadding(FMargin(0,12,0,0));
@@ -64,3 +68,5 @@ void UCelestMerchantWidget::NativeTick(const FGeometry& Geometry,float Seconds)
     if(Entries.IsEmpty()){auto* Empty=WidgetTree->ConstructWidget<UTextBlock>();Empty->SetText(FText::FromString(TEXT("Dein Inventar ist leer.")));Empty->SetColorAndOpacity(CelestUi::Ink());Items->AddChildToVerticalBox(Empty);}
 }
 void UCelestMerchantWidget::Close(){if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))PC->CloseMerchant();}
+void UCelestMerchantWidget::BuyMeat()
+{if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))if(const auto* S=PC->GetPlayerState<ACelestPlayerState>())PC->ServerBuyPetMeat(1,S->Progress.Inventory.Revision);}

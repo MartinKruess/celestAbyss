@@ -135,6 +135,18 @@ const characterSchema = mongoose.Schema({
         formationSlot: {type: Number, min: -1, max: 2, required: true},
         summoned: {type: Boolean},
         trust: {type: Number, min: 0, max: 100},
+        care: {type: new Schema({
+            version: {type: Number, enum: [1], required: true},
+            kills: {type: Number, min: 0, max: 200, required: true},
+            feedings: {type: Number, min: 0, max: 25, required: true},
+            hungerMilliseconds: {type: Number, min: 0, max: 3600000, required: true},
+            legacyTrust: {type: Number, min: 0, max: 100, required: true},
+            diet: {type: Number, min: 0, max: 3, required: true},
+            berries: {type: Number, min: 0, max: 4, required: true},
+            iron: {type: Number, min: 0, max: 4, required: true},
+            poison: {type: Number, min: 0, max: 4, required: true},
+            evolution: {type: Number, min: 0, max: 3, required: true},
+        }, {_id: false}), default: undefined},
     }, {_id: false})], default: undefined },
     currentMana: { type: Number, min: 0 },
     // Only the Dedicated API may set these fields; hidden from ordinary character replies.

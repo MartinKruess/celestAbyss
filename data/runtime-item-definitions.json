@@ -1,6 +1,11 @@
 {
   "version": 1,
   "items": [
+    {"key": "berries", "name": "Beeren", "stackLimit": 500, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0, "sellable": false, "sellPrice": 0, "questItem": false},
+    {"key": "test-pet-meat", "name": "Fleisch", "stackLimit": 500, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0, "sellable": false, "sellPrice": 0, "questItem": false},
+    {"key": "iron-ore", "sourceItemId": "6acc1c7d4826525c70d04b42", "name": "Eisenerz", "stackLimit": 200, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0, "sellable": true, "sellPrice": 60, "questItem": false},
+    {"key": "healing-herb", "sourceItemId": "6acc1c7d4826525c70d04b4b", "name": "Heilkraut", "stackLimit": 500, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0, "sellable": true, "sellPrice": 12, "questItem": false},
+    {"key": "poison-mushroom", "name": "Giftpilz", "stackLimit": 500, "minimumLevel": 1, "health": 0, "mana": 0, "cooldownSeconds": 0, "sellable": false, "sellPrice": 0, "questItem": false},
     {
       "key": "pet-card-world-blue-slime",
       "name": "Begleiterkarte · Blauer Slime",

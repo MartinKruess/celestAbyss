@@ -1,0 +1,128 @@
+# Pet-Vertrauen, Füttern und erste Slime-Entwicklung
+
+## Verbindliche Spielregeln
+
+- Gemeinsame Kills mit tatsächlichem Kampfbeitrag des beschworenen Pets geben
+  einen Prozentpunkt Vertrauen pro vier Kills. Bei 200 Kills ist dieser Anteil
+  mit 50 Prozent voll. Die bestehenden Attributboni bleiben zunächst bestehen.
+- Ab Pet-Level 10 zählt ausschließlich beschworene Onlinezeit. Nach 60 Minuten
+  ist eine Fütterung möglich. Zurückrufen und Ausloggen pausieren den Timer;
+  ein Teil einer Stunde bleibt gespeichert. Hunger stapelt sich nicht.
+- Hunger verursacht keine Nachteile: keinen Schaden, Werte- oder Vertrauensverlust.
+  Ohne Fütterung bleibt der Zustand stehen. Nach gültiger Fütterung beginnt die
+  nächste Stunde. Es gibt keinen sichtbaren Timer, keine Hungeranzeige und kein
+  Tutorial. Im Stand ist ein gelegentliches Doppelhüpfen als Entdeckungshinweis
+  vorgesehen. Nach 25 vertrauenswirksamen Fütterungen entfällt dieser Hinweis.
+- Der Wolf frisst Fleisch. Jede der ersten 25 gültigen Fütterungen gibt zwei
+  Prozentpunkte Vertrauen; weiteres Füttern bleibt freiwillig und ohne Bonus.
+  Fleisch ist vorläufig beim Testhändler für 10 Gold pro Stück erhältlich.
+
+## Blue-Slime: Futterwahl und Entwicklung
+
+Nur der ursprüngliche Blue Slime erhält diese erste Entwicklung. Seine
+Identität, sein Name, Level, EP, Skillpunkte, Formationsplatz und seine Karte
+bleiben erhalten. Die Entwicklungsform wird zusätzlich gespeichert.
+
+| Futter | Richtung | Geplantes Kampfprofil |
+| --- | --- | --- |
+| Beeren | Entwickelter blauer Slime (vorläufiger Name) | stärkerer und schnellerer Nahkämpfer |
+| Eisenerz | Eisen-Slime | robuster Nahkämpfer, langsamer, härtere Oberfläche, kleinere Kontaktverformung |
+| Giftpilze | Gift-Slime | Giftspucken auf Distanz und Giftwirkungen |
+
+Jede Futtersorte zählt zunächst getrennt. Beispielsweise vier Beeren, vier Erz
+und vier Giftpilze legen noch keine Richtung fest und geben noch kein
+Fütterungsvertrauen. Die erste Sorte, die fünf Fütterungen erreicht, legt die
+Richtung fest und gibt die ersten zehn Prozentpunkte Vertrauen. Die anderen
+beiden Futterzähler werden verworfen. Andere Items werden anschließend
+abgelehnt und bleiben im Inventar. Danach steigt der passende Fütterungszähler
+von fünf bis 25 mit je zwei weiteren Prozentpunkten Vertrauen. Bei 25 erfolgt
+die Entwicklung; dieser Anteil beträgt dann 50 Prozent. Gemischtes Füttern vor
+der Entscheidung kann die benötigte Gesamtzeit verlängern. Es zählt weiterhin
+höchstens eine gültige Fütterung pro beschworener Online-Stunde.
+
+Zusätzliche aktive/passive Pet-Skills, ihre genauen Lernlevel, Zahlenwerte und
+Balanceboni sind noch nicht festgelegt und werden nicht aus dem Erscheinungsbild
+abgeleitet. Die vorgesehene spätere Skillvergabe muss bei einer verspäteten
+Entwicklung alle bis zum aktuellen Pet-Level zulässigen Fähigkeiten nachholen.
+Es gibt noch keinen vollständigen artspezifischen Pet-Skillkatalog, den dieser
+Mechanikanschluss freischalten könnte. Ein späterer Level-80-Ausbau ist offen.
+Heilkraut ist eine Basis-Sammelressource; eine vierte Entwicklung ist nicht
+beauftragt. Ein allgemeiner Futterbeutel wurde zugunsten von Beeren verworfen.
+
+## Vorhandene Items und Sammelstellen
+
+Eisenerz und Heilkraut stammen aus den bestehenden Itemvorlagen. Sie werden im
+Testspiel zusätzlich in den Laufzeitkatalog aufgenommen. Giftpilze und Beeren
+kommen als neue Basisressourcen hinzu. Geplante höhere Kräuter-/Pilzstufen und
+eine spätere Sammelquest werden dadurch nicht automatisch implementiert.
+
+Vier gemeinsame Sammelstellen sind für die Testwelt vorgesehen: Pilzgruppe,
+Erz, Heilkraut und Beerenbusch. Der erste Testrespawn beträgt 60 Sekunden.
+Der Beerenbusch bleibt nach dem Sammeln sichtbar und verliert seine Beeren.
+Die Paket-Meshes wählt der Nutzer zum Schluss aus; bis zur Zuordnung sind
+native Formen ausschließlich mechanische Platzhalter.
+
+## Speicherung und Zuständigkeit
+
+Der Dedicated entscheidet über Onlinezeit, Fütterbarkeit, Itemverbrauch,
+Futterwahl und Vertrauen. Backend und Datenbank validieren und speichern
+getrennte Kill-/Fütterungszähler, die angebrochene Stunde, die offene Futterwahl
+und die feste Richtung. Der Client bekommt das Vertrauen und die fertige Form
+für die Inventaranzeige; andere Clients nur die Darstellung des aktiven Pets.
+Ausführungszähler und Hungertimer sind ausdrücklich von Replikation ausgeschlossen.
+
+Alte Spielstände behalten ihr bereits erworbenes Vertrauen. Bis zu 50 Prozent
+werden als bisheriger Killanteil übernommen. Höheres altes Vertrauen bleibt als
+Untergrenze erhalten, bis die neuen Anteile darüber hinausgehen. Es werden
+keine vergangenen Fütterungen erfunden.
+
+Optionaler Entwicklerparameter `-CelestPetCareDebug` (im Starter
+`node unreal/StartDedicated.mjs --start --pet-care-debug`): Der Dedicated protokolliert
+alle 30 Sekunden Timer, Killzähler, Fütterungszähler und Vertrauen aktiver Pets.
+Die normale Benutzeroberfläche enthält diese Debugdaten nicht.
+
+## Prüfstand
+
+Stand 18. November 2026: Unreal-Build erfolgreich. `Celest.InventorySlice.Core`
+prüft den vollständigen Fütterungsablauf, getrennte Vertrauensgrenzen, die
+Fünferbindung und alle drei Entwicklungsrichtungen, erhaltenes Level bei später
+Entwicklung, abgewiesenes Futter, unterbrochene Stunden, die Gestenfunktion und
+das vollständige Reflection-Replikationsfeldverzeichnis der Begleiterdaten.
+Händlerkauf und Sammelstellen sind auf Wiederholung, Reichweite, Inventarkapazität,
+Entleerung und den registrierten Respawntimer geprüft. Die 25 Fütterungsstunden
+werden in isolierten nativen Testwelten simuliert; keine persönlichen Pets werden
+dafür hochgestuft oder vorgefüttert.
+
+Alle 41 nativen Kampfgruppen einschließlich der 13 Klassenkataloge und 14 native
+HTTP-Tests mit 29 isolierten Anfragen bestanden. Der Backend-Gesamtlauf besteht
+mit 763 von 765 Tests. Die bereits vorher bestehenden Fehler bleiben offen:
+`tests/skillTree.test.js` (Butcher, Skill 14) und
+`tests/timedDamageSimulation.test.js` (Butcher Schmetterschlag).
+170 Itemvorlagen und 255 Skillvorlagen bestehen den schreibfreien Seed-Check.
+Bestehende Laufzeit-Itemdefinitionen wurden gegen den bisherigen Git-Stand
+unverändert abgeglichen; nur die fünf genannten Items kommen hinzu.
+
+Über den zentralen Plugininstaller mit Sicherung und Hashprüfung installiert.
+Normaler Dieter-Beitritt mit Level 65, 26 Werten, 32 Skills und HUD erfolgt;
+vier replizierte Sammelstellen und die fünf neuen Laufzeititems empfangen.
+Beim Level-11-Pet ist die angebrochene Fütterungsstunde beim regulären Trennen
+gespeichert und beim nächsten Beitritt fortgesetzt worden. Bisheriges Vertrauen
+bleibt erhalten. Der erste zusätzliche Snapshot brach an einer privaten
+Ressourceneigenschaft ab; der korrigierte Helfer verwendet öffentliche Daten.
+Der abschließende Durchlauf bestätigt außerdem die bestehenden Itemnamen und
+Iconpfade, vier Sammelstellen im Livebild und das reguläre Ende der Spielsitzung.
+Das Level-11-Pet hat danach 222.736 ms seiner Stunde gespeichert; der vorherige
+Teilstand von 186.035 ms wurde fortgesetzt. Das technische Bild
+`output/pet-care/01-live-resources.png` zeigt ausdrücklich graue Platzhalter und
+keine freigegebenen Paket-Meshes. Der Review-Helfer blendet dafür nur im eigenen
+Client vorübergehend Figur und Pets aus, damit sie die Sammelstellen nicht
+verdecken; diese Sichtbarkeit wird nicht gespeichert.
+
+Offen bleiben Paket-Meshzuordnung und persönliche Sichtabnahme der Hungerbewegung.
+Der Wolf besitzt weiterhin sein bisheriges Platzhaltermodell; seine kleine
+Doppelbewegung ist ein technischer Entwurf und keine fertige Schnüffelanimation.
+Die drei Entwicklungsformen haben zunächst Farbdarstellung; Eisen hat eine
+verkleinerte Kontaktverformung und eine rauere Oberfläche. Ihre neuen Angriffe,
+Gift-Debuffs, konkreten Werteboni und artspezifischen Skillkataloge sind noch
+nicht implementiert. Der vorhandene Kampfablauf bleibt bis zu dieser Arbeit
+auch nach dem gespeicherten Formwechsel bestehen.

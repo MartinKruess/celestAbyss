@@ -39,6 +39,9 @@ public:
     bool CanUseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall);
     bool UseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall,double Mana,double Cooldown);
     void UseItem(ACelestPlayerController*,const FString& Id,int32 Revision);
+    void FeedCompanion(ACelestPlayerController*,const FString& PetId,const FString& ItemId,int32 Revision);
+    void BuyPetMeat(ACelestPlayerController*,int32 Amount,int32 Revision);
+    void HarvestResource(ACelestPlayerController*,class ACelestResourceNode*,int32 Revision);
     void OpenStorage(ACelestPlayerController*,class ACelestStorageAccess*);
     void OpenMerchant(ACelestPlayerController*,class ACelestMerchant*);
     void SellItem(ACelestPlayerController*,const FString& Id,int32 Amount,int32 Revision);

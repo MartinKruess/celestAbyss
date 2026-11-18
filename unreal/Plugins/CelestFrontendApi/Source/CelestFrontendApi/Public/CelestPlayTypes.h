@@ -36,6 +36,18 @@ struct FCelestCompanionRecord
     UPROPERTY() int32 Skillpoints=0;
     UPROPERTY(NotReplicated) bool bSummoned=false;
     UPROPERTY() int32 Trust=0;
+    // Persistence and execution only; clients consume Trust and actor presentation.
+    UPROPERTY(NotReplicated) int32 CareVersion=0;
+    UPROPERTY(NotReplicated) int32 TrustKills=0;
+    UPROPERTY(NotReplicated) int32 TrustFeedings=0;
+    UPROPERTY(NotReplicated) int32 HungerMilliseconds=0;
+    UPROPERTY(NotReplicated) int32 LegacyTrust=0;
+    UPROPERTY(NotReplicated) int32 LockedDiet=0;
+    UPROPERTY(NotReplicated) int32 BerryFeedings=0;
+    UPROPERTY(NotReplicated) int32 IronFeedings=0;
+    UPROPERTY(NotReplicated) int32 PoisonFeedings=0;
+    // Owner inventory consumes the resulting form, not the hidden diet counters.
+    UPROPERTY() int32 Evolution=0;
     UPROPERTY(Transient) int64 ExperienceToNext=0;
 };
 

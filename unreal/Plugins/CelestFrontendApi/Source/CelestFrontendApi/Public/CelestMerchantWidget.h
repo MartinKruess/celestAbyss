@@ -32,4 +32,5 @@ private:
     UPROPERTY() TObjectPtr<class UTextBlock> Gold;
     int32 LastRevision=-1;
     UFUNCTION() void Close();
+    UFUNCTION() void BuyMeat();
 };

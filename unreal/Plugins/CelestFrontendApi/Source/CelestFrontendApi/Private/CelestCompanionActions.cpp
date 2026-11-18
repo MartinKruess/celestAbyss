@@ -1,6 +1,7 @@
 #include "CelestCharacter.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
 #include "CelestPetNameWidget.h"
 #include "CelestCreature.h"
 #include "CelestGameMode.h"
@@ -206,10 +207,37 @@ void CelestCompanions::AwardActiveExperience(UWorld* World,ACelestPlayerControll
     {
         auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Actor->PetId;});
         if (!Pet) continue;
-        if (Pet->Trust<100 && Creature.HasCompanionContribution(Actor)) ++Pet->Trust;
+        if (Creature.HasCompanionContribution(Actor)) AwardTrustKill(*Pet);
         if (Breed && GrantExperience(*Pet,State->GetStatProfile(),Award,Breed->LearnedLevel))
             Actor->UpdateLevel(Pet->Level);
     }
+}
+
+void ACelestPlayerController::ServerFeedCompanion_Implementation(const FString& PetId,const FString& ItemId,int32 Revision)
+{
+    if(PetId.Len()==32&&ItemId.Len()==32)
+        if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->FeedCompanion(this,PetId,ItemId,Revision);
+}
+
+void ACelestGameMode::FeedCompanion(ACelestPlayerController* Player,const FString& PetId,const FString& ItemId,int32 Revision)
+{
+    auto* State=InteractionPlayer(Player);
+    if(!State||Revision!=State->Progress.Inventory.Revision)return;
+    auto& Bag=State->Progress.Inventory;
+    auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==PetId;});
+    const auto* Item=Bag.Entries.FindByPredicate([&](const auto& Entry){return Entry.InstanceId==ItemId;});
+    if(!Pet||!Item||!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId))return;
+    const auto Active=ActivePets(GetWorld(),Player);
+    auto* const* Found=Active.FindByPredicate([&](const auto* Actor){return Actor->PetId==PetId&&Actor->IsAlive();});
+    if(!Found)return;
+    auto* Actor=*Found;
+    Actor->UpdateCareClock();
+    auto Updated=*Pet;
+    if(!CelestCompanions::FeedFood(Updated,Item->DefinitionId)||!Bag.ConsumeOne(ItemId))return;
+    *Pet=MoveTemp(Updated);
+    Actor->UpdateLevel(Pet->Level);
+    Actor->UpdateCareClock();
+    CompleteInventoryMutation(Player);
 }
 
 void ACelestPlayerController::SelectCompanionSlot(int32 Slot)

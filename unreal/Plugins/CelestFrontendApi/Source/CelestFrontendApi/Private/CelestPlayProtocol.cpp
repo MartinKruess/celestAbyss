@@ -4,6 +4,7 @@
 #include "CelestBatchArea.h"
 #include "CelestPlayTypes.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
 #include "CelestInventoryProtocol.h"
 #include "CelestFrontendProtocol.h"
 #include "Dom/JsonObject.h"
@@ -669,6 +670,24 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
             double Trust=0;
             if ((*Item)->HasField(TEXT("trust")) && !Integer(*Item,TEXT("trust"),0,100,Trust)) return false;
             Pet.Trust=int32(Trust);
+            if((*Item)->HasField(TEXT("care")))
+            {
+                const TSharedPtr<FJsonObject>* Care;
+                double Version,Kills,Feedings,Hunger,Legacy,Diet,Berries,Iron,Poison,Evolution;
+                if(!(*Item)->TryGetObjectField(TEXT("care"),Care)||
+                    !Integer(*Care,TEXT("version"),1,1,Version)||
+                    !Integer(*Care,TEXT("kills"),0,200,Kills)||
+                    !Integer(*Care,TEXT("feedings"),0,25,Feedings)||
+                    !Integer(*Care,TEXT("hungerMilliseconds"),0,3600000,Hunger)||
+                    !Integer(*Care,TEXT("legacyTrust"),0,100,Legacy)||
+                    !Integer(*Care,TEXT("diet"),0,3,Diet)||!Integer(*Care,TEXT("berries"),0,4,Berries)||
+                    !Integer(*Care,TEXT("iron"),0,4,Iron)||!Integer(*Care,TEXT("poison"),0,4,Poison)||
+                    !Integer(*Care,TEXT("evolution"),0,3,Evolution))return false;
+                Pet.CareVersion=int32(Version);Pet.TrustKills=int32(Kills);Pet.TrustFeedings=int32(Feedings);
+                Pet.HungerMilliseconds=int32(Hunger);Pet.LegacyTrust=int32(Legacy);
+                Pet.LockedDiet=int32(Diet);Pet.BerryFeedings=int32(Berries);Pet.IronFeedings=int32(Iron);
+                Pet.PoisonFeedings=int32(Poison);Pet.Evolution=int32(Evolution);
+            }
             if ((*Item)->HasField(TEXT("name")) && (!(*Item)->TryGetStringField(TEXT("name"),Pet.Name) ||
                 !CelestCompanions::IsValidName(Pet.Name))) return false;
             Pet.Level=int32(PetLevel); Pet.Experience=Hundredths; Pet.Skillpoints=int32(PetPoints); Pet.FormationSlot=int32(Formation);
@@ -704,6 +723,21 @@ bool CelestPlayProtocol::SaveBody(const FString& Lease, int32 Sequence, const FS
             Item->SetNumberField(TEXT("formationSlot"),Pet.FormationSlot);
             if (Pet.bSummoned) Item->SetBoolField(TEXT("summoned"),true);
             if (Pet.Trust>0) Item->SetNumberField(TEXT("trust"),Pet.Trust);
+            if(Pet.CareVersion==1)
+            {
+                auto Care=MakeShared<FJsonObject>();
+                Care->SetNumberField(TEXT("version"),1);
+                Care->SetNumberField(TEXT("kills"),Pet.TrustKills);
+                Care->SetNumberField(TEXT("feedings"),Pet.TrustFeedings);
+                Care->SetNumberField(TEXT("hungerMilliseconds"),Pet.HungerMilliseconds);
+                Care->SetNumberField(TEXT("legacyTrust"),Pet.LegacyTrust);
+                Care->SetNumberField(TEXT("diet"),Pet.LockedDiet);
+                Care->SetNumberField(TEXT("berries"),Pet.BerryFeedings);
+                Care->SetNumberField(TEXT("iron"),Pet.IronFeedings);
+                Care->SetNumberField(TEXT("poison"),Pet.PoisonFeedings);
+                Care->SetNumberField(TEXT("evolution"),Pet.Evolution);
+                Item->SetObjectField(TEXT("care"),Care);
+            }
             Pets.Add(MakeShared<FJsonValueObject>(Item));
         }
         Body->SetArrayField(TEXT("companions"),Pets);

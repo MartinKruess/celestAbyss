@@ -27,6 +27,7 @@ public:
     bool UsesFirstSide() const { return Side==1; }
     virtual void Tick(float Seconds) override;
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
+    void UpdateCareClock();
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestInventorySliceTest;
@@ -48,17 +49,26 @@ private:
     virtual void OnRep_Owner() override;
     UPROPERTY() TObjectPtr<class UTextRenderComponent> Label;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> SlimeBody;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> WolfBody;
     UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimeMaterial;
     // Remote clients need only the body style and synchronized attack phase.
     UPROPERTY(ReplicatedUsing=RefreshSize) bool bSlimePresentation=false;
     UPROPERTY(Replicated) double SlimeAttackStartedAt=-1;
     UPROPERTY(Replicated) double SlimeAttackDuration=0;
+    UPROPERTY(ReplicatedUsing=RefreshSlimeEvolution) uint8 SlimeEvolution=0;
+    UFUNCTION() void RefreshSlimeEvolution();
     TWeakObjectPtr<class ACelestCreature> SlimeAttackTarget;
     bool bSlimeContactResolved=true;
     FVector LastVisualPosition=FVector::ZeroVector;
     double HopStartedAt=-1,LastMovedAt=-1;
     void UpdateSlimeVisual();
     void CancelSlimeAttack();
+    // Clients consume only the start of an idle gesture, never the care counters.
+    UPROPERTY(Replicated) double HungerHintStartedAt=-1;
+    double LastCareAt=0.,LastHungerHintAt=-1.,NextCareDebugAt=0.;
+    bool bCareClockStarted=false;
+    void UpdateHungerHint(bool bIdle);
+    double HungerHopOffset(double Now) const;
     UPROPERTY(ReplicatedUsing=RefreshName) FString DisplayName;
     UFUNCTION() void RefreshName();
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;

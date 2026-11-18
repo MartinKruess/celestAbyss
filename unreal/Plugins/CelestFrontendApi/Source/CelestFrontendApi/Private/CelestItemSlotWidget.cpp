@@ -1,5 +1,10 @@
 #include "CelestItemSlotWidget.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
+#include "CelestCompanionActor.h"
+#include "EngineUtils.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Framework/MultiBox/MultiBoxBuilder.h"
 #include "CelestSkillIcons.h"
 #include "CelestItemIcons.h"
 #include "CelestPlayerState.h"
@@ -203,6 +208,31 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPo
         return InstanceId.IsEmpty() ? FReply::Handled() : UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
     }
     if (Bar==CompanionBar) return FReply::Handled();
+    if(Event.GetEffectingButton()==EKeys::RightMouseButton&&Bar>=-1&&State.IsValid()&&!InstanceId.IsEmpty())
+    {
+        auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());
+        const auto& Bag=State->Progress.Inventory;
+        const auto* Item=Bag.Entries.FindByPredicate([this](const auto& Entry){return Entry.InstanceId==InstanceId;});
+        FMenuBuilder Menu(true,nullptr);bool bHasFoodAction=false;
+        if(PC&&Item)for(TActorIterator<ACelestCompanionActor> It(GetWorld());It;++It)
+        {
+            if(It->GetOwner()!=PC||!It->IsAlive())continue;
+            const auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.FormationSlot==It->GetHudFormationSlot();});
+            if(!Pet||!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId))continue;
+            const FString PetId=Pet->Id,FoodId=InstanceId;
+            const int32 Revision=Bag.Revision;
+            TWeakObjectPtr<ACelestPlayerController> WeakPlayer(PC);
+            Menu.AddMenuEntry(FText::FromString(TEXT("Verfüttern · ")+CelestCompanions::DisplayName(*Pet)),FText::GetEmpty(),FSlateIcon(),
+                FUIAction(FExecuteAction::CreateLambda([WeakPlayer,PetId,FoodId,Revision]()
+                {if(WeakPlayer.IsValid())WeakPlayer->ServerFeedCompanion(PetId,FoodId,Revision);})));
+            bHasFoodAction=true;
+        }
+        if(bHasFoodAction)
+        {
+            FSlateApplication::Get().PushMenu(TakeWidget(),FWidgetPath(),Menu.MakeWidget(),Event.GetScreenSpacePosition(),FPopupTransitionEffect::ContextMenu);
+            return FReply::Handled();
+        }
+    }
     if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty()&&(Bar==-2 || !bCompanionCard))
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())){if(Bar==-2)PC->RequestItemTransfer(InstanceId,false);else PC->RequestUseItem(InstanceId);}return FReply::Handled();}
     if (InstanceId.IsEmpty() && SkillNumber==0) return Bar>=0?FReply::Handled():FReply::Unhandled();

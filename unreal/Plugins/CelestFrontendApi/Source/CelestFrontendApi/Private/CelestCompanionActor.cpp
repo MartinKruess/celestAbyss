@@ -1,6 +1,9 @@
 #include "CelestCompanionActor.h"
 #include "CelestCharacter.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "CelestCompanionNavigation.h"
 #include "CelestCombatRange.h"
 #include "CelestCreature.h"
@@ -38,6 +41,12 @@ ACelestCompanionActor::ACelestCompanionActor()
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Shape.Succeeded()) Mesh->SetStaticMesh(Shape.Object);
+    Mesh->SetVisibility(false,false); // The child body is visible even before the first client RepNotify.
+    WolfBody=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WolfBody"));
+    WolfBody->SetupAttachment(Mesh);
+    WolfBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    WolfBody->SetCanEverAffectNavigation(false);
+    if(Shape.Succeeded())WolfBody->SetStaticMesh(Shape.Object);
     Mesh->SetRelativeScale3D(FVector(.65,.4,.4));
     SlimeBody=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("SlimeBody"));
     SlimeBody->SetupAttachment(Mesh);
@@ -68,11 +77,13 @@ void ACelestCompanionActor::Configure(const FCelestCompanionRecord& Record, ACel
     Side=Index==0 ? 1 : -1;
     UpdateLevel(Record.Level);
     LastCloseToOwner=GetWorld()->GetTimeSeconds();
+    LastCareAt=LastCloseToOwner;bCareClockStarted=true;
     GetWorldTimerManager().SetTimer(StepTimer,this,&ACelestCompanionActor::Step,.1f,true,1.f);
 }
 
 void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
 {
+    UpdateCareClock(); // Time before reaching level 10 never becomes eligible retroactively.
     if (HasAuthority())
     {
         const double Delta=20.*(CelestCompanions::SizeAtLevel(NewLevel)-CelestCompanions::SizeAtLevel(Level));
@@ -86,6 +97,8 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const auto* Pawn=OwnerPawn.Get();
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
+        SlimeEvolution=Record?uint8(Record->Evolution):0;
+        if(bSlimePresentation)RefreshSlimeEvolution();
         const FString Name=Record ? CelestCompanions::DisplayName(*Record) : FString(Data->Type);
         DisplayName=FString::Printf(TEXT("%s · Stufe %d"),*Name,Level);
         RefreshCombatHealth(Record ? Record->Trust : 0);
@@ -97,7 +110,8 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
 void ACelestCompanionActor::RefreshSize()
 {
     SetActorScale3D((bSlimePresentation?FVector(.5):FVector(.65,.4,.4))*CelestCompanions::SizeAtLevel(Level));
-    if(auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent()))Mesh->SetVisibility(!bSlimePresentation,false);
+    if(auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent()))Mesh->SetVisibility(false,false);
+    WolfBody->SetVisibility(!bSlimePresentation,false);
     SlimeBody->SetVisibility(bSlimePresentation,false);
 }
 
@@ -110,6 +124,8 @@ void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual();
+    else if(GetNetMode()!=NM_DedicatedServer)
+        WolfBody->SetRelativeLocation(FVector(0,0,HungerHopOffset(CelestDebuffs::Now(this))));
     if (auto* Viewer=GetWorld()->GetFirstPlayerController())
     {
         FVector Camera;
@@ -136,6 +152,8 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME(ACelestCompanionActor,bSlimePresentation);
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackStartedAt);
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackDuration);
+    DOREPLIFETIME(ACelestCompanionActor,SlimeEvolution);
+    DOREPLIFETIME(ACelestCompanionActor,HungerHintStartedAt);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HudFormationSlot,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HealthFraction,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,SupportRanks,COND_OwnerOnly);
@@ -260,6 +278,7 @@ void ACelestCompanionActor::OnRep_Owner()
 
 void ACelestCompanionActor::EndPlay(EEndPlayReason::Type Reason)
 {
+    UpdateCareClock();
     GetWorldTimerManager().ClearTimer(StepTimer);
     const int32 OldSlot=HudFormationSlot;
     HudFormationSlot=INDEX_NONE;
@@ -284,6 +303,8 @@ ACelestCreature* ACelestCompanionActor::RecentAssistTarget() const
 
 void ACelestCompanionActor::Step()
 {
+    if(!HasAuthority())return;
+    UpdateCareClock();
     auto* Pawn=OwnerPawn.Get();
     auto* Controller=Pawn ? Pawn->GetController() : nullptr;
     const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
@@ -323,6 +344,7 @@ void ACelestCompanionActor::Step()
     }
     auto* Target=RecentAssistTarget();
     if (!Target) Target=Pawn->CompanionAttackTarget();
+    if(Target)UpdateHungerHint(false);
     const FVector Follow=Pawn->GetActorLocation()-Pawn->GetActorForwardVector()*110.+Pawn->GetActorRightVector()*90.*Side;
     if (Target && FVector::DistSquared(Target->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.))
         Target=nullptr;
@@ -345,7 +367,55 @@ void ACelestCompanionActor::Step()
         else ApplyAttack(Target);
         return;
     }
+    const FVector Before=GetActorLocation();
     MoveAlongGround(*Pawn,Target,Follow,300.*Data->MovementSpeed);
+    UpdateHungerHint(!Target&&Pawn->GetVelocity().SizeSquared2D()<1.&&FVector::DistSquared2D(Before,GetActorLocation())<.01);
+}
+
+void ACelestCompanionActor::UpdateCareClock()
+{
+    if(!HasAuthority()||!bCareClockStarted)return;
+    const double Now=GetWorld()->GetTimeSeconds();
+    const int32 Elapsed=int32(FMath::Clamp(FMath::FloorToDouble((Now-LastCareAt)*1000.),0.,3600000.));
+    LastCareAt+=FMath::Max(0.,FMath::FloorToDouble((Now-LastCareAt)*1000.))/1000.;
+    auto* Pawn=OwnerPawn.Get();
+    auto* State=Pawn?Pawn->GetPlayerState<ACelestPlayerState>():nullptr;
+    auto* Pet=State?State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}):nullptr;
+    if(!Pet||!State->bCharacterLoaded||State->bDead||!IsAlive())return;
+    // The presence of this authority actor defines summoned online time, including the final recall fraction.
+    const int32 Previous=Pet->HungerMilliseconds;
+    if(Level>=10)CelestCompanions::AdvanceHunger(*Pet,Elapsed);
+    else CelestCompanions::InitializeCare(*Pet);
+    if(Previous<3600000&&Pet->HungerMilliseconds==3600000)LastHungerHintAt=-1.;
+    if(!CelestCompanions::WantsHungerHint(*Pet)&&HungerHintStartedAt>=0)
+    {HungerHintStartedAt=-1;ForceNetUpdate();}
+    if(Now>=NextCareDebugAt&&FParse::Param(FCommandLine::Get(),TEXT("CelestPetCareDebug")))
+    {
+        NextCareDebugAt=Now+30.;
+        UE_LOG(LogTemp,Display,TEXT("PET_CARE %s level=%d elapsedMs=%d kills=%d feedings=%d trust=%d"),
+            *PetId,Pet->Level,Pet->HungerMilliseconds,Pet->TrustKills,Pet->TrustFeedings,Pet->Trust);
+    }
+}
+
+void ACelestCompanionActor::UpdateHungerHint(bool bIdle)
+{
+    auto* Pawn=OwnerPawn.Get();
+    const auto* State=Pawn?Pawn->GetPlayerState<ACelestPlayerState>():nullptr;
+    const auto* Pet=State?State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}):nullptr;
+    const double Now=GetWorld()->GetTimeSeconds();
+    if(!bIdle||!Pet||!CelestCompanions::WantsHungerHint(*Pet))
+    {if(HungerHintStartedAt>=0){HungerHintStartedAt=-1;ForceNetUpdate();}return;}
+    if(LastHungerHintAt<0||Now-LastHungerHintAt>=30.)
+    {LastHungerHintAt=Now;HungerHintStartedAt=Now;ForceNetUpdate();}
+}
+
+double ACelestCompanionActor::HungerHopOffset(double Now) const
+{
+    const double Age=Now-HungerHintStartedAt;
+    if(HungerHintStartedAt<0||Age<0||Age>=1.4)return 0.;
+    // Two small, separated hops; presentation only, no root/collision movement.
+    const double Phase=Age<.7?Age:Age-.7;
+    return Phase<.55?18.*FMath::Square(FMath::Sin(PI*Phase/.55)):0.;
 }
 
 void ACelestCompanionActor::CancelSlimeAttack()
@@ -355,7 +425,7 @@ void ACelestCompanionActor::CancelSlimeAttack()
 
 void ACelestCompanionActor::UpdateSlimeVisual()
 {
-    if(!SlimeMaterial)SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+    if(!SlimeMaterial)RefreshSlimeEvolution();
     const double Now=CelestDebuffs::Now(this);
     if(!LastVisualPosition.IsNearlyZero()&&FVector::DistSquared2D(LastVisualPosition,GetActorLocation())>1.)LastMovedAt=Now;
     if(HopStartedAt<0&&Now-LastMovedAt<.2)HopStartedAt=Now;
@@ -372,9 +442,20 @@ void ACelestCompanionActor::UpdateSlimeVisual()
         const double Q=FMath::Clamp((Now-HopStartedAt)/.8,0.,1.);Offset.Z+=24.*FMath::Sin(PI*Q);
         const double Z=1.+.1*FMath::Sin(PI*Q);Scale=FVector(1./FMath::Sqrt(Z),1./FMath::Sqrt(Z),Z);
     }
+    else Offset.Z+=HungerHopOffset(Now);
     SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
-    if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent);
+    if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent*(SlimeEvolution==2?.25:1.));
     LastVisualPosition=GetActorLocation();
+}
+
+void ACelestCompanionActor::RefreshSlimeEvolution()
+{
+    if(!SlimeMaterial)SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+    if(!SlimeMaterial)return;
+    const FLinearColor Color=SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):
+        SlimeEvolution==1?FLinearColor(.11,.42,.75):FLinearColor(.025,.27,.62);
+    SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),Color);
+    SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),SlimeEvolution==2?.55:.16);
 }
 
 void ACelestCompanionActor::MoveAlongGround(ACelestCharacter& Pawn,ACelestCreature* Target,const FVector& Follow,double Speed)

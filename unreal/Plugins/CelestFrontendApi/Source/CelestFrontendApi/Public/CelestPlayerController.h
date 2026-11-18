@@ -52,6 +52,9 @@ public:
     UFUNCTION(Server, Reliable) void ServerPickupItem(class ACelestWorldPickup* Item);
     UFUNCTION(Server, Reliable) void ServerCompactInventory();
     UFUNCTION(Server,Reliable) void ServerUseItem(const FString& Id,int32 Revision);
+    UFUNCTION(Server,Reliable) void ServerFeedCompanion(const FString& PetId,const FString& ItemId,int32 Revision);
+    UFUNCTION(Server,Reliable) void ServerBuyPetMeat(int32 Amount,int32 Revision);
+    UFUNCTION(Server,Reliable) void ServerHarvestResource(class ACelestResourceNode* Resource,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerOpenStorage(class ACelestStorageAccess* Access);
     UFUNCTION(Server,Reliable) void ServerTransferItem(const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerTransferGold(bool bDeposit,int64 Amount,int32 Revision);

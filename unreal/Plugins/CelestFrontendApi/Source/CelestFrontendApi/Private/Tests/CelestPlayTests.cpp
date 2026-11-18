@@ -1116,6 +1116,20 @@ bool FCelestPlayContractTest::RunTest(const FString&)
         TestTrue(TEXT("Learned bindings serialize with the play save"),CelestPlayProtocol::SaveBody(Lease,4,TEXT("fixture-save-0004"),false,ToolbarState,Body));
         TestTrue(TEXT("Save contains skill toolbar field"),Body.Contains(TEXT("toolbarSkills")));
     }
+    const FString WithCare=WithStats.Replace(TEXT("\"position\":\"12,34,56\""),
+        TEXT(R"("position":"12,34,56","companions":[{"id":"dddddddddddddddddddddddddddddddd","variant":"world-gray-wolf","level":10,"experience":0,"skillpoints":0,"formationSlot":0,"trust":14,"care":{"version":1,"kills":40,"feedings":2,"hungerMilliseconds":1800123,"legacyTrust":0,"diet":0,"berries":0,"iron":0,"poison":0,"evolution":0}}])"));
+    FCelestAdmission CareAdmission;
+    TestTrue(TEXT("Native admission restores persistent care"),CelestPlayProtocol::ParseAdmission(WithCare,CareAdmission));
+    if(CareAdmission.State.Companions.Num())
+    {
+        const auto& Pet=CareAdmission.State.Companions[0];
+        TestEqual(TEXT("Partial hunger hour survives native parsing"),Pet.HungerMilliseconds,1800123);
+        TestEqual(TEXT("Separate feeding count survives native parsing"),Pet.TrustFeedings,2);
+        TestTrue(TEXT("Native care snapshot can be saved"),CelestPlayProtocol::SaveBody(Lease,5,TEXT("fixture-save-0005"),false,CareAdmission.State,Body));
+        TestTrue(TEXT("Native save includes the care timer"),Body.Contains(TEXT("1800123"))&&Body.Contains(TEXT("hungerMilliseconds")));
+    }
+    TestFalse(TEXT("Inconsistent care trust is rejected on admission"),CelestPlayProtocol::ParseAdmission(WithCare.Replace(TEXT("\"trust\":14"),TEXT("\"trust\":15")),CareAdmission));
+    TestFalse(TEXT("Fractional hunger milliseconds are rejected"),CelestPlayProtocol::ParseAdmission(WithCare.Replace(TEXT("1800123"),TEXT("1800123.5")),CareAdmission));
     return true;
 }
 #endif

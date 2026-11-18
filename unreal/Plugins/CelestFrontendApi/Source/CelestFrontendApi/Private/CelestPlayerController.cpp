@@ -1,4 +1,6 @@
 #include "CelestPlayerController.h"
+#include "CelestResourceNode.h"
+#include "CelestInteraction.h"
 #include "CelestMerchantWidget.h"
 #include "CelestCharacter.h"
 #include "CelestSpatialTargets.h"
@@ -252,7 +254,9 @@ void ACelestPlayerController::InteractPickup()
 {
     auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
-    if (auto* Item=FindNearbyPickup()) ServerPickupItem(Item);
+    if(auto* Resource=ACelestResourceNode::NearestAvailable(GetPawn()))
+    {if(const auto* State=GetPlayerState<ACelestPlayerState>())ServerHarvestResource(Resource,State->Progress.Inventory.Revision);}
+    else if (auto* Item=FindNearbyPickup()) ServerPickupItem(Item);
     else if(auto* Storage=FindNearbyStorage())ServerOpenStorage(Storage);
     else if(auto* Merchant=FindNearbyMerchant())ServerOpenMerchant(Merchant);
     else if(GetPawn())

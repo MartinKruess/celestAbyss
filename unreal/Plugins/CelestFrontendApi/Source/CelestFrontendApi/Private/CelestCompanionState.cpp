@@ -1,4 +1,5 @@
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
 #include "Internationalization/Regex.h"
 
 bool CelestCompanions::IsValidName(const FString& Name)
@@ -44,7 +45,7 @@ bool CelestCompanions::IsValid(const FCelestPlayState& State)
     for (const auto& Pet : State.Companions)
     {
         FGuid Guid;
-        if (!Pet.Name.IsEmpty() && !IsValidName(Pet.Name)) return false;
+        if ((!Pet.Name.IsEmpty() && !IsValidName(Pet.Name)) || !ValidCare(Pet)) return false;
         if (!FGuid::ParseExact(Pet.Id, EGuidFormats::Digits, Guid) || Pet.Id != Pet.Id.ToLower() ||
             Ids.Contains(Pet.Id) || !Definition(Pet.Variant) || Pet.Level<1 || Pet.Level>200 ||
             Pet.Experience<0 || Pet.Experience>9007199254740991LL || Pet.Skillpoints<0 || Pet.Skillpoints>=Pet.Level ||

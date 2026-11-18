@@ -1,6 +1,7 @@
 #include "CelestPickupPromptWidget.h"
 #include "CelestPlayerController.h"
 #include "CelestWorldPickup.h"
+#include "CelestResourceNode.h"
 #include "CelestPlayerState.h"
 #include "CelestUiStyle.h"
 #include "Blueprint/WidgetTree.h"
@@ -22,7 +23,8 @@ void UCelestPickupPromptWidget::NativeTick(const FGeometry& Geometry, float Delt
     auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer()); auto* PS = PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
     const auto* Nearby = PC ? PC->FindNearbyPickup() : nullptr;
     FString Prompt;
-    if(Nearby)
+    if(PC&&ACelestResourceNode::NearestAvailable(PC->GetPawn()))Prompt=TEXT("F · Sammeln");
+    else if(Nearby)
     {
         if(!Nearby->DefinitionId.IsEmpty())Prompt=FString::Printf(TEXT("F · %s × %d aufheben"),Nearby->DefinitionId.Contains(TEXT("heal"))?TEXT("Heiltrank"):TEXT("Manatrank"),Nearby->Amount);
         else Prompt=Nearby->bExperienceReward?TEXT("F · Y-Box · 350.000 Erfahrungspunkte"):TEXT("F · X-Box · 500 Skillpunkte");

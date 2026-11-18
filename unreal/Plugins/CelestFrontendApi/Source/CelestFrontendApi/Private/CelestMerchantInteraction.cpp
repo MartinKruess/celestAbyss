@@ -10,6 +10,21 @@ void ACelestPlayerController::ServerOpenMerchant_Implementation(ACelestMerchant*
 {if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->OpenMerchant(this,Merchant);}
 void ACelestPlayerController::ServerSellItem_Implementation(const FString& Id,int32 Amount,int32 Revision)
 {if(Id.Len()==32)if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->SellItem(this,Id,Amount,Revision);}
+void ACelestPlayerController::ServerBuyPetMeat_Implementation(int32 Amount,int32 Revision)
+{if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->BuyPetMeat(this,Amount,Revision);}
+
+void ACelestGameMode::BuyPetMeat(ACelestPlayerController* PC,int32 Amount,int32 Revision)
+{
+    if(!CanUseMerchant(PC)||Amount<1||Amount>500)return;
+    auto& Bag=PC->GetPlayerState<ACelestPlayerState>()->Progress.Inventory;
+    const int64 Cost=int64(Amount)*10;
+    if(Revision!=Bag.Revision||Bag.Gold<Cost)return;
+    auto Copy=Bag;
+    if(!Copy.AddItem(TEXT("test-pet-meat"),Amount))return;
+    Copy.Gold-=Cost;
+    Bag=MoveTemp(Copy);
+    CompleteInventoryMutation(PC);
+}
 ACelestMerchant* ACelestPlayerController::FindNearbyMerchant() const
 {return bEnteredGame?CelestInteraction::Nearest<ACelestMerchant>(GetPawn()):nullptr;}
 bool ACelestPlayerController::IsMerchantOpen() const{return MerchantWindow&&MerchantWindow->IsInViewport();}

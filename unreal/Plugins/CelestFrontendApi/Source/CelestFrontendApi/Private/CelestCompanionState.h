@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CelestPlayTypes.h"
+#include "CelestCompanionCare.h"
 
 class ACelestPlayerController;
 class UWorld;
@@ -58,7 +59,8 @@ namespace CelestCompanions
     inline FString DisplayName(const FCelestCompanionRecord& Pet)
     {
         const auto* Data=Definition(Pet.Variant);
-        return !Pet.Name.IsEmpty() ? Pet.Name : Data ? FString(Data->Type) : FString{};
+        return !Pet.Name.IsEmpty() ? Pet.Name : Pet.Variant==TEXT("world-blue-slime")&&Pet.Evolution ?
+            FString(SlimeFormName(Pet.Evolution)) : Data ? FString(Data->Type) : FString{};
     }
     inline bool IsCard(const FString& Key) { return Key.StartsWith(TEXT("pet-card-"), ESearchCase::CaseSensitive); }
     bool IsValid(const FCelestPlayState& State);

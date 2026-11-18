@@ -1,5 +1,24 @@
 export const items = [
     {
+        name: "Berries", description: "Fresh berries gathered from a bush.",
+        thumbnail: "", type: "Herbalismus", category: "materials",
+        rang: "0", weight: "1", stacksize: "500", sellable: "false",
+        tadable: "true", sell: "0", price: "0", rare: "1", slots: "0",
+    },
+    {
+        name: "Meat", description: "Meat suitable for feeding carnivorous companions.",
+        thumbnail: "", type: "Material", category: "materials",
+        rang: "0", weight: "1", stacksize: "500", sellable: "false",
+        tadable: "true", sell: "0", price: "10", rare: "1", slots: "0",
+    },
+    {
+        name: "Poison Mushroom",
+        description: "A poisonous mushroom gathered in the wild.",
+        thumbnail: "", type: "Herbalismus", category: "materials",
+        rang: "0", weight: "1", stacksize: "500", sellable: "false",
+        tadable: "true", sell: "0", price: "0", rare: "1", slots: "0",
+    },
+    {
         name: "Small Battleax",
         description: "A lightweight battleax suitable for swift strikes.",
         thumbnail: "",

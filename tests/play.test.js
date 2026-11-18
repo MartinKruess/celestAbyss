@@ -281,6 +281,47 @@ test('a named blue slime card survives storage, save and normal readmission', as
   assert.deepEqual(next.character.inventoryState.storageEntries,inventoryState.storageEntries);
 });
 
+test('pet care counters and a partially elapsed hunger hour survive save and readmission', async () => {
+  const f=fixture(),play=await admit(f);
+  const pet={id:'d'.repeat(32),variant:'world-gray-wolf',level:10,experience:0,skillpoints:0,
+    formationSlot:0,summoned:true,trust:14,
+    care:{version:1,kills:40,feedings:2,hungerMilliseconds:1800123,legacyTrust:0,diet:0,berries:0,iron:0,poison:0,evolution:0}};
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,inventoryState:emptyInventoryState(),companions:[pet]}})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,[pet]);
+  const stored=new CharDataModel({companions:[pet]}).toObject().companions[0];
+  assert.deepEqual(stored.care,pet.care);
+});
+
+test('pet care rejects forged totals, fractional counters and out-of-range timer data', () => {
+  const pet={id:'e'.repeat(32),variant:'world-gray-wolf',level:10,experience:0,skillpoints:0,formationSlot:0,trust:50,
+    care:{version:1,kills:200,feedings:0,hungerMilliseconds:3600000,legacyTrust:0,diet:0,berries:0,iron:0,poison:0,evolution:0}};
+  const validate=p=>normalizePlayState({...state,inventoryState:emptyInventoryState(),companions:[p]});
+  assert.equal(validate(pet).companions[0].trust,50);
+  for(const care of [{...pet.care,kills:201},{...pet.care,kills:1.5},{...pet.care,feedings:26},
+    {...pet.care,hungerMilliseconds:3600001},{...pet.care,hungerMilliseconds:-1},{...pet.care,version:2},
+    {...pet.care,extra:1},null])
+    assert.throws(()=>validate({...pet,care}),/INVALID_COMPANION_STATE/);
+  assert.throws(()=>validate({...pet,trust:51}),/INVALID_COMPANION_STATE/);
+  assert.equal(validate({...pet,trust:83,care:{...pet.care,legacyTrust:83}}).companions[0].trust,83);
+});
+
+test('slime diet choice persists and only completed matching feedings permit an evolved form', async () => {
+  for(const care of [
+    {version:1,kills:0,feedings:0,hungerMilliseconds:3600000,legacyTrust:0,diet:0,berries:4,iron:4,poison:4,evolution:0},
+    {version:1,kills:0,feedings:5,hungerMilliseconds:0,legacyTrust:0,diet:3,berries:0,iron:0,poison:0,evolution:0},
+    {version:1,kills:0,feedings:25,hungerMilliseconds:0,legacyTrust:0,diet:2,berries:0,iron:0,poison:0,evolution:2},
+  ]) {
+    const f=fixture(),play=await admit(f);
+    const pet={id:'f'.repeat(32),variant:'world-blue-slime',level:75,experience:0,skillpoints:0,
+      formationSlot:0,trust:care.feedings*2,care};
+    const withPet={...state,inventoryState:emptyInventoryState(),companions:[pet]};
+    await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:withPet})});
+    assert.deepEqual((await admit(f)).character.companions,[pet]);
+    assert.throws(()=>normalizePlayState({...withPet,companions:[{...pet,care:{...care,evolution:3}}]}),/INVALID_COMPANION_STATE/);
+  }
+});
+
 test('admission expands the old 20-slot bag without changing items or F bindings', async () => {
   const f=fixture(), instanceId='b'.repeat(32);
   f.doc.inventoryState={capacity:20,entries:[{instanceId,definitionId:'item-x',slot:19}],toolbar:Array(10).fill('')};

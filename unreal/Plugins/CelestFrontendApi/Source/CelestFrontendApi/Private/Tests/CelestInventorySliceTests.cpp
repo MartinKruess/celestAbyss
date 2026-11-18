@@ -9,6 +9,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "CelestTamingChance.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionCare.h"
+#include "CelestResourceNode.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionNavigation.h"
 #include "CelestCombatHit.h"
@@ -36,6 +38,7 @@
 #include "GameFramework/DefaultPawn.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Misc/CommandLine.h"
+#include "TimerManager.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestInventorySliceTest,"Celest.InventorySlice.Core",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestInventorySliceTest::RunTest(const FString&)
@@ -508,7 +511,8 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         Mode->RewardCreature(PC,Enemy);
     };
     RewardKill(true);
-    TestEqual(TEXT("A landed armor-absorbed hit grants trust independently of Zucht"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("A landed armor-absorbed hit records a trust kill independently of Zucht"),PetInSlot(0).TrustKills,1);
+    TestEqual(TEXT("One kill is less than one percent of trust"),PetInSlot(0).Trust,0);
     TestEqual(TEXT("Other active pets need to contribute to earn trust"),PetInSlot(1).Trust,0);
     TestEqual(TEXT("Without Zucht, the active pet receives no experience"),PetInSlot(0).Experience,int64(0));
     FCelestSkillSummary Breed;
@@ -529,7 +533,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     const auto Grown=CelestCompanions::StatsAtLevel(*WolfDefinition,2);
     TestTrue(TEXT("Wolf health and attack use the monster multipliers"),
         FMath::IsNearlyEqual(Grown.Health,67.6275) && FMath::IsNearlyEqual(Grown.PhysicalAttack,13.71063476263042));
-    TestEqual(TEXT("Kills without contribution did not grant more trust"),PetInSlot(0).Trust,1);
+    TestEqual(TEXT("Kills without contribution did not grant more trust kills"),PetInSlot(0).TrustKills,1);
     TestEqual(TEXT("The next milestone follows the experience table"),PetInSlot(0).ExperienceToNext,int64(12));
     TestEqual(TEXT("Trust at 9 percent has no attribute bonus"),CelestCompanions::TrustAttributeBonus(9),0);
     TestEqual(TEXT("Trust at 10 percent grants one point per attribute"),CelestCompanions::TrustAttributeBonus(10),1);
@@ -705,6 +709,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     // Remove random hit/miss variation from this presentation/once-only regression.
     SlimeVictim->bUseMonsterArmor=false;
     PS->Progress.Companions[0].Trust=100;
+    PS->Progress.Companions[0].LegacyTrust=100;
     World->TimeSeconds+=.7;SlimePet->Step();
     TestTrue(TEXT("Slime resolves contact once even if it misses"),SlimePet->bSlimeContactResolved);
     const double SlimeVictimHealth=SlimeVictim->Health;SlimePet->Step();
@@ -712,6 +717,148 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     SlimePet->Destroy();CaughtSlime.bSummoned=false;
     TestTrue(TEXT("Slime card moves from formation to inventory"),CelestCompanions::Move(PS->Progress,CaughtSlime.Id,INDEX_NONE,1));
     TestTrue(TEXT("Slime record/card identity is valid after moving"),CelestCompanions::IsValid(PS->Progress));
+    // Independent source caps, pauseable time, legacy preservation and no stacked hunger.
+    FCelestCompanionRecord Care;Care.Level=9;
+    CelestCompanions::AdvanceHunger(Care,3600000);
+    TestEqual(TEXT("Juvenile timer does not run below level ten"),Care.HungerMilliseconds,0);
+    Care.Level=10;
+    for(int32 I=0;I<250;++I)CelestCompanions::AwardTrustKill(Care);
+    TestEqual(TEXT("Two hundred participating kills cap their source at fifty percent"),Care.Trust,50);
+    TestEqual(TEXT("Kill counter saturates at two hundred"),Care.TrustKills,200);
+    for(int32 I=0;I<25;++I)
+    {
+        CelestCompanions::AdvanceHunger(Care,3599999);
+        TestFalse(TEXT("Feeding cannot advance trust before a complete hour"),CelestCompanions::Feed(Care));
+        CelestCompanions::AdvanceHunger(Care,1);
+        TestTrue(TEXT("One completed summoned hour allows one feeding"),CelestCompanions::Feed(Care));
+        TestFalse(TEXT("Repeated feeding never stacks trust without another hour"),CelestCompanions::Feed(Care));
+    }
+    TestEqual(TEXT("Twenty five feedings supply the remaining fifty percent"),Care.Trust,100);
+    CelestCompanions::AdvanceHunger(Care,7200000);
+    TestEqual(TEXT("Missed feeding accumulates no hunger debt"),Care.HungerMilliseconds,3600000);
+    TestFalse(TEXT("After twenty five feedings all hunger hints stop"),CelestCompanions::WantsHungerHint(Care));
+    TestTrue(TEXT("Feeding remains optional after its trust cap"),CelestCompanions::Feed(Care));
+    TestEqual(TEXT("Optional feeding never exceeds the source cap"),Care.TrustFeedings,25);
+    FCelestCompanionRecord Legacy;Legacy.Trust=83;CelestCompanions::InitializeCare(Legacy);
+    CelestCompanions::AwardTrustKill(Legacy);
+    TestEqual(TEXT("Legacy trust above fifty is preserved"),Legacy.Trust,83);
+    TestTrue(TEXT("Migrated care remains valid"),CelestCompanions::ValidCare(Legacy));
+    for(const TCHAR* Name:{TEXT("CareVersion"),TEXT("TrustKills"),TEXT("TrustFeedings"),TEXT("HungerMilliseconds"),TEXT("LegacyTrust"),
+        TEXT("LockedDiet"),TEXT("BerryFeedings"),TEXT("IronFeedings"),TEXT("PoisonFeedings")})
+    {
+        const auto* Property=FindFProperty<FProperty>(FCelestCompanionRecord::StaticStruct(),Name);
+        TestTrue(TEXT("Care execution and persistence fields never replicate"),Property&&Property->HasAnyPropertyFlags(CPF_RepSkip));
+    }
+    const TSet<FName> ClientPetFields={TEXT("Id"),TEXT("Variant"),TEXT("Name"),TEXT("Level"),TEXT("FormationSlot"),
+        TEXT("Experience"),TEXT("Skillpoints"),TEXT("Trust"),TEXT("ExperienceToNext"),TEXT("Evolution")};
+    const TSet<FName> DedicatedPetFields={TEXT("bSummoned"),TEXT("CareVersion"),TEXT("TrustKills"),TEXT("TrustFeedings"),
+        TEXT("HungerMilliseconds"),TEXT("LegacyTrust"),TEXT("LockedDiet"),TEXT("BerryFeedings"),TEXT("IronFeedings"),TEXT("PoisonFeedings")};
+    for(TFieldIterator<FProperty> It(FCelestCompanionRecord::StaticStruct());It;++It)
+    {
+        TestTrue(TEXT("Every companion field has an explicit replication consumer or exclusion"),
+            ClientPetFields.Contains(It->GetFName())||DedicatedPetFields.Contains(It->GetFName()));
+        TestEqual(TEXT("Companion replication matches the field contract"),It->HasAnyPropertyFlags(CPF_RepSkip),DedicatedPetFields.Contains(It->GetFName()));
+    }
+    PS->Progress.Companions.Reset();PS->Progress.Inventory.Entries.Reset();PS->Progress.Inventory.StorageEntries.Reset();
+    PS->Progress.Inventory.Toolbar.Init(FString{},10);
+    FCelestItemDefinition Meat;Meat.Key=TEXT("test-pet-meat");Meat.Name=TEXT("Fleisch");Meat.StackLimit=500;
+    for(int32 Diet=1;Diet<=3;++Diet)
+    {
+        FCelestCompanionRecord Developing;Developing.Variant=TEXT("world-blue-slime");Developing.Level=75;
+        auto Offer=[&](const TCHAR* Food)
+        {CelestCompanions::AdvanceHunger(Developing,3600000);return CelestCompanions::FeedFood(Developing,Food);};
+        for(int32 I=0;I<4;++I){Offer(TEXT("berries"));Offer(TEXT("iron-ore"));Offer(TEXT("poison-mushroom"));}
+        TestEqual(TEXT("Mixed foods below five never grant feeding trust"),Developing.Trust,0);
+        TestEqual(TEXT("Mixed foods below five do not lock a direction"),Developing.LockedDiet,0);
+        const TCHAR* Chosen=Diet==1?TEXT("berries"):Diet==2?TEXT("iron-ore"):TEXT("poison-mushroom");
+        TestTrue(TEXT("Fifth matching food locks its direction"),Offer(Chosen));
+        TestEqual(TEXT("The first five matching feedings grant ten percent"),Developing.Trust,10);
+        TestEqual(TEXT("The direction matches the first food to five"),Developing.LockedDiet,Diet);
+        TestTrue(TEXT("Other hidden food counters are discarded"),Developing.BerryFeedings==0&&Developing.IronFeedings==0&&Developing.PoisonFeedings==0);
+        CelestCompanions::AdvanceHunger(Developing,3600000);
+        TestFalse(TEXT("Locked slime rejects other food"),CelestCompanions::FeedFood(Developing,Diet==1?TEXT("iron-ore"):TEXT("berries")));
+        TestTrue(TEXT("Rejected food never resets hunger"),CelestCompanions::IsHungry(Developing));
+        for(int32 I=5;I<25;++I)TestTrue(TEXT("Selected food progresses to evolution"),Offer(Chosen));
+        TestEqual(TEXT("Twenty five matching feedings evolve into the selected form"),Developing.Evolution,Diet);
+        TestEqual(TEXT("Evolution retains the pet level even when delayed"),Developing.Level,75);
+        TestEqual(TEXT("The entire feeding source gives fifty percent trust"),Developing.Trust,50);
+        TestTrue(TEXT("All three development paths satisfy the save contract"),CelestCompanions::ValidCare(Developing));
+        Offer(Chosen);TestEqual(TEXT("Further feeding never causes another evolution"),Developing.Evolution,Diet);
+    }
+    PS->Progress.Inventory.Definitions.Add(Meat);
+    TestTrue(TEXT("Feeding wolf is created"),CelestCompanions::Catch(PS->Progress,TEXT("world-gray-wolf")));
+    auto& FeedingWolf=PS->Progress.Companions[0];FeedingWolf.Level=10;FeedingWolf.bSummoned=true;
+    auto* CareActor=World->SpawnActor<ACelestCompanionActor>(FVector(5580,-1000,300),FRotator::ZeroRotator,SlimeParams);
+    CareActor->Configure(FeedingWolf,Tamer,0);
+    World->TimeSeconds+=1800;CareActor->UpdateCareClock();
+    const int32 HalfHour=FeedingWolf.HungerMilliseconds;
+    TestTrue(TEXT("Summoned online time advances the persisted timer"),HalfHour>=1799999&&HalfHour<=1800001);
+    CareActor->Destroy();
+    World->TimeSeconds+=7200;
+    CareActor=World->SpawnActor<ACelestCompanionActor>(FVector(5580,-1000,300),FRotator::ZeroRotator,SlimeParams);
+    CareActor->Configure(FeedingWolf,Tamer,0);CareActor->UpdateCareClock();
+    TestEqual(TEXT("Time without a summoned actor does not advance hunger"),FeedingWolf.HungerMilliseconds,HalfHour);
+    World->TimeSeconds+=1801;CareActor->UpdateCareClock();
+    TestTrue(TEXT("Timer resumes and reaches hunger"),CelestCompanions::IsHungry(FeedingWolf));
+    CareActor->UpdateHungerHint(true);
+    TestTrue(TEXT("An idle hungry pet starts its subtle gesture"),CareActor->HungerHintStartedAt>=0);
+    TestEqual(TEXT("Gesture begins on the ground"),CareActor->HungerHopOffset(CareActor->HungerHintStartedAt),0.);
+    TestTrue(TEXT("First hop is visible"),CareActor->HungerHopOffset(CareActor->HungerHintStartedAt+.275)>17.9);
+    TestTrue(TEXT("Second hop is visible"),CareActor->HungerHopOffset(CareActor->HungerHintStartedAt+.975)>17.9);
+    TestTrue(TEXT("Feeding stack can be prepared"),PS->Progress.Inventory.AddItem(Meat.Key,2));
+    const FString FoodId=PS->Progress.Inventory.Entries.Last().InstanceId;
+    const int32 FeedRevision=PS->Progress.Inventory.Revision;
+    Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision-1);
+    TestEqual(TEXT("Stale feeding cannot consume food"),PS->Progress.Inventory.Entries.Last().Amount,2);
+    Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision);
+    TestEqual(TEXT("Valid feeding consumes exactly one food"),PS->Progress.Inventory.Entries.Last().Amount,1);
+    TestEqual(TEXT("Valid feeding supplies two percent trust"),FeedingWolf.Trust,2);
+    TestEqual(TEXT("Feeding resets the timer"),FeedingWolf.HungerMilliseconds,0);
+    TestEqual(TEXT("Feeding ends the current hunger gesture"),CareActor->HungerHintStartedAt,-1.);
+    Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision);
+    TestEqual(TEXT("Duplicate feeding cannot consume another item"),PS->Progress.Inventory.Entries.Last().Amount,1);
+    CareActor->Destroy();
+    Merchant->SetActorLocation(Tamer->GetActorLocation()+FVector(100,0,0));
+    Mode->OpenMerchant(PC,Merchant);
+    PS->Progress.Inventory.Gold=20;
+    const int32 PurchaseRevision=PS->Progress.Inventory.Revision;
+    Mode->BuyPetMeat(PC,1,PurchaseRevision);
+    TestEqual(TEXT("Merchant sells meat at ten gold per unit"),PS->Progress.Inventory.Gold,int64(10));
+    Mode->BuyPetMeat(PC,1,PurchaseRevision);
+    TestEqual(TEXT("Replayed purchase cannot deduct gold twice"),PS->Progress.Inventory.Gold,int64(10));
+    Mode->BuyPetMeat(PC,2,PS->Progress.Inventory.Revision);
+    TestEqual(TEXT("Unaffordable purchase changes nothing"),PS->Progress.Inventory.Gold,int64(10));
+    for(int32 Kind=0;Kind<4;++Kind)
+    {
+        auto* Node=World->SpawnActor<ACelestResourceNode>(Tamer->GetActorLocation()+FVector(0,100,0),FRotator::ZeroRotator);
+        Node->Configure(Kind);
+        FCelestItemDefinition Resource;Resource.Key=Node->ItemKey();Resource.StackLimit=500;
+        PS->Progress.Inventory.Definitions.Add(Resource);
+        const int32 HarvestRevision=PS->Progress.Inventory.Revision;
+        Mode->HarvestResource(PC,Node,HarvestRevision);
+        TestFalse(TEXT("A successful harvest depletes the shared node"),Node->IsAvailable());
+        const int32 AfterHarvest=PS->Progress.Inventory.Revision;
+        Mode->HarvestResource(PC,Node,AfterHarvest);
+        TestEqual(TEXT("Another collector cannot duplicate an exhausted resource"),PS->Progress.Inventory.Revision,AfterHarvest);
+        if(Kind==3)TestFalse(TEXT("Harvested berry bush remains visible without its berries"),Node->IsHidden());
+        TestTrue(TEXT("Resource respawn is scheduled after sixty seconds"),World->GetTimerManager().GetTimerRemaining(Node->RespawnTimer)>59.);
+        Node->RespawnResource();
+        TestTrue(TEXT("Respawn restores the shared resource"),Node->IsAvailable());
+        Node->SetActorLocation(Tamer->GetActorLocation()+FVector(0,1000,0));
+        Mode->HarvestResource(PC,Node,AfterHarvest);
+        TestTrue(TEXT("Out-of-range harvesting never depletes the node"),Node->IsAvailable());
+        Node->SetActorLocation(Tamer->GetActorLocation()+FVector(0,100,0));
+        const auto BeforeFullBag=PS->Progress.Inventory;
+        while(PS->Progress.Inventory.Entries.Num()<FCelestInventoryState::Capacity)
+            if(!PS->Progress.Inventory.AddItem(TEXT("item-x"),1))break;
+        // Remove the existing resource stack so a full inventory cannot accept another unit.
+        for(auto& Entry:PS->Progress.Inventory.Entries)
+            if(Entry.DefinitionId==Resource.Key)Entry.Amount=Resource.StackLimit;
+        Mode->HarvestResource(PC,Node,PS->Progress.Inventory.Revision);
+        TestTrue(TEXT("Full inventory does not consume a gathering opportunity"),Node->IsAvailable());
+        PS->Progress.Inventory=BeforeFullBag;
+        Node->Destroy();
+    }
     World->DestroyWorld(false);return true;
 }
 #endif

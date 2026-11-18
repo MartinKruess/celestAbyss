@@ -5,6 +5,7 @@
 #include "CelestStorageAccess.h"
 #include "CelestSkillQuestCube.h"
 #include "CelestMerchant.h"
+#include "CelestResourceNode.h"
 #include "CelestDamageTestZone.h"
 #include "CelestDamagePreviewArea.h"
 #include "Engine/World.h"
@@ -23,6 +24,9 @@ void ACelestGameMode::SpawnDevMapFixtures()
     Station(ACelestStorageAccess::StaticClass(),CelestDevMap::storagePosition);
     Station(ACelestSkillQuestCube::StaticClass(),CelestDevMap::skillNpcPosition);
     Station(ACelestMerchant::StaticClass(),CelestDevMap::merchantPosition);
+    for(int32 Kind=0;Kind<4;++Kind)
+        if(const auto P=Ground(FVector(1300,-900+Kind*300,0),0);P.IsSet())
+            if(auto* Node=GetWorld()->SpawnActor<ACelestResourceNode>(P.GetValue(),FRotator::ZeroRotator))Node->Configure(Kind);
     if(const auto P=Ground(CelestDevMap::dpsPosition,50);P.IsSet())
         if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
         {Target->SetTargetNumber(2);Target->ConfigureDpsTarget();}
