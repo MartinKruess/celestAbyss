@@ -1,11 +1,14 @@
 # Slime-Vergleichsmap
 
 Arbeitsstand vom 18.11.2026. Die Giftoptik ist gestalterisch abgenommen und
-als eigene Laufzeitfassung übernommen; Eisen und Beeren bleiben Farbreferenzen.
+als eigene Laufzeitfassung übernommen. Metall besitzt jetzt einen ersten
+Ruhe-/Kampfform-Entwurf; Beeren bleibt eine Farbreferenz. Details zum
+Metallentwurf stehen in [slime-metal-lookdev.md](slime-metal-lookdev.md).
 
 `/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev` enthält vier Slimes im
 Idle-Zustand unter gemeinsamem Licht: unverändertes Original, Giftentwurf,
-Eisen-Farbreferenz und hellere Beeren-Farbreferenz. Die zweite Reihe zeigt fünf
+Metall-Ruheform und hellere Beeren-Farbreferenz. Der separate Metallbuilder
+ergänzt die Kopfplatten-Kampfform zwischen Metall und Beeren. Die zweite Reihe zeigt fünf
 Gift-Zwischenstände bei 5, 10, 15, 20 und 25 passenden Fütterungen. Alle nutzen
 das vorhandene Körpermesh. Das bestehende Idle-Wobbeln bleibt im Material.
 Es läuft keine Angriffs-, Hüpf- oder Todessequenz.
@@ -18,9 +21,10 @@ Eine etwaige Formänderung beginnt erst mit der Entwicklung nach 25 passenden
 Fütterungen. Ob die erhöhte Silhouette aus der Bildreferenz zur Idle- oder nur
 zur Angriffsform gehört, bleibt offen. Eine Zusammenzieh-/Verformungsanimation
 für die Entwicklung ist jetzt als lokale Mesh-Bewegung angebunden.
-Danach folgen Eisen, Beeren und die Konsistenz des Grundslimes. Für Eisen ist
-„dunkler Stahl mit leichtem Glanz“ vorgemerkt; die genauere Beschreibung folgt
-vom Nutzer vor der Gestaltung.
+Der erste Metallentwurf verwendet dunklen Stahl, eine matte runde Ruheform
+und eine stärker glänzende Kopfplatten-Kampfform, beide mit zwei Augen.
+Die Formwechselanbindung folgt nach der optischen Abstimmung.
+Danach folgen Beeren und die Konsistenz des Grundslimes.
 
 ## Räumlicher Gelee-Entwurf
 

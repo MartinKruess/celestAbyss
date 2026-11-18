@@ -1,0 +1,16 @@
+{
+  "freshRenderingEditor": true,
+  "actorCount": 36,
+  "metalEyesPerForm": 2,
+  "headPlates": 4,
+  "poisonFinalInclusions": [
+    8,
+    30
+  ],
+  "poisonCheckpoints": 5,
+  "materialStats": "<Struct 'MaterialStatistics' (0x000001D1317B1900) {num_vertex_shader_instructions: 181, num_pixel_shader_instructions: 201, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "substrate": 1,
+  "gbufferFormat": 0,
+  "virtualShadows": 1,
+  "runtimeBound": false
+}

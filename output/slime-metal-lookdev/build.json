@@ -1,0 +1,47 @@
+{
+  "map": "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev",
+  "forms": [
+    {
+      "form": "Ruhe",
+      "position": [
+        -85,
+        150,
+        0
+      ],
+      "eyes": 2,
+      "roughness": 0.46,
+      "plates": 0
+    },
+    {
+      "form": "Kampf",
+      "position": [
+        -255,
+        150,
+        0
+      ],
+      "eyes": 2,
+      "roughness": 0.3,
+      "plates": 4
+    }
+  ],
+  "headMesh": {
+    "plates": 4,
+    "vertices": 392,
+    "triangles": 768
+  },
+  "substrate": 1,
+  "materialStats": "<Struct 'MaterialStatistics' (0x000001DBC2B0E900) {num_vertex_shader_instructions: 181, num_pixel_shader_instructions: 201, num_samplers: 1, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "runtimeBound": false,
+  "designApproved": false,
+  "motion": "slow bounded world-space WPO shared by body, eyes and head scutes; grounded base",
+  "assets": [
+    "/Game/Creatures/Slimes/Lookdev/Metal/M_MetalSlime_Review.M_MetalSlime_Review",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Eye_Kampf.MI_Metal_Eye_Kampf",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Eye_Ruhe.MI_Metal_Eye_Ruhe",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Iris_Kampf.MI_Metal_Iris_Kampf",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Iris_Ruhe.MI_Metal_Iris_Ruhe",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Kampf.MI_Metal_Kampf",
+    "/Game/Creatures/Slimes/Lookdev/Metal/MI_Metal_Ruhe.MI_Metal_Ruhe",
+    "/Game/Creatures/Slimes/Lookdev/Metal/SM_Metal_HeadScutes.SM_Metal_HeadScutes"
+  ]
+}

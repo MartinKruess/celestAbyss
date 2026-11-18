@@ -1,0 +1,38 @@
+[
+  {
+    "asset": "L_SlimeLookdev.umap",
+    "sha256": "854913aa2a75b9dd584b82d99073e31279e4f0e5fd9363b3ddf16df4a1898ff2"
+  },
+  {
+    "asset": "Metal\\M_MetalSlime_Review.uasset",
+    "sha256": "55dc55f68e43c6b9ff087f21938250566da98645783bb8300206de0a906f690f"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Eye_Kampf.uasset",
+    "sha256": "3e1b42d4a686272b31ac656c550105524d34824388de6aec9da34ac1afadac47"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Eye_Ruhe.uasset",
+    "sha256": "f0f9f05515db782ae455a47478e053a1efe907de00c2f4e6ab15ab051af58e0f"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Iris_Kampf.uasset",
+    "sha256": "fe345fd7c2338adbe537eb51fe7a83bb3ad4be422e12034276a90dd7d7ed1f60"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Iris_Ruhe.uasset",
+    "sha256": "5f1cb22be9cea791ea90d4939fa89066f8cecb8643046befc90165435b1e9315"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Kampf.uasset",
+    "sha256": "6f6bd8a4c3d69081caef44561d1b5c33398a892972cac45465f211c03ee20e0e"
+  },
+  {
+    "asset": "Metal\\MI_Metal_Ruhe.uasset",
+    "sha256": "532813418ac0eb477e17e743b1e50bca60cc8e3dda247b2f3c4d794700db87ef"
+  },
+  {
+    "asset": "Metal\\SM_Metal_HeadScutes.uasset",
+    "sha256": "7cce0198553342f3b55c6400bdd5725e2a3670cc79e30bc151045f1c1aa0867b"
+  }
+]
