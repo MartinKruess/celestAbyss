@@ -38,6 +38,7 @@
   ],
   "monsterLevel": 50,
   "monsterTemplate": "world-gray-wolf",
+  "slimeReplacement": { "index": 2, "level": 65, "template": "world-blue-slime" },
   "aggressiveIndex": 0,
   "aggroRadiusCentimeters": 650,
   "leashRadiusCentimeters": 3000,

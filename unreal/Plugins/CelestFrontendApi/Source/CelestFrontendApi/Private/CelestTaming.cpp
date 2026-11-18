@@ -22,7 +22,7 @@ namespace
 
     bool CanTame(const ACelestDevMonster* Wolf)
     {
-        return IsValid(Wolf) && Wolf->IsAlive() && Wolf->IsGrayWolfTamingFixture()
+        return IsValid(Wolf) && Wolf->IsAlive() && Wolf->IsTamable()
             && Wolf->Behavior != ECelestDevMonsterState::Returning;
     }
 }
@@ -97,7 +97,7 @@ void ACelestCharacter::CompleteTamingCast()
     }
 
     const int32 RankIndex = Skill->LearnedLevel - 1;
-    const bool bResolved = Mode->ResolveGrayWolfTaming(Player, Wolf, State->EffectiveSkillMana(100. + 25. * RankIndex, Tamen),
+    const bool bResolved = Mode->ResolveCreatureTaming(Player, Wolf, State->EffectiveSkillMana(100. + 25. * RankIndex, Tamen),
         State->EffectiveSkillCooldown(60. - 10. * RankIndex, Tamen), CastAction.TamingChance);
     if (!bResolved)
     {
@@ -107,7 +107,7 @@ void ACelestCharacter::CompleteTamingCast()
     FinishSkillAction();
 }
 
-bool ACelestGameMode::ResolveGrayWolfTaming(ACelestPlayerController* Player, ACelestDevMonster* Wolf,
+bool ACelestGameMode::ResolveCreatureTaming(ACelestPlayerController* Player, ACelestDevMonster* Wolf,
     double Mana, double Cooldown, double Chance)
 {
     auto* State = InteractionPlayer(Player);

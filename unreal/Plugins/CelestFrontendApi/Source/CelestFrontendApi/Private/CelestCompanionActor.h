@@ -47,6 +47,18 @@ private:
     UFUNCTION() void RefreshOwnerHud();
     virtual void OnRep_Owner() override;
     UPROPERTY() TObjectPtr<class UTextRenderComponent> Label;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> SlimeBody;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> SlimeMaterial;
+    // Remote clients need only the body style and synchronized attack phase.
+    UPROPERTY(ReplicatedUsing=RefreshSize) bool bSlimePresentation=false;
+    UPROPERTY(Replicated) double SlimeAttackStartedAt=-1;
+    UPROPERTY(Replicated) double SlimeAttackDuration=0;
+    TWeakObjectPtr<class ACelestCreature> SlimeAttackTarget;
+    bool bSlimeContactResolved=true;
+    FVector LastVisualPosition=FVector::ZeroVector;
+    double HopStartedAt=-1,LastMovedAt=-1;
+    void UpdateSlimeVisual();
+    void CancelSlimeAttack();
     UPROPERTY(ReplicatedUsing=RefreshName) FString DisplayName;
     UFUNCTION() void RefreshName();
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;

@@ -7,6 +7,7 @@
   "version": 1,
   "status": "draft",
   "spawnable": false,
+  "rewards": { "experienceOnKill": { "reference": "overworldWithoutBoosters" } },
   "description_de": "Unverdoppelte 60-Prozent-Referenz aus Level-1-Charakteren mit einer Rang-1-Klassenwaffe, ohne Rüstung und Skillboni. Obere Orientierung für gewöhnliche Level-1-World-Monster, keine garantierte leichte Begegnung für jede Klasse. Die zuvor getestete Verdopplung ist verworfen. Physischer und magischer Angriff sind alternative Referenzen für entsprechende Kreaturen; daraus folgt keine automatische Verwendung beider Angriffsarten.",
   "description_eng": "Undoubled 60th-percentile reference from level-one characters with one rank-one class weapon, without armor or skill bonuses. Upper guideline for ordinary level-one world monsters, not a guaranteed easy encounter for every class. The previously tested doubling is discarded. Physical and magical attack are alternative references for corresponding creatures, not automatic dual attack types.",
   "statMultipliers": {

@@ -1,5 +1,6 @@
 // These definitions are numerical templates, not spawned creature instances.
 // Resolve plain records (e.g. lean MongoDB results); no implicit attribute conversion.
+import {experienceRules} from './experienceProgression.js';
 export function resolveCreatureTemplate(base, layers = [], level = 1) {
   if (base.kind !== 'base' || base.statResolution !== 'independentValuesNoAutomaticAttributeConversion') throw TypeError('Unsupported creature base');
   const referenceLevel = base.levelGrowth.referenceLevel;
@@ -9,7 +10,7 @@ export function resolveCreatureTemplate(base, layers = [], level = 1) {
   const growth = {...base.levelGrowth.statFactors};
   const regenerationRules = {...base.regenerationRules};
   const resourceRules = {mana: {...base.resourceRules?.mana}, stamina: {...base.resourceRules?.stamina}};
-  const experienceBase = base.rewards.experienceOnKill.base;
+  let experienceBase = base.rewards.experienceOnKill.base;
   let experienceMultiplier = 1, experienceGrowth = base.rewards.experienceOnKill.levelFactor;
   const multipliers = Object.fromEntries(Object.keys(base.baseStats).map(key => [key, 1]));
   const chain = [base, ...layers];
@@ -19,6 +20,12 @@ export function resolveCreatureTemplate(base, layers = [], level = 1) {
     for (const resource of ['mana', 'stamina']) Object.assign(resourceRules[resource], layer.resourceRules?.[resource] ?? {});
     if (index && layer.parentKey !== chain[index - 1].key) throw Error('Broken creature inheritance chain');
     const experience = layer.rewards?.experienceOnKill;
+    if (experience?.reference !== undefined) {
+      if (experience.reference !== experienceRules.reference || experienceRules.rewardReference.status !== 'defined')
+        throw Error('Unknown creature XP reference');
+      experienceBase = experienceRules.rewardReference.baseXp;
+      experienceGrowth = experienceRules.rewardReference.levelFactor;
+    }
     if (index && Object.hasOwn(experience ?? {}, 'base')) throw Error('Variants use relative XP modifiers, not copied reward bases');
     if (experience?.multiplier !== undefined) {
       if (!Number.isFinite(experience.multiplier) || experience.multiplier < 0) throw RangeError('Invalid XP multiplier');
@@ -73,4 +80,15 @@ export function resolveCreatureTemplate(base, layers = [], level = 1) {
     spawnable: lastWith('spawnable')?.spawnable ?? false,
     statUnits: units, regenerationRules, resourceRules,
     statResolution: base.statResolution};
+}
+
+// Authoring helper: keep approved level-one values relative to their ancestry.
+export function variantWithLevelOneStats(base, layers, variant) {
+  const reference = resolveCreatureTemplate(base, layers, 1);
+  return {...variant, statMultipliers: {...variant.statMultipliers,
+    ...Object.fromEntries(Object.entries(variant.levelOneStats).map(([key,value]) => {
+      if (!Number.isFinite(value) || value < 0 || !Number.isFinite(reference.rawStats[key]) || reference.rawStats[key] <= 0)
+        throw RangeError('Invalid authored level-one stat');
+      return [key,value/reference.rawStats[key]];
+    }))}};
 }

@@ -1,0 +1,29 @@
+{
+  "key": "world-blue-slime",
+  "name_de": "Blauer Slime",
+  "kind": "variant",
+  "parentKey": "world-growth-draft",
+  "version": 1,
+  "status": "approvedInitialPlaytest",
+  "spawnable": true,
+  "capabilities": { "tamable": true },
+  "taming": { "maximumBaseChance": 0.7, "bindingStoneKey": "binding-stone-common" },
+  "companionType_de": "Slime",
+  "companionRarity_de": "Gewöhnlich",
+  "companionDescription_de": "Ein kleiner blauer Slime, der dich mit federnden Körperstößen unterstützt.",
+  "rewards": { "experienceOnKill": { "multiplier": 0.5 } },
+  "levelOneStats": {
+    "maxHealth": 48,
+    "physicalAttack": 8,
+    "attackSpeed": 0.65,
+    "physicalDefense": 3.7,
+    "magicalDefense": 2.1
+  },
+  "notes": [
+    "User-approved Level-1 values; relative modifiers are calculated against the shared reference before resolving.",
+    "Uses the existing world growth curve. Replaces only test arena slot 3, at Level 65.",
+    "Level-one kill reward is 1 XP: half of the existing 2-XP overworld reference, with its original level growth.",
+    "Tamable with the common binding stone using the existing health/rank-dependent taming rules; maximum base chance matches the initial gray wolf (70 percent).",
+    "Caught slimes start at Level 1 with half of their wild Level-1 stats; face and card portrait are a later visual pass."
+  ]
+}

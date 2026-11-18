@@ -22,7 +22,7 @@ Benötigte XP = Zeit × Referenz-XP pro Stunde. Erst das gesamte Produkt wird au
 Referenzmonster: \`round(2 * 40^((L - 1) / 44))\` XP. Das sind 2 XP auf L1 und 80 XP auf L45.
 Effektive Kills/h: \`min(600, 30 * 20^((L - 1) / 44))\`.
 Der Einstieg enthält Orientierung, Wege und Pausen; die Killrate ist eine neue Planungsannahme, kein Messergebnis der Kampfsimulation. Ab L45 bleibt sie bei 600/h.
-Diese Referenz wurde gewählt, um die Zeitkurve in XP-Einheiten zu übersetzen. Monsterarten, Gruppenverteilung, Levelunterschiede und Dungeon-Ertrag sind damit noch nicht kalibriert. Die vorhandenen Kreaturvorlagen behalten ihre bisherigen Platzhalterbelohnungen; eine Auszahlung im Kampf ist nicht implementiert.
+Diese Referenz wurde gewählt, um die Zeitkurve in XP-Einheiten zu übersetzen. Monsterarten, Gruppenverteilung, Levelunterschiede und Dungeon-Ertrag sind damit noch nicht kalibriert. Seit dem 18. November 2026 bezieht die World-Kreatur-Referenz ihre Kill-EP aus genau dieser Regel. Die Testarena zahlt für den Grauwolf Level 50 122 EP und für den blauen Slime Level 65 214 EP aus. Der Slime hat Faktor 0,5, damit er auf Level 1 1 EP statt der normalen 2 EP gibt. Gerundet wird nach dem Artenfaktor. Die Levelanforderungen und die Zeitplanung bleiben unverändert; die Referenzzeiten setzen Gegner mit Faktor 1 voraus.
 
 | Aktuelles Level | XP zum nächsten Level | Gesamt-XP zum Erreichen | Stunden zum nächsten Level | Gesamtstunden zum Erreichen | Referenzmonster-XP | Effektive Kills/h |
 |---|---:|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ Pets verwenden dieselben Anforderungen und Gesamt-XP wie Spieler. Die Referenzze
 
 Collections: \`playerExperienceLevels\`, \`petExperienceLevels\`, \`experienceProgressionRules\`.
 Import mit \`node scripts/seedExperienceLevels.js --apply\`, nur Entwicklungsdatenbank. Vorherige Inhalte dieser Collections werden lokal gesichert. Upsert und Readback erfolgen gemeinsam in einer Transaktion; Stände vorhandener Spieler/Pets sowie Skills, Skillpunkte und Monsterbelohnungen werden nicht geändert.
-Die Collections enthalten Balancing-Definitionen; bestehende Charakter-/Kreaturcontroller besitzen noch keine Levelaufstiegs- oder Kill-XP-Auszahlung, die hiermit automatisch aktiviert würde.
+Die Collections enthalten Balancing-Definitionen. Die aktuelle Auszahlung und Levelaufstiege führt der Dedicated aus; der Datenimport allein erzeugt keine Kill-Ereignisse.
 
 Quellen: \`data/balancing/experience-rules.json\`, \`services/experienceProgression.js\`. Bei geänderter Referenzbelohnung oder Killrate Anforderungen neu generieren, damit die Zeiten erhalten bleiben. Bei späteren Änderungen mit existierenden Spielern braucht es eine gesonderte Regel für bereits gespeicherten Fortschritt.
 `;

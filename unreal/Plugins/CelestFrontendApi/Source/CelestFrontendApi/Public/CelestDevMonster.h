@@ -12,12 +12,15 @@ class CELESTFRONTENDAPI_API ACelestDevMonster : public ACelestCreature
     GENERATED_BODY()
 public:
     ACelestDevMonster();
-    void Configure(bool Aggressive,int32 Number);
+    virtual void Configure(bool Aggressive,int32 Number);
+    virtual double BasePhysicalAttack() const;
+    virtual double BaseAttackSpeed() const;
     bool IsGrayWolfTamingFixture() const { return bGrayWolfTamingFixture; }
+    bool IsTamable() const { return *TamingVariant()!=0; }
     uint32 GetTamingLife() const { return TamingLife; }
     void EnableGrayWolfTamingFixture() { bGrayWolfTamingFixture = true; RefreshCreature(); }
     void CompleteTaming();
-    const TCHAR* TamingVariant() const;
+    virtual const TCHAR* TamingVariant() const;
     virtual void BeginPlay() override;
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
     virtual void RespawnCreature() override;
@@ -33,6 +36,10 @@ public:
     UPROPERTY(ReplicatedUsing=RefreshCreature) ECelestDevMonsterState Behavior=ECelestDevMonsterState::Idle;
     FVector EngagementOrigin=FVector::ZeroVector;
     TWeakObjectPtr<class ACelestPlayerController> Enemy;
+protected:
+    virtual void PerformAttack(class ACelestPlayerState* Player,class ACelestCompanionActor* Pet);
+    virtual bool UpdatePendingAttack() { return false; }
+    virtual void RefreshCreature() override;
 private:
     UPROPERTY(ReplicatedUsing=RefreshCreature) bool bGrayWolfTamingFixture=false;
     uint32 TamingLife=0;
@@ -46,5 +53,4 @@ private:
     bool CanTargetCompanion(const class ACelestCompanionActor* Pet) const;
     bool CanSeeCompanion(const class ACelestCompanionActor* Pet) const;
     void EngageCompanion(class ACelestCompanionActor* Pet);
-    virtual void RefreshCreature() override;
 };

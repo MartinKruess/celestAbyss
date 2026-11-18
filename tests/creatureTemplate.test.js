@@ -4,6 +4,7 @@ import base from '../data/creatures/base-creature.json' with {type:'json'};
 import worldReference from '../data/creatures/world-reference-level1.json' with {type:'json'};
 import {CreatureTemplateModel} from '../models/creatureTemplateSchema.js';
 import {resolveCreatureTemplate} from '../services/creatureTemplate.js';
+import {referenceExperienceRate} from '../services/experienceProgression.js';
 
 const variant = (key, parentKey = base.key, changes = {}) => ({key, parentKey, ...changes});
 
@@ -29,6 +30,9 @@ test('World level-one upper reference inherits unit base without the discarded d
   assert.equal(row.rawStats.maxHealth, 183.2);
   assert.equal(row.stats.maxHealth, 183);
   assert.equal(row.stats.maxMana, 151);
+  for (const level of [1,15,45,50,65,100])
+    assert.equal(resolveCreatureTemplate(base,[worldReference],level).rewards.experienceOnKill,referenceExperienceRate(level).monsterXp);
+  assert.throws(()=>resolveCreatureTemplate(base,[variant('bad-ref',base.key,{rewards:{experienceOnKill:{reference:'unknown'}}})]),/Unknown creature XP reference/);
   assert.equal(row.stats.physicalAttack, 31.6);
   assert.equal(row.stats.magicalAttack, 38.6);
   assert.equal(row.stats.physicalDefense, 6);

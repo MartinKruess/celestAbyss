@@ -34,7 +34,7 @@ public:
     void AssignToolbarItem(ACelestPlayerController* Controller, const FString& Id, int32 Bar, int32 Index);
     void CompactInventory(ACelestPlayerController* Controller);
     void RewardCreature(ACelestPlayerController*,class ACelestCreature*);
-    bool ResolveGrayWolfTaming(ACelestPlayerController*, class ACelestDevMonster*, double Mana, double Cooldown, double Chance);
+    bool ResolveCreatureTaming(ACelestPlayerController*, class ACelestDevMonster*, double Mana, double Cooldown, double Chance);
     void MoveCompanion(ACelestPlayerController*, const FString& Id,int32 FormationSlot,int32 BagSlot,int32 Revision);
     bool CanUseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall);
     bool UseCompanion(ACelestPlayerController*, const FString& Id,bool bRecall,double Mana,double Cooldown);

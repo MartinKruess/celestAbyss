@@ -2,6 +2,9 @@
 #include "Misc/AutomationTest.h"
 #include "CelestDpsMeter.h"
 #include "CelestDevMonster.h"
+#include "CelestDevSlime.h"
+#include "Components/StaticMeshComponent.h"
+#include "CelestSlimeMotion.inl"
 #include "CelestCharacter.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
@@ -59,6 +62,44 @@ bool FCelestDevMapTest::RunTest(const FString&)
     TestTrue(TEXT("Test monster can be killed"),Dead->bDead);Dead->RespawnCreature();
     TestFalse(TEXT("Respawn restores living state"),Dead->bDead);TestEqual(TEXT("Respawn restores full wolf health"),Dead->Health,2778.);TestEqual(TEXT("Respawn clears combat target"),Dead->Behavior,ECelestDevMonsterState::Idle);
     TestEqual(TEXT("Respawn returns to the configured spawn point"),Dead->GetActorLocation(),FVector(4300,-800,52));
+    auto* Slime=W->SpawnActor<ACelestDevSlime>(FVector(5000,-800,52),FRotator::ZeroRotator);Slime->Configure(false,5);
+    TestEqual(TEXT("Only the replacement uses level 65"),Slime->Level,65);
+    TestEqual(TEXT("User's 48 HP grows through the shared curve"),Slime->MaxHealth,2702.);
+    TestTrue(TEXT("Approved attack uses the same 64 growth steps"),FMath::IsNearlyEqual(Slime->BasePhysicalAttack(),8.*FMath::Pow(1.04,64.),1e-6));
+    TestTrue(TEXT("Physical defense uses approved 3.7 base"),FMath::IsNearlyEqual(Slime->PhysicalDefense,3.7*FMath::Pow(1.04,64.),1e-6));
+    TestTrue(TEXT("Magical defense uses approved 2.1 base"),FMath::IsNearlyEqual(Slime->MagicalDefense,2.1*FMath::Pow(1.04,64.),1e-6));
+    TestEqual(TEXT("Attack speed does not grow with level"),Slime->BaseAttackSpeed(),.65);
+    TestEqual(TEXT("Wolf kill reward uses the existing level-50 reference"),Neutral->ExperienceReward,int64(122));
+    TestEqual(TEXT("Slime uses half of the level-65 reference"),Slime->ExperienceReward,int64(214));
+    TestTrue(TEXT("The blue slime is tamable"),Slime->IsTamable());
+    TestEqual(TEXT("The blue slime resolves its own pet species"),FString(Slime->TamingVariant()),FString(TEXT("world-blue-slime")));
+    TestFalse(TEXT("Slime does not award a gray wolf on taming"),Slime->IsGrayWolfTamingFixture());
+    TestTrue(TEXT("Approved slime mesh is installed"),Slime->SlimeBody->GetStaticMesh()!=nullptr);
+    TestNotNull(TEXT("Approved jelly material is installed"),Slime->SlimeBody->GetMaterial(0));
+    Slime->Accuracy=350; // Guaranteed hit without stochastic regression failures.
+    C->SetActorLocation({5000,-700,96});Slime->Engage(PC);
+    W->TimeSeconds+=1.;const double BeforeContact=S->Health.Current;Slime->StepAi();
+    TestTrue(TEXT("Attack starts its replicated visual phase"),Slime->AttackStartedAt>=0);
+    TestEqual(TEXT("Windup never deals damage immediately"),S->Health.Current,BeforeContact);
+    const double Start=Slime->AttackStartedAt;
+    W->TimeSeconds=Start+.7;Slime->StepAi();
+    TestTrue(TEXT("Dedicated contact applies the slime attack"),S->Health.Current<BeforeContact);
+    const double AfterContact=S->Health.Current;Slime->StepAi();
+    TestEqual(TEXT("Repeated update cannot apply a second contact"),S->Health.Current,AfterContact);
+    W->TimeSeconds=Start+1.6;Slime->StepAi();
+    // Interrupt the following windup by moving the target outside melee range.
+    C->SetActorLocation({5000,100,96});W->TimeSeconds+=.7;Slime->StepAi();
+    TestEqual(TEXT("Target leaving melee cancels queued damage"),S->Health.Current,AfterContact);
+    FVector Offset,Scale;double Dent=0;
+    CelestSlimeMotion::Evaluate(1.,Offset,Scale,Dent);
+    TestTrue(TEXT("Approved rebound returns exactly home"),Offset.Equals(FVector(0,0,.25),1e-6));
+    TestTrue(TEXT("Rebound restores the original shape"),Scale.Equals(FVector(1),1e-6));
+    CelestSlimeMotion::Evaluate(.8/1.8,Offset,Scale,Dent);
+    TestTrue(TEXT("Front dent peaks at contact"),Dent>.99);
+    Slime->TakeDamage(1e6,Lethal,nullptr,nullptr);TestTrue(TEXT("Slime can die"),Slime->bDead);
+    TestTrue(TEXT("Death collapse has a synchronized start"),Slime->DeathStartedAt>=0);
+    Slime->RespawnCreature();TestEqual(TEXT("Slime respawns with its own full health"),Slime->Health,2702.);
+    TestEqual(TEXT("Respawn clears death presentation"),Slime->DeathStartedAt,-1.);
     W->DestroyWorld(false);return true;
 }
 #endif

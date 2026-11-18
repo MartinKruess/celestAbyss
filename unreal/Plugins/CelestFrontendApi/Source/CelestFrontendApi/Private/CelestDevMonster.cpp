@@ -21,8 +21,7 @@ void ACelestDevMonster::Configure(bool Aggressive,int32 Number)
     if(!HasAuthority())return;
     bAggressive=Aggressive;TargetNumber=Number;bUseMonsterArmor=true;
     PhysicalDefense=CelestDevMap::physicalDefense;MagicalDefense=CelestDevMap::magicalDefense;
-    constexpr int64 TestWolfExperience=3;
-    InitializeCreature(CelestDevMap::Level,CelestDevMap::maxHealth,0,TestWolfExperience);
+    InitializeCreature(CelestDevMap::Level,CelestDevMap::maxHealth,0,CelestDevMap::wolfExperience);
     SpawnPoint=GetActorLocation();HomeTransform=GetActorTransform();WanderPoint=SpawnPoint;EngagementOrigin=SpawnPoint;bConfigured=true;
     NextWander=GetWorld()->GetTimeSeconds()+1;LastProgress=GetWorld()->GetTimeSeconds();RefreshCreature();
 }
@@ -112,7 +111,9 @@ bool ACelestDevMonster::MoveToward(FVector Goal,double Speed)
 }
 void ACelestDevMonster::StepAi()
 {
-    if(!HasAuthority()||!bConfigured||bDead||IsBeingKnockedBack())return;
+    if(!HasAuthority()||!bConfigured||bDead)return;
+    if(UpdatePendingAttack())return;
+    if(IsBeingKnockedBack())return;
     const double Now=GetWorld()->GetTimeSeconds(),Speed=300*CelestDevMap::movementSpeed*GetMovementMultiplier();
     if(Behavior==ECelestDevMonsterState::Returning)
     {
@@ -160,8 +161,8 @@ void ACelestDevMonster::StepAi()
             PreviousDistance=Distance;
             if (Now>=NextAttack && GetAttackSpeedMultiplier()>0.)
             {
-                Pet->ReceiveMonsterHit(*this,{CelestDevMap::physicalAttack,0.});
-                NextAttack=Now+1./FMath::Max(.05,CelestDevMap::attackSpeed*GetAttackSpeedMultiplier());
+                PerformAttack(nullptr,Pet);
+                NextAttack=Now+1./FMath::Max(.05,BaseAttackSpeed()*GetAttackSpeedMultiplier());
             }
         }
         else
@@ -184,8 +185,15 @@ void ACelestDevMonster::StepAi()
     {
         LastProgress=Now;PreviousDistance=Distance;
         if(Now>=NextAttack&&VisiblePlayer(PC))
-        {AttackPlayer(S,{CelestDevMap::physicalAttack,0});NextAttack=Now+1./FMath::Max(.05,CelestDevMap::attackSpeed*GetAttackSpeedMultiplier());}
+        {PerformAttack(S,nullptr);NextAttack=Now+1./FMath::Max(.05,BaseAttackSpeed()*GetAttackSpeedMultiplier());}
     }
+}
+double ACelestDevMonster::BasePhysicalAttack() const { return CelestDevMap::physicalAttack; }
+double ACelestDevMonster::BaseAttackSpeed() const { return CelestDevMap::attackSpeed; }
+void ACelestDevMonster::PerformAttack(ACelestPlayerState* Player,ACelestCompanionActor* Pet)
+{
+    if(Pet)Pet->ReceiveMonsterHit(*this,{BasePhysicalAttack(),0.});
+    else if(Player)AttackPlayer(Player,{BasePhysicalAttack(),0.});
 }
 void ACelestDevMonster::RespawnCreature()
 {
@@ -205,7 +213,7 @@ const TCHAR* ACelestDevMonster::TamingVariant() const
 }
 void ACelestDevMonster::CompleteTaming()
 {
-    if (!HasAuthority() || !IsAlive() || !IsGrayWolfTamingFixture()) return;
+    if (!HasAuthority() || !IsAlive() || !IsTamable()) return;
     Health = 0;
     bDead = true;
     CancelKnockback();

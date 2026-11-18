@@ -14,6 +14,16 @@ namespace CelestDevMap
     constexpr double attackSpeed=0.7;
     constexpr double movementSpeed=0.95;
     constexpr int32 Level=50;
+    constexpr int64 wolfExperience=122;
+    constexpr int64 slimeExperience=214;
+    constexpr int32 SlimeIndex=2;
+    constexpr int32 SlimeLevel=65;
+    constexpr double slime_maxHealth=2702;
+    constexpr double slime_physicalAttack=98.45180937056996;
+    constexpr double slime_physicalDefense=45.53396183388862;
+    constexpr double slime_magicalDefense=25.843599959774618;
+    constexpr double slime_attackSpeed=0.65;
+    constexpr double slime_movementSpeed=0.95;
     constexpr const TCHAR* monsterTemplate=TEXT("world-gray-wolf");
     const FVector storagePosition=FVector(1150,1400,50);
     const FVector skillNpcPosition=FVector(650,1400,50);

@@ -1,0 +1,13 @@
+{
+  "contentPath": "/Game/Creatures/Slimes/Prototype",
+  "files": {
+    "L_SlimeReview.umap": "0a3896ecf9e6ea0e85656de26abb050ca79822ff4e2f6e5eb5bb389bd81f69e2",
+    "LS_SlimeAttackReview.uasset": "290791353a0749a0d05d6111eddcb30e1caad168c4377cde02f0188746aa3500",
+    "LS_SlimeReview.uasset": "b92f96f7f1d8779e86e58295775d77b49917a055b15e7b649f56fdc5d1cc782c",
+    "M_Slime_Jelly.uasset": "f31cccd4cd8d9ddc74c51cd00fe70df2c268501bf4f87c64cafaf4d5de1a842b",
+    "M_SlimeReview_Floor.uasset": "ce026c1446a32a323fa153810b181ce8c9016cdf1d194f9cd37db437bc4045a5",
+    "M_SlimeReview_Stripe.uasset": "00b8066efeb2d81f195d25100c70761673f97bd6a09f9e1f85da3e423f93fa11",
+    "MI_Slime_Blue.uasset": "1a6446057ddac24341e9a2b78cb4659325fce6b6cf3fc5f34eee0336682eff8b",
+    "SM_Slime_Body.uasset": "a0b37f46e25d974721f3fc1384cf19e307562039fbd2e1e8c29b56cdc8d4b1d1"
+  }
+}

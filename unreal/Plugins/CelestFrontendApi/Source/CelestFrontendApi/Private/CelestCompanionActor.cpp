@@ -18,6 +18,7 @@
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
+#include "CelestSlimeMotion.inl"
 
 namespace
 {
@@ -38,6 +39,16 @@ ACelestCompanionActor::ACelestCompanionActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (Shape.Succeeded()) Mesh->SetStaticMesh(Shape.Object);
     Mesh->SetRelativeScale3D(FVector(.65,.4,.4));
+    SlimeBody=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("SlimeBody"));
+    SlimeBody->SetupAttachment(Mesh);
+    SlimeBody->SetRelativeLocation(FVector(0,0,-40));
+    SlimeBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    SlimeBody->SetCanEverAffectNavigation(false);
+    SlimeBody->SetVisibility(false);
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> SlimeMesh(TEXT("/Game/Creatures/Slimes/Prototype/SM_Slime_Body.SM_Slime_Body"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SlimeJelly(TEXT("/Game/Creatures/Slimes/Prototype/MI_Slime_Blue.MI_Slime_Blue"));
+    if(SlimeMesh.Succeeded())SlimeBody->SetStaticMesh(SlimeMesh.Object);
+    if(SlimeJelly.Succeeded())SlimeBody->SetMaterial(0,SlimeJelly.Object);
     Label=CreateDefaultSubobject<UTextRenderComponent>(TEXT("CompanionName"));
     Label->SetupAttachment(Mesh);
     Label->SetAbsolute(false,false,true);
@@ -53,6 +64,7 @@ void ACelestCompanionActor::Configure(const FCelestCompanionRecord& Record, ACel
     PetId=Record.Id;
     HudFormationSlot=Record.FormationSlot;
     Variant=Record.Variant;
+    bSlimePresentation=Variant==TEXT("world-blue-slime");
     Side=Index==0 ? 1 : -1;
     UpdateLevel(Record.Level);
     LastCloseToOwner=GetWorld()->GetTimeSeconds();
@@ -75,7 +87,7 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
         const FString Name=Record ? CelestCompanions::DisplayName(*Record) : FString(Data->Type);
-        DisplayName=FString::Printf(TEXT("%s · Stufe %d"),*Name,Level);
+        DisplayName=FString::Printf(TEXT("%s Â· Stufe %d"),*Name,Level);
         RefreshCombatHealth(Record ? Record->Trust : 0);
     }
     RefreshName();
@@ -84,7 +96,9 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
 
 void ACelestCompanionActor::RefreshSize()
 {
-    SetActorScale3D(FVector(.65,.4,.4)*CelestCompanions::SizeAtLevel(Level));
+    SetActorScale3D((bSlimePresentation?FVector(.5):FVector(.65,.4,.4))*CelestCompanions::SizeAtLevel(Level));
+    if(auto* Mesh=Cast<UStaticMeshComponent>(GetRootComponent()))Mesh->SetVisibility(!bSlimePresentation,false);
+    SlimeBody->SetVisibility(bSlimePresentation,false);
 }
 
 void ACelestCompanionActor::RefreshName()
@@ -95,6 +109,7 @@ void ACelestCompanionActor::RefreshName()
 void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual();
     if (auto* Viewer=GetWorld()->GetFirstPlayerController())
     {
         FVector Camera;
@@ -118,6 +133,9 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestCompanionActor,DisplayName);
     DOREPLIFETIME(ACelestCompanionActor,Level);
+    DOREPLIFETIME(ACelestCompanionActor,bSlimePresentation);
+    DOREPLIFETIME(ACelestCompanionActor,SlimeAttackStartedAt);
+    DOREPLIFETIME(ACelestCompanionActor,SlimeAttackDuration);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HudFormationSlot,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HealthFraction,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,SupportRanks,COND_OwnerOnly);
@@ -275,6 +293,34 @@ void ACelestCompanionActor::Step()
     if (!Pet) { Destroy(); return; }
     const double Now=GetWorld()->GetTimeSeconds();
     RefreshSupport(Pet->Trust);
+    const auto Stats=CelestCompanions::StatsAtLevel(*Data,Level,Pet->Trust,SupportBonus());
+    const auto ApplyAttack=[&](ACelestCreature* Victim)
+    {
+        const CelestCombat::FDamageParts Damage{Stats.PhysicalAttack,Data->MagicalAttack>0 ? Stats.MagicalAttack : 0.};
+        auto Hit=CelestCombat::HitEvent(Damage,Level);
+        Hit.bHasAttackerRatings=true;
+        Hit.AttackerRatings.Accuracy=Stats.Accuracy;
+        Hit.AttackerRatings.Crit=Data->Crit;
+        Hit.AttackerRatings.CriticalDamageBonus=Data->CritDamage;
+        Hit.AttackerRatings.Penetration=Stats.Penetration;
+        Victim->TakeDamage(Damage.Total(),Hit,Controller,this);
+    };
+    if(bSlimePresentation&&SlimeAttackStartedAt>=0)
+    {
+        const double Age=Now-SlimeAttackStartedAt;
+        auto* Victim=SlimeAttackTarget.Get();
+        if(Age>=SlimeAttackDuration)CancelSlimeAttack();
+        else if(!bSlimeContactResolved&&(!IsValid(Victim)||!Victim->IsAlive()||
+            !CelestCombatRange::VisibleWithin(this,Victim,CompanionAttackRange)||
+            FVector::DistSquared(Victim->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.)))
+            CancelSlimeAttack();
+        else
+        {
+            if(!bSlimeContactResolved&&Age>=SlimeAttackDuration*(.74/1.8))
+            {bSlimeContactResolved=true;ApplyAttack(Victim);}
+            return;
+        }
+    }
     auto* Target=RecentAssistTarget();
     if (!Target) Target=Pawn->CompanionAttackTarget();
     const FVector Follow=Pawn->GetActorLocation()-Pawn->GetActorForwardVector()*110.+Pawn->GetActorRightVector()*90.*Side;
@@ -290,19 +336,45 @@ void ACelestCompanionActor::Step()
         NextPathSearch=0.;
         if (Now<NextAttack || Data->AttackSpeed<=0.) return;
         SetActorRotation((Target->GetActorLocation()-GetActorLocation()).GetSafeNormal2D().Rotation());
-        const auto Stats=CelestCompanions::StatsAtLevel(*Data,Level,Pet->Trust,SupportBonus());
-        const CelestCombat::FDamageParts Damage{Stats.PhysicalAttack,Data->MagicalAttack>0 ? Stats.MagicalAttack : 0.};
-        auto Hit=CelestCombat::HitEvent(Damage,Level);
-        Hit.bHasAttackerRatings=true;
-        Hit.AttackerRatings.Accuracy=Stats.Accuracy;
-        Hit.AttackerRatings.Crit=Data->Crit;
-        Hit.AttackerRatings.CriticalDamageBonus=Data->CritDamage;
-        Hit.AttackerRatings.Penetration=Stats.Penetration;
         NextAttack=Now+1./Stats.AttackSpeed;
-        Target->TakeDamage(Damage.Total(),Hit,Controller,this);
+        if(bSlimePresentation)
+        {
+            SlimeAttackTarget=Target;bSlimeContactResolved=false;
+            SlimeAttackStartedAt=Now;SlimeAttackDuration=1./Stats.AttackSpeed;ForceNetUpdate();
+        }
+        else ApplyAttack(Target);
         return;
     }
     MoveAlongGround(*Pawn,Target,Follow,300.*Data->MovementSpeed);
+}
+
+void ACelestCompanionActor::CancelSlimeAttack()
+{
+    SlimeAttackTarget.Reset();bSlimeContactResolved=true;SlimeAttackStartedAt=-1;ForceNetUpdate();
+}
+
+void ACelestCompanionActor::UpdateSlimeVisual()
+{
+    if(!SlimeMaterial)SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
+    const double Now=CelestDebuffs::Now(this);
+    if(!LastVisualPosition.IsNearlyZero()&&FVector::DistSquared2D(LastVisualPosition,GetActorLocation())>1.)LastMovedAt=Now;
+    if(HopStartedAt<0&&Now-LastMovedAt<.2)HopStartedAt=Now;
+    if(HopStartedAt>=0&&Now-HopStartedAt>=.8)
+    {
+        if(Now-LastMovedAt<.2)HopStartedAt+=FMath::FloorToDouble((Now-HopStartedAt)/.8)*.8;
+        else HopStartedAt=-1;
+    }
+    FVector Offset(0,0,.25),Scale(1);double Dent=0;
+    if(SlimeAttackStartedAt>=0&&SlimeAttackDuration>0&&Now>=SlimeAttackStartedAt&&Now-SlimeAttackStartedAt<SlimeAttackDuration)
+        CelestSlimeMotion::Evaluate((Now-SlimeAttackStartedAt)/SlimeAttackDuration,Offset,Scale,Dent);
+    else if(HopStartedAt>=0)
+    {
+        const double Q=FMath::Clamp((Now-HopStartedAt)/.8,0.,1.);Offset.Z+=24.*FMath::Sin(PI*Q);
+        const double Z=1.+.1*FMath::Sin(PI*Q);Scale=FVector(1./FMath::Sqrt(Z),1./FMath::Sqrt(Z),Z);
+    }
+    SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
+    if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent);
+    LastVisualPosition=GetActorLocation();
 }
 
 void ACelestCompanionActor::MoveAlongGround(ACelestCharacter& Pawn,ACelestCreature* Target,const FVector& Follow,double Speed)

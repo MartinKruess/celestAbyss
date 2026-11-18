@@ -33,7 +33,7 @@ void ACelestGameMode::RewardCreature(ACelestPlayerController* PC,ACelestCreature
     const auto* Wolf = Cast<ACelestDevMonster>(Creature);
     const auto* Companion = Wolf ? CelestCompanions::Definition(Wolf->TamingVariant()) : nullptr;
     const auto* Stone = Companion ? Bag.Definition(Companion->Stone) : nullptr;
-    if (Wolf && Wolf->IsGrayWolfTamingFixture() && Stone && CelestLoot::MayReceiveWorldDrop(*Stone)
+    if (Wolf && Wolf->IsTamable() && Stone && CelestLoot::MayReceiveWorldDrop(*Stone)
         && FMath::RandBool())
     {
         if (auto* Drop = GetWorld()->SpawnActor<ACelestWorldPickup>(

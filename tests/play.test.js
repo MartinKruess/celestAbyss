@@ -271,6 +271,16 @@ test('summoned formation companion survives release and readmission', async () =
   assert.deepEqual(next.character.companions,[pet]);
 });
 
+test('a named blue slime card survives storage, save and normal readmission', async () => {
+  const f=fixture(),play=await admit(f),id='c'.repeat(32),variant='world-blue-slime';
+  const pet={id,variant,name:'Wackelpeter',level:1,experience:0,skillpoints:0,formationSlot:-1,summoned:false,trust:0};
+  const inventoryState={...emptyInventoryState(),storageEntries:[{instanceId:id,definitionId:'pet-card-'+variant,slot:0,amount:1}]};
+  await f.service.save({serverID:'local',characterID,body:saveBody(play,{release:true,state:{...state,inventoryState,companions:[pet]}})});
+  const next=await admit(f);
+  assert.deepEqual(next.character.companions,[pet]);
+  assert.deepEqual(next.character.inventoryState.storageEntries,inventoryState.storageEntries);
+});
+
 test('admission expands the old 20-slot bag without changing items or F bindings', async () => {
   const f=fixture(), instanceId='b'.repeat(32);
   f.doc.inventoryState={capacity:20,entries:[{instanceId,definitionId:'item-x',slot:19}],toolbar:Array(10).fill('')};

@@ -1,0 +1,14 @@
+{
+  "vertices": 2498,
+  "triangles": 4992,
+  "watertight": true,
+  "volumeCm3": 477704.063620852,
+  "heightCm": 76,
+  "units": "cm",
+  "up": "Z",
+  "pivot": "ground",
+  "wildHasFace": false,
+  "nominalOpacity": 0.8,
+  "edgeOpacity": 0.97,
+  "status": "visual prototype; no gameplay binding"
+}

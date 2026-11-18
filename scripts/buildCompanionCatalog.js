@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {resolveCreatureTemplate} from '../services/creatureTemplate.js';
+import {resolveCreatureTemplate,variantWithLevelOneStats} from '../services/creatureTemplate.js';
 import {runtimeItems} from '../services/runtimeItems.js';
 import {resolveSkillAtLevel} from '../services/skillLevel.js';
 
@@ -7,6 +7,7 @@ const read = file => JSON.parse(fs.readFileSync(new URL('../data/creatures/' + f
 const attributeModel = JSON.parse(fs.readFileSync(new URL('../data/balancing/attribute-model.json', import.meta.url), 'utf8'));
 const base = read('base-creature.json');
 const records = [read('world-reference-level1.json'), ...read('world-variant-templates.json').templates];
+records.push(variantWithLevelOneStats(base,[records[0],records.find(row=>row.key==='world-growth-draft')],read('blue-slime.json')));
 const index = new Map(records.map(row => [row.key, row]));
 const statKeys = ['maxHealth','maxMana','physicalAttack','magicalAttack','physicalDefense','magicalDefense',
   'accuracy','dodge','critChanceRating','criticalDamageBonus','block','penetration','attackSpeed','movementSpeed'];

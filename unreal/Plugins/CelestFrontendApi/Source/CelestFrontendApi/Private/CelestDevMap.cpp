@@ -1,6 +1,7 @@
 #include "CelestGameMode.h"
 #include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
+#include "CelestDevSlime.h"
 #include "CelestStorageAccess.h"
 #include "CelestSkillQuestCube.h"
 #include "CelestMerchant.h"
@@ -31,10 +32,10 @@ void ACelestGameMode::SpawnDevMapFixtures()
             if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
             {Target->SetTargetNumber(30+I);Target->ConfigureDpsTarget();}
         if(const auto P=Ground(CelestDevMap::monsterPositions[I],52);P.IsSet())
-            if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(P.GetValue(),FRotator::ZeroRotator))
+            if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(I==CelestDevMap::SlimeIndex?ACelestDevSlime::StaticClass():ACelestDevMonster::StaticClass(),P.GetValue(),FRotator::ZeroRotator))
             {
                 Monster->Configure(I==0,3+I);
-                Monster->EnableGrayWolfTamingFixture();
+                if(I!=CelestDevMap::SlimeIndex)Monster->EnableGrayWolfTamingFixture();
                 Monster->ItemRewardDefinition=I==0?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion");
                 Monster->ItemRewardAmount=5;
             }

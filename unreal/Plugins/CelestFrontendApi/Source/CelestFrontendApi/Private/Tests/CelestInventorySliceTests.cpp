@@ -5,6 +5,8 @@
 #include "CelestCreature.h"
 #include "CelestCharacter.h"
 #include "CelestDevMonster.h"
+#include "CelestDevSlime.h"
+#include "Components/StaticMeshComponent.h"
 #include "CelestTamingChance.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionActor.h"
@@ -342,7 +344,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     Tamer->ServerCastToolbarSkill_Implementation(2, 0, Wolf);
     TestFalse(TEXT("A cast without a matching stone cannot start"), Tamer->IsCastingSkill());
     TestNull(TEXT("A cast without a matching stone does not generate aggro"), Wolf->HighestThreatTarget());
-    TestFalse(TEXT("Taming requires the matching stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    TestFalse(TEXT("Taming requires the matching stone"), Mode->ResolveCreatureTaming(PC, Wolf, 100., 60., 1.));
     FCelestItemDefinition Stone;
     Stone.Key = TEXT("binding-stone-common");
     Stone.Name = TEXT("Gewöhnlicher Bindungsstein");
@@ -370,24 +372,24 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     DeadWolf->Health = 0.;
     DeadWolf->bDead = true;
     TestFalse(TEXT("A dead wolf aborts even if the configured chance would succeed"),
-        Mode->ResolveGrayWolfTaming(PC, DeadWolf, 100., 60., 1.));
+        Mode->ResolveCreatureTaming(PC, DeadWolf, 100., 60., 1.));
     TestEqual(TEXT("A dead wolf does not consume the stone"), PS->Progress.Inventory.Entries.Last().Amount, 3);
     TestEqual(TEXT("A dead wolf does not consume mana"), PS->Mana.Current, 200.);
     TestEqual(TEXT("A dead wolf does not mutate the inventory"), PS->Progress.Inventory.Revision, BeforeTaming);
     const double HealthBeforeAttempt = Wolf->Health;
-    TestTrue(TEXT("Dedicated resolves a failed taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 0.));
+    TestTrue(TEXT("Dedicated resolves a failed taming attempt"), Mode->ResolveCreatureTaming(PC, Wolf, 100., 60., 0.));
     TestTrue(TEXT("A failed attempt leaves the wolf alive and visible"), Wolf->IsAlive() && !Wolf->bCorpseHidden);
     TestEqual(TEXT("A failed attempt does not damage the wolf"), Wolf->Health, HealthBeforeAttempt);
     TestEqual(TEXT("A failed roll consumes one stone"), PS->Progress.Inventory.Entries.Last().Amount, 2);
     TestTrue(TEXT("A failed attempt grants no companion"), PS->Progress.Companions.IsEmpty());
-    TestTrue(TEXT("Dedicated resolves a successful taming attempt"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    TestTrue(TEXT("Dedicated resolves a successful taming attempt"), Mode->ResolveCreatureTaming(PC, Wolf, 100., 60., 1.));
     if (!TestEqual(TEXT("The catch grants one companion"),PS->Progress.Companions.Num(),1)) return false;
     TestEqual(TEXT("The caught wolf begins at level one"), PS->Snapshot().Companions[0].Level, 1);
     TestEqual(TEXT("The caught wolf fills the first formation slot"), PS->Progress.Companions[0].FormationSlot, 0);
     TestTrue(TEXT("Captured wolf is removed from combat without using the death loot path"), Wolf->bDead && Wolf->bCorpseHidden);
     TestEqual(TEXT("A single stone is consumed"), PS->Progress.Inventory.Entries.Last().Amount, 1);
     TestEqual(TEXT("Each resolved attempt advances revision once"), PS->Progress.Inventory.Revision, BeforeTaming + 2);
-    TestFalse(TEXT("Repeating a successful attempt cannot consume another stone"), Mode->ResolveGrayWolfTaming(PC, Wolf, 100., 60., 1.));
+    TestFalse(TEXT("Repeating a successful attempt cannot consume another stone"), Mode->ResolveCreatureTaming(PC, Wolf, 100., 60., 1.));
     const FString NamedId=PS->Progress.Companions[0].Id;
     TestFalse(TEXT("Spaces follow the character name restriction"),CelestCompanions::IsValidName(TEXT("Karl Marx")));
     TestFalse(TEXT("Pet names stop at twenty characters"),CelestCompanions::IsValidName(FString::ChrN(21,TEXT('a'))));
@@ -670,6 +672,46 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     };
     TestTrue(TEXT("The pathfinder can walk up a 38-degree ramp"),FindRampRoute(RampFoot,RampTop));
     TestTrue(TEXT("The pathfinder can walk down a 38-degree ramp"),FindRampRoute(RampTop,RampFoot));
+    Mode->RemoveCompanions(PC);
+    PS->Progress.Companions.Reset();PS->Progress.Inventory.Entries.Reset();PS->Progress.Inventory.StorageEntries.Reset();
+    PS->Progress.Inventory.Toolbar.Init(FString{},10);
+    PS->bDead=false;PS->Health=CelestStats::ClampVital(500,500);PS->Mana=CelestStats::ClampVital(200,200);
+    Tamer->SetActorLocation(FVector(5500,-1000,300));
+    FCelestItemDefinition SlimeCard;SlimeCard.Key=TEXT("pet-card-world-blue-slime");SlimeCard.StackLimit=1;
+    PS->Progress.Inventory.Definitions.Add(SlimeCard);
+    TestTrue(TEXT("A common stone can be prepared for a slime"),PS->Progress.Inventory.AddItem(TEXT("binding-stone-common"),2));
+    auto* WildSlime=World->SpawnActor<ACelestDevSlime>(FVector(5650,-1000,300),FRotator::ZeroRotator);WildSlime->Configure(false,5);
+    TestTrue(TEXT("Slime taming reuses the normal resolver"),Mode->ResolveCreatureTaming(PC,WildSlime,100.,60.,1.));
+    if(!TestEqual(TEXT("Slime capture grants exactly one companion"),PS->Progress.Companions.Num(),1))return false;
+    auto& CaughtSlime=PS->Progress.Companions[0];
+    TestEqual(TEXT("Level-65 slime is caught as level one"),CaughtSlime.Level,1);
+    TestEqual(TEXT("Captured identity is a slime, not a wolf"),CaughtSlime.Variant,FString(TEXT("world-blue-slime")));
+    TestTrue(TEXT("Successful capture removes the wild slime without kill loot"),WildSlime->bCorpseHidden);
+    const auto* SlimeData=CelestCompanions::Definition(CaughtSlime.Variant);
+    if(!TestNotNull(TEXT("The slime has a pet stat definition"),SlimeData))return false;
+    TestEqual(TEXT("Pet begins with half of 48 health"),SlimeData->Health,24.);
+    TestTrue(TEXT("Pet begins with half of 8 attack"),FMath::IsNearlyEqual(SlimeData->PhysicalAttack,4.,1e-8));
+    TestEqual(TEXT("Pet retains its 0.65 attack speed"),SlimeData->AttackSpeed,.65);
+    FActorSpawnParameters SlimeParams;SlimeParams.Owner=PC;
+    auto* SlimePet=World->SpawnActor<ACelestCompanionActor>(FVector(5580,-1000,300),FRotator::ZeroRotator,SlimeParams);
+    CaughtSlime.bSummoned=true;SlimePet->Configure(CaughtSlime,Tamer,0);
+    TestTrue(TEXT("Summoned slime selects the blue body presentation"),SlimePet->bSlimePresentation&&SlimePet->SlimeBody->IsVisible());
+    TestFalse(TEXT("Summoned slime hides the wolf cube"),Cast<UStaticMeshComponent>(SlimePet->GetRootComponent())->IsVisible());
+    TestEqual(TEXT("Summoned slime uses its actual pet health"),SlimePet->MaxHealth,24.);
+    auto* SlimeVictim=World->SpawnActor<ACelestCreature>(FVector(5680,-1000,300),FRotator::ZeroRotator);SlimeVictim->InitializeCreature(1,500,0,1);
+    SlimePet->AssistAgainst(SlimeVictim);SlimePet->Step();
+    TestTrue(TEXT("Pet slime begins its jump before contact"),SlimePet->SlimeAttackStartedAt>=0);
+    TestEqual(TEXT("Pet slime deals no damage during windup"),SlimeVictim->Health,500.);
+    // Remove random hit/miss variation from this presentation/once-only regression.
+    SlimeVictim->bUseMonsterArmor=false;
+    PS->Progress.Companions[0].Trust=100;
+    World->TimeSeconds+=.7;SlimePet->Step();
+    TestTrue(TEXT("Slime resolves contact once even if it misses"),SlimePet->bSlimeContactResolved);
+    const double SlimeVictimHealth=SlimeVictim->Health;SlimePet->Step();
+    TestEqual(TEXT("Same contact cannot deal damage twice"),SlimeVictim->Health,SlimeVictimHealth);
+    SlimePet->Destroy();CaughtSlime.bSummoned=false;
+    TestTrue(TEXT("Slime card moves from formation to inventory"),CelestCompanions::Move(PS->Progress,CaughtSlime.Id,INDEX_NONE,1));
+    TestTrue(TEXT("Slime record/card identity is valid after moving"),CelestCompanions::IsValid(PS->Progress));
     World->DestroyWorld(false);return true;
 }
 #endif

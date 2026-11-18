@@ -19,6 +19,7 @@ const schema = new mongoose.Schema({
   statMultipliers: nonnegativeMap(),
   rewards: {
     experienceOnKill: {
+      reference: {type: String, enum: ['overworldWithoutBoosters']},
       base: {type: Number, min: 0},
       multiplier: {type: Number, min: 0},
       levelFactor: {type: Number, min: Number.MIN_VALUE},
