@@ -1,0 +1,31 @@
+{
+  "map": "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev",
+  "mainSlimes": 4,
+  "stageSlimes": 5,
+  "foodStages": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "substrate": 1,
+  "materialStats": "<Struct 'MaterialStatistics' (0x0000022B14854120) {num_vertex_shader_instructions: 423, num_pixel_shader_instructions: 1975, num_samplers: 5, num_vertex_texture_samples: 0, num_pixel_texture_samples: 3, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>",
+  "productionAssetsChanged": false,
+  "gameplayBound": false,
+  "poisonDesignApproved": false,
+  "depthTechnique": "Three local-position shader strata; approximate inclusions, not fluid simulation",
+  "assets": [
+    "/Game/Creatures/Slimes/Lookdev/L_SlimeLookdev.L_SlimeLookdev",
+    "/Game/Creatures/Slimes/Lookdev/M_Lookdev_Backdrop.M_Lookdev_Backdrop",
+    "/Game/Creatures/Slimes/Lookdev/M_Lookdev_Floor.M_Lookdev_Floor",
+    "/Game/Creatures/Slimes/Lookdev/M_Slime_Lookdev.M_Slime_Lookdev",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Berry.MI_Review_Berry",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Iron.MI_Review_Iron",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Poison05.MI_Review_Poison05",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Poison10.MI_Review_Poison10",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Poison15.MI_Review_Poison15",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Poison20.MI_Review_Poison20",
+    "/Game/Creatures/Slimes/Lookdev/MI_Review_Poison25.MI_Review_Poison25"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "frames": [
+    {
+      "path": "output\\slime-lookdev\\01-overview.png",
+      "checks": {
+        "path": "output\\slime-lookdev\\01-overview.png",
+        "decoder": "pure",
+        "stats_engine": "numpy",
+        "width": 1600,
+        "height": 1000,
+        "samples": 400000,
+        "stride": 2,
+        "histogram": [
+          0.144152,
+          0.53047,
+          0.149225,
+          0.10264,
+          0.051803,
+          0.01664,
+          0.002352,
+          0.000427,
+          0.000463,
+          0.000465,
+          0.00074,
+          0.000565,
+          2e-05,
+          2.3e-05,
+          1.5e-05,
+          0.0
+        ],
+        "histogram_bins": 16,
+        "mean_luma": 0.1214,
+        "median_luma": 0.102,
+        "std_luma": 0.0761,
+        "p01_luma": 0.0,
+        "p99_luma": 0.349,
+        "clipped_fraction": 0.0,
+        "any_channel_clipped_fraction": 0.0,
+        "crushed_fraction": 0.05237,
+        "mean_linear": 0.01836,
+        "mean_ev": -3.293,
+        "log_avg_ev": -4.085,
+        "centre_mean_linear": 0.04887,
+        "surround_mean_linear": 0.01458,
+        "centre_surround_stops": 1.745,
+        "alpha": {
+          "min": 255,
+          "max": 255,
+          "zero_fraction": 0.0
+        },
+        "thresholds": {
+          "clip_luma": 250,
+          "channel_clip": 254,
+          "crush_luma": 5,
+          "all_fraction": 0.98,
+          "uniform_std": 0.01,
+          "centre_frac": 0.3333333333333333,
+          "max_samples": 400000,
+          "bins": 16
+        },
+        "all_white": false,
+        "all_black": false,
+        "uniform": false,
+        "blank": false
+      },
+      "verdict": [
+        "warn: log-average exposure -4.08 EV from middle grey (band -2.5 to +1.5)",
+        "info: mean luma 0.12, log-avg -4.08 EV, centre vs surround +1.75 stops"
+      ]
+    },
+    {
+      "path": "output\\slime-lookdev\\02-poison.png",
+      "checks": {
+        "path": "output\\slime-lookdev\\02-poison.png",
+        "decoder": "pure",
+        "stats_engine": "numpy",
+        "width": 1600,
+        "height": 1000,
+        "samples": 400000,
+        "stride": 2,
+        "histogram": [
+          0.054152,
+          0.421918,
+          0.101788,
+          0.148948,
+          0.19364,
+          0.063745,
+          0.002385,
+          0.00057,
+          0.00058,
+          0.001087,
+          0.010183,
+          0.000795,
+          5.5e-05,
+          6.8e-05,
+          6.5e-05,
+          2.3e-05
+        ],
+        "histogram_bins": 16,
+        "mean_luma": 0.1758,
+        "median_luma": 0.1412,
+        "std_luma": 0.1055,
+        "p01_luma": 0.0118,
+        "p99_luma": 0.6392,
+        "clipped_fraction": 0.0,
+        "any_channel_clipped_fraction": 0.0,
+        "crushed_fraction": 0.01885,
+        "mean_linear": 0.03611,
+        "mean_ev": -2.318,
+        "log_avg_ev": -3.12,
+        "centre_mean_linear": 0.04046,
+        "surround_mean_linear": 0.03557,
+        "centre_surround_stops": 0.186,
+        "alpha": {
+          "min": 255,
+          "max": 255,
+          "zero_fraction": 0.0
+        },
+        "thresholds": {
+          "clip_luma": 250,
+          "channel_clip": 254,
+          "crush_luma": 5,
+          "all_fraction": 0.98,
+          "uniform_std": 0.01,
+          "centre_frac": 0.3333333333333333,
+          "max_samples": 400000,
+          "bins": 16
+        },
+        "all_white": false,
+        "all_black": false,
+        "uniform": false,
+        "blank": false
+      },
+      "verdict": [
+        "warn: log-average exposure -3.12 EV from middle grey (band -2.5 to +1.5)",
+        "info: mean luma 0.18, log-avg -3.12 EV, centre vs surround +0.19 stops"
+      ]
+    },
+    {
+      "path": "output\\slime-lookdev\\03-progression.png",
+      "checks": {
+        "path": "output\\slime-lookdev\\03-progression.png",
+        "decoder": "pure",
+        "stats_engine": "numpy",
+        "width": 1600,
+        "height": 1000,
+        "samples": 400000,
+        "stride": 2,
+        "histogram": [
+          0.239927,
+          0.529895,
+          0.106393,
+          0.064525,
+          0.041535,
+          0.011125,
+          0.004237,
+          0.000447,
+          0.00038,
+          0.000432,
+          0.000575,
+          0.000475,
+          2e-05,
+          1.5e-05,
+          1.3e-05,
+          5e-06
+        ],
+        "histogram_bins": 16,
+        "mean_luma": 0.1051,
+        "median_luma": 0.0902,
+        "std_luma": 0.0735,
+        "p01_luma": 0.0,
+        "p99_luma": 0.3529,
+        "clipped_fraction": 0.0,
+        "any_channel_clipped_fraction": 0.0,
+        "crushed_fraction": 0.06321,
+        "mean_linear": 0.0151,
+        "mean_ev": -3.576,
+        "log_avg_ev": -4.413,
+        "centre_mean_linear": 0.05391,
+        "surround_mean_linear": 0.01028,
+        "centre_surround_stops": 2.39,
+        "alpha": {
+          "min": 255,
+          "max": 255,
+          "zero_fraction": 0.0
+        },
+        "thresholds": {
+          "clip_luma": 250,
+          "channel_clip": 254,
+          "crush_luma": 5,
+          "all_fraction": 0.98,
+          "uniform_std": 0.01,
+          "centre_frac": 0.3333333333333333,
+          "max_samples": 400000,
+          "bins": 16
+        },
+        "all_white": false,
+        "all_black": false,
+        "uniform": false,
+        "blank": false
+      },
+      "verdict": [
+        "warn: log-average exposure -4.41 EV from middle grey (band -2.5 to +1.5)",
+        "info: mean luma 0.11, log-avg -4.41 EV, centre vs surround +2.39 stops"
+      ]
+    }
+  ],
+  "errors": 0,
+  "warnings": 3,
+  "sheet": null
+}
