@@ -4,6 +4,7 @@
 #include "CelestCompanionActor.h"
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Framework/Application/IMenu.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
 #include "CelestSkillIcons.h"
 #include "CelestItemIcons.h"
@@ -62,9 +63,16 @@ void UCelestItemSlotWidget::NativeConstruct()
     Refresh();
 }
 void UCelestItemSlotWidget::NativeDestruct()
-{ if (State.IsValid()) State->StatsChanged.Remove(Changed); Changed.Reset(); State.Reset(); Super::NativeDestruct(); }
+{ CloseItemActions(); if (State.IsValid()) State->StatsChanged.Remove(Changed); Changed.Reset(); State.Reset(); Super::NativeDestruct(); }
 void UCelestItemSlotWidget::NativeTick(const FGeometry& Geometry,float DeltaTime)
-{Super::NativeTick(Geometry,DeltaTime);RefreshSkillCooldown();}
+{
+    Super::NativeTick(Geometry,DeltaTime);RefreshSkillCooldown();
+    if((Bar!=-1&&Bar!=-2)||!FSlateApplication::IsInitialized())return;
+    // A click menu owns the inspection layer until it closes.
+    if(FSlateApplication::Get().AnyMenusVisible())
+    {if(GetToolTip())SetToolTip(nullptr);}
+    else if(!GetToolTip()&&!GetToolTipText().IsEmpty())Refresh();
+}
 void UCelestItemSlotWidget::RefreshSkillCooldown()
 {
     if(bDragPreview||!CooldownShade||!SkillIcon)return;
@@ -138,6 +146,7 @@ void UCelestItemSlotWidget::Refresh()
     }
     const auto* Item=State.IsValid()?(Bar==-2?State->Progress.Inventory.StorageEntries:State->Progress.Inventory.Entries).FindByPredicate([&](const auto& E){return E.InstanceId==InstanceId;}):nullptr;
     const auto* ItemDef=Item?State->Progress.Inventory.Definition(Item->DefinitionId):nullptr;
+    if(ItemActionMenu.IsValid()&&ActionItemId!=InstanceId)CloseItemActions();
     bCompanionCard=ItemDef && CelestCompanions::IsCard(ItemDef->Key);
     Label->SetText(FText::FromString(bCompanionCard ? FString(TEXT("Pet")) : Item&&ItemDef
         ? FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount)
@@ -180,19 +189,9 @@ void UCelestItemSlotWidget::Refresh()
             const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==InstanceId;});
             if (Pet) Help=CelestCompanions::DisplayName(*Pet)+TEXT("\n")+Help;
         }
-        if (Bar == -2)
-        {
-            if (!Help.IsEmpty()) Help += TEXT("\n\n");
-            Help += TEXT("Doppelklick: ganzen Stapel entnehmen · Shift+Klick: Menge wählen\nShift+Ziehen: aufteilen");
-        }
-        else if (Bar == -1)
-        {
-            Help += bStoredMaterial ? TEXT("\n\nBei offenem Lager per Doppelklick einlagern")
-                : TEXT("Doppelklick: benutzen; bei offenem Lager: ganzen Stapel einlagern");
-            Help += TEXT("\nShift+Klick bei offenem Lager: Menge wählen · Shift+Ziehen: aufteilen");
-        }
-        else if (!bStoredMaterial)
-            Help = TEXT("Klick: benutzen");
+        // Hover describes the item; explicit actions live in the click menu.
+        if(Bar>=0&&!bStoredMaterial)Help=TEXT("Klick: benutzen");
+        if(ItemActionMenu.IsValid()||(FSlateApplication::IsInitialized()&&FSlateApplication::Get().AnyMenusVisible()))return;
         const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,*Help):FText::GetEmpty();
         if(Tooltip.IsEmpty()){SetToolTip(nullptr);SetToolTipText(FText::GetEmpty());}
         else if(!GetToolTipText().EqualTo(Tooltip)||!GetToolTip()||GetToolTip()==SkillTooltip)
@@ -208,30 +207,13 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPo
         return InstanceId.IsEmpty() ? FReply::Handled() : UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
     }
     if (Bar==CompanionBar) return FReply::Handled();
-    if(Event.GetEffectingButton()==EKeys::RightMouseButton&&Bar>=-1&&State.IsValid()&&!InstanceId.IsEmpty())
+    if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty())
     {
-        auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());
-        const auto& Bag=State->Progress.Inventory;
-        const auto* Item=Bag.Entries.FindByPredicate([this](const auto& Entry){return Entry.InstanceId==InstanceId;});
-        FMenuBuilder Menu(true,nullptr);bool bHasFoodAction=false;
-        if(PC&&Item)for(TActorIterator<ACelestCompanionActor> It(GetWorld());It;++It)
-        {
-            if(It->GetOwner()!=PC||!It->IsAlive())continue;
-            const auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.FormationSlot==It->GetHudFormationSlot();});
-            if(!Pet||!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId))continue;
-            const FString PetId=Pet->Id,FoodId=InstanceId;
-            const int32 Revision=Bag.Revision;
-            TWeakObjectPtr<ACelestPlayerController> WeakPlayer(PC);
-            Menu.AddMenuEntry(FText::FromString(TEXT("Verfüttern · ")+CelestCompanions::DisplayName(*Pet)),FText::GetEmpty(),FSlateIcon(),
-                FUIAction(FExecuteAction::CreateLambda([WeakPlayer,PetId,FoodId,Revision]()
-                {if(WeakPlayer.IsValid())WeakPlayer->ServerFeedCompanion(PetId,FoodId,Revision);})));
-            bHasFoodAction=true;
-        }
-        if(bHasFoodAction)
-        {
-            FSlateApplication::Get().PushMenu(TakeWidget(),FWidgetPath(),Menu.MakeWidget(),Event.GetScreenSpacePosition(),FPopupTransitionEffect::ContextMenu);
-            return FReply::Handled();
-        }
+        const auto* Item=State.IsValid()?State->Progress.Inventory.Entries.FindByPredicate(
+            [this](const auto& Entry){return Entry.InstanceId==InstanceId;}):nullptr;
+        const bool bFood=Item&&(CelestCompanions::AcceptsFood(TEXT("world-blue-slime"),Item->DefinitionId)||
+            CelestCompanions::AcceptsFood(TEXT("world-gray-wolf"),Item->DefinitionId));
+        if(Bar<0||bFood){OpenItemActions(Event.GetScreenSpacePosition());return FReply::Handled();}
     }
     if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty()&&(Bar==-2 || !bCompanionCard))
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer())){if(Bar==-2)PC->RequestItemTransfer(InstanceId,false);else PC->RequestUseItem(InstanceId);}return FReply::Handled();}
@@ -250,8 +232,8 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonUp(const FGeometry&,const FPoin
 {
     if(Bar>=0&&SkillNumber>0&&Event.GetEffectingButton()==EKeys::LeftMouseButton&&!bItemDragStarted)
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))PC->RequestActivateSkill(Bar,Index);return FReply::Handled();}
-    if(Bar<0&&Event.GetEffectingButton()==EKeys::LeftMouseButton&&!InstanceId.IsEmpty()&&!bItemDragStarted&&bShiftItemPress)
-    {bShiftItemPress=false;if(HandleItemClick(true,false))return FReply::Handled();}
+    if(Bar<0&&Event.GetEffectingButton()==EKeys::LeftMouseButton&&!InstanceId.IsEmpty()&&!bItemDragStarted)
+    {const bool bShift=bShiftItemPress;bShiftItemPress=false;if(HandleItemClick(bShift,false))return FReply::Handled();}
     if(Bar>=0&&Event.GetEffectingButton()==EKeys::LeftMouseButton&&!InstanceId.IsEmpty()&&!bItemDragStarted)
     {if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))PC->RequestUseItem(InstanceId);return FReply::Handled();}
     return FReply::Unhandled();
@@ -259,6 +241,7 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonUp(const FGeometry&,const FPoin
 void UCelestItemSlotWidget::NativeOnDragDetected(const FGeometry&,const FPointerEvent&,UDragDropOperation*& Operation)
 {
     if ((InstanceId.IsEmpty() && SkillNumber==0) || (Bar>=0 && State.IsValid() && State->Progress.ToolbarSettings.bIsLocked)) return;
+    CloseItemActions();
     bItemDragStarted=true;
     auto* Drag=NewObject<UCelestItemDragOperation>(); Drag->InstanceId=InstanceId; Drag->SkillNumber=SkillNumber;
     Drag->SourceBar=Bar; Drag->SourceIndex=Index; Drag->SourceController=Cast<ACelestPlayerController>(GetOwningPlayer());
@@ -294,6 +277,74 @@ bool UCelestItemSlotWidget::NativeOnDrop(const FGeometry&,const FDragDropEvent& 
     return true;
 }
 
+void UCelestItemSlotWidget::CloseItemActions()
+{
+    auto Menu=ItemActionMenu.Pin();ItemActionMenu.Reset();ActionItemId.Reset();
+    ItemActionInfo=nullptr;
+    if(Menu)Menu->Dismiss();
+    if(WidgetTree&&WidgetTree->RootWidget)SetCompanionHighlight(false);
+}
+
+bool UCelestItemSlotWidget::OpenItemActions(const FVector2D& ScreenPosition)
+{
+    auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());
+    if(!PC||!State.IsValid()||!State->bCharacterLoaded||Bar< -2)return false;
+    const auto& Bag=State->Progress.Inventory;
+    const auto& Items=Bar==-2?Bag.StorageEntries:Bag.Entries;
+    const auto* Item=Items.FindByPredicate([this](const auto& Entry){return Entry.InstanceId==InstanceId;});
+    const auto* Definition=Item?Bag.Definition(Item->DefinitionId):nullptr;
+    if(!Definition)return false;
+    CloseItemActions();
+    const FString ItemId=InstanceId;
+    const int32 Revision=Bag.Revision;
+    TWeakObjectPtr<ACelestPlayerController> WeakPlayer(PC);
+    FMenuBuilder Menu(true,nullptr);bool bHasAction=false;
+    ItemActionInfo=MakeCelestItemInfoBox(this,CelestItemInfo(*Definition,Item->Amount,TEXT("")));
+    Menu.AddWidget(ItemActionInfo->TakeWidget(),FText::GetEmpty(),true,false);
+    Menu.AddMenuSeparator();
+    if(Bar!=-2&&(Definition->Health>0||Definition->Mana>0))
+    {
+        Menu.AddMenuEntry(FText::FromString(TEXT("Benutzen")),FText::GetEmpty(),FSlateIcon(),
+            FUIAction(FExecuteAction::CreateLambda([WeakPlayer,ItemId]()
+            {if(WeakPlayer.IsValid())WeakPlayer->RequestUseItem(ItemId);})));
+        bHasAction=true;
+    }
+    if(Bar!=-2)for(TActorIterator<ACelestCompanionActor> It(GetWorld());It;++It)
+    {
+        if(It->GetOwner()!=PC||!It->IsAlive())continue;
+        const auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry)
+            {return Entry.FormationSlot==It->GetHudFormationSlot();});
+        if(!Pet||!CelestCompanions::AcceptsFood(Pet->Variant,Item->DefinitionId))continue;
+        const FString PetId=Pet->Id;
+        Menu.AddMenuEntry(FText::FromString(TEXT("Verfüttern · ")+CelestCompanions::DisplayName(*Pet)),
+            FText::GetEmpty(),FSlateIcon(),FUIAction(FExecuteAction::CreateLambda([WeakPlayer,PetId,ItemId,Revision]()
+            {if(WeakPlayer.IsValid())WeakPlayer->ServerFeedCompanion(PetId,ItemId,Revision);})));
+        bHasAction=true;
+    }
+    if(Bar<0&&PC->IsStorageOpen())
+    {
+        const bool bDeposit=Bar==-1;
+        Menu.AddMenuEntry(FText::FromString(bDeposit?TEXT("Einlagern"):TEXT("Entnehmen")),
+            FText::GetEmpty(),FSlateIcon(),FUIAction(FExecuteAction::CreateLambda([WeakPlayer,ItemId,bDeposit]()
+            {if(WeakPlayer.IsValid())WeakPlayer->RequestItemTransfer(ItemId,bDeposit,true);})));
+        bHasAction=true;
+    }
+    if(!bHasAction)Menu.AddMenuEntry(FText::FromString(TEXT("Keine Aktionen verfügbar")),
+        FText::GetEmpty(),FSlateIcon(),FUIAction(FExecuteAction(),FCanExecuteAction::CreateLambda([](){return false;})));
+    SetToolTip(nullptr); // Keep the cached text so hover can be restored after dismissal.
+    auto Popup=FSlateApplication::Get().PushMenu(TakeWidget(),FWidgetPath(),Menu.MakeWidget(),
+        ScreenPosition+FVector2D(12,0),FPopupTransitionEffect::ContextMenu);
+    if(!Popup){ItemActionInfo=nullptr;Refresh();return false;}
+    ItemActionMenu=Popup;ActionItemId=ItemId;SetCompanionHighlight(true);
+    Popup->GetOnMenuDismissed().AddWeakLambda(this,[this](TSharedRef<IMenu> Closed)
+    {
+        if(ItemActionMenu.Pin()!=Closed)return;
+        ItemActionMenu.Reset();ActionItemId.Reset();ItemActionInfo=nullptr;
+        SetCompanionHighlight(false);Refresh();
+    });
+    return true;
+}
+
 ECelestItemClickAction UCelestItemSlotWidget::ResolveItemClick(int32 SourceBar,bool bStorageOpen,bool bShift,bool bDoubleClick)
 {
     if(bStorageOpen&&(SourceBar==-1||SourceBar==-2)&&(bShift||bDoubleClick))
@@ -301,7 +352,8 @@ ECelestItemClickAction UCelestItemSlotWidget::ResolveItemClick(int32 SourceBar,b
         if(SourceBar==-1)return bShift?ECelestItemClickAction::DepositAmount:ECelestItemClickAction::DepositAll;
         return bShift?ECelestItemClickAction::WithdrawAmount:ECelestItemClickAction::WithdrawAll;
     }
-    if(bDoubleClick&&!bShift&&SourceBar>=-1)return ECelestItemClickAction::Use;
+    if(!bShift&&(SourceBar==-1||SourceBar==-2))return ECelestItemClickAction::OpenActions;
+    if(bDoubleClick&&!bShift&&SourceBar>=0)return ECelestItemClickAction::Use;
     return ECelestItemClickAction::None;
 }
 bool UCelestItemSlotWidget::HandleItemClick(bool bShift,bool bDoubleClick)
@@ -309,9 +361,10 @@ bool UCelestItemSlotWidget::HandleItemClick(bool bShift,bool bDoubleClick)
     auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer());if(!PC)return false;
     const auto Action=ResolveItemClick(Bar,PC->IsStorageOpen(),bShift,bDoubleClick);
     if(Action==ECelestItemClickAction::None)return false;
+    if(Action==ECelestItemClickAction::OpenActions)return OpenItemActions(FSlateApplication::Get().GetCursorPos());
     if(Action==ECelestItemClickAction::Use){if(!bCompanionCard)PC->RequestUseItem(InstanceId);}
-    else PC->RequestItemTransfer(InstanceId,Action==ECelestItemClickAction::DepositAll||Action==ECelestItemClickAction::DepositAmount,
-        Action==ECelestItemClickAction::DepositAmount||Action==ECelestItemClickAction::WithdrawAmount);
+    else {CloseItemActions();PC->RequestItemTransfer(InstanceId,Action==ECelestItemClickAction::DepositAll||Action==ECelestItemClickAction::DepositAmount,
+        Action==ECelestItemClickAction::DepositAmount||Action==ECelestItemClickAction::WithdrawAmount);}
     return true;
 }
 

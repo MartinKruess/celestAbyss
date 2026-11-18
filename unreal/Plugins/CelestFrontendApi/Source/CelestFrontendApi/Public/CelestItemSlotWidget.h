@@ -4,7 +4,7 @@
 #include "Blueprint/DragDropOperation.h"
 #include "CelestItemSlotWidget.generated.h"
 
-enum class ECelestItemClickAction : uint8 { None, Use, DepositAll, WithdrawAll, DepositAmount, WithdrawAmount };
+enum class ECelestItemClickAction : uint8 { None, Use, OpenActions, DepositAll, WithdrawAll, DepositAmount, WithdrawAmount };
 
 UCLASS()
 class CELESTFRONTENDAPI_API UCelestItemDragOperation : public UDragDropOperation
@@ -49,6 +49,11 @@ private:
     void Refresh();
     void RefreshSkillCooldown();
     bool HandleItemClick(bool bShift,bool bDoubleClick);
+    bool OpenItemActions(const FVector2D& ScreenPosition);
+    void CloseItemActions();
+    TWeakPtr<class IMenu> ItemActionMenu;
+    FString ActionItemId;
+    UPROPERTY(Transient) TObjectPtr<class UWidget> ItemActionInfo;
     bool bItemDragStarted=false,bShiftItemPress=false,bDragPreview=false;
     bool bCompanionCard=false;
     int32 Bar=-1, Index=0;

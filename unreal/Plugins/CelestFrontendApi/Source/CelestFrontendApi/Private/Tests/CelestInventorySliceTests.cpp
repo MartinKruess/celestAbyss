@@ -290,8 +290,10 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Double-click storage withdraws whole stack"),UCelestItemSlotWidget::ResolveItemClick(-2,true,false,true)==ECelestItemClickAction::WithdrawAll);
     TestTrue(TEXT("Shift-click bag asks for deposit quantity"),UCelestItemSlotWidget::ResolveItemClick(-1,true,true,false)==ECelestItemClickAction::DepositAmount);
     TestTrue(TEXT("Shift-click storage asks for withdrawal quantity"),UCelestItemSlotWidget::ResolveItemClick(-2,true,true,false)==ECelestItemClickAction::WithdrawAmount);
-    TestTrue(TEXT("Double-click without storage still uses the item"),UCelestItemSlotWidget::ResolveItemClick(-1,false,false,true)==ECelestItemClickAction::Use);
-    TestTrue(TEXT("Single plain click does not deposit or use an inventory item"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,false)==ECelestItemClickAction::None);
+    TestTrue(TEXT("Double-click without storage opens actions without consuming"),UCelestItemSlotWidget::ResolveItemClick(-1,false,false,true)==ECelestItemClickAction::OpenActions);
+    TestTrue(TEXT("Single click opens inventory actions instead of using or depositing"),UCelestItemSlotWidget::ResolveItemClick(-1,true,false,false)==ECelestItemClickAction::OpenActions);
+    TestTrue(TEXT("Single click without storage opens inventory actions"),UCelestItemSlotWidget::ResolveItemClick(-1,false,false,false)==ECelestItemClickAction::OpenActions);
+    TestTrue(TEXT("Single click opens stored-item actions without withdrawing"),UCelestItemSlotWidget::ResolveItemClick(-2,true,false,false)==ECelestItemClickAction::OpenActions);
     TestTrue(TEXT("Shift-click without open storage does not transfer"),UCelestItemSlotWidget::ResolveItemClick(-1,false,true,false)==ECelestItemClickAction::None);
     auto* Quantity=NewObject<UCelestQuantityWidget>();Quantity->Initialize();Quantity->NativeOnInitialized();
     Quantity->Configure(TEXT("synthetic-item"),ECelestQuantityAction::Deposit,10,0,-1,TEXT("Manatrank"));

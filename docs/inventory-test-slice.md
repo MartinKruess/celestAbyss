@@ -90,3 +90,44 @@ Aufräumen führt im Inventar und Lager kompatible Stapel bis zur jeweiligen Gre
 Automatisiert geprüft: 64 belegte Plätze mit 500, 300 und 62 einzelnen Manatränken ergeben 500+362 auf zwei Plätzen. Gemischte Heil-/Manatränke werden getrennt zusammengeführt, nicht stapelbare Items bleiben einzeln. Hotbar-Verweise bleiben gültig; wiederholtes Aufräumen ist unverändert. Klickregeln für geöffnetes/geschlossenes Lager sowie OK-Beschriftung, Enter-Validierung und Wiederholungsschutz geprüft. Build, zusätzliche Inventarprüfung sowie 14 bestehende native Tests und 22 isolierte HTTP-Aufrufe bestanden (`tmp/inventory-comfort-build-final.log`, `tmp/inventory-comfort-native.log`, `tmp/inventory-comfort-regression.log`).
 
 Der Nutzer hat anschließend auch diese Komfortbedienung im Spiel bestätigt: einzelne Items und ganze Stapel übertragen, Teilmengen wählen sowie beide Transferrichtungen funktionieren. Damit ist die Komfort-Erweiterung zusammen mit Version 1 abgenommen. Kein Push und keine Animationsänderung vorgenommen.
+
+## Itemauswahl und Aktionen, 18. November 2026
+
+Im Inventar öffnet ein einfacher Linksklick nun die Iteminformationen mit den
+verfügbaren Aktionen und markiert den zugehörigen Platz mit einem goldenen
+Rahmen. Hovern zeigt ausschließlich die Vorschau mit Iteminformationen.
+Tränke erhalten „Benutzen“, geeignetes Futter „Verfüttern · Petname“ für die
+eigenen beschworenen Pets. Bei offenem Lager stehen „Einlagern“ beziehungsweise
+„Entnehmen“ mit der vorhandenen Mengenwahl zur Verfügung. Nicht implementierte
+Funktionen wie Wegwerfen, Zerlegen oder Rezeptsuche erscheinen nicht als Aktionen.
+
+Ein einfacher Klick verbraucht oder überträgt keinen Gegenstand. Auch ein
+Doppelklick im Inventar ohne offenes Lager öffnet die Aktionen, statt sofort
+einen Trank zu verbrauchen. Umschalt+Klick und Doppelklick bei offenem Lager
+behalten die zuvor abgenommenen Mengentransfers. Ziehen und Aufteilen bleiben
+erhalten. Nach dem Schließen des Menüs verschwindet der Auswahlrahmen; beim
+Entfernen oder Verschieben des gewählten Items wird dessen Menü geschlossen.
+Die Aktionen verwenden die vorhandenen Dedicated-Anfragen und deren
+Bestands-/Revisionsprüfungen. Es entstehen keine neuen replizierten Felder.
+
+Build und InventorySlice bestanden. Die Klickprüfung bestätigt insbesondere,
+dass ein einfacher Inventarklick und ein Doppelklick ohne Lager nur die Aktionen
+öffnen; die bestehenden Mengen- und Stapeltransfers sind weiterhin geprüft.
+Alle 41 nativen Kampfgruppen einschließlich der 13 Klassenkataloge sowie
+14 HTTP-Tests mit 29 isolierten Anfragen bestanden. Zentraler Installer mit
+Hashprüfung und Sicherung verwendet. Backendcode wurde nicht geändert; die
+bekannten bestehenden Fehler in `tests/skillTree.test.js` (Butcher, Skill 14)
+und `tests/timedDamageSimulation.test.js` (Butcher Schmetterschlag) bleiben
+am Integrationsstand ausdrücklich offen.
+
+Sichtprüfung nach normalem Dedicated-Beitritt mit Dieter: Manatrank-Auswahl
+zeigt den Rahmen, Iteminformationen und „Benutzen“, ohne den Bestand von 80
+Stück zu verändern. Das Futtermenü für Eisenerz zeigt „Verfüttern · Slimie“.
+Hover-Vorschau und Aktionsmenü überlagern sich im abschließenden Stand nicht.
+Ein Klick in einen leeren Inventarbereich schließt das Menü und entfernt den
+Auswahlrahmen. Bestände von 72 Heiltränken, 80 Manatränken, sechs Giftpilzen,
+sieben Eisenerz, acht Heilkräutern, acht Beeren und 17 Fleisch blieben während
+der Sichtprüfung erhalten. Für diese Menüprüfung wurde keine Fütterung oder
+Trankbenutzung ausgelöst. Der abschließende Stand wurde erneut gebaut und
+mit InventorySlice, 41 Kampfgruppen sowie 14 HTTP-Tests geprüft und installiert.
+Unreal bleibt mit offenem Inventar für den Nutzer bereit.
