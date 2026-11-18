@@ -2,6 +2,7 @@
 #include "CelestCharacter.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
+#include "CelestCompanionCareVisual.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "CelestCompanionNavigation.h"
@@ -125,7 +126,13 @@ void ACelestCompanionActor::Tick(float Seconds)
     Super::Tick(Seconds);
     if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual();
     else if(GetNetMode()!=NM_DedicatedServer)
-        WolfBody->SetRelativeLocation(FVector(0,0,HungerHopOffset(CelestDebuffs::Now(this))));
+    {
+        const double Now=CelestDebuffs::Now(this);
+        const auto Pose=CelestCompanions::FeedingPose(FeedingStartedAt<0?-1.:Now-FeedingStartedAt);
+        const bool Feeding=FeedingStartedAt>=0&&Now>=FeedingStartedAt&&Now-FeedingStartedAt<CelestCompanions::FeedingReactionSeconds;
+        WolfBody->SetRelativeLocation(FVector(0,0,Feeding?Pose.Height:HungerHopOffset(Now)));
+        WolfBody->SetRelativeScale3D(Pose.Scale);
+    }
     if (auto* Viewer=GetWorld()->GetFirstPlayerController())
     {
         FVector Camera;
@@ -154,6 +161,7 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackDuration);
     DOREPLIFETIME(ACelestCompanionActor,SlimeEvolution);
     DOREPLIFETIME(ACelestCompanionActor,HungerHintStartedAt);
+    DOREPLIFETIME(ACelestCompanionActor,FeedingStartedAt);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HudFormationSlot,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HealthFraction,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,SupportRanks,COND_OwnerOnly);
@@ -383,17 +391,17 @@ void ACelestCompanionActor::UpdateCareClock()
     auto* Pet=State?State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}):nullptr;
     if(!Pet||!State->bCharacterLoaded||State->bDead||!IsAlive())return;
     // The presence of this authority actor defines summoned online time, including the final recall fraction.
-    const int32 Previous=Pet->HungerMilliseconds;
+    const bool WasHungry=CelestCompanions::IsHungry(*Pet);
     if(Level>=10)CelestCompanions::AdvanceHunger(*Pet,Elapsed);
     else CelestCompanions::InitializeCare(*Pet);
-    if(Previous<3600000&&Pet->HungerMilliseconds==3600000)LastHungerHintAt=-1.;
+    if(!WasHungry&&CelestCompanions::IsHungry(*Pet))LastHungerHintAt=-1.;
     if(!CelestCompanions::WantsHungerHint(*Pet)&&HungerHintStartedAt>=0)
     {HungerHintStartedAt=-1;ForceNetUpdate();}
     if(Now>=NextCareDebugAt&&FParse::Param(FCommandLine::Get(),TEXT("CelestPetCareDebug")))
     {
         NextCareDebugAt=Now+30.;
-        UE_LOG(LogTemp,Display,TEXT("PET_CARE %s level=%d elapsedMs=%d kills=%d feedings=%d trust=%d"),
-            *PetId,Pet->Level,Pet->HungerMilliseconds,Pet->TrustKills,Pet->TrustFeedings,Pet->Trust);
+        UE_LOG(LogTemp,Display,TEXT("PET_CARE %s level=%d elapsedMs=%d intervalMs=%d kills=%d feedings=%d trust=%d"),
+            *PetId,Pet->Level,Pet->HungerMilliseconds,CelestCompanions::ActiveHungerIntervalMilliseconds(),Pet->TrustKills,Pet->TrustFeedings,Pet->Trust);
     }
 }
 
@@ -423,6 +431,13 @@ void ACelestCompanionActor::CancelSlimeAttack()
     SlimeAttackTarget.Reset();bSlimeContactResolved=true;SlimeAttackStartedAt=-1;ForceNetUpdate();
 }
 
+void ACelestCompanionActor::ConfirmFeeding()
+{
+    if(!HasAuthority())return;
+    FeedingStartedAt=GetWorld()->GetTimeSeconds();
+    HungerHintStartedAt=-1.;ForceNetUpdate();
+}
+
 void ACelestCompanionActor::UpdateSlimeVisual()
 {
     if(!SlimeMaterial)RefreshSlimeEvolution();
@@ -435,8 +450,11 @@ void ACelestCompanionActor::UpdateSlimeVisual()
         else HopStartedAt=-1;
     }
     FVector Offset(0,0,.25),Scale(1);double Dent=0;
+    const auto Feeding=CelestCompanions::FeedingPose(FeedingStartedAt<0?-1.:Now-FeedingStartedAt);
     if(SlimeAttackStartedAt>=0&&SlimeAttackDuration>0&&Now>=SlimeAttackStartedAt&&Now-SlimeAttackStartedAt<SlimeAttackDuration)
         CelestSlimeMotion::Evaluate((Now-SlimeAttackStartedAt)/SlimeAttackDuration,Offset,Scale,Dent);
+    else if(FeedingStartedAt>=0&&Now>=FeedingStartedAt&&Now-FeedingStartedAt<CelestCompanions::FeedingReactionSeconds)
+    {Offset.Z+=Feeding.Height;Scale=Feeding.Scale;}
     else if(HopStartedAt>=0)
     {
         const double Q=FMath::Clamp((Now-HopStartedAt)/.8,0.,1.);Offset.Z+=24.*FMath::Sin(PI*Q);
@@ -445,6 +463,7 @@ void ACelestCompanionActor::UpdateSlimeVisual()
     else Offset.Z+=HungerHopOffset(Now);
     SlimeBody->SetRelativeLocation(Offset+FVector(0,0,-40));SlimeBody->SetRelativeScale3D(Scale);
     if(SlimeMaterial)SlimeMaterial->SetScalarParameterValue(TEXT("ImpactDent"),Dent*(SlimeEvolution==2?.25:1.));
+    if(SlimeMaterial)SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),FMath::Lerp(SlimeTint(),FLinearColor(.65,.88,1.),float(Feeding.Glow*.45)));
     LastVisualPosition=GetActorLocation();
 }
 
@@ -452,10 +471,14 @@ void ACelestCompanionActor::RefreshSlimeEvolution()
 {
     if(!SlimeMaterial)SlimeMaterial=SlimeBody->CreateDynamicMaterialInstance(0);
     if(!SlimeMaterial)return;
-    const FLinearColor Color=SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):
-        SlimeEvolution==1?FLinearColor(.11,.42,.75):FLinearColor(.025,.27,.62);
-    SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),Color);
+    SlimeMaterial->SetVectorParameterValue(TEXT("JellyColor"),SlimeTint());
     SlimeMaterial->SetScalarParameterValue(TEXT("Roughness"),SlimeEvolution==2?.55:.16);
+}
+
+FLinearColor ACelestCompanionActor::SlimeTint() const
+{
+    return SlimeEvolution==3?FLinearColor(.12,.48,.055):SlimeEvolution==2?FLinearColor(.27,.3,.34):
+        SlimeEvolution==1?FLinearColor(.11,.42,.75):FLinearColor(.025,.27,.62);
 }
 
 void ACelestCompanionActor::MoveAlongGround(ACelestCharacter& Pawn,ACelestCreature* Target,const FVector& Follow,double Speed)

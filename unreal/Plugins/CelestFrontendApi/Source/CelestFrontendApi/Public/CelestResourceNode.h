@@ -13,7 +13,14 @@ public:
     bool IsAvailable() const { return !bDepleted&&!IsActorBeingDestroyed(); }
     FString ItemKey() const;
     bool Claim();
-    static ACelestResourceNode* NearestAvailable(const class APawn* Pawn);
+    static constexpr double SelectionRange=1200.;
+    static constexpr double GatherRange=250.;
+    static constexpr double ArrivalRange=175.;
+    FVector InteractionPoint() const { return GetActorLocation()+FVector(0,0,60); }
+    FString ResourceName() const;
+    bool VisibleWithin(const class APawn* Pawn,double Range) const;
+    bool CanGather(const class APawn* Pawn) const { return VisibleWithin(Pawn,GatherRange); }
+    static ACelestResourceNode* InView(const class APawn* Pawn,const FVector& ViewDirection);
     virtual void BeginPlay() override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
 private:

@@ -238,6 +238,7 @@ void ACelestGameMode::FeedCompanion(ACelestPlayerController* Player,const FStrin
     Actor->UpdateLevel(Pet->Level);
     Actor->UpdateCareClock();
     CompleteInventoryMutation(Player);
+    Actor->ConfirmFeeding();
 }
 
 void ACelestPlayerController::SelectCompanionSlot(int32 Slot)

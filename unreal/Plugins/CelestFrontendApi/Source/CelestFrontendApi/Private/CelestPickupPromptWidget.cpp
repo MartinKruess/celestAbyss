@@ -23,7 +23,7 @@ void UCelestPickupPromptWidget::NativeTick(const FGeometry& Geometry, float Delt
     auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer()); auto* PS = PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
     const auto* Nearby = PC ? PC->FindNearbyPickup() : nullptr;
     FString Prompt;
-    if(PC&&ACelestResourceNode::NearestAvailable(PC->GetPawn()))Prompt=TEXT("F · Sammeln");
+    if(const auto* Resource=PC?PC->FindGatherResource():nullptr)Prompt=FString::Printf(TEXT("F · %s sammeln"),*Resource->ResourceName());
     else if(Nearby)
     {
         if(!Nearby->DefinitionId.IsEmpty())Prompt=FString::Printf(TEXT("F · %s × %d aufheben"),Nearby->DefinitionId.Contains(TEXT("heal"))?TEXT("Heiltrank"):TEXT("Manatrank"),Nearby->Amount);

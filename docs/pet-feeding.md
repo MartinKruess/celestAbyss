@@ -83,6 +83,29 @@ Optionaler Entwicklerparameter `-CelestPetCareDebug` (im Starter
 alle 30 Sekunden Timer, Killzähler, Fütterungszähler und Vertrauen aktiver Pets.
 Die normale Benutzeroberfläche enthält diese Debugdaten nicht.
 
+Der lokale Teststarter akzeptiert zusätzlich `--pet-care-test-minute` und setzt
+damit ausschließlich auf dem lokalen Loopback-Dedicated den Hungerabstand auf
+60 Sekunden. Ohne diesen Parameter bleibt es bei einer Stunde. Angebrochene
+gespeicherte Zeiten bleiben erhalten; ein bereits längerer Zeitstand bedeutet
+im Minutentest unmittelbar Hunger. Ein erfolgreicher Fütterungsvorgang setzt
+den Timer wie bisher zurück. Die normale Oberfläche zeigt keinen Timer.
+
+Nach bestätigtem Futterverbrauch überträgt der Dedicated nur den Startzeitpunkt
+einer 1,16 Sekunden langen Darstellungsreaktion: kurzes Zusammendrücken,
+Freudenhüpfer und weiches Landen. Der Slime hellt dabei kurz auf. Abgewiesene
+oder wiederholte Fütterungsanfragen starten keine Reaktion. Die vorhandene
+Hunger-Doppelbewegung bleibt ein separater, dezenter Hinweis im Stillstand.
+
+Sammelstellen werden innerhalb von zwölf Metern in Blickrichtung ausgewählt;
+nur dann erscheint der F-Hinweis im HUD. F startet eine Annäherung von der
+aktuellen Seite. Innerhalb von 1,75 Metern hält die Figur an und fordert nach
+kurzem Stillstand einmal das Sammeln an. Alle Seiten sind gleichberechtigt;
+es gibt keinen festen Anlaufpunkt. Der Dedicated prüft weiterhin Sichtlinie,
+Höhenunterschied, maximal 2,5 Meter Sammelabstand und Inventarrevision.
+Die erhöhte Sichtlinien-Endposition verhindert Bodentreffer am Ressourcenpivot.
+Eigene Bewegung, Escape, ungültige oder abgebaute Ziele brechen den Weg ab.
+Blockaden und unsicherer Boden brechen ab; eine Umwegsuche ist nicht enthalten.
+
 ## Prüfstand
 
 Stand 18. November 2026: Unreal-Build erfolgreich. `Celest.InventorySlice.Core`
@@ -135,3 +158,19 @@ Timerprüfungen, alle 41 Kampfgruppen und 14 HTTP-Tests mit 29 Anfragen bestande
 Der Stand ist über den zentralen Installer übernommen und der eigene leere
 Testserver neu gestartet. Die zwei oben dokumentierten Backendfehler bleiben
 bekannt; Backendcode wurde für diese Zeitänderung nicht geändert.
+
+Nachtrag zum Interaktionstest: Erneuter Build, InventorySlice, alle 41
+Kampfgruppen und 14 HTTP-Tests mit 29 Anfragen bestanden. InventorySlice prüft
+zusätzlich die Minutengrenze für Wolf und Slime, erhaltene alte Timerstände,
+Futterbestätigung ohne Wiederholungsreaktion sowie die Phasen der Hüpffunktion.
+Targeting.Approach prüft Ressourcenauswahl und radiale Annäherung von vier Seiten,
+Wegsehen, Sichtblockaden, manuelles Abbrechen, Escape, Festlaufen und Fremdabbau.
+Der zentrale Installer hat den geprüften Stand mit Sicherung übernommen.
+Normaler erneuter Dieter-Beitritt mit 26 Werten, 32 Skills und vollständigem HUD
+bestätigt; Wolf Level 15 und Slime Level 12 bleiben erhalten. Der Dedicated läuft
+lokal mit dem Minutenschalter. F hat im Livebild eine Annäherung an Eisenerz,
+Anhalten und Einsammeln ausgelöst. Die optische Abnahme der Futterreaktion bleibt
+dem gemeinsamen Fütterungstest vorbehalten: Die zusätzliche isolierte
+Bildvorschau konnte private Darstellungsfelder nicht initialisieren und gilt
+daher ausdrücklich nicht als Sichtnachweis dieser Reaktion. Die zwei bekannten
+Backendfehler bleiben unverändert offen.

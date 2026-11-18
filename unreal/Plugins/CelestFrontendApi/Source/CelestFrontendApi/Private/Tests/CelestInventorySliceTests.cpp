@@ -10,6 +10,7 @@
 #include "CelestTamingChance.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
+#include "CelestCompanionCareVisual.h"
 #include "CelestResourceNode.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionNavigation.h"
@@ -743,6 +744,37 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     CelestCompanions::AwardTrustKill(Legacy);
     TestEqual(TEXT("Legacy trust above fifty is preserved"),Legacy.Trust,83);
     TestTrue(TEXT("Migrated care remains valid"),CelestCompanions::ValidCare(Legacy));
+    {
+        const FString NormalCareCommandLine=FCommandLine::Get();
+        FCommandLine::Set(*(NormalCareCommandLine+TEXT(" -CelestPetCareTestMinute")));
+        TestEqual(TEXT("Opt-in pet test timing is exactly one minute"),CelestCompanions::ActiveHungerIntervalMilliseconds(),60000);
+        for(const TCHAR* Species:{TEXT("world-gray-wolf"),TEXT("world-blue-slime")})
+        {
+            FCelestCompanionRecord MinutePet;MinutePet.Level=10;MinutePet.Variant=Species;
+            CelestCompanions::AdvanceHunger(MinutePet,59999);
+            TestFalse(TEXT("Test hunger never arrives early"),CelestCompanions::IsHungry(MinutePet));
+            CelestCompanions::AdvanceHunger(MinutePet,1);
+            TestTrue(TEXT("Both wolf and slime become hungry at sixty seconds"),CelestCompanions::IsHungry(MinutePet));
+            const TCHAR* Food=MinutePet.Variant==TEXT("world-gray-wolf")?TEXT("test-pet-meat"):TEXT("berries");
+            TestTrue(TEXT("Species food is accepted at the minute boundary"),CelestCompanions::FeedFood(MinutePet,Food));
+            TestEqual(TEXT("Feeding resets the test interval"),MinutePet.HungerMilliseconds,0);
+        }
+        FCelestCompanionRecord ExistingHunger;ExistingHunger.Level=15;ExistingHunger.HungerMilliseconds=180000;
+        CelestCompanions::AdvanceHunger(ExistingHunger,100);
+        TestTrue(TEXT("A saved elapsed minute is already hungry in test mode"),CelestCompanions::IsHungry(ExistingHunger));
+        TestEqual(TEXT("Enabling the test does not erase older elapsed time"),ExistingHunger.HungerMilliseconds,180000);
+        FCommandLine::Set(*NormalCareCommandLine);
+        TestEqual(TEXT("Normal timing is still one hour"),CelestCompanions::ActiveHungerIntervalMilliseconds(),3600000);
+    }
+    for(int32 Frame=0;Frame<=116;++Frame)
+    {
+        const auto Pose=CelestCompanions::FeedingPose(Frame/100.);
+        TestTrue(TEXT("The feeding jump stays above the ground with positive scale"),Pose.Height>=0.&&Pose.Scale.GetMin()>0.);
+        TestTrue(TEXT("The soft feeding sheen remains bounded"),Pose.Glow>=0.&&Pose.Glow<=1.);
+        TestTrue(TEXT("The feeding deformation preserves volume"),FMath::IsNearlyEqual(Pose.Scale.X*Pose.Scale.Y*Pose.Scale.Z,1.,1e-6));
+    }
+    TestTrue(TEXT("A successful feeding has one higher jump"),CelestCompanions::FeedingPose(.51).Height>51.);
+    TestTrue(TEXT("The reaction returns exactly to rest"),CelestCompanions::FeedingPose(1.16).Scale.Equals(FVector(1.))&&CelestCompanions::FeedingPose(1.16).Height==0.);
     for(const TCHAR* Name:{TEXT("CareVersion"),TEXT("TrustKills"),TEXT("TrustFeedings"),TEXT("HungerMilliseconds"),TEXT("LegacyTrust"),
         TEXT("LockedDiet"),TEXT("BerryFeedings"),TEXT("IronFeedings"),TEXT("PoisonFeedings")})
     {
@@ -810,13 +842,17 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     const int32 FeedRevision=PS->Progress.Inventory.Revision;
     Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision-1);
     TestEqual(TEXT("Stale feeding cannot consume food"),PS->Progress.Inventory.Entries.Last().Amount,2);
+    TestEqual(TEXT("Rejected feeding has no success animation"),CareActor->FeedingStartedAt,-1.);
     Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision);
     TestEqual(TEXT("Valid feeding consumes exactly one food"),PS->Progress.Inventory.Entries.Last().Amount,1);
     TestEqual(TEXT("Valid feeding supplies two percent trust"),FeedingWolf.Trust,2);
     TestEqual(TEXT("Feeding resets the timer"),FeedingWolf.HungerMilliseconds,0);
     TestEqual(TEXT("Feeding ends the current hunger gesture"),CareActor->HungerHintStartedAt,-1.);
+    TestEqual(TEXT("Only confirmed feeding starts the shared reaction"),CareActor->FeedingStartedAt,World->GetTimeSeconds());
+    const double ConfirmedFeedingStart=CareActor->FeedingStartedAt;
     Mode->FeedCompanion(PC,FeedingWolf.Id,FoodId,FeedRevision);
     TestEqual(TEXT("Duplicate feeding cannot consume another item"),PS->Progress.Inventory.Entries.Last().Amount,1);
+    TestEqual(TEXT("Duplicate feeding cannot restart the visual reaction"),CareActor->FeedingStartedAt,ConfirmedFeedingStart);
     CareActor->Destroy();
     Merchant->SetActorLocation(Tamer->GetActorLocation()+FVector(100,0,0));
     Mode->OpenMerchant(PC,Merchant);

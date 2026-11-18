@@ -1,11 +1,15 @@
 #pragma once
 #include "CelestPlayTypes.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 namespace CelestCompanions
 {
     constexpr int32 TrustKillLimit=200;
     constexpr int32 TrustFeedingLimit=25;
     constexpr int32 HungerIntervalMilliseconds=3600000;
+    inline int32 ActiveHungerIntervalMilliseconds()
+    { return FParse::Param(FCommandLine::Get(),TEXT("CelestPetCareTestMinute"))?60000:HungerIntervalMilliseconds; }
     inline int32 CareTrust(const FCelestCompanionRecord& Pet)
     { return FMath::Max(Pet.LegacyTrust,Pet.TrustKills/4+Pet.TrustFeedings*2); }
 
@@ -41,11 +45,12 @@ namespace CelestCompanions
     inline void AdvanceHunger(FCelestCompanionRecord& Pet,int32 Milliseconds)
     {
         InitializeCare(Pet);
-        if(Pet.Level>=10&&Milliseconds>0)
-            Pet.HungerMilliseconds+=FMath::Min(Milliseconds,HungerIntervalMilliseconds-Pet.HungerMilliseconds);
+        const int32 Interval=ActiveHungerIntervalMilliseconds();
+        if(Pet.Level>=10&&Milliseconds>0&&Pet.HungerMilliseconds<Interval)
+            Pet.HungerMilliseconds+=FMath::Min(Milliseconds,Interval-Pet.HungerMilliseconds);
     }
     inline bool IsHungry(const FCelestCompanionRecord& Pet)
-    { return Pet.Level>=10&&Pet.HungerMilliseconds==HungerIntervalMilliseconds; }
+    { return Pet.Level>=10&&Pet.HungerMilliseconds>=ActiveHungerIntervalMilliseconds(); }
     inline bool WantsHungerHint(const FCelestCompanionRecord& Pet)
     { return IsHungry(Pet)&&Pet.TrustFeedings<TrustFeedingLimit; }
     inline bool Feed(FCelestCompanionRecord& Pet)

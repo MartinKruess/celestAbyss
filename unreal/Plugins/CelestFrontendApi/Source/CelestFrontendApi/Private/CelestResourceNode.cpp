@@ -30,13 +30,15 @@ ACelestResourceNode::ACelestResourceNode()
 }
 FString ACelestResourceNode::ItemKey() const
 { return ResourceKind==0?TEXT("poison-mushroom"):ResourceKind==1?TEXT("iron-ore"):ResourceKind==2?TEXT("healing-herb"):TEXT("berries"); }
+FString ACelestResourceNode::ResourceName() const
+{ return ResourceKind==0?TEXT("Giftpilze"):ResourceKind==1?TEXT("Eisenerz"):ResourceKind==2?TEXT("Heilkraut"):TEXT("Beeren"); }
 void ACelestResourceNode::Configure(int32 Kind)
 {if(HasAuthority()&&Kind>=0&&Kind<4){ResourceKind=Kind;RefreshAppearance();ForceNetUpdate();}}
 void ACelestResourceNode::BeginPlay(){Super::BeginPlay();RefreshAppearance();}
 void ACelestResourceNode::RefreshAppearance()
 {
     SetActorHiddenInGame(bDepleted&&ResourceKind!=3);
-    Label->SetText(FText::FromString(ResourceKind==0?TEXT("Giftpilze · F"):ResourceKind==1?TEXT("Eisenerz · F"):ResourceKind==2?TEXT("Heilkräuter · F"):bDepleted?TEXT("Beerenstrauch"):TEXT("Beeren · F")));
+    Label->SetText(FText::FromString(ResourceKind==3&&bDepleted?FString(TEXT("Beerenstrauch")):ResourceName()));
     for(int32 I=0;I<Parts.Num();++I)
     {
         auto* Part=Parts[I].Get();Part->SetVisibility(true);
@@ -85,15 +87,29 @@ void ACelestResourceNode::RespawnResource()
 void ACelestResourceNode::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(ACelestResourceNode,ResourceKind);DOREPLIFETIME(ACelestResourceNode,bDepleted);}
 
-ACelestResourceNode* ACelestResourceNode::NearestAvailable(const APawn* Pawn)
+bool ACelestResourceNode::VisibleWithin(const APawn* Pawn,double Range) const
 {
-    if(!IsValid(Pawn))return nullptr;
-    ACelestResourceNode* Best=nullptr;double Distance=220.*220.;
+    if(!IsValid(Pawn)||Pawn->GetWorld()!=GetWorld()||!IsAvailable()||
+        FVector::DistSquared2D(Pawn->GetActorLocation(),GetActorLocation())>FMath::Square(Range)||
+        FMath::Abs(Pawn->GetActorLocation().Z-GetActorLocation().Z)>180.)return false;
+    FCollisionQueryParams Query;Query.AddIgnoredActor(Pawn);Query.AddIgnoredActor(this);
+    FHitResult Hit;
+    // Aim above the floor: tracing to the ground pivot intermittently hit the floor itself.
+    return !GetWorld()->LineTraceSingleByChannel(Hit,Pawn->GetActorLocation(),InteractionPoint(),ECC_Visibility,Query);
+}
+ACelestResourceNode* ACelestResourceNode::InView(const APawn* Pawn,const FVector& ViewDirection)
+{
+    if(!IsValid(Pawn)||ViewDirection.IsNearlyZero())return nullptr;
+    ACelestResourceNode* Best=nullptr;double BestScore=TNumericLimits<double>::Max();
+    const FVector Look=ViewDirection.GetSafeNormal();
     for(TActorIterator<ACelestResourceNode> It(Pawn->GetWorld());It;++It)
     {
-        const double Current=FVector::DistSquared(Pawn->GetActorLocation(),It->GetActorLocation());
-        if(It->IsAvailable()&&Current<=Distance&&CelestInteraction::Reachable(Pawn,*It))
-        {Best=*It;Distance=Current;}
+        if(!It->VisibleWithin(Pawn,SelectionRange))continue;
+        const FVector Delta=It->InteractionPoint()-Pawn->GetActorLocation();
+        const double Facing=FVector::DotProduct(Look,Delta.GetSafeNormal());
+        if(Facing<.82)continue;
+        const double Score=1.-Facing+.05*Delta.Size()/SelectionRange;
+        if(Score<BestScore){Best=*It;BestScore=Score;}
     }
     return Best;
 }
@@ -104,9 +120,10 @@ void ACelestGameMode::HarvestResource(ACelestPlayerController* PC,ACelestResourc
 {
     auto* State=InteractionPlayer(PC);
     if(!State||Revision!=State->Progress.Inventory.Revision||!IsValid(Resource)||!Resource->IsAvailable()||
-        !CelestInteraction::Reachable(PC->GetPawn(),Resource))return;
+        State->IsStunned()||!Resource->CanGather(PC->GetPawn()))return;
     auto Bag=State->Progress.Inventory;
-    if(!Bag.AddItem(Resource->ItemKey(),1)||!Resource->Claim())return;
+    if(!Bag.AddItem(Resource->ItemKey(),1)){PC->ClientInventoryNotice(TEXT("Kein Platz im Inventar."));return;}
+    if(!Resource->Claim())return;
     State->Progress.Inventory=MoveTemp(Bag);
     CompleteInventoryMutation(PC);
 }

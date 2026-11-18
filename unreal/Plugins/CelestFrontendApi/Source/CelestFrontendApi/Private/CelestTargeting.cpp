@@ -50,6 +50,7 @@ bool ACelestPlayerController::HasManualMovementInput() const
 }
 void ACelestPlayerController::CancelAttackApproach()
 {
+    CancelResourceApproach();
     const bool WasActive=ApproachRange>0;
     ApproachTarget.Reset();ApproachRange=0;ApproachBar=ApproachIndex=-1;ApproachNumber=0;bApproachAuto=false;ApproachSettled=-1;
     if(WasActive&&!HasManualMovementInput())if(auto* C=Cast<ACelestCharacter>(GetPawn()))
@@ -120,6 +121,7 @@ void ACelestPlayerController::TickAttackApproach()
 void ACelestPlayerController::EscapeCombat()
 {
     UE_LOG(LogTemp,Display,TEXT("[CelestTarget] escape"));
+    if(bResourceApproachActive){CancelResourceApproach();return;}
     if(QuantityWindow){CloseQuantity();return;}
     if(GameMenu&&GameMenu->IsInViewport()){ToggleMenu();return;}
     if(SkillsWindow&&SkillsWindow->IsInViewport()){ToggleSkills();return;}

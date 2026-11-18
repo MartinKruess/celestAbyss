@@ -28,6 +28,7 @@ public:
     virtual void Tick(float Seconds) override;
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
     void UpdateCareClock();
+    void ConfirmFeeding();
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestInventorySliceTest;
@@ -65,6 +66,9 @@ private:
     void CancelSlimeAttack();
     // Clients consume only the start of an idle gesture, never the care counters.
     UPROPERTY(Replicated) double HungerHintStartedAt=-1;
+    // All viewers need only the confirmed feeding reaction's start time.
+    UPROPERTY(Replicated) double FeedingStartedAt=-1;
+    FLinearColor SlimeTint() const;
     double LastCareAt=0.,LastHungerHintAt=-1.,NextCareDebugAt=0.;
     bool bCareClockStarted=false;
     void UpdateHungerHint(bool bIdle);

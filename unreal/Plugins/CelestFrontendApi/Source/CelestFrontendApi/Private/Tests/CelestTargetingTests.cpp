@@ -6,6 +6,7 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
+#include "CelestResourceNode.h"
 #include "CelestItemSlotWidget.h"
 #include "GameFramework/PlayerInput.h"
 #include "InputKeyEventArgs.h"
@@ -120,6 +121,52 @@ bool FCelestTargetingTest::RunTest(const FString&)
     PC->TickAttackApproach();
     TestFalse(TEXT("Approach moves after weapon draw evaluation has finished"),
         C->GetPendingMovementInputVector().IsNearlyZero());
+    // Resource targeting uses the camera direction and radial arrival, from every side.
+    PC->CancelAttackApproach();
+    T->SetActorEnableCollision(false);
+    auto* Resource=W->SpawnActor<ACelestResourceNode>(FVector(800,0,10),FRotator::ZeroRotator);
+    Resource->Configure(1);
+    const FVector Directions[]={FVector(1,0,0),FVector(-1,0,0),FVector(0,1,0),FVector(0,-1,0)};
+    for(const FVector& Side:Directions)
+    {
+        C->SetActorLocation(Resource->GetActorLocation()+Side*600.+FVector(0,0,90));
+        C->ConsumeMovementInputVector();C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+        const FVector Toward=(Resource->InteractionPoint()-C->GetActorLocation()).GetSafeNormal();
+        PC->SetControlRotation(Toward.Rotation());
+        TestEqual(TEXT("Looking at a resource acquires it from every side"),PC->FindGatherResource(),Resource);
+        TestNull(TEXT("Looking away never advertises F for that resource"),ACelestResourceNode::InView(C,-Toward));
+        PC->QueueResourceApproach(Resource);
+        TestTrue(TEXT("F queues automatic gathering instead of an out-of-range request"),PC->bResourceApproachActive);
+        TestTrue(TEXT("Movement approaches from the current side instead of a fixed point"),
+            FVector::DotProduct(C->GetPendingMovementInputVector().GetSafeNormal2D(),-Side)>.999);
+        C->SetActorLocation(Resource->GetActorLocation()+Side*150.+FVector(0,0,90));
+        TestTrue(TEXT("The entire ring around a resource is gatherable"),Resource->CanGather(C));
+        PC->TickResourceApproach();
+        TestTrue(TEXT("Arrival stops movement before issuing the harvest request"),C->GetPendingMovementInputVector().IsNearlyZero());
+        W->TimeSeconds+=.25;PC->TickResourceApproach();
+        TestFalse(TEXT("Arrival issues at most one gathering request"),PC->bResourceApproachActive);
+    }
+    C->SetActorLocation({0,0,100});PC->SetControlRotation(FRotator::ZeroRotator);
+    auto* ResourceWall=W->SpawnActor<AActor>();auto* ResourceWallBox=NewObject<UBoxComponent>(ResourceWall);
+    ResourceWall->SetRootComponent(ResourceWallBox);ResourceWallBox->InitBoxExtent(FVector(30,100,100));
+    ResourceWallBox->SetCollisionProfileName(TEXT("BlockAll"));ResourceWallBox->RegisterComponent();ResourceWall->SetActorLocation({400,0,100});
+    TestNull(TEXT("Occluded resources never advertise the F action"),PC->FindGatherResource());
+    PC->QueueResourceApproach(Resource);
+    TestFalse(TEXT("A wall cannot start an impossible gathering approach"),PC->bResourceApproachActive);
+    ResourceWall->Destroy();
+    PC->QueueResourceApproach(Resource);
+    PC->PlayerInput->InputKey(FInputKeyEventArgs(nullptr,INPUTDEVICEID_NONE,EKeys::W,IE_Pressed,FPlatformTime::Cycles64()));
+    PC->PlayerInput->ProcessInputStack({},.01f,false);PC->TickResourceApproach();
+    TestFalse(TEXT("Manual walking cancels automatic resource movement"),PC->bResourceApproachActive);
+    PC->PlayerInput->InputKey(FInputKeyEventArgs(nullptr,INPUTDEVICEID_NONE,EKeys::W,IE_Released,FPlatformTime::Cycles64()));
+    PC->PlayerInput->ProcessInputStack({},.01f,false);
+    PC->QueueResourceApproach(Resource);PC->EscapeCombat();
+    TestFalse(TEXT("Escape cancels gathering without collecting"),PC->bResourceApproachActive);
+    PC->QueueResourceApproach(Resource);PC->ResourceApproachProgress=W->GetTimeSeconds()-StuckSeconds-1.;
+    PC->TickResourceApproach();TestFalse(TEXT("Blocked walking cancels instead of running forever"),PC->bResourceApproachActive);
+    PC->QueueResourceApproach(Resource);Resource->Claim();PC->TickResourceApproach();
+    TestFalse(TEXT("Another player's harvest cancels the pending approach"),PC->bResourceApproachActive);
+    Resource->Destroy();
     W->DestroyWorld(false);return true;
 }
 #endif

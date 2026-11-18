@@ -208,6 +208,7 @@ void ACelestPlayerController::PlayerTick(float Seconds)
         ||FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)>FMath::Square(CelestTargeting::ReleaseRange))SetTrainingTarget(nullptr);}
     else if(TargetHUD&&TargetHUD->GetVisibility()!=ESlateVisibility::Collapsed)SetTrainingTarget(nullptr);
     TickAttackApproach();
+    TickResourceApproach();
     auto* Arm=GetPawn()->FindComponentByClass<USpringArmComponent>(); if(!Arm) return;
     if(CameraArm.Get()!=Arm) { CameraArm=Arm; CameraMinimum=Arm->TargetArmLength; CameraDistance=CameraMinimum; }
     Arm->TargetArmLength=FMath::FInterpTo(Arm->TargetArmLength,CameraDistance,Seconds,8.f);
@@ -254,8 +255,7 @@ void ACelestPlayerController::InteractPickup()
 {
     auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
-    if(auto* Resource=ACelestResourceNode::NearestAvailable(GetPawn()))
-    {if(const auto* State=GetPlayerState<ACelestPlayerState>())ServerHarvestResource(Resource,State->Progress.Inventory.Revision);}
+    if(auto* Resource=FindGatherResource())QueueResourceApproach(Resource);
     else if (auto* Item=FindNearbyPickup()) ServerPickupItem(Item);
     else if(auto* Storage=FindNearbyStorage())ServerOpenStorage(Storage);
     else if(auto* Merchant=FindNearbyMerchant())ServerOpenMerchant(Merchant);

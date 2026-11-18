@@ -55,6 +55,7 @@ public:
     UFUNCTION(Server,Reliable) void ServerFeedCompanion(const FString& PetId,const FString& ItemId,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerBuyPetMeat(int32 Amount,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerHarvestResource(class ACelestResourceNode* Resource,int32 Revision);
+    class ACelestResourceNode* FindGatherResource() const;
     UFUNCTION(Server,Reliable) void ServerOpenStorage(class ACelestStorageAccess* Access);
     UFUNCTION(Server,Reliable) void ServerTransferItem(const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerTransferGold(bool bDeposit,int64 Amount,int32 Revision);
@@ -125,6 +126,13 @@ private:
     void CancelAttackApproach();
     void QueueAttackApproach(class ACelestCreature* Target,double Range,int32 Bar,int32 Index,int32 Number,bool bAuto=false);
     void TickAttackApproach();
+    void QueueResourceApproach(class ACelestResourceNode* Resource);
+    void TickResourceApproach();
+    void CancelResourceApproach();
+    TWeakObjectPtr<class ACelestResourceNode> ResourceApproachTarget;
+    bool bResourceApproachActive=false;
+    double ResourceApproachStarted=0.,ResourceApproachProgress=0.,ResourceApproachSettled=-1.;
+    FVector ResourceApproachPosition=FVector::ZeroVector;
     TWeakObjectPtr<class ACelestCreature> ApproachTarget;
     int32 ApproachBar=-1,ApproachIndex=-1,ApproachNumber=0;
     double ApproachRange=0,ApproachStarted=0,ApproachProgress=0,ApproachSettled=-1;
