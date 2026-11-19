@@ -1,5 +1,6 @@
 #include "CelestItemSlotWidget.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionPortrait.h"
 #include "CelestCompanionCare.h"
 #include "CelestCompanionActor.h"
 #include "EngineUtils.h"
@@ -137,10 +138,13 @@ void UCelestItemSlotWidget::Refresh()
         if (auto* Position=Cast<UOverlaySlot>(Label->Slot))
         {
             Position->SetHorizontalAlignment(HAlign_Center);
-            Position->SetVerticalAlignment(VAlign_Center);
+            Position->SetVerticalAlignment(VAlign_Bottom);
         }
-        SkillIcon->SetVisibility(ESlateVisibility::Collapsed);
-        SetToolTipText(Data ? FText::FromString(CelestCompanions::DisplayName(*Pet)) : FText::GetEmpty());
+        FSlateBrush Portrait;
+        const bool HasPortrait=Pet&&CelestItemIconBrush(CelestCompanions::PortraitSource(*Pet),Portrait);
+        SkillIcon->SetBrush(HasPortrait?Portrait:FSlateBrush());
+        SkillIcon->SetVisibility(HasPortrait?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+        SetToolTipText(Data ? FText::FromString(CelestCompanions::PortraitTooltip(*Pet)) : FText::GetEmpty());
         return;
     }
     if (State.IsValid() && State->bCharacterLoaded)
@@ -155,6 +159,9 @@ void UCelestItemSlotWidget::Refresh()
     if(ItemActionMenu.IsValid()&&ActionItemId!=InstanceId)CloseItemActions();
     if(ItemActionMenu.IsValid()&&ItemActionInfo&&Item)UpdateCelestItemAmount(ItemActionInfo,Item->Amount);
     bCompanionCard=ItemDef && CelestCompanions::IsCard(ItemDef->Key);
+    FCelestItemDefinition CardView;
+    const auto* CardPet=bCompanionCard&&State.IsValid()?State->Progress.Companions.FindByPredicate([this](const auto& Pet){return Pet.Id==InstanceId;}):nullptr;
+    if(CardPet){CardView=CelestCompanions::PortraitCard(*ItemDef,*CardPet);ItemDef=&CardView;}
     Label->SetText(FText::FromString(bCompanionCard ? FString(TEXT("Pet")) : Item&&ItemDef
         ? FString::Printf(TEXT("%s\n%d"),ItemDef->Health>0?TEXT("HP"):ItemDef->Mana>0?TEXT("MP"):TEXT("X"),Item->Amount)
         : FString{}));
@@ -194,7 +201,7 @@ void UCelestItemSlotWidget::Refresh()
         {
             Help = TEXT("Begleiterkarte: Ziehe sie aus dem Inventar in die Formation.");
             const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==InstanceId;});
-            if (Pet) Help=CelestCompanions::DisplayName(*Pet)+TEXT("\n")+Help;
+            if (Pet) Help=CelestCompanions::PortraitTooltip(*Pet)+TEXT("\n")+Help;
         }
         // Hover describes the item; explicit actions live in the click menu.
         if(Bar>=0&&!bStoredMaterial)Help=TEXT("Klick: benutzen");
@@ -305,7 +312,9 @@ bool UCelestItemSlotWidget::OpenItemActions(const FVector2D& ScreenPosition)
     const FString ItemId=InstanceId;
     TWeakObjectPtr<ACelestPlayerController> WeakPlayer(PC);
     auto Body=SNew(SVerticalBox);
-    ItemActionInfo=MakeCelestItemInfoBox(this,*Definition,Item->Amount,Item->Category,TEXT(""),true);
+    const auto* CardPet=CelestCompanions::IsCard(Definition->Key)?State->Progress.Companions.FindByPredicate([this](const auto& Pet){return Pet.Id==InstanceId;}):nullptr;
+    const auto CardView=CardPet?CelestCompanions::PortraitCard(*Definition,*CardPet):*Definition;
+    ItemActionInfo=MakeCelestItemInfoBox(this,CardView,Item->Amount,Item->Category,CardPet?*CelestCompanions::PortraitTooltip(*CardPet):TEXT(""),true);
     Body->AddSlot().AutoHeight()[ItemActionInfo->TakeWidget()];
     Body->AddSlot().AutoHeight().Padding(14,0,14,8)
         [SNew(STextBlock).Font(CelestUi::CompactFont(13,true)).ColorAndOpacity(CelestUi::Accent()).Text(FText::FromString(TEXT("Aktionen")))];

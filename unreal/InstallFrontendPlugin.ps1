@@ -22,6 +22,9 @@ foreach($name in Get-SlimePoisonAssetNames){
 foreach($name in Get-SlimePetAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name));relative=('Content/Creatures/Slimes/Pets/'+$name)}
 }
+foreach($name in Get-SlimePortraitAssetNames){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/UI/Icons/Inventory/'+$name));relative=('Content/UI/Icons/Inventory/'+$name)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source

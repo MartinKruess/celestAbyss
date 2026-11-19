@@ -8,6 +8,11 @@ inline bool CelestItemIconBrush(const FString& Source,FSlateBrush& Brush,const F
 {
     const TCHAR* Path=nullptr;
 #include "CelestAssignedItemIcons.inl"
+    if(Source==TEXT("PetPortraits/GrayWolf"))Path=TEXT("/Game/UI/Icons/Inventory/T_CompanionGrayWolf.T_CompanionGrayWolf");
+    if(Source==TEXT("PetPortraits/BlueSlime"))Path=TEXT("/Game/UI/Icons/Inventory/T_CompanionBlueSlime.T_CompanionBlueSlime");
+    if(Source==TEXT("PetPortraits/GiantBlueSlime"))Path=TEXT("/Game/UI/Icons/Inventory/T_CompanionGiantBlueSlime.T_CompanionGiantBlueSlime");
+    if(Source==TEXT("PetPortraits/IronSlime"))Path=TEXT("/Game/UI/Icons/Inventory/T_CompanionIronSlime.T_CompanionIronSlime");
+    if(Source==TEXT("PetPortraits/PoisonSlime"))Path=TEXT("/Game/UI/Icons/Inventory/T_CompanionPoisonSlime.T_CompanionPoisonSlime");
     if(!Path)return false;
     auto* Texture=LoadObject<UTexture2D>(nullptr,Path,nullptr,LOAD_NoWarn);
     if(!Texture)return false;

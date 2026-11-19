@@ -20,6 +20,7 @@
 #include "CelestCompanionActor.h"
 #include "CelestCompanionNavigation.h"
 #include "CelestCompanionLocomotion.h"
+#include "CelestCompanionPortrait.h"
 #include "CelestCombatHit.h"
 #include "CelestWorldPickup.h"
 #include "CelestStorageAccess.h"
@@ -707,6 +708,24 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Successful capture removes the wild slime without kill loot"),WildSlime->bCorpseHidden);
     const auto* SlimeData=CelestCompanions::Definition(CaughtSlime.Variant);
     if(!TestNotNull(TEXT("The slime has a pet stat definition"),SlimeData))return false;
+    auto PortraitPet=CaughtSlime;PortraitPet.Name=TEXT("Slimie");PortraitPet.Level=40;
+    TSet<FString> PortraitAssets;
+    for(int32 Form=0;Form<4;++Form)
+    {
+        PortraitPet.Evolution=Form;
+        FSlateBrush Brush;
+        TestTrue(TEXT("Every slime form resolves to an approved portrait"),CelestItemIconBrush(CelestCompanions::PortraitSource(PortraitPet),Brush));
+        if(Brush.GetResourceObject())PortraitAssets.Add(Brush.GetResourceObject()->GetPathName());
+        const auto Help=CelestCompanions::PortraitTooltip(PortraitPet);
+        TestTrue(TEXT("Custom names never hide the actual evolved type in hover text"),Help.Contains(TEXT("Slimie"))&&Help.Contains(CelestCompanions::SlimeFormName(Form))&&Help.Contains(TEXT("40")));
+        FCelestItemDefinition PortraitDefinition;PortraitDefinition.Key=TEXT("pet-card-world-blue-slime");
+        const auto View=CelestCompanions::PortraitCard(PortraitDefinition,PortraitPet);
+        TestEqual(TEXT("Inventory and storage cards use the same pet portrait as formation"),View.Thumbnail,CelestCompanions::PortraitSource(PortraitPet));
+        TestTrue(TEXT("The catalog definition is not mutated for a pet instance"),PortraitDefinition.Thumbnail.IsEmpty());
+    }
+    TestEqual(TEXT("Base blue and three final evolutions have four distinct portraits"),PortraitAssets.Num(),4);
+    PortraitPet.Evolution=0;PortraitPet.LockedDiet=3;PortraitPet.TrustFeedings=20;
+    TestEqual(TEXT("An unfinished evolution keeps its base portrait"),CelestCompanions::PortraitSource(PortraitPet),FString(TEXT("PetPortraits/BlueSlime")));
     // Exercise actual ground movement, including acceleration, arrival and the teleport fallback.
     AddObstacle(FVector(31000,10000,-10),FVector(6500,1500,10));
     const FVector SavedOwnerLocation=Tamer->GetActorLocation();

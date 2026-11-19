@@ -3,6 +3,7 @@
 #include "CelestPlayerController.h"
 #include "CelestToolbarLockIcon.h"
 #include "CelestCompanionState.h"
+#include "CelestCompanionPortrait.h"
 #include "Components/Image.h"
 #include "Engine/Texture2D.h"
 #include "GameFramework/PlayerController.h"
@@ -332,10 +333,12 @@ void UCelestToolbarWidget::RefreshFormationCards()
         auto* FormationLabel=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex))));
         const FText FormationName=FText::FromString(CelestCompanions::DisplayName(*Pet));
         FormationLabel->SetText(FormationName);
-        FormationButton->SetToolTipText(FormationName);
+        FormationButton->SetToolTipText(FText::FromString(CelestCompanions::PortraitTooltip(*Pet)));
         auto* Portrait=CastChecked<UImage>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex))));
-        Portrait->SetVisibility(Pet->Variant==TEXT("world-gray-wolf") && Portrait->GetBrush().GetResourceObject()
-            ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+        FSlateBrush PetBrush;
+        const bool HasPortrait=CelestItemIconBrush(CelestCompanions::PortraitSource(*Pet),PetBrush);
+        Portrait->SetBrush(HasPortrait?PetBrush:FSlateBrush());
+        Portrait->SetVisibility(HasPortrait?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
     }
 }
 

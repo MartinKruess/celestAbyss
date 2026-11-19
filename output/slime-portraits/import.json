@@ -1,0 +1,26 @@
+[
+  {
+    "source": "unreal\\UI\\Portraits\\Slimes\\blueslime.png",
+    "sourceSha256": "1f7ecb39495e0bcc0540afcac6abb80815531105d27260fb2df357854be18df5",
+    "asset": "/Game/UI/Icons/Inventory/T_CompanionBlueSlime.T_CompanionBlueSlime",
+    "uiMaximumSize": 512
+  },
+  {
+    "source": "unreal\\UI\\Portraits\\Slimes\\giantblueslime.png",
+    "sourceSha256": "fc36fa2535f8f8bf89d389de835025b609fd9773ce1b8317455ec06f3328993b",
+    "asset": "/Game/UI/Icons/Inventory/T_CompanionGiantBlueSlime.T_CompanionGiantBlueSlime",
+    "uiMaximumSize": 512
+  },
+  {
+    "source": "unreal\\UI\\Portraits\\Slimes\\greenslime.png",
+    "sourceSha256": "029851567874d02cabe5df9266cd7149426a5a4647e0f54b61b6e5333d75ba6d",
+    "asset": "/Game/UI/Icons/Inventory/T_CompanionPoisonSlime.T_CompanionPoisonSlime",
+    "uiMaximumSize": 512
+  },
+  {
+    "source": "unreal\\UI\\Portraits\\Slimes\\ironslime.png",
+    "sourceSha256": "79788d1b5aff3dfcac811f26486f0ddc1aea71c4cb6f8c69ae64341d0e243d0e",
+    "asset": "/Game/UI/Icons/Inventory/T_CompanionIronSlime.T_CompanionIronSlime",
+    "uiMaximumSize": 512
+  }
+]

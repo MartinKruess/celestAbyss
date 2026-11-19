@@ -5,12 +5,16 @@ function Get-SlimePoisonAssetNames {
 function Get-SlimePetAssetNames {
     return @('M_Pet_Blue.uasset','MI_Pet_Blue.uasset','M_Pet_Poison.uasset','MI_Pet_Poison.uasset','M_Pet_Metal.uasset','MI_Pet_Metal.uasset','M_Pet_Water.uasset','MI_Pet_Water.uasset','M_Pet_WaterAir.uasset','SM_Pet_Metal_HeadScutes.uasset')
 }
+function Get-SlimePortraitAssetNames {
+    return @('T_CompanionBlueSlime.uasset','T_CompanionGiantBlueSlime.uasset','T_CompanionIronSlime.uasset','T_CompanionPoisonSlime.uasset')
+}
 function Get-FrontendSourceHashes {
     $root=Split-Path $PSScriptRoot
     $paths=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Plugins/CelestFrontendApi/Source') -Recurse -File | ForEach-Object FullName)
     $paths+=Join-Path $PSScriptRoot 'Config/CelestProjectileCollision.ini'
     foreach($name in Get-SlimePoisonAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name)}
     foreach($name in Get-SlimePetAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name)}
+    foreach($name in Get-SlimePortraitAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Inventory/'+$name)}
     $result=[ordered]@{}
     foreach($path in ($paths | Sort-Object)){$result[[IO.Path]::GetRelativePath($root,$path).Replace('\','/')]=(Get-FileHash -LiteralPath $path).Hash}
     return $result
