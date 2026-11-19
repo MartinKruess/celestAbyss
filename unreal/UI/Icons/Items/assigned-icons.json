@@ -65,6 +65,96 @@
       "sha256": "2a0bb4811f753f3653fd5a71f699cf914c958a17402a7c8035b6c0c6300ffb40",
       "assetName": "T_ItemApproved_11",
       "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_11.T_ItemApproved_11"
+    },
+    {
+      "source": "ItemImages/Originals/ghost-rose-extract.png",
+      "sha256": "acfd0f9bec84e01494e6f4fc81deb80a18ec6397c7022a57991428b2c4be41c8",
+      "assetName": "T_ItemApproved_12",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_12.T_ItemApproved_12"
+    },
+    {
+      "source": "ItemImages/Originals/ghost-rose.png",
+      "sha256": "0ecf743ad325ba22fbc37ee2c5310f9f9158304b4ed8321c79197f6fa8757561",
+      "assetName": "T_ItemApproved_13",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_13.T_ItemApproved_13"
+    },
+    {
+      "source": "ItemImages/Originals/dawn-petal.png",
+      "sha256": "ebb5dbe73672c8b8e97b104a54c3f411f7507d60119db0177bea900371deebed",
+      "assetName": "T_ItemApproved_14",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_14.T_ItemApproved_14"
+    },
+    {
+      "source": "ItemImages/Originals/duskbloom.png",
+      "sha256": "b179880fb9c17d6adcb469d25be5d63608d2eda8eaeb9d1ec89b20a463fb07c1",
+      "assetName": "T_ItemApproved_15",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_15.T_ItemApproved_15"
+    },
+    {
+      "source": "ItemImages/Originals/phoenix-feather.png",
+      "sha256": "19108d02f8f8f34ef9cdaaabc4d6d37aaf3cac8c44207ca19e76912c74aca582",
+      "assetName": "T_ItemApproved_16",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_16.T_ItemApproved_16"
+    },
+    {
+      "source": "ItemImages/Originals/dragon-tooth.png",
+      "sha256": "ca01b28e9a0add003bfd57b1f5c01a63d7bbcbe597b5bbb1a8e93f3788ad4786",
+      "assetName": "T_ItemApproved_17",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_17.T_ItemApproved_17"
+    },
+    {
+      "source": "ItemImages/Originals/snowdrop.png",
+      "sha256": "3abeca71f1b7fef3e5c53a0d090d05f74005df70c6cfffa6c05de40546dc88a1",
+      "assetName": "T_ItemApproved_18",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_18.T_ItemApproved_18"
+    },
+    {
+      "source": "ItemImages/Originals/shadow-lily.png",
+      "sha256": "7afc96a6ae26e5e84cca6edd4609d9cefaa0397a8f81c8b16a35c25a4f33420e",
+      "assetName": "T_ItemApproved_19",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_19.T_ItemApproved_19"
+    },
+    {
+      "source": "ItemImages/Originals/shadow-herb.png",
+      "sha256": "c9afa406cdf6d9cdf93be75aebe23434a8b3012aee09264abc09fed745f38fcc",
+      "assetName": "T_ItemApproved_20",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_20.T_ItemApproved_20"
+    },
+    {
+      "source": "ItemImages/Originals/blood-thistle.png",
+      "sha256": "0a96eda27d255db64c00d0cf145d8f558ab5ca364608f7fa40488df90e87ab80",
+      "assetName": "T_ItemApproved_21",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_21.T_ItemApproved_21"
+    },
+    {
+      "source": "ItemImages/Originals/mandrake-root.png",
+      "sha256": "325ad0872077fce3f67921503e84927509c982aea2d3b0b6727d4601f4ba6f25",
+      "assetName": "T_ItemApproved_22",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_22.T_ItemApproved_22"
+    },
+    {
+      "source": "ItemImages/Originals/raw-meat.png",
+      "sha256": "f0c5f50bfb1fbc82a309154941bb3624a633272767890f01192b83a203c435e2",
+      "assetName": "T_ItemApproved_23",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_23.T_ItemApproved_23"
+    },
+    {
+      "source": "ItemImages/Originals/iron-ore.png",
+      "sha256": "a794454ac0ee68670df0277b420e2197c1ace6e567b3077d2054c35dd72b3fa7",
+      "assetName": "T_ItemApproved_24",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_24.T_ItemApproved_24"
+    },
+    {
+      "source": "ItemImages/Originals/poison-mushroom.png",
+      "sha256": "d1497fe310cc5dd97ddf5ef0cc24aa371d24cba119987306fb89cc7967c70a38",
+      "assetName": "T_ItemApproved_25",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_25.T_ItemApproved_25"
+    },
+    {
+      "source": "ItemImages/Originals/berries.png",
+      "sha256": "9cd31304f755cbbd362992fca0e67aba9bb69ac21df70f69083e2fd098329b7f",
+      "assetName": "T_ItemApproved_26",
+      "assetPath": "/Game/UI/Icons/Items/Assigned/T_ItemApproved_26.T_ItemApproved_26"
     }
   ]
 }

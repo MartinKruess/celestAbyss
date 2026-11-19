@@ -1,0 +1,257 @@
+[
+  {
+    "source": "ItemImages/Originals/ghost-rose-extract.png",
+    "originalFilename": "ghostroseextract.png",
+    "sha256": "acfd0f9bec84e01494e6f4fc81deb80a18ec6397c7022a57991428b2c4be41c8",
+    "width": 1177,
+    "height": 1336,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 52.57,
+    "alphaAtLeast250Percent": 44.33,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/ghost-rose.png",
+    "originalFilename": "ghostrose.png",
+    "sha256": "0ecf743ad325ba22fbc37ee2c5310f9f9158304b4ed8321c79197f6fa8757561",
+    "width": 1201,
+    "height": 1309,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 56.47,
+    "alphaAtLeast250Percent": 36.5,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/dawn-petal.png",
+    "originalFilename": "Leuchtende Morgenblüte mit goldenen Akzenten-2.png",
+    "sha256": "ebb5dbe73672c8b8e97b104a54c3f411f7507d60119db0177bea900371deebed",
+    "width": 1330,
+    "height": 1182,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 56.18,
+    "alphaAtLeast250Percent": 40.17,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/duskbloom.png",
+    "originalFilename": "Magische Dämmerblüte mit leuchtenden Staubgefäßen-1.png",
+    "sha256": "b179880fb9c17d6adcb469d25be5d63608d2eda8eaeb9d1ec89b20a463fb07c1",
+    "width": 1312,
+    "height": 1199,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 59.01,
+    "alphaAtLeast250Percent": 34.65,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/phoenix-feather.png",
+    "originalFilename": "Leuchtende Phönixfeder in Flammen-3.png",
+    "sha256": "19108d02f8f8f34ef9cdaaabc4d6d37aaf3cac8c44207ca19e76912c74aca582",
+    "width": 1237,
+    "height": 1272,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 62.91,
+    "alphaAtLeast250Percent": 29.13,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/dragon-scales.png",
+    "originalFilename": "Irisierende Drachen-Schuppen-2.png",
+    "sha256": "bb253593714713dd3d74065f1a716adadd05a835b85597c54d6c1a9a325602a8",
+    "width": 1312,
+    "height": 1199,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 17.79,
+    "alphaAtLeast250Percent": 50.55,
+    "review": "background-remnants"
+  },
+  {
+    "source": "ItemImages/Originals/dragon-tooth.png",
+    "originalFilename": "Glühender Drachzahn mit Feuerrissen-1.png",
+    "sha256": "ca01b28e9a0add003bfd57b1f5c01a63d7bbcbe597b5bbb1a8e93f3788ad4786",
+    "width": 1199,
+    "height": 1312,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 67.18,
+    "alphaAtLeast250Percent": 30.83,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/snowdrop.png",
+    "originalFilename": "Realistische Schneeglöckchen mit Tautropfen-5.png",
+    "sha256": "3abeca71f1b7fef3e5c53a0d090d05f74005df70c6cfffa6c05de40546dc88a1",
+    "width": 1199,
+    "height": 1312,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 62.2,
+    "alphaAtLeast250Percent": 26.85,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/shadow-lily.png",
+    "originalFilename": "Leuchtende schwarze Schattenlilie-4.png",
+    "sha256": "7afc96a6ae26e5e84cca6edd4609d9cefaa0397a8f81c8b16a35c25a4f33420e",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 61.56,
+    "alphaAtLeast250Percent": 33.9,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/shadow-herb.png",
+    "originalFilename": "Magische Kräuterpflanze mit violetten Blüten-3.png",
+    "sha256": "c9afa406cdf6d9cdf93be75aebe23434a8b3012aee09264abc09fed745f38fcc",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 61.75,
+    "alphaAtLeast250Percent": 26.21,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/blood-thistle.png",
+    "originalFilename": "Blutdistel mit purpurroten Blüten-2.png",
+    "sha256": "0a96eda27d255db64c00d0cf145d8f558ab5ca364608f7fa40488df90e87ab80",
+    "width": 1263,
+    "height": 1246,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 61.98,
+    "alphaAtLeast250Percent": 26.15,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/mandrake-root.png",
+    "originalFilename": "Leuchtende Fantasy-Mandrake mit violetten Adern-1.png",
+    "sha256": "325ad0872077fce3f67921503e84927509c982aea2d3b0b6727d4601f4ba6f25",
+    "width": 1186,
+    "height": 1327,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 62.99,
+    "alphaAtLeast250Percent": 24.6,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/dawn-petal-alternative.png",
+    "originalFilename": "Leuchtende Blüte der Morgendämmerung.png",
+    "sha256": "f3378ee82ac05b9d3e6cedb6ef8b2dcb2f2bca17a0f0ab3e50a6650f3961f634",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 16.18,
+    "alphaAtLeast250Percent": 36.08,
+    "review": "background-remnants"
+  },
+  {
+    "source": "ItemImages/Originals/raw-meat.png",
+    "originalFilename": "rawsteak.png",
+    "sha256": "f0c5f50bfb1fbc82a309154941bb3624a633272767890f01192b83a203c435e2",
+    "width": 1263,
+    "height": 1246,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": false,
+    "fullyTransparentPercent": 60.86,
+    "alphaAtLeast250Percent": 36.99,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/iron-ore.png",
+    "originalFilename": "ironore.png",
+    "sha256": "a794454ac0ee68670df0277b420e2197c1ace6e567b3077d2054c35dd72b3fa7",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 49.95,
+    "alphaAtLeast250Percent": 47.62,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/poison-mushroom.png",
+    "originalFilename": "giftpilz.png",
+    "sha256": "d1497fe310cc5dd97ddf5ef0cc24aa371d24cba119987306fb89cc7967c70a38",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 51.46,
+    "alphaAtLeast250Percent": 42.48,
+    "review": "usable-original"
+  },
+  {
+    "source": "ItemImages/Originals/berries.png",
+    "originalFilename": "beeren.png",
+    "sha256": "9cd31304f755cbbd362992fca0e67aba9bb69ac21df70f69083e2fd098329b7f",
+    "width": 1254,
+    "height": 1254,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "square": true,
+    "fullyTransparentPercent": 57.92,
+    "alphaAtLeast250Percent": 37.69,
+    "review": "usable-original"
+  }
+]

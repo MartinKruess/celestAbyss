@@ -7,9 +7,10 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestItemIconTest,"Celest.ItemIcons.AssignedAssets",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestItemIconTest::RunTest(const FString&)
 {
-    for(const TCHAR* Source:{TEXT("ItemImages/Originals/heal0.png"),TEXT("ItemImages/Originals/heal1.png"),TEXT("ItemImages/Originals/heal2.png"),
-        TEXT("ItemImages/Originals/mana0.png"),TEXT("ItemImages/Originals/mana1.png"),TEXT("ItemImages/Originals/mana2.png"),
-        TEXT("ItemImages/Originals/gewöhnlich.png"),TEXT("ItemImages/Originals/ungewöhnlich.png"),TEXT("ItemImages/Originals/selten.png"),TEXT("ItemImages/Originals/unique bindungsstein.png")})
+    const TCHAR* Sources[]={
+#include "CelestAssignedItemIconSources.inl"
+    };
+    for(const TCHAR* Source:Sources)
     {FSlateBrush Brush;TestTrue(FString(Source),CelestItemIconBrush(Source,Brush));TestNotNull(TEXT("Texture is loaded"),Brush.GetResourceObject());}
     FSlateBrush Small,Medium,Large;
     TestTrue(TEXT("Small brew crop"),CelestItemIconBrush(TEXT("ItemImages/Originals/Elixiere0.png"),Small,FVector4(12,478,360,520)));

@@ -9,3 +9,18 @@
     if(Source==TEXT("ItemImages/Originals/ungewöhnlich.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_09.T_ItemApproved_09");
     if(Source==TEXT("ItemImages/Originals/selten.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_10.T_ItemApproved_10");
     if(Source==TEXT("ItemImages/Originals/unique bindungsstein.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_11.T_ItemApproved_11");
+    if(Source==TEXT("ItemImages/Originals/ghost-rose-extract.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_12.T_ItemApproved_12");
+    if(Source==TEXT("ItemImages/Originals/ghost-rose.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_13.T_ItemApproved_13");
+    if(Source==TEXT("ItemImages/Originals/dawn-petal.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_14.T_ItemApproved_14");
+    if(Source==TEXT("ItemImages/Originals/duskbloom.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_15.T_ItemApproved_15");
+    if(Source==TEXT("ItemImages/Originals/phoenix-feather.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_16.T_ItemApproved_16");
+    if(Source==TEXT("ItemImages/Originals/dragon-tooth.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_17.T_ItemApproved_17");
+    if(Source==TEXT("ItemImages/Originals/snowdrop.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_18.T_ItemApproved_18");
+    if(Source==TEXT("ItemImages/Originals/shadow-lily.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_19.T_ItemApproved_19");
+    if(Source==TEXT("ItemImages/Originals/shadow-herb.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_20.T_ItemApproved_20");
+    if(Source==TEXT("ItemImages/Originals/blood-thistle.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_21.T_ItemApproved_21");
+    if(Source==TEXT("ItemImages/Originals/mandrake-root.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_22.T_ItemApproved_22");
+    if(Source==TEXT("ItemImages/Originals/raw-meat.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_23.T_ItemApproved_23");
+    if(Source==TEXT("ItemImages/Originals/iron-ore.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_24.T_ItemApproved_24");
+    if(Source==TEXT("ItemImages/Originals/poison-mushroom.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_25.T_ItemApproved_25");
+    if(Source==TEXT("ItemImages/Originals/berries.png")) Path=TEXT("/Game/UI/Icons/Items/Assigned/T_ItemApproved_26.T_ItemApproved_26");

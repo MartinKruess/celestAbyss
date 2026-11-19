@@ -17,7 +17,7 @@ foreach($icon in $manifest.icons){
  $relative='Content/UI/Icons/Items/Assigned/'+$icon.assetName+'.uasset'
  $jobs+=@{source=(Join-Path $PSScriptRoot ('FrontendApiHost/'+$relative));relative=$relative}
 }
-foreach($name in @('Public/CelestInventoryTypes.h','Private/CelestInventoryProtocol.cpp','Private/CelestItemIcons.h','Private/CelestAssignedItemIcons.inl','Private/CelestItemSlotWidget.cpp','Private/Tests/CelestItemIconTests.cpp')){
+foreach($name in @('Public/CelestInventoryTypes.h','Private/CelestInventoryProtocol.cpp','Private/CelestItemIcons.h','Private/CelestAssignedItemIcons.inl','Private/CelestAssignedItemIconSources.inl','Private/CelestItemSlotWidget.cpp','Private/Tests/CelestItemIconTests.cpp')){
  $relative='Plugins/CelestFrontendApi/Source/CelestFrontendApi/'+$name
  $jobs+=@{source=(Join-Path $PSScriptRoot $relative);relative=$relative}
 }
@@ -44,5 +44,6 @@ if(!$text.Contains('DirectoriesToAlwaysCook=(Path="/Game/UI/Icons/Items/Assigned
  $text+="`r`n[/Script/UnrealEd.ProjectPackagingSettings]`r`n+DirectoriesToAlwaysCook=(Path=`"/Game/UI/Icons/Items/Assigned`")`r`n"
  [IO.File]::WriteAllText($config,$text,[Text.UTF8Encoding]::new($false))
 }
-@{projectRoot=$targetRoot;textures=$manifest.icons.Count;approvedItems=13;backupRoot=$backupRoot;files=$files;installedAtUtc=[DateTime]::UtcNow.ToString('o');nativeValidation='pending';visiblePIEVerified=$false} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoRoot 'ItemImages/unreal-installation.json') -Encoding utf8
+$catalog=Get-Content -LiteralPath (Join-Path $repoRoot 'data/item-images.json') -Raw | ConvertFrom-Json
+@{projectRoot=$targetRoot;textures=$manifest.icons.Count;approvedItems=$catalog.assignments.Count;backupRoot=$backupRoot;files=$files;installedAtUtc=[DateTime]::UtcNow.ToString('o');nativeValidation='pending';visiblePIEVerified=$false} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoRoot 'ItemImages/unreal-installation.json') -Encoding utf8
 Write-Output "Installed $($manifest.icons.Count) item textures and inventory rendering; backups: $backupRoot"
