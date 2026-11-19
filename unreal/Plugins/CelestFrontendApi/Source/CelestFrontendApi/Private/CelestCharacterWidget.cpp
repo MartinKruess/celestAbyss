@@ -22,6 +22,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/ScrollBox.h"
 #include "Components/Button.h"
+#include "Components/ButtonSlot.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
 namespace
@@ -204,7 +205,9 @@ void UCelestCharacterWidget::BuildCompanionCards()
         Button->SetToolTipText(FText::FromString(TEXT("Begleiter fokussieren (B)")));
         auto* Content=WidgetTree->ConstructWidget<UVerticalBox>();
         Content->SetVisibility(ESlateVisibility::HitTestInvisible);
-        Button->AddChild(Content);
+        auto* ContentSlot=CastChecked<UButtonSlot>(Button->AddChild(Content));
+        ContentSlot->SetHorizontalAlignment(HAlign_Fill);ContentSlot->SetVerticalAlignment(VAlign_Fill);
+        ContentSlot->SetPadding(FMargin(6,3));
         if (SlotIndex==0) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectFirstCompanion);
         if (SlotIndex==1) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectSecondCompanion);
         if (SlotIndex==2) Button->OnClicked.AddDynamic(this,&UCelestCharacterWidget::SelectThirdCompanion);
@@ -218,7 +221,7 @@ void UCelestCharacterWidget::BuildCompanionCards()
 
         auto* Track=WidgetTree->ConstructWidget<USizeBox>();
         Track->SetHeightOverride(12);
-        Content->AddChildToVerticalBox(Track);
+        Content->AddChildToVerticalBox(Track)->SetHorizontalAlignment(HAlign_Fill);
         auto* Layer=WidgetTree->ConstructWidget<UOverlay>();
         Track->AddChild(Layer);
         const FName BarName(*FString::Printf(TEXT("HudCompanionHealth%d"),SlotIndex));
@@ -306,7 +309,7 @@ void UCelestCharacterWidget::RefreshCompanionCards()
         SetCardStyle(*Button,PC->GetCompanionFocus()==SlotIndex);
 
         auto* Name=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionName%d"),SlotIndex))));
-        Name->SetText(FText::FromString(FString::Printf(TEXT("%d · %s"),SlotIndex+1,*CelestCompanions::DisplayName(*Pet))));
+        Name->SetText(FText::FromString(CelestCompanions::DisplayName(*Pet)));
         auto* Bar=CastChecked<UProgressBar>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionHealth%d"),SlotIndex))));
         const float Health=Active[SlotIndex]->GetHealthFraction();
         Bar->SetPercent(Health);

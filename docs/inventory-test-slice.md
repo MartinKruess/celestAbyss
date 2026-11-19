@@ -200,3 +200,31 @@ Voraussetzung, kein Stückpreiszusatz; Beschreibung und Formationsanleitung sind
 getrennt. Keine Gegenstände verbraucht und kein Pet verkauft. Die Karte bleibt
 geöffnet. Die bereits dokumentierten zwei Backendfehler sind unverändert;
 für diese Darstellungsänderung wurde die Backend-Gesamtsuite nicht neu ausgeführt.
+
+Weitere Vereinfachung am 19.11.2026: Inventar und Lager zeigen im Fußbereich
+die gemeinsame Goldmünze mit Zahl sowie nur belegte/maximale Plätze als Zahlen.
+Die Filter heißen im Hover „Alle Gegenstände“, „Ausrüstung“ und „Materialien“;
+Aufräumen verwendet ebenfalls nur diese kurze Bezeichnung. Die Goldmünze wird
+von Itemkarte und Fußbereich über denselben lokalen UI-Baustein gezeichnet.
+
+Petkarten oben links zeigen nur den Namen, ohne Formationsnummer und ohne
+Level. Ihre Lebensbalken füllen die verfügbare Innenbreite der Kästchen.
+Als erster Entwurf tragen die Formationskarten unten rechts einen kleinen
+Levelkreis rechts unten; die Zahl kommt aus dem vorhandenen Petdatensatz und
+wird auch für nicht beschworene Pets angezeigt. Die Petnamen in der Welt
+enthalten keinen Stufenzusatz. Wilde Monsteranzeigen bleiben unverändert.
+Es entstehen keine neuen replizierten Felder; Auswahl und Beschwörung bleiben
+unverändert.
+
+Abschluss dieses HUD-Entwurfs: Build, InventorySlice, alle 41 Kampfgruppen und
+14 native Frontend-Tests/29 isolierte HTTP-Anfragen bestanden. Nach bestätigter
+Abmeldung installiert und normaler Dieter-Beitritt mit Werten, vollständigem
+32er-Katalog und HUD geprüft. Im Livebild füllen die Lebensbalken oben die
+Kästchenbreite, Formationskreise zeigen 15/15/17, Weltlabels nur Ironie und
+Slimie. Inventarfuß sichtbar mit „10 / 64“ und Münze plus 26 geprüft; das Lager
+nutzt denselben Fußbereich, wurde hier nicht separat sichtbar geöffnet.
+Auswahl, Fütterung und Verkäufe wurden für diese Sichtprüfung nicht ausgelöst.
+Der Nutzer sammelt weitere Ideen: etwas mehr Slime-Transparenz als im aktuellen
+Stand, jedoch deutlich weniger als im ersten blassen Entwurf. Materialien
+wurden in diesem HUD-Schritt nicht verändert. Die bekannten Backendfehler
+bleiben unverändert; keine erneute Backend-Gesamtsuite für diese UI-Anpassung.

@@ -278,7 +278,8 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,5));
         auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
-        FormationCell->AddChild(FormationButton);
+        auto* CardOverlay=WidgetTree->ConstructWidget<UOverlay>();FormationCell->AddChild(CardOverlay);
+        auto* ButtonSlot=CardOverlay->AddChildToOverlay(FormationButton);ButtonSlot->SetHorizontalAlignment(HAlign_Fill);ButtonSlot->SetVerticalAlignment(VAlign_Fill);
         auto* FormationContent=WidgetTree->ConstructWidget<UVerticalBox>();
         FormationContent->SetVisibility(ESlateVisibility::HitTestInvisible);
         FormationButton->AddChild(FormationContent);
@@ -298,7 +299,13 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         FormationLabel->SetColorAndOpacity(CelestUi::Ink());
         FormationLabel->SetJustification(ETextJustify::Center);
         FormationLabel->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
-        FormationContent->AddChildToVerticalBox(FormationLabel);
+        FormationContent->AddChildToVerticalBox(FormationLabel)->SetPadding(FMargin(0,0,24,0));
+        auto* BadgeSize=WidgetTree->ConstructWidget<USizeBox>();BadgeSize->SetWidthOverride(26);BadgeSize->SetHeightOverride(26);
+        BadgeSize->SetVisibility(ESlateVisibility::HitTestInvisible);
+        auto* BadgeSlot=CardOverlay->AddChildToOverlay(BadgeSize);BadgeSlot->SetHorizontalAlignment(HAlign_Right);BadgeSlot->SetVerticalAlignment(VAlign_Bottom);BadgeSlot->SetPadding(FMargin(0,0,1,1));
+        auto* Badge=WidgetTree->ConstructWidget<UBorder>();Badge->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),13,CelestUi::Color(TEXT("A6BBC8")),1));Badge->SetPadding(FMargin(0));Badge->SetHorizontalAlignment(HAlign_Center);Badge->SetVerticalAlignment(VAlign_Center);BadgeSize->AddChild(Badge);
+        auto* Level=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),FName(*FString::Printf(TEXT("HudFormationLevel%d"),SlotIndex)));
+        Level->SetFont(CelestUi::CompactFont(11,true));Level->SetColorAndOpacity(CelestUi::Ink());Level->SetJustification(ETextJustify::Center);Badge->AddChild(Level);
         if (SlotIndex==0) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectFirstFormationCard);
         if (SlotIndex==1) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectSecondFormationCard);
         if (SlotIndex==2) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectThirdFormationCard);
@@ -321,7 +328,7 @@ void UCelestToolbarWidget::RefreshFormationCards()
             {return Entry.FormationSlot==SlotIndex;}) : nullptr;
         const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
         auto* FormationButton=CastChecked<UButton>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex))));
-        FormationButton->GetParent()->SetVisibility(Data ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+        FormationButton->GetParent()->GetParent()->SetVisibility(Data ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
         if (!Data) continue;
 
         const auto Color=CelestUi::Color(PC->GetCompanionSelection()==SlotIndex ? TEXT("D8B77D") : TEXT("344D60"));
@@ -333,6 +340,8 @@ void UCelestToolbarWidget::RefreshFormationCards()
         auto* FormationLabel=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex))));
         const FText FormationName=FText::FromString(CelestCompanions::DisplayName(*Pet));
         FormationLabel->SetText(FormationName);
+        auto* Level=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLevel%d"),SlotIndex))));
+        Level->SetText(FText::AsNumber(Pet->Level));
         FormationButton->SetToolTipText(FText::FromString(CelestCompanions::PortraitTooltip(*Pet)));
         auto* Portrait=CastChecked<UImage>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex))));
         FSlateBrush PetBrush;

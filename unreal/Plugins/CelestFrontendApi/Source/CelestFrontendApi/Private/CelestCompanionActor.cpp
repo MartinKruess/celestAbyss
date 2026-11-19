@@ -139,7 +139,7 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
     RefreshSize();
     if (const auto* Data=CelestCompanions::Definition(Variant))
     {
-        DisplayName=FString::Printf(TEXT("%s · Stufe %d"),Data->Name,Level);
+        DisplayName=Data->Name;
         const auto* Pawn=OwnerPawn.Get();
         const auto* State=Pawn ? Pawn->GetPlayerState<ACelestPlayerState>() : nullptr;
         const auto* Record=State ? State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;}) : nullptr;
@@ -151,7 +151,7 @@ void ACelestCompanionActor::UpdateLevel(int32 NewLevel)
         if(Record&&SlimeEvolution==0&&Record->LockedDiet==1)SlimeEvolution=6;
         if(bSlimePresentation)RefreshSlimeEvolution();
         const FString Name=Record ? CelestCompanions::DisplayName(*Record) : FString(Data->Type);
-        DisplayName=FString::Printf(TEXT("%s · Stufe %d"),*Name,Level);
+        DisplayName=Name;
         RefreshCombatHealth(Record ? Record->Trust : 0);
     }
     RefreshName();
