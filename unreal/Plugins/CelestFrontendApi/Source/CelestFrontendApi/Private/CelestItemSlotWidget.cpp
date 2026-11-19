@@ -200,16 +200,15 @@ void UCelestItemSlotWidget::Refresh()
         if (bCompanionCard)
         {
             Help = TEXT("Begleiterkarte: Ziehe sie aus dem Inventar in die Formation.");
-            const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==InstanceId;});
-            if (Pet) Help=CelestCompanions::PortraitTooltip(*Pet)+TEXT("\n")+Help;
         }
         // Hover describes the item; explicit actions live in the click menu.
         if(Bar>=0&&!bStoredMaterial)Help=TEXT("Klick: benutzen");
         if(ItemActionMenu.IsValid()||(FSlateApplication::IsInitialized()&&FSlateApplication::Get().AnyMenusVisible()))return;
-        const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,*Help):FText::GetEmpty();
+        const FString Identification=CardPet?CelestCompanions::CardIdentification(*CardPet):FString{};
+        const FText Tooltip=ItemDef?CelestItemInfo(*ItemDef,Item->Amount,*(Identification+TEXT("\n")+Help)):FText::GetEmpty();
         if(Tooltip.IsEmpty()){SetToolTip(nullptr);SetToolTipText(FText::GetEmpty());}
         else if(!GetToolTipText().EqualTo(Tooltip)||!GetToolTip()||GetToolTip()==SkillTooltip)
-        {SetToolTipText(Tooltip);SetToolTip(MakeCelestItemInfoBox(this,*ItemDef,Item->Amount,Item->Category,*Help));}
+        {SetToolTipText(Tooltip);SetToolTip(MakeCelestItemInfoBox(this,*ItemDef,Item->Amount,Item->Category,*Help,false,Identification));}
     }
 }
 FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPointerEvent& Event)
@@ -314,8 +313,9 @@ bool UCelestItemSlotWidget::OpenItemActions(const FVector2D& ScreenPosition)
     auto Body=SNew(SVerticalBox);
     const auto* CardPet=CelestCompanions::IsCard(Definition->Key)?State->Progress.Companions.FindByPredicate([this](const auto& Pet){return Pet.Id==InstanceId;}):nullptr;
     const auto CardView=CardPet?CelestCompanions::PortraitCard(*Definition,*CardPet):*Definition;
-    const FString PetHelp=CardPet?CelestCompanions::PortraitTooltip(*CardPet)+TEXT("\n")+CelestCompanions::Description(*CardPet):FString{};
-    ItemActionInfo=MakeCelestItemInfoBox(this,CardView,Item->Amount,Item->Category,*PetHelp,true);
+    const FString PetHelp=CardPet?TEXT("Begleiterkarte: Ziehe sie aus dem Inventar in die Formation."):FString{};
+    ItemActionInfo=MakeCelestItemInfoBox(this,CardView,Item->Amount,Item->Category,*PetHelp,true,
+        CardPet?CelestCompanions::CardIdentification(*CardPet):FString{},CardPet?CelestCompanions::Description(*CardPet):FString{});
     Body->AddSlot().AutoHeight()[ItemActionInfo->TakeWidget()];
     Body->AddSlot().AutoHeight().Padding(14,0,14,8)
         [SNew(STextBlock).Font(CelestUi::CompactFont(13,true)).ColorAndOpacity(CelestUi::Accent()).Text(FText::FromString(TEXT("Aktionen")))];

@@ -25,6 +25,12 @@ namespace CelestCompanions
         if(!Source.IsEmpty()){View.Thumbnail=Source;View.ThumbnailRegion=FVector4(0,0,0,0);}
         return View;
     }
+    inline FString CardIdentification(const FCelestCompanionRecord& Pet)
+    {
+        const auto* Data=Definition(Pet.Variant);
+        const FString Type=Pet.Variant==TEXT("world-blue-slime")?FString(SlimeFormName(Pet.Evolution)):Data?FString(Data->Type):FString{};
+        return DisplayName(Pet)==Type?FString::Printf(TEXT("Stufe %d"),Pet.Level):FString::Printf(TEXT("%s · Stufe %d"),*Type,Pet.Level);
+    }
     inline FString Description(const FCelestCompanionRecord& Pet,const FString& Language=TEXT("de"))
     {
         if(Pet.Variant==TEXT("world-blue-slime"))return SlimeFormDescription(Pet.Evolution,Language);

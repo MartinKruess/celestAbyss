@@ -174,3 +174,29 @@ Die eigene Sichtprüfung hat keine Trankbenutzung, Fütterung oder Aufteilung
 bestätigt und keine Gegenstände verbraucht. Anschließend hat der Nutzer die
 laufende Sitzung wieder übernommen. Die beiden oben dokumentierten bestehenden
 Backendfehler bleiben unverändert offen; Backendcode wurde nicht geändert.
+
+Itemkarten am 19.11.2026 vereinfacht: Voraussetzung Stufe 1 wird in Vorschau
+und fester Karte vollständig ausgeblendet; höhere Stufen bleiben sichtbar.
+Links steht der Verkaufswert als kleine gezeichnete Goldmünze mit Zahl, rechts
+die Menge. Der Wert gilt weiterhin für ein Exemplar, enthält aber keinen Zusatz
+„pro Stück“ und keinen weiteren Hovertext. Unverkäufliche Items bleiben
+ausdrücklich als „Nicht verkaufbar“ gekennzeichnet. Die Mengenaktualisierung
+nach Inventaränderungen verwendet weiterhin dasselbe ItemAmount-Element.
+
+Pet-Karten nennen den eigenen Namen einmal als Überschrift, darunter die Art
+und das Petlevel. Ist die Art bereits die Überschrift, steht darunter nur das
+Level. Die vollständige Petbeschreibung steht in der Beschreibung; die
+Verwendung enthält nur die Anleitung zum Verschieben in die Formation. Die
+ausführlichen Formations-Hovertexte bleiben unverändert. Spielregeln, Preise,
+Beschwörungsvoraussetzungen und Replikationsfelder wurden nicht geändert.
+
+Prüfung dieses Standes: Build, bestehender InventorySlice-Test, alle 41
+CombatReuse-Gruppen sowie 14 native Frontend-Tests mit 29 HTTP-Anfragen bestanden.
+Nach regulärer Abmeldung (keine aktive Spielsession) mit Hashprüfung installiert.
+Dieter ist normal mit Werten, vollständigem 32er-Katalog und HUD beigetreten.
+Vorschau und feste Karte des vorhandenen Wolfs Gustus sichtbar geprüft: einmaliger
+Name, Art und Petlevel, Münze mit 2000 links, Menge 1 rechts, keine Stufe-1-
+Voraussetzung, kein Stückpreiszusatz; Beschreibung und Formationsanleitung sind
+getrennt. Keine Gegenstände verbraucht und kein Pet verkauft. Die Karte bleibt
+geöffnet. Die bereits dokumentierten zwei Backendfehler sind unverändert;
+für diese Darstellungsänderung wurde die Backend-Gesamtsuite nicht neu ausgeführt.
