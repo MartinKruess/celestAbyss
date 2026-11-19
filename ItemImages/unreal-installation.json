@@ -1,6 +1,5 @@
 {
-  "textures": 11,
-  "projectRoot": "E:\\CelestAbyss_UE\\CelestAbyss",
+  "installedAtUtc": "2026-11-19T08:59:56.6765094Z",
   "files": [
     {
       "sha256": "CBCAD1D38602950FC58237B3F1732664B2B6802F7843F6E66833F188A16B52A4",
@@ -47,46 +46,70 @@
       "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_11.uasset"
     },
     {
-      "sha256": "E3DE4F99507ED6A4B47E4EF2B134B6AF705C6E8A9CA5A865AEA5C54CC74EF293",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Public\\CelestInventoryTypes.h"
+      "sha256": "820560494650D1B6DC3329D9D39B390F73F5677447D5FB088CCC30DF15CA5639",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_12.uasset"
     },
     {
-      "sha256": "1826A4C86AEE0A1FB14C0BA8FEE8A2CF85CC78C6598C55753FB380F0D5C68436",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestInventoryProtocol.cpp"
+      "sha256": "D63F26B0C693E70971AE1358989E9E59911884B7DBC28A3B5A95F39916DF85FC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_13.uasset"
     },
     {
-      "sha256": "09EEC00779C664DB6A73837C353F9D4D647D588BE9FE656F2D667DA65141E9C9",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestItemIcons.h"
+      "sha256": "864BBC6FD6B81A2E298F6FF03423B5C677D6AA773A9D8990D7C7DF616A3B22DA",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_14.uasset"
     },
     {
-      "sha256": "957250C72965C624E71A0CDC7BCD50CA37FE3DEDAC4AC951B5C55C595C4B8F81",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestAssignedItemIcons.inl"
+      "sha256": "FB9E786DDD307AAD9F1EBFAABD1128DB421E5BD26AD3F345B39C608AB272A23C",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_15.uasset"
     },
     {
-      "sha256": "339AF8CD7FAB4AF5C68FA6AAEEDFEBA4356753E6C8C674B3F583596468F7BC68",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\CelestItemSlotWidget.cpp"
+      "sha256": "7275DEE0342C13C802C8B04373BAC073AAF080B543F49C88F475C87650B36645",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_16.uasset"
     },
     {
-      "sha256": "2A106FD3C3E45EA39D0F073FC680822A3A2F4E2EB35A9CCB1104F4E3B674AEF3",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Source\\CelestFrontendApi\\Private\\Tests\\CelestItemIconTests.cpp"
+      "sha256": "0D88F1DB87ED5568C5C10038DD18419BFD62ABF88B62B56D71A63C2725C2B9FE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_17.uasset"
     },
     {
-      "sha256": "E14D44A042A10147941D844C7229B07DB3FBAF93527B9DEFAF21611B112CD425",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.dll"
+      "sha256": "A5C59C18BD60E504F759E906C52271A2B05CD357F8BB7614DB6F39376ADCEF3E",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_18.uasset"
     },
     {
-      "sha256": "4CCFFDA691D708851AB411E13ADAD28FCA20BCEE5DAF7C86182A146B275B92CD",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor-CelestFrontendApi.pdb"
+      "sha256": "68A84EC582768884B9364D6E9273ABB0FA0C8D3D7A5966E286077CC862A9B941",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_19.uasset"
     },
     {
-      "sha256": "5B3084BF2DB54B6C70E01F3B69BB6003B96A77D9E9EA7D1B660C02088FAC2B7D",
-      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Plugins\\CelestFrontendApi\\Binaries\\Win64\\UnrealEditor.modules"
+      "sha256": "5D9E81EA7C18B3E08400819D36F49C44CA32B31DF7D909009DBEDE8B97CD83EE",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_20.uasset"
+    },
+    {
+      "sha256": "BFB47788C7AE9AA30AC89E59498CE49C150E85763E8F3D478AACE4BCCF463E3F",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_21.uasset"
+    },
+    {
+      "sha256": "34559F70957D6D7AF613B06AACF6E1E002CE0AC9E0B9C26816D1FB20D8C0B3E4",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_22.uasset"
+    },
+    {
+      "sha256": "0C430715D66F53A519522D5927E984651A7A2B5369D9017DD50310EAD5D5B0CF",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_23.uasset"
+    },
+    {
+      "sha256": "B0EAEFDC08D1DD0B86506408E74F93268E4542AAE605FB66CB30F6705E085C08",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_24.uasset"
+    },
+    {
+      "sha256": "804CA6AABDEBDE5CD57DD219FD7AB88D93119F5FEA72B959B7EFD188681586C7",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_25.uasset"
+    },
+    {
+      "sha256": "41EAFE131ABEF07B17E0003F26152A98AB69CF077C8E1E4C83F9D9748F3F22AC",
+      "path": "E:\\CelestAbyss_UE\\CelestAbyss\\Content\\UI\\Icons\\Items\\Assigned\\T_ItemApproved_26.uasset"
     }
   ],
-  "approvedItems": 13,
-  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\ItemIconInstallBackup\\20261030-002736-670",
-  "visiblePIEVerified": false,
-  "nativeValidation": "passed",
-  "installedAtUtc": "2026-10-29T23:27:37.1699773Z",
-  "nativeTestLog": "tmp/item-icons-installed-tests.log"
+  "backupRoot": "E:\\CelestAbyss_UE\\CelestAbyss\\Saved\\CombatReuseBackup\\20261119-095956-086",
+  "nativeValidation": "Celest.ItemIcons.AssignedAssets passed",
+  "textures": 26,
+  "projectRoot": "E:/CelestAbyss_UE/CelestAbyss",
+  "approvedItems": 28,
+  "visiblePIEVerified": true
 }

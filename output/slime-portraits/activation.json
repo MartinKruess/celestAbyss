@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "pawn": "BP_ThirdPersonCharacter_C_0",
+  "skills": 32,
+  "toolbarPresent": true,
+  "petSellPrices": {
+    "pet-card-world-blue-slime": 2000,
+    "pet-card-world-gray-wolf": 2000
+  },
+  "resourceImages": {
+    "berries": "ItemImages/Originals/berries.png",
+    "test-pet-meat": "ItemImages/Originals/raw-meat.png",
+    "iron-ore": "ItemImages/Originals/iron-ore.png",
+    "poison-mushroom": "ItemImages/Originals/poison-mushroom.png"
+  }
+}

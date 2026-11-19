@@ -54,7 +54,12 @@ Der bekannte Backend-Gesamtstand des vorherigen Integrationsstands ist 765/767
 mit unveränderten Fehlern bei Butcher-Skill 14 und Schmetterschlag; die Gesamtsuite
 wurde für diese Bildzuordnung nicht erneut ausgeführt.
 
-Installation und Sichtprüfung im eigentlichen laufenden Spiel stehen noch aus.
-Die Neustartentscheidung aus der vorherigen Pet-Änderung ist weiterhin offen;
-der aktive Charakter wurde für den Import nicht abgemeldet. Keine Änderungen
-an Replikationsfeldern, Charakterinitialisierung, Futterregeln oder Spielwerten.
+Die Installation war zunächst bis zur Neustartentscheidung zurückgestellt.
+Nach Nutzerfreigabe am 19.11.2026 wurden der geprüfte Stand installiert und
+Backend, Dedicated sowie Client neu gestartet. Alle 26 installierten Itemtexturen
+stimmen per Hash mit dem Testhost überein. Dieter ist normal beigetreten; die vier
+Ressourcenreferenzen sind im geladenen Laufzeitkatalog bestätigt. Fleisch,
+Eisenerz, Giftpilz und Beeren wurden im tatsächlichen Inventar sichtbar geprüft.
+Das Inventar bleibt für den Nutzer geöffnet. `ItemImages/unreal-installation.json`
+enthält den aktualisierten Installationsnachweis. Keine Änderungen an
+Replikationsfeldern, Charakterinitialisierung, Futterregeln oder Spielwerten.

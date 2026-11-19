@@ -36,5 +36,11 @@ Persistenzfall wurde in der gezielten Zehnergruppe ausgeführt.
 Es wurden keine replizierten Structfelder und keine Charakterinitialisierung
 geändert. Verkauf eines echten Spieler-Pets wird zur Prüfung nicht ausgelöst;
 das zahlt und entfernt ausschließlich der isolierte native Test. Der geöffnete
-Spielclient verwendet bis zur Installation und zum Neustart weiter den vorherigen
-Modulstand; eine Live-Prüfung dieser neuen Fassung ist damit noch offen.
+Spielclient verwendete zunächst weiter den vorherigen Modulstand.
+
+Aktivierung am 19.11.2026 nach freigegebenem Neustart: keine aktive Spielsession
+vor dem Stoppen, 33 geänderte Dateien mit Hashprüfung installiert, Backend und
+Dedicated neu gestartet. Dieter ist regulär mit Pawn, Werten, vollständigem
+32er-Skillkatalog und HUD beigetreten. Der geladene Laufzeitkatalog bestätigt
+2.000 Gold Verkaufswert für beide Petarten. Eigene Pets wurden nicht verkauft.
+Der Live-Nachweis liegt in `output/slime-portraits/activation.json`.
