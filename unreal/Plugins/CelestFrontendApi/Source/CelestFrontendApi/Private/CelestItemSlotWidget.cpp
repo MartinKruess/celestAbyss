@@ -314,7 +314,8 @@ bool UCelestItemSlotWidget::OpenItemActions(const FVector2D& ScreenPosition)
     auto Body=SNew(SVerticalBox);
     const auto* CardPet=CelestCompanions::IsCard(Definition->Key)?State->Progress.Companions.FindByPredicate([this](const auto& Pet){return Pet.Id==InstanceId;}):nullptr;
     const auto CardView=CardPet?CelestCompanions::PortraitCard(*Definition,*CardPet):*Definition;
-    ItemActionInfo=MakeCelestItemInfoBox(this,CardView,Item->Amount,Item->Category,CardPet?*CelestCompanions::PortraitTooltip(*CardPet):TEXT(""),true);
+    const FString PetHelp=CardPet?CelestCompanions::PortraitTooltip(*CardPet)+TEXT("\n")+CelestCompanions::Description(*CardPet):FString{};
+    ItemActionInfo=MakeCelestItemInfoBox(this,CardView,Item->Amount,Item->Category,*PetHelp,true);
     Body->AddSlot().AutoHeight()[ItemActionInfo->TakeWidget()];
     Body->AddSlot().AutoHeight().Padding(14,0,14,8)
         [SNew(STextBlock).Font(CelestUi::CompactFont(13,true)).ColorAndOpacity(CelestUi::Accent()).Text(FText::FromString(TEXT("Aktionen")))];

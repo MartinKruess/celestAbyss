@@ -89,6 +89,24 @@ bool CelestCompanions::Catch(FCelestPlayState& State, const FString& Variant)
     return true;
 }
 
+bool CelestCompanions::Sell(FCelestPlayState& State,const FString& Id,int32 Amount)
+{
+    if(!IsValid(State))return false;
+    auto Copy=State;
+    const auto* Entry=Copy.Inventory.Entries.FindByPredicate([&](const auto& Item){return Item.InstanceId==Id;});
+    if(!Entry)return false;
+    if(IsCard(Entry->DefinitionId))
+    {
+        const auto* Pet=Copy.Companions.FindByPredicate([&](const auto& Item){return Item.Id==Id;});
+        if(!Pet||Pet->FormationSlot!=INDEX_NONE||Pet->bSummoned||Amount!=1||Entry->Amount!=1||Entry->DefinitionId!=CardKey(Pet->Variant))return false;
+        Copy.Companions.RemoveAll([&](const auto& Item){return Item.Id==Id;});
+    }
+    if(!Copy.Inventory.Sell(Id,Amount)||!IsValid(Copy))return false;
+    State.Inventory=MoveTemp(Copy.Inventory);
+    State.Companions=MoveTemp(Copy.Companions);
+    return true;
+}
+
 bool CelestCompanions::Move(FCelestPlayState& State, const FString& Id, int32 FormationSlot, int32 InventorySlot)
 {
     if (FormationSlot<INDEX_NONE || FormationSlot>=FormationCapacity) return false;

@@ -1,6 +1,7 @@
 {
   "key": "world-blue-slime",
-  "name_de": "Blauer Slime",
+  "name_de": "Slime",
+  "name_en": "Slime",
   "kind": "variant",
   "parentKey": "world-growth-draft",
   "version": 1,
@@ -10,7 +11,8 @@
   "taming": { "maximumBaseChance": 0.7, "bindingStoneKey": "binding-stone-common" },
   "companionType_de": "Slime",
   "companionRarity_de": "Gewöhnlich",
-  "companionDescription_de": "Ein kleiner blauer Slime, der dich mit federnden Körperstößen unterstützt.",
+  "companionDescription_de": "Ein kleiner, anpassungsfähiger Slime mit einem weichen, gallertartigen Körper.",
+  "companionDescription_en": "A small, adaptable slime with a soft, gelatinous body.",
   "rewards": { "experienceOnKill": { "multiplier": 0.5 } },
   "levelOneStats": {
     "maxHealth": 48,

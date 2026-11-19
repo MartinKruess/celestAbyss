@@ -99,7 +99,7 @@ void ACelestDevSlime::RespawnCreature()
 void ACelestDevSlime::RefreshCreature()
 {
     Super::RefreshCreature();
-    if(CreatureLabel)CreatureLabel->SetText(FText::FromString(FString::Printf(TEXT("%sBlauer Slime · Level %d\n%.0f / %.0f HP%s"),
+    if(CreatureLabel)CreatureLabel->SetText(FText::FromString(FString::Printf(TEXT("%sSlime · Level %d\n%.0f / %.0f HP%s"),
         bSelected?TEXT("> "):TEXT(""),Level,Health,MaxHealth,bDead?TEXT(" · tot"):TEXT(""))));
 }
 void ACelestDevSlime::Tick(float Seconds)

@@ -3,6 +3,7 @@
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
 #include "CelestItemIcons.h"
+#include "CelestCompanionPortrait.h"
 #include "CelestUiStyle.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -64,7 +65,11 @@ void UCelestMerchantWidget::NativeTick(const FGeometry& Geometry,float Seconds)
     Gold->SetText(FText::FromString(FString::Printf(TEXT("Gold: %lld"),Bag.Gold)));Items->ClearChildren();
     auto Entries=Bag.Entries;Entries.Sort([](const auto& A,const auto& B){return A.Slot<B.Slot;});
     for(const auto& E:Entries)if(const auto* D=Bag.Definition(E.DefinitionId))
-    {auto* Row=CreateWidget<UCelestMerchantRow>(PC);Row->Configure(E,*D,Bag.Revision);Items->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,3));}
+    {
+        const auto* Pet=S->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==E.InstanceId;});
+        const auto View=Pet?CelestCompanions::PortraitCard(*D,*Pet):*D;
+        auto* Row=CreateWidget<UCelestMerchantRow>(PC);Row->Configure(E,View,Bag.Revision);Items->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,3));
+    }
     if(Entries.IsEmpty()){auto* Empty=WidgetTree->ConstructWidget<UTextBlock>();Empty->SetText(FText::FromString(TEXT("Dein Inventar ist leer.")));Empty->SetColorAndOpacity(CelestUi::Ink());Items->AddChildToVerticalBox(Empty);}
 }
 void UCelestMerchantWidget::Close(){if(auto* PC=Cast<ACelestPlayerController>(GetOwningPlayer()))PC->CloseMerchant();}

@@ -724,6 +724,39 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         TestTrue(TEXT("The catalog definition is not mutated for a pet instance"),PortraitDefinition.Thumbnail.IsEmpty());
     }
     TestEqual(TEXT("Base blue and three final evolutions have four distinct portraits"),PortraitAssets.Num(),4);
+    const TCHAR* GermanForms[]={TEXT("Slime"),TEXT("Blauer Schleim"),TEXT("Eisen-Slime"),TEXT("Gift-Slime")};
+    const TCHAR* EnglishForms[]={TEXT("Slime"),TEXT("Blue Slime"),TEXT("Iron Slime"),TEXT("Poison Slime")};
+    for(int32 Form=0;Form<4;++Form)
+    {
+        TestEqual(TEXT("Slime forms have their approved German names"),FString(CelestCompanions::SlimeFormName(Form)),FString(GermanForms[Form]));
+        TestEqual(TEXT("Slime forms have their approved English names"),FString(CelestCompanions::SlimeFormName(Form,TEXT("en"))),FString(EnglishForms[Form]));
+        TestTrue(TEXT("Every form has a distinct German and English description"),FString(CelestCompanions::SlimeFormDescription(Form))!=CelestCompanions::SlimeFormDescription(Form,TEXT("en")));
+    }
+    for(const FString Variant:{FString(TEXT("world-blue-slime")),FString(TEXT("world-gray-wolf"))})
+    {
+        FCelestPlayState PetSale;
+        auto SaleDefinition=SlimeCard;SaleDefinition.Key=CelestCompanions::CardKey(Variant);SaleDefinition.bSellable=true;SaleDefinition.SellPrice=2000;
+        PetSale.Inventory.Definitions.Add(SaleDefinition);
+        TestTrue(TEXT("Sale fixture catches a real pet"),CelestCompanions::Catch(PetSale,Variant));
+        const FString PetSaleId=PetSale.Companions[0].Id;
+        TestFalse(TEXT("Formation pets cannot be sold directly"),CelestCompanions::Sell(PetSale,PetSaleId,1));
+        TestTrue(TEXT("The owned pet can be moved to the inventory before selling"),CelestCompanions::Move(PetSale,PetSaleId,INDEX_NONE,0));
+        TestFalse(TEXT("A pet sale cannot request two units"),CelestCompanions::Sell(PetSale,PetSaleId,2));
+        PetSale.Inventory.Gold=9007199254740990LL;
+        TestFalse(TEXT("Gold overflow rejects the complete pet sale"),CelestCompanions::Sell(PetSale,PetSaleId,1));
+        TestEqual(TEXT("Rejected sale retains the companion record"),PetSale.Companions.Num(),1);
+        TestEqual(TEXT("Rejected sale retains its inventory representation"),PetSale.Inventory.Entries.Num(),1);
+        PetSale.Inventory.Gold=0;
+        TestTrue(TEXT("A pet in storage is not a merchant inventory offer"),PetSale.Inventory.Transfer(PetSaleId,true,1));
+        TestFalse(TEXT("Stored pets cannot be sold remotely"),CelestCompanions::Sell(PetSale,PetSaleId,1));
+        TestTrue(TEXT("Stored pet can return to inventory"),PetSale.Inventory.Transfer(PetSaleId,false,1));
+        TestTrue(TEXT("Selling an owned pet succeeds"),CelestCompanions::Sell(PetSale,PetSaleId,1));
+        TestEqual(TEXT("One pet yields exactly 2000 gold"),PetSale.Inventory.Gold,2000LL);
+        TestTrue(TEXT("The sold pet and its card are removed together"),PetSale.Companions.IsEmpty()&&PetSale.Inventory.Entries.IsEmpty());
+        TestTrue(TEXT("The resulting companion state remains persistable"),CelestCompanions::IsValid(PetSale));
+        TestFalse(TEXT("Replaying a pet sale cannot pay twice"),CelestCompanions::Sell(PetSale,PetSaleId,1));
+        TestEqual(TEXT("Replayed pet sale preserves gold"),PetSale.Inventory.Gold,2000LL);
+    }
     PortraitPet.Evolution=0;PortraitPet.LockedDiet=3;PortraitPet.TrustFeedings=20;
     TestEqual(TEXT("An unfinished evolution keeps its base portrait"),CelestCompanions::PortraitSource(PortraitPet),FString(TEXT("PetPortraits/BlueSlime")));
     // Exercise actual ground movement, including acceleration, arrival and the teleport fallback.

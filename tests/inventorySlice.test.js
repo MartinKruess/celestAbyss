@@ -8,6 +8,32 @@ import {ItemModel} from '../models/itemSchema.js';
 
 const item=(slot, amount=1, instanceId='a'.repeat(32))=>({instanceId, definitionId:'small-heal-potion',slot,amount});
 
+test('all tamed pet representations have the approved merchant value',()=>{
+  const pets=[...runtimeItems.values()].filter(item=>item.key.startsWith('pet-card-'));
+  assert.ok(pets.length>=2);
+  for(const pet of pets){assert.equal(pet.sellPrice,2000);assert.equal(pet.sellable,true);assert.equal(pet.stackLimit,1);assert.equal(pet.questItem,false);}
+});
+
+test('neutral and evolved slime names and descriptions are stored in German and English',()=>{
+  const forms=JSON.parse(fs.readFileSync(new URL('../data/creatures/slime-forms.json',import.meta.url),'utf8')).forms;
+  assert.deepEqual(forms.map(form=>form.name_de),['Slime','Blauer Schleim','Eisen-Slime','Gift-Slime']);
+  assert.deepEqual(forms.map(form=>form.name_en),['Slime','Blue Slime','Iron Slime','Poison Slime']);
+  forms.forEach((form,index)=>{assert.equal(form.evolution,index);assert.ok(form.description_de);assert.ok(form.description_en);});
+});
+
+test('a sold pet persists only when its record and inventory representation are both removed',()=>{
+  const id='c'.repeat(32),variant='world-blue-slime';
+  const inventory={...emptyInventoryState(),entries:[{instanceId:id,definitionId:'pet-card-'+variant,slot:0,amount:1}]};
+  const pet={id,variant,level:1,experience:0,skillpoints:0,formationSlot:-1};
+  const state={position:[0,0,0],level:1,experience:0,skillpoints:0,moral:0,inventoryState:inventory,companions:[pet]};
+  assert.equal(normalizePlayState(state).companions.length,1);
+  const sold={...state,inventoryState:{...inventory,entries:[],gold:2000},companions:[]};
+  const saved=normalizePlayState(sold);
+  assert.equal(saved.inventoryState.gold,2000);assert.deepEqual(saved.companions,[]);
+  assert.throws(()=>normalizePlayState({...sold,companions:[pet]}),/INVALID_COMPANION_STATE/);
+  assert.throws(()=>normalizePlayState({...sold,inventoryState:inventory}),/INVALID_COMPANION_STATE/);
+});
+
 test('items without purchase offers never gain free offers from defaults or legacy zero strings',()=>{
   for(const raw of [{},{price:''},{price:0},{price:'0'}]){
     const item=new ItemModel({name:'non-purchasable-probe',sell:12,sellable:true,tradable:true,...raw});

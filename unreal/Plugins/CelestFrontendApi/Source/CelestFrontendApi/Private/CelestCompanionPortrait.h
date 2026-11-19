@@ -20,8 +20,15 @@ namespace CelestCompanions
     inline FCelestItemDefinition PortraitCard(const FCelestItemDefinition& Definition,const FCelestCompanionRecord& Pet)
     {
         auto View=Definition;
+        View.Name=DisplayName(Pet);
         const auto Source=PortraitSource(Pet);
         if(!Source.IsEmpty()){View.Thumbnail=Source;View.ThumbnailRegion=FVector4(0,0,0,0);}
         return View;
+    }
+    inline FString Description(const FCelestCompanionRecord& Pet,const FString& Language=TEXT("de"))
+    {
+        if(Pet.Variant==TEXT("world-blue-slime"))return SlimeFormDescription(Pet.Evolution,Language);
+        const auto* Data=Definition(Pet.Variant);
+        return Data?FString(Data->Description):FString{};
     }
 }

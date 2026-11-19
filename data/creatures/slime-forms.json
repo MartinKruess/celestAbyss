@@ -1,0 +1,8 @@
+{
+  "forms": [
+    {"evolution":0,"name_de":"Slime","name_en":"Slime","description_de":"Ein kleiner, anpassungsfähiger Slime mit einem weichen, gallertartigen Körper.","description_en":"A small, adaptable slime with a soft, gelatinous body."},
+    {"evolution":1,"name_de":"Blauer Schleim","name_en":"Blue Slime","description_de":"Ein entwickelter Slime mit einem kräftig blauen Körper und eingeschlossenen Luftblasen. Er ist auf schnelle Nahkampfangriffe und Wasserangriffe spezialisiert.","description_en":"An evolved slime with a vivid blue body and trapped air bubbles. It specializes in fast melee attacks and water attacks."},
+    {"evolution":2,"name_de":"Eisen-Slime","name_en":"Iron Slime","description_de":"Ein schwerer Slime mit einer stählernen, weiterhin beweglichen Oberfläche. Im Kampf formt sein Körper schützende Platten.","description_en":"A heavy slime with a steel-like surface that remains flexible. In combat, its body forms protective plates."},
+    {"evolution":3,"name_de":"Gift-Slime","name_en":"Poison Slime","description_de":"Ein giftgrüner Slime mit dunklen Schlieren und eingeschlossenen Blasen. Er greift aus der Entfernung mit Gift an.","description_en":"A poison-green slime with dark streaks and trapped bubbles. It attacks from a distance with poison."}
+  ]
+}

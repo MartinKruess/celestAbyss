@@ -66,6 +66,7 @@ namespace CelestCompanions
     bool IsValid(const FCelestPlayState& State);
     bool CanCatch(const FCelestPlayState& State, const FString& Variant);
     bool Catch(FCelestPlayState& State, const FString& Variant);
+    bool Sell(FCelestPlayState& State,const FString& Id,int32 Amount);
     bool Move(FCelestPlayState& State, const FString& Id, int32 FormationSlot, int32 InventorySlot);
     bool GrantExperience(FCelestCompanionRecord& Pet,const FCelestStatProfile& Profile,int64 Award,int32 BreedRank);
     void AwardActiveExperience(UWorld* World,ACelestPlayerController* Player,int64 Award,const ACelestCreature& Creature);

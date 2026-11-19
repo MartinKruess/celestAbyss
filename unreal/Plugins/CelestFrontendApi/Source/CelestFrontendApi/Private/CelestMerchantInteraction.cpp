@@ -4,6 +4,7 @@
 #include "CelestGameMode.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
+#include "CelestCompanionState.h"
 #include "EngineUtils.h"
 
 void ACelestPlayerController::ServerOpenMerchant_Implementation(ACelestMerchant* Merchant)
@@ -55,7 +56,7 @@ void ACelestGameMode::SellItem(ACelestPlayerController* PC,const FString& Id,int
     if(!CanUseMerchant(PC))return;
     auto* S=PC->GetPlayerState<ACelestPlayerState>();auto& Bag=S->Progress.Inventory;
     if(Revision!=Bag.Revision)return;
-    if(!Bag.Sell(Id,Amount)){PC->ClientInventoryNotice(TEXT("Dieser Gegenstand oder diese Menge kann nicht verkauft werden."));return;}
+    if(!CelestCompanions::Sell(S->Progress,Id,Amount)){PC->ClientInventoryNotice(TEXT("Dieser Gegenstand oder diese Menge kann nicht verkauft werden."));return;}
     CompleteInventoryMutation(PC);
     PC->ClientInventoryNotice(TEXT("Gegenstand verkauft. Gold wurde gutgeschrieben."));
 }

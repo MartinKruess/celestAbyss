@@ -89,6 +89,16 @@ namespace CelestCompanions
         if(Pet.TrustFeedings==TrustFeedingLimit&&Pet.Evolution==0)Pet.Evolution=Pet.LockedDiet;
         return true;
     }
-    inline const TCHAR* SlimeFormName(int32 Evolution)
-    { return Evolution==1?TEXT("Entwickelter blauer Slime"):Evolution==2?TEXT("Eisen-Slime"):Evolution==3?TEXT("Gift-Slime"):TEXT("Slime"); }
+    struct FSlimeFormText { const TCHAR* NameDe;const TCHAR* NameEn;const TCHAR* DescriptionDe;const TCHAR* DescriptionEn; };
+    inline const FSlimeFormText& SlimeFormText(int32 Evolution)
+    {
+        static const FSlimeFormText Forms[]={
+#include "CelestSlimeForms.inl"
+        };
+        return Forms[FMath::Clamp(Evolution,0,3)];
+    }
+    inline const TCHAR* SlimeFormName(int32 Evolution,const FString& Language=TEXT("de"))
+    {const auto& Form=SlimeFormText(Evolution);return Language.StartsWith(TEXT("en"))?Form.NameEn:Form.NameDe;}
+    inline const TCHAR* SlimeFormDescription(int32 Evolution,const FString& Language=TEXT("de"))
+    {const auto& Form=SlimeFormText(Evolution);return Language.StartsWith(TEXT("en"))?Form.DescriptionEn:Form.DescriptionDe;}
 }

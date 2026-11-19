@@ -519,9 +519,10 @@ void UCelestInventoryWidget::RefreshCompanionDetails()
     const bool bHasNextLevel=Pet->ExperienceToNext>0;
     Label(TEXT("CompanionSkillpoints"),FString::Printf(TEXT("Skillpunkte %d"),Pet->Skillpoints));
     Label(TEXT("CompanionName"),CelestCompanions::DisplayName(*Pet));
+    const FString PetType=Pet->Variant==TEXT("world-blue-slime")?FString(CelestCompanions::SlimeFormName(Pet->Evolution)):FString(Data->Type);
     Label(TEXT("CompanionIdentification"),Data->Rarity[0]
-        ? FString::Printf(TEXT("Typ %s · Seltenheit %s"),Data->Type,Data->Rarity)
-        : FString::Printf(TEXT("Typ %s"),Data->Type));
+        ? FString::Printf(TEXT("Typ %s · Seltenheit %s"),*PetType,Data->Rarity)
+        : FString::Printf(TEXT("Typ %s"),*PetType));
     Label(TEXT("CompanionLevel"),FString::Printf(TEXT("Stufe %d"),Pet->Level));
     Label(TEXT("CompanionExperienceLabel"),bHasNextLevel
         ? FString::Printf(TEXT("%s / %s EP"),*FText::AsNumber(Pet->Experience/100.).ToString(),
@@ -531,7 +532,7 @@ void UCelestInventoryWidget::RefreshCompanionDetails()
         bHasNextLevel ? FMath::Clamp(Pet->Experience/(100.*Pet->ExperienceToNext),0.,1.) : 1.);
     Label(TEXT("CompanionTrustLabel"),FString::Printf(TEXT("Vertrauen %d %%"),Pet->Trust));
     CastChecked<UProgressBar>(GetWidgetFromName(TEXT("CompanionTrustBar")))->SetPercent(Pet->Trust/100.f);
-    Label(TEXT("CompanionInfo"),Data->Description);
+    Label(TEXT("CompanionInfo"),Pet->Variant==TEXT("world-blue-slime")?CelestCompanions::SlimeFormDescription(Pet->Evolution):Data->Description);
     FNumberFormattingOptions WholeFormat;
     WholeFormat.SetMaximumFractionalDigits(0);
     FNumberFormattingOptions DecimalFormat;
