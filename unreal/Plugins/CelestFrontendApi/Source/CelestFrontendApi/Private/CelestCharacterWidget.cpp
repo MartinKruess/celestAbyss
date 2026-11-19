@@ -236,7 +236,7 @@ void UCelestCharacterWidget::BuildCompanionCards()
         BarSlot->SetVerticalAlignment(VAlign_Fill);
         const FName StatusName(*FString::Printf(TEXT("HudCompanionStatus%d"),SlotIndex));
         auto* Status=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),StatusName);
-        Status->SetFont(CelestUi::CompactFont(9,true));
+        Status->SetFont(CelestUi::CompactFont(8,true));
         Status->SetColorAndOpacity(CelestUi::Ink());
         auto* StatusSlot=Layer->AddChildToOverlay(Status);
         StatusSlot->SetHorizontalAlignment(HAlign_Center);

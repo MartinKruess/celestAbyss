@@ -46,9 +46,9 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* Anchor = Canvas->AddChildToCanvas(ToolbarRow);
     Anchor->SetAnchors(FAnchors(.5f, 1));
     Anchor->SetAlignment(FVector2D(.5f, 1));
-    Anchor->SetPosition(FVector2D(0, -10));
+    Anchor->SetPosition(FVector2D(0, -5));
     Anchor->SetAutoSize(true);
-    constexpr float FormationWidth = 104.f;
+    constexpr float FormationWidth = 98.8f;
     constexpr float FormationGap = 18.f;
     // Balance the formation column so the action slots stay centered.
     auto* LeftSpace = WidgetTree->ConstructWidget<USpacer>();
@@ -173,7 +173,7 @@ void UCelestToolbarWidget::NativeOnInitialized()
     ExperienceReadout->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("142737")).CopyWithNewOpacity(.96f), 4, CelestUi::Experience().CopyWithNewOpacity(.5f), 1));
     ExperienceReadout->AddChild(ExperienceLabel);
     auto* ReadoutSlot = Canvas->AddChildToCanvas(ExperienceReadout); ReadoutSlot->SetAnchors(FAnchors(.5f, 1));
-    ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -30)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
+    ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -25)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
     RefreshExperienceVisibility();
     StaminaArea=WidgetTree->ConstructWidget<USizeBox>(); StaminaArea->SetHeightOverride(5);
     Main->AddChildToVerticalBox(StaminaArea)->SetPadding(FMargin(0,4,0,0));
@@ -233,7 +233,7 @@ void UCelestToolbarWidget::RefreshExperienceVisibility()
     if (auto* Position = Cast<UCanvasPanelSlot>(ExperienceReadout->Slot))
     {
         const bool ExtraSlot = ExtraCompanionSlot && ExtraCompanionSlot->GetVisibility() != ESlateVisibility::Collapsed;
-        Position->SetPosition(FVector2D(bExperiencePinned && ExtraSlot ? 26.f : 0.f, bExperiencePinned ? -166.f : -30.f));
+        Position->SetPosition(FVector2D(bExperiencePinned && ExtraSlot ? 26.f : 0.f, bExperiencePinned ? -161.f : -25.f));
     }
 }
 bool UCelestToolbarWidget::CanAssignToBar(ECelestToolbarBar Bar, ECelestToolbarEntryKind Entry) const
@@ -273,9 +273,9 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
     for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
     {
         auto* FormationCell=WidgetTree->ConstructWidget<USizeBox>();
-        FormationCell->SetWidthOverride(104);
-        FormationCell->SetHeightOverride(74);
-        Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,5));
+        FormationCell->SetWidthOverride(98.8f);
+        FormationCell->SetHeightOverride(70.3f);
+        Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,4.75f));
         auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
         auto* CardOverlay=WidgetTree->ConstructWidget<UOverlay>();FormationCell->AddChild(CardOverlay);
@@ -284,26 +284,26 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         FormationContent->SetVisibility(ESlateVisibility::HitTestInvisible);
         FormationButton->AddChild(FormationContent);
         auto* PortraitBox=WidgetTree->ConstructWidget<USizeBox>();
-        PortraitBox->SetWidthOverride(48);
-        PortraitBox->SetHeightOverride(48);
+        PortraitBox->SetWidthOverride(45.6f);
+        PortraitBox->SetHeightOverride(45.6f);
         auto* PortraitSlot=FormationContent->AddChildToVerticalBox(PortraitBox);
         PortraitSlot->SetHorizontalAlignment(HAlign_Center);
-        PortraitSlot->SetPadding(FMargin(0,0,0,3));
+        PortraitSlot->SetPadding(FMargin(0,0,0,2.85f));
         auto* Portrait=WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex)));
         Portrait->SetBrushFromTexture(WolfPortrait);
         PortraitBox->AddChild(Portrait);
         auto* FormationLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex)));
-        FormationLabel->SetFont(CelestUi::CompactFont(10,true));
+        FormationLabel->SetFont(CelestUi::CompactFont(9,true));
         FormationLabel->SetColorAndOpacity(CelestUi::Ink());
         FormationLabel->SetJustification(ETextJustify::Center);
         FormationLabel->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
-        FormationContent->AddChildToVerticalBox(FormationLabel)->SetPadding(FMargin(0,0,24,0));
-        auto* BadgeSize=WidgetTree->ConstructWidget<USizeBox>();BadgeSize->SetWidthOverride(26);BadgeSize->SetHeightOverride(26);
+        FormationContent->AddChildToVerticalBox(FormationLabel)->SetPadding(FMargin(0,0,22.8f,0));
+        auto* BadgeSize=WidgetTree->ConstructWidget<USizeBox>();BadgeSize->SetWidthOverride(24.7f);BadgeSize->SetHeightOverride(24.7f);
         BadgeSize->SetVisibility(ESlateVisibility::HitTestInvisible);
         auto* BadgeSlot=CardOverlay->AddChildToOverlay(BadgeSize);BadgeSlot->SetHorizontalAlignment(HAlign_Right);BadgeSlot->SetVerticalAlignment(VAlign_Bottom);BadgeSlot->SetPadding(FMargin(0,0,1,1));
-        auto* Badge=WidgetTree->ConstructWidget<UBorder>();Badge->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),13,CelestUi::Color(TEXT("A6BBC8")),1));Badge->SetPadding(FMargin(0));Badge->SetHorizontalAlignment(HAlign_Center);Badge->SetVerticalAlignment(VAlign_Center);BadgeSize->AddChild(Badge);
+        auto* Badge=WidgetTree->ConstructWidget<UBorder>();Badge->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),12.35f,CelestUi::Color(TEXT("A6BBC8")),1));Badge->SetPadding(FMargin(0));Badge->SetHorizontalAlignment(HAlign_Center);Badge->SetVerticalAlignment(VAlign_Center);BadgeSize->AddChild(Badge);
         auto* Level=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),FName(*FString::Printf(TEXT("HudFormationLevel%d"),SlotIndex)));
         Level->SetFont(CelestUi::CompactFont(11,true));Level->SetColorAndOpacity(CelestUi::Ink());Level->SetJustification(ETextJustify::Center);Badge->AddChild(Level);
         if (SlotIndex==0) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectFirstFormationCard);

@@ -20,6 +20,8 @@ inline void BuildCelestCharacterHud(UWidgetTree* Tree)
 {
     auto* Canvas = Tree->ConstructWidget<UCanvasPanel>(); Tree->RootWidget = Canvas;
     auto* Width = Tree->ConstructWidget<USizeBox>(); Width->SetWidthOverride(385);
+    // Scale the whole HUD together, including pet cards and the attached badges.
+    Width->SetRenderTransformPivot(FVector2D::ZeroVector);Width->SetRenderScale(FVector2D(.8f,.8f));
     auto* Anchor = Canvas->AddChildToCanvas(Width); Anchor->SetAutoSize(true); Anchor->SetPosition({24,24});
     auto* Panel = Tree->ConstructWidget<UBorder>(); Panel->SetPadding(FMargin(12,10));
     Panel->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")).CopyWithNewOpacity(.94f), 7, CelestUi::Color(TEXT("344D60"))));

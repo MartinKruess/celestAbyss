@@ -228,3 +228,25 @@ Der Nutzer sammelt weitere Ideen: etwas mehr Slime-Transparenz als im aktuellen
 Stand, jedoch deutlich weniger als im ersten blassen Entwurf. Materialien
 wurden in diesem HUD-Schritt nicht verändert. Die bekannten Backendfehler
 bleiben unverändert; keine erneute Backend-Gesamtsuite für diese UI-Anpassung.
+
+Größenentwurf: Das gesamte HUD oben links wird mit Faktor 0,8 um seinen
+linken oberen Ursprung verkleinert, einschließlich Rahmen, Schriften, Petkarten
+und angehängter Abzeichen. Pet-Lebensprozente verwenden zusätzlich Schriftgröße
+8 statt 9. Die langen Lebensbalken behalten ihre relative Innenbreite.
+Die Formationskarten sind in beiden Dimensionen um 5 Prozent verkleinert;
+Porträts 45,6 statt 48, Karten 98,8 × 70,3 statt 104 × 74 UI-Einheiten.
+Formationsnamen verwenden Größe 9 statt 10; Levelzahlen bleiben lesbar bei 11.
+Die ausbalancierten seitlichen Abstände halten die Aktionsplätze zentriert.
+Hotkey-/XP-Leiste und ihre XP-Auslese liegen gemeinsam fünf UI-Einheiten tiefer;
+deren Größen und innere Abstände bleiben unverändert. Slime-Materialien bleiben
+unverändert beim bisherigen Stand.
+
+Prüfung des Größenentwurfs: Build, InventorySlice, alle 41 CombatReuse-Gruppen
+und 14 native Frontend-Tests/29 HTTP-Anfragen bestanden. Nach bestätigter
+Abmeldung mit Hashprüfung installiert. Dieter ist normal mit Werten, 32 Skills
+und HUD beigetreten. Das kompaktere obere HUD, die kleinere Prozentanzeige,
+die kleineren Formationskarten und ihre lesbaren Levelkreise wurden im Livebild
+geprüft; Hotkeys und XP-Leiste bleiben zentriert und liegen etwas tiefer.
+Keine Spielwerte oder Replikationsfelder geändert. Das Spiel bleibt für den
+Größenvergleich geöffnet. Die bekannten zwei Backendfehler bleiben unverändert;
+die Backend-Gesamtsuite wurde für diese UI-Skalierung nicht erneut ausgeführt.
