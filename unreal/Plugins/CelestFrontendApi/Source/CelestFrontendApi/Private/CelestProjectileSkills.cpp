@@ -1,5 +1,6 @@
 #include "CelestCharacter.h"
 #include "CelestRoguePresentation.h"
+#include "CelestRogueExecution.h"
 #include "CelestButcherPresentation.h"
 #include "CelestAdventurerExecution.h"
 #include "CelestPlayerState.h"
@@ -187,6 +188,11 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
     if (Skill->Number == 248 || Skill->Number == 249)
         StopAutoAttack();
     // No payment or cooldown yet. The server revalidates on successful release.
+    if (CelestRogue::IsClass(State->Character.ClassKey) && CelestRogueExecution::HasTimedContacts(Skill->Number))
+    {
+        StartRogueTimedStrike(*Skill, Rank, Target);
+        return;
+    }
     CancelHealingAura();
     CastingSkill = Skill->Number;
     CastAction.AttackRank = Rank;
@@ -325,6 +331,7 @@ void ACelestCharacter::CancelSkillCast()
 }
 void ACelestCharacter::CompleteSkillCast()
 {
+    if (CastAction.TimedStrike.bActive) return; // Only the scheduled contact may release these strikes.
     if (CastingSkill == 150)
     {
         CompleteCompanionBuff();

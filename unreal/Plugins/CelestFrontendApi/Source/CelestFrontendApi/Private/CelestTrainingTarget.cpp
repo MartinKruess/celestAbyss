@@ -83,6 +83,7 @@ float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event,
     FCelestDamageEvent Prepared;const FDamageEvent* Effective=&Event;
     if(Event.IsOfType(FCelestDamageEvent::ClassID)){Prepared=static_cast<const FCelestDamageEvent&>(Event);Effective=&Prepared;if(Prepared.bHasDamageParts&&(!Prepared.Parts.IsValid()||!FMath::IsNearlyEqual(Prepared.Parts.Total(),double(Damage),FMath::Max(1e-3,FMath::Abs(double(Damage))*1e-6))))return 0;if(auto* S=Prepared.PassiveSource.Get())S->PrepareTargetPassiveHit(Prepared.PassiveActionId,this,Prepared);}
     const double Resolved=ResolveIncomingDamage(Prepared.bHasDamageParts?Prepared.Parts.Total():Damage,*Effective,EventInstigator,&Outcome);
+    if(Prepared.ResolvedOutcome)*Prepared.ResolvedOutcome=Outcome;
     // The character enforces the default exclusion. Only the explicit local
     // Dedicated development flag permits souls for end-to-end VFX testing.
     if(Prepared.SkillNumber==186&&!bDamageImmune&&!Outcome.bMissed&&(Resolved>0||Outcome.bBlocked))

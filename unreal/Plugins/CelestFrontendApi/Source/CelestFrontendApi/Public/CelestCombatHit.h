@@ -25,6 +25,9 @@ struct FCelestDamageEvent : FDamageEvent
     uint64 PassiveActionId=0;
     TWeakObjectPtr<class ACelestPlayerState> PassiveSource;
     TArray<FCelestDebuffSpec> Debuffs;
+    // Optional server-only receipt for a follow-up that depends on this exact roll.
+    // Shared ownership keeps copied events safe; no second hit/crit roll is needed.
+    TSharedPtr<CelestCombat::FHitOutcome> ResolvedOutcome;
     virtual int32 GetTypeID() const override { return ClassID; }
     virtual bool IsOfType(int32 ID) const override { return ID==ClassID||FDamageEvent::IsOfType(ID); }
 };

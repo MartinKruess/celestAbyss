@@ -21,6 +21,7 @@ struct FCelestCastContext
     TWeakObjectPtr<class ACelestCompanionActor> SupportTarget;
     int32 SupportPulses=0;
     TWeakObjectPtr<class ACelestCreature> Target;
+    FCelestTimedStrikeState TimedStrike;
     FTimerHandle Timer;
 };
 
@@ -37,6 +38,7 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     friend class FCelestExtendedPhysicalAreaTest;
     friend class FCelestDanceRockTest;
     friend class FCelestRogueAreaTest;
+    friend class FCelestRogueTimingTest;
     friend class FCelestBreakthroughTest;
     friend class FCelestInventorySliceTest;
 #endif
@@ -239,6 +241,8 @@ private:
     // The replicated skill number is presentation; this context is Dedicated-only.
     FCelestCastContext CastAction;
     void FinishSkillAction();
+    void StartRogueTimedStrike(const FCelestSkillSummary& Skill, const FCelestProjectileRank& Rank, class ACelestCreature* Target);
+    void ReleaseRogueTimedStrike();
     void StartCompanionBuff(const FCelestSkillSummary& Skill);
     void CompleteCompanionBuff();
     void PulseLifeTransfer();
