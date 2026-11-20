@@ -258,7 +258,11 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                 (Rogue?RoguePoses:Butcher?ButcherPoses:Adventurer?AdventurerPoses:KnightPoses)[MeleeState].Get())
             {
                 FPoseContext Reference(Output);Reference.ResetToRefPose();FAnimationPoseData Data(Reference);
-                Clip->GetAnimationPose(Data,FAnimExtractContext(FMath::Fmod(Clock,FMath::Max(.001,double(Clip->GetPlayLength()))),false));
+                // The reviewed Rogue Fight pose is authored at frame zero;
+                // its export's final frame is unposed. Hold the approved pose.
+                const double PoseTime=Rogue && !Moving && MeleeState==3 ? 0. :
+                    FMath::Fmod(Clock,FMath::Max(.001,double(Clip->GetPlayLength())));
+                Clip->GetAnimationPose(Data,FAnimExtractContext(PoseTime,false));
                 const auto& Bones=Output.Pose.GetBoneContainer();
                 const auto Root=Bones.GetCompactPoseIndexFromSkeletonIndex(Clip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(TEXT("root")));
                 if(Root.IsValid())

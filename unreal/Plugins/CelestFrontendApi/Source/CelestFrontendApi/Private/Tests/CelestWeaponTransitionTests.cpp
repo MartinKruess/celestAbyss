@@ -71,6 +71,20 @@ bool FCelestWeaponTransitionTest::RunTest(const FString&)
         C->BowPresentation=1;C->UpdateWeaponTransition(5);TestTrue(TEXT("Drawing finishes equipped"),C->IsWeaponEquipped());
         C->SetWeaponMounted(true);TestTrue(TEXT("Mount request is retained"),C->bWeaponMounted);
     }
+    C->SetWeaponMounted(false);C->SetFieldWeaponsDrawn(true);
+    C->ServerSetBowReady_Implementation(false);C->Tick(0);
+    TestEqual(TEXT("Untargeted Rogue retains field stance"),int32(C->BowPresentation),1);
+    C->ServerSetBowReady_Implementation(true);C->Tick(0);
+    TestEqual(TEXT("Target selection alone requests reviewed fourth Rogue pose"),int32(C->BowPresentation),3);
+    TestFalse(TEXT("Selecting a target does not start autoattack"),C->bAutoAttackActive);
+    C->GetCharacterMovement()->Velocity=FVector(450,0,0);C->Tick(0);
+    TestEqual(TEXT("Running with target retains drawn combat state"),int32(C->BowPresentation),3);
+    C->ServerSetBowReady_Implementation(false);C->Tick(0);
+    TestEqual(TEXT("Clearing target returns to field stance during movement"),int32(C->BowPresentation),1);
+    C->SetFieldWeaponsDrawn(false);C->ServerSetBowReady_Implementation(true);C->Tick(0);
+    TestEqual(TEXT("Safe area still overrides selected target"),int32(C->BowPresentation),0);
+    C->SetFieldWeaponsDrawn(true);C->SetWeaponMounted(true);C->Tick(0);
+    TestEqual(TEXT("Mount still overrides selected target"),int32(C->BowPresentation),0);
     auto* Run=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun"));
     TestNotNull(TEXT("Chosen dagger running clip is bound"),Run);
     GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
@@ -103,6 +117,21 @@ bool FCelestWeaponTransitionLocomotionTest::RunTest(const FString&)
             Body->SetDisablePostProcessBlueprint(true);Body->TickAnimation(0,false);Body->RefreshBoneTransforms();
             for(const auto& Bone:Lower)TestTrue(FString::Printf(TEXT("%s draw/stow preserves %s"),Key,*Bone.Key.ToString()),Bone.Value.Equals(Body->GetSocketTransform(Bone.Key,RTS_Component),.001));
         }
+    }
+    S->Character.ClassKey=TEXT("villian");C->BowPresentation=3;C->WeaponTransitionWeight=0;
+    C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
+    auto* Fight=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Rogue/Stances/A_Rogue_Fight"));
+    Body->SetDisablePostProcessBlueprint(true);Body->PlayAnimation(Fight,false);Body->SetPosition(0,false);
+    Body->TickAnimation(0,false);Body->RefreshBoneTransforms();
+    const double ReviewedPelvis=Body->GetSocketTransform(TEXT("pelvis"),RTS_Component).GetLocation().Z;
+    Body->PlayAnimation(Walk,true);Body->SetDisablePostProcessBlueprint(false);
+    for(int32 I=0;I<120;++I){Body->TickAnimation(1.f/60,false);Body->RefreshBoneTransforms();}
+    for(int32 I=0;I<60;++I)
+    {
+        Body->TickAnimation(.011f+float(I%3)*.006f,false);Body->RefreshBoneTransforms();
+        const double Actual=Body->GetSocketTransform(TEXT("pelvis"),RTS_Component).GetLocation().Z;
+        TestTrue(FString::Printf(TEXT("Reviewed Rogue Fight crouch retained: %.3f vs authored %.3f"),Actual,ReviewedPelvis),
+            FMath::Abs(Actual-ReviewedPelvis)<.2);
     }
     W->DestroyWorld(false);return true;
 }

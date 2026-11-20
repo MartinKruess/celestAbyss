@@ -17,5 +17,5 @@ struct FCelestDpsMeter
     double Duration(double /*Now*/) const {return Last>=0?FMath::Max(0.,Last-Started):0.;}
     double Dps(double Now) const {return Total/FMath::Max(1.,Duration(Now));}
     FString Text(double Now) const
-    {return FString::Printf(TEXT("Gesamtschaden: %.0f\nSchaden / Sekunde: %.1f\nDauer: %.1f s"),Total,Dps(Now),Duration(Now));}
+    {return FString::Printf(TEXT("DMG: %.0f\nDPS: %.1f\nDauer: %.1f s"),Total,Dps(Now),Duration(Now));}
 };

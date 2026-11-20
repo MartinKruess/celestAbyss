@@ -57,3 +57,34 @@ Kontakt- und Vorbereitungsanbindung siehe `docs/sword-animation-selection.md`.
 Die abschließende Live-Kontaktsichtung von Schattenschlag #92 ist noch offen;
 die native Zeitachsen-/Tarnungsprüfung ist bestanden. Während der Prüfung
 übernahm der Benutzer wieder die Spielsteuerung; die laufende Sitzung blieb offen.
+
+Nachtrag Zielhaltung und Anzeigen: Bei ausgewähltem Ziel nimmt der Schurke
+außerhalb sicherer Bereiche die vorhandene vierte Pose `A_Rogue_Fight` ein;
+ohne Ziel bleibt die gezogene Grundhaltung. Reine Zielwahl startet keinen
+Autoangriff. Stadt und Reittier behalten Vorrang. Beim Laufen wird weiterhin
+die bereits zugeordnete Dolch-Laufanimation verwendet; Standclips und Docks
+werden dafür nicht verändert. Die neun Trainingsblöcke heißen einheitlich
+`Trainingspuppe`, mit den kurzen Messzeilen `DMG`, `DPS`, `Dauer`. Die ringförmige
+Gruppe bleibt einzeln und als Fläche angreifbar; ihre Positionen bleiben erhalten.
+
+Bei der Sichtprüfung zeigte sich zusätzlich: `A_Rogue_Fight` ist ein kurzer
+Zweiframe-Export. Frame 0 enthält die ausgearbeitete Pose, der Export-Endframe
+ist ungestellt. Fortlaufendes Sampeln ließ den Stand zwischen beiden wechseln.
+Die Laufzeit hält deshalb ausschließlich bei stehendem Schurken in Pose 4
+Frame 0 fest; die unabhängige Atmung und vorhandene Dolch-Laufanimation bleiben
+aktiv. Die Animationsassets selbst werden nicht verändert. Die Regression
+vergleicht die Standhöhe über wechselnde Samplezeiten mit Frame 0 auf demselben
+Spielmesh, einschließlich dessen Retargeting.
+
+Abschließende Freigabe: alle 45 nativen Kampfgruppen und 14 API-Tests bestanden,
+Protokolle `tmp/rogue-target-stance-{build,combat,http}.log`. Installation nach
+normaler Speicherung und null aktiven Spielsitzungen, zuletzt Sicherung
+`Saved/CombatReuseBackup/20261120-135851-926`.
+
+Danach normaler Dedicated-Beitritt mit Schurki, geladenem Charakter, 2836 HP,
+3037 MP und Skillleiste. Grundhaltung ohne Ziel, Tab auf Ziel 2, gehaltene
+gebeugte Pose 4 mit Dolchen vor dem Körper und erneutes Tab zum Abwählen mit
+Rückkehr in die Grundhaltung wurden live betrachtet. Kein Angriff und keine
+Messwertänderung durch Zielwahl. Front-/Schrägansicht sowie die kurzen
+Trainingsanzeigen geprüft. Mehrclient-Sichtprüfung bleibt offen; die laufende
+Sitzung wurde dem Benutzer am Trainingsplatz überlassen.

@@ -649,7 +649,7 @@ void ACelestCharacter::Tick(float Seconds)
                      CelestButcher::IsGroundSlam(CastingSkill) || CelestButcher::UsesDirectStrikePresentation(CastingSkill))));
             const bool bUseFightPose = AutoAttack.bEnabled || PendingMeleeHand != INDEX_NONE || bAnimatedCast;
             // Locomotion must not sheath a weapon while the target remains selected.
-            Next = bUseFightPose ? 3 : bFieldWeaponsDrawn ? (bBowTargetSelected ? 2 : 1) : 0;
+            Next = bUseFightPose ? 3 : bFieldWeaponsDrawn ? (bBowTargetSelected ? (bRogue ? 3 : 2) : 1) : 0;
         }
         if (CelestArrow::IsAutoAttackClass(State->Character.ClassKey) && !State->bDead && State->Health.Current > 0)
         {
