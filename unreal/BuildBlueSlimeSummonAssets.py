@@ -25,10 +25,10 @@ if (Enabled < .5) return 1.;
 float3 n = normalize(Normal.xyz);
 float3 side = normalize(cross(float3(0,0,1),n));
 float3 d = Position - Center.xyz;
-clip(dot(d,n));
 float2 aperture = float2(dot(d,side),d.z) / max(Opening.xy*.5,float2(1,1));
-clip(1.-dot(aperture,aperture));
-return 1.;
+float visible = step(0.,dot(d,n)) * step(dot(aperture,aperture),1.);
+clip(visible-.5);
+return visible;
 '''
 gate=next((n for n in expressions if isinstance(n,u.MaterialExpressionCustom) and str(n.get_editor_property('description'))=='Per-pet portal clipping'),None)
 if not gate:
@@ -49,6 +49,10 @@ if not gate:
  product=node('Multiply');connect(old,product,'A');connect(gate,product,'B')
  assert E.connect_material_property(product,'',output)
 gate.set_editor_property('code',code)
+# Blue uses legacy Opacity. Explicitly return the spatial coverage as well as
+# discarding hidden fragments; retain the approved transparency outside entry.
+opacity=E.get_material_property_input_node(m,u.MaterialProperty.MP_OPACITY)
+assert opacity and gate in E.get_inputs_for_material_expression(m,opacity)
 errors=E.recompile_material(m)
 assert not errors, '\n'.join(str(e) for e in errors)
 assert A.save_loaded_asset(m,False)
@@ -60,6 +64,6 @@ if not profile:
 assert profile and A.save_loaded_asset(profile,False)
 stats=E.get_statistics(m)
 assert stats.num_pixel_shader_instructions>0 and stats.num_vertex_shader_instructions>0
-report=dict(material=path,originalBlend=old_blend,blend=str(m.get_editor_property('blend_mode')),profile=profile.get_path_name(),statistics=str(stats),backup=str(backup))
+report=dict(material=path,originalBlend=old_blend,blend=str(m.get_editor_property('blend_mode')),profile=profile.get_path_name(),activeClipOutput='Opacity',statistics=str(stats),backup=str(backup))
 (ROOT/'tmp/blue-slime-portal-assets.json').write_text(json.dumps(report,indent=2))
 u.log('BLUE_SLIME_PORTAL_ASSETS_SAVED '+json.dumps(report))

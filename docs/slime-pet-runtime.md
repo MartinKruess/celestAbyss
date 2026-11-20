@@ -85,3 +85,25 @@ Das ist ein erster spielbarer Arbeitsstand, keine Freigabe sämtlicher Blickwink
 
 Keine fehlgeschlagenen Gruppen im Integrationsgate. Die zuvor bekannten Arbeiten
 an anderen Waffenhaltungen (insbesondere Armbrust-Standhöhe) bleiben getrennt.
+
+### Sichtbarkeitsprüfung nach Rückmeldung
+
+Die Figur soll im gesamten Spawnraum aus jeder Richtung unsichtbar bleiben.
+Die Freigabe erfolgt pro Fragment an der Portalebene, nicht als Umschalten der
+ganzen Figur und nicht über Kamera-/Blickrichtung. `VerifyBlueSlimePortalSurface.py`
+rendert dafür den echten blauen Körper jeweils vollständig hinter der Ebene,
+teilweise durchtretend und vollständig davor aus Front-, Seiten- und Rückansicht.
+`TestBlueSlimePortalPixels.ps1` vergleicht diese neun Fälle mit leeren und
+unmaskierten Kontrollbildern. Alle neun Vergleiche bestanden: hinter der Ebene
+jeweils null sichtbare Körperpixel, beim Durchtreten nur ein Teil, danach die
+vollständige Darstellung. Die explizite Opacity-Rückgabe zusätzlich zum Discard
+ändert den normalen Transparenzpfad nicht.
+
+Wichtig: Auch die historische Shaderfassung besteht dieselben Rendervergleiche.
+Eine reine Shaderursache für die Nutzerrückmeldung ist damit nicht belegt.
+Der normale Dedicated-Beitritt mit Dieter sowie eine neue Ironie-Beschwörung
+wurden erneut geprüft; die frühe Aufnahme zeigt den Körper vollständig verborgen.
+Die 47 nativen Gruppen und 14 API-Tests bestehen weiterhin. Welche Kreatur beim
+gemeldeten Fehler betroffen war, ist zur gezielten Reproduktion noch offen.
+Andere Formen verwenden weiterhin den bisherigen Beschwörungspfad ohne dieses
+Blue-Profil; keine allgemeine Anbindung oder Fehlerbehebung aller Formen behaupten.
