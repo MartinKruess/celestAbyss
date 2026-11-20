@@ -12,6 +12,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
+#include "UObject/UnrealType.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestWeaponTransitionTest,"Celest.Weapons.TransitionZones",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
@@ -85,6 +86,22 @@ bool FCelestWeaponTransitionTest::RunTest(const FString&)
     TestEqual(TEXT("Safe area still overrides selected target"),int32(C->BowPresentation),0);
     C->SetFieldWeaponsDrawn(true);C->SetWeaponMounted(true);C->Tick(0);
     TestEqual(TEXT("Mount still overrides selected target"),int32(C->BowPresentation),0);
+    C->SetWeaponMounted(false);C->ServerSetBowReady_Implementation(false);
+    C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
+    auto* CastProperty=FindFProperty<FIntProperty>(C->GetClass(),TEXT("CastingSkill"));
+    if(TestNotNull(TEXT("Confirmed cast state is reflected"),CastProperty))
+    for(const TCHAR* Class:{TEXT("adventurer"),TEXT("knight"),TEXT("villian"),TEXT("hunter"),TEXT("summoner")})
+    {
+        S->Character.ClassKey=Class;C->SetFieldWeaponsDrawn(false);
+        for(int32 Call:{136,137})
+        {
+            CastProperty->SetPropertyValue_InContainer(C,Call);C->Tick(0);
+            TestEqual(TEXT("Companion call in safe area leaves weapon stowed"),int32(C->BowPresentation),0);
+        }
+        C->SetFieldWeaponsDrawn(true);CastProperty->SetPropertyValue_InContainer(C,136);C->Tick(0);
+        TestEqual(TEXT("Companion call outside retains field stance"),int32(C->BowPresentation),1);
+        CastProperty->SetPropertyValue_InContainer(C,0);
+    }
     auto* Run=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun"));
     TestNotNull(TEXT("Chosen dagger running clip is bound"),Run);
     GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;

@@ -2,10 +2,21 @@
 
 bool UCelestSummonProfile::IsUsable() const
 {
-    for(float V:{OpeningWidth,OpeningHeight,StartBehind,ExitDistance,HopStart,LandAt,HopHeight,HappyStart,HappyEnd,Duration})
+    for(float V:{ForwardOffset,RightOffset,OpeningWidth,OpeningHeight,StartBehind,ExitDistance,HopStart,LandAt,HopHeight,HappyStart,HappyEnd,Duration})
         if(!FMath::IsFinite(V)||V<0)return false;
     return OpeningWidth>1&&OpeningHeight>1&&StartBehind>0&&ExitDistance>0&&HopStart>0&&
         LandAt>HopStart&&HappyStart>=LandAt&&HappyEnd>HappyStart&&Duration>HappyEnd;
+}
+
+FCelestSummonPlacement UCelestSummonProfile::Place(const FVector& OwnerGround,const FVector& OwnerForward,double Size) const
+{
+    const FVector Forward=OwnerForward.GetSafeNormal2D();
+    const FVector Right=FVector::CrossProduct(FVector::UpVector,Forward);
+    FCelestSummonPlacement P;
+    P.PortalGround=OwnerGround+Forward*ForwardOffset+Right*RightOffset;
+    P.ExitDirection=-Right;
+    P.Landing=P.PortalGround+P.ExitDirection*ExitDistance*Size;
+    return P;
 }
 
 FCelestSummonPose UCelestSummonProfile::Evaluate(double Age) const

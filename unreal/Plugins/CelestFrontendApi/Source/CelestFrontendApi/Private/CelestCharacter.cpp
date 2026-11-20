@@ -637,13 +637,15 @@ void ACelestCharacter::Tick(float Seconds)
         const double Now = GetWorld()->GetTimeSeconds();
         const bool bButcher = CelestButcher::IsClass(State->Character.ClassKey);
         const bool bRogue = CelestRogue::IsClass(State->Character.ClassKey);
+        // Companion calls have no weapon animation and must not draw a weapon.
+        const bool bWeaponCast=CastingSkill!=0&&CastingSkill!=136&&CastingSkill!=137;
         if ((State->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase) ||
              State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) ||
              bButcher || bRogue) && !State->bDead &&
             State->Health.Current > 0)
         {
             // A Butcher cast without a swing does not request the fight stance.
-            const bool bAnimatedCast = CastingSkill != 0 &&
+            const bool bAnimatedCast = bWeaponCast &&
                 (!bButcher || (CastAction.Kind == ECelestCastKind::Attack &&
                     (CelestButcher::AttackClip(CastingSkill) || CastingSkill == CelestButcher::ShockwaveSkill ||
                      CelestButcher::IsGroundSlam(CastingSkill) || CelestButcher::UsesDirectStrikePresentation(CastingSkill))));
@@ -656,7 +658,7 @@ void ACelestCharacter::Tick(float Seconds)
             if (BowObservedHealth >= 0 && State->Health.Current < BowObservedHealth)
                 BowReadyUntil = Now + 5.;
             const bool Busy =
-                AutoAttack.bEnabled || CastingSkill != 0 || GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
+                AutoAttack.bEnabled || bWeaponCast || GetWorldTimerManager().IsTimerActive(ArrowWaveTimer);
             if (Busy)
                 BowReadyUntil = Now + 5.;
             const bool Aiming = CastingSkill != 0 && (CelestArrow::IsSkill(CastingSkill) || CastingSkill == 53 ||

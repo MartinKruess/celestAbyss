@@ -1,5 +1,6 @@
 #include "CelestCharacter.h"
 #include "CelestCompanionActor.h"
+#include "CelestSummonProfile.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
 #include "CelestPetNameWidget.h"
@@ -44,17 +45,40 @@ namespace
         const FVector Forward=Pawn->GetActorForwardVector();
         const FVector Side=Pawn->GetActorRightVector()*(Index==0 ? 1. : -1.);
         const FVector Offsets[]={Forward*190.+Side*65.,Side*95.,-Forward*105.+Side*65.,-Side*95.};
+        auto* Profile=!bRestoring&&Pet.Variant==TEXT("world-blue-slime")&&Pet.Evolution==0&&Pet.Level<40
+            ? LoadObject<UCelestSummonProfile>(nullptr,TEXT("/Game/Creatures/Summoning/DA_BlueSlime_Summon.DA_BlueSlime_Summon")) : nullptr;
+        if(Profile&&!Profile->IsUsable())Profile=nullptr;
+        const double Size=CelestCompanions::SizeAtLevel(Pet.Level);
+        const auto Placement=Profile?Profile->Place(Origin,Forward,Size):FCelestSummonPlacement{};
         auto* World=Pawn->GetWorld();
         FCollisionQueryParams Query;
         Query.AddIgnoredActor(Pawn);
         for (int32 Attempt=0; Attempt<(bRestoring ? UE_ARRAY_COUNT(Offsets) : 1); ++Attempt)
         {
-            FVector Spawn=Origin+Offsets[Attempt];
+            FVector Spawn=Profile?Placement.Landing:Origin+Offsets[Attempt];
             FHitResult Ground;
             if (World->LineTraceTestByChannel(Origin,Spawn,ECC_WorldStatic,Query)
                 || !World->LineTraceSingleByChannel(Ground,Spawn+FVector(0,0,100),Spawn-FVector(0,0,300),ECC_WorldStatic,Query)
                 || Ground.ImpactNormal.Z<.65) continue;
             Spawn.Z=Ground.ImpactPoint.Z+21.;
+            if(Profile)
+            {
+                // Validate the hidden spawn space and complete hop, not just its landing.
+                FVector Plane=Placement.PortalGround;Plane.Z=Ground.ImpactPoint.Z+1.;
+                const FRotator ExitRotation=Placement.ExitDirection.Rotation();
+                FVector Previous=Plane+FVector(0,0,31.*Size)+ExitRotation.RotateVector(Profile->Evaluate(0).Offset*Size);
+                bool bBlocked=World->OverlapBlockingTestByChannel(Previous,FQuat::Identity,ECC_WorldStatic,
+                    FCollisionShape::MakeSphere(30.*Size),Query);
+                for(int32 Sample=1;Sample<=8&&!bBlocked;++Sample)
+                {
+                    const auto Pose=Profile->Evaluate(Profile->LandAt*Sample/8.);
+                    const FVector Current=Plane+FVector(0,0,31.*Size)+ExitRotation.RotateVector(Pose.Offset*Size);
+                    bBlocked=World->SweepTestByChannel(Previous,Current,FQuat::Identity,ECC_WorldStatic,
+                        FCollisionShape::MakeSphere(30.*Size),Query);
+                    Previous=Current;
+                }
+                if(bBlocked)continue;
+            }
             if (World->OverlapBlockingTestByChannel(Spawn,FQuat::Identity,ECC_WorldStatic,
                 FCollisionShape::MakeSphere(19.),Query)
                 || Active.ContainsByPredicate([&](const auto* Actor)
@@ -425,7 +449,7 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
         if (!bRecall) Actor->Destroy();
         return false;
     }
-    const bool bPortalEntry=!bRecall&&Actor->StartPortalSummon(Pawn->GetActorForwardVector());
+    const bool bPortalEntry=!bRecall&&Actor->StartPortalSummon(-Pawn->GetActorRightVector());
     const FTransform PortalTransform=bPortalEntry?Actor->PortalSummonTransform():
         FTransform(FRotator(0,Pawn->GetActorRotation().Yaw-90.,0),Actor->GetActorLocation()-FVector(0,0,21));
     if (auto* Portal=GetWorld()->SpawnActorDeferred<ACelestCompanionPortal>(ACelestCompanionPortal::StaticClass(),PortalTransform))

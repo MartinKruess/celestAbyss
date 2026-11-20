@@ -103,7 +103,38 @@ Wichtig: Auch die historische Shaderfassung besteht dieselben Rendervergleiche.
 Eine reine Shaderursache für die Nutzerrückmeldung ist damit nicht belegt.
 Der normale Dedicated-Beitritt mit Dieter sowie eine neue Ironie-Beschwörung
 wurden erneut geprüft; die frühe Aufnahme zeigt den Körper vollständig verborgen.
-Die 47 nativen Gruppen und 14 API-Tests bestehen weiterhin. Welche Kreatur beim
-gemeldeten Fehler betroffen war, ist zur gezielten Reproduktion noch offen.
+Die 47 nativen Gruppen und 14 API-Tests bestehen weiterhin. Die anschließende
+Nutzersichtprüfung bestätigt den funktionierenden Austritt des normalen Blue Slimes.
 Andere Formen verwenden weiterhin den bisherigen Beschwörungspfad ohne dieses
 Blue-Profil; keine allgemeine Anbindung oder Fehlerbehebung aller Formen behaupten.
+
+### Platzierung nach Nutzerskizze
+
+Für den normalen blauen Slime steht das Portal nun 150 cm vor und 250 cm rechts
+der Spielfigur (rund 2,92 m Abstand). Der Austritt zeigt nach links in den freien
+Bereich vor der Figur. Die Landung folgt weiterhin der profil- und größenabhängigen
+Austrittsdistanz. Beide Abstände sind im vorhandenen Beschwörungsprofil einstellbar;
+die Platzierung dreht sich mit der Blickrichtung. Wiederhergestellte Begleiter und
+andere, noch nicht animierte Kreaturenformen behalten ihren bestehenden Pfad.
+
+Der Dedicated prüft den Boden, den Landepunkt sowie den versteckten Startbereich
+und den Hüpfer über mehrere Sweeps. Ist der Austrittsraum blockiert, schlägt die
+Beschwörung über die vorhandene Kein-Platz-Meldung ohne Manaverbrauch fehl.
+
+Der Griff zur Waffe war keine Ersatz-Beschwörungsanimation: Die allgemeine
+Haltungsauswahl wertete den laufenden Beschwörungs-Cast als Kampfangriff.
+Beschwören (#136) und Rückrufen (#137) fordern jetzt selbst keine Waffenhaltung
+an. Stadt-/Feldzustand, aktive Angriffe und Zielauswahl bleiben maßgeblich.
+Eine eigene Körperanimation für die Beschwörung ist weiterhin gesonderte Arbeit.
+
+Build, alle 47 nativen Gruppen und 14 API-Tests bestanden. Neue Regressionen
+prüfen Abstand, Austrittsrichtung und gedrehte Platzierung sowie Stadt-/Feldhaltung
+während Begleiterrufen für mehrere Waffenklassen. Der normale Dedicated-Beitritt
+mit Dieter einschließlich Werten, HUD und Skillkatalog sowie Zurückrufen und
+erneutes Beschwören von Ironie wurden geprüft. 455 Messpunkte im laufenden Client
+bestätigen 150 cm nach vorn, 250 cm nach rechts und den Austritt nach links.
+Die Aufnahme während des Hüpfers zeigt das Schwert weiterhin auf dem Rücken
+und beide Arme unten. Die geschützten Cast-/Haltungsfelder sind über Editor-Python
+nicht lesbar; deren Werte prüft die native Regression. Die Messung selbst liegt
+lokal unter tmp/portal-placement-live.json, die Aufnahme unter
+tmp/portal-placement-live.png.
