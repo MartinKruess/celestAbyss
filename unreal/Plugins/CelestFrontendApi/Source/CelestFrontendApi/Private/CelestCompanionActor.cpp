@@ -38,6 +38,13 @@ namespace
 
 ACelestCompanionActor::ACelestCompanionActor()
 {
+    // Resolve first-use recall resources with the class, before a short recall is in flight.
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> RecallPixels(TEXT("/Game/Creatures/Summoning/M_RecallFragment.M_RecallFragment"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> RecallMembraneAsset(TEXT("/Game/Combat/VFX/SummonPortal/M_SummonPortal_Membrane.M_SummonPortal_Membrane"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> RecallVolumeAsset(TEXT("/Game/Combat/VFX/SummonPortal/M_RecallPortal_HorizontalVolume.M_RecallPortal_HorizontalVolume"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> RecallBeamAsset(TEXT("/Game/Combat/VFX/SummonPortal/M_RecallPortal_Beam.M_RecallPortal_Beam"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RecallPlaneAsset(TEXT("/Engine/BasicShapes/Plane.Plane"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RecallCylinderAsset(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     bReplicates=true;
     PrimaryActorTick.bCanEverTick=true;
     PrimaryActorTick.bAllowTickOnDedicatedServer=false;
@@ -178,7 +185,7 @@ void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     if(GetNetMode()!=NM_DedicatedServer)UpdateVisualMotion(Seconds);
-    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer){UpdateSlimeVisual(Seconds);UpdatePortalSummon();}
+    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer){UpdateSlimeVisual(Seconds);if(IsRecalling())UpdatePortalRecall();else UpdatePortalSummon();}
     else if(GetNetMode()!=NM_DedicatedServer)
     {
         const double Now=CelestDebuffs::Now(this);
@@ -240,6 +247,9 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME(ACelestCompanionActor,DisplayName);
     DOREPLIFETIME(ACelestCompanionActor,Level);
     DOREPLIFETIME(ACelestCompanionActor,bSlimePresentation);
+    DOREPLIFETIME(ACelestCompanionActor,RecallProfile);
+    DOREPLIFETIME(ACelestCompanionActor,RecallStartedAt);
+    DOREPLIFETIME(ACelestCompanionActor,RecallPortalPosition);
     DOREPLIFETIME(ACelestCompanionActor,SummonProfile);
     DOREPLIFETIME(ACelestCompanionActor,SummonStartedAt);
     DOREPLIFETIME(ACelestCompanionActor,SummonPlaneGround);
@@ -265,6 +275,7 @@ uint8 ACelestCompanionActor::ActiveSupportRanks() const
 
 CelestCompanions::FSupportBonus ACelestCompanionActor::SupportBonus() const
 {
+    if(IsRecalling())return {};
     static_assert(UE_ARRAY_COUNT(BodyBuffRanks)<=15 && UE_ARRAY_COUNT(PetBuffRanks)<=15);
     const uint8 Ranks=HasAuthority() ? ActiveSupportRanks() : SupportRanks;
     const int32 BodyRank=Ranks&15;
@@ -389,6 +400,7 @@ void ACelestCompanionActor::EndPlay(EEndPlayReason::Type Reason)
 
 void ACelestCompanionActor::AssistAgainst(ACelestCreature* Target)
 {
+    if(IsRecalling())return;
     AssistTarget=Target;
     AssistUntil=GetWorld()->GetTimeSeconds()+8.;
 }
@@ -410,6 +422,7 @@ void ACelestCompanionActor::Step()
     if (!Controller || !State || !State->bCharacterLoaded || State->bDead || !Data) { Destroy(); return; }
     const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;});
     if (!Pet) { Destroy(); return; }
+    if(IsRecalling())return;
     const double Now=GetWorld()->GetTimeSeconds();
     // No following or attacking before the confirmed entry and landing reaction end.
     if(SummonProfile&&SummonStartedAt>=0&&Now<SummonStartedAt+SummonProfile->Duration)return;

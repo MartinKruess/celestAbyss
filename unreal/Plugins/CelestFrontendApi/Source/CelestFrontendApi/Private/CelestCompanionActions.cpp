@@ -24,11 +24,11 @@ namespace
             Movement->GetCurrentAcceleration().IsNearlyZero();
     }
 
-    TArray<ACelestCompanionActor*> ActivePets(UWorld* World,const AController* Player)
+    TArray<ACelestCompanionActor*> ActivePets(UWorld* World,const AController* Player,bool bIncludeRecalling=false)
     {
         TArray<ACelestCompanionActor*> Result;
         for (TActorIterator<ACelestCompanionActor> It(World); It; ++It)
-            if (IsValid(*It) && It->IsAlive() && It->GetOwner()==Player) Result.Add(*It);
+            if (IsValid(*It) && (It->IsAlive() || (bIncludeRecalling&&It->IsRecalling())) && It->GetOwner()==Player) Result.Add(*It);
         return Result;
     }
 
@@ -401,7 +401,7 @@ void ACelestGameMode::MoveCompanion(ACelestPlayerController* Player,const FStrin
 {
     auto* State=InteractionPlayer(Player);
     if (!State || State->Progress.Inventory.Revision!=Revision) return;
-    const auto Active=ActivePets(GetWorld(),Player);
+    const auto Active=ActivePets(GetWorld(),Player,true);
     for (const auto* Actor : Active)
     {
         const auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Actor->PetId;});
@@ -420,9 +420,9 @@ bool ACelestGameMode::CanUseCompanion(ACelestPlayerController* Player,const FStr
     if (!State || !Cast<ACelestCharacter>(Player->GetPawn()) || Id.IsEmpty() ||
         !State->Progress.Companions.ContainsByPredicate([&](const auto& Pet){return Pet.Id==Id && Pet.FormationSlot>=0;}))
         return false;
-    const auto Active=ActivePets(GetWorld(),Player);
+    const auto Active=ActivePets(GetWorld(),Player,true);
     const bool bAlreadyOut=Active.ContainsByPredicate([&](const auto* Pet){return Pet->PetId==Id;});
-    if (bRecall) return bAlreadyOut;
+    if (bRecall) return bAlreadyOut&&!Active.ContainsByPredicate([&](const auto* Pet){return Pet->PetId==Id&&Pet->IsRecalling();});
     return !bAlreadyOut && Active.Num()<SummonLimit(*State);
 }
 
@@ -432,7 +432,7 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
     auto* Pawn=CastChecked<ACelestCharacter>(Player->GetPawn());
     auto* State=Player->GetPlayerState<ACelestPlayerState>();
     auto* Pet=State->Progress.Companions.FindByPredicate([&](const auto& Entry){return Entry.Id==Id;});
-    const auto Active=ActivePets(GetWorld(),Player);
+    const auto Active=ActivePets(GetWorld(),Player,true);
     ACelestCompanionActor* Actor=nullptr;
     if (bRecall) Actor=*Active.FindByPredicate([&](const auto* Pet){return Pet->PetId==Id;});
     else
@@ -449,10 +449,11 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
         if (!bRecall) Actor->Destroy();
         return false;
     }
+    const bool bAnimatedRecall=bRecall&&Actor->StartPortalRecall();
     const bool bPortalEntry=!bRecall&&Actor->StartPortalSummon(-Pawn->GetActorRightVector());
     const FTransform PortalTransform=bPortalEntry?Actor->PortalSummonTransform():
         FTransform(FRotator(0,Pawn->GetActorRotation().Yaw-90.,0),Actor->GetActorLocation()-FVector(0,0,21));
-    if (auto* Portal=GetWorld()->SpawnActorDeferred<ACelestCompanionPortal>(ACelestCompanionPortal::StaticClass(),PortalTransform))
+    if (!bAnimatedRecall) if (auto* Portal=GetWorld()->SpawnActorDeferred<ACelestCompanionPortal>(ACelestCompanionPortal::StaticClass(),PortalTransform))
     {
         Portal->Initialize(bRecall,bPortalEntry?Actor->GetSummonProfile():nullptr,
             bPortalEntry?Actor->GetSummonStartedAt():-1.,Actor->GetSummonSize());
@@ -460,8 +461,8 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
         if(bPortalEntry)Actor->AttachSummonPortal(Portal);
     }
     for (auto& Entry : State->Progress.Companions)
-        Entry.bSummoned=Entry.Id==Id ? !bRecall : Active.ContainsByPredicate([&](const auto* Deployed){return Deployed->PetId==Entry.Id;});
-    if (bRecall) Actor->Destroy();
+        Entry.bSummoned=Entry.Id==Id ? !bRecall : Active.ContainsByPredicate([&](const auto* Deployed){return Deployed->PetId==Entry.Id&&!Deployed->IsRecalling();});
+    if (bRecall&&!bAnimatedRecall) Actor->Destroy();
     State->RecordSkillCooldown(bRecall ? Recall : Summon,Cooldown,GetWorld()->GetTimeSeconds());
     State->StatsChanged.Broadcast();
     State->ForceNetUpdate();
@@ -471,7 +472,7 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
 
 void ACelestGameMode::RemoveCompanions(ACelestPlayerController* Player)
 {
-    for (auto* Pet : ActivePets(GetWorld(),Player)) Pet->Destroy();
+    for (auto* Pet : ActivePets(GetWorld(),Player,true)) Pet->Destroy();
 }
 
 ACelestCreature* ACelestCharacter::CompanionAttackTarget() const

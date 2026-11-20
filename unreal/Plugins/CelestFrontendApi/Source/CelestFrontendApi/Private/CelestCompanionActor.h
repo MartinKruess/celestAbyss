@@ -19,7 +19,8 @@ public:
     class ACelestCreature* RecentAssistTarget() const;
     int32 GetHudFormationSlot() const { return HudFormationSlot; }
     float GetHealthFraction() const { return HealthFraction; }
-    bool IsAlive() const { return (HasAuthority() ? CurrentHealth>0. : HealthFraction>0.f) && !IsActorBeingDestroyed(); }
+    bool IsRecalling() const { return RecallStartedAt>=0.; }
+    bool IsAlive() const { return !IsRecalling() && (HasAuthority() ? CurrentHealth>0. : HealthFraction>0.f) && !IsActorBeingDestroyed(); }
     uint8 GetBuffMask() const { return (SupportRanks&15 ? 1 : 0) | (SupportRanks>>4 ? 2 : 0); }
     CelestCompanions::FSupportBonus SupportBonus() const;
     void ApplySupportBuff(int32 Number,int32 Rank,double Duration);
@@ -32,6 +33,7 @@ public:
     void ConfirmFeeding();
     void RejectFeeding();
     bool StartPortalSummon(const FVector& Forward);
+    bool StartPortalRecall();
     FTransform PortalSummonTransform() const;
     class UCelestSummonProfile* GetSummonProfile() const { return SummonProfile; }
     double GetSummonStartedAt() const { return SummonStartedAt; }
@@ -110,6 +112,22 @@ private:
     void UpdateSlimeVisual(float Seconds=0.f);
     void UpdatePortalSummon();
     void ClearPortalMask();
+    void UpdatePortalRecall();
+    // Every viewer consumes the shared cosmetic profile, server time and fixed portal point.
+    UPROPERTY(Replicated) TObjectPtr<class UCelestRecallProfile> RecallProfile;
+    UPROPERTY(Replicated) double RecallStartedAt=-1.;
+    UPROPERTY(Replicated) FVector_NetQuantize10 RecallPortalPosition=FVector::ZeroVector;
+    UPROPERTY() TObjectPtr<class UInstancedStaticMeshComponent> RecallFragments;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> RecallMembrane;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> RecallVolume;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> RecallBeam;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> RecallMembraneMaterial;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> RecallVolumeMaterial;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> RecallBeamMaterial;
+    TArray<FVector> RecallFragmentStarts;
+    bool bRecallVisualsInitialized=false;
+    double RecallVisualEpoch=-1.,RecallVisualInitialAge=0.;
+
     // All viewers consume only this confirmed presentation, not care/skill execution data.
     UPROPERTY(Replicated) TObjectPtr<class UCelestSummonProfile> SummonProfile;
     UPROPERTY(Replicated) double SummonStartedAt=-1.;

@@ -9,7 +9,7 @@ function Get-SlimePortraitAssetNames {
     return @('T_CompanionBlueSlime.uasset','T_CompanionGiantBlueSlime.uasset','T_CompanionIronSlime.uasset','T_CompanionPoisonSlime.uasset')
 }
 function Get-SummonProfileAssetNames {
-    return @('DA_BlueSlime_Summon.uasset')
+    return @('DA_BlueSlime_Summon.uasset','DA_BlueSlime_Recall.uasset','M_RecallFragment.uasset')
 }
 function Get-AssignedItemAssetNames {
     $manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json') -Raw | ConvertFrom-Json

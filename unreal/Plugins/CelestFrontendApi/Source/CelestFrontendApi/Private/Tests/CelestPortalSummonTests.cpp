@@ -1,6 +1,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestSummonProfile.h"
+#include "CelestRecallProfile.h"
+#include "TimerManager.h"
 #include "CelestCompanionActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -48,6 +50,32 @@ bool FCelestPortalSummonTest::RunTest(const FString&)
     TestEqual(TEXT("Portal mask is disabled after completion"),A->SlimeMaterial->K2_GetScalarParameterValue(TEXT("PortalMaskEnabled")),0.f);
     TestEqual(TEXT("Normal face visibility rule resumes"),A->SlimeMaterial->K2_GetScalarParameterValue(TEXT("FaceVisible")),0.f);
     A->UpdatePortalSummon();TestFalse(TEXT("Old plane never rearms"),A->bPortalMaskActive);
+    auto* Recall=LoadObject<UCelestRecallProfile>(nullptr,TEXT("/Game/Creatures/Summoning/DA_BlueSlime_Recall"));
+    TestNotNull(TEXT("Blue recall profile is installed"),Recall);
+    if(Recall)
+    {
+        TestTrue(TEXT("Recall settings and surface sample budget are valid"),Recall->IsUsable());
+        TestEqual(TEXT("Body stays intact throughout farewell and beam"),Recall->Progress(Recall->DissolveAt()),0.);
+        TestEqual(TEXT("Body disappears before the last fragments and portal"),Recall->Progress(Recall->Duration()-Recall->CloseDuration),1.);
+        for(const auto& Point:Recall->SurfacePoints)
+            TestTrue(TEXT("Cell births occur strictly within dissolve"),Recall->CellThreshold(Point,Recall->LocalCellSize)>0.&&Recall->CellThreshold(Point,Recall->LocalCellSize)<1.);
+        A->CurrentHealth=A->MaxHealth=100.;
+        A->SlimeAttackStartedAt=12.;A->bSlimeContactResolved=false;
+        TestTrue(TEXT("Authority starts recall"),A->StartPortalRecall());
+        TestTrue(TEXT("Recall retains actor for the visual sequence"),IsValid(A)&&A->IsRecalling());
+        TestFalse(TEXT("Recall is no longer a combat target"),A->IsAlive());
+        TestFalse(TEXT("Repeated recall cannot restart the sequence"),A->StartPortalRecall());
+        TestTrue(TEXT("Pending attack is canceled before dissolve"),A->bSlimeContactResolved&&A->SlimeAttackStartedAt<0);
+        TestTrue(TEXT("Portal sits above the actual body"),A->RecallPortalPosition.Z>A->SlimeBody->Bounds.Origin.Z+A->SlimeBody->Bounds.BoxExtent.Z);
+        W->TimeSeconds=13.+Recall->DissolveAt()+Recall->DissolveDuration*.5;
+        A->UpdatePortalRecall();
+        TestTrue(TEXT("Recalled body uses spatial dissolve"),A->SlimeMaterial->K2_GetScalarParameterValue(TEXT("RecallDissolveProgress"))>.49f);
+        TestEqual(TEXT("Neighbor remains intact"),B->SlimeMaterial->K2_GetScalarParameterValue(TEXT("RecallDissolveProgress")),0.f);
+        TestEqual(TEXT("Fragment budget is fixed"),A->RecallFragmentStarts.Num(),Recall->SurfacePoints.Num());
+        W->GetTimerManager().Tick(0.f);
+        {TGuardValue<uint64> Frame(GFrameCounter,GFrameCounter+1);W->GetTimerManager().Tick(float(Recall->Duration()+.1));}
+        TestTrue(TEXT("Authority removes actor after the complete sequence"),A->IsActorBeingDestroyed());
+    }
     GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
 }
 #endif

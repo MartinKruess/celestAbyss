@@ -138,3 +138,65 @@ und beide Arme unten. Die geschützten Cast-/Haltungsfelder sind über Editor-Py
 nicht lesbar; deren Werte prüft die native Regression. Die Messung selbst liegt
 lokal unter tmp/portal-placement-live.json, die Aufnahme unter
 tmp/portal-placement-live.png.
+
+### Rückruf des normalen Blue Slimes
+
+Der bestehende Skill #137 startet für die normale blaue Form unter Level 40 einen
+bestätigten Rückrufzustand. Andere Formen behalten ihren bisherigen Rückruf.
+Kosten, Cooldown und Persistenz nutzen weiterhin UseCompanion. Der gespeicherte
+Beschwörungsstatus wird bei Annahme auf false gesetzt, damit ein Verbindungsabbruch
+keinen zurückgerufenen Begleiter wiederherstellt. Der sichtbare Actor bleibt bis
+zum Ende erhalten. Währenddessen zählt er für Belegungs-/Doppelaufrufprüfung und
+Abmeldebereinigung, nimmt aber nicht mehr am Kampf, Heilen oder Support teil.
+Ein zweiter Recall kann den Ablauf nicht neu starten. Ownerverlust, Tod oder
+Entfernung des Records führen weiterhin zur regulären Actor-Bereinigung.
+
+Timing im DA_BlueSlime_Recall: 0,65 s Abschied (Happy Face mit kleinem, volumen-
+erhaltendem Nicken), 0,2 s Portalöffnung, 0,2 s Strahl, 0,8 s räumliche Auflösung,
+0,6 s Fragmentflugreserve und 0,25 s Schließen; insgesamt 2,7 s. Das horizontale
+Portal liegt 90 cm über der Oberkante der tatsächlichen Körperbounds und behält
+seine gemeinsame Größe. Der Dedicated repliziert nur Profil, Startzeit und
+Portalposition; die Clients berechnen Materialfortschritt und Fragmentflug lokal.
+
+M_Pet_Blue erhält eine neutrale zusätzliche Opacity-Maske. Bei Fortschritt 0
+bleibt die vorhandene Darstellung erhalten; bei 1 sind alle Körperpixel inklusive
+Gesicht verworfen. Quantisierte Meshkoordinaten und ein Integer-Hash bestimmen
+die verschwindenden Zellen. Der gleiche Hash bestimmt die Geburt der Fragmente;
+die Materialzellen und die 40 sichtbaren Fragmente sind keine 1:1-Zuordnung.
+
+Technische Abweichung vom Entwurf: Wegen nicht erreichbarer Unreal-Werkzeug-
+verbindung verwendet diese erste Anbindung einen nativen Instanzrenderer statt
+Niagara. Ein ISM mit 40 Würfeln entsteht ausschließlich während des Rückrufs,
+ohne Kollision oder Schatten. Oberfläche: flächengewichtete Dreiecksamples des
+tatsächlichen SM_Slime_Body-Quellmeshes (4992 Dreiecke), im Profil gespeichert;
+keine zufällige Boundsbox. Die Samples werden beim Auflösungsbeginn mit der
+aktuellen Körpertransformation in Weltpositionen überführt. Ihre Größe folgt der
+Körperskalierung. Die letzten Fragmente blenden vor der Portal-Schließphase aus.
+Neue Meshformen brauchen passende Oberflächensamples und Materialanbindung;
+eine fertige universelle Skeletal-Mesh-/Niagara-Lösung ist damit nicht behauptet.
+
+Reproduzierbare Materialprüfung: BuildBlueSlimeRecallAssets.py mit echtem SM6-
+Rendering, VerifyBlueSlimeRecallSurface.py, TestBlueSlimeRecallPixels.ps1.
+Sichtbare Pixel bei 0/25/50/75/100 Prozent: vorn 752/579/417/259/0,
+seitlich 1038/876/565/260/0, hinten 1642/1359/924/423/0.
+Die native PortalSummon-Gruppe prüft zusätzlich profilbezogene Zeitphasen,
+Abbruch eines laufenden Angriffs, Doppelaufrufsperre, isolierte Materialinstanzen,
+Portalhöhe und verzögerte Actor-Entfernung. Timer müssen im isolierten Test erst
+aktiviert und dann in einem folgenden Frame fortgeschaltet werden.
+Alle 47 nativen Gruppen und 14 API-Tests bestehen auf dem finalen Build.
+Normaler Dedicated-Beitritt mit Dieter (Level 65, 3442 HP, 3251 MP, 32 Skills,
+HUD geladen), Zurückrufen und erneutes Beschwören wurden geprüft. Beim ersten
+Versuch erzeugte das späte Laden der Effektressourcen einen sichtbaren Hänger;
+daher werden sie jetzt mit der Klasse vorgeladen. Die Darstellung ergänzt die
+bestätigte Serverzeit um eine monotone lokale Uhr, damit ein durch Ladehänger
+geklemmter Clientframe den Körper nicht halb aufgelöst zurücklässt.
+
+Erster Recall nach dem abschließenden Neustart: 492 Client-Messpunkte, Fortschritt
+bis 1,0, 40 Fragmentinstanzen und maximal 29 gleichzeitig sichtbare Fragmente.
+Die Phasenaufnahmen zeigen Abschied, Strahl, stückweise Auflösung, den vollständig
+verschwundenen Körper mit noch fliegenden Fragmenten sowie den leeren Abschluss.
+Der grüne Begleiter daneben bleibt unverändert. Lokale Messung und Bilder:
+tmp/blue-recall-live.json und tmp/blue-recall-live-*.png. Wiederverwendete Portal-
+Materialien stimmen per Hash zwischen Host und eigentlichem Spielprojekt überein.
+Persönliche gestalterische Abnahme, Mehrclient-/Late-Join-Prüfung und Belastungs-
+profiling sind noch offen; diese Einzelclientprüfung belegt sie nicht.
