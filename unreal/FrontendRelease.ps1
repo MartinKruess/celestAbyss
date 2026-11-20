@@ -8,6 +8,9 @@ function Get-SlimePetAssetNames {
 function Get-SlimePortraitAssetNames {
     return @('T_CompanionBlueSlime.uasset','T_CompanionGiantBlueSlime.uasset','T_CompanionIronSlime.uasset','T_CompanionPoisonSlime.uasset')
 }
+function Get-SummonProfileAssetNames {
+    return @('DA_BlueSlime_Summon.uasset')
+}
 function Get-AssignedItemAssetNames {
     $manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json') -Raw | ConvertFrom-Json
     return @($manifest.icons | ForEach-Object { $_.assetName+'.uasset' })
@@ -18,6 +21,7 @@ function Get-FrontendSourceHashes {
     $paths+=Join-Path $PSScriptRoot 'Config/CelestProjectileCollision.ini'
     foreach($name in Get-SlimePoisonAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name)}
     foreach($name in Get-SlimePetAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name)}
+    foreach($name in Get-SummonProfileAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Summoning/'+$name)}
     foreach($name in Get-SlimePortraitAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Inventory/'+$name)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}

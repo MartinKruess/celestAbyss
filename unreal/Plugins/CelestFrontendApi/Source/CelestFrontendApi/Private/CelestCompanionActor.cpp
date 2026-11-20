@@ -28,6 +28,7 @@
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 #include "CelestSlimeMotion.inl"
+#include "CelestSummonProfile.h"
 
 namespace
 {
@@ -165,6 +166,7 @@ void ACelestCompanionActor::RefreshSize()
     WolfBody->SetVisibility(!bSlimePresentation,false);
     SlimeBody->SetVisibility(bSlimePresentation,false);
     RefreshSlimeEvolution();
+    if(GetWorld()&&GetNetMode()!=NM_DedicatedServer)UpdatePortalSummon();
 }
 
 void ACelestCompanionActor::RefreshName()
@@ -176,7 +178,7 @@ void ACelestCompanionActor::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     if(GetNetMode()!=NM_DedicatedServer)UpdateVisualMotion(Seconds);
-    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer)UpdateSlimeVisual(Seconds);
+    if(bSlimePresentation&&GetNetMode()!=NM_DedicatedServer){UpdateSlimeVisual(Seconds);UpdatePortalSummon();}
     else if(GetNetMode()!=NM_DedicatedServer)
     {
         const double Now=CelestDebuffs::Now(this);
@@ -238,6 +240,10 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME(ACelestCompanionActor,DisplayName);
     DOREPLIFETIME(ACelestCompanionActor,Level);
     DOREPLIFETIME(ACelestCompanionActor,bSlimePresentation);
+    DOREPLIFETIME(ACelestCompanionActor,SummonProfile);
+    DOREPLIFETIME(ACelestCompanionActor,SummonStartedAt);
+    DOREPLIFETIME(ACelestCompanionActor,SummonPlaneGround);
+    DOREPLIFETIME(ACelestCompanionActor,SummonYaw);
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackStartedAt);
     DOREPLIFETIME(ACelestCompanionActor,SlimeAttackDuration);
     DOREPLIFETIME(ACelestCompanionActor,SlimeEvolution);
@@ -368,6 +374,8 @@ void ACelestCompanionActor::OnRep_Owner()
 
 void ACelestCompanionActor::EndPlay(EEndPlayReason::Type Reason)
 {
+    ClearPortalMask();
+    if(HasAuthority()&&IsValid(ActiveSummonPortal))ActiveSummonPortal->Destroy();
     UpdateCareClock();
     GetWorldTimerManager().ClearTimer(StepTimer);
     const int32 OldSlot=HudFormationSlot;
@@ -403,6 +411,8 @@ void ACelestCompanionActor::Step()
     const auto* Pet=State->Progress.Companions.FindByPredicate([this](const auto& Entry){return Entry.Id==PetId;});
     if (!Pet) { Destroy(); return; }
     const double Now=GetWorld()->GetTimeSeconds();
+    // No following or attacking before the confirmed entry and landing reaction end.
+    if(SummonProfile&&SummonStartedAt>=0&&Now<SummonStartedAt+SummonProfile->Duration)return;
     auto* ExpressionTarget=RecentAssistTarget();
     if(!ExpressionTarget)ExpressionTarget=Pawn->CompanionAttackTarget();
     const bool Combat=SlimeAttackStartedAt>=0&&Now<SlimeAttackStartedAt+SlimeAttackDuration;
@@ -809,21 +819,24 @@ ACelestCompanionPortal::ACelestCompanionPortal()
     PrimaryActorTick.bAllowTickOnDedicatedServer=false;
 }
 
-void ACelestCompanionPortal::Initialize(bool bIsRecall)
+void ACelestCompanionPortal::Initialize(bool bIsRecall,UCelestSummonProfile* Profile,double Start,float Size)
 {
     bRecall=bIsRecall;
+    ExitProfile=bIsRecall?nullptr:Profile;StartedAt=Start;ProfileSize=Size;
 }
 
 void ACelestCompanionPortal::BeginPlay()
 {
     Super::BeginPlay();
-    if (HasAuthority()) SetLifeSpan(bRecall ? 2.8f : 2.45f);
+    if (HasAuthority()) SetLifeSpan(bRecall ? 2.8f : ExitProfile ? ExitProfile->Duration+.3f : 2.45f);
     if (GetNetMode()==NM_DedicatedServer) return;
-    const FVector Center(0,0,bRecall ? 200. : 127.);
+    const FVector Center(0,0,ExitProfile ? ExitProfile->OpeningHeight*ProfileSize*.5 : bRecall ? 200. : 127.);
+    const double Width=ExitProfile?ExitProfile->OpeningWidth*ProfileSize/165.:1.;
+    const double Height=ExitProfile?ExitProfile->OpeningHeight*ProfileSize/247.:1.;
     AddLayer(TEXT("Plane"),TEXT("M_SummonPortal_Membrane"),Center,
-        FRotator(0,0,bRecall ? 0. : 90.),FVector(1.65,2.47,1),0);
+        FRotator(0,0,bRecall ? 0. : 90.),FVector(1.65*Width,2.47*Height,1),0);
     AddLayer(TEXT("Cube"),bRecall ? TEXT("M_RecallPortal_HorizontalVolume") : TEXT("M_SummonPortal_Volume"),
-        Center,FRotator(0,0,bRecall ? 90. : 0.),FVector(1.76,.30,2.50),1);
+        Center,FRotator(0,0,bRecall ? 90. : 0.),FVector(1.76*Width,.30,2.50*Height),1);
     if (bRecall)
         AddLayer(TEXT("Cylinder"),TEXT("M_RecallPortal_Beam"),FVector(0,0,100),
             FRotator::ZeroRotator,FVector(.36,.36,2.),0);
@@ -855,8 +868,8 @@ void ACelestCompanionPortal::AddLayer(const TCHAR* Shape,const TCHAR* Material,c
 void ACelestCompanionPortal::Tick(float Seconds)
 {
     Super::Tick(Seconds);
-    VisualAge+=Seconds;
-    const float End=bRecall ? 2.8f : 2.45f;
+    VisualAge=ExitProfile&&StartedAt>=0?float(FMath::Max(0.,CelestDebuffs::Now(this)-StartedAt)):VisualAge+Seconds;
+    const float End=bRecall ? 2.8f : ExitProfile ? ExitProfile->Duration+.3f : 2.45f;
     const float Fade=FMath::Min(FMath::Clamp(VisualAge/.23f,0.f,1.f),FMath::Clamp((End-VisualAge)/.32f,0.f,1.f));
     for (const auto& Layer : PortalMaterials) Layer->SetScalarParameterValue(TEXT("Portal Opacity"),Fade);
 }
@@ -865,4 +878,7 @@ void ACelestCompanionPortal::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME_CONDITION(ACelestCompanionPortal,bRecall,COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestCompanionPortal,ExitProfile,COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestCompanionPortal,StartedAt,COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestCompanionPortal,ProfileSize,COND_InitialOnly);
 }

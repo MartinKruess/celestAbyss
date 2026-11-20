@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameFramework/Actor.h"
+#include "Engine/NetSerialization.h"
 #include "CelestCombatDamage.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionActor.generated.h"
@@ -30,9 +31,16 @@ public:
     void UpdateCareClock();
     void ConfirmFeeding();
     void RejectFeeding();
+    bool StartPortalSummon(const FVector& Forward);
+    FTransform PortalSummonTransform() const;
+    class UCelestSummonProfile* GetSummonProfile() const { return SummonProfile; }
+    double GetSummonStartedAt() const { return SummonStartedAt; }
+    float GetSummonSize() const;
+    void AttachSummonPortal(class ACelestCompanionPortal* Portal);
 private:
 #if WITH_DEV_AUTOMATION_TESTS
     friend class FCelestInventorySliceTest;
+    friend class FCelestPortalSummonTest;
 #endif
     void Step();
     void UpdateVisualMotion(float Seconds);
@@ -100,6 +108,16 @@ private:
     int32 VisualLevel=0;
     double GrowthStartedAt=-1.,GrowthFromSize=1.;
     void UpdateSlimeVisual(float Seconds=0.f);
+    void UpdatePortalSummon();
+    void ClearPortalMask();
+    // All viewers consume only this confirmed presentation, not care/skill execution data.
+    UPROPERTY(Replicated) TObjectPtr<class UCelestSummonProfile> SummonProfile;
+    UPROPERTY(Replicated) double SummonStartedAt=-1.;
+    UPROPERTY(Replicated) FVector_NetQuantize10 SummonPlaneGround=FVector::ZeroVector;
+    UPROPERTY(Replicated) float SummonYaw=0.f;
+    UPROPERTY() TObjectPtr<class ACelestCompanionPortal> ActiveSummonPortal;
+    UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> SummonMaskedMaterials;
+    bool bPortalMaskActive=false;
     void CancelSlimeAttack();
     // Clients consume only the start of an idle gesture, never the care counters.
     UPROPERTY(Replicated) double HungerHintStartedAt=-1;
@@ -141,7 +159,7 @@ class ACelestCompanionPortal : public AActor
     GENERATED_BODY()
 public:
     ACelestCompanionPortal();
-    void Initialize(bool bIsRecall);
+    void Initialize(bool bIsRecall,class UCelestSummonProfile* Profile=nullptr,double StartedAt=-1.,float Size=1.f);
     virtual void Tick(float Seconds) override;
     virtual void BeginPlay() override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -149,6 +167,9 @@ private:
     void AddLayer(const TCHAR* Shape,const TCHAR* Material,const FVector& Location,
         const FRotator& Rotation,const FVector& Scale,int32 SortPriority);
     UPROPERTY(Replicated) bool bRecall=false;
+    UPROPERTY(Replicated) TObjectPtr<class UCelestSummonProfile> ExitProfile;
+    UPROPERTY(Replicated) double StartedAt=-1.;
+    UPROPERTY(Replicated) float ProfileSize=1.f;
     UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> PortalMaterials;
     float VisualAge=0.f;
 };

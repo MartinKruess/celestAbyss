@@ -22,6 +22,9 @@ foreach($name in Get-SlimePoisonAssetNames){
 foreach($name in Get-SlimePetAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name));relative=('Content/Creatures/Slimes/Pets/'+$name)}
 }
+foreach($name in Get-SummonProfileAssetNames){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Summoning/'+$name));relative=('Content/Creatures/Summoning/'+$name)}
+}
 foreach($name in Get-SlimePortraitAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/UI/Icons/Inventory/'+$name));relative=('Content/UI/Icons/Inventory/'+$name)}
 }
@@ -64,6 +67,13 @@ if(!(Test-Path (Join-Path $repoRoot ('unreal/'+$obsoleteRelative))) -and (Test-P
  New-Item -ItemType Directory -Path (Split-Path $saved) -Force | Out-Null
  Copy-Item -LiteralPath $obsolete -Destination $saved
  Remove-Item -LiteralPath $obsolete
+}
+$gameConfig=Join-Path $targetRoot 'Config/DefaultGame.ini'
+$cookLine='+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")'
+$gameText=if(Test-Path -LiteralPath $gameConfig){Get-Content -LiteralPath $gameConfig -Raw}else{''}
+if(!$gameText.Contains($cookLine)){
+ if(Test-Path -LiteralPath $gameConfig){$saved=Join-Path $backup 'Config/DefaultGame.ini';New-Item -ItemType Directory -Path (Split-Path $saved) -Force |Out-Null;Copy-Item -LiteralPath $gameConfig -Destination $saved}
+ Add-Content -LiteralPath $gameConfig -Value ("`n[/Script/UnrealEd.ProjectPackagingSettings]`n"+$cookLine)
 }
 @{backup=$backup;files=$changed;retiredHeader=$obsoleteRelative;installedAtUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $repoRoot 'tmp/combat-reuse-installed.json') -Encoding utf8
 Write-Output ('Verified '+$changed.Count+' installed files. Backup: '+$backup)

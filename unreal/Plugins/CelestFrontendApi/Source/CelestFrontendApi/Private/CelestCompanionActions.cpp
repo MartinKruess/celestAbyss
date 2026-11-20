@@ -425,11 +425,15 @@ bool ACelestGameMode::UseCompanion(ACelestPlayerController* Player,const FString
         if (!bRecall) Actor->Destroy();
         return false;
     }
-    const FTransform PortalTransform(FRotator(0,Pawn->GetActorRotation().Yaw-90.,0),Actor->GetActorLocation()-FVector(0,0,21));
+    const bool bPortalEntry=!bRecall&&Actor->StartPortalSummon(Pawn->GetActorForwardVector());
+    const FTransform PortalTransform=bPortalEntry?Actor->PortalSummonTransform():
+        FTransform(FRotator(0,Pawn->GetActorRotation().Yaw-90.,0),Actor->GetActorLocation()-FVector(0,0,21));
     if (auto* Portal=GetWorld()->SpawnActorDeferred<ACelestCompanionPortal>(ACelestCompanionPortal::StaticClass(),PortalTransform))
     {
-        Portal->Initialize(bRecall);
+        Portal->Initialize(bRecall,bPortalEntry?Actor->GetSummonProfile():nullptr,
+            bPortalEntry?Actor->GetSummonStartedAt():-1.,Actor->GetSummonSize());
         Portal->FinishSpawning(PortalTransform);
+        if(bPortalEntry)Actor->AttachSummonPortal(Portal);
     }
     for (auto& Entry : State->Progress.Companions)
         Entry.bSummoned=Entry.Id==Id ? !bRecall : Active.ContainsByPredicate([&](const auto* Deployed){return Deployed->PetId==Entry.Id;});

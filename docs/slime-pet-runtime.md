@@ -32,3 +32,56 @@ HSV-Farbkurve, Gesichtsberechnung, Körpergeometrie, Blasen/Pigmentanzahl und Ga
 Der Dichtestand wurde frisch gerendert und ohne Material-Compilefehler geprüft; der Build sowie erneut 41 Combat-Reuse-Gruppen und 14 Frontendtests/29 HTTP-Anfragen sind erfolgreich. Produktionsmaterial und beide zugehörigen Lookdev-Master wurden mit Sicherung und Hashvergleich im Spielprojekt installiert. Der normale Charakterbeitritt gelang mit sichtbarem Pawn und HUD. Nach dem erneuten Beitritt waren keine Pets beschworen; die automatische Prüfung des Slime-MIDs erreichte deshalb ihr Zeitlimit. Die zusätzliche Sichtprüfung des gespeicherten, neu beschworenen Slimie im laufenden Spiel bleibt dem Spieler übergeben. Die isolierten Vergleiche verwenden dieselbe Produktionsinstanz und dieselben Fortschrittswerte.
 
 In der anschließenden gemeinsamen Spielprüfung und zum Tagesabschluss am 18.11.2026 hat der Nutzer die kräftigere Farbe und die aktuelle Slime-Darstellung ausdrücklich positiv beurteilt. Die zugehörigen Implementierungen sind lokal in `dev` integriert. Ressourceninteraktion, passende Ressourcen-Assets, Slime-Porträts und weitere Petfähigkeiten bleiben gesonderte offene Arbeiten; dieser Abschluss erklärt das Pet-System nicht zum vollständigen Endumfang.
+
+## Portal-Austritt: erster Blue-Slime-Arbeitsstand
+
+Nutzerauftrag vom 20.11.2026: Der normale kleine Blue Slime hüpft durch das
+bestehende Portal, landet, zeigt kurz das **vorhandene Happy Face** und übernimmt
+danach seine normale Pet-Bewegung. Wolf-/Drachenbewegungen im beigefügten
+Portal-Konzept sind Beispiele und werden nicht mitgebaut. Andere Slime-Formen
+werden getrennt abgestimmt. Die erste Zuordnung gilt für unveränderte blaue
+Körper unter Level 40; keine Gift-/Metall-/Wasser- oder Riesenform.
+
+Das eigene `UCelestSummonProfile` unter
+`/Game/Creatures/Summoning/DA_BlueSlime_Summon` enthält Öffnungsgröße, Start hinter
+der Ebene, Austrittsdistanz, Hüpffenster, Höhe, Happy-Face-Fenster und Gesamtdauer.
+Eine optionale `UCurveVector` kann später einen eigenen Weg in Portalachsen
+beschreiben. Die erste Bewegung bleibt ein parametrischer Slime-Hüpfer. Das ist
+noch keine Anbindung fremder Skelettanimationen.
+
+Der Dedicated startet das Profil nur bei einer tatsächlich bezahlten neuen
+Beschwörung; wiederhergestellte Pets spielen es nicht erneut. Kosten, Cooldowns,
+Zuordnung und Persistenz verwenden den bestehenden Pfad. Die Server-KI wartet
+während des Austritts. Nur Profilreferenz, Startzeit, Portalgrundpunkt und Richtung
+werden für die lokale Darstellung übertragen; keine neuen Skill-Katalogfelder.
+Die kurze Happy-Face-Reaktion ist keine Fütterung und verändert keine Pflegewerte.
+Unter Level 10 ist das vorhandene Gesicht ausschließlich in diesem kurzen
+Landefenster sichtbar; danach gilt wieder die normale Regel.
+
+Das blaue Produktionsmaterial erhält eine standardmäßig deaktivierte, private
+Portalebene mit begrenzter elliptischer Öffnung. Ein Pixel-Discard erhält den
+vorhandenen Transparenzpfad. Es gibt keine globale MPC oder Unsichtbarkeitsbox.
+Nach dem Austritt wird die Maske deaktiviert; bei Rückruf, Kartenwechsel oder
+Entfernen des Pets endet auch dessen noch aktives Eintrittsportal.
+
+Prüfstand 20.11.2026: Build, alle 47 nativen Gruppen einschließlich
+`Celest.InventorySlice.Core`, `Celest.Companions.PortalSummon` und der vollständigen
+13 Klassenkataloge sowie 14 API-Tests bestanden. Der Material-Build mit den
+Renderer-Einstellungen des echten Spiels erhält `BLEND_TRANSLUCENT`; die frische
+Shaderprüfung meldet keine Materialfehler. Für den Builder muss Substrate im
+Prüfprojekt aktiviert sein; dessen unveränderte Standardkonfiguration genügt nicht.
+
+Normaler Dedicated-Beitritt mit Dieter (Level 65, 3442 HP, 3251 MP, 32 Skills und
+HUD) geprüft. Ironie wurde über die vorhandenen Begleiter-/Skillleisten mehrfach
+zurückgerufen und neu beschworen. Eine vollständige lokale Messung umfasst 115
+Stichproben: Portalmaske nur am neuen blauen Pet, nach der Landung deaktiviert;
+Happy Face (`FaceExpression=2`) anschließend kurz aktiv, danach wieder normal.
+Slimies private Materialparameter bleiben über den gesamten Ablauf unverändert.
+Bildprüfungen zeigen Austritt, Landung, Portalende und normale Darstellung.
+Die zeitweilige Prüfkamerakonfiguration wurde wiederhergestellt. Die normale
+Rückansicht zeigt überwiegend den Rücken des austretenden Pets; eine Drehung zum
+Spieler für ein besser sichtbares Grinsen ist noch nicht gestalterisch abgestimmt.
+Das ist ein erster spielbarer Arbeitsstand, keine Freigabe sämtlicher Blickwinkel.
+
+Keine fehlgeschlagenen Gruppen im Integrationsgate. Die zuvor bekannten Arbeiten
+an anderen Waffenhaltungen (insbesondere Armbrust-Standhöhe) bleiben getrennt.
