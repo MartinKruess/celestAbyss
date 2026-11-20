@@ -58,3 +58,60 @@ Für die Sichtung läuft jeder Vorschauclip als eine durchgehende Schleife mit j
 - Für Tamen, Beschwören und Zurückrufen ist eine gemeinsame Animation vorgesehen.
 - #238 Attentäter ist ein Selbstbuff.
 - Für die nächste Feinarbeit stehen #90 Schattendolch, #27 Dunkler Schlag und das Tempo von #20 Brecher des Lichts an.
+
+## Spielanbindung der Vorschauauswahl am 20.11.2026
+
+`BuildRogueRuntimeBindings.py` extrahiert die ausgewählten Aktionen aus den gespeicherten
+Vorschauclips in sieben eigene `A_RogueSkill_###_Game`-Assets unter
+`/Game/Combat/Animations/Rogue/Skills`. Die Vorschauassets bleiben erhalten.
+Wartezeiten vor/nach der Aktion und der Rücksetzschritt von #90 gehören nicht in
+die Spielclips. Die normalen Rückkehrübergänge bleiben erhalten; #70 und #90
+kehren nach ihrer einzelnen Aktion geglättet zur Kampfgrundhaltung zurück.
+Horizontale Root-Fahrt wird nur in diesen neuen Spielkopien entfernt; die Kapsel
+bleibt durch die vorhandene Dedicated-Mechanik geführt. Fuß-IK-Marker folgen den
+authored Füßen. Der Zahlenbericht liegt in
+`unreal/AnimationWork/Rogue/runtime-bindings.json`; er belegt keine vollständige
+Mesh-Kollisionsprüfung und keine persönliche Sichtabnahme.
+
+| Skill | Spielclip / Zuordnung |
+| --- | --- |
+| #17 Blutklinge | Ausgewählter Attack-D-02-Ausschnitt aus der Vorschau |
+| #20 Brecher des Lichts | Ausgewählter Kreuzhieb mit Übergängen aus der Vorschau |
+| #27 Dunkler Schlag | Bestehender Durchstoß bleibt erhalten |
+| #65 Klingentornado | Anim 20; Start erst bei bezahlter Ausführung, Abspieldauer aus dem bestätigten Dedicated-Zeitfenster |
+| #70 Kunai Todesstoß | Ein schneller Wurf aus dem ausgewählten Anim-25-Ausschnitt je tatsächlicher Aktivierung; die drei Demonstrationswürfe der Vorschau werden nicht je Aktivierung abgespielt |
+| #90 Schattendolch | Ausgewählter Vorstoß mit Kreuzschnitt; Start beim autorisierten Vorstoß statt doppelt während Vorbereitung und Vorstoß |
+| #92 Schattenschlag | Zuvor nur in der Vorschau zugeordneter Blutklingen-Clip |
+| #115 Überschallklinge | Ausgewählter Attack D 01 aus der Vorschau |
+| #126 Wirbelnde Klinge | Bestehender Dual-Dagger-Spin bleibt erhalten |
+
+Der allgemeine Orb-Windup darf zugeordnete Schurkenaktionen nicht überschreiben.
+Die Skillmontage schützt ihre Rückkehr weiterhin vor Auto-Attacks. Schaden,
+Trefferzahl, Kosten, Cooldowns, Tarnungsregeln und Charakterdaten werden durch
+diese Animationsanbindung nicht geändert. Es werden keine zusätzlichen
+Ausführungsdaten in die replizierten Skillkataloge aufgenommen.
+
+Übernahme: gemeinsamer Plugin-Build und Kampf-/Frontend-Freigaben, danach
+`InstallRogueSkillBindings.ps1` mit Sicherung und Hashabgleich. Die neue native
+Gruppe `Celest.Skills.RoguePresentation` prüft installierte Assets, Skelett und
+Startbedingungen. `Celest.Skills.RogueArea` prüft zusätzlich den überschreibenden
+Windup (auch bei noch nicht replizierter Skillnummer), Montagepriorität, Abbruch
+und Klingentornado-Dauer im Ausführungsfixture.
+
+Abschlussnachweis: Build erfolgreich; alle 42 nativen Kampfgruppen sowie 14
+Frontendtests mit 29 isolierten HTTP-Aufrufen bestanden. Keine vorhandenen
+Testfehler in diesen Integrationsgruppen festgestellt. Bekannte UE-Deprecation-
+Warnungen im bestehenden Code bleiben bestehen. Sieben Spielclips und das
+Plugin sind mit Sicherung und SHA-256-Abgleich im eigentlichen Spielprojekt
+installiert. Schurki ist danach über normalen Login, Ticket und Dedicated-
+Admission beigetreten; Pawn, 26 Werte, 32 Skills und HUD sind sichtbar geladen.
+Die Sitzung bleibt zur persönlichen Sichtung offen. Der einzelne Live-Beitritt
+ist keine Abnahme aller Angriffsbewegungen, Kontaktzeitpunkte oder der Tarnung
+aus Sicht eines zweiten Clients.
+
+Offene Überarbeitung nach der persönlichen Spielsichtung: echte Schurken-Auto-Attacks,
+Schattenfalle #91, Sturmklinge #111, Dunkler Schlag #27, Tempo/Übergänge weiterer
+Angriffe und seitliches Gleiten beim Waffenziehen. Separat gesammelt bleiben
+Dolchpositionen, Tarnung samt Dedicated-/Mehrclienttest, Buffs und die gemeinsamen
+Tamen-/Beschwören-/Zurückrufen-Bewegungen. Die Zweihand-Auto-Attacks von Butcher
+und Abenteurer sind ein anschließendes gemeinsames Arbeitspaket.

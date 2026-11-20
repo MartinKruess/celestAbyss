@@ -6,6 +6,12 @@
 #include "CelestCreature.h"
 #include "CelestSkillDamage.h"
 #include "CelestCombatHit.h"
+#include "CelestRoguePresentation.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -45,6 +51,31 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
  Bind(65);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();const double AfterFirst=TempoTarget->Health;const double Paid=S->Mana.Current;C->CancelSkillCast();C->TickAreaHitSequence();Close(TEXT("Cancel prevents remaining hits"),TempoTarget->Health,AfterFirst);Close(TEXT("Cancel does not refund paid cost"),S->Mana.Current,Paid);
  Bind(65);C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();const double BeforeLife=TempoTarget->Health;S->CombatLifeId++;C->TickAreaHitSequence();Close(TEXT("Life change prevents late slots"),TempoTarget->Health,BeforeLife);TestEqual(TEXT("Life change clears sequence"),C->CastingSkill,0);
  C->SetActorLocation({10000,5000,100});Bind(65);SetSpeed(1);auto* InitiallyAlone=Spawn({10300,5000,100});auto* Entering=Spawn({11000,5000,100});C->ServerCastToolbarSkill_Implementation(1,0,nullptr);C->CompleteSkillCast();C->TickAreaHitSequence();C->TickAreaHitSequence();Entering->SetActorLocation({10300,5300,100});while(C->CastingSkill==65)C->TickAreaHitSequence();Close(TEXT("Initial enemy stays capped at three"),1e6-InitiallyAlone->Health,3*Unit);Close(TEXT("Newly entered enemy receives remaining slots"),1e6-Entering->Health,3*Unit);
+ // Run the montage integration in the same real Rogue execution fixture.
+ C->CancelSkillCast();
+ auto* Mesh=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
+ // Exercise montage scheduling without depending on a game-only locomotion BP.
+ if(TestNotNull(TEXT("Gameplay mesh"),Mesh))
+ {
+  C->GetMesh()->SetSkeletalMeshAsset(Mesh);C->GetMesh()->SetAnimInstanceClass(UAnimInstance::StaticClass());
+  auto* Instance=C->GetMesh()->GetAnimInstance();
+  if(TestNotNull(TEXT("Gameplay animation instance"),Instance))
+  {
+   C->CastingSkill=20;C->MulticastAdventurerAttackAnimation_Implementation(20,0.f);
+   auto* Selected=C->AttackMontage.Get();TestNotNull(TEXT("Brecher des Lichts starts a montage"),Selected);
+   C->CastingSkill=0; // Client may receive the montage RPC before the skill-number property.
+   C->MulticastSkillWindup_Implementation(FVector(100,0,0),.1f);
+   TestTrue(TEXT("Generic magic windup preserves selected Rogue action"),C->AttackMontage==Selected);
+   TestTrue(TEXT("Selected action protects recovery"),C->IsSkillMontagePlaying());
+   TestNull(TEXT("Autoattack cannot overwrite skill recovery"),C->PlayCombatMontage(
+       LoadObject<UAnimSequence>(nullptr,CelestRogue::SkillClip(27)),.04f,.1f,1.f,1,-1.f,true));
+   C->MulticastAdventurerAttackAnimation_Implementation(65,2.f);
+   auto* Tornado=LoadObject<UAnimSequence>(nullptr,CelestRogue::SkillClip(65));
+   if(Tornado&&C->AttackMontage)TestTrue(TEXT("Tornado follows confirmed duration"),FMath::IsNearlyEqual(
+       Instance->Montage_GetPlayRate(C->AttackMontage.Get()),Tornado->GetPlayLength()/2.f));
+   C->MulticastCancelMagicWindup_Implementation();TestNull(TEXT("Cancel clears active animation"),C->AttackMontage.Get());
+  }
+ }
  GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
 }
 #endif

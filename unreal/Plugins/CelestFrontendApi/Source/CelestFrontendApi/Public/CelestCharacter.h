@@ -145,7 +145,7 @@ public:
     UFUNCTION(Server,Reliable) void ServerUpdateAutoAttackTarget(class ACelestCreature* Target);
     // Trusted server-side skill execution hook; duration excludes recovery.
     void BeginSkillAction(double Duration);
-    UFUNCTION(NetMulticast, Unreliable) void MulticastAdventurerAttackAnimation(int32 SkillNumber);
+    UFUNCTION(NetMulticast, Unreliable) void MulticastAdventurerAttackAnimation(int32 SkillNumber, float PresentationSeconds = 0.f);
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveStart(int32 SkillNumber, float WindupSeconds);
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveRelease();
     void StopAutoAttack();

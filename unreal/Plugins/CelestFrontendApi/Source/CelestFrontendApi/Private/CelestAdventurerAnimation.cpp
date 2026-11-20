@@ -69,7 +69,7 @@ void SpawnBladeWake(ACelestCharacter& Owner, const FVector& Center, const FVecto
 }
 }
 
-void ACelestCharacter::MulticastAdventurerAttackAnimation_Implementation(int32 SkillNumber)
+void ACelestCharacter::MulticastAdventurerAttackAnimation_Implementation(int32 SkillNumber, float PresentationSeconds)
 {
     if (GetNetMode() == NM_DedicatedServer)
         return;
@@ -80,7 +80,11 @@ void ACelestCharacter::MulticastAdventurerAttackAnimation_Implementation(int32 S
     {
         auto* Clip = LoadObject<UAnimSequence>(nullptr, RogueClip);
         if (Clip && GetMesh()->GetAnimInstance())
-            AttackMontage = PlayCombatMontage(Clip, .04f, .10f, 1.f);
+        {
+            const float Rate = SkillNumber == 65 && FMath::IsFinite(PresentationSeconds) && PresentationSeconds > 0.f
+                ? Clip->GetPlayLength() / PresentationSeconds : 1.f;
+            AttackMontage = PlayCombatMontage(Clip, .04f, .10f, Rate);
+        }
         return;
     }
 

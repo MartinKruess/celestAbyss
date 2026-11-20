@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestRoguePresentation.h"
 #include "CelestButcherPresentation.h"
 #include "CelestAdventurerExecution.h"
 #include "CelestPlayerState.h"
@@ -267,6 +268,13 @@ void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float Ca
     Facing.Pitch = 0;
     Facing.Roll = 0;
     SetActorRotation(Facing);
+    // BeginSkillAction already started the selected Rogue gesture. The generic
+    // orb windup must not replace it for magical/status-based dagger skills.
+    const auto* State = GetPlayerState<ACelestPlayerState>();
+    // The multicast can arrive before the replicated CastingSkill update.
+    if (State && CelestRogue::IsClass(State->Character.ClassKey) &&
+        (CelestRogue::SkillClip(CastingSkill) || IsSkillMontagePlaying()))
+        return;
     // Reuse the approved orb gesture without editing its asset. Frame 39 releases.
     if (auto *Animation = LoadObject<UAnimSequence>(
             nullptr, TEXT("/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft.A_OrbPalmDrive_Draft")))

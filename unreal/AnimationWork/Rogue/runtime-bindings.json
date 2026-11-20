@@ -1,0 +1,93 @@
+[
+  {
+    "skill": 17,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_017_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_17.A_RogueReview_17",
+    "frames": 77,
+    "seconds": 1.2833333333333334,
+    "previewLead": 30,
+    "actionFrames": 53,
+    "footMarkerErrorCm": 2.0671173922087967e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 128.719774635426,
+    "throwsPerActivation": null
+  },
+  {
+    "skill": 20,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_020_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_20.A_RogueReview_20",
+    "frames": 165,
+    "seconds": 2.75,
+    "previewLead": 35,
+    "actionFrames": 129,
+    "footMarkerErrorCm": 2.1082517853756296e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 100.49038219193645,
+    "throwsPerActivation": null
+  },
+  {
+    "skill": 65,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_065_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_65.A_RogueReview_65",
+    "frames": 171,
+    "seconds": 2.85,
+    "previewLead": 45,
+    "actionFrames": 135,
+    "footMarkerErrorCm": 5.04291562586488e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 148.16671912243672,
+    "throwsPerActivation": null
+  },
+  {
+    "skill": 70,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_070_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_70.A_RogueReview_70",
+    "frames": 74,
+    "seconds": 1.2333333333333334,
+    "previewLead": 30,
+    "actionFrames": 38,
+    "footMarkerErrorCm": 2.0201547879849246e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 149.74823565334756,
+    "throwsPerActivation": 1
+  },
+  {
+    "skill": 90,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_090_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_90.A_RogueReview_90",
+    "frames": 66,
+    "seconds": 1.1,
+    "previewLead": 35,
+    "actionFrames": 42,
+    "footMarkerErrorCm": 2.0440878626229587e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 68.89281357325675,
+    "throwsPerActivation": null
+  },
+  {
+    "skill": 92,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_092_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_92.A_RogueReview_92",
+    "frames": 169,
+    "seconds": 2.816666666666667,
+    "previewLead": 40,
+    "actionFrames": 133,
+    "footMarkerErrorCm": 2.533455607922936e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 117.87754293333265,
+    "throwsPerActivation": null
+  },
+  {
+    "skill": 115,
+    "asset": "/Game/Combat/Animations/Rogue/Skills/A_RogueSkill_115_Game",
+    "source": "/Game/Combat/Previews/RogueSkills/A_RogueReview_115.A_RogueReview_115",
+    "frames": 212,
+    "seconds": 3.533333333333333,
+    "previewLead": 45,
+    "actionFrames": 176,
+    "footMarkerErrorCm": 2.0440946493393824e-06,
+    "horizontalRootDriftCm": 0.0,
+    "handMotionCm": 124.87901512023605,
+    "throwsPerActivation": null
+  }
+]

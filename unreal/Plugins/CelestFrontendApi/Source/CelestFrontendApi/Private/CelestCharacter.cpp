@@ -447,9 +447,9 @@ void ACelestCharacter::BeginSkillAction(double Duration)
             State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase) &&
             (CastingSkill == 106 || CastingSkill == 126 || CastingSkill == 248 || CastingSkill == 249 || CastingSkill == 251);
         const bool bRogueAttack = State && CelestRogue::IsClass(State->Character.ClassKey) &&
-            CelestRogue::SkillClip(CastingSkill) && (CastingSkill != 65 || AreaSequence.bPaid);
+            CelestRogue::ShouldStartSkillClip(CastingSkill, AreaSequence.bPaid, bShadowChargeAuthorized);
         if (bButcherAttack || bAdventurerAttack || bRogueAttack)
-            MulticastAdventurerAttackAnimation(CastingSkill);
+            MulticastAdventurerAttackAnimation(CastingSkill, bRogueAttack && CastingSkill == 65 ? float(Duration) : 0.f);
     }
     if (const auto *S = GetPlayerState<ACelestPlayerState>();
         S && CelestArrow::IsAutoAttackClass(S->Character.ClassKey) &&
