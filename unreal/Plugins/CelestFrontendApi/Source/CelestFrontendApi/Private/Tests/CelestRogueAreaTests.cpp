@@ -62,6 +62,7 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
   if(TestNotNull(TEXT("Gameplay animation instance"),Instance))
   {
    C->CastingSkill=20;C->MulticastAdventurerAttackAnimation_Implementation(20,0.f);
+   TestTrue(TEXT("Instant skill equips daggers even before the Fight property arrives"),C->IsWeaponEquipped());
    auto* Selected=C->AttackMontage.Get();TestNotNull(TEXT("Brecher des Lichts starts a montage"),Selected);
    C->CastingSkill=0; // Client may receive the montage RPC before the skill-number property.
    C->MulticastSkillWindup_Implementation(FVector(100,0,0),.1f);
@@ -74,6 +75,9 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
    if(Tornado&&C->AttackMontage)TestTrue(TEXT("Tornado follows confirmed duration"),FMath::IsNearlyEqual(
        Instance->Montage_GetPlayRate(C->AttackMontage.Get()),Tornado->GetPlayLength()/2.f));
    C->MulticastCancelMagicWindup_Implementation();TestNull(TEXT("Cancel clears active animation"),C->AttackMontage.Get());
+   C->BowPresentation=0;C->UpdateWeaponTransition(0.f);
+   TestTrue(TEXT("Returning to city stows through the authored gesture"),C->bWeaponTransitionActive);
+   C->UpdateWeaponTransition(5.f);TestFalse(TEXT("City recovery ends with stowed daggers"),C->IsWeaponEquipped());
   }
  }
  GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;

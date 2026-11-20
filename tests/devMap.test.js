@@ -8,8 +8,21 @@ const layout=read('../data/dev-map-layout.json');
 test('development stations stay in town and all three monster positions remain outside it',()=>{
  assert.equal(layout.monsterLevel,50);assert.equal(layout.monsterPositions.length,3);assert.equal(layout.aggressiveIndex,0);
  for(const p of layout.monsterPositions){assert.ok(p[0]>layout.cityBoundaryX);assert.ok(p[0]>=layout.spawnMin[0]&&p[0]<=layout.spawnMax[0]);assert.ok(p[1]>=layout.spawnMin[1]&&p[1]<=layout.spawnMax[1]);}
- for(const p of [layout.storagePosition,layout.skillNpcPosition,layout.merchantPosition,layout.dpsPosition,...layout.areaPositions])assert.ok(p[0]<layout.cityBoundaryX);
+ for(const p of [layout.storagePosition,layout.skillNpcPosition,layout.merchantPosition])assert.ok(p[0]<layout.cityBoundaryX);
  assert.equal(layout.leashRadiusCentimeters,3000);assert.equal(layout.returnHealFractionPerSecond,.2);
+});
+
+test('training yard keeps six AoE targets, a large block and two isolated DPS targets off the town floor',()=>{
+ assert.equal(layout.areaPositions.length,6);assert.equal(layout.dpsPositions.length,2);
+ const {boundsMin:min,boundsMax:max,entrance}=layout.trainingArea;
+ const targets=[...layout.areaPositions,...layout.dpsPositions,layout.damageBlockPosition];
+ for(const p of targets){assert.ok(p[0]>min[0]&&p[0]<max[0]);assert.ok(p[1]>min[1]&&p[1]<max[1]);assert.ok(p[0]<-2000||p[1]>2000);}
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const gap=distance(layout.areaPositions[i],layout.areaPositions[j]);assert.ok(gap>=139&&gap<=350);}
+ assert.ok(distance(...layout.dpsPositions)>1000);
+ for(const dps of [...layout.dpsPositions,layout.damageBlockPosition])for(const aoe of layout.areaPositions)assert.ok(distance(dps,aoe)>1000);
+ assert.deepEqual(entrance.extent,[100,310,500]);assert.equal(entrance.yaw,90);
+ assert.deepEqual(entrance.position,[-1550,1950,250]);
 });
 
 test('one neutral arena slot uses the approved blue slime at level 65',()=>{

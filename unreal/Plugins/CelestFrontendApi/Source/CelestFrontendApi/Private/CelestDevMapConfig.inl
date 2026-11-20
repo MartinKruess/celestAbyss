@@ -28,7 +28,8 @@ namespace CelestDevMap
     const FVector storagePosition=FVector(1150,1400,50);
     const FVector skillNpcPosition=FVector(650,1400,50);
     const FVector merchantPosition=FVector(1100,-1400,50);
-    const FVector dpsPosition=FVector(-1350,500,50);
+    const FVector damageBlockPosition=FVector(-1100,3700,100);
     const FVector monsterPositions[]={FVector(3400,900,52),FVector(4200,650,52),FVector(3800,-900,52)};
-    const FVector areaPositions[]={FVector(-1300,-450,50),FVector(-1300,-700,50),FVector(-1000,-575,50)};
+    const FVector areaPositions[]={FVector(-3360,3500,50),FVector(-3430,3621.244,50),FVector(-3570,3621.244,50),FVector(-3640,3500,50),FVector(-3570,3378.756,50),FVector(-3430,3378.756,50)};
+    const FVector dpsPositions[]={FVector(-3500,1300,50),FVector(-1100,2700,50)};
 }

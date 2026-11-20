@@ -411,7 +411,12 @@ UAnimMontage* ACelestCharacter::PlayCombatMontage(UAnimSequence* Clip, float Ble
     auto* Montage = Instance->PlaySlotAnimationAsDynamicMontage(
         Clip, Slot, Transition, BlendOut, PlayRate, LoopCount, BlendOutTriggerTime);
     if (Montage && !bAutoAttack)
+    {
         SkillMontage = Montage;
+        // An instant skill can finish on the server before the stance property
+        // ever reaches Fight. Its confirmed montage still owns held equipment.
+        UpdateWeaponTransition(0.f);
+    }
     return Montage;
 }
 

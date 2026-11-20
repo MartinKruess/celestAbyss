@@ -30,17 +30,23 @@ actor_class = assets.load_blueprint_class(path)
 subsystem = u.get_editor_subsystem(u.EditorActorSubsystem)
 existing = {a.get_actor_label(): a for a in subsystem.get_all_level_actors()}
 rows = []
-for name, y in (('Nord', -550), ('Sued', 550)):
-    label = 'Waffenuebergang | Stadttor ' + name
+zones = [dict(label='Waffenuebergang | Stadttor ' + name, position=[1950,y,100], yaw=0, extent=[100,250,180])
+         for name,y in (('Nord',-550),('Sued',550))]
+training = json.loads((ROOT / 'data/dev-map-layout.json').read_text(encoding='utf-8'))['trainingArea']['entrance']
+zones.append(dict(label='Waffenuebergang | Trainingsplatz', **training))
+for zone in zones:
+    label = zone['label']
+    position = u.Vector(*zone['position'])
+    rotation = u.Rotator(yaw=zone['yaw'])
     actor = existing.get(label)
     if not actor:
-        actor = subsystem.spawn_actor_from_class(actor_class, u.Vector(1950, y, 100), u.Rotator())
+        actor = subsystem.spawn_actor_from_class(actor_class, position, rotation)
         actor.set_actor_label(label)
-    actor.set_actor_location(u.Vector(1950, y, 100), False, False)
-    actor.set_actor_rotation(u.Rotator(), False)
+    actor.set_actor_location(position, False, False)
+    actor.set_actor_rotation(rotation, False)
     actor.set_actor_scale3d(u.Vector(1, 1, 1))
-    actor.transition_area.set_box_extent(u.Vector(100, 250, 180))
-    rows.append(dict(label=label, position=[1950,y,100], yaw=0, extent=[100,250,180]))
+    actor.transition_area.set_box_extent(u.Vector(*zone['extent']))
+    rows.append(zone)
 assert u.get_editor_subsystem(u.LevelEditorSubsystem).save_current_level()
 (ROOT / 'unreal/AnimationWork/weapon-transition-zones.json').write_text(json.dumps(dict(
     map='/Game/ThirdPerson/Lvl_ThirdPerson', blueprint=path, combatAxis='+X', gates=rows),indent=2)+'\n',encoding='utf-8')

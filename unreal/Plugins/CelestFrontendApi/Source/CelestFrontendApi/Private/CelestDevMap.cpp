@@ -27,14 +27,21 @@ void ACelestGameMode::SpawnDevMapFixtures()
     for(int32 Kind=0;Kind<4;++Kind)
         if(const auto P=Ground(FVector(1300,-900+Kind*300,0),0);P.IsSet())
             if(auto* Node=GetWorld()->SpawnActor<ACelestResourceNode>(P.GetValue(),FRotator::ZeroRotator))Node->Configure(Kind);
-    if(const auto P=Ground(CelestDevMap::dpsPosition,50);P.IsSet())
+    for(int32 I=0;I<UE_ARRAY_COUNT(CelestDevMap::dpsPositions);++I)
+        if(const auto P=Ground(CelestDevMap::dpsPositions[I],50);P.IsSet())
+            if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
+            {Target->SetTargetNumber(I==0?2:41);Target->ConfigureDpsTarget();}
+    if(const auto P=Ground(CelestDevMap::damageBlockPosition,100);P.IsSet())
         if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
-        {Target->SetTargetNumber(2);Target->ConfigureDpsTarget();}
-    for(int32 I=0;I<3;++I)
+        {Target->SetTargetNumber(40);Target->ConfigureDpsTarget();}
+    for(int32 I=0;I<UE_ARRAY_COUNT(CelestDevMap::areaPositions);++I)
     {
         if(const auto P=Ground(CelestDevMap::areaPositions[I],50);P.IsSet())
             if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
             {Target->SetTargetNumber(30+I);Target->ConfigureDpsTarget();}
+    }
+    for(int32 I=0;I<UE_ARRAY_COUNT(CelestDevMap::monsterPositions);++I)
+    {
         if(const auto P=Ground(CelestDevMap::monsterPositions[I],52);P.IsSet())
             if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(I==CelestDevMap::SlimeIndex?ACelestDevSlime::StaticClass():ACelestDevMonster::StaticClass(),P.GetValue(),FRotator::ZeroRotator))
             {

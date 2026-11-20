@@ -1,7 +1,7 @@
 {
   "version": 1,
   "map": "/Game/ThirdPerson/Lvl_ThirdPerson",
-  "coordinateNote": "Read from current editor geometry. Town is original floor X < 2000; monster arena is added floor X > 2000. Geometry remains user-authored.",
+  "coordinateNote": "User-authored saved testmap: central town, monster arena to +X, training yard through the south-west ramp. Training fixtures and gate coordinates are read from that geometry.",
   "cityBoundaryX": 2050,
   "arenaMin": [
     2050,
@@ -38,7 +38,11 @@
   ],
   "monsterLevel": 50,
   "monsterTemplate": "world-gray-wolf",
-  "slimeReplacement": { "index": 2, "level": 65, "template": "world-blue-slime" },
+  "slimeReplacement": {
+    "index": 2,
+    "level": 65,
+    "template": "world-blue-slime"
+  },
   "aggressiveIndex": 0,
   "aggroRadiusCentimeters": 650,
   "leashRadiusCentimeters": 3000,
@@ -60,25 +64,35 @@
     -1400,
     50
   ],
-  "dpsPosition": [
-    -1350,
-    500,
-    50
-  ],
   "areaPositions": [
     [
-      -1300,
-      -450,
+      -3360.0,
+      3500.0,
       50
     ],
     [
-      -1300,
-      -700,
+      -3430.0,
+      3621.244,
       50
     ],
     [
-      -1000,
-      -575,
+      -3570.0,
+      3621.244,
+      50
+    ],
+    [
+      -3640.0,
+      3500.0,
+      50
+    ],
+    [
+      -3570.0,
+      3378.756,
+      50
+    ],
+    [
+      -3430.0,
+      3378.756,
       50
     ]
   ],
@@ -88,5 +102,46 @@
     "XP/skill reward boxes remain in the center.",
     "Returning ignores damage and clears debuffs, heals quickly, then resumes wandering.",
     "No global creature balancing definitions are overwritten."
-  ]
+  ],
+  "dpsPositions": [
+    [
+      -3500,
+      1300,
+      50
+    ],
+    [
+      -1100,
+      2700,
+      50
+    ]
+  ],
+  "damageBlockPosition": [
+    -1100,
+    3700,
+    100
+  ],
+  "trainingArea": {
+    "boundsMin": [
+      -4250,
+      700
+    ],
+    "boundsMax": [
+      -600,
+      4250
+    ],
+    "entrance": {
+      "position": [
+        -1550,
+        1950,
+        250
+      ],
+      "yaw": 90,
+      "extent": [
+        100,
+        310,
+        500
+      ]
+    },
+    "note": "Six AoE targets in the far corner, one 2 m damage block opposite, two isolated DPS targets; remaining space reserved."
+  }
 }

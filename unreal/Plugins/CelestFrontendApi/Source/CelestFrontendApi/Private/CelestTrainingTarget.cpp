@@ -120,8 +120,13 @@ void ACelestTrainingTarget::RefreshAppearance()
     if(auto* Preview=Cast<ACelestDamagePreviewTarget>(this)){Preview->ConfigureAppearance();Changed.Broadcast();return;}
     if(bDpsTarget)
     {
+        // Fixture identity is already replicated. The block needs no additional
+        // execution/replication field just to present the same two-metre cube.
+        if(TargetNumber==40 && !GetActorScale3D().Equals(FVector(2))) SetActorScale3D(FVector(2));
+        const FString Title=TargetNumber==40?TEXT("SCHADENSBLOCK"):
+            TargetNumber>=30&&TargetNumber<=35?FString::Printf(TEXT("AOE-TRAININGSZIEL %d"),TargetNumber-29):TEXT("DPS-TRAININGSZIEL");
         const auto* PC=Cast<ACelestPlayerController>(UGameplayStatics::GetPlayerController(this,0));
-        const FText Text=FText::FromString(TEXT("DPS-TRAININGSZIEL · UNZERSTOERBAR\n")+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
+        const FText Text=FText::FromString(Title+TEXT(" · UNZERSTOERBAR\n")+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
         if(!Label->Text.EqualTo(Text)){Label->SetText(Text);Changed.Broadcast();}
         Label->SetTextRenderColor(FColor(235,220,160));return;
     }

@@ -38,6 +38,17 @@ void ACelestCharacter::UpdateWeaponTransition(float Seconds)
     const bool Butcher = CelestButcher::IsClass(Key);
     const bool Ranged = CelestArrow::IsAutoAttackClass(Key);
     if (!Knight && !Rogue && !Adventurer && !Butcher && !Ranged) return;
+    if (IsSkillMontagePlaying() && !S->bDead)
+    {
+        // A confirmed attack owns its weapon for the entire authored recovery,
+        // including instant casts whose replicated resting stance stays Idle.
+        bWeaponTransitionInitialized = true;
+        bPreviousWeaponWanted = true;
+        bLocalWeaponEquipped = true;
+        bWeaponTransitionActive = false;
+        WeaponTransitionWeight = 0;
+        return;
+    }
     // The accepted Knight field stance has the shield on the forearm while the
     // sword remains at the belt. Preserve that independent four-stage contract.
     const bool Wanted = !S->bDead && BowPresentation >= (Knight ? 2 : 1);

@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestDpsMeter.h"
+#include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
 #include "Components/StaticMeshComponent.h"
@@ -32,6 +33,9 @@ bool FCelestDevMapTest::RunTest(const FString&)
     One.Add(17,60);TestEqual(TEXT("Hit within three seconds extends the current series"),One.Total,100.);
     One.Add(20,7);TestEqual(TEXT("Hit exactly at the three-second boundary starts a new series"),One.Total,7.);
     auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
+    auto* Block=W->SpawnActor<ACelestTrainingTarget>(FVector(-1100,3700,100),FRotator::ZeroRotator);
+    Block->SetTargetNumber(40);Block->ConfigureDpsTarget();
+    TestTrue(TEXT("Damage block derives its two-metre size from the existing replicated fixture identity"),Block->GetActorScale3D().Equals(FVector(2)));
     auto* FloorActor=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(FloorActor);FloorActor->SetRootComponent(Floor);Floor->InitBoxExtent({6000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();FloorActor->SetActorLocation({3000,0,-10});
     auto* C=W->SpawnActor<ACelestCharacter>(FVector(3500,200,96),FRotator::ZeroRotator);
     auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);
