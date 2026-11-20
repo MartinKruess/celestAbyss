@@ -115,3 +115,33 @@ Angriffe und seitliches Gleiten beim Waffenziehen. Separat gesammelt bleiben
 Dolchpositionen, Tarnung samt Dedicated-/Mehrclienttest, Buffs und die gemeinsamen
 Tamen-/Beschwören-/Zurückrufen-Bewegungen. Die Zweihand-Auto-Attacks von Butcher
 und Abenteurer sind ein anschließendes gemeinsames Arbeitspaket.
+
+### Persönliche Spielsichtung nach der Anbindung
+
+Beobachtungen des Nutzers am 20.11.2026; die folgenden Punkte wurden noch nicht
+durch weitere Änderungen bearbeitet:
+
+- Blutklinge #17 und Kunai Todesstoß #70 sehen gut aus. Tödlicher Tanz #113 ist
+  ausdrücklich sehr gut und in Ordnung; diese Arbeitsstände erhalten.
+- Dunkler Schlag #27 wird verworfen und braucht eine andere/eigene Bewegung.
+- Brecher des Lichts #20 lässt sich anwählen, aber ohne sichtbare Animation,
+  Cooldown oder erkennbaren besonderen Schaden. Daher die tatsächliche
+  Skillaktivierung/Ausführung untersuchen, nicht nur die Animationszuordnung.
+- Sturmklinge #111: Angriff und Cooldown scheinen zu funktionieren, Animation
+  fehlt weiterhin. Schattenfalle #91 und Schattendolch #90 wurden ebenfalls als
+  nicht passend/funktionierend beobachtet; genaue Fehlerursache noch prüfen.
+- Beim Schattenschlag #92 (im Gespräch „Schatteneinschlag“) erscheint der
+  Schadensimpact sofort, der sichtbare Stich aber später. Kontaktzeitpunkt gegen
+  Animation prüfen. Bewegung selbst noch nicht endgültig abgenommen.
+- Überschallklinge #115 und Wirbelnde Klinge #126 wurden ausgeführt; daraus noch
+  keine ausdrückliche gestalterische Einzelabnahme ableiten.
+- Rechtsklick zum direkten Auto-Attack zeigt weiterhin Ziehen und Herangleiten,
+  anders als die getrennte Zielwahl mit Tab. Vorlaufen und gleichzeitiges Ziehen
+  sind grundsätzlich akzeptabel, sofern die Füße laufen und der Nahabstand stimmt.
+  Fußarbeit, Ziehübergang und Zielannäherung später gemeinsam prüfen.
+- Klingentornado #65 zeigte zuletzt zwei Treffer und ein Verfehlen am Einzelziel.
+  Aktueller Vertrag und native Regression: insgesamt bis zu sechs Einzeltreffer,
+  maximal drei je Gegner. Ein Gegner erhält daher höchstens drei Versuche;
+  zwei Gegner je drei, drei Gegner je zwei, sechs Gegner je einen. Verfehlen
+  kann die Zahl sichtbarer Schadensereignisse weiter verringern. Eine Mindestzahl
+  von drei Gegnern ist nicht erforderlich. Keine neue Trefferregel beschlossen.
