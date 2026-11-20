@@ -7,6 +7,7 @@
 #include "CelestSkillDamage.h"
 #include "CelestCombatHit.h"
 #include "CelestRoguePresentation.h"
+#include "CelestRogueExecution.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Animation/AnimSequence.h"
@@ -64,6 +65,13 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
    C->CastingSkill=20;C->MulticastAdventurerAttackAnimation_Implementation(20,0.f);
    TestTrue(TEXT("Instant skill equips daggers even before the Fight property arrives"),C->IsWeaponEquipped());
    auto* Selected=C->AttackMontage.Get();TestNotNull(TEXT("Brecher des Lichts starts a montage"),Selected);
+   if(Selected)
+   {
+    const auto& Segments=Selected->SlotAnimTracks[0].AnimTrack.AnimSegments;
+    TestEqual(TEXT("Zero cast skips only preparation"),Segments.Num(),1);
+    Close(TEXT("Execution starts at the authored preparation boundary"),Segments[0].AnimStartTime,.3);
+    Close(TEXT("Execution retains source speed"),Segments[0].GetValidPlayRate(),1.);
+   }
    C->CastingSkill=0; // Client may receive the montage RPC before the skill-number property.
    C->MulticastSkillWindup_Implementation(FVector(100,0,0),.1f);
    TestTrue(TEXT("Generic magic windup preserves selected Rogue action"),C->AttackMontage==Selected);
@@ -74,6 +82,21 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
    auto* Tornado=LoadObject<UAnimSequence>(nullptr,CelestRogue::SkillClip(65));
    if(Tornado&&C->AttackMontage)TestTrue(TEXT("Tornado follows confirmed duration"),FMath::IsNearlyEqual(
        Instance->Montage_GetPlayRate(C->AttackMontage.Get()),Tornado->GetPlayLength()/2.f));
+   C->MulticastAdventurerAttackAnimation_Implementation(92,.1f);
+   if(auto* Strike=C->AttackMontage.Get())
+   {
+    const auto& Segments=Strike->SlotAnimTracks[0].AnimTrack.AnimSegments;
+    TestEqual(TEXT("Shadow Strike has independent preparation and execution"),Segments.Num(),2);
+    if(Segments.Num()==2)
+    {
+     Close(TEXT("Preparation fits exactly into cast time"),Segments[0].GetLength(),.1);
+     Close(TEXT("Attack begins after preparation"),Segments[1].StartPos,.1);
+     Close(TEXT("Attack is not stretched to cast time"),Segments[1].GetValidPlayRate(),1.);
+     float SourceTime=0;
+     Segments[1].GetAnimationData(float(CelestRogueExecution::ContactSeconds(92,0,.1)),SourceTime);
+     Close(TEXT("Dedicated contact maps to the visible dagger pose"),SourceTime,CelestRogueExecution::SourceContactSeconds(92));
+    }
+   }
    C->MulticastCancelMagicWindup_Implementation();TestNull(TEXT("Cancel clears active animation"),C->AttackMontage.Get());
    C->BowPresentation=0;C->UpdateWeaponTransition(0.f);
    TestTrue(TEXT("Returning to city stows through the authored gesture"),C->bWeaponTransitionActive);

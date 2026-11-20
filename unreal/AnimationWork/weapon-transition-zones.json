@@ -30,6 +30,20 @@
         250,
         180
       ]
+    },
+    {
+      "label": "Waffenuebergang | Trainingsplatz",
+      "position": [
+        -1550,
+        1950,
+        250
+      ],
+      "yaw": 90,
+      "extent": [
+        100,
+        310,
+        500
+      ]
     }
   ]
 }

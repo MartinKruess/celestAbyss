@@ -4,6 +4,7 @@
 #include "CelestSoulVisual.h"
 #include "CelestKnightWeapons.h"
 #include "CelestRoguePresentation.h"
+#include "CelestRogueExecution.h"
 #include "CelestDevMapConfig.inl"
 #include "CelestMeleeAutoAttack.h"
 #include "CelestPlayerState.h"
@@ -451,7 +452,8 @@ void ACelestCharacter::BeginSkillAction(double Duration)
         const bool bRogueAttack = State && CelestRogue::IsClass(State->Character.ClassKey) &&
             CelestRogue::ShouldStartSkillClip(CastingSkill, AreaSequence.bPaid, bShadowChargeAuthorized);
         if (bButcherAttack || bAdventurerAttack || bRogueAttack)
-            MulticastAdventurerAttackAnimation(CastingSkill, bRogueAttack && CastingSkill == 65 ? float(Duration) : 0.f);
+            MulticastAdventurerAttackAnimation(CastingSkill, bRogueAttack && CastingSkill == 65 ? float(Duration) :
+                bRogueAttack && CelestRogueExecution::HasTimedContacts(CastingSkill) ? float(CastAction.AttackRank.CastSeconds) : 0.f);
     }
     if (const auto *S = GetPlayerState<ACelestPlayerState>();
         S && CelestArrow::IsAutoAttackClass(S->Character.ClassKey) &&

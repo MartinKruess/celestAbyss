@@ -3,6 +3,14 @@
 #include "CelestCombatHit.h"
 
 // Per-mechanic state; no replicated fields or owning UObject pointers.
+struct FCelestTimedStrikeState
+{
+    uint64 LifeId = 0, ActionId = 0;
+    int32 HitsDone = 0;
+    bool bActive = false, bPaid = false, bForceSecondCritical = false;
+    double StartedAt = 0, ContactAt = 0;
+};
+
 struct FCelestDanceState
 {
     uint64 LifeId = 0, ActionId = 0;

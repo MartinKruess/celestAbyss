@@ -145,3 +145,70 @@ durch weitere Änderungen bearbeitet:
   zwei Gegner je drei, drei Gegner je zwei, sechs Gegner je einen. Verfehlen
   kann die Zahl sichtbarer Schadensereignisse weiter verringern. Eine Mindestzahl
   von drei Gegnern ist nicht erforderlich. Keine neue Trefferregel beschlossen.
+
+### Brecher des Lichts und Schattenschlag: Ausführung und Kontaktphasen
+
+Untersuchung am 20.11.2026 nach dieser Sichtung:
+
+- Für Brecher des Lichts #20 fehlte die Aufnahme in den ausführbaren
+  Nahkampf-Katalog vollständig (`projectileRanks` war leer). Die frühere
+  Animationszuordnung allein konnte daher keinen Angriff starten.
+- `data/basic-melee-execution.json` nimmt #20 jetzt in den vorhandenen
+  Dedicated-Katalogpfad auf. Die bestehenden zehn Rangkurven bleiben erhalten:
+  234–567 Grundschaden **je** Treffer, 164–398 Mana einmal je Aktivierung und
+  52–43 Sekunden Cooldown. Keine Balance- oder Charakterdatenmigration.
+- Der Native-Pfad `CelestRogueTimedStrike.cpp` führt die zwei Kontakte über die
+  gemeinsame Schadensberechnung und `TakeDamage` aus. Kosten/Cooldown beginnen
+  einmalig beim ersten gültigen Kontakt. Nach einem gelandeten nichtkritischen
+  ersten Treffer ist der zweite garantiert kritisch; nach einem kritischen
+  ersten Treffer wird der zweite normal geprüft. Der tatsächliche Ausgang des
+  ersten Wurfs kommt als rein serverseitige Receipt aus der Schadensausführung,
+  auch beim Trainingsziel. Es wird dafür kein zweiter Treffer-/Critwurf gemacht.
+  Für den weiterhin offenen Fall eines verfehlten ersten Treffers bleibt der
+  zweite beim normalen Wurf; keine neue Miss-Bonusregel eingeführt.
+- Die Kontaktphasen beziehen sich auf die bereits ausgewählten Spielkopien bei
+  unverändertem Ausführungstempo und 60 fps: #20 Quellframes 71 und 104, #92
+  Quellframe 37 (führender Dolch). Die ersten 18 Quellframes bilden die
+  Vorbereitung. Nur dieser Abschnitt wird auf die tatsächliche Castzeit
+  angepasst; die nachfolgende Angriffsbewegung bleibt bei Originaltempo.
+  Ohne Castzeit wird die Vorbereitung übersprungen. Damit trifft #20 bei
+  53/60 und 86/60 Sekunden; #92 nach 0,1 s Vorbereitung plus 19/60 s Angriff,
+  insgesamt rund 0,417 s. Zwei Animationssegmente bilden dieselbe Zeitachse
+  auf dem Client ab; die vorhandenen Clips werden nicht umgebaut.
+  Das sind Integrations-Arbeitsstände für die Sichtprüfung,
+  keine endgültige Freigabe von Tempo oder Treffereffekten.
+- Schattenschlag #92 verwendet denselben Kontaktpfad für genau einen Treffer.
+  Die alte sofortige Ausführung nach 0,1 s darf ihn nicht mehr vorzeitig
+  auslösen. Seine einsekündige Sichtbarkeit beginnt beim tatsächlichen Kontakt;
+  die ursprüngliche Tarnungsdauer wird weiterhin nicht verlängert.
+- Abbruch, Tod/Lebenswechsel, Kontrollwirkung, Zielverlust und Entfernung werden
+  vor jedem Kontakt geprüft. Eine abgebrochene bereits bezahlte Zweierfolge
+  erzeugt keine weiteren Kontakte und keine zweite Zahlung.
+- Schattendolch #90 ist der vorhandene Vorstoß mit vor der Brust gekreuzten
+  Dolchen und abwärts/außen geführtem Schnitt. `A_RogueSkill_090_Game` und seine
+  Zuordnung bleiben erhalten; er ist keine neu zu entwerfende fehlende Bewegung.
+  Der bestehende Vorstoß benötigt aktive Tarnung und startet den Clip erst beim
+  autorisierten Bewegungsbeginn. Seine Mechanik wird durch diese zwei
+  Kontaktkorrekturen nicht umgebaut.
+
+Die neue native Gruppe `Celest.Skills.RogueTiming` deckt die Zweierfolge,
+Crit-Abhängigkeit, einmalige Zahlung, Kontakt-Zeitgrenzen, doppelte Callbacks,
+Abbruch, Entfernung und Lebenswechsel ab. Die Tarnungsregression prüft beim
+Schattenschlag zusätzlich ausbleibenden vorzeitigen Schaden und den Reveal
+ab Kontakt. Es wurden keine Felder der replizierten Skill-Rangstructs ergänzt.
+
+Installierter Prüfstand einschließlich Cast-Phasentrennung und Trainingsplatz:
+17 gezielte Backendtests, fünf Layouttests, der native Build, alle 45 Kampfgruppen
+(einschließlich vollständiger Katalog-/Tarnungsprüfung) sowie 14 Frontendtests
+mit 29 isolierten HTTP-Aufrufen bestanden. Keine Testfehler in diesen
+Freigabegruppen. Der separat reproduzierte ältere Armbrust-Standhöhenfehler
+bleibt offen (siehe `weapon-transition-zones.md`); bestehende UE-Deprecation-
+Warnungen unverändert.
+
+Am 20.11.2026 nach regulärem Dedicated-Beitritt mit Schurki am neuen DPS-Ziel
+über die vorhandene Skilltaste 4 geprüft: #20 spielt die Angriffsbewegung und
+liefert zwei bestätigte Kontakte (763,60 normal, 1374,48 kritisch), einmalige
+Manazahlung und einen sichtbaren Cooldown. Backend und Dedicated wurden mit dem
+neuen ausführbaren Katalog neu gestartet. Die abschließende Live-Kontaktsichtung
+von #92 bleibt offen; während des anschließenden Versuchs übernahm der Benutzer
+wieder die Spielsteuerung. Keine Mehrclient-Sichtprüfung daraus ableiten.

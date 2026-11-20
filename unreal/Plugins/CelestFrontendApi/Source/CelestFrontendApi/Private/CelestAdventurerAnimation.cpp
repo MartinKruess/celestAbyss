@@ -3,9 +3,11 @@
 #include "CelestAdventurerExecution.h"
 #include "CelestPlayerState.h"
 #include "CelestRoguePresentation.h"
+#include "CelestRogueExecution.h"
 #include "CelestKnightWeapons.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/AnimMontage.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -81,6 +83,41 @@ void ACelestCharacter::MulticastAdventurerAttackAnimation_Implementation(int32 S
         auto* Clip = LoadObject<UAnimSequence>(nullptr, RogueClip);
         if (Clip && GetMesh()->GetAnimInstance())
         {
+            if (CelestRogueExecution::HasTimedContacts(SkillNumber))
+            {
+                auto* Instance = GetMesh()->GetAnimInstance();
+                const FName Slot(TEXT("DefaultSlot"));
+                const float Blend = Instance->GetSlotMontageGlobalWeight(Slot) > KINDA_SMALL_NUMBER ? .06f : .04f;
+                auto* Montage = UAnimMontage::CreateSlotAnimationAsDynamicMontage(Clip, Slot, Blend, .1f);
+                if (!Montage) return;
+                const float Prepare = float(CelestRogueExecution::PreparationSeconds(SkillNumber));
+                const float Cast = FMath::IsFinite(PresentationSeconds) ? FMath::Max(0.f, PresentationSeconds) : 0.f;
+                auto& Segments = Montage->SlotAnimTracks[0].AnimTrack.AnimSegments;
+                FAnimSegment Execution = Segments[0];
+                const float SourceRate = FMath::Max(.0001f, Clip->RateScale);
+                Execution.AnimStartTime = Prepare;
+                Execution.AnimPlayRate = 1.f / SourceRate;
+                Execution.StartPos = Cast;
+                Segments.Reset();
+                if (Cast > 0.f)
+                {
+                    FAnimSegment Preparation = Execution;
+                    Preparation.AnimStartTime = 0;
+                    Preparation.AnimEndTime = Prepare;
+                    Preparation.AnimPlayRate = Prepare / (Cast * SourceRate);
+                    Preparation.StartPos = 0;
+                    Segments.Add(Preparation);
+                }
+                Segments.Add(Execution);
+                Montage->SetCompositeLength(Cast + Clip->GetPlayLength() - Prepare);
+                if (Instance->Montage_Play(Montage) > 0.f)
+                {
+                    AttackMontage = Montage;
+                    SkillMontage = Montage;
+                    UpdateWeaponTransition(0.f);
+                }
+                return;
+            }
             const float Rate = SkillNumber == 65 && FMath::IsFinite(PresentationSeconds) && PresentationSeconds > 0.f
                 ? Clip->GetPlayLength() / PresentationSeconds : 1.f;
             AttackMontage = PlayCombatMontage(Clip, .04f, .10f, Rate);
