@@ -1,0 +1,38 @@
+{
+  "run": "/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun",
+  "source": "/Game/DualDagger_AnimSet/Animations/UE5/NonCombat_Anims/Running/Anim_running_forward1.Anim_running_forward1",
+  "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+  "frames": 53,
+  "fps": 60,
+  "gripSeconds": 1.3125,
+  "docks": [
+    {
+      "side": "r",
+      "socket": "pelvis",
+      "position": [
+        -5.133774044257949,
+        -19.302121660144877,
+        4.291618257687084
+      ],
+      "rotation": [
+        28.840866499093266,
+        -14.19055212612725,
+        174.06083363592046
+      ]
+    },
+    {
+      "side": "l",
+      "socket": "pelvis",
+      "position": [
+        12.79449781369522,
+        -27.677427383128123,
+        -21.06498790275542
+      ],
+      "rotation": [
+        -30.88260637428022,
+        16.51740470932159,
+        4.180286552998081
+      ]
+    }
+  ]
+}

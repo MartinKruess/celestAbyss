@@ -1,0 +1,35 @@
+{
+  "map": "/Game/ThirdPerson/Lvl_ThirdPerson",
+  "blueprint": "/Game/Combat/World/BP_WeaponTransitionZone",
+  "combatAxis": "+X",
+  "gates": [
+    {
+      "label": "Waffenuebergang | Stadttor Nord",
+      "position": [
+        1950,
+        -550,
+        100
+      ],
+      "yaw": 0,
+      "extent": [
+        100,
+        250,
+        180
+      ]
+    },
+    {
+      "label": "Waffenuebergang | Stadttor Sued",
+      "position": [
+        1950,
+        550,
+        100
+      ],
+      "yaw": 0,
+      "extent": [
+        100,
+        250,
+        180
+      ]
+    }
+  ]
+}

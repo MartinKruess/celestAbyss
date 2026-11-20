@@ -32,7 +32,7 @@ bool FCelestPrototypeBowTest::RunTest(const FString&)
     TestTrue(TEXT("Hunter receives the test bow"),Held!=nullptr);
     if(Held)TestEqual(TEXT("Bow follows the left hand"),(*Held)->GetRootComponent()->GetAttachSocketName(),FName(TEXT("hand_l")));
     C->Tick(1.f/60.f);Attached.Reset();C->GetAttachedActors(Attached);TestEqual(TEXT("No duplicate bow on later ticks"),Attached.Num(),1);
-    C->ServerSetBowReady_Implementation(false);W->TimeSeconds=10;C->Tick(1.f/60.f);
+    C->SetFieldWeaponsDrawn(false);C->ServerSetBowReady_Implementation(false);W->TimeSeconds=10;C->Tick(1.f/60.f);
     TestEqual(TEXT("Bow returns to idle after five seconds"),C->BowPresentation,uint8(0));
     Attached.Reset();C->GetAttachedActors(Attached);
     if(!Attached.IsEmpty())TestEqual(TEXT("Idle bow docks on its back anchor"),Attached[0]->GetRootComponent()->GetAttachParent()->GetFName(),FName(TEXT("Bow_BackAnchor")));

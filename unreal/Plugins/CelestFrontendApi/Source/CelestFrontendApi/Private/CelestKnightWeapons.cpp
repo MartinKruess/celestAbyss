@@ -20,12 +20,14 @@ void UpdateKnightWeapons(ACelestCharacter* Character,const ACelestPlayerState* S
     if(!Body||!Body->GetSkeletalMeshAsset())return;
     uint8 Pose=FMath::Min<uint8>(Character->BowPresentation,3);
     // Keep equipment in hand for the full authored attack recovery, even after damage.
-    if (Character->IsBeforeWeaponDrawGrip())
+    if (Rogue)
     {
-        const bool bRogueField = Rogue &&
-            (!Character->GetWorld()->GetMapName().EndsWith(TEXT("Lvl_ThirdPerson")) ||
-             Character->GetActorLocation().X >= CelestDevMap::cityBoundaryX);
-        Pose = bRogueField ? 1 : 0;
+        Pose = Character->IsWeaponEquipped() ? FMath::Max<uint8>(1, Pose) : 0;
+    }
+    else if (Knight && Character->bWeaponTransitionInitialized)
+    {
+        if (Character->IsWeaponEquipped()) Pose = FMath::Max<uint8>(Pose, 2);
+        else if (Pose >= 2) Pose = 1;
     }
     else if (const auto* Instance = Body->GetAnimInstance();
              !Rogue && Instance && Instance->IsAnyMontagePlaying())
@@ -48,7 +50,7 @@ void UpdateKnightWeapons(ACelestCharacter* Character,const ACelestPlayerState* S
             Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);Part->SetGenerateOverlapEvents(false);Part->SetCanEverAffectNavigation(false);
             Part->RegisterComponent();Part->AttachToComponent(Body,FAttachmentTransformRules::SnapToTargetNotIncludingScale,FName(*FString::Printf(TEXT("hand_%c"),Side)));
         }
-        const auto& RogueDock=CelestRogue::Stances[Pose].Docks[Side=='l' ? 1 : 0];
+        const auto& RogueDock=CelestRogue::Stances[Pose == 1 ? 2 : Pose].Docks[Side=='l' ? 1 : 0];
         const FName Socket=IsRogue ? FName(RogueDock.Socket) : CelestKnightPose::Socket(Pose,Side=='l');
         if(Part->GetAttachSocketName()!=Socket)Part->AttachToComponent(Body,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket);
         Part->SetRelativeTransform(IsRogue ? FTransform(RogueDock.Rotation,RogueDock.Position) :

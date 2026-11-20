@@ -178,7 +178,12 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
     C->GetCharacterMovement()->StopMovementImmediately();C->CastingSkill=19;C->Tick(1.f/60.f);
     TestEqual(TEXT("Skill action uses reviewed Fight"),C->BowPresentation,uint8(3));
     C->CastingSkill=0;C->ServerSetBowReady_Implementation(false);C->Tick(1.f/60.f);
-    TestEqual(TEXT("Deselect returns knight immediately to Idle"),C->BowPresentation,uint8(0));
+    TestEqual(TEXT("Deselect outdoors retains accepted shield-only field stance"),C->BowPresentation,uint8(1));
+    C->SetFieldWeaponsDrawn(false);C->Tick(1.f/60.f);
+    TestEqual(TEXT("Safe-area request returns knight to Idle"),C->BowPresentation,uint8(0));
+    // Desired Idle is immediate; equipment changes dock at the authored grip,
+    // after the stow gesture has had time to finish.
+    C->UpdateWeaponTransition(5.f);
     if(Mesh)
     {
         C->GetMesh()->SetSkeletalMeshAsset(Mesh);UpdateKnightWeapons(C,S);
@@ -187,7 +192,7 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
             if(Part->GetFName()==TEXT("KnightPrototypeSword"))TestEqual(TEXT("Idle sword is stowed on pelvis"),Part->GetAttachSocketName(),FName(TEXT("pelvis")));
             if(Part->GetFName()==TEXT("KnightPrototypeShield"))TestEqual(TEXT("Idle shield is stowed on back"),Part->GetAttachSocketName(),FName(TEXT("spine_03")));
         }
-        C->BowPresentation=2;UpdateKnightWeapons(C,S);
+        C->BowPresentation=2;C->UpdateWeaponTransition(5.f);UpdateKnightWeapons(C,S);
         for(auto* Component:C->GetComponents())if(auto* Part=Cast<UStaticMeshComponent>(Component))
         {
             if(Part->GetFName()==TEXT("KnightPrototypeSword"))TestEqual(TEXT("Ready sword uses user's hand attachment"),Part->GetAttachSocketName(),FName(TEXT("hand_r")));

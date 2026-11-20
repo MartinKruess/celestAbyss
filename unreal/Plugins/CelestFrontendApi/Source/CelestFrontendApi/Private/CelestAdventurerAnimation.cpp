@@ -210,11 +210,9 @@ void UpdateTwoHandedWeapon(ACelestCharacter* Character, const ACelestPlayerState
 
     const auto* Instance = Body->GetAnimInstance();
     const bool bAnimating = Instance && Instance->IsAnyMontagePlaying();
-    const bool bDrawn = !State->bDead && !Character->IsBeforeWeaponDrawGrip() &&
-        (Character->BowPresentation >= 2 || bAnimating);
-    const auto* Draw = Character->WeaponDrawMontage.Get();
-    const bool bDrawing = Draw && Instance && Instance->Montage_IsPlaying(Draw);
-    const bool bPrepare = bDrawn && Character->BowPresentation == 2 && (!bAnimating || bDrawing);
+    const bool bDrawn = !State->bDead && Character->IsWeaponEquipped();
+    const bool bDrawing = Character->bWeaponTransitionActive;
+    const bool bPrepare = bDrawn && Character->BowPresentation <= 2 && (!bAnimating || bDrawing);
     if (bButcher)
     {
         const auto& Stance = CelestButcher::Stances[bDrawn ? (bPrepare ? 2 : 3) : 1];

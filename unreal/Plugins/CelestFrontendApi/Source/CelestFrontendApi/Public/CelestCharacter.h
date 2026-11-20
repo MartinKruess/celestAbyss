@@ -41,6 +41,19 @@ class CELESTFRONTENDAPI_API ACelestCharacter : public ACharacter
     friend class FCelestInventorySliceTest;
 #endif
 public:
+    // Dedicated-owned environment preference; BowPresentation is the existing
+    // replicated result consumed by the owner's and observers' animation layers.
+    UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Weapons") void SetFieldWeaponsDrawn(bool Drawn);
+    UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Weapons") void SetWeaponMounted(bool Mounted);
+    bool bFieldWeaponsDrawn=true, bFieldWeaponsInitialized=false, bWeaponMounted=false;
+    void UpdateWeaponTransition(float Seconds);
+    bool IsWeaponEquipped() const { return bLocalWeaponEquipped; }
+    UPROPERTY(Transient) TObjectPtr<class UAnimSequence> WeaponTransitionClip;
+    double WeaponTransitionPosition=0;
+    float WeaponTransitionWeight=0;
+    bool bWeaponTransitionActive=false, bWeaponTransitionDrawing=false;
+    bool bLocalWeaponEquipped=false, bWeaponTransitionInitialized=false, bPreviousWeaponWanted=false;
+    float WeaponTransitionGrip=0;
     bool IsBeforeWeaponDrawGrip() const;
     bool IsWaitingForAdventurerWeaponDraw() const;
     // Owner consumes only these result values. Execution/session data stays on Dedicated.

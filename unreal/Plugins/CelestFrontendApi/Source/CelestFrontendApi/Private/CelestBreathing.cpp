@@ -112,7 +112,32 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
     TStrongObjectPtr<UAnimSequence> ButcherPoses[4];
     TStrongObjectPtr<UAnimSequence> RoguePoses[4];
     bool RoguePosesLoaded=false;
+    TStrongObjectPtr<UAnimSequence> RogueRun;
     TArray<FTransform> MeleePrevious;
+    TStrongObjectPtr<UAnimSequence> TransitionClip;
+    double TransitionPosition=0;
+    float TransitionWeight=0;
+
+    void ApplyWeaponTransition(FPoseContext& Output)
+    {
+        if (!TransitionClip.IsValid() || TransitionWeight <= 0 || WeaponMontage) return;
+        FPoseContext Pose(Output); Pose.ResetToRefPose(); FAnimationPoseData Data(Pose);
+        TransitionClip->GetAnimationPose(Data,FAnimExtractContext(TransitionPosition,false));
+        const auto& Bones=Output.Pose.GetBoneContainer();
+        const auto Spine=Bones.GetCompactPoseIndexFromSkeletonIndex(
+            TransitionClip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(TEXT("spine_01")));
+        if (!Spine.IsValid()) return;
+        for(int32 I=0;I<Output.Pose.GetNumBones();++I)
+        {
+            const FCompactPoseBoneIndex Index(I);
+            for(auto Parent=Index;Parent.IsValid();Parent=Bones.GetParentBoneIndex(Parent))
+                if(Parent==Spine)
+                {
+                    FTransform Blended;Blended.Blend(Output.Pose[Index],Pose.Pose[Index],TransitionWeight);
+                    Output.Pose[Index]=Blended;break;
+                }
+        }
+    }
 
     virtual void PreUpdate(UAnimInstance* Instance,float DeltaSeconds) override
     {
@@ -122,6 +147,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
         BowDelta=FMath::Max(0.f,DeltaSeconds);BowState=0;CrossbowState=0;
         Moving=false;WeaponStowed=false;
         MeleeStance=false;WeaponMontage=false;Adventurer=false;Butcher=false;Rogue=false;
+        TransitionClip.Reset();TransitionWeight=0;
         float Remaining=1, Effort=0;
         // Snapshot UObject/montage data on the game thread. Evaluation uses only values.
         if(const auto* Component=Instance->GetSkelMeshComponent())
@@ -130,6 +156,9 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             {
                 if(const auto* S=C->GetPlayerState<ACelestPlayerState>())
                 {
+                    TransitionClip.Reset(C->WeaponTransitionClip);
+                    TransitionPosition=C->WeaponTransitionPosition;
+                    TransitionWeight=C->WeaponTransitionWeight;
                     const FString& ClassKey=S->Character.ClassKey;
                     Adventurer=ClassKey.Equals(TEXT("adventurer"),ESearchCase::IgnoreCase);
                     const bool Knight=ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase);
@@ -143,15 +172,17 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                         if(Rogue ? !RoguePosesLoaded : !Poses[0].IsValid())
                         {
                             const TCHAR* KnightPaths[]={TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Idle_Draft"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Prepare_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Ready_GripReview"),TEXT("/Game/Combat/Animations/Knight/Drafts/A_Knight_Fight_GripReview")};
-                            const TCHAR* AdventurerPaths[]={TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Field_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Field_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Prepare_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Fight_SwordPose")};
+                            const TCHAR* AdventurerPaths[]={TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_City_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Prepare_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Prepare_SwordPose"),TEXT("/Game/Combat/Animations/Adventurer/Stances/A_Adventurer_Fight_SwordPose")};
                             const auto* Paths=Adventurer?AdventurerPaths:KnightPaths;
                             for(int32 I=0;I<4;++I)
                             {
-                                const TCHAR* Path = Rogue ? CelestRogue::Stances[I].Clip :
-                                    Butcher ? CelestButcher::Stances[I].Clip : Paths[I];
+                                const TCHAR* Path = Rogue ? CelestRogue::Stances[I==1?2:I].Clip :
+                                    Butcher ? CelestButcher::Stances[I==1?2:I].Clip : Paths[I];
                                 Poses[I].Reset(LoadObject<UAnimSequence>(nullptr,Path,nullptr,LOAD_NoWarn));
                             }
                             if (Rogue) RoguePosesLoaded = true;
+                            if (Rogue) RogueRun.Reset(LoadObject<UAnimSequence>(nullptr,
+                                TEXT("/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun"),nullptr,LOAD_NoWarn));
                         }
                     }
                     else if(CelestArrow::IsCrossbowClass(ClassKey))
@@ -223,7 +254,8 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             // Skill and autoattack montages own every authored bone. No standing
             // pose is allowed to filter a swing, shield strike or roll.
             if(WeaponMontage){MeleePrevious.Reset();CelestBreathing::Apply(Output.Pose,Amount);return true;}
-            if(auto* Clip=(Rogue?RoguePoses:Butcher?ButcherPoses:Adventurer?AdventurerPoses:KnightPoses)[MeleeState].Get())
+            if(auto* Clip=Rogue && Moving && MeleeState>0 && RogueRun.IsValid() ? RogueRun.Get() :
+                (Rogue?RoguePoses:Butcher?ButcherPoses:Adventurer?AdventurerPoses:KnightPoses)[MeleeState].Get())
             {
                 FPoseContext Reference(Output);Reference.ResetToRefPose();FAnimationPoseData Data(Reference);
                 Clip->GetAnimationPose(Data,FAnimExtractContext(FMath::Fmod(Clock,FMath::Max(.001,double(Clip->GetPlayLength()))),false));
@@ -249,10 +281,10 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                     // Moving arms and wrists come from locomotion. Only retain the
                     // authored finger grip; equipment follows its hand/forearm dock.
                     bool bUseStanceWhileMoving = MeleeState >= (Rogue ? 2 : 1) && Finger;
-                    if (Moving && Butcher)
+                    if (Moving && (Butcher || Adventurer || Rogue))
                     {
                         bUseStanceWhileMoving = false;
-                        if (MeleeState >= 2 && Spine.IsValid())
+                        if (MeleeState >= 1 && Spine.IsValid())
                         {
                             for (auto Parent = Index; Parent.IsValid(); Parent = Bones.GetParentBoneIndex(Parent))
                             {
@@ -271,7 +303,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
                     Output.Pose[Index]=Blended;MeleePrevious[I]=Blended;
                 }
             }
-            CelestBreathing::Apply(Output.Pose,Amount);return true;
+            ApplyWeaponTransition(Output);CelestBreathing::Apply(Output.Pose,Amount);return true;
         }
         MeleePrevious.Reset();
         const int32 State=FMath::Clamp(int32(BowState),1,3)-1;
@@ -323,6 +355,7 @@ struct FCelestBreathingProxy : FAnimInstanceProxy
             }
         }
         else BowRotations.Reset();
+        ApplyWeaponTransition(Output);
         CelestBreathing::Apply(Output.Pose,Amount);
         return true;
     }
