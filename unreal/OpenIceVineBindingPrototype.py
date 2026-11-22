@@ -11,10 +11,10 @@ import unreal as u
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
 from IceVinesPreview import ICE_DIR, MATERIAL_NAME, tube
+from IceVineBindingZones import PROFILES, QUINN_MESH
 
 
 LEVEL = "/Game/Combat/Previews/L_IceVineBindingPrototype"
-BODY = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
 MOTION = "/Game/Combat/Animations/Shield/A_Knight_019_Ruestungsbrecher_Quinn"
 LIMIT = 300.0
 VINE_COUNT = 3
@@ -38,16 +38,6 @@ APPROACH_STEPS = 20
 COIL_ENTRY = 2 + APPROACH_STEPS
 COIL_ANGLE = 2.15 * pi
 UP = u.Vector(0, 0, 1)
-# Approximate body radii in centimeters, before adding ice thickness and clearance.
-ZONES = (
-    ("Linkes Bein", "foot_l", "calf_l", 7.8, 24),
-    ("Rechtes Bein", "foot_r", "calf_r", 7.8, 24),
-    ("Linker Arm", "hand_l", "lowerarm_l", 6.2, 19),
-    ("Rechter Arm", "hand_r", "lowerarm_r", 6.2, 19),
-    ("Torso", "pelvis", "spine_04", 19.3, 35),
-)
-
-
 def dot(a, b):
     return a.x * b.x + a.y * b.y + a.z * b.z
 
@@ -61,16 +51,15 @@ def unit(vector):
 
 
 def zone_frame(body, zone):
-    _, low, high, _, _ = zone
-    bottom = body.get_socket_location(low)
-    top = body.get_socket_location(high)
-    return bottom + (top - bottom) * .24, unit(top - bottom)
+    bottom = body.get_socket_location(zone.start_bone)
+    axis = body.get_socket_location(zone.end_bone) - bottom
+    return bottom + axis * zone.start_fraction, unit(axis)
 
 
 def sample_path(body, zone, anchor, entry_hint, motion=0.0):
     base, axis = zone_frame(body, zone)
-    _, _, _, body_radius, height = zone
-    radius = body_radius + ARMOR_CLEARANCE + VINE_RADIUS
+    radius = zone.radius + ARMOR_CLEARANCE + VINE_RADIUS
+    height = zone.length
     projected = entry_hint - axis * dot(entry_hint, axis)
     outward = unit(projected if projected.length() > .1 else cross(axis, UP))
     around = cross(axis, outward)
@@ -119,25 +108,36 @@ def visible_path(points, wanted):
     return shown
 
 
-def plan_vines(body, target):
+def find_ground(world, target, beside_zone):
+    start = beside_zone + UP * 18
+    finish = beside_zone - UP * (LIMIT + 18)
+    result = u.SystemLibrary.line_trace_single(
+        world, start, finish, u.TraceTypeQuery.TRACE_TYPE_QUERY1, False,
+        [target], u.DrawDebugTrace.NONE, True)
+    if result is None:
+        return None
+    hit = result.to_dict()
+    if not hit["initial_overlap"] and hit["impact_normal"].z >= .72:
+        return hit["impact_point"]
+    return None
+
+
+def plan_vines(world, body, target, zones):
     candidates = []
-    hips = body.get_socket_location("thigh_r") - body.get_socket_location("thigh_l")
-    right = unit(u.Vector(hips.x, hips.y, 0))
-    for zone in ZONES:
-        if not all(body.does_socket_exist(bone) for bone in zone[1:3]):
+    forward = target.get_actor_forward_vector()
+    right = target.get_actor_right_vector()
+    for zone in zones:
+        if not all(body.does_socket_exist(bone) for bone in (zone.start_bone, zone.end_bone)):
             continue
         base, _ = zone_frame(body, zone)
-        if zone[1].endswith("_l"):
-            outward = right * -1
-        elif zone[1].endswith("_r"):
-            outward = right
-        else:
-            outward = target.get_actor_forward_vector()
-        # The preview map has a single flat floor at z=0.
-        ground = u.Vector(base.x, base.y, 0) + outward * 52
-        tangent = cross(u.Vector(0, 0, 1), outward)
+        preferred = forward * zone.outward_forward + right * zone.outward_right
+        outward = unit(u.Vector(preferred.x, preferred.y, 0))
+        beside_zone = base + outward * (44 + zone.radius)
+        tangent = cross(UP, outward)
         for shift in (0, -30, 30, -60, 60):
-            anchor = ground + tangent * shift
+            anchor = find_ground(world, target, beside_zone + tangent * shift)
+            if anchor is None:
+                continue
             length = path_length(sample_path(body, zone, anchor, outward))
             if length <= LIMIT:
                 candidates.append((length + abs(shift) * .22, zone, anchor, outward, length))
@@ -196,7 +196,7 @@ def open_prototype():
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     assert not editor.get_game_world()
     clip = u.load_asset(MOTION)
-    figure = u.load_asset(BODY)
+    figure = u.load_asset(QUINN_MESH)
     ice = u.load_asset(f"{ICE_DIR}/{MATERIAL_NAME}")
     assert clip and figure and ice
 
@@ -227,8 +227,9 @@ def open_prototype():
 
     world = editor.get_editor_world()
     body = target.skeletal_mesh_component
+    zones = PROFILES[body.get_skeletal_mesh_asset().get_path_name().split(".")[0]]
     assert clip.get_skeleton() == figure.get_editor_property("skeleton")
-    assert all(body.does_socket_exist(bone) for zone in ZONES for bone in zone[1:3])
+    assert all(body.does_socket_exist(bone) for zone in zones for bone in (zone.start_bone, zone.end_bone))
     body.set_update_animation_in_editor(True)
     assert 0 < STOP_POSE < ATTACK_CONTACT < clip.get_play_length()
     vines = []
@@ -302,7 +303,7 @@ def open_prototype():
             checks = None
         if age >= SPAWN and selected is None:
             u.CelestBreathingEditorLibrary.preview_animation_pose(body, clip, attack_pose(SPAWN))
-            selected = plan_vines(body, target)
+            selected = plan_vines(world, body, target, zones)
             checks = {
                 "holdSeconds": HOLD,
                 "fixedGroundCm": GROUND_ANCHOR,
@@ -311,12 +312,12 @@ def open_prototype():
                 "sustainSamples": 0,
                 "sustainPoseMinSeconds": None,
                 "sustainPoseMaxSeconds": None,
-                "vines": [{"zone": zone[0], "ground": list(anchor.to_tuple()), "plannedCm": round(length, 1),
+                "vines": [{"zone": zone.name, "ground": list(anchor.to_tuple()), "plannedCm": round(length, 1),
                            "peakVisibleCm": 0, "heldFullCurve": True,
                            "rootDriftCm": 0, "freeMotionCm": 0, "coilMotionCm": 0, "entryTurnDegrees": 0}
                           for zone, anchor, _, length in selected],
             }
-            u.log("Ice Vine attack test plan: " + ", ".join(zone[0] for zone, *_ in selected))
+            u.log("Ice Vine attack test plan: " + ", ".join(zone.name for zone, *_ in selected))
 
         release = max(0.0, min(1.0, (age - INTERRUPT - HOLD) / RELEASE))
         pose = attack_pose(age)
@@ -387,4 +388,5 @@ def open_prototype():
     u.log(f"Ice Vine binding prototype ready: {LEVEL}")
 
 
-open_prototype()
+if __name__ == "__main__":
+    open_prototype()
