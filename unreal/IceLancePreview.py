@@ -40,7 +40,8 @@ def ice_material(rebuild):
         sources[name] = (node, "RGB")
     for name, value in (("DetailScale", .024), ("FrostAmount", .32), ("SmoothIceRoughness", .20),
                         ("FrostRoughness", .42),
-                        ("EdgeLight", IDLE_LIGHT), ("MeshThicknessWeight", 0.0)):
+                        ("EdgeLight", IDLE_LIGHT), ("MeshThicknessWeight", 0.0),
+                        ("CrystalScatter", 0.0)):
         node = MEL.create_material_expression(material, u.MaterialExpressionScalarParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
         node.set_editor_property("default_value", value)
@@ -62,14 +63,20 @@ float warp = sin(dot(p, float3(.53, -.88, .71)));
 float haze = .5 + .5 * sin(dot(p, float3(1.91, .77, -1.14)) + 1.4 * warp);
 float flecks = .5 + .5 * sin(dot(p, float3(12.6, -14.7, 9.3)) + haze * 4);
 float cloud = smoothstep(.53, .92, haze) * lerp(.42, 1, flecks);
+float turbulence = sin(dot(p, float3(4.7, 2.5, -2.4))
+                     + 1.8 * sin(dot(p, float3(-3.1, 5.8, 3.6)) + 2.4 * warp));
+float mineral = smoothstep(.15, .90, turbulence) * smoothstep(.36, .84, haze);
+float granules = smoothstep(.72, .98, flecks) * mineral;
 
 // MeshUV.x can carry authored thickness. Ordinary meshes and terrain use the view-edge fallback.
 float viewRim = saturate((Edge - .04) / .96);
 float thickness = lerp(.7, saturate(MeshUV.x), MeshThicknessWeight);
 float core = smoothstep(.26, .96, thickness) * (1 - viewRim);
 float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .43, thickness));
-float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58);
-float3 color = lerp(IceTint, CoreTint, core) * lerp(.89, 1.05, haze);
+float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58
+                       + CrystalScatter * (.36 * mineral + .18 * granules));
+float desaturatedIce = CrystalScatter * mineral * .24;
+float3 color = lerp(IceTint, CoreTint, core * (1 - desaturatedIce)) * lerp(.89, 1.05, haze);
 return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRoughness, frost));
 """)
     for name, (node, output) in sources.items():
@@ -104,7 +111,8 @@ def crystal_material(parent):
     if instance.get_editor_property("parent") != parent:
         MEL.set_material_instance_parent(instance, parent)
     MEL.update_material_instance(instance)
-    overrides = (("MeshThicknessWeight", 1.0), ("SmoothIceRoughness", .13), ("FrostRoughness", .24))
+    overrides = (("MeshThicknessWeight", 1.0), ("SmoothIceRoughness", .13),
+                 ("FrostRoughness", .24), ("CrystalScatter", .78))
     for parameter, value in overrides:
         MEL.set_material_instance_scalar_parameter_value(instance, parameter, value)
     MEL.update_material_instance(instance)
@@ -148,14 +156,14 @@ def ice_shard(root, material, rebuild):
         return u.load_asset(path)
     # Width, depth and centre offset in centimetres. A narrow neck and an
     # asymmetric upper shoulder give the blade a chipped spear silhouette.
-    rings = ((0, 33, 22, -2), (18, 39, 28, -6), (38, 29, 25, 1),
-             (56, 20, 16, 4), (69, 33, 24, -8), (78, 24, 15, -4))
+    rings = ((0, 37, 22, -7), (18, 41, 29, -3), (38, 35, 25, -5),
+             (56, 24, 17, 4), (69, 36, 23, -9), (78, 23, 15, -4))
     # X/Y profiles walk counterclockwise. Depth runs across each broad face
     # from the thin side ridges to the thick spine, and is baked into UV0.x.
     profile = ((1, 0, .05), (.62, .57, .43), (.04, 1, 1.0), (-.65, .55, .46),
                (-1, 0, .04), (-.66, -.50, .43), (-.06, -1, .98), (.65, -.51, .47))
     height_offsets = (1, -2, -1, 3, 2, -3, 2, 0)
-    shoulder_offsets = (-3, -1, 0, 3, 5, 2, -2, -5)
+    shoulder_offsets = (-5, -1, 0, 2, 7, 2, -2, -6)
     sides = len(profile)
     obj = ["o SM_IceLanceShard", "s off"]
     vertices = []
@@ -257,31 +265,56 @@ class IceLancePreview:
         self.main = mesh_actor(actors, shard, self.base)
         self.main.set_actor_label("Eislanze")
         self.main.set_actor_rotation(u.MathLibrary.make_rot_from_z(self.axis), False)
+        self.flakes = []
         self.tips = []
+        self.plates = []
         self.crystal_light = [self.main.static_mesh_component.create_dynamic_material_instance(0)]
-        # Keep taller flank crystals close to the main blade and low shards at the edge.
+        # Shards along the spear grow with the main body. Their bases stay
+        # embedded in it so the upper silhouette reads as fractured ice.
+        for stem, x, y, pitch, yaw, length, width in (
+            (.23, 16, -18, 54, 170, 139, .64), (.36, -15, -19, 65, 200, 119, .49),
+            (.49, 16, 14, 51, 165, 105, .43), (.59, -13, 9, 61, 207, 87, .37),
+        ):
+            piece = mesh_actor(actors, shard, self.base)
+            piece.set_actor_rotation(u.MathLibrary.make_rot_from_z(axis_at(pitch, yaw)), False)
+            self.flakes.append((piece, stem, u.Vector(x, y, 0), length, width))
+            self.crystal_light.append(piece.static_mesh_component.create_dynamic_material_instance(0))
+        # Low floor spikes follow the main blade. Taller side crystals overlap
+        # the foot, so the cluster reads as a raised mass of broken ice.
         for x, y, angle, yaw, length, width in (
-            (-28, 23, 61, 163, 170, .61), (16, -14, 66, 218, 120, .57),
-            (35, 14, 58, 155, 86, .53), (58, -23, 44, 185, 64, .41),
-            (-53, -20, 48, 206, 82, .47), (-25, 45, 74, 125, 79, .47),
-            (4, -44, 43, 267, 49, .33), (53, 27, 63, 70, 57, .35),
-            (-41, -34, 37, 203, 31, .26), (22, -40, 34, 315, 34, .38),
-            (-56, 23, 36, 133, 43, .33), (49, 7, 31, 56, 27, .33),
+            (-37, 27, 60, 162, 192, .77), (29, -18, 70, 211, 164, .66),
+            (58, 18, 70, 153, 116, .50), (75, -23, 55, 185, 81, .45),
+            (-60, -28, 52, 203, 120, .58), (-39, 49, 68, 140, 113, .55),
+            (0, -43, 49, 243, 85, .36), (106, 23, 61, 150, 73, .30),
+            (-88, 25, 41, 205, 97, .44), (41, -63, 52, 190, 67, .33),
+            (-66, 38, 40, 180, 68, .40), (49, 7, 30, 56, 32, .32),
+            (100, -41, 37, 174, 55, .33), (-98, -34, 25, 218, 49, .39),
         ):
             offset = u.Vector(x, y, -12 * width)
             piece = mesh_actor(actors, shard, self.base + offset)
             piece.set_actor_rotation(u.MathLibrary.make_rot_from_z(axis_at(angle, yaw)), False)
             self.tips.append((piece, length, width))
             self.crystal_light.append(piece.static_mesh_component.create_dynamic_material_instance(0))
+        # Flat, overlapping plates anchor the cluster to the ground between upright spikes.
+        for x, y, yaw, length, width in (
+            (13, -26, 195, 100, .68), (21, -35, 355, 102, .78), (35, 16, 32, 91, .65),
+            (-44, -21, 188, 104, .76), (-31, 20, 150, 108, .54), (44, -31, 162, 111, .59),
+            (78, -28, 205, 98, .54), (52, 26, 3, 83, .58),
+        ):
+            plate = mesh_actor(actors, shard, self.base + u.Vector(x, y, 3))
+            plate.set_actor_rotation(u.MathLibrary.make_rot_from_z(axis_at(4, yaw)), False)
+            self.plates.append((plate, length, width))
         rng = random.Random(29)
         self.fragments = []
-        for index in range(40):
-            eruption = index < 16
+        for index in range(52):
+            eruption = index < 26
             direction = u.Vector(rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(.18, 1)).normal()
             fragment = mesh_actor(actors, shard, self.base)
             fragment.set_actor_rotation(u.MathLibrary.make_rot_from_z(direction), False)
             offset = u.Vector(rng.uniform(-42, 51), rng.uniform(-38, 38), 12)
-            if not eruption:
+            if eruption:
+                offset += self.axis * rng.uniform(0, 32)
+            else:
                 offset += self.axis * rng.uniform(10, 283)
             speed = rng.uniform(125, 370)
             size = rng.uniform(.018, .12 if eruption else .24)
@@ -292,14 +325,15 @@ class IceLancePreview:
         plane = u.load_asset("/Engine/BasicShapes/Plane.Plane")
         assert fog and plane
         self.mist = []
-        for index in range(12):
+        for index in range(18):
             puff = mesh_actor(actors, plane, self.base)
             puff.static_mesh_component.set_cast_shadow(False)
             puff.static_mesh_component.set_material(0, fog)
             mid = puff.static_mesh_component.create_dynamic_material_instance(0)
-            mid.set_vector_parameter_value("Tint", u.LinearColor(.25, .64, .94, 1))
+            mid.set_vector_parameter_value("Tint", u.LinearColor(.22, .61, .92, 1))
             direction = u.Vector(rng.uniform(-1, 1), rng.uniform(-1, 1), 0).normal()
-            self.mist.append((puff, mid, direction, rng.uniform(.65, 1.2), index % 3 * .035))
+            lift = rng.uniform(95, 175) if index % 3 == 0 else rng.uniform(18, 48)
+            self.mist.append((puff, mid, direction, rng.uniform(.57, 1.13), index % 3 * .035, lift))
 
     def update(self, age, camera):
         fraction = min(1, age / GROW_SECONDS)
@@ -307,16 +341,25 @@ class IceLancePreview:
         intact = 0 <= age < self.break_at and length > 1
         self.main.set_is_temporarily_hidden_in_editor(not intact)
         self.main.set_actor_scale3d(u.Vector(.97, 1.02, max(.01, length / 100)))
+        for piece, stem, offset, size, width in self.flakes:
+            grown = max(0, min(size, length - stem * LENGTH_CM))
+            piece.set_is_temporarily_hidden_in_editor(not intact or grown <= 0)
+            if intact and grown > 0:
+                piece.set_actor_location(self.base + self.axis * (stem * LENGTH_CM) + offset, False, False)
+                piece.set_actor_scale3d(u.Vector(width, width * .74, grown / 100))
         secondary = max(0, (length - SECONDARY_START_CM) / (LENGTH_CM - SECONDARY_START_CM))
         for piece, size, width in self.tips:
             piece.set_is_temporarily_hidden_in_editor(not intact or secondary <= 0)
             piece.set_actor_scale3d(u.Vector(width, width, max(.01, size * secondary / 100)))
+        for plate, size, width in self.plates:
+            plate.set_is_temporarily_hidden_in_editor(not intact or secondary <= 0)
+            plate.set_actor_scale3d(u.Vector(.19, width, max(.01, size * secondary / 100)))
 
         flash = 0.0
         if intact:
-            flash = max(0, 1 - abs(age - .15) / .15) ** 2
+            flash = max(0, 1 - abs(age - .21) / .19) ** 2
         for mid in self.crystal_light:
-            mid.set_scalar_parameter_value("EdgeLight", IDLE_LIGHT + .95 * flash)
+            mid.set_scalar_parameter_value("EdgeLight", IDLE_LIGHT + .79 * flash)
 
         for fragment, offset, velocity, size, eruption, delay in self.fragments:
             t = age - (.045 if eruption else self.break_at) - delay
@@ -331,15 +374,15 @@ class IceLancePreview:
                 scale = size * max(.03, 1 - (t / BREAK_SECONDS) ** 3)
                 fragment.set_actor_scale3d(u.Vector(scale, scale, scale * 1.8))
         second = age >= self.break_at
-        for puff, mid, direction, scale, delay in self.mist:
+        for puff, mid, direction, scale, delay, lift in self.mist:
             t = age - (self.break_at if second else .045) - delay
             visible = 0 <= t < BREAK_SECONDS
             puff.set_is_temporarily_hidden_in_editor(not visible)
             if visible:
                 position = self.base + (self.axis * 75 if second else u.Vector(7, 0, 16))
-                position += direction * (16 + 175 * t) + u.Vector(0, 0, 35 * t)
+                position += direction * (18 + 190 * t) + u.Vector(0, 0, lift * t)
                 puff.set_actor_location(position, False, False)
                 puff.set_actor_rotation(u.MathLibrary.make_rot_from_z(camera - position), False)
-                puff.set_actor_scale3d(u.Vector(scale * (.56 + 2.1 * t), scale * (.32 + .8 * t), 1))
-                fade = .68 * min(1, t / .06) * (1 - t / BREAK_SECONDS) ** 2
+                puff.set_actor_scale3d(u.Vector(scale * (.98 + 2.5 * t), scale * (.30 + .9 * t), 1))
+                fade = .60 * min(1, t / .06) * (1 - t / BREAK_SECONDS) ** 2
                 mid.set_scalar_parameter_value("Fade", fade)

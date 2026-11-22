@@ -99,12 +99,11 @@ def make_review(rebuild_ice=False, rebuild_ice_material=False, focus_ice=False):
         fill.set_actor_rotation(u.Rotator(pitch=-32, yaw=65), False)
         fill.light_component.set_editor_property("intensity", .85)
         fill.light_component.set_editor_property("cast_shadows", False)
-        center = ice_origin + u.Vector(-108, 0, 126)
-        camera = ice_origin + u.Vector(-61, -505, 190)
+        center = ice_origin + u.Vector(-105, 0, 126)
+        camera = ice_origin + u.Vector(-20, -565, 147)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
-    if rebuild_ice or rebuild_ice_material:
-        importlib.reload(IceLancePreview)
+    importlib.reload(IceLancePreview)
     ice = IceLancePreview.IceLancePreview(
         ROOT, actors, ice_origin, rebuild_ice or rebuild_ice_material, rebuild_ice)
     ice.update(ice.active_seconds, camera)
