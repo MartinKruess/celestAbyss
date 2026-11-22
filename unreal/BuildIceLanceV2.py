@@ -267,6 +267,39 @@ def ice_asset(material, name, rebuild=False):
     return asset
 
 
+class IceLanceV2Preview:
+    active_seconds = RISE_TIME + HOLD_TIME + COLLAPSE_TIME
+
+    def __init__(self, actors, origin, asset=None, shelf=None):
+        self.origin = origin
+        self.formation = self.spawn(actors, asset or u.load_asset(f"{ASSET_DIR}/{MESH_NAME}"),
+                                    "Eislanze V2 – Polygonextrusion")
+        self.shelf = self.spawn(actors, shelf or u.load_asset(f"{ASSET_DIR}/{SHELF_NAME}"),
+                                "Eislanze V2 – ruhende Eisfläche")
+        self.clipped_ice = self.formation.static_mesh_component.create_dynamic_material_instance(0)
+
+    def spawn(self, actors, mesh, label):
+        assert mesh, label
+        actor = actors.spawn_actor_from_class(u.StaticMeshActor, self.origin)
+        actor.set_actor_label(label)
+        component = actor.static_mesh_component
+        component.set_mobility(u.ComponentMobility.MOVABLE)
+        component.set_static_mesh(mesh)
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        return actor
+
+    def update(self, age):
+        growth = min(1.0, age / RISE_TIME)
+        collapse = max(0.0, min(1.0, (age - RISE_TIME - HOLD_TIME) / COLLAPSE_TIME))
+        crossing_surface = age < RISE_TIME or collapse > 0
+        offset = -TRAVEL_CM * (1 - growth + collapse)
+        self.formation.set_actor_location(self.origin + u.Vector(0, 0, offset), False, False)
+        self.clipped_ice.set_scalar_parameter_value(
+            "EmergenceSurfaceZ", self.origin.z + ICE_SURFACE_CM if crossing_surface else UNCUT_Z)
+        self.shelf.set_is_temporarily_hidden_in_editor(not crossing_surface or age >= self.active_seconds)
+        self.formation.set_is_temporarily_hidden_in_editor(age >= self.active_seconds)
+
+
 def open_review(asset, shelf):
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     assert not editor.get_game_world()
@@ -284,17 +317,7 @@ def open_review(asset, shelf):
     fill.set_actor_rotation(u.Rotator(pitch=-32, yaw=-111), False)
     fill.light_component.set_editor_property("intensity", 1.2)
     fill.light_component.set_editor_property("cast_shadows", False)
-    actor = actors.spawn_actor_from_class(u.StaticMeshActor, u.Vector())
-    actor.set_actor_label("Eislanze V2 – Polygonextrusion")
-    comp = actor.static_mesh_component
-    comp.set_mobility(u.ComponentMobility.MOVABLE)
-    comp.set_static_mesh(asset)
-    comp.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-    clipped_ice = comp.create_dynamic_material_instance(0)
-    ground_actor = actors.spawn_actor_from_class(u.StaticMeshActor, u.Vector())
-    ground_actor.set_actor_label("Eislanze V2 – ruhende Eisfläche")
-    ground_actor.static_mesh_component.set_static_mesh(shelf)
-    ground_actor.static_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    lance = IceLanceV2Preview(actors, u.Vector(), asset, shelf)
     camera = u.Vector(55, -685, 253)
     editor.set_level_viewport_camera_info(
         camera, u.MathLibrary.find_look_at_rotation(camera, u.Vector(9, 0, 134)))
@@ -313,15 +336,8 @@ def open_review(asset, shelf):
             u.unregister_slate_post_tick_callback(handle)
             return
         elapsed = time.monotonic() - start
-        finish = RISE_TIME + HOLD_TIME + COLLAPSE_TIME
-        age = elapsed % (finish + 1.0)
-        growth = min(1.0, age / RISE_TIME)
-        collapse = max(0.0, min(1.0, (age - RISE_TIME - HOLD_TIME) / COLLAPSE_TIME))
-        crossing_surface = age < RISE_TIME or collapse > 0
-        actor.set_actor_location(u.Vector(0, 0, -TRAVEL_CM * (1 - growth + collapse)), False, False)
-        clipped_ice.set_scalar_parameter_value("EmergenceSurfaceZ", ICE_SURFACE_CM if crossing_surface else UNCUT_Z)
-        ground_actor.set_is_temporarily_hidden_in_editor(not crossing_surface or age >= finish)
-        actor.set_is_temporarily_hidden_in_editor(age >= finish)
+        age = elapsed % (lance.active_seconds + 1.0)
+        lance.update(age)
         if snapshots and elapsed >= 6 and snapshots[0][1] <= age < snapshots[0][1] + .09:
             name, _ = snapshots.pop(0)
             u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(REPORT / f"{name}.png"))
