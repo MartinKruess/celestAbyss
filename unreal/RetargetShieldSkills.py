@@ -19,7 +19,7 @@ c.add_default_ops();c.auto_map_chains(unreal.AutoMapChainType.FUZZY,True);c.auto
 unreal.EditorAssetLibrary.save_loaded_asset(rt,False)
 registry=unreal.AssetRegistryHelpers.get_asset_registry()
 paths=['/Game/Weapon_Shield_Animations/Animations/Anim_Weapon_Shield_Attack_06','/Game/Combat/Animations/Prototypes/A_ShieldStorm_RunInsert_Draft','/Game/Combat/Animations/Prototypes/A_ShieldStorm_RunLoop_Draft']
-desired=['A_ShieldStrike_Quinn','A_ShieldStorm_Quinn','A_ShieldStorm_Run_Quinn']
+desired=['A_Knight_094_Schildstoss_Quinn','A_ShieldStorm_Quinn','A_ShieldStorm_Run_Quinn']
 clips=[]
 for path,name in zip(paths,desired):
     original=unreal.load_asset(path);assert original

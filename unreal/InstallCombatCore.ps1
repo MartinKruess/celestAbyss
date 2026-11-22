@@ -55,7 +55,7 @@ foreach($material in @('M_HealingFog_Draft','M_HealingCross_Draft')){
  $jobs+=@{source=$source;relative=('Content/Combat/Healing/Drafts/'+$material+'.uasset')}
 }
 $jobs+=@{source=(Join-Path $PSScriptRoot 'FrontendApiHost/Content/Combat/Materials/M_HunterAstralPrototype.uasset');relative='Content/Combat/Materials/M_HunterAstralPrototype.uasset'}
-foreach($name in @('A_ShieldStrike_Quinn','A_ShieldStorm_Quinn','A_ShieldStorm_Run_Quinn','A_ShieldStorm_Start_Quinn','A_ShieldStorm_Finish_Quinn')){
+foreach($name in @('A_Knight_094_Schildstoss_Quinn','A_ShieldStorm_Quinn','A_ShieldStorm_Run_Quinn','A_ShieldStorm_Start_Quinn','A_ShieldStorm_Finish_Quinn')){
  $relative='Content/Combat/Animations/Shield/'+$name+'.uasset'
  $jobs+=@{source=(Join-Path $PSScriptRoot ('FrontendApiHost/'+$relative));relative=$relative}
 }

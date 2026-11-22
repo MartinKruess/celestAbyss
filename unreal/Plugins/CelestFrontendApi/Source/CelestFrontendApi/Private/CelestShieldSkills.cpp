@@ -372,11 +372,11 @@ void ACelestCharacter::MulticastShieldSkill_Implementation(FVector Aim, uint8 Ph
     Facing.Pitch = 0;
     Facing.Roll = 0;
     SetActorRotation(Facing);
-    const TCHAR *Name = Phase == 0   ? TEXT("A_ShieldStrike_Quinn")
+    const TCHAR *Name = Phase == 0   ? TEXT("A_Knight_094_Schildstoss_Quinn")
                         : Phase == 1 ? TEXT("A_ShieldStorm_Start_Quinn")
                         : Phase == 2 ? TEXT("A_ShieldStorm_Run_Quinn")
-                        : Phase == 5 ? TEXT("A_SwordShield_Slash_Quinn")
-                        : Phase == 6 ? TEXT("A_SwordShield_Attack_Quinn")
+                        : Phase == 5 ? TEXT("A_Knight_019_Ruestungsbrecher_Quinn")
+                        : Phase == 6 ? TEXT("A_Knight_055_BrecherDesGeistes_Quinn")
                                      : TEXT("A_ShieldStorm_Finish_Quinn");
     const FString Path = FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"), Name, Name);
     if (auto *Clip = LoadObject<UAnimSequence>(nullptr, *Path))

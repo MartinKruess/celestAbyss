@@ -154,12 +154,12 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
         C->CancelSkillCast();
     }
     auto* Mesh=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
-    for(const TCHAR* Name:{TEXT("A_ShieldStrike_Quinn"),TEXT("A_ShieldStorm_Start_Quinn"),TEXT("A_ShieldStorm_Run_Quinn"),TEXT("A_ShieldStorm_Finish_Quinn")})
+    for(const TCHAR* Name:{TEXT("A_Knight_094_Schildstoss_Quinn"),TEXT("A_ShieldStorm_Start_Quinn"),TEXT("A_ShieldStorm_Run_Quinn"),TEXT("A_ShieldStorm_Finish_Quinn")})
     {
         const FString Asset=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);
         if(TestNotNull(TEXT("Bound shield clip loads"),Clip)&&Mesh)TestEqual(TEXT("Clip is retargeted to player skeleton"),Clip->GetSkeleton(),Mesh->GetSkeleton());
     }
-    for(const TCHAR* Name:{TEXT("A_SwordShield_Slash_Quinn"),TEXT("A_SwordShield_Attack_Quinn")})
+    for(const TCHAR* Name:{TEXT("A_Knight_019_Ruestungsbrecher_Quinn"),TEXT("A_Knight_055_BrecherDesGeistes_Quinn")})
     {
         const FString Asset=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);
         auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);

@@ -13,10 +13,11 @@ function Get-SummonProfileAssetNames {
 }
 function Get-KnightShieldAssetNames {
     return @(
+        'A_Knight_019_Ruestungsbrecher_Quinn.uasset',
+        'A_Knight_055_BrecherDesGeistes_Quinn.uasset',
+        'A_Knight_094_Schildstoss_Quinn.uasset',
         'A_OneHand_ClubCombo_Quinn.uasset',
-        'A_SwordShield_Attack_Quinn.uasset',
-        'A_SwordShield_PowerUp_Quinn.uasset',
-        'A_SwordShield_Slash_Quinn.uasset'
+        'A_SwordShield_PowerUp_Quinn.uasset'
     )
 }
 function Get-AssignedItemAssetNames {
