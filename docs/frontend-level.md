@@ -4,7 +4,7 @@ Die Spiel- und Testprojekte laden die Ritteranimationen aus `/Game/Combat/Animat
 
 Das vollständige Paket einschließlich `Animations/Downloads`, der zwei ursprünglichen Ansturmentwürfe sowie der alten Retargeting-Assets und Vergleichsmap liegt außerhalb der Repositories unter `E:/CelestAbyss_UE/AssetArchive/Weapon_Shield_Animations`. Die Unterordner in `Content` entsprechen den ursprünglichen Assetpfaden. Das Archiv enthält eine SHA256-Liste. Für alte Sichtungs- und Retargeting-Skripte die benötigten Archivdateien in ein separates Unreal-Projekt mit den ursprünglichen `/Game`-Pfaden und dem Quinn-Projektskelett kopieren.
 
-Der Plugin-Build, 47 native Kampfgruppen und 14 HTTP-Tests bestanden. Nach dem Auslagern bestanden alle elf gezielten Gruppen des Nahkampf-Testlaufs erneut, einschließlich Schildskills und Nahkampf-Autoattack. Der normale Dedicated-Beitritt bestätigte Tanki auf Stufe 1 mit geladenen Werten und zwölf Katalogeinträgen.
+Der Plugin-Build, 47 native Kampfgruppen und 14 HTTP-Tests bestanden auch ohne Originalpaket. Alle elf gezielten Gruppen des Nahkampf-Testlaufs bestanden, einschließlich Schildskills und Nahkampf-Autoattack. Ohne Originalpaket wurden mit Tanki auf Stufe 52 am Dedicated-Trainingsdummy Donnernde Lanze #23, Rüstungsbrecher #19, Brecher des Geistes #55, Schildstoß #94 und Schildsturm #95 ausgeführt. Der Dedicated bestätigte alle fünf Aktionen einschließlich der drei Kontakte von #19. Der Nutzer beurteilte die fünf Skillanimationen als gut. Die Autoattack-Kombo war sichtbar, erzeugte wiederholt bestätigte Treffer und kehrte nach dem Stoppen in die Kampfhaltung zurück.
 
 ## Weiche Jäger-Drehung beim Zielwechsel – 1. November 2026
 
