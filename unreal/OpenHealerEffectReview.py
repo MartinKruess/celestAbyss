@@ -2,7 +2,8 @@
 
 Launch FrontendApiHost with -ExecCmds="py <absolute path to this file>".
 The unsaved preview loops the native recipient effects and the Ice Lance draft.
-Pass --focus-ice for a close view or --rebuild-ice to regenerate the two assets.
+Pass --focus-ice for a close view or --rebuild-ice to regenerate the ice assets.
+Pass --rebuild-ice-material to review the surface on the existing mesh.
 """
 import importlib
 import json
@@ -36,7 +37,7 @@ def healer_skills():
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
 
-def make_review(rebuild_ice=False, focus_ice=False):
+def make_review(rebuild_ice=False, rebuild_ice_material=False, focus_ice=False):
     assert Path(u.Paths.project_dir()).resolve() == HOST.resolve()
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
@@ -102,9 +103,10 @@ def make_review(rebuild_ice=False, focus_ice=False):
         camera = ice_origin + u.Vector(-61, -505, 190)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
-    if rebuild_ice:
+    if rebuild_ice or rebuild_ice_material:
         importlib.reload(IceLancePreview)
-    ice = IceLancePreview.IceLancePreview(ROOT, actors, ice_origin, rebuild_ice)
+    ice = IceLancePreview.IceLancePreview(
+        ROOT, actors, ice_origin, rebuild_ice or rebuild_ice_material, rebuild_ice)
     ice.update(ice.active_seconds, camera)
     actors.clear_actor_selection_set()
 
@@ -137,9 +139,9 @@ def make_review(rebuild_ice=False, focus_ice=False):
         age = elapsed % cycle
         ice.update(age, view)
         for effect, duration in effects:
-            age = elapsed % (duration + GAP_SECONDS)
-            effect.set_is_temporarily_hidden_in_editor(age >= duration)
-            effect.preview_at(min(age, duration), view)
+            healing_age = elapsed % (duration + GAP_SECONDS)
+            effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
+            effect.preview_at(min(healing_age, duration), view)
         if capture and focus_ice and closeups and elapsed >= 5:
             name, sample = closeups[0]
             if sample <= age <= sample + .10:
@@ -154,4 +156,6 @@ def make_review(rebuild_ice=False, focus_ice=False):
           f"Healer review ready: {len(labels)} stations, {len(effects)} healing loops and Ice Lance")
 
 
-make_review(rebuild_ice="--rebuild-ice" in sys.argv, focus_ice="--focus-ice" in sys.argv)
+make_review(rebuild_ice="--rebuild-ice" in sys.argv,
+            rebuild_ice_material="--rebuild-ice-material" in sys.argv,
+            focus_ice="--focus-ice" in sys.argv)

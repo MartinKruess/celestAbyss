@@ -15,7 +15,7 @@ GROW_SECONDS = 0.28
 HOLD_SECONDS = 1.5
 BREAK_SECONDS = 0.56
 MAX_PARTICLE_DELAY = .09
-IDLE_LIGHT = .23
+IDLE_LIGHT = .17
 
 MEL = u.MaterialEditingLibrary
 
@@ -32,18 +32,20 @@ def ice_material(rebuild):
         material = tools.create_asset("M_Ice", MATERIAL_DIR, u.Material, u.MaterialFactoryNew())
     assert material
     sources = {}
-    for name, color in (("IceTint", (.025, .19, .36, 1)), ("FrostTint", (.53, .79, .91, 1))):
+    for name, color in (("IceTint", (.058, .41, .70, 1)), ("CoreTint", (.013, .09, .29, 1)),
+                        ("FrostTint", (.51, .83, .98, 1))):
         node = MEL.create_material_expression(material, u.MaterialExpressionVectorParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
         node.set_editor_property("default_value", u.LinearColor(*color))
         sources[name] = (node, "RGB")
-    for name, value in (("DetailScale", .032), ("FrostAmount", .58), ("SmoothIceRoughness", .19),
-                        ("EdgeLight", IDLE_LIGHT)):
+    for name, value in (("DetailScale", .024), ("FrostAmount", .32), ("SmoothIceRoughness", .20),
+                        ("EdgeLight", IDLE_LIGHT), ("MeshThicknessWeight", 0.0)):
         node = MEL.create_material_expression(material, u.MaterialExpressionScalarParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
         node.set_editor_property("default_value", value)
         sources[name] = (node, "")
-    for name, kind in (("PositionWS", u.MaterialExpressionWorldPosition), ("Edge", u.MaterialExpressionFresnel)):
+    for name, kind in (("PositionWS", u.MaterialExpressionWorldPosition), ("Edge", u.MaterialExpressionFresnel),
+                       ("MeshUV", u.MaterialExpressionTextureCoordinate)):
         sources[name] = (MEL.create_material_expression(material, kind, -800, len(sources) * 110), "")
     surface = MEL.create_material_expression(material, u.MaterialExpressionCustom, -270, 15)
     surface.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
@@ -55,21 +57,19 @@ def ice_material(rebuild):
     surface.set_editor_property("inputs", inputs)
     surface.set_editor_property("code", """
 float3 p = PositionWS * DetailScale;
-float fold = abs(frac(dot(p, float3(.39, .94, -.46)) * .78) - .5);
-float fineFold = abs(frac(dot(p, float3(-.65, 1.43, .79))) - .5);
-float warp = .22 * sin(dot(p, float3(.73, .38, -.29)));
-float planeA = dot(p, float3(1.08, -.74, -.43)) + fold * .67 + warp;
-float planeB = dot(p, float3(.69, .81, -.81)) - .57 * fineFold - warp;
-float seamA = abs(frac(planeA) - .5);
-float seamB = abs(frac(planeB) - .5);
-float fractures = saturate((1 - smoothstep(.012, .045, seamA)) * .72
-                         + (1 - smoothstep(.008, .035, seamB)) * (.24 + fold));
-float cloud = .5 + .5 * sin(dot(p, float3(.51, -.81, .99)) + fineFold * 3.6);
-float grain = .5 + .5 * sin(dot(p, float3(14.1, 11.9, -17.7)) + fold * 29);
-float inclusions = smoothstep(.48, .93, cloud) * lerp(.23, .61, grain);
-float packedFrost = saturate(Edge * .48 + fractures * .94 + FrostAmount * inclusions);
-float3 deepIce = IceTint * lerp(.55, 1.28, cloud);
-return float4(lerp(deepIce, FrostTint, packedFrost), lerp(SmoothIceRoughness, .51, packedFrost));
+float warp = sin(dot(p, float3(.53, -.88, .71)));
+float haze = .5 + .5 * sin(dot(p, float3(1.91, .77, -1.14)) + 1.4 * warp);
+float flecks = .5 + .5 * sin(dot(p, float3(12.6, -14.7, 9.3)) + haze * 4);
+float cloud = smoothstep(.53, .92, haze) * lerp(.42, 1, flecks);
+
+// MeshUV.x can carry authored thickness. Ordinary meshes and terrain use the view-edge fallback.
+float viewRim = saturate((Edge - .04) / .96);
+float thickness = lerp(.7, saturate(MeshUV.x), MeshThicknessWeight);
+float core = smoothstep(.26, .96, thickness) * (1 - viewRim);
+float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .43, thickness));
+float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58);
+float3 color = lerp(IceTint, CoreTint, core) * lerp(.89, 1.05, haze);
+return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, .42, frost));
 """)
     for name, (node, output) in sources.items():
         assert MEL.connect_material_expressions(node, output, surface, name)
@@ -91,35 +91,64 @@ return float4(lerp(deepIce, FrostTint, packedFrost), lerp(SmoothIceRoughness, .5
     return material
 
 
+def crystal_material(parent):
+    name = "MI_IceLance"
+    path = SHARD_DIR + "/" + name
+    if u.EditorAssetLibrary.does_asset_exist(path):
+        instance = u.load_asset(path)
+    else:
+        tools = u.AssetToolsHelpers.get_asset_tools()
+        instance = tools.create_asset(name, SHARD_DIR, u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew())
+    assert instance
+    if instance.get_editor_property("parent") != parent:
+        MEL.set_material_instance_parent(instance, parent)
+    MEL.update_material_instance(instance)
+    MEL.set_material_instance_scalar_parameter_value(instance, "MeshThicknessWeight", 1.0)
+    MEL.update_material_instance(instance)
+    assert MEL.get_material_instance_scalar_parameter_value(instance, "MeshThicknessWeight") == 1.0
+    assert u.EditorAssetLibrary.save_loaded_asset(instance, False)
+    return instance
+
+
 def ice_shard(root, material, rebuild):
     path = SHARD_DIR + "/SM_IceLanceShard"
     if not rebuild and u.EditorAssetLibrary.does_asset_exist(path):
         return u.load_asset(path)
-    # The lower rings carry the crown. Offset shoulders give the tip a broken profile.
-    rings = ((0, (31, 22, 29, 18, 32, 23), 0),
-             (18, (37, 26, 24, 31, 22, 37), -4),
-             (45, (24, 17, 27, 16, 21, 25), 1),
-             (73, (14, 7, 12, 8, 15, 10), 2))
+    # Width, depth and centre offset in centimetres. A narrow neck and an
+    # asymmetric upper shoulder give the blade a chipped spear silhouette.
+    rings = ((0, 33, 22, -2), (18, 39, 28, -6), (38, 29, 25, 1),
+             (56, 20, 16, 4), (69, 33, 24, -8), (78, 24, 15, -4))
+    # X/Y profiles walk counterclockwise. Depth runs across each broad face
+    # from the thin side ridges to the thick spine, and is baked into UV0.x.
+    profile = ((1, 0, .05), (.62, .57, .43), (.04, 1, 1.0), (-.65, .55, .46),
+               (-1, 0, .04), (-.66, -.50, .43), (-.06, -1, .98), (.65, -.51, .47))
+    height_offsets = (1, -2, -1, 3, 2, -3, 2, 0)
+    shoulder_offsets = (-3, -1, 0, 3, 5, 2, -2, -5)
+    sides = len(profile)
     obj = ["o SM_IceLanceShard", "s off"]
     vertices = []
-    for z, radii, offset in rings:
-        for index, radius in enumerate(radii):
-            a = index * math.tau / len(radii)
-            height = z if z == 0 else z + (index % 3 - 1) * 5
-            vertices.append((math.cos(a) * radius + offset, math.sin(a) * radius, height))
-    vertices.append((0, 0, 100))
-    obj.extend(f"v {x:.5f} {y:.5f} {z:.5f}" for x, y, z in vertices)
-    obj.extend(f"vt {(x + y * .37 + 44) / 88:.5f} {(z + y * .14 + 6) / 112:.5f}" for x, y, z in vertices)
-    faces = [(6, 5, 4, 3, 2, 1)]
-    for ring in range(0, (len(rings) - 1) * 6, 6):
-        for i in range(6):
-            a, b = ring + i + 1, ring + (i + 1) % 6 + 1
-            faces.extend(((a, b, a + 6), (b, b + 6, a + 6)))
-    last = (len(rings) - 1) * 6 + 1
-    for i in range(6):
-        faces.append((last + i, last + (i + 1) % 6, last + 6))
+    uvs = []
+    for z, width, depth, offset in rings:
+        for index, (x, y, thickness) in enumerate(profile):
+            vertical_offset = (shoulder_offsets if z == 69 else height_offsets)[index]
+            height = z + vertical_offset if z else 0
+            point = u.Vector(offset + x * width, y * depth, height)
+            vertices.append(point)
+            uvs.append((thickness * depth / 28, (height + point.y * .38 + 12) / 115))
+    vertices.append(u.Vector(0, 0, 100))
+    uvs.append((.004, 112 / 115))
+    obj.extend(f"v {point.x:.5f} {point.y:.5f} {point.z:.5f}" for point in vertices)
+    obj.extend(f"vt {across:.5f} {along:.5f}" for across, along in uvs)
+    faces = [tuple(range(sides, 0, -1))]
+    for ring in range(0, (len(rings) - 1) * sides, sides):
+        for i in range(sides):
+            a, b = ring + i + 1, ring + (i + 1) % sides + 1
+            faces.extend(((a, b, a + sides), (b, b + sides, a + sides)))
+    last = (len(rings) - 1) * sides + 1
+    for i in range(sides):
+        faces.append((last + i, last + (i + 1) % sides, last + sides))
     for face in faces:
-        a, b, c = (u.Vector(*vertices[index - 1]) for index in face[:3])
+        a, b, c = (vertices[index - 1] for index in face[:3])
         ab, ac = b - a, c - a
         normal = u.Vector(ab.y * ac.z - ab.z * ac.y,
                           ab.z * ac.x - ab.x * ac.z,
@@ -151,7 +180,7 @@ def ice_shard(root, material, rebuild):
     assert task.imported_object_paths, "Ice shard import did not produce an asset"
     mesh = u.load_asset(path)
     assert isinstance(mesh, u.StaticMesh)
-    mesh.set_material(0, material)
+    mesh.set_material(0, crystal_material(material))
     assert u.EditorAssetLibrary.save_loaded_asset(mesh, False)
     return mesh
 
@@ -175,9 +204,9 @@ class IceLancePreview:
     break_at = GROW_SECONDS + HOLD_SECONDS
     active_seconds = break_at + BREAK_SECONDS + MAX_PARTICLE_DELAY
 
-    def __init__(self, root, actors, origin, rebuild=False):
-        material = ice_material(rebuild)
-        shard = ice_shard(root, material, rebuild)
+    def __init__(self, root, actors, origin, rebuild_material=False, rebuild_shard=False):
+        material = ice_material(rebuild_material)
+        shard = ice_shard(root, material, rebuild_shard)
         box = shard.get_bounds()
         assert abs(box.origin.z - box.box_extent.z) < 1 and abs(2 * box.box_extent.z - 100) < 1, box
         self.base = origin + u.Vector(-68, 0, -8)
@@ -190,7 +219,7 @@ class IceLancePreview:
         self.crystal_light = [self.main.static_mesh_component.create_dynamic_material_instance(0)]
         # Keep taller flank crystals close to the main blade and low shards at the edge.
         for x, y, angle, yaw, length, width in (
-            (-22, 18, 59, 160, 147, .61), (16, -14, 66, 218, 112, .57),
+            (-28, 23, 61, 163, 170, .61), (16, -14, 66, 218, 120, .57),
             (35, 14, 58, 155, 86, .53), (58, -23, 44, 185, 64, .41),
             (-53, -20, 48, 206, 82, .47), (-25, 45, 74, 125, 79, .47),
             (4, -44, 43, 267, 49, .33), (53, 27, 63, 70, 57, .35),
