@@ -14,20 +14,35 @@ BREAK = RISE + HOLD
 FINISH = BREAK + .62
 
 
-def tube(vertices, colors, faces, centers, widths):
+def tube(vertices, colors, faces, centers, widths, frame_hint=None):
     sides = 5
     start = len(vertices)
+    normal = frame_hint
+    distance = 0.0
     for i, ((x, y, z), width) in enumerate(zip(centers[:-1], widths)):
         before, after = centers[max(0, i - 1)], centers[i + 1]
         dx, dy, dz = (b - a for a, b in zip(before, after))
         horizontal = math.hypot(dx, dy)
         length = math.hypot(horizontal, dz)
+        tangent = u.Vector(dx / length, dy / length, dz / length)
+        if frame_hint is None:
+            normal = u.Vector(-dy / horizontal, dx / horizontal, 0)
+        else:
+            # Transport the previous ring across the next tangent. The first
+            # ring's reference direction also works for a straight vertical root.
+            projection = normal.x * tangent.x + normal.y * tangent.y + normal.z * tangent.z
+            normal = normal - tangent * projection
+            normal = normal * (1 / normal.length())
+            if i:
+                distance += math.dist(before, centers[i])
+        binormal = u.Vector(tangent.y * normal.z - tangent.z * normal.y,
+                            tangent.z * normal.x - tangent.x * normal.z,
+                            tangent.x * normal.y - tangent.y * normal.x)
         for side in range(sides):
-            angle = math.tau * side / sides + i * .17
+            twist = distance * .018 if frame_hint is not None else i * .17
+            angle = math.tau * side / sides + twist
             a, b = width * math.cos(angle), .72 * width * math.sin(angle)
-            vertices.append((x - dy * a / horizontal - dx * dz * b / (length * horizontal),
-                             y + dx * a / horizontal - dy * dz * b / (length * horizontal),
-                             z + horizontal * b / length))
+            vertices.append((u.Vector(x, y, z) + normal * a + binormal * b).to_tuple())
             colors.append(u.LinearColor(.56 + .18 * math.cos(angle), .34 + .25 * (side % 2), 0, 1))
     tip = len(vertices)
     vertices.append(centers[-1])

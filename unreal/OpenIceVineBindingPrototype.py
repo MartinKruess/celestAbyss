@@ -1,7 +1,7 @@
 """Preview three coordinated ice vines interrupting an existing attack in Unreal."""
 
 import json
-from math import cos, pi, sin
+from math import acos, cos, degrees, pi, sin
 from pathlib import Path
 import sys
 import time
@@ -33,6 +33,11 @@ ATTACK_CONTACT = 42 / 60
 STOP_POSE = 34 / 60
 VINE_RADIUS = 4.2
 ARMOR_CLEARANCE = 1.5
+GROUND_ANCHOR = 5.0
+APPROACH_STEPS = 20
+COIL_ENTRY = 2 + APPROACH_STEPS
+COIL_ANGLE = 2.15 * pi
+UP = u.Vector(0, 0, 1)
 # Approximate body radii in centimeters, before adding ice thickness and clearance.
 ZONES = (
     ("Linkes Bein", "foot_l", "calf_l", 7.8, 24),
@@ -62,27 +67,34 @@ def zone_frame(body, zone):
     return bottom + (top - bottom) * .24, unit(top - bottom)
 
 
-def sample_path(body, zone, anchor, entry_hint):
+def sample_path(body, zone, anchor, entry_hint, motion=0.0):
     base, axis = zone_frame(body, zone)
     _, _, _, body_radius, height = zone
     radius = body_radius + ARMOR_CLEARANCE + VINE_RADIUS
     projected = entry_hint - axis * dot(entry_hint, axis)
-    outward = unit(projected if projected.length() > .1 else cross(axis, u.Vector(0, 0, 1)))
+    outward = unit(projected if projected.length() > .1 else cross(axis, UP))
+    around = cross(axis, outward)
+    coil_sway = .12 * sin(motion * .82)
+    outward = outward * cos(coil_sway) + around * sin(coil_sway)
     around = cross(axis, outward)
     entry = base + outward * radius
-    # Join the vertical stem to the helix tangentially to keep it outside the limb.
-    stem = anchor + u.Vector(0, 0, 48) - entry_hint * 8
-    start_control = stem + u.Vector(0, 0, 17) - entry_hint * 6
-    end_control = entry + outward * 7 - around * 15 - axis * 4
-    points = [anchor, anchor + u.Vector(0, 0, 19) - entry_hint * 2, stem]
-    for i in range(1, 9):
-        t = i / 8
+    root = anchor + UP * GROUND_ANCHOR
+    reach = (entry - root).length()
+    start_control = root + UP * max(12, min(61, reach * .38))
+    coil_tangent = unit(around * (radius * COIL_ANGLE) + axis * height)
+    end_control = entry - coil_tangent * max(9, min(radius * 1.65, reach * .22))
+    sway = entry_hint * (7.0 * sin(motion)) + cross(UP, entry_hint) * (4.0 * sin(motion * .73))
+    points = [anchor, anchor + UP * (GROUND_ANCHOR / 2), root]
+    # Displacement and slope both reach zero at the root and at the coil.
+    # The same free section bends as the target moves, including during growth.
+    for i in range(1, APPROACH_STEPS + 1):
+        t = (1 - cos(pi * i / APPROACH_STEPS)) * .5
         s = 1 - t
-        points.append(stem * s**3 + start_control * (3 * s*s*t) +
-                      end_control * (3 * s*t*t) + entry * t**3)
+        points.append(root * s**3 + start_control * (3 * s*s*t) +
+                      end_control * (3 * s*t*t) + entry * t**3 + sway * (16 * t*t*s*s))
     for i in range(1, 25):
         portion = i / 24
-        turn = 2.15 * pi * portion
+        turn = COIL_ANGLE * portion
         points.append(base + axis * (height * portion) +
                       (outward * cos(turn) + around * sin(turn)) * radius)
     return points
@@ -153,16 +165,16 @@ def draw_vine(mesh, points, base, axis, entry_hint):
     for a, b in reversed(list(zip(points, points[1:]))):
         distance_from_tip += (b - a).length()
         widths.append(min(VINE_RADIUS, 1.6 + distance_from_tip * .32))
-    tube(vertices, colors, faces, [p.to_tuple() for p in points], list(reversed(widths)))
+    tube(vertices, colors, faces, [p.to_tuple() for p in points], list(reversed(widths)), frame_hint=entry_hint)
     # The thorns grow out of the ice as the next section becomes visible.
     # On the coil they point away from the body, even when the limb rotates.
-    for i, size in ((1, 11), (4, 10), (7, 8), (12, 7), (17, 5), (23, 4)):
+    for i, size in ((5, 11), (10, 10), (16, 8), (24, 7), (29, 5), (35, 4)):
         if i + 2 >= len(points):
             continue
         point = points[i]
         tangent = unit(points[i + 1] - points[i - 1])
         radial = point - base
-        direction = unit(radial - axis * dot(radial, axis)) if i > 10 else entry_hint
+        direction = unit(radial - axis * dot(radial, axis)) if i > COIL_ENTRY else entry_hint
         bend = point + direction * (size * .55) + tangent * 2
         tip = point + direction * size + tangent * 5
         tube(vertices, colors, faces, [p.to_tuple() for p in (point, bend, tip)], [2.8, 1.5])
@@ -265,8 +277,8 @@ def open_prototype():
     previous = -1
     next_frame = 0.0
     report_cycle = -1
-    captures = [("angriff", CAST_START + .20), ("wickeln-drei", INTERRUPT - .12),
-                ("drei-gefesselt", INTERRUPT + .42), ("geloest", LOOP - .25)] if "--capture" in sys.argv else []
+    captures = [("weich-wachsen", SPAWN + .44), ("weich-wickeln", INTERRUPT - .07),
+                ("weich-halten-a", INTERRUPT + .38), ("weich-halten-b", INTERRUPT + 1.43)] if "--capture" in sys.argv else []
     freeze_until = 0.0
     checks = None
 
@@ -293,13 +305,15 @@ def open_prototype():
             selected = plan_vines(body, target)
             checks = {
                 "holdSeconds": HOLD,
+                "fixedGroundCm": GROUND_ANCHOR,
                 "sourceAttackContactSeconds": ATTACK_CONTACT,
                 "interruptedAtSourceSeconds": STOP_POSE,
                 "sustainSamples": 0,
                 "sustainPoseMinSeconds": None,
                 "sustainPoseMaxSeconds": None,
                 "vines": [{"zone": zone[0], "ground": list(anchor.to_tuple()), "plannedCm": round(length, 1),
-                           "peakVisibleCm": 0, "heldFullCurve": True}
+                           "peakVisibleCm": 0, "heldFullCurve": True,
+                           "rootDriftCm": 0, "freeMotionCm": 0, "coilMotionCm": 0, "entryTurnDegrees": 0}
                           for zone, anchor, _, length in selected],
             }
             u.log("Ice Vine attack test plan: " + ", ".join(zone[0] for zone, *_ in selected))
@@ -328,7 +342,9 @@ def open_prototype():
                 vine.set_is_temporarily_hidden_in_editor(True)
                 continue
             zone, anchor, direction, _ = selected[index]
-            points = sample_path(body, zone, anchor, direction)
+            vine_age = max(0.0, age - SPAWN)
+            motion = vine_age * (3.7 + index * .27)
+            points = sample_path(body, zone, anchor, direction, motion)
             length = path_length(points)
             available = min(LIMIT, length)
             delay = index * .045
@@ -345,6 +361,14 @@ def open_prototype():
                 row["peakVisibleCm"] = max(row["peakVisibleCm"], round(shown, 1))
                 if INTERRUPT <= age < INTERRUPT + HOLD:
                     row["heldFullCurve"] &= shown + .05 >= length
+                    neutral = sample_path(body, zone, anchor, direction)
+                    row["rootDriftCm"] = max(row["rootDriftCm"], (points[2] - neutral[2]).length())
+                    row["freeMotionCm"] = max(row["freeMotionCm"], (points[12] - neutral[12]).length())
+                    row["coilMotionCm"] = max(row["coilMotionCm"], (points[-1] - neutral[-1]).length())
+                    into_coil = unit(points[COIL_ENTRY] - points[COIL_ENTRY - 1])
+                    from_entry = unit(points[COIL_ENTRY + 1] - points[COIL_ENTRY])
+                    angle = degrees(acos(max(-1.0, min(1.0, dot(into_coil, from_entry)))))
+                    row["entryTurnDegrees"] = max(row["entryTurnDegrees"], angle)
         if checks and INTERRUPT <= age < INTERRUPT + HOLD:
             if checks["sustainSamples"] == 0:
                 checks["sustainPoseMinSeconds"] = checks["sustainPoseMaxSeconds"] = pose
