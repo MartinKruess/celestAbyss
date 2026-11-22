@@ -1,0 +1,263 @@
+"""Open the reusable test map and loop an ice vine around an animated target."""
+
+import json
+from math import cos, pi, sin
+from pathlib import Path
+import sys
+import time
+
+import unreal as u
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "unreal"))
+from IceVinesPreview import ICE_DIR, MATERIAL_NAME, tube
+
+
+LEVEL = "/Game/Combat/Previews/L_IceVineBindingPrototype"
+BODY = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+MOTION = "/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun"
+LIMIT = 300.0
+GROWTH = .5
+BIND = .42
+HOLD = 1.4
+RELEASE = .35
+LOOP = GROWTH + BIND + HOLD + RELEASE + .7
+ZONES = (
+    ("Linkes Bein", "foot_l", "calf_l", 16, 28),
+    ("Rechtes Bein", "foot_r", "calf_r", 16, 28),
+    ("Linker Arm", "hand_l", "lowerarm_l", 14, 22),
+    ("Rechter Arm", "hand_r", "lowerarm_r", 14, 22),
+    ("Torso", "pelvis", "spine_04", 25, 35),
+)
+
+
+def dot(a, b):
+    return a.x * b.x + a.y * b.y + a.z * b.z
+
+
+def cross(a, b):
+    return u.Vector(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
+
+
+def unit(vector):
+    return vector * (1.0 / max(1e-6, vector.length()))
+
+
+def zone_frame(body, zone):
+    _, low, high, _, _ = zone
+    bottom = body.get_socket_location(low)
+    top = body.get_socket_location(high)
+    return bottom + (top - bottom) * .24, unit(top - bottom)
+
+
+def sample_path(body, zone, anchor, entry_hint):
+    base, axis = zone_frame(body, zone)
+    _, _, _, radius, height = zone
+    projected = entry_hint - axis * dot(entry_hint, axis)
+    outward = unit(projected if projected.length() > .1 else cross(axis, u.Vector(0, 0, 1)))
+    around = cross(axis, outward)
+    entry = base + outward * radius
+    # Join the vertical stem to the helix tangentially to keep it outside the limb.
+    stem = anchor + u.Vector(3, 2, 48)
+    start_control = stem + u.Vector(0, 0, 22)
+    end_control = entry + outward * 8 - around * 18 - axis * 5
+    points = [anchor, anchor + u.Vector(1, .6, 19), stem]
+    for i in range(1, 9):
+        t = i / 8
+        s = 1 - t
+        points.append(stem * s**3 + start_control * (3 * s*s*t) +
+                      end_control * (3 * s*t*t) + entry * t**3)
+    for i in range(1, 25):
+        portion = i / 24
+        turn = 2.15 * pi * portion
+        points.append(base + axis * (height * portion) +
+                      (outward * cos(turn) + around * sin(turn)) * radius)
+    return points
+
+
+def path_length(points):
+    return sum((b - a).length() for a, b in zip(points, points[1:]))
+
+
+def visible_path(points, wanted):
+    shown = [points[0]]
+    for start, end in zip(points, points[1:]):
+        length = (end - start).length()
+        if length <= 1e-4:
+            continue
+        if wanted < length:
+            if wanted > .02:
+                shown.append(start + (end - start) * (wanted / length))
+            break
+        shown.append(end)
+        wanted -= length
+    return shown
+
+
+def choose_zone(body, target):
+    candidates = []
+    hips = body.get_socket_location("thigh_r") - body.get_socket_location("thigh_l")
+    right = unit(u.Vector(hips.x, hips.y, 0))
+    for zone in ZONES:
+        if not all(body.does_socket_exist(bone) for bone in zone[1:3]):
+            continue
+        base, _ = zone_frame(body, zone)
+        if zone[1].endswith("_l"):
+            outward = right * -1
+        elif zone[1].endswith("_r"):
+            outward = right
+        else:
+            outward = target.get_actor_forward_vector()
+        # The preview map has a single flat floor at z=0.
+        anchor = u.Vector(base.x, base.y, 0) + outward * 52
+        length = path_length(sample_path(body, zone, anchor, outward))
+        if length <= LIMIT:
+            candidates.append((length, zone, anchor, outward))
+    return min(candidates, key=lambda candidate: candidate[0]) if candidates else None
+
+
+def draw_vine(mesh, points):
+    vertices, colors, faces = [], [], []
+    # The diameter stays constant along the visible stem and coil while the tip tapers.
+    widths = []
+    distance_from_tip = 0.0
+    for a, b in reversed(list(zip(points, points[1:]))):
+        distance_from_tip += (b - a).length()
+        widths.append(min(5.4, 2.2 + distance_from_tip * .32))
+    tube(vertices, colors, faces, [p.to_tuple() for p in points], list(reversed(widths)))
+    buffers = u.GeometryScriptSimpleMeshBuffers()
+    buffers.set_editor_property("vertices", [u.Vector(*p) for p in vertices])
+    buffers.set_editor_property("triangles", [u.IntVector(a, c, b) for a, b, c in faces])
+    buffers.set_editor_property("uv0", [u.Vector2D((x + z * .3) / 150, (y + z * .25) / 150)
+                                        for x, y, z in vertices])
+    buffers.set_editor_property("vertex_colors", colors)
+    mesh.reset()
+    u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
+    u.GeometryScript_Normals.set_per_face_normals(mesh)
+
+
+def open_prototype():
+    assert Path(u.Paths.project_dir()).resolve() == (ROOT / "unreal/FrontendApiHost").resolve()
+    levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
+    actors = u.get_editor_subsystem(u.EditorActorSubsystem)
+    editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
+    assert not editor.get_game_world()
+    clip = u.load_asset(MOTION)
+    figure = u.load_asset(BODY)
+    ice = u.load_asset(f"{ICE_DIR}/{MATERIAL_NAME}")
+    assert clip and figure and ice
+
+    def spawn(cls, label, location=u.Vector(), transient=False):
+        actor = actors.spawn_actor_from_class(cls, location, transient=transient)
+        assert actor, label
+        actor.set_actor_label(label)
+        return actor
+
+    if u.EditorAssetLibrary.does_asset_exist(LEVEL):
+        assert levels.load_level(LEVEL)
+        target = next(a for a in actors.get_all_level_actors() if a.get_actor_label() == "Wickelziel – Quinn")
+    else:
+        assert levels.new_level(LEVEL)
+        floor = spawn(u.StaticMeshActor, "Testboden")
+        floor.static_mesh_component.set_static_mesh(u.load_asset("/Engine/BasicShapes/Plane"))
+        floor.set_actor_scale3d(u.Vector(16, 16, 1))
+        for yaw, strength in ((-34, 2.8), (109, 1.4)):
+            light = spawn(u.DirectionalLight, "Testlicht", u.Vector(0, 0, 350))
+            light.set_actor_rotation(u.Rotator(pitch=-44, yaw=yaw), False)
+            light.light_component.set_editor_property("intensity", strength)
+            light.light_component.set_editor_property("forward_shading_priority", 1 if yaw < 0 else 0)
+            light.light_component.set_editor_property("cast_shadows", yaw < 0)
+        target = spawn(u.SkeletalMeshActor, "Wickelziel – Quinn")
+        target.skeletal_mesh_component.set_skeletal_mesh_asset(figure)
+        target.skeletal_mesh_component.override_animation_data(clip, True, False, 0., 1.)
+        assert levels.save_current_level()
+
+    world = editor.get_editor_world()
+    body = target.skeletal_mesh_component
+    assert clip.get_skeleton() == figure.get_editor_property("skeleton")
+    assert all(body.does_socket_exist(bone) for zone in ZONES for bone in zone[1:3])
+    body.set_update_animation_in_editor(True)
+    vine = spawn(u.DynamicMeshActor, "Eisranke – dynamische Wicklung", transient=True)
+    component = vine.get_component_by_class(u.DynamicMeshComponent)
+    component.set_material(0, ice)
+    component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    mesh = component.get_dynamic_mesh()
+    tag = spawn(u.TextRenderActor, "Automatische Zonenwahl", u.Vector(0, 0, 208), transient=True)
+    tag.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
+    tag.text_render.set_world_size(22)
+    camera = u.Vector(345, 415, 167)
+    tag.set_actor_rotation(u.MathLibrary.find_look_at_rotation(tag.get_actor_location(), camera), False)
+    editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 0, 98)))
+    viewport = levels.get_active_viewport_config_key()
+    levels.editor_set_game_view(True, viewport)
+    levels.set_level_viewport_fov(47, viewport)
+    for command in ("r.MotionBlurQuality 0", "r.EyeAdaptationQuality 0", "ShowFlag.Grid 0"):
+        u.SystemLibrary.execute_console_command(world, command)
+    actors.clear_actor_selection_set()
+
+    report = ROOT / "tmp/ice-vine-binding"
+    report.mkdir(parents=True, exist_ok=True)
+    start = time.monotonic()
+    selected = None
+    previous = -1
+    next_frame = 0.0
+    report_cycle = -1
+    captures = [("wachsen", .34), ("wickeln", .80), ("halten", 1.5)] if "--capture" in sys.argv else []
+    freeze_until = 0.0
+    checks = {}
+
+    def tick(_delta):
+        nonlocal selected, previous, next_frame, freeze_until, report_cycle
+        if editor.get_editor_world() != world:
+            u.unregister_slate_post_tick_callback(handle)
+            return
+        elapsed = time.monotonic() - start
+        if elapsed < max(next_frame, freeze_until):
+            return
+        next_frame = elapsed + 1 / 30
+        cycle = int(elapsed / LOOP)
+        age = elapsed % LOOP
+        snapshot = captures[0] if captures and elapsed > 3 and captures[0][1] <= age < captures[0][1] + .12 else None
+        if snapshot:
+            age = snapshot[1]
+        seconds = clip.get_play_length()
+        # Sample different start poses and let each pose keep moving during the coil.
+        pose = ((cycle % 3) * seconds / 3 + min(age, 2.4) * .09) % seconds
+        u.CelestBreathingEditorLibrary.preview_animation_pose(body, clip, pose)
+        if cycle != previous:
+            previous = cycle
+            selected = choose_zone(body, target)
+            tag.text_render.set_text(f"Eisranke · {selected[1][0]}" if selected else "Keine erreichbare Zone")
+            if selected:
+                checks[cycle % 3] = {"zone": selected[1][0], "plannedCm": round(selected[0], 1), "visibleMaxCm": 0}
+                u.log(f"Ice Vine automatic selection: {selected[1][0]}, {selected[0]:.1f} cm")
+
+        release = max(0.0, min(1.0, (age - GROWTH - BIND - HOLD) / RELEASE))
+        visible = []
+        if selected and release < 1:
+            _, zone, anchor, direction = selected
+            points = sample_path(body, zone, anchor, direction)
+            available = min(LIMIT, path_length(points))
+            growth = min(1.0, age / GROWTH)
+            wrap = min(1.0, max(0.0, (age - GROWTH) / BIND))
+            wanted = (50 * growth + max(0, available - 50) * wrap) * (1 - release)
+            visible = visible_path(points, min(available, wanted))
+        is_visible = len(visible) > 1
+        vine.set_is_temporarily_hidden_in_editor(not is_visible)
+        if is_visible:
+            draw_vine(mesh, visible)
+            row = checks[cycle % 3]
+            row["visibleMaxCm"] = max(row["visibleMaxCm"], round(path_length(visible), 1))
+        if release >= 1 and selected and report_cycle != cycle:
+            report_cycle = cycle
+            (report / "selection.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2), encoding="utf-8")
+        if snapshot and is_visible:
+            freeze_until = elapsed + .20
+            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{snapshot[0]}.png"))
+            captures.pop(0)
+
+    handle = u.register_slate_post_tick_callback(tick)
+    u.log(f"Ice Vine binding prototype ready: {LEVEL}")
+
+
+open_prototype()
