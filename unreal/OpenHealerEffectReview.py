@@ -1,10 +1,11 @@
 """Open the Healer's named VFX stations in the isolated Unreal review project.
 
 Launch FrontendApiHost with -ExecCmds="py <absolute path to this file>".
-The unsaved preview uses the native recipient effects and a one-second pause.
+The unsaved preview loops the native recipient effects and the Ice Lance draft.
 """
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -13,9 +14,13 @@ import unreal as u
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
+sys.path.insert(0, str(ROOT / "unreal"))
+from IceLancePreview import IceLancePreview
+
 GAP_SECONDS = 1.0
 # Style and duration from CelestHealingVisual. Recovery uses its full five-pulse preview.
 HEALING = {64: (0, 1.2), 78: (1, 1.2), 58: (2, 1.4), 124: (3, 15.8)}
+ICE_LANCE = 29
 COLUMNS = 4
 
 
@@ -24,7 +29,7 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive"]
-    assert HEALING.keys() <= {skill["nr"] for skill in active}
+    assert {*HEALING, ICE_LANCE} <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
@@ -75,12 +80,16 @@ def make_review():
         text.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
         text.set_text_render_color(u.Color(255, 255, 255, 255))
         labels.append(title)
+        if skill["nr"] == ICE_LANCE:
+            ice_origin = origin
         if skill["nr"] in HEALING:
             style, fade_end = HEALING[skill["nr"]]
             anchor = actors.spawn_actor_from_class(u.TargetPoint, origin)
             effect = actors.spawn_actor_from_class(healing_class, origin)
             effect.start(anchor, style, 15.0)
             effects.append((effect, fade_end))
+    ice = IceLancePreview(ROOT, actors, ice_origin)
+    ice.update(ice.active_seconds, camera)
     actors.clear_actor_selection_set()
 
     started = time.monotonic()
@@ -106,12 +115,13 @@ def make_review():
         facing = u.MathLibrary.find_look_at_rotation(u.Vector(), view - center)
         for title in labels:
             title.set_actor_rotation(facing, False)
+        ice.update(elapsed % (ice.active_seconds + GAP_SECONDS), view)
         for effect, duration in effects:
             age = elapsed % (duration + GAP_SECONDS)
             effect.set_is_temporarily_hidden_in_editor(age >= duration)
             effect.preview_at(min(age, duration), view)
-        if capture and not did_capture and elapsed >= 5 and elapsed % 2.2 < .6:
-            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "preview.png"))
+        if capture and not did_capture and elapsed >= 5 and 0.48 < elapsed % (ice.active_seconds + GAP_SECONDS) < .70:
+            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "ice-lance.png"))
             did_capture = True
 
     handle = u.register_slate_post_tick_callback(animate)
