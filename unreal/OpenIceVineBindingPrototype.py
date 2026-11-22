@@ -22,12 +22,15 @@ BIND = .42
 HOLD = 1.4
 RELEASE = .35
 LOOP = GROWTH + BIND + HOLD + RELEASE + .7
+VINE_RADIUS = 4.2
+ARMOR_CLEARANCE = 1.5
+# Approximate body radii in centimeters, before adding ice thickness and clearance.
 ZONES = (
-    ("Linkes Bein", "foot_l", "calf_l", 16, 28),
-    ("Rechtes Bein", "foot_r", "calf_r", 16, 28),
-    ("Linker Arm", "hand_l", "lowerarm_l", 14, 22),
-    ("Rechter Arm", "hand_r", "lowerarm_r", 14, 22),
-    ("Torso", "pelvis", "spine_04", 25, 35),
+    ("Linkes Bein", "foot_l", "calf_l", 7.8, 24),
+    ("Rechtes Bein", "foot_r", "calf_r", 7.8, 24),
+    ("Linker Arm", "hand_l", "lowerarm_l", 6.2, 19),
+    ("Rechter Arm", "hand_r", "lowerarm_r", 6.2, 19),
+    ("Torso", "pelvis", "spine_04", 19.3, 35),
 )
 
 
@@ -52,16 +55,17 @@ def zone_frame(body, zone):
 
 def sample_path(body, zone, anchor, entry_hint):
     base, axis = zone_frame(body, zone)
-    _, _, _, radius, height = zone
+    _, _, _, body_radius, height = zone
+    radius = body_radius + ARMOR_CLEARANCE + VINE_RADIUS
     projected = entry_hint - axis * dot(entry_hint, axis)
     outward = unit(projected if projected.length() > .1 else cross(axis, u.Vector(0, 0, 1)))
     around = cross(axis, outward)
     entry = base + outward * radius
     # Join the vertical stem to the helix tangentially to keep it outside the limb.
-    stem = anchor + u.Vector(3, 2, 48)
-    start_control = stem + u.Vector(0, 0, 22)
-    end_control = entry + outward * 8 - around * 18 - axis * 5
-    points = [anchor, anchor + u.Vector(1, .6, 19), stem]
+    stem = anchor + u.Vector(0, 0, 48) - entry_hint * 8
+    start_control = stem + u.Vector(0, 0, 17) - entry_hint * 6
+    end_control = entry + outward * 7 - around * 15 - axis * 4
+    points = [anchor, anchor + u.Vector(0, 0, 19) - entry_hint * 2, stem]
     for i in range(1, 9):
         t = i / 8
         s = 1 - t
@@ -116,15 +120,27 @@ def choose_zone(body, target):
     return min(candidates, key=lambda candidate: candidate[0]) if candidates else None
 
 
-def draw_vine(mesh, points):
+def draw_vine(mesh, points, base, axis, entry_hint):
     vertices, colors, faces = [], [], []
     # The diameter stays constant along the visible stem and coil while the tip tapers.
     widths = []
     distance_from_tip = 0.0
     for a, b in reversed(list(zip(points, points[1:]))):
         distance_from_tip += (b - a).length()
-        widths.append(min(5.4, 2.2 + distance_from_tip * .32))
+        widths.append(min(VINE_RADIUS, 1.6 + distance_from_tip * .32))
     tube(vertices, colors, faces, [p.to_tuple() for p in points], list(reversed(widths)))
+    # The thorns grow out of the ice as the next section becomes visible.
+    # On the coil they point away from the body, even when the limb rotates.
+    for i, size in ((1, 11), (4, 10), (7, 8), (12, 7), (17, 5), (23, 4)):
+        if i + 2 >= len(points):
+            continue
+        point = points[i]
+        tangent = unit(points[i + 1] - points[i - 1])
+        radial = point - base
+        direction = unit(radial - axis * dot(radial, axis)) if i > 10 else entry_hint
+        bend = point + direction * (size * .55) + tangent * 2
+        tip = point + direction * size + tangent * 5
+        tube(vertices, colors, faces, [p.to_tuple() for p in (point, bend, tip)], [2.8, 1.5])
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.set_editor_property("vertices", [u.Vector(*p) for p in vertices])
     buffers.set_editor_property("triangles", [u.IntVector(a, c, b) for a, b, c in faces])
@@ -182,15 +198,19 @@ def open_prototype():
     component.set_material(0, ice)
     component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
     mesh = component.get_dynamic_mesh()
-    tag = spawn(u.TextRenderActor, "Automatische Zonenwahl", u.Vector(0, 0, 208), transient=True)
+    tag = spawn(u.TextRenderActor, "Automatische Zonenwahl", u.Vector(0, 0, 196), transient=True)
     tag.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
-    tag.text_render.set_world_size(22)
+    tag.text_render.set_world_size(17)
     camera = u.Vector(345, 415, 167)
+    fill = spawn(u.DirectionalLight, "Fülllicht für Wickelkontakt", transient=True)
+    fill.set_actor_rotation(u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 0, 68)), False)
+    fill.light_component.set_editor_property("intensity", 2.2)
+    fill.light_component.set_editor_property("cast_shadows", False)
     tag.set_actor_rotation(u.MathLibrary.find_look_at_rotation(tag.get_actor_location(), camera), False)
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 0, 98)))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(47, viewport)
+    levels.set_level_viewport_fov(41, viewport)
     for command in ("r.MotionBlurQuality 0", "r.EyeAdaptationQuality 0", "ShowFlag.Grid 0"):
         u.SystemLibrary.execute_console_command(world, command)
     actors.clear_actor_selection_set()
@@ -202,7 +222,9 @@ def open_prototype():
     previous = -1
     next_frame = 0.0
     report_cycle = -1
-    captures = [("wachsen", .34), ("wickeln", .80), ("halten", 1.5)] if "--capture" in sys.argv else []
+    captures = ({"Rechter Arm": "enger-arm", "Rechtes Bein": "enger-bein",
+                 "Linker Arm": "enger-arm-links", "Linkes Bein": "enger-bein-links"}
+                if "--capture" in sys.argv else {})
     freeze_until = 0.0
     checks = {}
 
@@ -217,9 +239,9 @@ def open_prototype():
         next_frame = elapsed + 1 / 30
         cycle = int(elapsed / LOOP)
         age = elapsed % LOOP
-        snapshot = captures[0] if captures and elapsed > 3 and captures[0][1] <= age < captures[0][1] + .12 else None
+        snapshot = captures.get(selected[1][0]) if selected and 1.2 <= age < 1.32 else None
         if snapshot:
-            age = snapshot[1]
+            age = 1.2
         seconds = clip.get_play_length()
         # Sample different start poses and let each pose keep moving during the coil.
         pose = ((cycle % 3) * seconds / 3 + min(age, 2.4) * .09) % seconds
@@ -245,7 +267,8 @@ def open_prototype():
         is_visible = len(visible) > 1
         vine.set_is_temporarily_hidden_in_editor(not is_visible)
         if is_visible:
-            draw_vine(mesh, visible)
+            base, axis = zone_frame(body, zone)
+            draw_vine(mesh, visible, base, axis, direction)
             row = checks[cycle % 3]
             row["visibleMaxCm"] = max(row["visibleMaxCm"], round(path_length(visible), 1))
         if release >= 1 and selected and report_cycle != cycle:
@@ -253,8 +276,8 @@ def open_prototype():
             (report / "selection.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2), encoding="utf-8")
         if snapshot and is_visible:
             freeze_until = elapsed + .20
-            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{snapshot[0]}.png"))
-            captures.pop(0)
+            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{snapshot}.png"))
+            del captures[zone[0]]
 
     handle = u.register_slate_post_tick_callback(tick)
     u.log(f"Ice Vine binding prototype ready: {LEVEL}")
