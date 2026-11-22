@@ -1,5 +1,22 @@
 # Nahkampf Autoattacks
 
+## Räumlicher Kontakt für die Kristallaxt – 22. November 2026
+
+Der Butcher-Autoattack prüft beim bestehenden Dreierschwung eine orientierte
+Box um den Axtkopf auf dem Dedicated. Die Maße stammen von der oberen
+Schneide und der Dicke des Axtkopfs. Jede Seite erhält 1 cm Zugabe. Die
+Waffenbahn stammt aus demselben Clip und Kampfdock wie die Darstellung.
+Nur das ausgewählte Ziel kann einen Treffer erhalten. Pro Schwung wird der
+erste gültige Kontakt einmal an die bestehende Schadensauflösung übergeben.
+Die bisherige Trefferrate, Block- und Kritberechnung gilt danach weiter.
+
+Die Annäherung des Butchers endet bei 110 cm Distanz zur Zieloberfläche.
+Die drei Trefferfenster sind an den tatsächlichen Schneidenbahnen des
+Clips ausgerichtet. Andere Nahkampf-Autoattacks verwenden weiterhin ihre
+bestehende Kontaktprüfung. Ihre Abfolge und Waffenmaße werden pro Waffe
+abgestimmt. Pfeile bewegen weiterhin nur die Spitze als Trefferform
+entlang ihrer Flugbahn. Der Kugelradius beträgt 0,6 cm plus 1 cm Zugabe.
+
 Stand: 31. Oktober 2026. Ergänzung des vorhandenen Rechtsklick-Autoattack-Pfads
 um Butcher, Abenteurer, Schamane, Druide, Ritter, Gladiator und Schurke.
 Magie-Autoattacks und Jägerpfeile behalten ihre bisherigen Ausführungen.

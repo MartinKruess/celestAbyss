@@ -1,4 +1,6 @@
 #include "CelestMeleeAutoAttack.h"
+#include "CelestButcherAutoAttackContact.h"
+#include "CelestButcherPresentation.h"
 #include "CelestCharacter.h"
 #include "CelestCombatRange.h"
 #include "CelestCombatHit.h"
@@ -27,13 +29,16 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     auto *S = GetPlayerState<ACelestPlayerState>();
     if (!CanStartAutoAttack() || !CelestMeleeAuto::IsClass(S->Character.ClassKey))
         return false;
-    if (!ValidateSkillTarget(Target, CelestMeleeAuto::Range))
+    const bool bCrystalGreataxe = CelestButcher::IsClass(S->Character.ClassKey) &&
+        GetMesh()->GetSkeletalMeshAsset() && CelestButcherAutoAttack::LoadCombo();
+    const double StartRange = bCrystalGreataxe ? CelestButcherAutoAttack::ApproachRange : CelestMeleeAuto::Range;
+    if (!ValidateSkillTarget(Target, StartRange))
     {
         if (!bSilent)
             if (auto *PC = Cast<APlayerController>(GetController()))
                 if (auto *Viewer = Cast<ACelestPlayerController>(PC))
                     Viewer->ClientInventoryNotice(
-                        TEXT("Nahkampf: lebendes Ziel, freie Sicht und hoechstens zwei Meter Abstand erforderlich."));
+                        TEXT("Nahkampf: lebendes Ziel in Waffenreichweite und freie Sicht erforderlich."));
         return false;
     }
     if (CelestMeleeAuto::Damage(S->CombatStat(TEXT("physicalAttack")), false) <= 0)
@@ -53,8 +58,41 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     bWantsToRun = false;
     const float Delay = float(MeleeCycleSeconds * CelestMeleeAuto::FirstContactFraction);
     MulticastMeleeWindup(Target->GetActorLocation(), false, Delay, float(MeleeCycleSeconds), MeleeSwingIndex);
+    if (bCrystalGreataxe)
+    {
+        const auto& Swing = CelestButcherAutoAttack::Swing(MeleeSwingIndex);
+        const double Rate = Swing.Length() / MeleeCycleSeconds;
+        FTimerManagerTimerParameters Timer;
+        Timer.bLoop = true;
+        Timer.bMaxOncePerFrame = true;
+        Timer.FirstDelay = float((Swing.ContactStart - Swing.Start) / Rate);
+        const auto CheckContact = FTimerDelegate::CreateWeakLambda(this, [
+            this, Now, Rate, Swing, Index = MeleeSwingIndex, MeshOrigin = GetMesh()->GetComponentTransform(),
+            CheckedThrough = Swing.ContactStart]() mutable
+        {
+            auto* CurrentTarget = MeleeHitTarget.Get();
+            if (!CurrentTarget || CurrentTarget->bDead || CastingSkill || GetCharacterMovement()->IsFalling() ||
+                GetVelocity().SizeSquared2D() > 25)
+            {
+                CancelMeleeAutoAttack();
+                return;
+            }
+            const double Time = Swing.Start + (GetWorld()->GetTimeSeconds() - Now) * Rate;
+            if (Time < Swing.ContactStart)
+                return;
+            const double Through = FMath::Min(Time, Swing.ContactEnd);
+            if (CelestButcherAutoAttack::SweepBlade(*CurrentTarget, MeshOrigin, Index, CheckedThrough, Through))
+                ReleaseMeleeAutoAttack();
+            else if (Time >= Swing.ContactEnd)
+                CancelMeleeAutoAttack();
+            else
+                CheckedThrough = Through;
+        });
+        GetWorldTimerManager().SetTimer(MeleeHitTimer, CheckContact, 1.f / 120.f, Timer);
+    }
+    else
+        GetWorldTimerManager().SetTimer(MeleeHitTimer, this, &ACelestCharacter::ReleaseMeleeAutoAttack, Delay, false);
     MeleeSwingIndex = (MeleeSwingIndex + 1) % 3;
-    GetWorldTimerManager().SetTimer(MeleeHitTimer, this, &ACelestCharacter::ReleaseMeleeAutoAttack, Delay, false);
     return true;
 }
 void ACelestCharacter::ReleaseMeleeAutoAttack()
@@ -143,17 +181,18 @@ void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim, bool bOf
     if ((bAdventurer || bButcher) && !bOffHand && CycleSeconds > 0.f)
     {
         auto* Instance = GetMesh()->GetAnimInstance();
-        auto* Clip = LoadObject<UAnimSequence>(nullptr,
-            TEXT("/Game/Combat/Animations/Adventurer/Candidates/A_Standing_Melee_Combo_Attack_Ver_2.A_Standing_Melee_Combo_Attack_Ver_2"));
+        auto* Clip = CelestButcherAutoAttack::LoadCombo();
         if (Instance && Clip)
         {
-            const float SwingLength = Clip->GetPlayLength() / 3.f;
-            const float Rate = SwingLength / CycleSeconds;
+            const auto& AxeSwing = CelestButcherAutoAttack::Swing(SwingIndex);
+            const float DefaultSwingLength = Clip->GetPlayLength() / 3.f;
+            const float SwingStart = bButcher ? float(AxeSwing.Start) : SwingIndex * DefaultSwingLength;
+            const float Rate = (bButcher ? float(AxeSwing.Length()) : DefaultSwingLength) / CycleSeconds;
             if (SwingIndex == 0 || !AttackMontage || !Instance->Montage_IsPlaying(AttackMontage))
                 AttackMontage = PlayCombatMontage(Clip, .12f, .12f, Rate, 1, 0.f, true);
             if (AttackMontage)
             {
-                Instance->Montage_SetPosition(AttackMontage, SwingIndex * SwingLength);
+                Instance->Montage_SetPosition(AttackMontage, SwingStart);
                 Instance->Montage_SetPlayRate(AttackMontage, Rate);
                 return;
             }
@@ -167,8 +206,7 @@ void ACelestCharacter::MulticastMeleeContactCut_Implementation(FVector_NetQuanti
     if (GetNetMode() == NM_DedicatedServer)
         return;
 
-    // Dedicated hits are range based. Choose the closest point on the presented
-    // cutting edge in the pose visible to this client.
+    // Place the cosmetic cut on the cutting edge in the pose visible to this client.
     const FName WeaponNames[] = {
         bOffHand ? FName(TEXT("GladiatorAxeLeft")) : FName(TEXT("GladiatorAxeRight")),
         TEXT("ButcherCrystalGreataxe"), TEXT("KnightPrototypeSword"), TEXT("AdventurerGreatsword")

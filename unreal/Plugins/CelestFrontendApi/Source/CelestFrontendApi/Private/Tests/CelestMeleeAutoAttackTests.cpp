@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestMeleeAutoAttack.h"
+#include "CelestButcherAutoAttackContact.h"
 #include "CelestCharacter.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
@@ -8,6 +9,7 @@
 #include "CelestCombatRange.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 
@@ -88,6 +90,43 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
     auto* Obstacle=W->SpawnActor<AActor>();auto* Box=NewObject<UBoxComponent>(Obstacle);Obstacle->SetRootComponent(Box);
     Box->InitBoxExtent(FVector(10,100,100));Box->SetCollisionProfileName(TEXT("BlockAll"));Box->RegisterComponent();Obstacle->SetActorLocation(FVector(100,0,150));
     Advance(.5f);TestEqual(TEXT("Wall appearing between hands prevents second hit"),Target->Hits.Count,1);
+    C->StopAutoAttack();
+    Obstacle->Destroy();
+    const auto& Swing = CelestButcherAutoAttack::Swing(0);
+    Target->SetActorLocation(FVector(0, 100, 118));
+    TestTrue(TEXT("The authored axe path reaches a target in front of the mesh"),
+        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
+    Target->SetActorLocation(FVector(0, -100, 118));
+    TestFalse(TEXT("The same swing misses a target behind it"),
+        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
+    Target->SetActorLocation(FVector(0, 100, 350));
+    TestFalse(TEXT("The same swing misses a target above it"),
+        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
+
+    auto* Quinn = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
+    if (TestNotNull(TEXT("Axe test uses the project player mesh"), Quinn))
+    {
+        C->GetMesh()->SetSkeletalMeshAsset(Quinn);
+        C->GetMesh()->SetRelativeLocationAndRotation(FVector(0, 0, -89), FRotator(0, -90, 0));
+        Reset(TEXT("butcher"));
+        C->MeleeComboExpires = 0.;
+        Target->SetActorLocation(FVector(115, 0, 150));
+        Start();Advance(.20f);
+        TestEqual(TEXT("The old fixed contact timer cannot apply axe damage"),Target->Hits.Count,0);
+        Advance(.41f);
+        TestEqual(TEXT("The first blade window hits the selected target once"),Target->Hits.Count,1);
+        Advance(.05f);
+        TestEqual(TEXT("Additional overlap cannot repeat the damage"),Target->Hits.Count,1);
+
+        Reset(TEXT("butcher"));
+        C->MeleeComboExpires = 0.;
+        Target->SetActorLocation(FVector(115, 0, 150));
+        Start();
+        Target->SetActorLocation(FVector(-115, 0, 150));
+        Advance(.66f);
+        TestEqual(TEXT("Teleporting behind while in melee reach dodges the committed swing"),Target->Hits.Count,0);
+        TestEqual(TEXT("A miss clears the pending swing"),C->PendingMeleeHand,INDEX_NONE);
+    }
     C->StopAutoAttack();W->DestroyWorld(false);return true;
 }
 #endif

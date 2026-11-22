@@ -1,4 +1,6 @@
 #include "CelestPlayerController.h"
+#include "CelestButcherAutoAttackContact.h"
+#include "CelestButcherPresentation.h"
 #include "CelestResourceNode.h"
 #include "CelestInteraction.h"
 #include "CelestMerchantWidget.h"
@@ -580,7 +582,8 @@ void ACelestPlayerController::ToggleAutoAttack()
         if(ApproachTarget.IsValid()||PawnCharacter->bAutoAttackActive)
         {CancelAttackApproach();PawnCharacter->ServerCancelCombatAction();return;}
         auto* Target=ResolveTrainingTarget();const auto* S=GetPlayerState<ACelestPlayerState>();if(!Target||!S)return;
-        const double Range=CelestCombatRange::ForAutoAttack(S->Character.ClassKey);
+        const double Range=CelestButcher::IsClass(S->Character.ClassKey)
+            ? CelestButcherAutoAttack::ApproachRange : CelestCombatRange::ForAutoAttack(S->Character.ClassKey);
         if(PawnCharacter->IsWaitingForAdventurerWeaponDraw() ||
            !CelestCombatRange::VisibleWithin(GetPawn(),Target,Range))
             QueueAttackApproach(Target,Range,-1,-1,0,true);

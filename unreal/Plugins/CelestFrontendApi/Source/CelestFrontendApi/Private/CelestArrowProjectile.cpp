@@ -22,7 +22,9 @@ ACelestArrowProjectile::ACelestArrowProjectile()
     bReplicates=true;SetReplicateMovement(true);SetNetUpdateFrequency(60);
     PrimaryActorTick.bCanEverTick=true;InitialLifeSpan=3;
     Tip=CreateDefaultSubobject<USphereComponent>(TEXT("ArrowTip"));SetRootComponent(Tip);
-    Tip->InitSphereRadius(.6f);Tip->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    constexpr float TipRadius = .6f;
+    constexpr float ContactPadding = 1.f;
+    Tip->InitSphereRadius(TipRadius + ContactPadding);Tip->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
     CelestProjectileCollision::Configure(Tip);
     Mesh=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ArrowMesh"));Mesh->SetupAttachment(Tip);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Asset(TEXT("/Game/Combat/Projectiles/Arrow/Atlas/SM_Arrow_Atlas.SM_Arrow_Atlas"));
