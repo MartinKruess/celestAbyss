@@ -1,4 +1,10 @@
+## Ritteranimationen und Schildpaket – 22. November 2026
 
+Die Spiel- und Testprojekte laden die Ritteranimationen aus `/Game/Combat/Animations/Shield`. Rüstungsbrecher #19 lädt `A_SwordShield_Slash_Quinn`, Brecher des Geistes #55 lädt `A_SwordShield_Attack_Quinn`, und die Autoattack-Kombo lädt `A_OneHand_ClubCombo_Quinn`. `A_SwordShield_PowerUp_Quinn` bleibt dort als Kandidat ohne Skillbindung. Alle vier Dateien verwenden `/Game/Characters/Mannequins/Meshes/SK_Mannequin`. Unreal verifizierte Bildrate, Dauer, Tracknamen und die Posen von Root, Becken, Händen, Füßen und Fuß-IK an jedem Animationsframe.
+
+Das vollständige Paket einschließlich `Animations/Downloads`, der zwei ursprünglichen Ansturmentwürfe sowie der alten Retargeting-Assets und Vergleichsmap liegt außerhalb der Repositories unter `E:/CelestAbyss_UE/AssetArchive/Weapon_Shield_Animations`. Die Unterordner in `Content` entsprechen den ursprünglichen Assetpfaden. Das Archiv enthält eine SHA256-Liste. Für alte Sichtungs- und Retargeting-Skripte die benötigten Archivdateien in ein separates Unreal-Projekt mit den ursprünglichen `/Game`-Pfaden und dem Quinn-Projektskelett kopieren.
+
+Der Plugin-Build, 47 native Kampfgruppen und 14 HTTP-Tests bestanden. Nach dem Auslagern bestanden alle elf gezielten Gruppen des Nahkampf-Testlaufs erneut, einschließlich Schildskills und Nahkampf-Autoattack. Der normale Dedicated-Beitritt bestätigte Tanki auf Stufe 1 mit geladenen Werten und zwölf Katalogeinträgen.
 
 ## Weiche Jäger-Drehung beim Zielwechsel – 1. November 2026
 

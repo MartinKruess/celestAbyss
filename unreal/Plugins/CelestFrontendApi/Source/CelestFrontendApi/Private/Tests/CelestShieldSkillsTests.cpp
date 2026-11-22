@@ -161,7 +161,7 @@ bool FCelestShieldSkillsTest::RunTest(const FString&)
     }
     for(const TCHAR* Name:{TEXT("A_SwordShield_Slash_Quinn"),TEXT("A_SwordShield_Attack_Quinn")})
     {
-        const FString Asset=FString::Printf(TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/%s.%s"),Name,Name);
+        const FString Asset=FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"),Name,Name);
         auto* Clip=LoadObject<UAnimSequence>(nullptr,*Asset);
         if(TestNotNull(TEXT("Breaker source clip installed"),Clip)&&Mesh)TestEqual(TEXT("Breaker uses player skeleton"),Clip->GetSkeleton(),Mesh->GetSkeleton());
     }

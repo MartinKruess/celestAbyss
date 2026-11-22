@@ -25,6 +25,9 @@ foreach($name in Get-SlimePetAssetNames){
 foreach($name in Get-SummonProfileAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Creatures/Summoning/'+$name));relative=('Content/Creatures/Summoning/'+$name)}
 }
+foreach($name in Get-KnightShieldAssetNames){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/Combat/Animations/Shield/'+$name));relative=('Content/Combat/Animations/Shield/'+$name)}
+}
 foreach($name in Get-SlimePortraitAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/UI/Icons/Inventory/'+$name));relative=('Content/UI/Icons/Inventory/'+$name)}
 }

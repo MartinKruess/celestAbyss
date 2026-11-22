@@ -375,13 +375,10 @@ void ACelestCharacter::MulticastShieldSkill_Implementation(FVector Aim, uint8 Ph
     const TCHAR *Name = Phase == 0   ? TEXT("A_ShieldStrike_Quinn")
                         : Phase == 1 ? TEXT("A_ShieldStorm_Start_Quinn")
                         : Phase == 2 ? TEXT("A_ShieldStorm_Run_Quinn")
+                        : Phase == 5 ? TEXT("A_SwordShield_Slash_Quinn")
+                        : Phase == 6 ? TEXT("A_SwordShield_Attack_Quinn")
                                      : TEXT("A_ShieldStorm_Finish_Quinn");
-    FString Path = FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"), Name, Name);
-    if (Phase == 5 || Phase == 6)
-    {
-        const TCHAR *Breaker = Phase == 5 ? TEXT("A_SwordShield_Slash_Quinn") : TEXT("A_SwordShield_Attack_Quinn");
-        Path = FString::Printf(TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/%s.%s"), Breaker, Breaker);
-    }
+    const FString Path = FString::Printf(TEXT("/Game/Combat/Animations/Shield/%s.%s"), Name, Name);
     if (auto *Clip = LoadObject<UAnimSequence>(nullptr, *Path))
         AttackMontage = PlayCombatMontage(
             Clip, .04f, .06f, FMath::Clamp(PlayRate, .01f, 10.f), Phase == 2 ? 100 : 1);

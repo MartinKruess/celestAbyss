@@ -129,7 +129,7 @@ void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim, bool bOf
             if (AttackMontage && Instance->Montage_IsPlaying(AttackMontage))
                 return;
             const TCHAR* ClipPath =
-                TEXT("/Game/Weapon_Shield_Animations/Animations/Downloads/A_OneHand_ClubCombo_Quinn.A_OneHand_ClubCombo_Quinn");
+                TEXT("/Game/Combat/Animations/Shield/A_OneHand_ClubCombo_Quinn.A_OneHand_ClubCombo_Quinn");
             if (auto* Clip = LoadObject<UAnimSequence>(nullptr, ClipPath))
             {
                 const float Rate = Clip->GetPlayLength() / FMath::Max(.03f, 3.f * CycleSeconds - .02f);
