@@ -73,8 +73,11 @@ float viewRim = saturate((Edge - .04) / .96);
 float thickness = lerp(.7, saturate(MeshUV.x), MeshThicknessWeight);
 float core = smoothstep(.26, .96, thickness) * (1 - viewRim);
 float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .43, thickness));
+// Thin, broken highlights on the crystal ridges. The broad blue faces stay readable.
+float glint = (1 - smoothstep(.045, .16, thickness)) * MeshThicknessWeight;
+glint *= lerp(.48, 1, mineral) * CrystalScatter;
 float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58
-                       + CrystalScatter * (.36 * mineral + .18 * granules));
+                       + CrystalScatter * (.36 * mineral + .18 * granules) + glint * .25);
 float desaturatedIce = CrystalScatter * mineral * .24;
 float3 color = lerp(IceTint, CoreTint, core * (1 - desaturatedIce)) * lerp(.89, 1.05, haze);
 return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRoughness, frost));
@@ -330,10 +333,13 @@ class IceLancePreview:
             puff.static_mesh_component.set_cast_shadow(False)
             puff.static_mesh_component.set_material(0, fog)
             mid = puff.static_mesh_component.create_dynamic_material_instance(0)
-            mid.set_vector_parameter_value("Tint", u.LinearColor(.22, .61, .92, 1))
+            rising = index % 3 == 0
+            tint = u.LinearColor(.34, .64, .85, 1) if rising else u.LinearColor(.22, .61, .92, 1)
+            mid.set_vector_parameter_value("Tint", tint)
             direction = u.Vector(rng.uniform(-1, 1), rng.uniform(-1, 1), 0).normal()
-            lift = rng.uniform(95, 175) if index % 3 == 0 else rng.uniform(18, 48)
-            self.mist.append((puff, mid, direction, rng.uniform(.57, 1.13), index % 3 * .035, lift))
+            lift = rng.uniform(175, 260) if rising else rng.uniform(18, 48)
+            delay = .05 if rising else index % 3 * .027
+            self.mist.append((puff, mid, direction, rng.uniform(.57, 1.13), delay, lift, rising))
 
     def update(self, age, camera):
         fraction = min(1, age / GROW_SECONDS)
@@ -374,15 +380,19 @@ class IceLancePreview:
                 scale = size * max(.03, 1 - (t / BREAK_SECONDS) ** 3)
                 fragment.set_actor_scale3d(u.Vector(scale, scale, scale * 1.8))
         second = age >= self.break_at
-        for puff, mid, direction, scale, delay, lift in self.mist:
+        for puff, mid, direction, scale, delay, lift, rising in self.mist:
             t = age - (self.break_at if second else .045) - delay
             visible = 0 <= t < BREAK_SECONDS
             puff.set_is_temporarily_hidden_in_editor(not visible)
             if visible:
                 position = self.base + (self.axis * 75 if second else u.Vector(7, 0, 16))
-                position += direction * (18 + 190 * t) + u.Vector(0, 0, lift * t)
+                drift = (self.axis * 42 if rising else u.Vector())
+                position += direction * (18 + 190 * t) + u.Vector(drift.x, drift.y, lift) * t
                 puff.set_actor_location(position, False, False)
                 puff.set_actor_rotation(u.MathLibrary.make_rot_from_z(camera - position), False)
-                puff.set_actor_scale3d(u.Vector(scale * (.98 + 2.5 * t), scale * (.30 + .9 * t), 1))
-                fade = .60 * min(1, t / .06) * (1 - t / BREAK_SECONDS) ** 2
+                width = .76 + 2.1 * t if rising else .98 + 2.5 * t
+                height = .61 + 1.08 * t if rising else .30 + .9 * t
+                puff.set_actor_scale3d(u.Vector(scale * width, scale * height, 1))
+                strength = .38 if rising else .57
+                fade = strength * min(1, t / .07) * (1 - t / BREAK_SECONDS) ** 2
                 mid.set_scalar_parameter_value("Fade", fade)
