@@ -1,7 +1,10 @@
 # SwordAnimations – Auswahl
 
-Kopien unter /Game/Combat/Animations/Candidates/SwordAnimations.
-Die Zuordnungen beschreiben die geplante Verwendung.
+Das Quellpaket liegt unter `E:/CelestAbyss_UE/AssetArchive/SwordAnimations`.
+Dort sind auch die 15 Rohkandidaten und die beiden Retargeting-Sätze an ihren
+ursprünglichen Content-Pfaden gesichert. Inspect, Hit und Idle aus diesem Pack
+haben keine Laufzeitzuordnung. Die folgende Liste dokumentiert die frühere
+Auswahl.
 
 - Attack: AS_Attack11 für Schattendolch (Skill #90). AS_Attack15 für Dolch, AS_Attack16 für mehrere Zweihandwaffen. AS_Attack23 und AS_Attack21 bleiben Einhand-Kandidaten. AS_Attack9 hat einen stärkeren Rückzug und wurde für den Durchstoß verworfen.
 - Inspect: AS_Inspect1 und AS_Inspect2 für Objekte, AS_Inspect9 als Kandidat für Waffen.
@@ -9,7 +12,13 @@ Die Zuordnungen beschreiben die geplante Verwendung.
 - Idle: AS_Idle5 und AS_Idle6, Klassen noch offen.
 
 
-Retargets auf das Spielerskelett unter /Game/Combat/Animations/WeaponDraw: A_Draw_Knight (3), A_Draw_DualDaggers (12), A_Draw_Adventurer (16), A_Draw_BowCrossbow (18), A_Draw_OneHandAxeMace (20). Gameplay-Anbindung offen.
+Die Ziehclips für Ritter, Schurke, Abenteurer und Fernkampf liegen unter
+`/Game/Combat/Animations/WeaponDraw` auf dem Spielskelett. Für das Wegstecken
+spielt die Laufzeit diese Clips rückwärts. Der Zerstörer teilt sich die Bewegung
+mit dem Abenteurer. `A_Draw_OneHandAxeMace` ist eine vorbereitete Kopie.
+`AS_Attack16` ist die Vorlage für den Kreuzhieb von Brecher des Lichts (#20).
+Im Spiel ist `A_RogueSkill_020_Game` unter `/Game/Combat/Animations/Rogue/Skills`
+gebunden.
 
 ## Schurke – fest ausgewählte Angriffsclips
 
