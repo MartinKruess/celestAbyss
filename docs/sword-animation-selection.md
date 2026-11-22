@@ -24,8 +24,19 @@ AS_Attack15 bleibt ein Dolchkandidat ohne feste Skillzuordnung. Kunai Todesstoß
 
 ## DualDagger_AnimSet – weitere Auswahl
 
-Quelle: UE5/Combat_Anims/In-Place im Testprojekt animation_project.
-- Anim_1: Wirbelnde Klinge (#126); als A_DualWield_Spin_Quinn retargetet und im Spielprojekt zugeordnet.
+Die drei im Spiel verwendeten In-Place-Angriffe liegen auf dem Projektskelett.
+`Anim_1` ist Wirbelnde Klinge (#126) über `A_DualWield_Spin_Quinn`.
+`Anim_20` ist Klingentornado (#65) über `A_RogueSkill_065_Game`.
+Der Ausschnitt aus `Anim_25` ist Kunai Todesstoß (#70) über
+`A_RogueSkill_070_Game`. Die vollständige Quinn-Kopie und der Ausschnitt
+bleiben unter `/Game/Combat/Animations/Candidates/DualDaggers` verfügbar.
+Eine Dolch-Auto-Attack-Zuordnung ist offen.
+
+Das Quellpaket und seine drei Retargeting-Werkzeuge liegen außerhalb des Repos
+in `E:/CelestAbyss_UE/AssetArchive/DualDagger_AnimSet`. Zum erneuten
+Retargeting sind die dort gesicherten Content-Pfade und das Projektskelett nötig.
+
+Frühere Auswahl aus UE5/Combat_Anims/In-Place im Testprojekt animation_project:
 - Anim_10: alternative Rundumbewegung, Verwendung offen.
 - Anim_17: für eine mögliche Self-Buff-Aktivierung behalten; konkreter Buff offen.
 - Einzelangriff: Suche läuft. Ein einzelner Abschnitt aus einer Kombination kommt infrage, sobald der passende Clip feststeht.

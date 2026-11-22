@@ -47,10 +47,11 @@ entscheidet ausschließlich über tatsächliche Grenzübertritte.
 ## Schurke
 
 Die vom Nutzer ausgewählte Laufbewegung `Anim_running_forward1` aus
-`DualDagger_AnimSet/Animations/UE5/NonCombat_Anims/Running` wird separat auf das
-Spiel-Skelett gebacken: `/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun`.
-Ihre Oberkörperbewegung ersetzt draußen die unbewaffneten Laufarme; die bestehenden
-Laufbeine bleiben erhalten. Der Originalclip bleibt unangetastet.
+`DualDagger_AnimSet/Animations/UE5/NonCombat_Anims/Running` liegt bereits auf dem
+Spielskelett unter `/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun`.
+Die Laufzeit lädt diese Kopie. Ihre Oberkörperbewegung ersetzt draußen die
+unbewaffneten Laufarme. Die bestehenden Laufbeine bleiben erhalten.
+Der Originalclip liegt im Archiv `AssetArchive/DualDagger_AnimSet`.
 
 Die verstauten Dolche sitzen am Becken hinten seitlich. Ihre Docks werden aus dem
 Griffmoment der vorhandenen Ziehbewegung bei 126/96 Sekunden abgeleitet; Handdocks
