@@ -1,4 +1,4 @@
-"""Open the reusable test map and loop an ice vine around an animated target."""
+"""Preview three coordinated ice vines interrupting an existing attack in Unreal."""
 
 import json
 from math import cos, pi, sin
@@ -15,13 +15,22 @@ from IceVinesPreview import ICE_DIR, MATERIAL_NAME, tube
 
 LEVEL = "/Game/Combat/Previews/L_IceVineBindingPrototype"
 BODY = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
-MOTION = "/Game/Combat/Animations/Rogue/Locomotion/A_Rogue_FieldRun"
+MOTION = "/Game/Combat/Animations/Shield/A_Knight_019_Ruestungsbrecher_Quinn"
 LIMIT = 300.0
+VINE_COUNT = 3
+ATTACK_START = .20
+CAST_START = .44
+CAST_TIME = .50
+SPAWN = CAST_START + CAST_TIME
 GROWTH = .5
 BIND = .42
-HOLD = 1.4
+INTERRUPT = SPAWN + GROWTH + BIND
+HOLD = 3.0
 RELEASE = .35
-LOOP = GROWTH + BIND + HOLD + RELEASE + .7
+LOOP = INTERRUPT + HOLD + RELEASE + .7
+# The first authored contact of Rüstungsbrecher is at source frame 42 / 60 fps.
+ATTACK_CONTACT = 42 / 60
+STOP_POSE = 34 / 60
 VINE_RADIUS = 4.2
 ARMOR_CLEARANCE = 1.5
 # Approximate body radii in centimeters, before adding ice thickness and clearance.
@@ -98,7 +107,7 @@ def visible_path(points, wanted):
     return shown
 
 
-def choose_zone(body, target):
+def plan_vines(body, target):
     candidates = []
     hips = body.get_socket_location("thigh_r") - body.get_socket_location("thigh_l")
     right = unit(u.Vector(hips.x, hips.y, 0))
@@ -113,11 +122,27 @@ def choose_zone(body, target):
         else:
             outward = target.get_actor_forward_vector()
         # The preview map has a single flat floor at z=0.
-        anchor = u.Vector(base.x, base.y, 0) + outward * 52
-        length = path_length(sample_path(body, zone, anchor, outward))
-        if length <= LIMIT:
-            candidates.append((length, zone, anchor, outward))
-    return min(candidates, key=lambda candidate: candidate[0]) if candidates else None
+        ground = u.Vector(base.x, base.y, 0) + outward * 52
+        tangent = cross(u.Vector(0, 0, 1), outward)
+        for shift in (0, -30, 30, -60, 60):
+            anchor = ground + tangent * shift
+            length = path_length(sample_path(body, zone, anchor, outward))
+            if length <= LIMIT:
+                candidates.append((length + abs(shift) * .22, zone, anchor, outward, length))
+    chosen = []
+    for candidate in sorted(candidates, key=lambda entry: entry[0]):
+        _, zone, anchor, direction, length = candidate
+        if any(other == zone or (position - anchor).length() < 33 for other, position, _, _ in chosen):
+            continue
+        chosen.append((zone, anchor, direction, length))
+        if len(chosen) == VINE_COUNT:
+            break
+    return chosen
+
+
+def attack_pose(age):
+    progress = (age - ATTACK_START) / (INTERRUPT - ATTACK_START)
+    return STOP_POSE * max(0.0, min(1.0, progress))
 
 
 def draw_vine(mesh, points, base, axis, entry_hint):
@@ -193,15 +218,33 @@ def open_prototype():
     assert clip.get_skeleton() == figure.get_editor_property("skeleton")
     assert all(body.does_socket_exist(bone) for zone in ZONES for bone in zone[1:3])
     body.set_update_animation_in_editor(True)
-    vine = spawn(u.DynamicMeshActor, "Eisranke – dynamische Wicklung", transient=True)
-    component = vine.get_component_by_class(u.DynamicMeshComponent)
-    component.set_material(0, ice)
-    component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-    mesh = component.get_dynamic_mesh()
-    tag = spawn(u.TextRenderActor, "Automatische Zonenwahl", u.Vector(0, 0, 196), transient=True)
+    assert 0 < STOP_POSE < ATTACK_CONTACT < clip.get_play_length()
+    vines = []
+    for index in range(VINE_COUNT):
+        vine = spawn(u.DynamicMeshActor, f"Eisranke {index + 1}", transient=True)
+        component = vine.get_component_by_class(u.DynamicMeshComponent)
+        component.set_material(0, ice)
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        vine.set_is_temporarily_hidden_in_editor(True)
+        vines.append((vine, component.get_dynamic_mesh()))
+
+    # The authored Knight fight docks from CelestKnightPose, used only for this preview.
+    for name, bone, point, rotation in (
+            ("Sword", "hand_r", (-8, 1.9938, -.0954), (-.16950, -.25469, .66190, .68432)),
+            ("Shield", "lowerarm_l", (26.3013, -.7230, 1.5031), (-.70863, .10499, .22753, .65958))):
+        part = spawn(u.StaticMeshActor, f"Ritter – {name}", transient=True)
+        part.static_mesh_component.set_mobility(u.ComponentMobility.MOVABLE)
+        part.static_mesh_component.set_static_mesh(u.load_asset(f"/Game/Combat/Weapons/Knight/Prototype/SM_Knight{name}"))
+        part.static_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        snap = u.AttachmentRule.SNAP_TO_TARGET
+        assert part.attach_to_component(body, bone, snap, snap, u.AttachmentRule.KEEP_WORLD, False)
+        part.set_actor_relative_location(u.Vector(*point), False, False)
+        part.set_actor_relative_rotation(u.Quat(*rotation).rotator(), False, False)
+
+    tag = spawn(u.TextRenderActor, "Angriff und Fesselphase", u.Vector(0, 0, 206), transient=True)
     tag.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
     tag.text_render.set_world_size(17)
-    camera = u.Vector(345, 415, 167)
+    camera = u.Vector(385, 480, 189)
     fill = spawn(u.DirectionalLight, "Fülllicht für Wickelkontakt", transient=True)
     fill.set_actor_rotation(u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 0, 68)), False)
     fill.light_component.set_editor_property("intensity", 2.2)
@@ -222,14 +265,13 @@ def open_prototype():
     previous = -1
     next_frame = 0.0
     report_cycle = -1
-    captures = ({"Rechter Arm": "enger-arm", "Rechtes Bein": "enger-bein",
-                 "Linker Arm": "enger-arm-links", "Linkes Bein": "enger-bein-links"}
-                if "--capture" in sys.argv else {})
+    captures = [("angriff", CAST_START + .20), ("wickeln-drei", INTERRUPT - .12),
+                ("drei-gefesselt", INTERRUPT + .42), ("geloest", LOOP - .25)] if "--capture" in sys.argv else []
     freeze_until = 0.0
-    checks = {}
+    checks = None
 
     def tick(_delta):
-        nonlocal selected, previous, next_frame, freeze_until, report_cycle
+        nonlocal selected, checks, previous, next_frame, freeze_until, report_cycle
         if editor.get_editor_world() != world:
             u.unregister_slate_post_tick_callback(handle)
             return
@@ -239,45 +281,83 @@ def open_prototype():
         next_frame = elapsed + 1 / 30
         cycle = int(elapsed / LOOP)
         age = elapsed % LOOP
-        snapshot = captures.get(selected[1][0]) if selected and 1.2 <= age < 1.32 else None
+        snapshot = captures[0] if captures and captures[0][1] <= age < captures[0][1] + .15 else None
         if snapshot:
-            age = 1.2
-        seconds = clip.get_play_length()
-        # Sample different start poses and let each pose keep moving during the coil.
-        pose = ((cycle % 3) * seconds / 3 + min(age, 2.4) * .09) % seconds
-        u.CelestBreathingEditorLibrary.preview_animation_pose(body, clip, pose)
+            age = snapshot[1]
         if cycle != previous:
             previous = cycle
-            selected = choose_zone(body, target)
-            tag.text_render.set_text(f"Eisranke · {selected[1][0]}" if selected else "Keine erreichbare Zone")
-            if selected:
-                checks[cycle % 3] = {"zone": selected[1][0], "plannedCm": round(selected[0], 1), "visibleMaxCm": 0}
-                u.log(f"Ice Vine automatic selection: {selected[1][0]}, {selected[0]:.1f} cm")
+            selected = None
+            checks = None
+        if age >= SPAWN and selected is None:
+            u.CelestBreathingEditorLibrary.preview_animation_pose(body, clip, attack_pose(SPAWN))
+            selected = plan_vines(body, target)
+            checks = {
+                "holdSeconds": HOLD,
+                "sourceAttackContactSeconds": ATTACK_CONTACT,
+                "interruptedAtSourceSeconds": STOP_POSE,
+                "sustainSamples": 0,
+                "sustainPoseMinSeconds": None,
+                "sustainPoseMaxSeconds": None,
+                "vines": [{"zone": zone[0], "ground": list(anchor.to_tuple()), "plannedCm": round(length, 1),
+                           "peakVisibleCm": 0, "heldFullCurve": True}
+                          for zone, anchor, _, length in selected],
+            }
+            u.log("Ice Vine attack test plan: " + ", ".join(zone[0] for zone, *_ in selected))
 
-        release = max(0.0, min(1.0, (age - GROWTH - BIND - HOLD) / RELEASE))
-        visible = []
-        if selected and release < 1:
-            _, zone, anchor, direction = selected
+        release = max(0.0, min(1.0, (age - INTERRUPT - HOLD) / RELEASE))
+        pose = attack_pose(age)
+        if release > 0:
+            # Recover toward guard instead of resuming the aborted strike.
+            pose *= 1 - release
+        u.CelestBreathingEditorLibrary.preview_animation_pose(body, clip, pose)
+
+        if age < CAST_START:
+            caption = "Rüstungsbrecher · Ausholen"
+        elif age < SPAWN:
+            caption = "Eisranken · Zauber wird gewirkt"
+        elif age < INTERRUPT:
+            caption = f"Eisranken · {len(selected)} Wicklungen"
+        elif age < INTERRUPT + HOLD:
+            caption = f"Angriff unterbrochen · {INTERRUPT + HOLD - age:.1f} s gefesselt".replace(".", ",")
+        else:
+            caption = "Fessel gelöst"
+        tag.text_render.set_text(caption)
+
+        for index, (vine, mesh) in enumerate(vines):
+            if not selected or index >= len(selected) or release >= 1:
+                vine.set_is_temporarily_hidden_in_editor(True)
+                continue
+            zone, anchor, direction, _ = selected[index]
             points = sample_path(body, zone, anchor, direction)
-            available = min(LIMIT, path_length(points))
-            growth = min(1.0, age / GROWTH)
-            wrap = min(1.0, max(0.0, (age - GROWTH) / BIND))
+            length = path_length(points)
+            available = min(LIMIT, length)
+            delay = index * .045
+            growth = max(0.0, min(1.0, (age - SPAWN - delay) / GROWTH))
+            wrap = min(1.0, max(0.0, (age - SPAWN - delay - GROWTH) / (BIND - delay)))
             wanted = (50 * growth + max(0, available - 50) * wrap) * (1 - release)
             visible = visible_path(points, min(available, wanted))
-        is_visible = len(visible) > 1
-        vine.set_is_temporarily_hidden_in_editor(not is_visible)
-        if is_visible:
-            base, axis = zone_frame(body, zone)
-            draw_vine(mesh, visible, base, axis, direction)
-            row = checks[cycle % 3]
-            row["visibleMaxCm"] = max(row["visibleMaxCm"], round(path_length(visible), 1))
-        if release >= 1 and selected and report_cycle != cycle:
+            vine.set_is_temporarily_hidden_in_editor(len(visible) < 2)
+            if len(visible) > 1:
+                base, axis = zone_frame(body, zone)
+                draw_vine(mesh, visible, base, axis, direction)
+                row = checks["vines"][index]
+                shown = path_length(visible)
+                row["peakVisibleCm"] = max(row["peakVisibleCm"], round(shown, 1))
+                if INTERRUPT <= age < INTERRUPT + HOLD:
+                    row["heldFullCurve"] &= shown + .05 >= length
+        if checks and INTERRUPT <= age < INTERRUPT + HOLD:
+            if checks["sustainSamples"] == 0:
+                checks["sustainPoseMinSeconds"] = checks["sustainPoseMaxSeconds"] = pose
+            checks["sustainSamples"] += 1
+            checks["sustainPoseMinSeconds"] = min(checks["sustainPoseMinSeconds"], pose)
+            checks["sustainPoseMaxSeconds"] = max(checks["sustainPoseMaxSeconds"], pose)
+        if release >= 1 and checks and report_cycle != cycle:
             report_cycle = cycle
-            (report / "selection.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2), encoding="utf-8")
-        if snapshot and is_visible:
+            (report / "attack-interrupt.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2), encoding="utf-8")
+        if snapshot:
             freeze_until = elapsed + .20
-            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{snapshot}.png"))
-            del captures[zone[0]]
+            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{snapshot[0]}.png"))
+            captures.pop(0)
 
     handle = u.register_slate_post_tick_callback(tick)
     u.log(f"Ice Vine binding prototype ready: {LEVEL}")
