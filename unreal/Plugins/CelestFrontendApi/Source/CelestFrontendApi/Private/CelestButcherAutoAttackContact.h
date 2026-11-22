@@ -5,9 +5,13 @@
 class AActor;
 class UAnimSequence;
 
-namespace CelestButcherAutoAttack
+namespace CelestMeleeWeaponContact
 {
-    constexpr double ApproachRange = 110.;
+    enum class EWeapon : uint8 { None, CrystalGreataxe, Greatsword, KnightSword };
+
+    EWeapon WeaponForClass(const FString& ClassKey);
+    double ApproachRange(EWeapon Weapon);
+    FTransform GreatswordDock();
 
     struct FSwing
     {
@@ -19,7 +23,7 @@ namespace CelestButcherAutoAttack
         double Length() const { return End - Start; }
     };
 
-    const FSwing& Swing(uint8 Index);
-    UAnimSequence* LoadCombo();
-    bool SweepBlade(AActor& Target, const FTransform& MeshOrigin, uint8 Index, double From, double To);
+    const FSwing& Swing(EWeapon Weapon, uint8 Index);
+    UAnimSequence* LoadCombo(EWeapon Weapon);
+    bool SweepBlade(EWeapon Weapon, AActor& Target, const FTransform& MeshOrigin, uint8 Index, double From, double To);
 }

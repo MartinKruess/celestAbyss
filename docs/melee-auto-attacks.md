@@ -1,21 +1,23 @@
 # Nahkampf Autoattacks
 
-## Räumlicher Kontakt für die Kristallaxt – 22. November 2026
+## Räumliche Trefferprüfung – 22. November 2026
 
-Der Butcher-Autoattack prüft beim bestehenden Dreierschwung eine orientierte
-Box um den Axtkopf auf dem Dedicated. Die Maße stammen von der oberen
-Schneide und der Dicke des Axtkopfs. Jede Seite erhält 1 cm Zugabe. Die
-Waffenbahn stammt aus demselben Clip und Kampfdock wie die Darstellung.
-Nur das ausgewählte Ziel kann einen Treffer erhalten. Pro Schwung wird der
-erste gültige Kontakt einmal an die bestehende Schadensauflösung übergeben.
-Die bisherige Trefferrate, Block- und Kritberechnung gilt danach weiter.
+Der Dedicated prüft Autoattacks mit Kristallaxt, Abenteurer-Zweihandschwert
+und Ritter-Einhandschwert entlang ihrer jeweiligen Waffenbahn. Um Axtkopf
+oder Schwertklinge liegt eine orientierte Box mit 1 cm Zugabe pro Seite.
+Schwertgriff, Parierstange und Ritterschild gehören beim normalen Hieb
+nicht zur Trefferfläche. Der Schildstoß bleibt eine eigene Fähigkeit.
 
-Die Annäherung des Butchers endet bei 110 cm Distanz zur Zieloberfläche.
-Die drei Trefferfenster sind an den tatsächlichen Schneidenbahnen des
-Clips ausgerichtet. Andere Nahkampf-Autoattacks verwenden weiterhin ihre
-bestehende Kontaktprüfung. Ihre Abfolge und Waffenmaße werden pro Waffe
-abgestimmt. Pfeile bewegen weiterhin nur die Spitze als Trefferform
-entlang ihrer Flugbahn. Der Kugelradius beträgt 0,6 cm plus 1 cm Zugabe.
+Nur das ausgewählte Ziel kann Schaden erhalten. Der erste gültige Kontakt
+pro Schwung durchläuft die bestehende Treffer-, Block- und Kritberechnung.
+Die Annäherung endet bei 110 cm (Kristallaxt), 100 cm (Zweihandschwert)
+oder 65 cm (Ritterschwert) Distanz zur Zieloberfläche. Die Trefferfenster
+sind auf die Schneidenbahnen der vorhandenen Clips abgestimmt.
+
+Einhandäxte, Dolche und beide Streitkolben verwenden die bisherige
+Kontaktprüfung. Bogen und Armbrust verwenden beide die Projektilprüfung
+entlang der Flugbahn. Der Kugelradius an der Spitze beträgt 0,6 cm plus
+1 cm Zugabe.
 
 Stand: 31. Oktober 2026. Ergänzung des vorhandenen Rechtsklick-Autoattack-Pfads
 um Butcher, Abenteurer, Schamane, Druide, Ritter, Gladiator und Schurke.

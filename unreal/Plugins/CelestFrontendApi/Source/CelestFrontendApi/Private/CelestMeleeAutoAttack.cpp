@@ -1,6 +1,5 @@
 #include "CelestMeleeAutoAttack.h"
 #include "CelestButcherAutoAttackContact.h"
-#include "CelestButcherPresentation.h"
 #include "CelestCharacter.h"
 #include "CelestCombatRange.h"
 #include "CelestCombatHit.h"
@@ -29,9 +28,11 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     auto *S = GetPlayerState<ACelestPlayerState>();
     if (!CanStartAutoAttack() || !CelestMeleeAuto::IsClass(S->Character.ClassKey))
         return false;
-    const bool bCrystalGreataxe = CelestButcher::IsClass(S->Character.ClassKey) &&
-        GetMesh()->GetSkeletalMeshAsset() && CelestButcherAutoAttack::LoadCombo();
-    const double StartRange = bCrystalGreataxe ? CelestButcherAutoAttack::ApproachRange : CelestMeleeAuto::Range;
+    const auto Weapon = CelestMeleeWeaponContact::WeaponForClass(S->Character.ClassKey);
+    const bool bSpatialContact = Weapon != CelestMeleeWeaponContact::EWeapon::None && GetMesh()->GetSkeletalMeshAsset();
+    if (bSpatialContact && !CelestMeleeWeaponContact::LoadCombo(Weapon))
+        return false;
+    const double StartRange = bSpatialContact ? CelestMeleeWeaponContact::ApproachRange(Weapon) : CelestMeleeAuto::Range;
     if (!ValidateSkillTarget(Target, StartRange))
     {
         if (!bSilent)
@@ -58,16 +59,16 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     bWantsToRun = false;
     const float Delay = float(MeleeCycleSeconds * CelestMeleeAuto::FirstContactFraction);
     MulticastMeleeWindup(Target->GetActorLocation(), false, Delay, float(MeleeCycleSeconds), MeleeSwingIndex);
-    if (bCrystalGreataxe)
+    if (bSpatialContact)
     {
-        const auto& Swing = CelestButcherAutoAttack::Swing(MeleeSwingIndex);
+        const auto& Swing = CelestMeleeWeaponContact::Swing(Weapon, MeleeSwingIndex);
         const double Rate = Swing.Length() / MeleeCycleSeconds;
         FTimerManagerTimerParameters Timer;
         Timer.bLoop = true;
         Timer.bMaxOncePerFrame = true;
         Timer.FirstDelay = float((Swing.ContactStart - Swing.Start) / Rate);
         const auto CheckContact = FTimerDelegate::CreateWeakLambda(this, [
-            this, Now, Rate, Swing, Index = MeleeSwingIndex, MeshOrigin = GetMesh()->GetComponentTransform(),
+            this, Now, Rate, Swing, Weapon, Index = MeleeSwingIndex, MeshOrigin = GetMesh()->GetComponentTransform(),
             CheckedThrough = Swing.ContactStart]() mutable
         {
             auto* CurrentTarget = MeleeHitTarget.Get();
@@ -81,7 +82,7 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
             if (Time < Swing.ContactStart)
                 return;
             const double Through = FMath::Min(Time, Swing.ContactEnd);
-            if (CelestButcherAutoAttack::SweepBlade(*CurrentTarget, MeshOrigin, Index, CheckedThrough, Through))
+            if (CelestMeleeWeaponContact::SweepBlade(Weapon, *CurrentTarget, MeshOrigin, Index, CheckedThrough, Through))
                 ReleaseMeleeAutoAttack();
             else if (Time >= Swing.ContactEnd)
                 CancelMeleeAutoAttack();
@@ -156,43 +157,22 @@ void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim, bool bOf
     if (GetNetMode() == NM_DedicatedServer || IsSkillMontagePlaying())
         return;
     const auto *State = GetPlayerState<ACelestPlayerState>();
-    const bool bAdventurer = State && State->Character.ClassKey.Equals(TEXT("adventurer"), ESearchCase::IgnoreCase);
-    const bool bKnight = State && State->Character.ClassKey.Equals(TEXT("knight"), ESearchCase::IgnoreCase);
-    const bool bButcher = State && State->Character.ClassKey.Equals(TEXT("butcher"), ESearchCase::IgnoreCase);
-    if (bKnight && !bOffHand)
-    {
-        if (auto *Instance = GetMesh()->GetAnimInstance())
-        {
-            // Keep the full three-strike source across three authoritative attack cycles.
-            if (AttackMontage && Instance->Montage_IsPlaying(AttackMontage))
-                return;
-            const TCHAR* ClipPath =
-                TEXT("/Game/Combat/Animations/Shield/A_OneHand_ClubCombo_Quinn.A_OneHand_ClubCombo_Quinn");
-            if (auto* Clip = LoadObject<UAnimSequence>(nullptr, ClipPath))
-            {
-                const float Rate = Clip->GetPlayLength() / FMath::Max(.03f, 3.f * CycleSeconds - .02f);
-                AttackMontage =
-                    PlayCombatMontage(Clip, .04f, .04f, Rate, 1, -1.f, true);
-                if (AttackMontage)
-                    return;
-            }
-        }
-    }
-    if ((bAdventurer || bButcher) && !bOffHand && CycleSeconds > 0.f)
+    const auto Weapon = State ? CelestMeleeWeaponContact::WeaponForClass(State->Character.ClassKey)
+                              : CelestMeleeWeaponContact::EWeapon::None;
+    if (Weapon != CelestMeleeWeaponContact::EWeapon::None && !bOffHand && CycleSeconds > 0.f)
     {
         auto* Instance = GetMesh()->GetAnimInstance();
-        auto* Clip = CelestButcherAutoAttack::LoadCombo();
+        auto* Clip = CelestMeleeWeaponContact::LoadCombo(Weapon);
         if (Instance && Clip)
         {
-            const auto& AxeSwing = CelestButcherAutoAttack::Swing(SwingIndex);
-            const float DefaultSwingLength = Clip->GetPlayLength() / 3.f;
-            const float SwingStart = bButcher ? float(AxeSwing.Start) : SwingIndex * DefaultSwingLength;
-            const float Rate = (bButcher ? float(AxeSwing.Length()) : DefaultSwingLength) / CycleSeconds;
+            const auto& Swing = CelestMeleeWeaponContact::Swing(Weapon, SwingIndex);
+            const float Rate = float(Swing.Length() / CycleSeconds);
+            const float Blend = Weapon == CelestMeleeWeaponContact::EWeapon::KnightSword ? .04f : .12f;
             if (SwingIndex == 0 || !AttackMontage || !Instance->Montage_IsPlaying(AttackMontage))
-                AttackMontage = PlayCombatMontage(Clip, .12f, .12f, Rate, 1, 0.f, true);
+                AttackMontage = PlayCombatMontage(Clip, Blend, Blend, Rate, 1, 0.f, true);
             if (AttackMontage)
             {
-                Instance->Montage_SetPosition(AttackMontage, SwingStart);
+                Instance->Montage_SetPosition(AttackMontage, float(Swing.Start));
                 Instance->Montage_SetPlayRate(AttackMontage, Rate);
                 return;
             }

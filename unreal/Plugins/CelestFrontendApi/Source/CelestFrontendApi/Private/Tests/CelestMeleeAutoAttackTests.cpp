@@ -92,40 +92,62 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
     Advance(.5f);TestEqual(TEXT("Wall appearing between hands prevents second hit"),Target->Hits.Count,1);
     C->StopAutoAttack();
     Obstacle->Destroy();
-    const auto& Swing = CelestButcherAutoAttack::Swing(0);
-    Target->SetActorLocation(FVector(0, 100, 118));
-    TestTrue(TEXT("The authored axe path reaches a target in front of the mesh"),
-        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
-    Target->SetActorLocation(FVector(0, -100, 118));
-    TestFalse(TEXT("The same swing misses a target behind it"),
-        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
-    Target->SetActorLocation(FVector(0, 100, 350));
-    TestFalse(TEXT("The same swing misses a target above it"),
-        CelestButcherAutoAttack::SweepBlade(*Target, FTransform::Identity, 0, Swing.ContactStart, Swing.ContactEnd));
+    using namespace CelestMeleeWeaponContact;
+    struct FWeaponTest
+    {
+        const TCHAR* Class;
+        double TargetDistance;
+    };
+    const FWeaponTest Weapons[] = {{TEXT("butcher"), 115.}, {TEXT("adventurer"), 115.}, {TEXT("knight"), 95.}};
+    for (const auto& Entry : Weapons)
+    {
+        const auto Weapon = WeaponForClass(Entry.Class);
+        for (uint8 Index = 0; Index < 3; ++Index)
+        {
+            const auto& SwingPath = Swing(Weapon, Index);
+            const auto Contact = [&]()
+            {
+                return SweepBlade(Weapon, *Target, FTransform::Identity, Index, SwingPath.ContactStart, SwingPath.ContactEnd);
+            };
+            const FString Label = FString::Printf(TEXT("%s strike %d"), Entry.Class, Index + 1);
+            Target->SetActorLocation(FVector(0, Entry.TargetDistance, 118));
+            TestTrue(Label + TEXT(" reaches the target in front of the mesh"), Contact());
+            Target->SetActorLocation(FVector(0, -Entry.TargetDistance, 118));
+            TestFalse(Label + TEXT(" misses the target behind it"), Contact());
+            Target->SetActorLocation(FVector(0, Entry.TargetDistance, 350));
+            TestFalse(Label + TEXT(" misses the target above it"), Contact());
+        }
+    }
 
     auto* Quinn = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple"));
     if (TestNotNull(TEXT("Axe test uses the project player mesh"), Quinn))
     {
         C->GetMesh()->SetSkeletalMeshAsset(Quinn);
         C->GetMesh()->SetRelativeLocationAndRotation(FVector(0, 0, -89), FRotator(0, -90, 0));
-        Reset(TEXT("butcher"));
-        C->MeleeComboExpires = 0.;
-        Target->SetActorLocation(FVector(115, 0, 150));
-        Start();Advance(.20f);
-        TestEqual(TEXT("The old fixed contact timer cannot apply axe damage"),Target->Hits.Count,0);
-        Advance(.41f);
-        TestEqual(TEXT("The first blade window hits the selected target once"),Target->Hits.Count,1);
-        Advance(.05f);
-        TestEqual(TEXT("Additional overlap cannot repeat the damage"),Target->Hits.Count,1);
+        for (const auto& Entry : Weapons)
+        {
+            const double Distance = Entry.TargetDistance;
+            const auto& Strike = Swing(WeaponForClass(Entry.Class), 0);
+            const float EndTime = float(Strike.ContactEnd / Strike.Length() * CelestMeleeAuto::Cycle(1.) + .02);
+            Reset(Entry.Class);
+            C->MeleeComboExpires = 0.;
+            Target->SetActorLocation(FVector(Distance, 0, 150));
+            Start();Advance(.20f);
+            TestEqual(TEXT("The old fixed timer cannot apply blade damage"),Target->Hits.Count,0);
+            Advance(EndTime - .20f);
+            TestEqual(TEXT("The first blade window hits the selected target once"),Target->Hits.Count,1);
+            Advance(.05f);
+            TestEqual(TEXT("Additional overlap cannot repeat the damage"),Target->Hits.Count,1);
 
-        Reset(TEXT("butcher"));
-        C->MeleeComboExpires = 0.;
-        Target->SetActorLocation(FVector(115, 0, 150));
-        Start();
-        Target->SetActorLocation(FVector(-115, 0, 150));
-        Advance(.66f);
-        TestEqual(TEXT("Teleporting behind while in melee reach dodges the committed swing"),Target->Hits.Count,0);
-        TestEqual(TEXT("A miss clears the pending swing"),C->PendingMeleeHand,INDEX_NONE);
+            Reset(Entry.Class);
+            C->MeleeComboExpires = 0.;
+            Target->SetActorLocation(FVector(Distance, 0, 150));
+            Start();
+            Target->SetActorLocation(FVector(-Distance, 0, 150));
+            Advance(EndTime);
+            TestEqual(TEXT("Teleporting behind while in melee reach dodges the committed swing"),Target->Hits.Count,0);
+            TestEqual(TEXT("A miss clears the pending swing"),C->PendingMeleeHand,INDEX_NONE);
+        }
     }
     C->StopAutoAttack();W->DestroyWorld(false);return true;
 }

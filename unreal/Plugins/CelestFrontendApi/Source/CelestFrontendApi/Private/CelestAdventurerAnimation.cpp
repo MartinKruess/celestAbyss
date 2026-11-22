@@ -1,4 +1,5 @@
 #include "CelestButcherPresentation.h"
+#include "CelestButcherAutoAttackContact.h"
 #include "CelestCharacter.h"
 #include "CelestAdventurerExecution.h"
 #include "CelestPlayerState.h"
@@ -281,11 +282,12 @@ void UpdateTwoHandedWeapon(ACelestCharacter* Character, const ACelestPlayerState
             : 90.f * (1.f - FMath::SmoothStep(64.f, 80.f, Frame));
         BladeRoll = FQuat(FVector::UpVector, FMath::DegreesToRadians(Degrees));
     }
+    const auto CombatDock = CelestMeleeWeaponContact::GreatswordDock();
     Sword->SetRelativeLocationAndRotation(
         bPrepare ? FVector(-5.349102, 3.230129, -5.929521) :
-        bDrawn ? FVector(-5.334180, .749573, -6.240226) : FVector(31.662637, -30.714115, 11.432868),
+        bDrawn ? CombatDock.GetLocation() : FVector(31.662637, -30.714115, 11.432868),
         bPrepare ? FRotator(7.139399, 90.344485, 11.026060).Quaternion() :
-        bDrawn ? FRotator(-7.139466, -89.655490, -11.026072).Quaternion() * BladeRoll
+        bDrawn ? CombatDock.GetRotation() * BladeRoll
                : MirroredAdventurerBackRotation());
     Sword->SetVisibility(Body->IsVisible(), true);
 }
