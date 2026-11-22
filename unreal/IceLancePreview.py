@@ -32,7 +32,7 @@ def ice_material(rebuild):
         material = tools.create_asset("M_Ice", MATERIAL_DIR, u.Material, u.MaterialFactoryNew())
     assert material
     sources = {}
-    for name, color in (("IceTint", (.058, .41, .70, 1)), ("CoreTint", (.013, .09, .29, 1)),
+    for name, color in (("IceTint", (.058, .41, .70, 1)), ("CoreTint", (.020, .13, .34, 1)),
                         ("FrostTint", (.51, .83, .98, 1))):
         node = MEL.create_material_expression(material, u.MaterialExpressionVectorParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
@@ -41,7 +41,7 @@ def ice_material(rebuild):
     for name, value in (("DetailScale", .024), ("FrostAmount", .32), ("SmoothIceRoughness", .20),
                         ("FrostRoughness", .42),
                         ("EdgeLight", IDLE_LIGHT), ("MeshThicknessWeight", 0.0),
-                        ("CrystalScatter", 0.0)):
+                        ("CrystalScatter", 0.0), ("RidgeGlow", 0.0)):
         node = MEL.create_material_expression(material, u.MaterialExpressionScalarParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
         node.set_editor_property("default_value", value)
@@ -52,7 +52,8 @@ def ice_material(rebuild):
     surface = MEL.create_material_expression(material, u.MaterialExpressionCustom, -270, 15)
     surface.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
     inputs = []
-    for name in sources:
+    surface_inputs = {name: source for name, source in sources.items() if name not in ("EdgeLight", "RidgeGlow")}
+    for name in surface_inputs:
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
@@ -71,8 +72,8 @@ float granules = smoothstep(.72, .98, flecks) * mineral;
 // MeshUV.x can carry authored thickness. Ordinary meshes and terrain use the view-edge fallback.
 float viewRim = saturate((Edge - .04) / .96);
 float thickness = lerp(.7, saturate(MeshUV.x), MeshThicknessWeight);
-float core = smoothstep(.26, .96, thickness) * (1 - viewRim);
-float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .43, thickness));
+float core = smoothstep(.23, .72, thickness) * (1 - viewRim);
+float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .32, thickness));
 // Thin, broken highlights on the crystal ridges. The broad blue faces stay readable.
 float glint = (1 - smoothstep(.045, .16, thickness)) * MeshThicknessWeight;
 glint *= lerp(.48, 1, mineral) * CrystalScatter;
@@ -82,7 +83,7 @@ float desaturatedIce = CrystalScatter * mineral * .24;
 float3 color = lerp(IceTint, CoreTint, core * (1 - desaturatedIce)) * lerp(.89, 1.05, haze);
 return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRoughness, frost));
 """)
-    for name, (node, output) in sources.items():
+    for name, (node, output) in surface_inputs.items():
         assert MEL.connect_material_expressions(node, output, surface, name)
     for alpha in (False, True):
         channel = MEL.create_material_expression(material, u.MaterialExpressionComponentMask, 150, 150 if alpha else 0)
@@ -92,11 +93,28 @@ return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRough
         assert MEL.connect_material_property(channel, "", u.MaterialProperty.MP_ROUGHNESS if alpha else
                                              u.MaterialProperty.MP_BASE_COLOR)
         if not alpha:
-            # A little light through the frozen body, while keeping a solid world surface.
-            add_light = MEL.create_material_expression(material, u.MaterialExpressionMultiply, 360, 10)
-            assert MEL.connect_material_expressions(channel, "", add_light, "A")
-            assert MEL.connect_material_expressions(sources["EdgeLight"][0], "", add_light, "B")
-            assert MEL.connect_material_property(add_light, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
+            color_mask = channel
+    glow = MEL.create_material_expression(material, u.MaterialExpressionCustom, 390, 10)
+    glow.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT3)
+    glow_sources = {name: sources[name] for name in ("Edge", "MeshUV", "MeshThicknessWeight", "EdgeLight", "RidgeGlow")}
+    glow_sources["IceColor"] = (color_mask, "")
+    inputs = []
+    for name in glow_sources:
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", name)
+        inputs.append(pin)
+    glow.set_editor_property("inputs", inputs)
+    glow.set_editor_property("code", """
+float etchedRidge = 1 - smoothstep(.016, .15, saturate(MeshUV.x));
+float silhouette = smoothstep(.40, .92, Edge);
+float rim = max(etchedRidge, silhouette);
+float flashMask = lerp(1.0, lerp(.16, .8, rim), MeshThicknessWeight);
+return IceColor * EdgeLight * flashMask
+     + float3(.15, .68, 1.12) * (RidgeGlow * MeshThicknessWeight * rim);
+""")
+    for name, (node, output) in glow_sources.items():
+        assert MEL.connect_material_expressions(node, output, glow, name)
+    assert MEL.connect_material_property(glow, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
     MEL.recompile_material(material)
     assert u.EditorAssetLibrary.save_loaded_asset(material, False)
     return material
@@ -114,8 +132,8 @@ def crystal_material(parent):
     if instance.get_editor_property("parent") != parent:
         MEL.set_material_instance_parent(instance, parent)
     MEL.update_material_instance(instance)
-    overrides = (("MeshThicknessWeight", 1.0), ("SmoothIceRoughness", .13),
-                 ("FrostRoughness", .24), ("CrystalScatter", .78))
+    overrides = (("MeshThicknessWeight", 1.0), ("SmoothIceRoughness", .21),
+                 ("FrostRoughness", .31), ("CrystalScatter", .78), ("RidgeGlow", .93))
     for parameter, value in overrides:
         MEL.set_material_instance_scalar_parameter_value(instance, parameter, value)
     MEL.update_material_instance(instance)
@@ -157,14 +175,14 @@ def ice_shard(root, material, rebuild):
     path = SHARD_DIR + "/SM_IceLanceShard"
     if not rebuild and u.EditorAssetLibrary.does_asset_exist(path):
         return u.load_asset(path)
-    # Width, depth and centre offset in centimetres. A narrow neck and an
-    # asymmetric upper shoulder give the blade a chipped spear silhouette.
-    rings = ((0, 37, 22, -7), (18, 41, 29, -3), (38, 35, 25, -5),
-             (56, 24, 17, 4), (69, 36, 23, -9), (78, 23, 15, -4))
+    # Width, depth and centre offset in centimetres. The rooted heel is the
+    # broadest section. Uneven cuts break up the two converging side ridges.
+    rings = ((0, 48, 30, -10), (14, 39, 25, -7), (34, 31, 21, -5),
+             (52, 22, 16, -1), (68, 17, 13, -5), (82, 9, 7, -3))
     # X/Y profiles walk counterclockwise. Depth runs across each broad face
     # from the thin side ridges to the thick spine, and is baked into UV0.x.
-    profile = ((1, 0, .05), (.62, .57, .43), (.04, 1, 1.0), (-.65, .55, .46),
-               (-1, 0, .04), (-.66, -.50, .43), (-.06, -1, .98), (.65, -.51, .47))
+    profile = ((1, 0, .025), (.60, .40, .35), (.10, 1, 1.0), (-.52, .69, .59),
+               (-1, 0, .02), (-.64, -.40, .29), (-.08, -1, .98), (.55, -.67, .60))
     height_offsets = (1, -2, -1, 3, 2, -3, 2, 0)
     shoulder_offsets = (-5, -1, 0, 2, 7, 2, -2, -6)
     sides = len(profile)
@@ -173,11 +191,11 @@ def ice_shard(root, material, rebuild):
     uvs = []
     for z, width, depth, offset in rings:
         for index, (x, y, thickness) in enumerate(profile):
-            vertical_offset = (shoulder_offsets if z == 69 else height_offsets)[index]
+            vertical_offset = (shoulder_offsets if z == 68 else height_offsets)[index]
             height = z + vertical_offset if z else 0
             point = u.Vector(offset + x * width, y * depth, height)
             vertices.append(point)
-            uvs.append((thickness * depth / 28, (height + point.y * .38 + 12) / 115))
+            uvs.append((thickness * (.47 + .53 * depth / 30), (height + point.y * .38 + 12) / 115))
     vertices.append(u.Vector(0, 0, 100))
     uvs.append((.004, 112 / 115))
     # A few uneven cuts around the base, mid-body and shoulder. Positive
@@ -346,7 +364,8 @@ class IceLancePreview:
         length = LENGTH_CM * (1 - (1 - fraction) ** 2)
         intact = 0 <= age < self.break_at and length > 1
         self.main.set_is_temporarily_hidden_in_editor(not intact)
-        self.main.set_actor_scale3d(u.Vector(.97, 1.02, max(.01, length / 100)))
+        root_growth = .22 + .78 * (length / LENGTH_CM)
+        self.main.set_actor_scale3d(u.Vector(.97 * root_growth, 1.02 * root_growth, max(.01, length / 100)))
         for piece, stem, offset, size, width in self.flakes:
             grown = max(0, min(size, length - stem * LENGTH_CM))
             piece.set_is_temporarily_hidden_in_editor(not intact or grown <= 0)
@@ -356,7 +375,8 @@ class IceLancePreview:
         secondary = max(0, (length - SECONDARY_START_CM) / (LENGTH_CM - SECONDARY_START_CM))
         for piece, size, width in self.tips:
             piece.set_is_temporarily_hidden_in_editor(not intact or secondary <= 0)
-            piece.set_actor_scale3d(u.Vector(width, width, max(.01, size * secondary / 100)))
+            root_width = width * (.22 + .78 * secondary)
+            piece.set_actor_scale3d(u.Vector(root_width, root_width, max(.01, size * secondary / 100)))
         for plate, size, width in self.plates:
             plate.set_is_temporarily_hidden_in_editor(not intact or secondary <= 0)
             plate.set_actor_scale3d(u.Vector(.19, width, max(.01, size * secondary / 100)))
