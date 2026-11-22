@@ -56,10 +56,10 @@ def zone_frame(body, zone):
     return bottom + axis * zone.start_fraction, unit(axis)
 
 
-def sample_path(body, zone, anchor, entry_hint, motion=0.0):
+def sample_path(body, zone, anchor, entry_hint, motion=0.0, zone_scale=1.0):
     base, axis = zone_frame(body, zone)
-    radius = zone.radius + ARMOR_CLEARANCE + VINE_RADIUS
-    height = zone.length
+    radius = zone.radius * zone_scale + ARMOR_CLEARANCE + VINE_RADIUS
+    height = zone.length * zone_scale
     projected = entry_hint - axis * dot(entry_hint, axis)
     outward = unit(projected if projected.length() > .1 else cross(axis, UP))
     around = cross(axis, outward)
@@ -122,7 +122,7 @@ def find_ground(world, target, beside_zone):
     return None
 
 
-def plan_vines(world, body, target, zones):
+def plan_vines(world, body, target, zones, rng=None, zone_scale=1.0):
     candidates = []
     forward = target.get_actor_forward_vector()
     right = target.get_actor_right_vector()
@@ -132,24 +132,49 @@ def plan_vines(world, body, target, zones):
         base, _ = zone_frame(body, zone)
         preferred = forward * zone.outward_forward + right * zone.outward_right
         outward = unit(u.Vector(preferred.x, preferred.y, 0))
-        beside_zone = base + outward * (44 + zone.radius)
+        beside_zone = base + outward * (44 + zone.radius * zone_scale)
         tangent = cross(UP, outward)
         for shift in (0, -30, 30, -60, 60):
             anchor = find_ground(world, target, beside_zone + tangent * shift)
             if anchor is None:
                 continue
-            length = path_length(sample_path(body, zone, anchor, outward))
+            length = path_length(sample_path(body, zone, anchor, outward, zone_scale=zone_scale))
             if length <= LIMIT:
                 candidates.append((length + abs(shift) * .22, zone, anchor, outward, length))
-    chosen = []
-    for candidate in sorted(candidates, key=lambda entry: entry[0]):
-        _, zone, anchor, direction, length = candidate
-        if any(other == zone or (position - anchor).length() < 33 for other, position, _, _ in chosen):
-            continue
-        chosen.append((zone, anchor, direction, length))
-        if len(chosen) == VINE_COUNT:
-            break
-    return chosen
+    ordered = sorted(candidates, key=lambda entry: entry[0])
+    if rng is None:
+        chosen = []
+        for _, zone, anchor, direction, length in ordered:
+            if any(other == zone or (position - anchor).length() < 33 for other, position, _, _ in chosen):
+                continue
+            chosen.append((zone, anchor, direction, length))
+            if len(chosen) == VINE_COUNT:
+                break
+        return chosen
+
+    grouped = {}
+    for _, zone, anchor, direction, length in ordered:
+        grouped.setdefault(zone, []).append((zone, anchor, direction, length))
+    groups = list(grouped.values())
+    rng.shuffle(groups)
+
+    def resolve(index, remaining, selected):
+        if not remaining:
+            return selected
+        if len(groups) - index < remaining:
+            return None
+        for option in groups[index]:
+            if all((option[1] - other[1]).length() >= 33 for other in selected):
+                plan = resolve(index + 1, remaining - 1, selected + [option])
+                if plan is not None:
+                    return plan
+        return resolve(index + 1, remaining, selected)
+
+    for count in range(min(VINE_COUNT, len(groups)), 0, -1):
+        plan = resolve(0, count, [])
+        if plan is not None:
+            return plan
+    return []
 
 
 def attack_pose(age):
@@ -157,7 +182,7 @@ def attack_pose(age):
     return STOP_POSE * max(0.0, min(1.0, progress))
 
 
-def draw_vine(mesh, points, base, axis, entry_hint):
+def draw_vine(mesh, points, base, axis, entry_hint, coiled=True):
     vertices, colors, faces = [], [], []
     # The diameter stays constant along the visible stem and coil while the tip tapers.
     widths = []
@@ -174,7 +199,7 @@ def draw_vine(mesh, points, base, axis, entry_hint):
         point = points[i]
         tangent = unit(points[i + 1] - points[i - 1])
         radial = point - base
-        direction = unit(radial - axis * dot(radial, axis)) if i > COIL_ENTRY else entry_hint
+        direction = unit(radial - axis * dot(radial, axis)) if coiled and i > COIL_ENTRY else entry_hint
         bend = point + direction * (size * .55) + tangent * 2
         tip = point + direction * size + tangent * 5
         tube(vertices, colors, faces, [p.to_tuple() for p in (point, bend, tip)], [2.8, 1.5])
