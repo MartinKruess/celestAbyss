@@ -2,7 +2,9 @@
 
 Launch FrontendApiHost with -ExecCmds="py <absolute path to this file>".
 The unsaved preview loops the native recipient effects and the Ice Lance draft.
+Pass --focus-ice for a close view or --rebuild-ice to regenerate the two assets.
 """
+import importlib
 import json
 import math
 import sys
@@ -15,7 +17,7 @@ import unreal as u
 ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
-from IceLancePreview import IceLancePreview
+import IceLancePreview
 
 GAP_SECONDS = 1.0
 # Style and duration from CelestHealingVisual. Recovery uses its full five-pulse preview.
@@ -34,7 +36,7 @@ def healer_skills():
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
 
-def make_review():
+def make_review(rebuild_ice=False, focus_ice=False):
     assert Path(u.Paths.project_dir()).resolve() == HOST.resolve()
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
@@ -58,7 +60,7 @@ def make_review():
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
     levels.set_level_viewport_fov(90.0, viewport)
-    for command in ("r.EyeAdaptationQuality 0", "ShowFlag.Grid 0", "ShowFlag.Billboard 0",
+    for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0", "ShowFlag.Billboard 0",
                     "ShowFlag.SelectionOutline 0", "r.BloomQuality 4"):
         u.SystemLibrary.execute_console_command(world, command)
 
@@ -71,6 +73,10 @@ def make_review():
     for index, skill in enumerate(skills):
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
+        if skill["nr"] == ICE_LANCE:
+            ice_origin = origin
+        if focus_ice:
+            continue
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + u.Vector(0, 100, 235))
         title.set_actor_label(skill["skillName_de"])
         text = title.text_render
@@ -80,15 +86,25 @@ def make_review():
         text.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
         text.set_text_render_color(u.Color(255, 255, 255, 255))
         labels.append(title)
-        if skill["nr"] == ICE_LANCE:
-            ice_origin = origin
         if skill["nr"] in HEALING:
             style, fade_end = HEALING[skill["nr"]]
             anchor = actors.spawn_actor_from_class(u.TargetPoint, origin)
             effect = actors.spawn_actor_from_class(healing_class, origin)
             effect.start(anchor, style, 15.0)
             effects.append((effect, fade_end))
-    ice = IceLancePreview(ROOT, actors, ice_origin)
+    if focus_ice:
+        light.light_component.set_editor_property("forward_shading_priority", 1)
+        fill = actors.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, 375))
+        fill.set_actor_rotation(u.Rotator(pitch=-32, yaw=65), False)
+        fill.light_component.set_editor_property("intensity", .85)
+        fill.light_component.set_editor_property("cast_shadows", False)
+        center = ice_origin + u.Vector(-108, 0, 126)
+        camera = ice_origin + u.Vector(-61, -505, 190)
+        editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
+        levels.set_level_viewport_fov(58, viewport)
+    if rebuild_ice:
+        importlib.reload(IceLancePreview)
+    ice = IceLancePreview.IceLancePreview(ROOT, actors, ice_origin, rebuild_ice)
     ice.update(ice.active_seconds, camera)
     actors.clear_actor_selection_set()
 
@@ -96,11 +112,13 @@ def make_review():
     next_frame = 0.0
     report = ROOT / "tmp/healer-effect-review"
     report.mkdir(parents=True, exist_ok=True)
-    (report / "stations.json").write_text(json.dumps(
-        {"active": [skill["skillName_de"] for skill in skills], "loops": len(effects), "gap": GAP_SECONDS},
-        ensure_ascii=False, indent=2), encoding="utf-8")
+    if not focus_ice:
+        (report / "stations.json").write_text(json.dumps(
+            {"active": [skill["skillName_de"] for skill in skills], "loops": len(effects), "gap": GAP_SECONDS},
+            ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     did_capture = False
+    closeups = [("eruption", .19), ("standing", .9), ("shatter", ice.break_at + .19)]
 
     def animate(_delta):
         nonlocal next_frame, did_capture
@@ -115,17 +133,25 @@ def make_review():
         facing = u.MathLibrary.find_look_at_rotation(u.Vector(), view - center)
         for title in labels:
             title.set_actor_rotation(facing, False)
-        ice.update(elapsed % (ice.active_seconds + GAP_SECONDS), view)
+        cycle = ice.active_seconds + GAP_SECONDS
+        age = elapsed % cycle
+        ice.update(age, view)
         for effect, duration in effects:
             age = elapsed % (duration + GAP_SECONDS)
             effect.set_is_temporarily_hidden_in_editor(age >= duration)
             effect.preview_at(min(age, duration), view)
-        if capture and not did_capture and elapsed >= 5 and 0.48 < elapsed % (ice.active_seconds + GAP_SECONDS) < .70:
+        if capture and focus_ice and closeups and elapsed >= 5:
+            name, sample = closeups[0]
+            if sample <= age <= sample + .10:
+                u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"ice-lance-{name}.png"))
+                closeups.pop(0)
+        if capture and not focus_ice and not did_capture and elapsed >= 5 and .48 < age < .70:
             u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "ice-lance.png"))
             did_capture = True
 
     handle = u.register_slate_post_tick_callback(animate)
-    u.log(f"Healer review ready: {len(labels)} stations, {len(effects)} loops")
+    u.log("Ice Lance close-up ready" if focus_ice else
+          f"Healer review ready: {len(labels)} stations, {len(effects)} healing loops and Ice Lance")
 
 
-make_review()
+make_review(rebuild_ice="--rebuild-ice" in sys.argv, focus_ice="--focus-ice" in sys.argv)
