@@ -17,9 +17,9 @@
     {
       "number": 29,
       "name": "Eislanze",
-      "pending": [
-        "Eislanzen-Effekt"
-      ]
+      "presentation": "IceLanceV2",
+      "presentationTrigger": "confirmedCreatureImpact",
+      "pending": []
     },
     {
       "number": 36,

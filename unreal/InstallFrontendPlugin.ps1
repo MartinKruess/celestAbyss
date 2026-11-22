@@ -37,6 +37,9 @@ foreach($name in Get-AssignedItemAssetNames){
 foreach($path in Get-RelocatedGreatswordAnimationPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
+foreach($path in Get-IceLanceV2AssetPaths){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source

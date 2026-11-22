@@ -3,6 +3,7 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
+#include "CelestIceLanceV2Visual.h"
 #include "CelestMagicProjectile.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestSkillTooltipWidget.h"
@@ -109,6 +110,41 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
   if(!It->IsActorBeingDestroyed()&&FMath::IsNearlyEqual(It->DamageSnapshot,89+State->Stats.Get(TEXT("magicalAttack")),1e-8))FoundWater=true;
  TestTrue(TEXT("New skill uses generic base-plus-attack construction"),FoundWater);
+
+ // The V2 presentation replaces the comet for Ice Lance alone. The server
+ // still resolves the same single contact and the visual cannot hit anything.
+ State->Skills[0].Number=CelestIceLanceV2::Skill;
+ State->Progress.ToolbarSkills[0].Number=CelestIceLanceV2::Skill;
+ State->Mana.Current=100;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ Pawn->CompleteSkillCast();
+ ACelestSkillProjectile* IceShot=nullptr;
+ for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
+     if(It->SourceSkillNumber==CelestIceLanceV2::Skill)
+         IceShot=*It;
+ if(TestNotNull(TEXT("Ice Lance uses the established projectile contact"),IceShot))
+ {
+     TestTrue(TEXT("The V2 formation asset is installed"),ACelestIceLanceV2Visual::HasFormation());
+     TestEqual(TEXT("Ice Lance chooses its V2 presentation"),IceShot->Flight.VisualStyle,CelestIceLanceV2::ProjectileStyle);
+     TestFalse(TEXT("The comet is hidden for V2"),IceShot->Orb->IsVisible());
+     const double BeforeIce=Target->Health;
+     FHitResult Hit;
+     Hit.HitObjectHandle=FActorInstanceHandle(Target);
+     IceShot->Impact(Hit);
+     IceShot->Impact(Hit);
+     TestEqual(TEXT("Ice Lance contact still applies damage once"),Target->Health,BeforeIce-IceShot->DamageSnapshot);
+     int32 Formations=0;
+     for(TActorIterator<ACelestIceLanceV2Visual> It(World);It;++It)
+     {
+         ++Formations;
+         auto* Mesh=Cast<UStaticMeshComponent>(It->GetRootComponent());
+         if(TestNotNull(TEXT("The formation renders through one static mesh"),Mesh))
+             TestEqual(TEXT("The formation has no damage collision"),Mesh->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
+     }
+     TestEqual(TEXT("One confirmed contact produces one V2 formation"),Formations,1);
+     TestEqual(TEXT("Stable phase uses full size"),CelestIceLanceV2::ScaleAtAge(.8),FVector::OneVector);
+     TestTrue(TEXT("Collapse lowers the formation"),CelestIceLanceV2::ScaleAtAge(2.10).Z < .5);
+ }
  // Physical prototype: genuine short-range hit, no ranged substitute or dash.
  State->Character.ClassKey=TEXT("villian");State->Skills[0].Number=27;State->Progress.ToolbarSkills[0].Number=27;
  FCelestStatValue PhysicalAttack;PhysicalAttack.Key=TEXT("physicalAttack");PhysicalAttack.Value=80;State->Stats.Values.Add(PhysicalAttack);

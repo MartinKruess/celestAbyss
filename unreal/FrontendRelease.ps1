@@ -32,6 +32,12 @@ function Get-AssignedItemAssetNames {
     $manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json') -Raw | ConvertFrom-Json
     return @($manifest.icons | ForEach-Object { $_.assetName+'.uasset' })
 }
+function Get-IceLanceV2AssetPaths {
+    return @(
+        'Combat/VFX/IceLanceV2/M_IceLanceV2_GlacialIce.uasset',
+        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.uasset'
+    )
+}
 function Get-FrontendSourceHashes {
     $root=Split-Path $PSScriptRoot
     $paths=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Plugins/CelestFrontendApi/Source') -Recurse -File | ForEach-Object FullName)
@@ -42,6 +48,7 @@ function Get-FrontendSourceHashes {
     foreach($name in Get-KnightShieldAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Combat/Animations/Shield/'+$name)}
     foreach($name in Get-SlimePortraitAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Inventory/'+$name)}
     foreach($path in Get-RelocatedGreatswordAnimationPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-IceLanceV2AssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
     $result=[ordered]@{}

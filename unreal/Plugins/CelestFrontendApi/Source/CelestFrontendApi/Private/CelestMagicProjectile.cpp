@@ -3,6 +3,7 @@
 #include "CelestCometStyle.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
+#include "CelestIceLanceV2Visual.h"
 #include "CelestPlayerState.h"
 #include "GameFramework/Controller.h"
 #include "Components/SphereComponent.h"
@@ -82,7 +83,9 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(AttackRange)||AttackRange<=0||AttackRange>1000000
         ||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12||AimPoint.ContainsNaN()||SurfaceNormal.ContainsNaN())return;
     Launch(AimPoint,Damage,Variant,SurfaceNormal);
-    Flight.VisualStyle=FMath::Min<uint8>(VisualStyle,3);ApplyCometPalette();
+    Flight.VisualStyle = SourceSkillNumber == CelestIceLanceV2::Skill && ACelestIceLanceV2Visual::HasFormation()
+        ? CelestIceLanceV2::ProjectileStyle : FMath::Min<uint8>(VisualStyle, 3);
+    ApplyCometPalette();
     Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] homing target=%s normalRange=%.2fcm maxTravel=%.2fcm"),*GetNameSafe(Target),AttackRange,Flight.MaximumTravel);
@@ -131,7 +134,8 @@ void ACelestMagicProjectile::AdvanceHoming(double EndAge)
 void ACelestMagicProjectile::Tick(float Seconds)
 {
     Super::Tick(Seconds);
-    if(GetNetMode()!=NM_DedicatedServer)UpdateCometVisual();
+    if(GetNetMode()!=NM_DedicatedServer && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle)
+        UpdateCometVisual();
     if(!Flight.bActive || bImpacted) return;
     if(Flight.MaximumTravel>0)
     {
@@ -164,6 +168,13 @@ void ACelestMagicProjectile::Tick(float Seconds)
 void ACelestMagicProjectile::ApplyCometPalette()
 {
     if(GetNetMode()==NM_DedicatedServer)return;
+    const bool bShowComet = Flight.bActive && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
+    Orb->SetVisibility(bShowComet, true);
+    CometTail->SetVisibility(bShowComet);
+    for (UStaticMeshComponent* Spark : CometSparks)
+        Spark->SetVisibility(bShowComet);
+    if (!bShowComet)
+        return;
     CelestMagic::ApplyCometStyle(Orb,Flight.VisualStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,Flight.VisualStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,Flight.VisualStyle,TEXT("Tail"));
     for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,Flight.VisualStyle,TEXT("Glow"));
 }
@@ -198,6 +209,8 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
         Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;
         CombatSource.Apply(Event);
         Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,CombatSource.ActiveController(),this);
+        if (Applied > 0 && Flight.VisualStyle == CelestIceLanceV2::ProjectileStyle)
+            ACelestIceLanceV2Visual::AtImpact(*GetWorld(), *Target, GetInstigator(), LaunchOrigin);
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     Destroy();
