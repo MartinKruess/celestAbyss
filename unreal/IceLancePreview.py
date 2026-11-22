@@ -68,6 +68,8 @@ float turbulence = sin(dot(p, float3(4.7, 2.5, -2.4))
                      + 1.8 * sin(dot(p, float3(-3.1, 5.8, 3.6)) + 2.4 * warp));
 float mineral = smoothstep(.15, .90, turbulence) * smoothstep(.36, .84, haze);
 float granules = smoothstep(.72, .98, flecks) * mineral;
+float fineIce = .5 + .5 * sin(dot(p, float3(31.7, -27.1, 42.4)) + turbulence * 4);
+float frostGrain = mineral * smoothstep(.42, .86, flecks * .64 + fineIce * .36);
 
 // MeshUV.x can carry authored thickness. Ordinary meshes and terrain use the view-edge fallback.
 float viewRim = saturate((Edge - .04) / .96);
@@ -78,10 +80,12 @@ float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .32, thickness));
 float glint = (1 - smoothstep(.045, .16, thickness)) * MeshThicknessWeight;
 glint *= lerp(.48, 1, mineral) * CrystalScatter;
 float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58
-                       + CrystalScatter * (.36 * mineral + .18 * granules) + glint * .25);
+                       + CrystalScatter * (.32 * mineral + .18 * granules + .22 * frostGrain) + glint * .25);
 float desaturatedIce = CrystalScatter * mineral * .24;
 float3 color = lerp(IceTint, CoreTint, core * (1 - desaturatedIce)) * lerp(.89, 1.05, haze);
-return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRoughness, frost));
+float roughness = lerp(SmoothIceRoughness, FrostRoughness, frost)
+                + CrystalScatter * (.13 * frostGrain + .04 * mineral);
+return float4(lerp(color, FrostTint, frost), saturate(roughness));
 """)
     for name, (node, output) in surface_inputs.items():
         assert MEL.connect_material_expressions(node, output, surface, name)
@@ -172,7 +176,8 @@ def fracture_face(vertices, uvs, face, offsets):
 
 
 def ice_shard(root, material, rebuild):
-    path = SHARD_DIR + "/SM_IceLanceShard"
+    name = "SM_IceLanceShard"
+    path = SHARD_DIR + "/" + name
     if not rebuild and u.EditorAssetLibrary.does_asset_exist(path):
         return u.load_asset(path)
     # Width, depth and centre offset in centimetres. The rooted heel is the
@@ -186,7 +191,6 @@ def ice_shard(root, material, rebuild):
     height_offsets = (1, -2, -1, 3, 2, -3, 2, 0)
     shoulder_offsets = (-5, -1, 0, 2, 7, 2, -2, -6)
     sides = len(profile)
-    obj = ["o SM_IceLanceShard", "s off"]
     vertices = []
     uvs = []
     for z, width, depth, offset in rings:
@@ -220,6 +224,34 @@ def ice_shard(root, material, rebuild):
     last = (len(rings) - 1) * sides + 1
     for i in range(sides):
         faces.append((last + i, last + (i + 1) % sides, last + sides))
+    return import_ice_mesh(root, name, vertices, uvs, faces, crystal_material(material), rebuild)
+
+
+def ice_foundation(root, material, rebuild):
+    name = "SM_IceLanceFoundation"
+    path = SHARD_DIR + "/" + name
+    if not rebuild and u.EditorAssetLibrary.does_asset_exist(path):
+        return u.load_asset(path)
+    # High edge points alternate around an irregular, shallow footprint.
+    outline = ((118, -26, 7), (98, 37, 11), (44, 65, 12), (5, 58, 8), (-70, 65, 12),
+               (-130, 31, 10), (-125, -15, 7), (-77, -54, 10), (-20, -66, 14), (54, -61, 9))
+    sides = len(outline)
+    vertices = [u.Vector(x, y, z) for x, y, z in outline]
+    vertices.extend(u.Vector(x * .95, y * .94, -2) for x, y, _ in outline)
+    vertices.append(u.Vector(-12, -2, 15))
+    uvs = [(.10 + .22 * (abs(y) / 70), (y + 70) / 140) for _, y, _ in outline]
+    uvs.extend((.08, (y + 70) / 140) for _, y, _ in outline)
+    uvs.append((.68, .48))
+    faces = [tuple(range(sides * 2, sides, -1))]
+    for index in range(sides):
+        a, b = index + 1, (index + 1) % sides + 1
+        faces.extend(((a, b, sides * 2 + 1), (b, a, a + sides), (b, a + sides, b + sides)))
+    instance = u.load_asset(SHARD_DIR + "/MI_IceLance")
+    return import_ice_mesh(root, name, vertices, uvs, faces, instance or material, rebuild)
+
+
+def import_ice_mesh(root, name, vertices, uvs, faces, material, rebuild):
+    obj = [f"o {name}", "s off"]
     obj.extend(f"v {point.x:.5f} {point.y:.5f} {point.z:.5f}" for point in vertices)
     obj.extend(f"vt {across:.5f} {along:.5f}" for across, along in uvs)
     for face in faces:
@@ -227,7 +259,7 @@ def ice_shard(root, material, rebuild):
         obj.append(f"vn {normal.x:.6f} {normal.y:.6f} {normal.z:.6f}")
     for normal_index, face in enumerate(faces, 1):
         obj.append("f " + " ".join(f"{index}/{index}/{normal_index}" for index in face))
-    source = root / "tmp/healer-effect-review/SM_IceLanceShard.obj"
+    source = root / "tmp/healer-effect-review" / f"{name}.obj"
     source.parent.mkdir(parents=True, exist_ok=True)
     source.write_text("\n".join(obj) + "\n", encoding="ascii")
     options = u.FbxImportUI()
@@ -248,10 +280,10 @@ def ice_shard(root, material, rebuild):
     task.options = options
     task.factory = u.FbxFactory()
     u.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    assert task.imported_object_paths, "Ice shard import did not produce an asset"
-    mesh = u.load_asset(path)
+    assert task.imported_object_paths, f"Import did not produce {name}"
+    mesh = u.load_asset(SHARD_DIR + "/" + name)
     assert isinstance(mesh, u.StaticMesh)
-    mesh.set_material(0, crystal_material(material))
+    mesh.set_material(0, material)
     assert u.EditorAssetLibrary.save_loaded_asset(mesh, False)
     return mesh
 
@@ -281,6 +313,9 @@ class IceLancePreview:
         box = shard.get_bounds()
         assert abs(box.origin.z - box.box_extent.z) < 1 and abs(2 * box.box_extent.z - 100) < 1, box
         self.base = origin + u.Vector(-68, 0, -8)
+        foundation = ice_foundation(root, material, rebuild_shard)
+        self.foundation = mesh_actor(actors, foundation, self.base + u.Vector(6, 0, -1))
+        self.foundation.set_actor_label("Eislanze – gebrochene Grundplatte")
         # Point sideways across the review camera, so the ground angle reads in silhouette.
         self.axis = axis_at(ANGLE_DEGREES, 180)
         self.main = mesh_actor(actors, shard, self.base)
@@ -373,6 +408,9 @@ class IceLancePreview:
                 piece.set_actor_location(self.base + self.axis * (stem * LENGTH_CM) + offset, False, False)
                 piece.set_actor_scale3d(u.Vector(width, width * .74, grown / 100))
         secondary = max(0, (length - SECONDARY_START_CM) / (LENGTH_CM - SECONDARY_START_CM))
+        ground_growth = min(1, length / SECONDARY_START_CM)
+        self.foundation.set_is_temporarily_hidden_in_editor(not intact)
+        self.foundation.set_actor_scale3d(u.Vector(ground_growth, ground_growth, max(.01, ground_growth)))
         for piece, size, width in self.tips:
             piece.set_is_temporarily_hidden_in_editor(not intact or secondary <= 0)
             root_width = width * (.22 + .78 * secondary)
