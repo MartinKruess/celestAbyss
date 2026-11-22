@@ -39,6 +39,7 @@ def ice_material(rebuild):
         node.set_editor_property("default_value", u.LinearColor(*color))
         sources[name] = (node, "RGB")
     for name, value in (("DetailScale", .024), ("FrostAmount", .32), ("SmoothIceRoughness", .20),
+                        ("FrostRoughness", .42),
                         ("EdgeLight", IDLE_LIGHT), ("MeshThicknessWeight", 0.0)):
         node = MEL.create_material_expression(material, u.MaterialExpressionScalarParameter, -800, len(sources) * 110)
         node.set_editor_property("parameter_name", name)
@@ -69,7 +70,7 @@ float core = smoothstep(.26, .96, thickness) * (1 - viewRim);
 float thinEdge = MeshThicknessWeight * (1 - smoothstep(.02, .43, thickness));
 float frost = saturate(max(viewRim * .87, thinEdge * .76) + cloud * FrostAmount * .58);
 float3 color = lerp(IceTint, CoreTint, core) * lerp(.89, 1.05, haze);
-return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, .42, frost));
+return float4(lerp(color, FrostTint, frost), lerp(SmoothIceRoughness, FrostRoughness, frost));
 """)
     for name, (node, output) in sources.items():
         assert MEL.connect_material_expressions(node, output, surface, name)
@@ -103,11 +104,42 @@ def crystal_material(parent):
     if instance.get_editor_property("parent") != parent:
         MEL.set_material_instance_parent(instance, parent)
     MEL.update_material_instance(instance)
-    MEL.set_material_instance_scalar_parameter_value(instance, "MeshThicknessWeight", 1.0)
+    overrides = (("MeshThicknessWeight", 1.0), ("SmoothIceRoughness", .13), ("FrostRoughness", .24))
+    for parameter, value in overrides:
+        MEL.set_material_instance_scalar_parameter_value(instance, parameter, value)
     MEL.update_material_instance(instance)
-    assert MEL.get_material_instance_scalar_parameter_value(instance, "MeshThicknessWeight") == 1.0
+    for parameter, value in overrides:
+        assert math.isclose(MEL.get_material_instance_scalar_parameter_value(instance, parameter), value, abs_tol=1e-5)
     assert u.EditorAssetLibrary.save_loaded_asset(instance, False)
     return instance
+
+
+def face_normal(a, b, c):
+    ab, ac = b - a, c - a
+    return u.Vector(ab.y * ac.z - ab.z * ac.y,
+                    ab.z * ac.x - ab.x * ac.z,
+                    ab.x * ac.y - ab.y * ac.x).normal()
+
+
+def fracture_face(vertices, uvs, face, offsets):
+    # Keep the original perimeter watertight. The tilted fracture and its
+    # steep bevels share positions but receive distinct normals on export.
+    points = [vertices[index - 1] for index in face]
+    normals_offset = face_normal(*points)
+    center = (points[0] + points[1] + points[2]) / 3
+    uv_center = tuple(sum(uvs[index - 1][channel] for index in face) / 3 for channel in (0, 1))
+    inset = []
+    for index, point, (retained, depth) in zip(face, points, offsets):
+        inset.append(len(vertices) + 1)
+        vertices.append(center + (point - center) * retained + normals_offset * depth)
+        uvs.append(tuple(core + (uvs[index - 1][channel] - core) * retained
+                         for channel, core in enumerate(uv_center)))
+    bevels = []
+    for corner, outer in enumerate(face):
+        next_corner = (corner + 1) % 3
+        bevels.extend(((outer, face[next_corner], inset[next_corner]),
+                       (outer, inset[next_corner], inset[corner])))
+    return [*bevels, tuple(inset)]
 
 
 def ice_shard(root, material, rebuild):
@@ -137,22 +169,32 @@ def ice_shard(root, material, rebuild):
             uvs.append((thickness * depth / 28, (height + point.y * .38 + 12) / 115))
     vertices.append(u.Vector(0, 0, 100))
     uvs.append((.004, 112 / 115))
-    obj.extend(f"v {point.x:.5f} {point.y:.5f} {point.z:.5f}" for point in vertices)
-    obj.extend(f"vt {across:.5f} {along:.5f}" for across, along in uvs)
+    # A few uneven cuts around the base, mid-body and shoulder. Positive
+    # offsets make raised cleavage planes, negative offsets chip into the ice.
+    cuts = {
+        (0, 1, 0): ((.83, 1.8), (.76, 3.2), (.71, -1.0)),
+        (0, 6, 1): ((.63, 2.5), (.84, 1.8), (.69, -1.7)),
+        (1, 5, 1): ((.81, -1.5), (.75, -3.4), (.70, .7)),
+        (2, 2, 0): ((.77, .8), (.81, 2.3), (.72, -1.8)),
+        (2, 6, 0): ((.84, -1.6), (.67, -3.4), (.72, -.3)),
+        (3, 0, 1): ((.76, 1.9), (.66, -.5), (.86, 3.0)),
+        (4, 1, 1): ((.82, -.7), (.77, -2.8), (.63, .4)),
+        (4, 6, 0): ((.72, 1.2), (.86, 3.0), (.70, -1.5)),
+    }
     faces = [tuple(range(sides, 0, -1))]
-    for ring in range(0, (len(rings) - 1) * sides, sides):
+    for band in range(len(rings) - 1):
         for i in range(sides):
-            a, b = ring + i + 1, ring + (i + 1) % sides + 1
-            faces.extend(((a, b, a + sides), (b, b + sides, a + sides)))
+            a, b = band * sides + i + 1, band * sides + (i + 1) % sides + 1
+            for triangle, face in enumerate(((a, b, a + sides), (b, b + sides, a + sides))):
+                cut = cuts.get((band, i, triangle))
+                faces.extend(fracture_face(vertices, uvs, face, cut) if cut else [face])
     last = (len(rings) - 1) * sides + 1
     for i in range(sides):
         faces.append((last + i, last + (i + 1) % sides, last + sides))
+    obj.extend(f"v {point.x:.5f} {point.y:.5f} {point.z:.5f}" for point in vertices)
+    obj.extend(f"vt {across:.5f} {along:.5f}" for across, along in uvs)
     for face in faces:
-        a, b, c = (vertices[index - 1] for index in face[:3])
-        ab, ac = b - a, c - a
-        normal = u.Vector(ab.y * ac.z - ab.z * ac.y,
-                          ab.z * ac.x - ab.x * ac.z,
-                          ab.x * ac.y - ab.y * ac.x).normal()
+        normal = face_normal(*(vertices[index - 1] for index in face[:3]))
         obj.append(f"vn {normal.x:.6f} {normal.y:.6f} {normal.z:.6f}")
     for normal_index, face in enumerate(faces, 1):
         obj.append("f " + " ".join(f"{index}/{index}/{normal_index}" for index in face))
