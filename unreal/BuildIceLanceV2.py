@@ -15,10 +15,14 @@ HOST = ROOT / "unreal/FrontendApiHost"
 REPORT = ROOT / "tmp/ice-lance-v2"
 ASSET_DIR = "/Game/Combat/VFX/IceLanceV2"
 MESH_NAME = "SM_IceLanceV2_Formation"
+SHELF_NAME = "SM_IceLanceV2_Shelf"
 MATERIAL_NAME = "M_IceLanceV2_GlacialIce"
 RISE_TIME = .32
 HOLD_TIME = 1.5
 COLLAPSE_TIME = .44
+TRAVEL_CM = 300.0
+ICE_SURFACE_CM = 5.0
+UNCUT_Z = -1e9
 
 # Shared ground vertices, row by row. Missing outer cells produce the inlets
 # and the projecting lips in the outline of the connected foundation.
@@ -63,7 +67,7 @@ TIPS = {
 }
 
 
-def ice_geometry():
+def ice_geometry(shelf_only=False):
     points, colors, faces = [], [], []
 
     def vertex(x, y, z, density, frost):
@@ -101,7 +105,7 @@ def ice_geometry():
         parity = sum(cell) % 2
         cap(tuple(bottom[key] for key in reversed(keys)), parity)
         root = tuple(grid[key] for key in keys)
-        if cell not in CLEAVAGES:
+        if shelf_only or cell not in CLEAVAGES:
             cap(root, parity)
             continue
         xy = [GROUND[row][col] for row, col in keys]
@@ -128,7 +132,7 @@ def ice_geometry():
         faces.extend((a, b, tip) for a, b in zip(previous, previous[1:] + previous[:1]))
     edges = Counter((a, b) for triangle in faces for a, b in zip(triangle, triangle[1:] + triangle[:1]))
     assert all(count == 1 and edges[b, a] == 1 for (a, b), count in edges.items())
-    assert max(z for _, _, z in points) == 302 and len(TIPS) == 9
+    assert max(z for _, _, z in points) == (16 if shelf_only else 302)
     return points, colors, faces
 
 
@@ -143,6 +147,7 @@ def glacial_material(rebuild=False):
     else:
         material = u.AssetToolsHelpers.get_asset_tools().create_asset(
             MATERIAL_NAME, ASSET_DIR, u.Material, u.MaterialFactoryNew())
+    material.set_editor_property("blend_mode", u.BlendMode.BLEND_MASKED)
     custom = edit.create_material_expression(material, u.MaterialExpressionCustom, -250, 0)
     custom.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
     reflected = (
@@ -187,6 +192,8 @@ return float4(reflectedIce, saturate(.16 + air * .47 + Layers.g * .11));
     for index, (name, kind, output) in enumerate(reflected):
         node = edit.create_material_expression(material, kind, -650, index * 145)
         assert edit.connect_material_expressions(node, output, custom, name), name
+        if name == "Point":
+            position = node
     for alpha, prop in ((False, u.MaterialProperty.MP_BASE_COLOR), (True, u.MaterialProperty.MP_ROUGHNESS)):
         mask = edit.create_material_expression(material, u.MaterialExpressionComponentMask, 40, alpha * 150)
         for channel in ("r", "g", "b", "a"):
@@ -198,14 +205,30 @@ return float4(reflectedIce, saturate(.16 + air * .47 + Layers.g * .11));
             scatter.set_editor_property("const_b", .12)
             assert edit.connect_material_expressions(mask, "", scatter, "A")
             assert edit.connect_material_property(scatter, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
+    plane = edit.create_material_expression(material, u.MaterialExpressionScalarParameter, -650, 500)
+    plane.set_editor_property("parameter_name", "EmergenceSurfaceZ")
+    plane.set_editor_property("default_value", UNCUT_Z)
+    cut = edit.create_material_expression(material, u.MaterialExpressionCustom, -250, 505)
+    cut.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT1)
+    pins = []
+    for name in ("Point", "SurfaceZ"):
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", name)
+        pins.append(pin)
+    cut.set_editor_property("inputs", pins)
+    cut.set_editor_property("code", "return step(SurfaceZ, Point.z);")
+    assert edit.connect_material_expressions(position, "", cut, "Point")
+    assert edit.connect_material_expressions(plane, "", cut, "SurfaceZ")
+    assert edit.connect_material_property(cut, "", u.MaterialProperty.MP_OPACITY_MASK)
     edit.recompile_material(material)
     assert u.EditorAssetLibrary.save_loaded_asset(material, False)
     return material
 
 
-def formation_asset(material, rebuild=False):
-    path = f"{ASSET_DIR}/{MESH_NAME}"
-    vertices, colors, triangles = ice_geometry()
+def ice_asset(material, name, rebuild=False):
+    path = f"{ASSET_DIR}/{name}"
+    shelf_only = name == SHELF_NAME
+    vertices, colors, triangles = ice_geometry(shelf_only)
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.set_editor_property("vertices", [u.Vector(*p) for p in vertices])
     # The authoring checks use mathematical winding. Unreal's render mesh
@@ -237,14 +260,14 @@ def formation_asset(material, rebuild=False):
         asset.set_material(0, material)
     assert u.EditorAssetLibrary.save_loaded_asset(asset, True)
     REPORT.mkdir(parents=True, exist_ok=True)
-    (REPORT / "geometry.json").write_text(json.dumps({
+    (REPORT / ("shelf-geometry.json" if shelf_only else "geometry.json")).write_text(json.dumps({
         "vertices": len(vertices), "triangles": len(triangles), "closed": True,
-        "peakHeightsCm": [height for height, _, _ in TIPS.values()],
+        "peakHeightsCm": [] if shelf_only else [height for height, _, _ in TIPS.values()],
     }), encoding="utf-8")
     return asset
 
 
-def open_review(asset):
+def open_review(asset, shelf):
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     assert not editor.get_game_world()
     world = u.EditorLoadingAndSavingUtils.new_blank_map(False)
@@ -267,6 +290,11 @@ def open_review(asset):
     comp.set_mobility(u.ComponentMobility.MOVABLE)
     comp.set_static_mesh(asset)
     comp.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    clipped_ice = comp.create_dynamic_material_instance(0)
+    ground_actor = actors.spawn_actor_from_class(u.StaticMeshActor, u.Vector())
+    ground_actor.set_actor_label("Eislanze V2 – ruhende Eisfläche")
+    ground_actor.static_mesh_component.set_static_mesh(shelf)
+    ground_actor.static_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
     camera = u.Vector(55, -685, 253)
     editor.set_level_viewport_camera_info(
         camera, u.MathLibrary.find_look_at_rotation(camera, u.Vector(9, 0, 134)))
@@ -277,7 +305,8 @@ def open_review(asset):
         u.SystemLibrary.execute_console_command(world, command)
     actors.clear_actor_selection_set()
     start = time.monotonic()
-    snapshots = [("eruption", .18), ("formation", .85), ("collapse", RISE_TIME + HOLD_TIME + .15)]
+    snapshots = [("surface", .017), ("eruption", .16), ("formation", .85),
+                 ("collapse", RISE_TIME + HOLD_TIME + .16)]
 
     def preview_tick(_delta):
         if editor.get_editor_world() != world:
@@ -286,12 +315,14 @@ def open_review(asset):
         elapsed = time.monotonic() - start
         finish = RISE_TIME + HOLD_TIME + COLLAPSE_TIME
         age = elapsed % (finish + 1.0)
-        growth = 1 - (1 - min(1.0, age / RISE_TIME)) ** 2
-        collapse = max(0.0, (age - RISE_TIME - HOLD_TIME) / COLLAPSE_TIME)
-        actor.set_actor_scale3d(u.Vector(.38 + .62 * growth, .38 + .62 * growth,
-                                        max(.005, growth * (1 - min(1, collapse) ** 1.35))))
+        growth = min(1.0, age / RISE_TIME)
+        collapse = max(0.0, min(1.0, (age - RISE_TIME - HOLD_TIME) / COLLAPSE_TIME))
+        crossing_surface = age < RISE_TIME or collapse > 0
+        actor.set_actor_location(u.Vector(0, 0, -TRAVEL_CM * (1 - growth + collapse)), False, False)
+        clipped_ice.set_scalar_parameter_value("EmergenceSurfaceZ", ICE_SURFACE_CM if crossing_surface else UNCUT_Z)
+        ground_actor.set_is_temporarily_hidden_in_editor(not crossing_surface or age >= finish)
         actor.set_is_temporarily_hidden_in_editor(age >= finish)
-        if snapshots and elapsed >= 6 and snapshots[0][1] <= age < snapshots[0][1] + .12:
+        if snapshots and elapsed >= 6 and snapshots[0][1] <= age < snapshots[0][1] + .09:
             name, _ = snapshots.pop(0)
             u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(REPORT / f"{name}.png"))
 
@@ -302,6 +333,9 @@ def open_review(asset):
 if __name__ == "__main__":
     assert Path(u.Paths.project_dir()).resolve() == HOST.resolve(), "Author V2 assets only in FrontendApiHost"
     REPORT.mkdir(parents=True, exist_ok=True)
-    asset = formation_asset(glacial_material("--rebuild-material" in sys.argv), "--rebuild-mesh" in sys.argv)
+    material = glacial_material("--rebuild-material" in sys.argv)
+    rebuild_mesh = "--rebuild-mesh" in sys.argv
+    asset = ice_asset(material, MESH_NAME, rebuild_mesh)
+    shelf = ice_asset(material, SHELF_NAME, rebuild_mesh)
     if "--preview" in sys.argv:
-        open_review(asset)
+        open_review(asset, shelf)

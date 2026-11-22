@@ -12,8 +12,11 @@ namespace CelestIceLanceV2
     inline constexpr double HoldSeconds = 1.5;
     inline constexpr double CollapseSeconds = .44;
     inline constexpr double Lifetime = RiseSeconds + HoldSeconds + CollapseSeconds;
+    inline constexpr double TravelCentimeters = 300.0;
+    inline constexpr double IceSurfaceCentimeters = 5.0;
 
-    FVector ScaleAtAge(double Age);
+    double VerticalOffsetAtAge(double Age);
+    bool IsCrossingSurface(double Age);
 }
 
 UCLASS()
@@ -31,7 +34,13 @@ public:
 
 private:
     UPROPERTY()
+    TObjectPtr<class UStaticMeshComponent> Shelf;
+
+    UPROPERTY()
     TObjectPtr<class UStaticMeshComponent> Formation;
+
+    UPROPERTY()
+    TObjectPtr<class UMaterialInstanceDynamic> ClippedIce;
 
     UPROPERTY(Replicated)
     double StartedAt = 0;

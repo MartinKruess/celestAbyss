@@ -35,7 +35,8 @@ function Get-AssignedItemAssetNames {
 function Get-IceLanceV2AssetPaths {
     return @(
         'Combat/VFX/IceLanceV2/M_IceLanceV2_GlacialIce.uasset',
-        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.uasset'
+        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.uasset',
+        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Shelf.uasset'
     )
 }
 function Get-FrontendSourceHashes {

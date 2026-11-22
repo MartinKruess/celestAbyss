@@ -4,15 +4,20 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/GameStateBase.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
 
-FVector CelestIceLanceV2::ScaleAtAge(double Age)
+double CelestIceLanceV2::VerticalOffsetAtAge(double Age)
 {
-    const double Rise = 1.0 - FMath::Square(1.0 - FMath::Clamp(Age / RiseSeconds, 0.0, 1.0));
+    const double Rise = FMath::Clamp(Age / RiseSeconds, 0.0, 1.0);
     const double Collapse = FMath::Clamp((Age - RiseSeconds - HoldSeconds) / CollapseSeconds, 0.0, 1.0);
-    const double Width = .38 + .62 * Rise;
-    return FVector(Width, Width, FMath::Max(.005, Rise * (1.0 - FMath::Pow(Collapse, 1.35))));
+    return -TravelCentimeters * (1.0 - Rise + Collapse);
+}
+
+bool CelestIceLanceV2::IsCrossingSurface(double Age)
+{
+    return Age < RiseSeconds || Age > RiseSeconds + HoldSeconds;
 }
 
 ACelestIceLanceV2Visual::ACelestIceLanceV2Visual()
@@ -25,12 +30,21 @@ ACelestIceLanceV2Visual::ACelestIceLanceV2Visual()
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.bAllowTickOnDedicatedServer = false;
 
+    Shelf = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("IceLanceV2Shelf"));
+    SetRootComponent(Shelf);
     Formation = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("IceLanceV2Formation"));
-    SetRootComponent(Formation);
-    Formation->SetMobility(EComponentMobility::Movable);
-    Formation->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    Formation->SetGenerateOverlapEvents(false);
-    Formation->SetCanEverAffectNavigation(false);
+    Formation->SetupAttachment(Shelf);
+    for (UStaticMeshComponent* MeshComponent : {Shelf.Get(), Formation.Get()})
+    {
+        MeshComponent->SetMobility(EComponentMobility::Movable);
+        MeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        MeshComponent->SetGenerateOverlapEvents(false);
+        MeshComponent->SetCanEverAffectNavigation(false);
+    }
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ShelfMesh(
+        TEXT("/Game/Combat/VFX/IceLanceV2/SM_IceLanceV2_Shelf.SM_IceLanceV2_Shelf"));
+    if (ShelfMesh.Succeeded())
+        Shelf->SetStaticMesh(ShelfMesh.Object);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Mesh(
         TEXT("/Game/Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.SM_IceLanceV2_Formation"));
     if (Mesh.Succeeded())
@@ -39,7 +53,8 @@ ACelestIceLanceV2Visual::ACelestIceLanceV2Visual()
 
 bool ACelestIceLanceV2Visual::HasFormation()
 {
-    return GetDefault<ACelestIceLanceV2Visual>()->Formation->GetStaticMesh() != nullptr;
+    const auto* Visual = GetDefault<ACelestIceLanceV2Visual>();
+    return Visual->Formation->GetStaticMesh() && Visual->Shelf->GetStaticMesh();
 }
 
 void ACelestIceLanceV2Visual::AtImpact(UWorld& World, const AActor& Target, const AActor* Caster,
@@ -80,7 +95,10 @@ void ACelestIceLanceV2Visual::BeginPlay()
 {
     Super::BeginPlay();
     if (GetNetMode() != NM_DedicatedServer)
+    {
+        ClippedIce = Formation->CreateDynamicMaterialInstance(0);
         UpdateFormation();
+    }
 }
 
 void ACelestIceLanceV2Visual::Tick(float DeltaSeconds)
@@ -94,6 +112,15 @@ void ACelestIceLanceV2Visual::UpdateFormation()
     const AGameStateBase* GameState = GetWorld()->GetGameState();
     const double Now = GameState ? GameState->GetServerWorldTimeSeconds() : GetWorld()->GetTimeSeconds();
     const double Age = Now - StartedAt;
-    Formation->SetVisibility(Age < CelestIceLanceV2::Lifetime);
-    Formation->SetRelativeScale3D(CelestIceLanceV2::ScaleAtAge(Age));
+    const bool bActive = Age < CelestIceLanceV2::Lifetime;
+    const bool bCrossingSurface = CelestIceLanceV2::IsCrossingSurface(Age);
+    Shelf->SetVisibility(bActive && bCrossingSurface);
+    Formation->SetVisibility(bActive);
+    Formation->SetRelativeLocation(FVector(0, 0, CelestIceLanceV2::VerticalOffsetAtAge(Age)));
+    if (ClippedIce)
+    {
+        static const FName Parameter(TEXT("EmergenceSurfaceZ"));
+        const double CutZ = bCrossingSurface ? GetActorLocation().Z + CelestIceLanceV2::IceSurfaceCentimeters : -1e9;
+        ClippedIce->SetScalarParameterValue(Parameter, static_cast<float>(CutZ));
+    }
 }
