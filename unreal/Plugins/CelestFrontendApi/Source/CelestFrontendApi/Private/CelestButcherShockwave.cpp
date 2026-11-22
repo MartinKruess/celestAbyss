@@ -23,7 +23,6 @@ constexpr float HighJumpContact = 81.f / 60.f;
 constexpr TCHAR AdventurerAttackFolder[] = TEXT("/Game/Combat/Animations/Adventurer/Candidates/");
 constexpr float ReviewedGroundJumpRate = 1.5f;
 constexpr float ReviewedGroundJumpContact = 54.f / 60.f;
-constexpr TCHAR StampFolder[] = TEXT("/Game/SimpleGreatSwordAnim/Animations/Attack/Charge_Attack/Charge_Attack_B/");
 
 bool UsesReviewedGroundJump(int32 SkillNumber)
 {
@@ -160,7 +159,7 @@ void ACelestCharacter::MulticastButcherShockwaveStart_Implementation(int32 Skill
         ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Adventurer_106_Game"), AdventurerAttackFolder)
         : bAxeJump ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Erdbrecher_Draft"), EarthbreakerFolder)
         : (bExecutioner || bChargedStrike) ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_ZornDesHenkers_TiefesAusholen_Draft"), ExecutionerFolder)
-        : SkillNumber == CelestButcher::GroundSlamSkill ? LoadShockwaveAsset<UAnimSequence>(TEXT("AS_GS_Charge_Attack_B"), StampFolder)
+        : SkillNumber == CelestButcher::GroundSlamSkill ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Butcher_96_Bodentreffer"), SlamFolder)
         : bSlam ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Schmetterschlag_Draft"), SlamFolder)
         : LoadShockwaveAsset<UAnimSequence>(TEXT("A_DemonischeSchockwelle_Hochsprung"), HighJumpFolder);
     auto* Sequence = bAxeJump ? LoadShockwaveAsset<ULevelSequence>(TEXT("LS_Erdbrecher"), EarthbreakerFolder)

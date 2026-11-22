@@ -13,7 +13,7 @@ namespace
 UAnimSequence* SittingClip(const TCHAR* Phase)
 {
     const FString Path = FString::Printf(
-        TEXT("/Game/SimpleGreatSwordAnim/Animations/Sit/AS_GS_Sit_%s.AS_GS_Sit_%s"), Phase, Phase);
+        TEXT("/Game/Combat/Animations/Shared/Sitting/A_Sit_%s.A_Sit_%s"), Phase, Phase);
     return LoadObject<UAnimSequence>(nullptr, *Path);
 }
 

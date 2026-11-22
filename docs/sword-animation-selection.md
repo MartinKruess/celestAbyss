@@ -212,3 +212,22 @@ Manazahlung und einen sichtbaren Cooldown. Backend und Dedicated wurden mit dem
 neuen ausführbaren Katalog neu gestartet. Die abschließende Live-Kontaktsichtung
 von #92 bleibt offen; während des anschließenden Versuchs übernahm der Benutzer
 wieder die Spielsteuerung. Keine Mehrclient-Sichtprüfung daraus ableiten.
+
+### SimpleGreatSwordAnim archiviert am 22.11.2026
+
+Die Zweihand-Ausweichrolle `A_Greatsword_Roll`, die Abenteurer-Angriffe
+`A_Adventurer_106_Game` und `A_Adventurer_251_Game`, die Zerstörer-Drehung
+`A_Butcher_87_ChargeC` und die Schurkenfassung `A_RogueSkill_115_Game` liegen
+unter `/Game/Combat/Animations` auf dem Projektskelett. Die bereits zugeordneten
+Clips sind unabhängig vom Quellpaket.
+
+Der Bodentreffer des Zerstörers (#96) und die drei Phasen des Sitzens laden
+aus `CrystalGreataxe/Schmetterschlag/A_Butcher_96_Bodentreffer` und
+`Shared/Sitting/A_Sit_{Start,Loop,End}`. Gemeinsam vorhandene Knochenspuren und
+Cliplängen sind übernommen. Fünf weitere Kopien unter `Greatsword/Review`
+erhalten die Quellen für elf Vergleichsszenen. Das vollständige Paket ist unter
+`E:/CelestAbyss_UE/AssetArchive/SimpleGreatSwordAnim` wiederherstellbar.
+
+Das Abenteurer-Zweihandschwert verwendet einen 4,2 Sekunden langen Komboclip
+(`A_Standing_Melee_Combo_Attack_Ver_2`) mit drei einzeln ausgelösten
+Auto-Attacks. Die drei Animationsabschnitte bleiben Teil desselben Assets.

@@ -34,6 +34,9 @@ foreach($name in Get-SlimePortraitAssetNames){
 foreach($name in Get-AssignedItemAssetNames){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name));relative=('Content/UI/Icons/Items/Assigned/'+$name)}
 }
+foreach($path in Get-RelocatedGreatswordAnimationPaths){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source
