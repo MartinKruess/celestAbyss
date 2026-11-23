@@ -10,10 +10,11 @@ import unreal as u
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
+from IceVineGalleryShape import draw_gallery_vine as draw_vine
 from IceVineBindingZones import GOLEM_MESH, PROFILES, QUINN_MESH, WOLF_MESH
 from OpenIceVineBindingPrototype import (
     BIND, CAST_START, GROWTH, HOLD, ICE_DIR, INTERRUPT, LIMIT, LOOP, MATERIAL_NAME,
-    MOTION, RELEASE, SPAWN, STOP_POSE, UP, VINE_COUNT, draw_vine, find_ground,
+    MOTION, RELEASE, SPAWN, STOP_POSE, UP, VINE_COUNT, find_ground,
     path_length, plan_vines, sample_path, visible_path, zone_frame,
 )
 
