@@ -1,6 +1,7 @@
 #include "CelestPlayerState.h"
 #include "CelestCharacter.h"
 #include "CelestCombatHit.h"
+#include "CelestIceVineVisual.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 
@@ -62,7 +63,7 @@ bool ACelestPlayerState::ApplyDebuffEffect(int32 Number, AActor *Source, AContro
         GetWorldTimerManager().SetTimer(DebuffTimer, this, &ACelestPlayerState::ProcessDebuffs, .05f, true);
     if (auto *C = Cast<ACelestCharacter>(GetPawn()))
         C->EnforceDebuffControls();
-    OnStatsChanged();
+    OnRep_Debuffs();
     ForceNetUpdate();
     return true;
 }
@@ -86,7 +87,7 @@ void ACelestPlayerState::ProcessDebuffs()
         return;
     if (Debuffs.RemoveAll([=](const auto &D) { return D.Until <= Now + 1e-6; }))
     {
-        OnStatsChanged();
+        OnRep_Debuffs();
         ForceNetUpdate();
     }
     if (Debuffs.IsEmpty())
@@ -96,8 +97,14 @@ void ACelestPlayerState::ClearDebuffs()
 {
     Debuffs.Reset();
     GetWorldTimerManager().ClearTimer(DebuffTimer);
-    OnStatsChanged();
+    OnRep_Debuffs();
     ForceNetUpdate();
+}
+
+void ACelestPlayerState::OnRep_Debuffs()
+{
+    UCelestIceVineVisual::Sync(GetPawn(), Debuffs, bDead);
+    OnStatsChanged();
 }
 
 AActor *ACelestPlayerState::ForcedAttackTarget() const

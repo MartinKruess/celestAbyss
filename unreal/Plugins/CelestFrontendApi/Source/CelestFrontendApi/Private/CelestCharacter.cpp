@@ -2,6 +2,7 @@
 #include "CelestButcherPresentation.h"
 #include "CelestBreakerVisual.h"
 #include "CelestSoulVisual.h"
+#include "CelestIceVineVisual.h"
 #include "CelestKnightWeapons.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
@@ -198,6 +199,7 @@ ACelestCharacter::ACelestCharacter()
 void ACelestCharacter::BeginPlay()
 {
     CelestBreakerVisual::Preload(this);
+    UCelestIceVineVisual::Preload(this);
     Super::BeginPlay();
     if (!GetMesh()->GetPostProcessAnimBPClassToBeUsed())
     {
@@ -220,7 +222,16 @@ void ACelestCharacter::BeginPlay()
                 LOAD_NoWarn))
             ChargeHalo->SetMaterial(0, Material);
     }
+    if (const auto* State = GetPlayerState<ACelestPlayerState>())
+        UCelestIceVineVisual::Sync(this, State->Debuffs, State->bDead);
 }
+void ACelestCharacter::OnRep_PlayerState()
+{
+    Super::OnRep_PlayerState();
+    if (const auto* State = GetPlayerState<ACelestPlayerState>())
+        UCelestIceVineVisual::Sync(this, State->Debuffs, State->bDead);
+}
+
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
 {
     if (SoulVisual)

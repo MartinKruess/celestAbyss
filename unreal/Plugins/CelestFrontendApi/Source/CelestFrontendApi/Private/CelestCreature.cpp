@@ -249,7 +249,7 @@ void ACelestCreature::Tick(float Seconds)
     {FVector Camera;FRotator Rotation;PC->GetPlayerViewPoint(Camera,Rotation);CreatureLabel->SetWorldRotation((Camera-CreatureLabel->GetComponentLocation()).Rotation());}
     if(bSelected&&!bDead)DrawDebugCircle(GetWorld(),GetActorLocation()-FVector(0,0,45),75,32,FColor::Yellow,false,-1,0,2,FVector(1,0,0),FVector(0,1,0),false);
 }
-void ACelestCreature::BeginPlay(){Super::BeginPlay();HomeTransform=GetActorTransform();RefreshCreature();if(GetNetMode()==NM_DedicatedServer)SetActorTickEnabled(false);}
+void ACelestCreature::BeginPlay(){Super::BeginPlay();HomeTransform=GetActorTransform();RefreshCreature();if(GetNetMode()==NM_DedicatedServer)SetActorTickEnabled(false);else if(!Debuffs.IsEmpty())OnRep_Debuffs();}
 void ACelestCreature::RespawnCreature()
 {
     if(!HasAuthority()||!bDead||!bRespawnEnabled)return;

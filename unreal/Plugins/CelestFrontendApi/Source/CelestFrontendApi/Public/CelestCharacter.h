@@ -87,6 +87,7 @@ public:
     ACelestCharacter();
     virtual void Tick(float Seconds) override;
     virtual void BeginPlay() override;
+    virtual void OnRep_PlayerState() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     void CastUnarmedMagic(class ACelestCreature* Target);
     UFUNCTION(BlueprintCallable, Category="Celest|Diagnostics") void PreviewWindGesture();

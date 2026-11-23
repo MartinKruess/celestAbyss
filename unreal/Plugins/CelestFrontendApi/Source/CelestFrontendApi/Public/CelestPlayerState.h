@@ -33,7 +33,7 @@ public:
     double ReceiveCombatHit(const CelestCombat::FDamageParts& Raw,int32 AttackerLevel,
         const CelestCombat::FRatings& Attacker,const CelestCombat::FHitRules& Rules={},int32 SkillNumber=0,
         const TArray<FCelestDebuffSpec>& Effects={},AActor* Source=nullptr,AController* SourceController=nullptr,FName DamageSchool=NAME_None);
-    UPROPERTY(ReplicatedUsing=OnStatsChanged) TArray<FCelestCreatureDebuff> Debuffs;
+    UPROPERTY(ReplicatedUsing=OnRep_Debuffs) TArray<FCelestCreatureDebuff> Debuffs;
     bool ApplyDebuffEffect(int32 Number,AActor* Source,AController* SourceController,const FCelestDebuffSpec& Spec);
     void ProcessDebuffs();
     void ClearDebuffs();
@@ -183,4 +183,5 @@ private:
     void RevealSkills();
     bool Recalculate();
     UFUNCTION() void OnStatsChanged();
+    UFUNCTION() void OnRep_Debuffs();
 };

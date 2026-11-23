@@ -40,6 +40,9 @@ foreach($path in Get-RelocatedGreatswordAnimationPaths){
 foreach($path in Get-IceLanceV2AssetPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
+foreach($path in Get-IceVineAssetPaths){
+ $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
+}
 $changed=@()
 foreach($job in $jobs){
  $source=Get-Item -LiteralPath $job.source
@@ -78,11 +81,12 @@ if(!(Test-Path (Join-Path $repoRoot ('unreal/'+$obsoleteRelative))) -and (Test-P
  Remove-Item -LiteralPath $obsolete
 }
 $gameConfig=Join-Path $targetRoot 'Config/DefaultGame.ini'
-$cookLine='+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")'
 $gameText=if(Test-Path -LiteralPath $gameConfig){Get-Content -LiteralPath $gameConfig -Raw}else{''}
-if(!$gameText.Contains($cookLine)){
+$cookLines=@('+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/IceVines")')
+$missingCookLines=@($cookLines | Where-Object { !$gameText.Contains($_) })
+if($missingCookLines.Count){
  if(Test-Path -LiteralPath $gameConfig){$saved=Join-Path $backup 'Config/DefaultGame.ini';New-Item -ItemType Directory -Path (Split-Path $saved) -Force |Out-Null;Copy-Item -LiteralPath $gameConfig -Destination $saved}
- Add-Content -LiteralPath $gameConfig -Value ("`n[/Script/UnrealEd.ProjectPackagingSettings]`n"+$cookLine)
+ Add-Content -LiteralPath $gameConfig -Value ("`n[/Script/UnrealEd.ProjectPackagingSettings]`n"+($missingCookLines -join "`n"))
 }
 @{backup=$backup;files=$changed;retiredHeader=$obsoleteRelative;installedAtUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $repoRoot 'tmp/combat-reuse-installed.json') -Encoding utf8
 Write-Output ('Verified '+$changed.Count+' installed files. Backup: '+$backup)
