@@ -9,6 +9,8 @@ from OpenIceVineBindingPrototype import COIL_ENTRY, VINE_RADIUS, cross, dot, uni
 
 SIDES = 10
 RING_SPACING = 3.5
+RING_UVS = tuple(u.Vector2D(.5 + .5 * cos(tau * side / SIDES), .5 + .5 * sin(tau * side / SIDES))
+                 for side in range(SIDES))
 THORNS = ((19, 8, 7), (42, 10, 9), (69, 8, 8), (97, 7, 7),
           (127, 6, 6), (156, 7, 7), (187, 5, 6), (217, 6, 6), (247, 4, 5), (273, 4, 5))
 
@@ -29,7 +31,7 @@ def sample_rings(points):
 
 
 def draw_gallery_vine(mesh, points, base, axis, entry_hint, coiled=True):
-    vertices, colors, faces = [], [], []
+    vertices, ring_uvs, surface_uvs, faces = [], [], [], []
     rings = sample_rings(points)
     if len(rings) < 2:
         mesh.reset()
@@ -71,10 +73,14 @@ def draw_gallery_vine(mesh, points, base, axis, entry_hint, coiled=True):
             vertex = (center + normal * (width * lateral) + binormal * (.68 * width * vertical)
                       + thorn_axis * (thorn * crest) + tangent * (sweep * crest))
             vertices.append(vertex)
-            colors.append(u.LinearColor(.56 + .18 * lateral, .34 + .25 * (side % 2), 0, 1))
+            # Arc length and ring angle stay attached to the surface as it bends.
+            frost = .45 * (1 - tip_scale) + .55 * min(1.0, thorn * crest / 8)
+            surface_uvs.append(u.Vector2D(distance / 82, frost))
+        ring_uvs.extend(RING_UVS)
     tip = len(vertices)
     vertices.append(points[-1])
-    colors.append(u.LinearColor(.94, .95, 0, 1))
+    surface_uvs.append(u.Vector2D(total / 82, 1))
+    ring_uvs.append(u.Vector2D(.5, .5))
     for side in range(1, SIDES - 1):
         faces.append((0, side, side + 1))
     for start in range(0, tip - SIDES, SIDES):
@@ -88,9 +94,8 @@ def draw_gallery_vine(mesh, points, base, axis, entry_hint, coiled=True):
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.set_editor_property("vertices", vertices)
     buffers.set_editor_property("triangles", [u.IntVector(*face) for face in faces])
-    buffers.set_editor_property("uv0", [u.Vector2D((p.x + p.z * .3) / 150, (p.y + p.z * .25) / 150)
-                                        for p in vertices])
-    buffers.set_editor_property("vertex_colors", colors)
+    buffers.set_editor_property("uv0", ring_uvs)
+    buffers.set_editor_property("uv1", surface_uvs)
     mesh.reset()
     u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
-    u.GeometryScript_Normals.set_per_face_normals(mesh)
+    u.GeometryScript_Normals.set_per_vertex_normals(mesh)

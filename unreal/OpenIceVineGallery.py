@@ -10,10 +10,11 @@ import unreal as u
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
+from BuildIceVineSurface import MATERIAL_PATH
 from IceVineGalleryShape import draw_gallery_vine as draw_vine
 from IceVineBindingZones import GOLEM_MESH, PROFILES, QUINN_MESH, WOLF_MESH
 from OpenIceVineBindingPrototype import (
-    BIND, CAST_START, GROWTH, HOLD, ICE_DIR, INTERRUPT, LIMIT, LOOP, MATERIAL_NAME,
+    BIND, CAST_START, GROWTH, HOLD, INTERRUPT, LIMIT, LOOP,
     MOTION, RELEASE, SPAWN, STOP_POSE, UP, VINE_COUNT, find_ground,
     path_length, plan_vines, sample_path, visible_path, zone_frame,
 )
@@ -204,7 +205,7 @@ def open_gallery():
     for light in actors.get_all_level_actors():
         if isinstance(light, u.DirectionalLight):
             light.light_component.set_mobility(u.ComponentMobility.MOVABLE)
-    ice = u.load_asset(f"{ICE_DIR}/{MATERIAL_NAME}")
+    ice = u.load_asset(MATERIAL_PATH)
     assert ice
     camera = u.Vector(60, -1050, 370)
     existing = {actor.get_actor_label(): actor for actor in actors.get_all_level_actors()
