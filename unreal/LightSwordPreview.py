@@ -140,6 +140,7 @@ return float4(tint * Strength, step(0., depth));
 
 class LightSwordPreview:
     def __init__(self, actors, origin, field_scale=1.):
+        self.editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
         target = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin, u.Rotator(yaw=-90))
         target.set_actor_label("Schwert des Lichts – Markiertes Ziel")
         mannequin = target.skeletal_mesh_component
@@ -190,18 +191,18 @@ class LightSwordPreview:
         ring.set_cast_shadow(False)
         self.mark_look = ring.create_dynamic_material_instance(0, target_material())
         assert self.mark_look
-        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
-        core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
-        glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
-        self.embers = [
-            gold_mote(actors, sphere, glow if i % 3 == 0 else core, "Funke an der Klinge", origin,
-                      u.LinearColor(2.9, 1.58, .38, 1))
-            for i in range(24)
-        ]
-        self.field = GoldField(actors, field_center, field_scale)
+        spark = u.load_asset("/Game/Combat/Healing/Drafts/M_HealingSpark")
+        assert spark
+        self.spell_spark = u.MaterialLibrary.create_dynamic_material_instance(self.sword, spark)
+        assert self.spell_spark
+        self.spell_spark.set_vector_parameter_value("Tint", u.LinearColor(2.65, 1.61, .52, 1))
+        self.embers = [spawn_spark(actors, plane, self.spell_spark, "Feiner Klingenfunke", origin)
+                       for _ in range(40)]
+        self.field = GoldField(actors, field_center, field_scale, plane, self.spell_spark)
 
     def update(self, age):
-        self.field.update(age)
+        camera, _ = self.editor.get_level_viewport_camera_info()
+        self.field.update(age, camera)
         visible = REVEAL <= age < FINISH
         self.sword.set_is_temporarily_hidden_in_editor(not visible)
         marked = age < PLANTED + .20
@@ -224,30 +225,30 @@ class LightSwordPreview:
             self.sword.set_actor_location(tip - self.tip_offset, False, False)
             strength = 1. - max(0., (age - FADE) / (FINISH - FADE))
             self.look.set_scalar_parameter_value("Strength", strength)
-            self.update_embers(age, tip, strength)
+            self.update_embers(age, tip, strength, camera)
         else:
             for ember in self.embers:
                 ember.set_is_temporarily_hidden_in_editor(True)
 
-    def update_embers(self, age, tip, strength):
+    def update_embers(self, age, tip, strength, camera):
         airborne = age < PLANTED
         ground = self.impact_point.z - HIT_HEIGHT
         envelope = min(1., (age - REVEAL) / .15) * strength
         if not airborne:
-            envelope *= .70
+            envelope *= .83
+        self.spell_spark.set_scalar_parameter_value("Fade", envelope * .74)
         for i, ember in enumerate(self.embers):
-            phase = (age * (.47 + .04 * (i % 4)) + i * .61803399) % 1.
-            azimuth = i * 2.39996 + phase * math.tau * 1.8 + age * 1.15
-            radius = (18. + 5. * (i % 5)) * (.68 + .45 * phase)
+            phase = (age * (.18 + .03 * (i % 5)) + i * .61803399) % 1.
+            azimuth = i * 2.39996 + age * (1.25 + .07 * (i % 7)) + .24 * math.sin(age * 2.9 + i)
+            radius = 16. + 5. * (i % 7) + 4. * math.sin(age * 2.1 + i)
             distance = self.blade_length * phase
             point = tip - self.down * distance + self.cross_axis * (math.cos(azimuth) * radius)
             point += u.Vector(0, math.sin(azimuth) * radius, 0)
             active = ground + 8. < point.z <= ground + self.reveal_height
             ember.set_is_temporarily_hidden_in_editor(not active)
             if active:
-                size = (.034 + .009 * (i % 5)) * math.sin(math.pi * phase) * envelope
-                ember.set_actor_location(point, False, False)
-                ember.set_actor_scale3d(u.Vector(size, size, size * 1.2))
+                size = (.012 + .005 * (i % 5)) * math.sin(math.pi * phase) ** .5
+                place_spark(ember, point, camera, size)
 
 
 def target_material():
@@ -337,13 +338,18 @@ def spawn_mesh(actors, asset, name, point):
     return actor
 
 
-def gold_mote(actors, sphere, glow, label, point, hot):
-    mote = spawn_mesh(actors, sphere, label, point)
-    tint = mote.static_mesh_component.create_dynamic_material_instance(0, glow)
-    assert tint
-    tint.set_vector_parameter_value("EnergyColor", u.LinearColor(.65, .29, .055, 1))
-    tint.set_vector_parameter_value("HotColor", hot)
-    return mote
+def spawn_spark(actors, plane, material_instance, label, origin):
+    actor = spawn_mesh(actors, plane, label, origin)
+    actor.static_mesh_component.set_material(0, material_instance)
+    return actor
+
+
+def place_spark(actor, point, camera, size):
+    normal = camera - point
+    tangent = u.Vector(-normal.y, normal.x, 0)
+    actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(normal, tangent), False)
+    actor.set_actor_location(point, False, False)
+    actor.set_actor_scale3d(u.Vector(size, size, 1.))
 
 
 def holy_ring(actors, origin, radius):
@@ -362,34 +368,23 @@ def holy_ring(actors, origin, radius):
 
 
 class GoldField:
-    def __init__(self, actors, origin, display_scale):
+    def __init__(self, actors, origin, display_scale, plane, spark):
         self.origin = origin
         self.radius = FIELD_RADIUS_CM * display_scale
-        plane = u.load_asset("/Engine/BasicShapes/Plane")
         self.floor = spawn_mesh(actors, plane, "Goldenes Bufffeld", origin + u.Vector(0, 0, 1.5))
         width = 2.10 * self.radius / 100.
         self.floor.set_actor_scale3d(u.Vector(width, width, 1))
         self.look = self.floor.static_mesh_component.create_dynamic_material_instance(0, field_material())
         assert self.look
         self.holy = holy_ring(actors, origin, self.radius * .985)
-        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
-        glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
-        core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
-        self.link_height = 103. if display_scale == 1. else 53.
-        self.links = []
-        for x, y in ((1, 0), (0, 1), (-1, 0), (0, -1)):
-            offset = u.Vector(x, y, 0) * (self.radius * .941)
-            lights = [gold_mote(actors, sphere, core, "Wandernder Lichtpunkt", origin,
-                                u.LinearColor(2.7, 1.64, .54, 1)) for _ in range(5)]
-            self.links.append((offset, lights))
         self.motes = []
         for i, fraction in enumerate((.66, .94, .43, .82, .71, .52, .88, .62)):
             angle = i * 2.39996
             offset = u.Vector(math.cos(angle), math.sin(angle), 0) * (self.radius * fraction)
-            mote = gold_mote(actors, sphere, glow, "Goldpartikel", origin + offset, u.LinearColor(1.8, 1.0, .22, 1))
+            mote = spawn_spark(actors, plane, spark, "Feiner Feldfunke", origin + offset)
             self.motes.append((mote, offset, fraction))
 
-    def update(self, age):
+    def update(self, age, camera):
         visible = PLANTED <= age < FINISH
         self.floor.set_is_temporarily_hidden_in_editor(not visible)
         field_age = age - PLANTED
@@ -401,23 +396,11 @@ class GoldField:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
             self.look.set_scalar_parameter_value("FieldAge", field_age)
-        for index, (offset, lights) in enumerate(self.links):
-            end_height = self.link_height + 6. * math.sin(field_age * 2.7 + index * .55)
-            for point, light in enumerate(lights):
-                phase = (field_age * .92 + point / len(lights) + index * .105) % 1.
-                active = visible and phase < sweep
-                light.set_is_temporarily_hidden_in_editor(not active)
-                if active:
-                    # Keep the linked dots slightly above the width of the ground wash.
-                    height = 34. + (end_height - 34.) * phase ** 2 - 20. * math.sin(math.pi * phase)
-                    light.set_actor_location(self.origin + offset * phase + u.Vector(0, 0, height), False, False)
-                    size = .063 * math.sin(math.pi * phase) ** .6 * strength
-                    light.set_actor_scale3d(u.Vector(size * 1.22, size, size))
         for i, (mote, offset, fraction) in enumerate(self.motes):
             active = visible and sweep >= fraction
             mote.set_is_temporarily_hidden_in_editor(not active)
             if active:
                 phase = (field_age * (.55 + .06 * i) + .24 * i) % 1.
-                size = .075 * math.sin(math.pi * phase) * strength
-                mote.set_actor_location(self.origin + offset + u.Vector(0, 0, 8 + 38 * phase), False, False)
-                mote.set_actor_scale3d(u.Vector(size, size, size * 1.35))
+                size = (.025 + .005 * (i % 3)) * math.sin(math.pi * phase)
+                drift = u.Vector(5. * math.sin(i + phase * math.tau), 4. * math.cos(i + phase * math.tau), 8 + 38 * phase)
+                place_spark(mote, self.origin + offset + drift, camera, size)
