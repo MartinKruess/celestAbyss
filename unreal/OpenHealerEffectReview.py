@@ -112,7 +112,7 @@ def make_review(focus=None):
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
-    sphere_material = review_ice("M_HealerIceReview_Sphere", 3, 7, .42, .22)
+    sphere_material = review_ice("M_HealerIceReview_CrystalSphere", 3, 7, .27, .14, opacity=(.89, .96))
     shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
     ice = IceLanceV2Preview(actors, stations[ICE_LANCE], review_material=lance_material)
     vines = IceVinesPreview(actors, stations[ICE_VINES])
@@ -142,6 +142,7 @@ def make_review(focus=None):
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
+                       ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
     }.get(focus, [("healer-stations", .85)])
 

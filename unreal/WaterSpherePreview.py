@@ -1,6 +1,7 @@
 """Preview the Healer's crystallized projectile and its impact on the review map."""
 
 import math
+import random
 
 import unreal as u
 
@@ -12,6 +13,8 @@ FREEZE_TIME = .36
 IMPACT_TIME = CAST_TIME + .42
 FINISH = IMPACT_TIME + .52
 RADIUS = 24.0
+FLIGHT_STRETCH = .18
+BREAK_TIME = .075
 DROPLETS = (
     ((-49, -14, 28), 3.0, .000),
     ((-10, 16, 56), 2.4, .012),
@@ -22,39 +25,79 @@ DROPLETS = (
 )
 
 
-def build_sphere_mesh(mesh):
-    sides = 14
-    latitudes = (-1.16, -.77, -.38, 0, .40, .76, 1.16)
-    vertices = [u.Vector(0, 0, -RADIUS)]
-    for ring, latitude in enumerate(latitudes):
-        for side in range(sides):
-            azimuth = math.tau * (side + .5 * (ring % 2)) / sides
-            radius = RADIUS * (1 + .048 * math.sin(side * 12.1 + ring * 7.3))
-            vertices.append(u.Vector(radius * math.cos(latitude) * math.cos(azimuth),
-                                     radius * math.cos(latitude) * math.sin(azimuth),
-                                     radius * math.sin(latitude)))
-    vertices.append(u.Vector(0, 0, RADIUS))
-
-    triangles = []
-    top_ring = 1 + (len(latitudes) - 1) * sides
-    for side in range(sides):
-        other = (side + 1) % sides
-        triangles.append(u.IntVector(0, 1 + side, 1 + other))
-        for ring in range(len(latitudes) - 1):
-            a, b = 1 + ring * sides + side, 1 + ring * sides + other
-            triangles.extend((u.IntVector(a, a + sides, b), u.IntVector(b, a + sides, b + sides)))
-        triangles.append(u.IntVector(len(vertices) - 1, top_ring + other, top_ring + side))
-
+def build_mesh(mesh, vertices, faces, uv_scale):
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.set_editor_property("vertices", vertices)
-    buffers.set_editor_property("triangles", triangles)
-    buffers.set_editor_property("uv0", [u.Vector2D((v.x + v.y) / (2 * RADIUS), v.z / RADIUS) for v in vertices])
+    buffers.set_editor_property("triangles", [u.IntVector(a, c, b) for a, b, c in faces])
+    buffers.set_editor_property("uv0", [u.Vector2D((v.x + .35 * v.y) / uv_scale,
+                                                   (v.z + .48 * v.y) / uv_scale) for v in vertices])
     buffers.set_editor_property("vertex_colors", [u.LinearColor(.65 + .23 * math.sin(i * 2.1),
                                                               .40 + .30 * math.cos(i * 1.3), 0, 1)
                                                  for i in range(len(vertices))])
     u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
-    assert mesh.get_triangle_count() == len(triangles)
+    assert mesh.get_triangle_count() == len(faces)
     assert u.GeometryScript_MeshQueries.get_is_closed_mesh(mesh)
+
+
+def unit(vector):
+    return vector * (1 / vector.length())
+
+
+def build_sphere_mesh(mesh):
+    # Subdivide an icosahedron so the surface has no repeating latitude bands.
+    phi = (1 + math.sqrt(5)) / 2
+    directions = [unit(u.Vector(*point)) for point in (
+        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
+        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
+        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
+    )]
+    faces = [
+        (0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11),
+        (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
+        (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9),
+        (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1),
+    ]
+    for _ in range(2):
+        edges = {}
+
+        def midpoint(first, second):
+            edge = tuple(sorted((first, second)))
+            if edge not in edges:
+                edges[edge] = len(directions)
+                directions.append(unit(directions[first] + directions[second]))
+            return edges[edge]
+
+        subdivided = []
+        for a, b, c in faces:
+            ab, bc, ca = midpoint(a, b), midpoint(b, c), midpoint(c, a)
+            subdivided.extend(((a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)))
+        faces = subdivided
+
+    rng = random.Random(68)
+    vertices = []
+    for direction in directions:
+        jitter = u.Vector(*(rng.uniform(-.043, .043) for _ in range(3)))
+        normal = unit(direction + jitter)
+        swell = .055 * math.sin(normal.x * 3 + normal.z * 4) + .037 * math.cos(normal.y * 6 - normal.x * 2)
+        radius = RADIUS * (1 + swell + rng.uniform(-.021, .021))
+        vertices.append(u.Vector(normal.x * radius, normal.y * radius * .95, normal.z * radius * 1.04))
+    build_mesh(mesh, vertices, faces, 2 * RADIUS)
+    u.GeometryScript_Normals.set_per_vertex_normals(mesh)
+    return max(vertex.x for vertex in vertices)
+
+
+def build_fragment_mesh(mesh, rng, length):
+    width = length * rng.uniform(.32, .79)
+    thickness = length * rng.uniform(.12, .32)
+    outline = ((-.54, -.19), (.03, -.52), (.53, rng.uniform(-.17, .13)), (-.14, .56))
+    vertices = [u.Vector(x * length, y * width, thickness * rng.uniform(.30, .70)) for x, y in outline]
+    vertices.extend(u.Vector(x * length * .72, y * width * .85, -thickness * rng.uniform(.35, .7))
+                    for x, y in outline)
+    faces = [(0, 1, 2), (0, 2, 3), (4, 6, 5), (4, 7, 6)]
+    for top in range(4):
+        other = (top + 1) % 4
+        faces.extend(((top, top + 4, other), (other, top + 4, other + 4)))
+    build_mesh(mesh, vertices, faces, RADIUS)
     u.GeometryScript_Normals.set_per_face_normals(mesh)
 
 
@@ -65,10 +108,14 @@ class WaterSpherePreview:
         self.sphere = actors.spawn_actor_from_class(u.DynamicMeshActor, self.start)
         self.sphere.set_actor_label("Wassersphäre – Kristallkugel")
         component = self.sphere.get_dynamic_mesh_component()
-        build_sphere_mesh(component.get_dynamic_mesh())
+        self.front = build_sphere_mesh(component.get_dynamic_mesh())
+        self.forward = unit(self.impact - self.start)
+        self.contact = self.impact + self.forward * (self.front * (1 + FLIGHT_STRETCH))
         ice = u.load_asset(f"{ASSET_DIR}/{MATERIAL_NAME}")
         assert ice
         component.set_material(0, ice_material or ice)
+        self.crystal_material = component.create_dynamic_material_instance(0)
+        assert self.crystal_material
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
         smooth_sphere = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
@@ -83,22 +130,29 @@ class WaterSpherePreview:
         liquid.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         liquid.set_cast_shadow(False)
         self.build_droplets(actors, smooth_sphere, water_material)
-        splinter = u.load_asset("/Game/Combat/VFX/IceVines/SM_IceVines_Splinter")
-        assert splinter
+        self.build_fragments(actors, shard_material or ice_material or ice)
+
+    def build_fragments(self, actors, material):
+        rng = random.Random(168)
         self.fragments = []
-        for index in range(12):
-            angle = index * math.tau / 12
-            fragment = actors.spawn_actor_from_class(u.StaticMeshActor, self.impact)
+        lengths = (19., 16., 14., 11., 9., 8., 7., 6., 5., 5., 4., 4., 3., 3., 2., 2.)
+        for index, length in enumerate(lengths):
+            angle = index * 2.399963 + rng.uniform(-.24, .24)
+            lateral = u.Vector(0, math.cos(angle), math.sin(angle))
+            fragment = actors.spawn_actor_from_class(u.DynamicMeshActor, self.contact)
             fragment.set_actor_label("Wassersphäre – Eissplitter")
-            part = fragment.static_mesh_component
-            part.set_mobility(u.ComponentMobility.MOVABLE)
-            part.set_static_mesh(splinter)
-            part.set_material(0, shard_material or ice_material or ice)
+            part = fragment.get_dynamic_mesh_component()
+            build_fragment_mesh(part.get_dynamic_mesh(), rng, length)
+            part.set_material(0, material)
             part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-            spread = 95 + 16 * (index % 4)
-            velocity = u.Vector(58 + math.cos(angle * 3) * 84, math.cos(angle) * spread,
-                                38 + math.sin(angle) * spread)
-            self.fragments.append((fragment, velocity, .62 + .23 * (index % 5), angle))
+            # The front face breaks outward. Larger chips mostly recoil from the contact plane.
+            downrange = rng.uniform(-205, -45) if index < 5 else rng.uniform(-230, 46)
+            velocity = u.Vector(downrange, 0, 10) + lateral * rng.uniform(96, 192)
+            offset = u.Vector(-rng.uniform(0, 8), 0, 0) + lateral * rng.uniform(1, 7)
+            direction = u.MathLibrary.make_rot_from_x(velocity)
+            spin = u.Rotator(pitch=rng.uniform(-370, 370), yaw=rng.uniform(-290, 290),
+                             roll=rng.uniform(-540, 540))
+            self.fragments.append((fragment, offset, velocity, direction, spin, rng.uniform(.28, .51)))
 
     def build_droplets(self, actors, droplet_mesh, water_material):
         self.droplets = []
@@ -132,24 +186,32 @@ class WaterSpherePreview:
         if liquid:
             scale = RADIUS / 50 * .90 * (age / FREEZE_TIME) ** .65
             self.liquid.set_actor_scale3d(u.Vector(scale, scale, scale * .95))
-        frozen = FREEZE_TIME <= age < IMPACT_TIME
+        elapsed = age - IMPACT_TIME
+        frozen = FREEZE_TIME <= age < IMPACT_TIME + BREAK_TIME
         self.sphere.set_is_temporarily_hidden_in_editor(not frozen)
         if frozen:
-            travel = max(0., (age - CAST_TIME) / (IMPACT_TIME - CAST_TIME))
+            travel = min(1., max(0., (age - CAST_TIME) / (IMPACT_TIME - CAST_TIME)))
             scale = min(1., .90 + .10 * (age - FREEZE_TIME) / (CAST_TIME - FREEZE_TIME))
-            self.sphere.set_actor_location(self.start + (self.impact - self.start) * travel, False, False)
-            self.sphere.set_actor_scale3d(u.Vector(scale * (1 + .18 * travel), scale, scale))
-            moving = max(0., age - CAST_TIME)
-            self.sphere.set_actor_rotation(u.Rotator(pitch=moving * 210, yaw=moving * 105, roll=moving * 270), False)
+            compression = max(0., elapsed / BREAK_TIME)
+            stretch = scale * (1 + FLIGHT_STRETCH * travel) * (1 - .81 * compression)
+            width = scale * (1 - .55 * compression)
+            location = self.start + (self.impact - self.start) * travel
+            if elapsed >= 0:
+                location = self.contact - self.forward * (self.front * stretch)
+            self.sphere.set_actor_location(location, False, False)
+            self.sphere.set_actor_scale3d(u.Vector(stretch, width, width))
+            self.crystal_material.set_scalar_parameter_value("IceIntegrity", 1 - compression ** 1.3)
+            moving = min(IMPACT_TIME - CAST_TIME, max(0., age - CAST_TIME))
+            self.sphere.set_actor_rotation(u.Rotator(roll=moving * 325), False)
 
-        bursting = IMPACT_TIME <= age < FINISH
-        for fragment, velocity, size, angle in self.fragments:
+        for fragment, offset, velocity, direction, spin, lifespan in self.fragments:
+            bursting = 0 <= elapsed < lifespan
             fragment.set_is_temporarily_hidden_in_editor(not bursting)
             if bursting:
-                elapsed = age - IMPACT_TIME
-                offset = velocity * (.09 + elapsed) + u.Vector(0, 0, -240 * elapsed ** 2)
-                fragment.set_actor_location(self.impact + offset, False, False)
-                fragment.set_actor_rotation(u.Rotator(pitch=elapsed * 520, yaw=math.degrees(angle),
-                                                      roll=elapsed * 380), False)
-                scale = size * min(1., (FINISH - age) / .18)
-                fragment.set_actor_scale3d(u.Vector(scale, scale, scale * 1.45))
+                location = self.contact + offset + velocity * elapsed + u.Vector(0, 0, -240 * elapsed ** 2)
+                fragment.set_actor_location(location, False, False)
+                fragment.set_actor_rotation(u.Rotator(pitch=direction.pitch + spin.pitch * elapsed,
+                                                      yaw=direction.yaw + spin.yaw * elapsed,
+                                                      roll=direction.roll + spin.roll * (.12 + elapsed)), False)
+                scale = min(1., (lifespan - elapsed) / .14)
+                fragment.set_actor_scale3d(u.Vector(scale, scale, scale))

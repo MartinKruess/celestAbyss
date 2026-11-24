@@ -39,13 +39,16 @@ def texture(variant, channel):
     return u.load_asset(path) if u.EditorAssetLibrary.does_asset_exist(path) else None
 
 
-def ice(name, body_variant, frost_variant, amount, scatter, cut=False):
+def ice(name, body_variant, frost_variant, amount, scatter, cut=False, opacity=None):
     body_texture = texture(body_variant, "BaseColor")
     frost_texture = texture(frost_variant, "BaseColor")
     normal_texture = texture(frost_variant, "Normal")
     if not (body_texture and frost_texture and normal_texture):
         return None
-    target, created = material(name, u.BlendMode.BLEND_MASKED if cut else u.BlendMode.BLEND_OPAQUE)
+    mode = u.BlendMode.BLEND_MASKED if cut else u.BlendMode.BLEND_OPAQUE
+    if opacity:
+        mode = u.BlendMode.BLEND_TRANSLUCENT
+    target, created = material(name, mode)
     if not created:
         return target
 
@@ -74,7 +77,26 @@ def ice(name, body_variant, frost_variant, amount, scatter, cut=False):
     output(bounced_light, u.MaterialProperty.MP_EMISSIVE_COLOR)
     normal = expression(target, u.MaterialExpressionTextureSample, -290, -300,
                         texture=normal_texture, sampler_type=u.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-    assert EDIT.connect_material_property(normal, "RGB", u.MaterialProperty.MP_NORMAL)
+    if opacity:
+        target.set_editor_property("translucency_lighting_mode",
+                                   u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+        coverage = expression(target, u.MaterialExpressionLinearInterpolate, -45, 525,
+                              const_a=opacity[0], const_b=opacity[1])
+        connect(mask, coverage, "Alpha")
+        integrity = expression(target, u.MaterialExpressionScalarParameter, -270, 630,
+                               parameter_name="IceIntegrity", default_value=1.0)
+        final_coverage = expression(target, u.MaterialExpressionMultiply, 155, 525)
+        connect(coverage, final_coverage, "A")
+        connect(integrity, final_coverage, "B")
+        output(final_coverage, u.MaterialProperty.MP_OPACITY)
+        neutral = expression(target, u.MaterialExpressionConstant3Vector, -300, -510,
+                             constant=u.LinearColor(0, 0, 1, 1))
+        softened = expression(target, u.MaterialExpressionLinearInterpolate, -60, -295, const_alpha=.53)
+        connect(neutral, softened, "A")
+        connect(normal, softened, "B", "RGB")
+        output(softened, u.MaterialProperty.MP_NORMAL)
+    else:
+        assert EDIT.connect_material_property(normal, "RGB", u.MaterialProperty.MP_NORMAL)
     roughness = expression(target, u.MaterialExpressionLinearInterpolate, -50, 320, const_a=.24, const_b=.53)
     connect(mask, roughness, "Alpha")
     output(roughness, u.MaterialProperty.MP_ROUGHNESS)

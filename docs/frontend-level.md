@@ -1086,7 +1086,7 @@ Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit H
 
 ### Kristallisierte Wassersphäre (#68) auf der Heiler-Vorschaukarte
 
-`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den Effektentwurf mit einzelnen Wassertropfen. Sie bilden zunächst einen flüssigen Kern. Die Kugel gefriert kurz vor dem Abwurf bei 0,5 Sekunden und zersplittert am Auftreffpunkt. `--focus-water-sphere` öffnet die Nahansicht. Das Timing gehört zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
+`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den Effektentwurf mit einzelnen Wassertropfen. Sie bilden zunächst einen flüssigen Kern. Die Kugel gefriert kurz vor dem Abwurf bei 0,5 Sekunden. Die gefrorene Kugel hat eine unregelmäßige, leicht durchscheinende Oberfläche. Beim Auftreffen brechen verschieden große Eisstücke an der in Flugrichtung vordersten Stelle aus. `--focus-water-sphere` öffnet die Nahansicht. Das Timing gehört zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
 
 Der optionale Materialvergleich verwendet die Ice Material Pack 2-Texturen `t_texture_{3,7,9}_BaseColor` und `t_texture_{3,7}_Normal`. Die Dateien bleiben lokal unter `/Game/sAh_Ice_Materials_2/Materials/Textures`. Für die Lanze mischt der Entwurf #9 und #3, für die Kugel #3 und #7. Ohne diese Texturen nutzt die Testkarte die bestehenden Eismaterialien.
 
