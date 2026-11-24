@@ -136,7 +136,7 @@ def make_review(focus=None):
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
-        WATER_SPHERE: [("water-sphere-cast", .17), ("water-sphere-flight", .44),
+        WATER_SPHERE: [("water-sphere-gather", .085), ("water-sphere-flight", .44),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
     }.get(focus, [("healer-stations", .85)])
 

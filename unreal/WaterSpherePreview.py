@@ -11,6 +11,14 @@ CAST_TIME = .20
 IMPACT_TIME = CAST_TIME + .42
 FINISH = IMPACT_TIME + .52
 RADIUS = 24.0
+DROPLETS = (
+    ((-49, -14, 28), 3.0, .000),
+    ((-10, 16, 56), 2.4, .012),
+    ((37, -12, 45), 2.7, .023),
+    ((58, 14, 4), 3.3, .008),
+    ((31, -14, -35), 2.2, .030),
+    ((-39, 18, -37), 2.6, .017),
+)
 
 
 def build_sphere_mesh(mesh):
@@ -60,6 +68,7 @@ class WaterSpherePreview:
         component.set_material(0, ice)
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
+        self.build_droplets(actors, ice)
         splinter = u.load_asset("/Game/Combat/VFX/IceVines/SM_IceVines_Splinter")
         assert splinter
         self.fragments = []
@@ -77,7 +86,35 @@ class WaterSpherePreview:
                                 38 + math.sin(angle) * spread)
             self.fragments.append((fragment, velocity, .62 + .23 * (index % 5), angle))
 
+    def build_droplets(self, actors, ice):
+        droplet_mesh = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
+        assert droplet_mesh
+        self.droplets = []
+        for offset, radius, delay in DROPLETS:
+            droplet = actors.spawn_actor_from_class(u.StaticMeshActor, self.start)
+            droplet.set_actor_label("Wassersphäre – Wassertropfen")
+            part = droplet.static_mesh_component
+            part.set_mobility(u.ComponentMobility.MOVABLE)
+            part.set_static_mesh(droplet_mesh)
+            part.set_material(0, ice)
+            part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+            part.set_cast_shadow(False)
+            self.droplets.append((droplet, u.Vector(*offset), radius / 50, delay))
+
+    def update_gathering(self, age):
+        for droplet, offset, size, delay in self.droplets:
+            progress = (age - delay) / (.18 - delay)
+            gathering = 0 < progress < 1
+            droplet.set_is_temporarily_hidden_in_editor(not gathering)
+            if gathering:
+                # Accelerate toward the center and disappear into the growing sphere.
+                remaining = 1 - progress ** 1.45
+                scale = size * min(1., progress / .18, (1 - progress) / .28)
+                droplet.set_actor_location(self.start + offset * remaining, False, False)
+                droplet.set_actor_scale3d(u.Vector(scale, scale, scale * 1.13))
+
     def update(self, age):
+        self.update_gathering(age)
         flying = age < IMPACT_TIME
         self.sphere.set_is_temporarily_hidden_in_editor(not flying)
         if flying:

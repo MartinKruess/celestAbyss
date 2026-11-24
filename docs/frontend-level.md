@@ -1086,7 +1086,7 @@ Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit H
 
 ### Kristallisierte Wassersphäre (#68) auf der Heiler-Vorschaukarte
 
-`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den ersten Effektentwurf mit kurzem Aufbau, einer facettierten Eiskugel im Flug und Splittern am Auftreffpunkt. `--focus-water-sphere` öffnet die Nahansicht. Flug- und Splitterzeiten gehören zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
+`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den Effektentwurf mit einzelnen Wassertropfen, die kurz zur entstehenden Kugel ziehen, einer facettierten Eiskugel im Flug und Splittern am Auftreffpunkt. `--focus-water-sphere` öffnet die Nahansicht. Flug- und Splitterzeiten gehören zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
 
 ## Brecher-Laufzeiten und Trefferprüfung – 30. Oktober 2026
 
