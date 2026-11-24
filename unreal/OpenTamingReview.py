@@ -48,8 +48,8 @@ def place(actor, location, rotation, width, height):
     actor.set_actor_scale3d(u.Vector(width / 100, height / 100, 1))
 
 
-def card_rotation(location):
-    return u.MathLibrary.make_rot_from_zx(CAMERA - location, u.Vector(-1, 0, 0))
+def card_rotation(location, camera):
+    return u.MathLibrary.make_rot_from_zx(camera - location, u.Vector(-1, 0, 0))
 
 
 class Subject:
@@ -83,18 +83,21 @@ class Subject:
 
 
 class Review:
-    def __init__(self, actors):
+    def __init__(self, actors, origin, show_progress=False):
+        self.origin = origin
         plane = u.load_asset("/Engine/BasicShapes/Plane")
         self.caster = Subject(actors, "Zähmen – Figur", QUINN_MESH,
-                              "/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft", u.Vector(152, 5, 0), 12)
-        self.wolf = Subject(actors, "Zähmen – Grauwolf", WOLF_MESH, WOLF_MESH + "_Anim", u.Vector(-144, 28, 0), -69)
+                              "/Game/Combat/Animations/Prototypes/A_WindPalmPush_Draft", origin + u.Vector(152, 5, 0), 12)
+        self.wolf = Subject(actors, "Zähmen – Grauwolf", WOLF_MESH, WOLF_MESH + "_Anim", origin + u.Vector(-144, 28, 0), -69)
         self.ring, self.ring_style = make_card(actors, plane, "Zähmen – Bodenkreis", ring_material())
-        self.progress, self.progress_style = make_card(actors, plane, "Zähmen – Pfote und Fortschritt", progress_material(), 8)
-        self.title = actors.spawn_actor_from_class(u.TextRenderActor, u.Vector())
-        self.title.set_actor_label("Zähmen – Versuch und Ausgang")
-        self.title.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
-        self.title.text_render.set_world_size(13.5)
-        self.title.text_render.set_text_material(u.load_asset("/Engine/EngineMaterials/DefaultTextMaterialTranslucent"))
+        self.progress = None
+        if show_progress:
+            self.progress, self.progress_style = make_card(actors, plane, "Zähmen – Pfote und Fortschritt", progress_material(), 8)
+            self.title = actors.spawn_actor_from_class(u.TextRenderActor, u.Vector())
+            self.title.set_actor_label("Zähmen – Versuch und Ausgang")
+            self.title.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
+            self.title.text_render.set_world_size(13.5)
+            self.title.text_render.set_text_material(u.load_asset("/Engine/EngineMaterials/DefaultTextMaterialTranslucent"))
         self.wolf_glow = u.MaterialLibrary.create_dynamic_material_instance(self.wolf.actor, wolf_material())
         self.wolf_glow.set_scalar_parameter_value("BodyScale", self.wolf.scale)
         self.wolf_slots = [self.wolf.mesh.get_material(i) for i in range(self.wolf.mesh.get_num_materials())]
@@ -108,41 +111,31 @@ class Review:
             actor, _ = make_card(actors, plane, f"Zähmen – Lichtpartikel {index + 1}", mote, 1)
             self.motes.append((actor, rng.random() * 2 * pi, rng.uniform(-1, 1), rng.uniform(-1, 1), rng.random()))
 
-    def update(self, age, success):
+    def update(self, age, success, camera):
         result = max(0., age - CAST)
         channel = age < CAST
         outcome = 0 if channel else 1 if success else 2
         progress = min(1., age / CAST)
         activity = 1. if channel else 1. - smooth(result / .32)
         bound_time = min(age, CAST)
-        bound_offset = u.Vector(14. * sin(bound_time * 3.7) * smooth(bound_time / .52),
-                                6. * sin(bound_time * 2.15), 0)
+        bound_offset = u.Vector(6. * sin(bound_time * 2.1) * smooth(bound_time / .52),
+                                3. * sin(bound_time * 1.65), 0)
         lunge = 43. * smooth((result - .24) / .68) if outcome == 2 else 0.
         wolf_offset = bound_offset + u.Vector(lunge, 0, 0)
         self.wolf.actor.set_actor_location(self.wolf.location + wolf_offset, False, False)
-        self.wolf.actor.set_actor_rotation(u.Rotator(yaw=-69 + 10. * sin(bound_time * 3.1)), False)
-        self.wolf.pose(.42 + .105 * sin(bound_time * 4.4) + (.55 * result if outcome == 2 else 0.))
+        self.wolf.actor.set_actor_rotation(u.Rotator(yaw=-69 + 4. * sin(bound_time * 2.1)), False)
+        self.wolf.pose(.42 + .055 * sin(bound_time * 2.7) + (.55 * result if outcome == 2 else 0.))
         self.caster.pose(.27 + .09 * smooth(age / .48) - .17 * smooth((result - .25) / .55))
 
-        ring_origin = u.Vector(-144, 28, .55) + bound_offset
+        ring_origin = self.origin + u.Vector(-144, 28, .55) + bound_offset
         place(self.ring, ring_origin, u.Rotator(), 258, 258)
         self.ring.set_is_temporarily_hidden_in_editor(result >= .78)
         for parameter, value in (("Clock", age), ("Progress", progress), ("Outcome", outcome), ("ResultAge", result)):
             self.ring_style.set_scalar_parameter_value(parameter, value)
 
-        indicator = u.Vector(-144, 28, 133) + wolf_offset
-        place(self.progress, indicator, card_rotation(indicator), 143, 21)
-        self.progress_style.set_scalar_parameter_value("Progress", progress)
-        self.progress_style.set_scalar_parameter_value("Visibility", 1. if channel else 1. - smooth(result / .42))
-        text = f"Zähmen  ·  {int(progress * 100)} %" if channel else "Gebunden" if success else "Zähmung fehlgeschlagen"
-        text_position = indicator + u.Vector(0, 0, 17)
-        self.title.set_actor_location(text_position, False, False)
-        self.title.set_actor_rotation(u.MathLibrary.find_look_at_rotation(text_position, CAMERA), False)
-        self.title.set_is_temporarily_hidden_in_editor(result > 1.22)
-        if text != self.last_text:
-            self.title.text_render.set_text(text)
-            self.title.text_render.set_text_render_color(u.Color(174, 223, 242, 255) if channel or success else u.Color(229, 202, 190, 255))
-            self.last_text = text
+        if self.progress:
+            indicator = self.origin + u.Vector(-144, 28, 133) + wolf_offset
+            self.update_indicator(indicator, camera, progress, outcome, result)
 
         releasing = outcome == 1
         if releasing != self.releasing:
@@ -160,7 +153,7 @@ class Review:
         self.stone.set_is_temporarily_hidden_in_editor(result > .94)
         pulse = 1. - smooth(abs(result - .66) / .16) if releasing else 0.
         stone_size = (10. + 11. * pulse) * (.4 + .6 * smooth(age / .22))
-        place(self.stone, hand, card_rotation(hand), stone_size, stone_size)
+        place(self.stone, hand, card_rotation(hand, camera), stone_size, stone_size)
 
         for index, (actor, angle, lateral, height, seed) in enumerate(self.motes):
             visible = False
@@ -193,7 +186,21 @@ class Review:
                 visible = True
             actor.set_is_temporarily_hidden_in_editor(not visible)
             if visible:
-                place(actor, location, card_rotation(location), size * (1.3 if channel else 1.8), size)
+                place(actor, location, card_rotation(location, camera), size * (1.3 if channel else 1.8), size)
+
+    def update_indicator(self, indicator, camera, progress, outcome, result):
+        place(self.progress, indicator, card_rotation(indicator, camera), 143, 21)
+        self.progress_style.set_scalar_parameter_value("Progress", progress)
+        self.progress_style.set_scalar_parameter_value("Visibility", 1. - smooth(result / .42))
+        text = f"Zähmen  ·  {int(progress * 100)} %" if not outcome else "Gebunden" if outcome == 1 else "Zähmung fehlgeschlagen"
+        text_position = indicator + u.Vector(0, 0, 17)
+        self.title.set_actor_location(text_position, False, False)
+        self.title.set_actor_rotation(u.MathLibrary.find_look_at_rotation(text_position, camera), False)
+        self.title.set_is_temporarily_hidden_in_editor(result > 1.22)
+        if text != self.last_text:
+            self.title.text_render.set_text(text)
+            self.title.text_render.set_text_render_color(u.Color(229, 202, 190, 255) if outcome == 2 else u.Color(174, 223, 242, 255))
+            self.last_text = text
 
 
 def open_review():
@@ -213,7 +220,8 @@ def open_review():
         light.light_component.set_editor_property("intensity", power)
         light.light_component.set_editor_property("forward_shading_priority", int(yaw < 0))
         light.light_component.set_editor_property("cast_shadows", yaw < 0)
-    review = Review(actors)
+    show_progress = "--show-progress" in sys.argv
+    review = Review(actors, u.Vector(), show_progress)
     activate_view = u.MathLibrary.find_look_at_rotation(CAMERA, LOOK_AT)
     editor.set_level_viewport_camera_info(CAMERA, activate_view)
     viewport = levels.get_active_viewport_config_key()
@@ -245,14 +253,15 @@ def open_review():
         elif elapsed > 7 and samples:
             pending, age, success = samples.pop(0)
             editor.set_level_viewport_camera_info(CAMERA, activate_view)
-            review.update(age, success)
+            review.update(age, success, CAMERA)
             next_update = elapsed + .21
         else:
-            review.update(elapsed % LOOP, int(elapsed / LOOP) % 2 == 0)
+            review.update(elapsed % LOOP, int(elapsed / LOOP) % 2 == 0, CAMERA)
             next_update = elapsed + 1. / 30
 
     handle = u.register_slate_post_tick_callback(tick)
     u.log("Taming review ready: 3-second progress, success dissolve, and failed ring break.")
 
 
-open_review()
+if __name__ == "__main__":
+    open_review()
