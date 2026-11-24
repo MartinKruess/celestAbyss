@@ -1084,6 +1084,8 @@ Der Client zeigt die Frostkristall-Ranken an Gegnern und Spielern, solange der b
 
 Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit HUD und vollständigem Skillkatalog sowie drei sichtbare Ranken, die nach Ende der Fesselung verschwanden. Nachspannen, sichtbare Gegenwehr und die Verfeinerung von Farbe und Material gehören zur späteren Effektrunde.
 
+Eisranken haben auf allen Rängen 1 Prozent Einfrierchance beim ersten Treffer und 1 Sekunde Grunddauer für den Freeze. Fessel und eigener DoT werden separat angewandt. Aktives Permafrost erhöht diese Chance auf 2 Prozent. Gefrierbrand auf Maximalrang erhöht sie ohne Permafrost auf 11 Prozent und mit Permafrost auf 12 Prozent. Eislanze und Kristallisierte Wassersphäre haben weiterhin keine eigene Einfrierchance. Für Frostschauer sind eigene Chance und Auslösung pro Welle noch offen. Der vorgeschlagene Dauerbonus von Permafrost und die Einfrieroptik sind gesondert zu entscheiden.
+
 ### Kristallisierte Wassersphäre (#68) und Eislanze (#29)
 
 Die Kristallisierte Wassersphäre sammelt sechs Tropfen an der Zauberhand. Bei 72 Prozent der Aufladezeit gefriert der flüssige Kern zu einer unregelmäßigen, leicht durchscheinenden Kugel. Beim bestätigten Projektilkontakt gehen 32 unterschiedlich große Eisstücke von der Vorderseite aus. Die Splitter sind rein visuell. Die Migration `water-sphere-cast-half-second` setzt die Aufladezeit für Heiler und Priester auf die in der Vorschau abgestimmten 0,5 Sekunden. Abbruch, Projektilkollision und einmaliger Schaden verwenden den bestehenden Einzelzielpfad.

@@ -18,7 +18,6 @@ test('enemy modifiers and controls retain resolved rank values and durations',()
  const slow=buildProjectileRanks(get(125),'herbalist').at(-1).debuffs[0];assert.ok(Math.abs(slow.value-.1)<1e-9);assert.equal(slow.seconds,5);
 });
 test('single target debuffs and implemented areas use catalog delivery; deferred mechanics stay gated',()=>{
- const ice=buildProjectileRanks(get(30),'healer').at(-1);assert.equal(ice.debuffs.length,2);assert.equal(ice.debuffs[1].value,44);assert.equal(ice.debuffs[1].seconds,4);
  assert.equal(buildProjectileRanks(get(220),'druid').at(-1).debuffs[0].kind,'spellSuppression');
  assert.equal(buildProjectileRanks(get(61),'gladiator')[0].rangeCentimeters,200);
  for(const n of [9,100,103])assert.deepEqual(buildProjectileRanks(get(n),'herbalist'),[]);
@@ -26,6 +25,25 @@ test('single target debuffs and implemented areas use catalog delivery; deferred
   const ranks=buildProjectileRanks(get(n),'herbalist');
   assert.equal(ranks.length,get(n).maxSkillLv);
   for(const rank of ranks){assert.equal(rank.areaExecution.number,n);assert.ok(rank.areaExecution.phases.length>0);}
+ }
+});
+test('Ice Thorns adds a flat one-percent freeze to the initial hit at every rank',()=>{
+ for (const key of ['healer','priest','druid','alchemist']) {
+  const ranks=buildProjectileRanks(get(30),key);
+  assert.equal(ranks.length,10);
+  for (const rank of ranks) {
+   assert.deepEqual(rank.debuffs.map(effect=>effect.kind),['root','dot','freeze']);
+   const freeze=rank.debuffs[2];
+   assert.equal(freeze.chance,.01);
+   assert.equal(freeze.seconds,1);
+   assert.notEqual(freeze.group,rank.debuffs[1].group);
+  }
+  const dot=ranks.at(-1).debuffs[1];
+  assert.equal(dot.value,44);
+  assert.equal(dot.seconds,4);
+ }
+ for (const number of [29,68]) {
+  assert.ok(buildProjectileRanks(get(number),'healer').every(rank=>!rank.debuffs?.some(effect=>effect.kind==='freeze')));
  }
 });
 test('freeze protection shares the successful freeze roll and never applies independently',()=>{
