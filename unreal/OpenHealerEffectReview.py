@@ -3,7 +3,7 @@
 Run in FrontendApiHost with "py <absolute path to this file>".
 The generated map loops the native healing effects and the attack previews.
 Pass --focus-ice, --focus-vines, --focus-water-sphere, --focus-energy-strike, --focus-assimilation
---focus-permafrost or --focus-frost-shower for a dedicated view.
+--focus-permafrost, --focus-frost-shower or --focus-light-sword for a dedicated view.
 """
 import json
 import math
@@ -25,6 +25,7 @@ from FrostShowerSnowPreview import FrostShowerSnowPreview
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from IceVineBindingZones import WOLF_MESH
+from LightSwordPreview import FINISH as SWORD_FINISH, HIT as SWORD_HIT, LightSwordPreview, TILT_DEGREES
 from OpenTamingReview import CAST as TAMING_CAST, LOOP as TAMING_LOOP, Review as TamingReview
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
@@ -36,12 +37,13 @@ ICE_LANCE = 29
 ICE_VINES = 30
 ENERGY_STRIKE = 36
 WATER_SPHERE = 68
+LIGHT_SWORD = 101
 TAMING = 133
 FROST_SHOWER = 239
 PERMAFROST = 240
 ASSIMILATION = 242
 REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
-ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, FROST_SHOWER, PERMAFROST, ASSIMILATION)
+ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, FROST_SHOWER, PERMAFROST, ASSIMILATION)
 COLUMNS = 4
 
 
@@ -50,7 +52,8 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in REVIEWED_COMPANION_SKILLS]
-    expected = {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, TAMING, FROST_SHOWER, PERMAFROST, ASSIMILATION}
+    expected = {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, TAMING,
+                FROST_SHOWER, PERMAFROST, ASSIMILATION}
     assert expected <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
@@ -106,9 +109,11 @@ def make_review(focus=None):
         stations[skill["nr"]] = origin
         title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190,
                         PERMAFROST: 234, ASSIMILATION: 232}.get(focus, 345) if focus else 235
-        title_offset = u.Vector(0, 45 if focus else 100, title_height)
+        title_offset = (u.Vector(190 if focus else -105, 65, 188) if skill["nr"] == LIGHT_SWORD
+                        else u.Vector(0, 45 if focus else 100, title_height))
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
-        display_name = "Kristallisierte Wassersphäre" if skill["nr"] == WATER_SPHERE else skill["skillName_de"]
+        display_name = {WATER_SPHERE: "Kristallisierte Wassersphäre", LIGHT_SWORD: "Schwert des Lichts"}.get(
+            skill["nr"], skill["skillName_de"])
         title.set_actor_label(display_name)
         text = title.text_render
         text.set_text(display_name)
@@ -137,6 +142,9 @@ def make_review(focus=None):
         if focus == FROST_SHOWER:
             center = origin + u.Vector(0, 5, 155)
             camera = origin + u.Vector(100, -1310, 910)
+        if focus == LIGHT_SWORD:
+            center = origin + u.Vector(-40, 0, 335)
+            camera = origin + u.Vector(-65, -1100, 470)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     if focus in (None, FROST_SHOWER):
@@ -158,6 +166,8 @@ def make_review(focus=None):
     previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
                 WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH),
                 PERMAFROST: (permafrost, PERMAFROST_FINISH), ASSIMILATION: (assimilation, ASSIMILATION_FINISH)}
+    if focus in (None, LIGHT_SWORD):
+        previews[LIGHT_SWORD] = LightSwordPreview(actors, stations[LIGHT_SWORD]), SWORD_FINISH
     for preview, duration in previews.values():
         preview.update(duration)
     actors.clear_actor_selection_set()
@@ -175,6 +185,8 @@ def make_review(focus=None):
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
         "fieldPreviews": ["Frostschauer"] if snow else [],
+        "lightSwordPreview": {"impactSeconds": SWORD_HIT, "tiltFromVerticalDegrees": TILT_DEGREES}
+        if LIGHT_SWORD in previews else None,
         "tamingPreview": {"castSeconds": TAMING_CAST, "progressVisible": False} if taming else None,
         "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -189,6 +201,8 @@ def make_review(focus=None):
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
+        LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-impact", SWORD_HIT + .025),
+                      ("light-sword-planted", 1.4)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
@@ -246,6 +260,7 @@ def make_review(focus=None):
                 preview.update(sample)
                 if focus is None:
                     permafrost.update(.33)
+                    previews[LIGHT_SWORD][0].update(1.4)
                 if taming:
                     taming.update(1.92, True, view)
             capture_until = elapsed + .22
@@ -258,6 +273,8 @@ if "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLi
     make_review(WATER_SPHERE)
 elif "--focus-energy-strike" in sys.argv:
     make_review(ENERGY_STRIKE)
+elif "--focus-light-sword" in sys.argv:
+    make_review(LIGHT_SWORD)
 elif "--focus-assimilation" in sys.argv:
     make_review(ASSIMILATION)
 elif "--focus-permafrost" in sys.argv or "-CelestFocusPermafrost" in u.SystemLibrary.get_command_line():
