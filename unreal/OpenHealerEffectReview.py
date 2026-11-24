@@ -205,7 +205,7 @@ def make_review(focus=None):
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
         LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-flight", .48), ("light-sword-impact", SWORD_HIT + .025),
                       ("light-sword-field-wave", SWORD_PLANTED + .36), ("light-sword-field", 2.15),
-                      ("light-sword-gold-detail", 2.15)],
+                      ("light-sword-gold-detail", 2.15), ("light-sword-guard-detail", 2.15)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
@@ -256,7 +256,12 @@ def make_review(focus=None):
             if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
-            if pending_capture == "light-sword-gold-detail":
+            if pending_capture == "light-sword-guard-detail":
+                guard_center = stations[LIGHT_SWORD] + u.Vector(-32, 0, 208)
+                guard_camera = guard_center + u.Vector(0, -260, 23)
+                editor.set_level_viewport_camera_info(
+                    guard_camera, u.MathLibrary.find_look_at_rotation(guard_camera, guard_center))
+            elif pending_capture == "light-sword-gold-detail":
                 blade_center = stations[LIGHT_SWORD] + u.Vector(-18, 0, 176)
                 blade_camera = blade_center + u.Vector(25, -625, 82)
                 editor.set_level_viewport_camera_info(

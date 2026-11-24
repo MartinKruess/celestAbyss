@@ -7,15 +7,89 @@ import unreal as u
 from HealerIceReviewMaterials import REVIEW
 
 
-ASSET = f"{REVIEW}/SM_LightSwordAtlasCollaredReview"
+ASSET = f"{REVIEW}/SM_LightSwordAtlasContinuousReview"
 ATLAS_WIDTH = 1774.
 ATLAS_HEIGHT = 887.
+
+
+def triangulate(outline):
+    def area(a, b, c):
+        ax, az = outline[a]
+        bx, bz = outline[b]
+        cx, cz = outline[c]
+        return (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
+
+    remaining = list(range(len(outline)))
+    triangles = []
+    while len(remaining) > 3:
+        for i, b in enumerate(remaining):
+            a = remaining[i - 1]
+            c = remaining[(i + 1) % len(remaining)]
+            if area(a, b, c) <= 1.e-5:
+                continue
+            if any(min(area(a, b, j), area(b, c, j), area(c, a, j)) > -1.e-6
+                   for j in remaining if j not in (a, b, c)):
+                continue
+            triangles.append((a, b, c))
+            remaining.pop(i)
+            break
+        else:
+            raise ValueError("The light sword outline must be a simple counter-clockwise polygon")
+    return triangles + [tuple(remaining)]
+
+
+def inset_outline(outline):
+    result = []
+    for i, (x, z) in enumerate(outline):
+        ax, az = outline[i - 1]
+        bx, bz = outline[(i + 1) % len(outline)]
+        incoming = math.hypot(x - ax, z - az)
+        outgoing = math.hypot(bx - x, bz - z)
+        nx, nz = -(z - az) / incoming, (x - ax) / incoming
+        mx, mz = -(bz - z) / outgoing, (bx - x) / outgoing
+        offset = min(.33, .24 * incoming, .24 * outgoing) / max(.40, 1. + nx * mx + nz * mz)
+        result.append((x + (nx + mx) * offset, z + (nz + mz) * offset))
+    return result
+
+
+def add_blade_and_guard(vertices, uv, colors, triangles):
+    # One perimeter from the guard's shoulder, along the narrow throat and its
+    # outward point, then down the blade. Mirror the contour about the center.
+    shoulder_pixels = (
+        (774., 149.), (758., 175.), (730., 185.), (690., 195.),
+        (652., 192.), (629., 164.), (608., 181.), (584., 199.), (565., 217.),
+        (593., 216.), (615., 228.), (630., 248.), (647., 230.), (670., 221.),
+        (700., 226.), (724., 241.), (738., 258.), (744., 275.),
+        (747., 294.), (747., 308.), (743., 320.), (735., 331.), (725., 342.),
+        (734., 352.), (741., 365.), (746., 381.), (749., 399.), (751., 426.),
+    )
+    shoulder = [((px - 799.) * .104, 17. + (py - 214.) * .122) for px, py in shoulder_pixels]
+    edge = shoulder + [(-4.99, 80.), (-4.90, 104.), (-4.36, 111.),
+                       (-2.50, 117.), (-.53, 121.2)]
+    outline = [(0., 17. + (139. - 214.) * .122), *[(-x, z) for x, z in edge], (0., 122.), *reversed(edge)]
+    face = inset_outline(outline)
+    cap = triangulate(face)
+    span = len(outline)
+    start = len(vertices)
+    for contour, depth in ((face, -1.44), (outline, -.61), (outline, .61), (face, 1.44)):
+        for x, z in contour:
+            vertices.append(u.Vector(x, depth, z))
+            uv.append(u.Vector2D((799. + x / .104) / ATLAS_WIDTH, (214. + (z - 17.) / .122) / ATLAS_HEIGHT))
+            colors.append(u.LinearColor(1, 0, 0, 1))
+    for layer in range(3):
+        for i in range(span):
+            a = start + layer * span + i
+            b = start + layer * span + (i + 1) % span
+            triangles.extend((u.IntVector(a, b, a + span), u.IntVector(b, b + span, a + span)))
+    end = start + span * 3
+    triangles.extend(u.IntVector(start + a, start + c, start + b) for a, b, c in cap)
+    triangles.extend(u.IntVector(end + a, end + b, end + c) for a, b, c in cap)
 
 
 def sword_mesh():
     if u.EditorAssetLibrary.does_asset_exist(ASSET):
         return u.load_asset(ASSET)
-    vertices, uv, triangles = [], [], []
+    vertices, uv, colors, triangles = [], [], [], []
 
     def loft(rows):
         start = len(vertices)
@@ -24,6 +98,7 @@ def sword_mesh():
             for x, y, z, px, py in row:
                 vertices.append(u.Vector(x, y, z))
                 uv.append(u.Vector2D(px / ATLAS_WIDTH, py / ATLAS_HEIGHT))
+                colors.append(u.LinearColor(0, 0, 0, 1))
         for layer in range(len(rows) - 1):
             for side in range(span):
                 a = start + layer * span + side
@@ -34,67 +109,7 @@ def sword_mesh():
             triangles.extend((u.IntVector(start, start + i, start + i + 1),
                               u.IntVector(end, end + i + 1, end + i)))
 
-    blade = []
-    for z, picture_y, low, high, ridge in (
-        (24., 693., 411., 435., .78), (31., 646., 406., 440., 1.00),
-        (38., 601., 392., 454., 1.29), (47., 539., 391., 454., 1.30),
-        (78., 323., 388., 452., 1.15), (100., 175., 388., 451., 1.08),
-        (109., 112., 378., 453., .92), (116., 62., 398., 441., .59),
-        (121., 20., 419., 427., .16), (122., 14., 422., 424., .035),
-    ):
-        blade.append((
-            ((low - 423.) * .157, 0., z, low, picture_y),
-            (0., -ridge, z, 423., picture_y),
-            ((high - 423.) * .157, 0., z, high, picture_y),
-            (0., ridge, z, 423., picture_y),
-        ))
-    loft(blade)
-
-    guard = []
-    # Atlas contour crosses the central diamond and follows the curved arms.
-    for x, top, bottom, ridge in (
-        (565., 216., 219., .15), (592., 197., 228., .64),
-        (620., 175., 249., 1.22), (638., 184., 239., 1.47),
-        (690., 195., 226., 1.46), (737., 184., 241., 1.62),
-        (769., 155., 273., 1.99), (799., 139., 302., 2.48),
-        (828., 155., 274., 1.99), (859., 181., 246., 1.65),
-        (908., 195., 226., 1.43), (958., 184., 238., 1.45),
-        (979., 174., 249., 1.22), (1007., 195., 230., .66),
-        (1032., 215., 220., .15),
-    ):
-        middle = (top + bottom) * .5
-        width = (x - 799.) * .104
-        guard.append((
-            (width, 0., 17. + (bottom - 214.) * .122, x, bottom),
-            (width, -ridge, 17. + (middle - 214.) * .122, x, middle),
-            (width, 0., 17. + (top - 214.) * .122, x, top),
-            (width, ridge, 17. + (middle - 214.) * .122, x, middle),
-        ))
-    loft(guard)
-
-    # This lower fitting wraps both sides of the blade root. Its UVs follow
-    # the ornament directly beneath the diamond on the same atlas island.
-    collar = []
-    for z, width, left, right, picture_y, edge, ridge in (
-        (22.0, 3.15, 765., 828., 263., .79, 2.15),
-        (25.5, 3.12, 766., 828., 294., .90, 2.46),
-        (30.0, 2.72, 769., 828., 328., .93, 2.50),
-        (35.0, 4.56, 731., 866., 340., .62, 2.39),
-        (37.0, 4.19, 747., 851., 366., .62, 2.25),
-        (40.0, 3.52, 758., 840., 407., .74, 2.07),
-        (45.0, 2.36, 772., 825., 484., .89, 1.87),
-        (49.0, 1.58, 782., 814., 542., 1.00, 1.62),
-        (52.0, .04, 798., 801., 599., 1.34, 1.43),
-    ):
-        collar.append((
-            (-width, -edge, z, left, picture_y),
-            (0., -ridge, z, 799., picture_y),
-            (width, -edge, z, right, picture_y),
-            (width, edge, z, right, picture_y),
-            (0., ridge, z, 799., picture_y),
-            (-width, edge, z, left, picture_y),
-        ))
-    loft(collar)
+    add_blade_and_guard(vertices, uv, colors, triangles)
 
     def grip_row(z, radius, picture_y):
         return [
@@ -121,6 +136,7 @@ def sword_mesh():
     buffers.set_editor_property("vertices", vertices)
     buffers.set_editor_property("triangles", triangles)
     buffers.set_editor_property("uv0", uv)
+    buffers.set_editor_property("vertex_colors", colors)
     mesh = u.DynamicMesh()
     u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
     assert mesh.get_triangle_count() == len(triangles)

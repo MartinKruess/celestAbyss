@@ -49,7 +49,7 @@ def sword_atlas():
 
 def sword_material():
     atlas_texture = sword_atlas()
-    target, created = material("M_LightSwordReviewCollaredAtlas", u.BlendMode.BLEND_MASKED, REVIEW)
+    target, created = material("M_LightSwordReviewContinuousAtlas", u.BlendMode.BLEND_MASKED, REVIEW)
     if not created:
         return target
     position = expression(target, u.MaterialExpressionWorldPosition, -550, 0)
@@ -59,17 +59,26 @@ def sword_material():
     connect(position, local, "")
     atlas = expression(target, u.MaterialExpressionTextureObject, -550, 680, texture=atlas_texture)
     uv = expression(target, u.MaterialExpressionTextureCoordinate, -550, 810)
+    piece = expression(target, u.MaterialExpressionVertexColor, -550, 940)
     surface = expression(target, u.MaterialExpressionCustom, -205, 580,
-                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3,
-                         code="return Texture2DSample(Atlas, AtlasSampler, UV).rgb;")
+                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
+float3 ornament = Texture2DSample(Atlas, AtlasSampler, UV).rgb;
+float width = lerp(5., .05, smoothstep(107., 122., Local.z));
+float2 bladeUV = float2(423. + 30. * clamp(Local.x / width, -1., 1.),
+                       lerp(587., 22., saturate((Local.z - 40.) / 82.)));
+float3 blade = Texture2DSample(Atlas, AtlasSampler, bladeUV / float2(1774., 887.)).rgb;
+return lerp(ornament, blade, Piece.r * smoothstep(41., 59., Local.z));
+""")
     surface_pins = []
-    for name in ("UV", "Atlas"):
+    for name in ("UV", "Atlas", "Local", "Piece"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         surface_pins.append(pin)
     surface.set_editor_property("inputs", surface_pins)
     connect(uv, surface, "UV")
     connect(atlas, surface, "Atlas")
+    connect(local, surface, "Local")
+    connect(piece, surface, "Piece")
     rim = expression(target, u.MaterialExpressionFresnel, -550, 135, exponent=2.5)
     cutoff = expression(target, u.MaterialExpressionScalarParameter, -550, 270,
                         parameter_name="RevealHeight", default_value=690.)
@@ -87,7 +96,7 @@ float bevel = smoothstep(.61, .98, x / halfBlade);
 float fuller = 1. - smoothstep(.48, .77, x);
 fuller *= smoothstep(21., 26., z) * (1. - smoothstep(85., 99., z));
 float grip = smoothstep(-15., -11., z) * (1. - smoothstep(9., 12., z));
-float blade = 1. - step(.30, AtlasUV.x);
+float blade = Piece.r * smoothstep(41., 59., z);
 float ridge = (1. - smoothstep(.11, .29, x)) * (1. - .65 * fuller);
 float casting = (.04 + .27 * bevel + .38 * ridge + .16 * Rim);
 float hilt = (.04 + Rim * .24) * (1. - .87 * grip);
@@ -99,13 +108,13 @@ float3 tint = lerp(hiltTint, bladeTint, blade) + Surface * (.66 - .40 * grip) + 
 return float4(tint * Strength, step(0., depth));
 """)
     inputs = []
-    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "AtlasUV"):
+    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "Piece"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
     look.set_editor_property("inputs", inputs)
-    for node, name in zip((position, local, rim, cutoff, strength, surface, uv),
-                          ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "AtlasUV")):
+    for node, name in zip((position, local, rim, cutoff, strength, surface, piece),
+                          ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "Piece")):
         connect(node, look, name)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY_MASK)):
         mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
