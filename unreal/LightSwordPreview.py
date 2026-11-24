@@ -7,6 +7,7 @@ import unreal as u
 
 from HealerIceReviewMaterials import REVIEW, connect, expression, material, output
 from IceVineBindingZones import QUINN_MESH
+from LightSwordMeshPreview import sword_mesh
 
 
 REVEAL = .18
@@ -19,7 +20,6 @@ HIT_HEIGHT = 114.
 PLANTED_HEIGHT = -29.
 FIELD_RADIUS_CM = 750.
 FIELD_SWEEP_SECONDS = .66
-SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
 HOLY_SPLINE = "/Game/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy"
 HOLY_GOLD_CORE = (1.58, .69, .12)
 HOLY_GOLD_HIGHLIGHT = (2.65, 1.56, .48)
@@ -49,7 +49,7 @@ def sword_atlas():
 
 def sword_material():
     atlas_texture = sword_atlas()
-    target, created = material("M_LightSwordReviewAtlasBlade", u.BlendMode.BLEND_MASKED, REVIEW)
+    target, created = material("M_LightSwordReviewOrnateAtlas", u.BlendMode.BLEND_MASKED, REVIEW)
     if not created:
         return target
     position = expression(target, u.MaterialExpressionWorldPosition, -550, 0)
@@ -58,29 +58,17 @@ def sword_material():
                        transform_type=u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
     connect(position, local, "")
     atlas = expression(target, u.MaterialExpressionTextureObject, -550, 680, texture=atlas_texture)
+    uv = expression(target, u.MaterialExpressionTextureCoordinate, -550, 810)
     surface = expression(target, u.MaterialExpressionCustom, -205, 580,
-                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
-float z = Local.z;
-float halfWidth = lerp(4.1, 3., saturate((z - 19.) / 75.));
-halfWidth *= lerp(1., .08, saturate((z - 93.) / 29.));
-float4 grain = float4(385., 751., 450., 88.);
-float2 blade = lerp(grain.xy, grain.zw, float2(saturate(.5 + Local.x / (2. * halfWidth)), saturate((z - 19.) / 103.)));
-float wrap = frac(atan2(Local.y, Local.x) * .15915494 + .5);
-float2 grip = lerp(float2(587., 601.), float2(677., 386.), float2(wrap, saturate((z + 14.) / 28.)));
-float2 fittings = lerp(float2(922., 42.), float2(1147., 23.),
-                       float2(saturate(.5 + Local.x / 30.), saturate((z - 9.) / 12.)));
-float2 pommel = lerp(float2(980., 482.), float2(1040., 430.),
-                     float2(saturate(.5 + Local.x / 5.2), saturate((z + 23.) / 10.)));
-float2 mapUV = z >= 19. ? blade : (z >= 10. ? fittings : (z >= -13. ? grip : pommel));
-return Texture2DSample(Atlas, AtlasSampler, mapUV / float2(1774., 887.)).rgb;
-""")
+                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3,
+                         code="return Texture2DSample(Atlas, AtlasSampler, UV).rgb;")
     surface_pins = []
-    for name in ("Local", "Atlas"):
+    for name in ("UV", "Atlas"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         surface_pins.append(pin)
     surface.set_editor_property("inputs", surface_pins)
-    connect(local, surface, "Local")
+    connect(uv, surface, "UV")
     connect(atlas, surface, "Atlas")
     rim = expression(target, u.MaterialExpressionFresnel, -550, 135, exponent=2.5)
     cutoff = expression(target, u.MaterialExpressionScalarParameter, -550, 270,
@@ -93,24 +81,21 @@ float depth = RevealHeight - Point.z;
 float revealEdge = 1. - smoothstep(0., 20., depth);
 float z = Local.z;
 float x = abs(Local.x);
-float halfBlade = lerp(4.1, 3., saturate((z - 19.) / 75.));
-halfBlade *= lerp(1., .08, saturate((z - 93.) / 29.));
+float halfBlade = 5.1 + 1.2 * (1. - smoothstep(1., 10., abs(z - 109.)));
+halfBlade *= lerp(1., .04, saturate((z - 110.) / 12.));
 float bevel = smoothstep(.61, .98, x / halfBlade);
 float fuller = 1. - smoothstep(.48, .77, x);
 fuller *= smoothstep(21., 26., z) * (1. - smoothstep(85., 99., z));
-float inscription = 1. - smoothstep(.13, .29, abs(x - .34 - abs(frac((z - .8) / 7.) - .5) * 2.45));
-inscription *= smoothstep(24., 27., z) * (1. - smoothstep(48., 52., z)) * (1. - bevel);
 float grip = smoothstep(-15., -11., z) * (1. - smoothstep(9., 12., z));
-float winding = .14 * pow(.5 + .5 * cos((z + Local.x * .56) * 2.09), 5.);
-float blade = smoothstep(16.5, 19.5, z);
+float blade = smoothstep(27.0, 30., z);
 float ridge = (1. - smoothstep(.11, .29, x)) * (1. - .65 * fuller);
-float casting = (.08 + .58 * bevel + .28 * ridge + .32 * inscription + .20 * Rim);
-float hilt = (.19 + Rim * .23) * (1. - .83 * grip) + winding * grip * .25;
+float casting = (.04 + .27 * bevel + .38 * ridge + .16 * Rim);
+float hilt = (.04 + Rim * .24) * (1. - .87 * grip);
 float3 core = float3{HOLY_GOLD_CORE};
 float3 bloom = float3{HOLY_GOLD_HIGHLIGHT};
 float3 bladeTint = lerp(core * .08, bloom, casting);
 float3 hiltTint = lerp(core * .025, bloom, hilt);
-float3 tint = lerp(hiltTint, bladeTint, blade) + Surface * (.18 + .16 * blade) + bloom * revealEdge * .26;
+float3 tint = lerp(hiltTint, bladeTint, blade) + Surface * (.66 - .40 * grip) + bloom * revealEdge * .26;
 return float4(tint * Strength, step(0., depth));
 """)
     inputs = []
@@ -161,8 +146,7 @@ class LightSwordPreview:
         field_center = self.impact_point + self.down * (-HIT_HEIGHT / self.down.z)
         self.reveal_height = 670.
         length_scale = 2.5
-        asset = u.load_asset(SWORD_MESH)
-        assert asset
+        asset = sword_mesh()
         bounds = asset.get_bounds()
         self.tip_offset = self.down * ((bounds.origin.z + bounds.box_extent.z) * length_scale)
         self.blade_length = bounds.box_extent.z * 2. * length_scale
