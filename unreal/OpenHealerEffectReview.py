@@ -29,6 +29,7 @@ ICE_LANCE = 29
 ICE_VINES = 30
 ENERGY_STRIKE = 36
 WATER_SPHERE = 68
+REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
 ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE)
 COLUMNS = 4
 
@@ -37,7 +38,7 @@ def healer_skills():
     catalog = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
-    active = [skill for skill in rows if skill["type"] != "passive"]
+    active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in REVIEWED_COMPANION_SKILLS]
     assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE} <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
