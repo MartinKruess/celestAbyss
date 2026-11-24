@@ -16,8 +16,11 @@ REPORT = ROOT / "tmp/freeze-review"
 FREEZE_START = .55
 FREEZE_SECONDS = 2.5
 RELEASE = FREEZE_START + FREEZE_SECONDS
+BURN_MARGIN = .25
+BURN_PULSES = (.55, 1.55)
 BREAK_SECONDS = .32
 LOOP = 5.0
+CAMERA = (15, -510, 158)
 
 
 def smooth(value):
@@ -56,6 +59,10 @@ def ice_overlay():
     rim = node(u.MaterialExpressionFresnel, -689, 100, exponent=3.3, base_reflect_fraction=.035)
     coverage = node(u.MaterialExpressionScalarParameter, -689, 220, parameter_name="FreezeCoverage", default_value=1.)
     detail = node(u.MaterialExpressionScalarParameter, -689, 340, parameter_name="RestToCentimeters", default_value=1.)
+    world_position = node(u.MaterialExpressionWorldPosition, -890, 440)
+    burn_strength = node(u.MaterialExpressionScalarParameter, -890, 540, parameter_name="BurnStrength")
+    burn_spots = [node(u.MaterialExpressionVectorParameter, -890, 670 + index * 120,
+                       parameter_name=f"BurnSpot{index}") for index in range(3)]
     pattern = node(u.MaterialExpressionCustom, -290, 0, output_type=u.CustomMaterialOutputType.CMOT_FLOAT4,
                    code="""
 float3 p = Rest * Scale * .041;
@@ -88,16 +95,28 @@ float3 clearTint = float3(.18,.39,.56);
 float3 frostTint = float3(.68,.87,.99);
 float3 color = lerp(lerp(clearTint,frostTint,frost), float3(.72,.91,1.), crack*.85);
 float opacity = saturate(.26+frost*.48+crack*.42+Rim*.15)*progress;
+float spotDistance = min(length(BurnPosition - Spot0.xyz) / max(Spot0.w, .001),
+                     min(length(BurnPosition - Spot1.xyz) / max(Spot1.w, .001),
+                         length(BurnPosition - Spot2.xyz) / max(Spot2.w, .001)));
+float burnShape = spotDistance + .25*(frostNoise - .5) + .11*(grain - .5);
+float burn = (1 - smoothstep(.55, 1., burnShape))*BurnStrength;
+float3 deepBlue = lerp(float3(.01,.045,.20), float3(.03,.16,.52), feather);
+color = lerp(color, deepBlue, burn*(1 - .54*crack));
+opacity = lerp(opacity, max(opacity, .84), burn*progress);
 return float4(color,opacity);
 """)
     inputs = []
-    for label in ("Rest", "Rim", "Coverage", "Scale"):
+    for label in ("Rest", "Rim", "Coverage", "Scale", "BurnPosition", "BurnStrength", "Spot0", "Spot1", "Spot2"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", label)
         inputs.append(pin)
     pattern.set_editor_property("inputs", inputs)
     for source, label in zip((rest_space, rim, coverage, detail), ("Rest", "Rim", "Coverage", "Scale")):
         wire(source, pattern, label)
+    wire(world_position, pattern, "BurnPosition")
+    wire(burn_strength, pattern, "BurnStrength")
+    for index, spot in enumerate(burn_spots):
+        wire(spot, pattern, f"Spot{index}", "RGBA")
 
     color = node(u.MaterialExpressionComponentMask, 20, -70, r=True, g=True, b=True, a=False)
     opacity = node(u.MaterialExpressionComponentMask, 20, 80, r=False, g=False, b=False, a=True)
@@ -145,6 +164,7 @@ class Figure:
         self.actor.set_actor_location(origin + (origin - center) * scale + ground_offset, False, False)
         self.ice = u.MaterialLibrary.create_dynamic_material_instance(self.actor, ice)
         self.ice.set_scalar_parameter_value("RestToCentimeters", scale)
+        self.configure_burn_spots(mesh_path)
         self.visible = False
         self.center = origin + ground_offset
 
@@ -170,6 +190,24 @@ class Figure:
     def pose(self, seconds):
         u.CelestBreathingEditorLibrary.preview_animation_pose(self.component, self.clip, seconds)
 
+    def configure_burn_spots(self, mesh_path):
+        bone = self.component.get_socket_location
+        if mesh_path == WOLF_MESH:
+            shoulder = min((bone(f"leg_front_{side}_top0") for side in ("left", "right")), key=lambda point: point.y)
+            foreleg = min(((bone(f"leg_front_{side}_bot0") + bone(f"leg_front_{side}_ankle")) * .5
+                           for side in ("left", "right")), key=lambda point: point.y)
+            flank = shoulder * .43 + bone("tail0") * .57 + u.Vector(0, 0, -7)
+            spots = ((shoulder, 13), (flank, 16), (foreleg, 9))
+        else:
+            upperarm = (bone("upperarm_l") + bone("lowerarm_l")) * .5
+            lower_torso = bone("spine_01") + u.Vector(0, 0, 3)
+            spots = ((bone("spine_04"), 15), (lower_torso, 11), (upperarm, 9))
+        camera = u.Vector(*CAMERA)
+        for index, (center, radius) in enumerate(spots):
+            toward_camera = camera - center
+            center += toward_camera * (.65 * radius / toward_camera.length())
+            self.ice.set_vector_parameter_value(f"BurnSpot{index}", u.LinearColor(center.x, center.y, center.z, radius))
+
     def update(self, age):
         pose_time = self.freeze_pose * min(1., age / FREEZE_START) + max(0., age - RELEASE) * .52
         self.pose(min(self.clip.get_play_length() - .001, pose_time))
@@ -179,8 +217,12 @@ class Figure:
             self.component.set_overlay_material(self.ice if frozen else None)
             self.visible = frozen
         if frozen:
-            amount = smooth((age - FREEZE_START) / .17) * (1 - smooth(thaw / .13))
+            freeze_age = age - FREEZE_START
+            amount = smooth(freeze_age / .17) * (1 - smooth(thaw / .13))
             self.ice.set_scalar_parameter_value("FreezeCoverage", amount)
+            burn_window = smooth((freeze_age - BURN_MARGIN) / .12) * smooth((FREEZE_SECONDS - BURN_MARGIN - freeze_age) / .12)
+            pulse = max(1 - smooth(abs(freeze_age - tick) / .18) for tick in BURN_PULSES)
+            self.ice.set_scalar_parameter_value("BurnStrength", burn_window * (.72 + .28 * pulse))
         for index, (shard, origin, velocity, size) in enumerate(self.fragments):
             visible = 0 <= thaw < BREAK_SECONDS
             shard.set_is_temporarily_hidden_in_editor(not visible)
@@ -217,7 +259,7 @@ def open_review():
         Figure(actors, "Grauwolf", u.Vector(114, 0, 0), 111, WOLF_MESH, WOLF_MESH + "_Anim", .46,
                ("tail0", "tail2", "leg_hind_left_ankle", "leg_hind_right_ankle"), ice),
     ]
-    camera = u.Vector(15, -510, 158)
+    camera = u.Vector(*CAMERA)
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 0, 91)))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
@@ -227,11 +269,14 @@ def open_review():
     actors.clear_actor_selection_set()
     REPORT.mkdir(parents=True, exist_ok=True)
     (REPORT / "scene.json").write_text(json.dumps({"figures": [f.actor.get_actor_label() for f in figures],
-        "freezeSeconds": FREEZE_SECONDS, "overlay": ice.get_path_name(), "offsetCm": .20}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "freezeSeconds": FREEZE_SECONDS, "burnWindowSeconds": [BURN_MARGIN, FREEZE_SECONDS - BURN_MARGIN],
+        "burnPulseSeconds": BURN_PULSES, "overlay": ice.get_path_name(), "offsetCm": .20},
+        ensure_ascii=False, indent=2), encoding="utf-8")
 
     started = time.monotonic()
     next_update = 0.
-    samples = [("normal", FREEZE_START - .02), ("frozen", FREEZE_START + .65), ("thaw", RELEASE + .12)]
+    samples = [("normal", FREEZE_START - .02), ("frozen", FREEZE_START + .21),
+               ("burn", FREEZE_START + BURN_PULSES[0]), ("thaw", RELEASE + .12)]
     capture_wait_until = 0.
     awaiting_frame = None
 
@@ -257,7 +302,7 @@ def open_review():
             figure.update(age)
 
     handle = u.register_slate_post_tick_callback(tick)
-    u.log("Freeze review ready: shared skeletal overlay on Quinn and Gray Wolf, 2.5 seconds frozen.")
+    u.log("Freeze review ready: shared skeletal overlay and three pulsing freezer-burn spots per figure.")
 
 
 open_review()
