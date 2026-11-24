@@ -70,7 +70,7 @@ bool FCelestTargetPassivesTest::RunTest(const FString&)
  auto Ice=Event(29,S->BeginTargetPassiveAction(29),100);const double Before=T->Health;T->TakeDamage(100,Ice,nullptr,S);
  TestTrue(TEXT("Zero-base-chance ice spell gains freeze"),T->IsStunned());TestTrue(TEXT("Frostburn is visibly attributed to passive fifty-four"),T->Debuffs.ContainsByPredicate([](const auto& D){return D.Number==54&&D.Kind==TEXT("dot");}));
  W->TimeSeconds+=1;T->ProcessDebuffs();TestEqual(TEXT("First frost tick has no caster attack added"),T->Health,Before-100-131);
- W->TimeSeconds+=1;T->ProcessDebuffs();TestEqual(TEXT("Both exact boundary ticks occur"),T->Health,Before-100-262);TestTrue(TEXT("Freeze and linked dot expire together"),T->Debuffs.IsEmpty());
+ W->TimeSeconds+=1;T->ProcessDebuffs();TestEqual(TEXT("Frostburn cannot tick again after a one-second freeze"),T->Health,Before-100-131);TestTrue(TEXT("Freeze and linked dot expire together"),T->Debuffs.IsEmpty());
  auto Reapply=Event(29,S->BeginTargetPassiveAction(29),100);T->TakeDamage(100,Reapply,nullptr,S);T->Debuffs.RemoveAll([](const auto& D){return D.Kind==TEXT("freeze");});const double DispelHP=T->Health;
  W->TimeSeconds+=1;T->ProcessDebuffs();TestEqual(TEXT("Removing freeze immediately prevents linked dot ticks"),T->Health,DispelHP);TestTrue(TEXT("Orphaned frostburn removed"),T->Debuffs.IsEmpty());
  Boss=Mob();Boss->bBoss=true;auto BossIce=Event(29,S->BeginTargetPassiveAction(29),100);BossIce.Debuffs.Add(Base);Boss->TakeDamage(100,BossIce,nullptr,S);

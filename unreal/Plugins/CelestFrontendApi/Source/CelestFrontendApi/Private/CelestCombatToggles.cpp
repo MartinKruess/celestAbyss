@@ -20,23 +20,26 @@ bool ACelestPlayerState::ProcessToggleManaDrains()
     for(int32 N:Stop)DeactivateToggle(N);
     return Changed||!Stop.IsEmpty();
 }
+const FCelestMovementBuffRank* ACelestPlayerState::ActivePermafrostRank() const
+{
+    for(const auto& B:ActiveBuffs)if(B.Number==240&&B.Until>GetWorld()->GetTimeSeconds())
+        if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))return &S->MovementBuffRanks[B.Level-1];
+    return nullptr;
+}
 double ACelestPlayerState::PermafrostCooldownReduction(int32 Number) const
 {
-    const auto* Target=Skills.FindByPredicate([=](const auto& S){return S.Number==Number;});if(!Target||!Target->bIceAttack)return 0;
-    for(const auto& B:ActiveBuffs)if(B.Number==240&&B.Until>GetWorld()->GetTimeSeconds())
-        if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))return S->MovementBuffRanks[B.Level-1].IceCooldownReduction;
-    return 0;
+    const auto* Target=Skills.FindByPredicate([=](const auto& S){return S.Number==Number;});
+    const auto* Rank=Target&&Target->bIceAttack?ActivePermafrostRank():nullptr;
+    return Rank?Rank->IceCooldownReduction:0;
 }
 double ACelestPlayerState::PermafrostFreezeChance() const
 {
-    for(const auto& B:ActiveBuffs)if(B.Number==240&&B.Until>GetWorld()->GetTimeSeconds())
-        if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))return S->MovementBuffRanks[B.Level-1].FreezeChanceBonus;
-    return 0;
+    const auto* Rank=ActivePermafrostRank();
+    return Rank?Rank->FreezeChanceBonus:0;
 }
 
 double ACelestPlayerState::PermafrostMinimumCooldown() const
 {
-    for(const auto& B:ActiveBuffs)if(B.Number==240&&B.Until>GetWorld()->GetTimeSeconds())
-        if(const auto* S=BuffDefinition(B))if(S->MovementBuffRanks.IsValidIndex(B.Level-1))return S->MovementBuffRanks[B.Level-1].MinimumIceCooldownSeconds;
-    return 0;
+    const auto* Rank=ActivePermafrostRank();
+    return Rank?Rank->MinimumIceCooldownSeconds:0;
 }

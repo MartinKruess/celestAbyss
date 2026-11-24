@@ -187,6 +187,7 @@ struct FCelestMovementBuffRank
     UPROPERTY() double MinimumIceCooldownSeconds=0;
     UPROPERTY() double IceCooldownReduction=0;
     UPROPERTY(NotReplicated) double FreezeChanceBonus=0;
+    UPROPERTY(NotReplicated) double FreezeDurationBonus=0;
     UPROPERTY(NotReplicated) double BasicAttackManaGain=0;
     UPROPERTY(NotReplicated) TArray<int32> RequiredActiveSkills;
     UPROPERTY(NotReplicated) double PoisonResistance=0;
@@ -258,6 +259,7 @@ struct FCelestTargetProcRank
     UPROPERTY() int32 EveryAttackActions=1;
     UPROPERTY() double TickDamage=0;
     UPROPERTY() double TickSeconds=0;
+    UPROPERTY() double TickDurationSeconds=0;
     UPROPERTY() double IceDamageFraction=0;
 };
 USTRUCT()

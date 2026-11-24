@@ -14,7 +14,7 @@ test('Reactive critical-hit passive and own basic attack synergy preserve exact 
  const traitor=buildMovementBuffRanks(get(189),'villian');assert.equal(traitor[3].basicAttackManaGain,0);assert.equal(traitor[4].basicAttackManaGain,12);assert.deepEqual(traitor[4].requiredActiveSkills,[189,238]);
 });
 test('Permafrost exports a persistent indefinite toggle and the confirmed new-cooldown rule',()=>{
- const ranks=buildMovementBuffRanks(get(240),'healer');assert.deepEqual(ranks.map(r=>r.manaDrainPerTick),[13,21,29]);assert.deepEqual(ranks.map(r=>r.iceCooldownReduction),[2,4,6]);assert.ok(ranks.every(r=>r.toggle&&r.durationSeconds===0&&r.minimumIceCooldownSeconds===1&&r.freezeChanceBonus===.01));assert.equal(get(240).toggleSettings.affectsRunningCooldowns,false);
+ const ranks=buildMovementBuffRanks(get(240),'healer');assert.deepEqual(ranks.map(r=>r.manaDrainPerTick),[13,21,29]);assert.deepEqual(ranks.map(r=>r.iceCooldownReduction),[2,4,6]);assert.deepEqual(ranks.map(r=>r.freezeDurationBonus),[.5,1,1.5]);assert.ok(ranks.every(r=>r.toggle&&r.durationSeconds===0&&r.minimumIceCooldownSeconds===1&&r.freezeChanceBonus===.01));assert.equal(get(240).toggleSettings.affectsRunningCooldowns,false);
  const b={number:240,level:3,remainingSeconds:0};assert.deepEqual(normalizeActiveBuffs([b],[{number:240,level:3}]),[b]);assert.throws(()=>normalizeActiveBuffs([{...b,remainingSeconds:1}],[{number:240,level:3}]));
 });
 test('Fiery Passion exports one successful-action trigger and fixed basic-attack-only support',()=>{

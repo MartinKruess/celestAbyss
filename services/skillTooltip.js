@@ -172,7 +172,7 @@ const summaries = {
   237:'Morrak wechselt von Nahkampfangriffen zu magischen Fernkampfangriffen. Die Beschwörung selbst erhältst du durch die zugehörige Quest.',
   238:'Erhöht vorübergehend dein Angriffstempo. Zusammen mit Herz des Verräters können normale Angriffe Mana wiederherstellen.',
   239:'Eisiger Regen verletzt Gegner wiederholt im Zielgebiet.',
-  240:'Solange aktiviert, verbessert Permafrost die Einfrierchance deiner Eisangriffe und verbraucht regelmäßig Mana.',
+  240:'Solange aktiviert, verbessert Permafrost die Einfrierchance deiner Eisangriffe, verlängert das Einfrieren und verbraucht regelmäßig Mana.',
   241:'Erweitert dauerhaft deinen Vorrat an Seelenfragmenten.',
   242:'Erhöht vorübergehend dein maximales Mana und deine Manaregeneration.',
   243:'Stärkt dauerhaft deine Stärke und gewährt zusätzliches maximales Mana abhängig von deinem aktuellen Geschick.',
@@ -276,7 +276,8 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
         add(rank,key,target+label,value);
       }
       const duration=at(e.durationScaling,e.durationSeconds,rank);
-      if(duration>0&&(e.type==='control'||duration!==s.dur))put(key+'.duration',(e.type==='control'?controlNames[e.controlKind]??'Kontrolle':target+(label??'Effekt'))+' – Dauer',duration,durationUnit);
+      if(e.key==='permafrost-freeze-chance'&&duration>0)put(key+'.duration','Zusätzliche Einfrierdauer',duration,durationUnit);
+      else if(duration>0&&(e.type==='control'||duration!==s.dur))put(key+'.duration',(e.type==='control'?controlNames[e.controlKind]??'Kontrolle':target+(label??'Effekt'))+' – Dauer',duration,durationUnit);
       if(numeric(e.hitChance))add(rank,key+'.chance',(controlNames[e.controlKind]??label??'Effekt')+' – Chance',percent(e.hitChance));
       if(numeric(e.applicationChance))add(rank,key+'.applicationChance','Auslösechance',percent(e.applicationChance));
       put(key+'.interval','Tickabstand',e.intervalSeconds,durationUnit);

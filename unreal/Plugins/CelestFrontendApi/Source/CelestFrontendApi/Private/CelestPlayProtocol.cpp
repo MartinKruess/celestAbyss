@@ -168,8 +168,15 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                     ||!(*R)->TryGetNumberField(TEXT("tickDamage"),Rank.TickDamage)||!(*R)->TryGetNumberField(TEXT("tickSeconds"),Rank.TickSeconds)
                     ||!(*R)->TryGetNumberField(TEXT("iceDamageFraction"),Rank.IceDamageFraction))return false;
                 for(double N:{Rank.Chance,Rank.DurationSeconds,Rank.CooldownSeconds,Rank.SelfIntelligence,Rank.DefenseReduction,Rank.TickDamage,Rank.TickSeconds,Rank.IceDamageFraction})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
-                if(Rank.Chance>1||Rank.DefenseReduction>1||Rank.IceDamageFraction>1||Rank.DurationSeconds<=0||Rank.DurationSeconds>86400||Rank.CooldownSeconds>86400
-                    ||(Skill.Number==54&&(Rank.TickSeconds<=0||Rank.TickSeconds>Rank.DurationSeconds)))return false;
+                if(Skill.Number==54)
+                {
+                    // Older admissions used the same duration for freeze and its damage.
+                    Rank.TickDurationSeconds=Rank.DurationSeconds;
+                    if((*R)->HasField(TEXT("tickDurationSeconds"))&&!(*R)->TryGetNumberField(TEXT("tickDurationSeconds"),Rank.TickDurationSeconds))return false;
+                    if(!FMath::IsFinite(Rank.TickDurationSeconds)||Rank.TickDurationSeconds>86400||
+                        Rank.TickSeconds<=0||Rank.TickSeconds>Rank.TickDurationSeconds)return false;
+                }
+                if(Rank.Chance>1||Rank.DefenseReduction>1||Rank.IceDamageFraction>1||Rank.DurationSeconds<=0||Rank.DurationSeconds>86400||Rank.CooldownSeconds>86400)return false;
                 Rank.EveryAttackActions=int32(Every);Skill.TargetProcRanks.Add(Rank);
             }
         }
@@ -301,6 +308,8 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
                         ||!(*R)->TryGetNumberField(TEXT("minimumIceCooldownSeconds"),Rank.MinimumIceCooldownSeconds)||!(*R)->TryGetNumberField(TEXT("manaDrainPerTick"),Rank.ManaDrainPerTick)||!(*R)->TryGetNumberField(TEXT("iceCooldownReduction"),Rank.IceCooldownReduction)||!(*R)->TryGetNumberField(TEXT("freezeChanceBonus"),Rank.FreezeChanceBonus))return false;
                     for(double N:{Rank.MinimumIceCooldownSeconds,Rank.ManaDrainPerTick,Rank.IceCooldownReduction,Rank.FreezeChanceBonus})if(!FMath::IsFinite(N)||N<0||N>1e9)return false;
                     if(Rank.FreezeChanceBonus>1)return false;
+                    if((*R)->HasField(TEXT("freezeDurationBonus"))&&!(*R)->TryGetNumberField(TEXT("freezeDurationBonus"),Rank.FreezeDurationBonus))return false;
+                    if(!FMath::IsFinite(Rank.FreezeDurationBonus)||Rank.FreezeDurationBonus<0||Rank.FreezeDurationBonus>86400)return false;
                 }
                 if((Rank.bToggle?Rank.DurationSeconds!=0:Rank.DurationSeconds<=0)||Rank.DurationSeconds>86400)return false;
                 if((*R)->HasField(TEXT("bonuses")))

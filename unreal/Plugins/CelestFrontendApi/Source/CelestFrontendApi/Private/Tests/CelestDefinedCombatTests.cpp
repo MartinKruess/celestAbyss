@@ -42,15 +42,44 @@ bool FCelestDefinedCombatTest::RunTest(const FString&)
  if(!Load(TEXT("villian"),{189,238})){W->DestroyWorld(false);return false;}
  auto B=Skill(189)->MovementBuffRanks.Last();S->ActivateMovementBuff(189,Skill(189)->MaximumLevel,B.DurationSeconds);S->Mana.Current=100;S->TriggerBasicAttackResourceGains();Near(TEXT("Missing assassin buff gives no mana"),S->Mana.Current,100);B=Skill(238)->MovementBuffRanks.Last();S->ActivateMovementBuff(238,Skill(238)->MaximumLevel,B.DurationSeconds);S->TriggerBasicAttackResourceGains();Near(TEXT("Two active buffs restore twelve mana"),S->Mana.Current,112);
  C->SetActorLocation(FVector(1000,1000,150));C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);C->AutoAttack={};auto* MeleeTarget=W->SpawnActor<ACelestCreature>(FVector(1000,1150,150),FRotator::ZeroRotator);MeleeTarget->InitializeCreature(100,10000,0,0);Before=S->Mana.Current;TestTrue(TEXT("Real dual-wield autoattack starts"),C->TryMeleeAutoAttack(MeleeTarget,true));C->ReleaseMeleeAutoAttack();Near(TEXT("First hand gives mana once per action"),S->Mana.Current,Before+12);C->ReleaseMeleeAutoAttack();Near(TEXT("Second hand does not give mana twice"),S->Mana.Current,Before+12);C->CancelMeleeAutoAttack();
- if(!Load(TEXT("healer"),{240,54,29})){W->DestroyWorld(false);return false;}
+ if(!Load(TEXT("healer"),{240,54,29,30,68})){W->DestroyWorld(false);return false;}
  C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=240;S->Progress.ToolbarSkills={Binding};S->Mana.Current=S->Mana.Maximum;Before=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);if(C->CastingSkill)C->CompleteSkillCast();TestTrue(TEXT("Real cast enables indefinite toggle"),S->IsToggleActive(240));Near(TEXT("Activation charges mana once"),S->Mana.Current,Before-76);
  auto Snap=S->Snapshot();const auto* Saved=Snap.ActiveBuffs.FindByPredicate([](const auto& B){return B.Number==240;});TestTrue(TEXT("Toggle persists without finite duration"),Saved&&Saved->RemainingSeconds==0);
 Near(TEXT("Ice cooldown minimum one second"),S->EffectiveSkillCooldown(3,29),1);Near(TEXT("Non-ice cooldown untouched"),S->EffectiveSkillCooldown(3,240),3);Near(TEXT("Freeze chance additional one percent"),S->PermafrostFreezeChance(),.01);
- auto IceEvent=CelestCombat::HitEvent({0,100},100);IceEvent.SkillNumber=29;S->PrepareTargetPassiveHit(S->BeginTargetPassiveAction(29),PoisonSource,IceEvent);const auto* Freeze=IceEvent.Debuffs.FindByPredicate([](const auto& D){return D.Kind==TEXT("freeze");});TestTrue(TEXT("Permafrost adds to existing freeze mechanism"),Freeze&&FMath::IsNearlyEqual(Freeze->Chance,.11,1e-8)&&Freeze->Seconds==2);
+ auto CheckFreeze=[&](int32 Number,double Chance,double Seconds,double DotSeconds)
+ {
+     auto Event=CelestCombat::HitEvent({0,100},100);Event.SkillNumber=Number;
+     Event.Debuffs=Skill(Number)->ProjectileRanks.Last().Debuffs;
+     S->PrepareTargetPassiveHit(S->BeginTargetPassiveAction(Number),PoisonSource,Event);
+     const auto* Freeze=Event.Debuffs.FindByPredicate([](const auto& D){return D.Kind==TEXT("freeze");});
+     const auto* Dot=Event.Debuffs.FindByPredicate([](const auto& D){return D.Key==TEXT("frostburn-periodic-damage");});
+     TestEqual(TEXT("Exactly one freeze entry when expected"),Event.Debuffs.FilterByPredicate([](const auto& D){return D.Kind==TEXT("freeze");}).Num(),Chance>0?1:0);
+     Near(TEXT("Combined chance"),Freeze?Freeze->Chance:0.,Chance);
+     Near(TEXT("Freeze duration"),Freeze?Freeze->Seconds:0.,Seconds);
+     Near(TEXT("Frostburn damage window"),Dot?Dot->Seconds:0.,DotSeconds);
+     if(Freeze&&Dot)TestEqual(TEXT("Frostburn shares the freeze roll"),Dot->Group,Freeze->Key);
+ };
+ CheckFreeze(29,.11,2.5,2.);
+ CheckFreeze(68,.11,2.5,2.);
+ CheckFreeze(30,.12,2.5,2.);
+ const int32 FrostRank=Skill(54)->LearnedLevel;
+ Skill(54)->LearnedLevel=0;
+ CheckFreeze(29,0.,0.,0.);
+ CheckFreeze(30,.02,2.5,0.);
+ Skill(54)->LearnedLevel=FrostRank;
  FCelestSkillCooldown CD;CD.Number=29;CD.Duration=100;CD.Until=W->TimeSeconds+100;S->SkillCooldowns.Add(CD);Near(TEXT("Running cooldown remains unchanged"),S->SkillCooldownRemaining(29,W->TimeSeconds),100);
  S->Mana.Current=S->Mana.Maximum;Before=S->Mana.Current;S->RegenerateVitals();Near(TEXT("Drain still runs at full mana"),S->Mana.Current,Before-29);S->Mana.Current=28;S->ProcessToggleManaDrains();TestFalse(TEXT("Insufficient mana disables toggle"),S->IsToggleActive(240));Near(TEXT("No partial drain"),S->Mana.Current,28);Near(TEXT("Stopping does not modify running cooldown"),S->SkillCooldownRemaining(29,W->TimeSeconds),100);
  auto Reload=Admissions.FindChecked(TEXT("healer"));for(auto& K:Reload.Skills)if(K.Number==240)K.LearnedLevel=3;Reload.State=Snap;Before=Snap.CurrentMana;S->Load(Reload);TestTrue(TEXT("Toggle survives admission reload"),S->IsToggleActive(240));Near(TEXT("Reload does not charge activation again"),S->Mana.Current,Before);S->DeactivateToggle(240);
  S->ActivateMovementBuff(240,3,0);S->Mana.Current=0;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestFalse(TEXT("Toggle can stop at zero mana"),S->IsToggleActive(240));
+ if(!Load(TEXT("healer"),{240,54,29,30,68})){W->DestroyWorld(false);return false;}
+ CheckFreeze(29,.10,1.,1.);
+ for(int32 Level:{1,2})
+ {
+     Skill(240)->LearnedLevel=Level;
+     TestTrue(TEXT("Permafrost activates at the learned rank"),S->ActivateMovementBuff(240,Level,0));
+     CheckFreeze(30,.12,1.+.5*Level,FMath::Min(2.,1.+.5*Level));
+     S->DeactivateToggle(240);
+ }
  if(!Load(TEXT("shaman"),{257,50,202})){W->DestroyWorld(false);return false;}
  Skill(257)->SuccessfulAttackRanks.Last().Chance=1;S->Mana.Current=S->Mana.Maximum*.4;
  auto* Target=W->SpawnActor<ACelestCreature>();Target->InitializeCreature(100,100000,0,0);

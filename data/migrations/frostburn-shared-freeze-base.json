@@ -1,0 +1,84 @@
+{
+  "id": "frostburn-shared-freeze-base",
+  "collection": "skills",
+  "expectedHash": "b3e0b43b7ccf3093125a01386e2695ebc2784fefa0fa6e450b356d60d6ccfc66",
+  "filter": {
+    "nr": 54
+  },
+  "set": {
+    "description_de": "Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen ab Stufe 5 insgesamt 1 Prozent und ab Stufe 10 insgesamt 2 Prozent mehr Schaden. Auf den übrigen Stufen steigt die Chance, dass ein eigener treffender Eisangriff das Ziel mit 1 Sekunde Grunddauer einfriert: Stufe 1/2/3/4/5/6/7/8/9/10 jeweils 1,25/2,5/3,75/5/5/6,25/7,5/8,75/10/10 Prozent. Löst dieses Einfrieren aus, erleidet das Ziel bei Sekunde 1 und bei ausreichend langer Einfrierdauer auch bei Sekunde 2 zusätzlich Gefrierbrand-Schaden. Grundschaden je Tick steigt gleichmäßig von 11 auf 131 über zehn Stufen, ohne Charakter- oder Waffen-M-Angriff je Tick. Auf Stufe 10 bis zu zwei Ticks zu je 131, insgesamt bis zu 262 Grundschaden. Der DoT ist an das erfolgreiche Einfrieren gebunden und endet mit ihm. Keine Aktivierungskosten, Castzeit oder Cooldown festgelegt. Erneute Anwendung, Bossresistenzen, Einfrieren durch andere Skills und die Wechselwirkung des Eisbonus mit dem eigenen DoT werden später geprüft.",
+    "description_eng": "Permanent passive with no direct magical attack bonus. Ice spells gain a total of 1 percent increased damage at level 5 and 2 percent at level 10. Other levels increase the chance for an own successful ice attack to freeze the target with a base duration of 1 second: levels 1–10 grant 1.25/2.5/3.75/5/5/6.25/7.5/8.75/10/10 percent. When this freeze procs, Frostburn deals additional damage at second 1 and, if the freeze lasts long enough, at second 2. Base damage per tick increases linearly from 11 to 131 across ten levels, without character or weapon magical attack added per tick. At level 10, up to two ticks of 131 deal up to 262 base damage. The DoT is linked to the successful freeze and ends with it. No activation costs, cast time or cooldown defined. Reapplication, boss resistances, freezes from other skills and interaction of the ice bonus with its own DoT remain pending.",
+    "effects": [
+      {
+        "key": "frostburn-ice-spell-bonus",
+        "type": "damageBonus",
+        "target": "self",
+        "appliesTo": "allSkills",
+        "damageSchool": "ice",
+        "value": 0,
+        "unit": "fraction",
+        "valueScaling": {
+          "type": "table",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.02
+          ]
+        },
+        "durationSeconds": 0
+      },
+      {
+        "key": "frostburn-freeze",
+        "type": "control",
+        "target": "enemy",
+        "controlKind": "freeze",
+        "applicationTrigger": "ownIceAttackHit",
+        "hitChance": 0.0125,
+        "valueScaling": {
+          "type": "table",
+          "values": [
+            0.0125,
+            0.025,
+            0.0375,
+            0.05,
+            0.05,
+            0.0625,
+            0.075,
+            0.0875,
+            0.1,
+            0.1
+          ]
+        },
+        "durationSeconds": 1
+      },
+      {
+        "key": "frostburn-periodic-damage",
+        "type": "periodicDamage",
+        "target": "enemy",
+        "damageTypes": [
+          "magical"
+        ],
+        "damageSchool": "ice",
+        "value": 11,
+        "unit": "flat",
+        "valueScaling": {
+          "type": "linear",
+          "base": 11,
+          "perLevel": 13.333333333333334
+        },
+        "intervalSeconds": 1,
+        "firstTickAfterSeconds": 1,
+        "durationSeconds": 2,
+        "endWith": "frostburn-freeze",
+        "addsCasterMagicalAttack": false
+      }
+    ]
+  }
+}

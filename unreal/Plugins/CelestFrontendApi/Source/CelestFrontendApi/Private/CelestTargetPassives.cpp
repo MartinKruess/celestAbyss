@@ -19,7 +19,11 @@ uint64 ACelestPlayerState::BeginTargetPassiveAction(int32 Number)
     FTargetPassiveAction A;A.SkillNumber=Number;A.Created=GetWorld()->GetTimeSeconds();
     if(const auto* Skill=Skills.FindByPredicate([=](const auto& V){return V.Number==Number;})){A.bIce=Skill->bIceAttack;A.bElectric=Skill->bElectricAttack;}
     A.BasicDamageMultiplier=Number==0?BasicAttackDamageMultiplier():1;
-    A.ExtraFreezeChance=A.bIce?PermafrostFreezeChance():0;
+    if(const auto* Rank=A.bIce?ActivePermafrostRank():nullptr)
+    {
+        A.ExtraFreezeChance=Rank->FreezeChanceBonus;
+        A.ExtraFreezeSeconds=Rank->FreezeDurationBonus;
+    }
     if(const auto* D=Skills.FindByPredicate([=](const auto& V){return V.Number==Number;}))
         if(D->ProjectileRanks.IsValidIndex(D->LearnedLevel-1)&&D->ProjectileRanks[D->LearnedLevel-1].bStatusOnly)A.bCanTriggerSuccessfulProc=false;
     const auto* Passion=Skills.FindByPredicate([](const auto& V){return V.Number==257;});
@@ -27,7 +31,7 @@ uint64 ACelestPlayerState::BeginTargetPassiveAction(int32 Number)
     if(Number==0)for(const auto& B:ActiveBuffs)if(B.Number==257&&B.Until>A.Created)if(const auto* D=BuffDefinition(B))if(D->MovementBuffRanks.IsValidIndex(B.Level-1))
     {A.BasicMagicDamage=D->MovementBuffRanks[B.Level-1].SuccessfulBasicMagicDamage;A.BasicManaGain=D->MovementBuffRanks[B.Level-1].SuccessfulBasicManaGain;}
     const bool Elemental=ProcRank(this,32,A.Elemental),Frost=A.bIce&&ProcRank(this,54,A.Frostburn),Electric=A.bElectric&&ProcRank(this,84,A.Paralysis);
-    if(!Elemental&&!Frost&&!Electric&&A.ExtraFreezeChance<=0&&!HasSuccessfulProc&&A.BasicMagicDamage<=0&&A.BasicManaGain<=0&&A.BasicDamageMultiplier==1)return 0;
+    if(!Elemental&&!Frost&&!Electric&&A.ExtraFreezeChance<=0&&A.ExtraFreezeSeconds<=0&&!HasSuccessfulProc&&A.BasicMagicDamage<=0&&A.BasicManaGain<=0&&A.BasicDamageMultiplier==1)return 0;
     if(Elemental){ElementalAttackCount=(ElementalAttackCount+1)%FMath::Max(1,A.Elemental.EveryAttackActions);A.bElementalEligible=ElementalAttackCount==0&&SkillCooldownRemaining(32,A.Created)<=0;}
     A.bParalysisEligible=Electric&&SkillCooldownRemaining(84,A.Created)<=0;
     for(auto It=TargetPassiveActions.CreateIterator();It;++It)if(It.Value().Created<A.Created-120)It.RemoveCurrent();
@@ -49,14 +53,15 @@ void ACelestPlayerState::PrepareTargetPassiveHit(uint64 Id,ACelestCreature* Targ
     {Event.Parts.Physical*=A->BasicDamageMultiplier;Event.Parts.Magical*=A->BasicDamageMultiplier;if(!A->bBasicBonusDelivered)Event.Parts.Magical+=A->BasicMagicDamage;Event.bActionBonusPrepared=true;}
     if(!A->bIce||Target->bBoss||A->LandedTargets.Contains(Target))return;
     auto* Freeze=Event.Debuffs.FindByPredicate([](const auto& E){return E.Kind==TEXT("freeze");});
-    if(A->Frostburn.Chance<=0&&(!Freeze||A->ExtraFreezeChance<=0))return;
-    if(Event.Debuffs.Num()+(Freeze?1:2)>16)return;
+    if(A->Frostburn.Chance<=0&&(!Freeze||(A->ExtraFreezeChance<=0&&A->ExtraFreezeSeconds<=0)))return;
+    if(A->Frostburn.Chance>0&&Event.Debuffs.Num()+(Freeze?1:2)>16)return;
     if(!Freeze){FCelestDebuffSpec E;E.Key=TEXT("frostburn-freeze");E.Kind=TEXT("freeze");E.Value=1;E.Seconds=A->Frostburn.DurationSeconds;E.Chance=0;E.SourceSkillOverride=54;Event.Debuffs.Add(E);Freeze=&Event.Debuffs.Last();}
     Freeze->Chance=FMath::Min(1.,Freeze->Chance+A->Frostburn.Chance+A->ExtraFreezeChance);
+    Freeze->Seconds=FMath::Min(86400.,Freeze->Seconds+A->ExtraFreezeSeconds);
     if(Freeze->Group.IsNone())Freeze->Group=Freeze->Key;
     if(A->Frostburn.Chance<=0)return;
     FCelestDebuffSpec Dot;Dot.DamageSchool=TEXT("ice");Dot.Key=TEXT("frostburn-periodic-damage");Dot.Kind=TEXT("dot");Dot.Group=Freeze->Key;Dot.SourceSkillOverride=54;
-    Dot.Value=A->Frostburn.TickDamage;Dot.Seconds=FMath::Min(A->Frostburn.DurationSeconds,Freeze->Seconds);Dot.Interval=A->Frostburn.TickSeconds;Dot.FirstTick=Dot.Interval;
+    Dot.Value=A->Frostburn.TickDamage;Dot.Seconds=FMath::Min(A->Frostburn.TickDurationSeconds,Freeze->Seconds);Dot.Interval=A->Frostburn.TickSeconds;Dot.FirstTick=Dot.Interval;
     Event.Debuffs.Add(Dot);
 }
 void ACelestPlayerState::OnTargetPassiveHit(uint64 Id,ACelestCreature* Target,AController* Controller,int32 Number)

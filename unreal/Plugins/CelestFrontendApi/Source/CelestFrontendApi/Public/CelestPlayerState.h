@@ -163,12 +163,14 @@ private:
     bool RefreshPermanentPassives();
     void ProcessPassiveHealthDrain();
     void EvaluateOwnAttackPassives(TFunctionRef<double()> Roll);
+    const FCelestMovementBuffRank* ActivePermafrostRank() const;
     struct FTargetPassiveAction
     {
         int32 SkillNumber=0;
         double BasicMagicDamage=0,BasicManaGain=0,BasicDamageMultiplier=1;
         bool bBasicBonusDelivered=false,bSuccessfulProcChecked=false,bCanTriggerSuccessfulProc=true;
         double ExtraFreezeChance=0;
+        double ExtraFreezeSeconds=0;
         double Created=0;
         bool bIce=false,bElectric=false,bElementalEligible=false,bElementalRolled=false,bElementalSuccess=false,bParalysisEligible=false,bParalysisTriggered=false;
         FCelestTargetProcRank Elemental,Frostburn,Paralysis;
