@@ -81,10 +81,10 @@ return float4(tint * (1.10 + flash * .72), saturate(flake + frost * (.16 + flash
 
 
 class PermafrostActivationPreview:
-    def __init__(self, actors, origin):
+    def __init__(self, actors, origin, display_scale=1.):
         plane_mesh = u.load_asset("/Engine/BasicShapes/Plane")
         parent_material = activation_material()
-        scale = PLANE_CM * (FLAKE_CM / 30.) / 100.
+        scale = PLANE_CM * (FLAKE_CM / 30.) * display_scale / 100.
         self.flakes = []
         for index, (delay, offset, drift) in enumerate(FLAKES, start=1):
             anchor = origin + u.Vector(*offset)

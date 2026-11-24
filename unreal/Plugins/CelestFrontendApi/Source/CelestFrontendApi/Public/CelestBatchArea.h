@@ -22,6 +22,8 @@ public:
  virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
  UPROPERTY(ReplicatedUsing=OnRep_Platform) bool bPlatform=false;
  UFUNCTION() void OnRep_Platform();
+ UPROPERTY(ReplicatedUsing=OnRep_FrostShowerVisual) bool bFrostShowerVisual=false;
+ UFUNCTION() void OnRep_FrostShowerVisual();
  UPROPERTY() TObjectPtr<class UStaticMeshComponent> PlatformMesh;
  FVector PlatformStart,EffectCenter;
  FVector AreaCenter() const { return bPlatform?EffectCenter:GetActorLocation(); }

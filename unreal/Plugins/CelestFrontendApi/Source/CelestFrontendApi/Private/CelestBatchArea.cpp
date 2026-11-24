@@ -1,4 +1,5 @@
 #include "CelestBatchArea.h"
+#include "CelestHealerIceVisual.h"
 #include "CelestButcherPresentation.h"
 #include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
@@ -340,6 +341,12 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     }
     Forward = C->GetActorForwardVector().GetSafeNormal2D();
     SetActorLocation(Execution.Center == TEXT("caster") ? C->GetActorLocation() : T->GetActorLocation());
+    if (Num == 239)
+    {
+        bFrostShowerVisual = true;
+        SetReplicates(true);
+        OnRep_FrostShowerVisual();
+    }
     if (Execution.bPlatform)
     {
         EffectCenter = GetActorLocation();
@@ -747,6 +754,13 @@ void ACelestBatchArea::GetLifetimeReplicatedProps(TArray<FLifetimeProperty> &Out
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestBatchArea, bPlatform);
+    DOREPLIFETIME_CONDITION(ACelestBatchArea, bFrostShowerVisual, COND_InitialOnly);
+}
+void ACelestBatchArea::OnRep_FrostShowerVisual()
+{
+    if (bFrostShowerVisual && GetNetMode() != NM_DedicatedServer)
+        if (auto* Visual = GetWorld()->SpawnActor<ACelestHealerIceVisual>())
+            Visual->StartFrostShower(this);
 }
 void ACelestBatchArea::OnRep_Platform()
 {

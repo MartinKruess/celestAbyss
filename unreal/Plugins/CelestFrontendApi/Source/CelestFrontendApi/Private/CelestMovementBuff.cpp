@@ -5,6 +5,7 @@
 #include "Engine/World.h"
 #include "TimerManager.h"
 #include "CelestMovementBuffVisual.h"
+#include "CelestHealerIceVisual.h"
 #include "CelestBodyBuffVisual.h"
 #include "CelestAncestorVisual.h"
 #include "CelestCreature.h"
@@ -158,7 +159,8 @@ void ACelestCharacter::CompleteMovementBuffCast()
         AncestorVisual=GetWorld()->SpawnActor<ACelestAncestorVisual>(GetActorLocation(),GetActorRotation(),P);
         if(AncestorVisual)AncestorVisual->Start(this,R.DurationSeconds);
     }
-    if(bMovementVisual)MulticastMovementBuffActivated();
+    if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
+    else if(bMovementVisual)MulticastMovementBuffActivated();
     else if(BodyStyle!=ECelestBodyBuffStyle::None)MulticastBodyBuffActivated(uint8(BodyStyle));
     const double Now=GetWorld()->GetTimeSeconds();
     S->RecordSkillCooldown(Number,S->EffectiveSkillCooldown(R.CooldownSeconds,Number),Now);
@@ -179,7 +181,13 @@ void ACelestCharacter::MulticastMovementBuffActivated_Implementation()
 
 void ACelestCharacter::MulticastBodyBuffActivated_Implementation(uint8 Style)
 {
-    if(GetNetMode()==NM_DedicatedServer||Style<uint8(ECelestBodyBuffStyle::Attack)||Style>uint8(ECelestBodyBuffStyle::Guard))return;
+    if(GetNetMode()==NM_DedicatedServer)return;
+    if(Style==uint8(ECelestBodyBuffStyle::Permafrost))
+    {
+        if(auto* Visual=GetWorld()->SpawnActor<ACelestHealerIceVisual>())Visual->StartPermafrost(this);
+        return;
+    }
+    if(Style<uint8(ECelestBodyBuffStyle::Attack)||Style>uint8(ECelestBodyBuffStyle::Guard))return;
     if(auto* Visual=GetWorld()->SpawnActor<ACelestBodyBuffVisual>())Visual->Start(this,ECelestBodyBuffStyle(Style));
     if(auto* Animation=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Combat/Animations/Prototypes/A_PhysicalBuffBrace_Draft.A_PhysicalBuffBrace_Draft"),nullptr,LOAD_NoWarn))
         SelfBuffMontage = PlayCombatMontage(Animation, .03f, .08f, 1.8f);

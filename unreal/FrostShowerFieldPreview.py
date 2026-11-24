@@ -77,12 +77,13 @@ return float4(color, density * edge);
     return target
 
 
-def place_frost_field(actors, origin):
+def place_frost_field(actors, origin, display_scale=1.):
     position = origin + u.Vector(0, 0, .5)
     field = actors.spawn_actor_from_class(u.StaticMeshActor, position)
     field.set_actor_location(position, False, False)
     field.set_actor_label("Frostschauer – Bodenreif")
-    field.set_actor_scale3d(u.Vector(PLANE_CM / 100, PLANE_CM / 100, 1))
+    scale = PLANE_CM * display_scale / 100
+    field.set_actor_scale3d(u.Vector(scale, scale, 1))
     layer = field.static_mesh_component
     layer.set_static_mesh(u.load_asset("/Engine/BasicShapes/Plane"))
     layer.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)

@@ -65,7 +65,7 @@ def make_review(focus=None):
 
     floor = actors.spawn_actor_from_class(u.StaticMeshActor, u.Vector(0, 700, 0))
     floor.static_mesh_component.set_static_mesh(u.load_asset("/Engine/BasicShapes/Plane.Plane"))
-    floor.set_actor_scale3d(u.Vector(25, 23, 1))
+    floor.set_actor_scale3d(u.Vector(29, 23, 1))
     light = actors.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, 550))
     light.set_actor_rotation(u.Rotator(pitch=-52, yaw=-22), False)
     light.light_component.set_editor_property("intensity", 2.0)
@@ -81,7 +81,7 @@ def make_review(focus=None):
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(90.0, viewport)
+    levels.set_level_viewport_fov(78.0, viewport)
     for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0", "ShowFlag.Billboard 0",
                     "ShowFlag.SelectionOutline 0", "r.BloomQuality 4"):
         u.SystemLibrary.execute_console_command(world, command)
@@ -96,6 +96,8 @@ def make_review(focus=None):
     for index, skill in enumerate(skills):
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
+        if focus is None and skill["nr"] == FROST_SHOWER:
+            origin += u.Vector(-500, 0, 0)
         stations[skill["nr"]] = origin
         title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190,
                         PERMAFROST: 234, ASSIMILATION: 232}.get(focus, 345) if focus else 235
@@ -130,10 +132,14 @@ def make_review(focus=None):
         if focus == FROST_SHOWER:
             center = origin + u.Vector(0, 5, 155)
             camera = origin + u.Vector(100, -1310, 910)
-            place_frost_field(actors, origin)
-            snow = FrostShowerSnowPreview(actors, origin, editor)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
+    if focus in (None, FROST_SHOWER):
+        # Keep the overview model clear of its neighbors. The detail view is full-scale.
+        display_scale = 1. if focus == FROST_SHOWER else .30
+        frost_origin = stations[FROST_SHOWER]
+        place_frost_field(actors, frost_origin, display_scale)
+        snow = FrostShowerSnowPreview(actors, frost_origin, editor, display_scale)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
     sphere_material = review_ice("M_HealerIceReview_CrystalSphere", 3, 7, .27, .14, opacity=(.89, .96))
     shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
@@ -141,7 +147,7 @@ def make_review(focus=None):
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
-    permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST])
+    permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST], 1.65 if focus is None else 1.)
     assimilation = AssimilationPreview(actors, stations[ASSIMILATION])
     previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
                 WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH),
@@ -162,6 +168,7 @@ def make_review(focus=None):
         "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
+        "fieldPreviews": ["Frostschauer"] if snow else [],
         "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
@@ -210,8 +217,6 @@ def make_review(focus=None):
             if focus in previews:
                 preview, duration = previews[focus]
                 preview.update(elapsed % (duration + GAP_SECONDS))
-            if snow:
-                snow.update(elapsed)
         else:
             for preview, duration in previews.values():
                 preview.update(elapsed % (duration + GAP_SECONDS))
@@ -219,15 +224,19 @@ def make_review(focus=None):
                 healing_age = elapsed % (duration + GAP_SECONDS)
                 effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
                 effect.preview_at(min(healing_age, duration), view)
+        if snow:
+            snow.update(elapsed)
         if capture and samples and elapsed >= 5:
             if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
-            if snow:
+            if focus == FROST_SHOWER:
                 snow.update(sample)
             else:
                 preview, _ = previews[focus or ICE_LANCE]
                 preview.update(sample)
+                if focus is None:
+                    permafrost.update(.33)
             capture_until = elapsed + .22
 
     handle = u.register_slate_post_tick_callback(animate)

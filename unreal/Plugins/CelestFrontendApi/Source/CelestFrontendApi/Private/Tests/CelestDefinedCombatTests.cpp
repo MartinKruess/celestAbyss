@@ -5,8 +5,10 @@
 #include "CelestCharacter.h"
 #include "CelestCreature.h"
 #include "CelestDebuffs.h"
+#include "CelestHealerIceVisual.h"
 #include "CelestCombatHit.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
@@ -44,7 +46,17 @@ bool FCelestDefinedCombatTest::RunTest(const FString&)
  auto B=Skill(189)->MovementBuffRanks.Last();S->ActivateMovementBuff(189,Skill(189)->MaximumLevel,B.DurationSeconds);S->Mana.Current=100;S->TriggerBasicAttackResourceGains();Near(TEXT("Missing assassin buff gives no mana"),S->Mana.Current,100);B=Skill(238)->MovementBuffRanks.Last();S->ActivateMovementBuff(238,Skill(238)->MaximumLevel,B.DurationSeconds);S->TriggerBasicAttackResourceGains();Near(TEXT("Two active buffs restore twelve mana"),S->Mana.Current,112);
  C->SetActorLocation(FVector(1000,1000,150));C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);C->AutoAttack={};auto* MeleeTarget=W->SpawnActor<ACelestCreature>(FVector(1000,1150,150),FRotator::ZeroRotator);MeleeTarget->InitializeCreature(100,10000,0,0);Before=S->Mana.Current;TestTrue(TEXT("Real dual-wield autoattack starts"),C->TryMeleeAutoAttack(MeleeTarget,true));C->ReleaseMeleeAutoAttack();Near(TEXT("First hand gives mana once per action"),S->Mana.Current,Before+12);C->ReleaseMeleeAutoAttack();Near(TEXT("Second hand does not give mana twice"),S->Mana.Current,Before+12);C->CancelMeleeAutoAttack();
  if(!Load(TEXT("healer"),{240,54,29,30,68,239})){W->DestroyWorld(false);return false;}
- C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=240;S->Progress.ToolbarSkills={Binding};S->Mana.Current=S->Mana.Maximum;Before=S->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);if(C->CastingSkill)C->CompleteSkillCast();TestTrue(TEXT("Real cast enables indefinite toggle"),S->IsToggleActive(240));Near(TEXT("Activation charges mana once"),S->Mana.Current,Before-76);
+ C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=240;S->Progress.ToolbarSkills={Binding};S->Mana.Current=S->Mana.Maximum;Before=S->Mana.Current;
+ {
+     // This fixture has no initialized play world, so explicitly allow the local multicast.
+     TGuardValue<bool> ScriptExecution(GAllowActorScriptExecutionInEditor,true);
+     C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+     if(C->CastingSkill)C->CompleteSkillCast();
+ }
+ TestTrue(TEXT("Real cast enables indefinite toggle"),S->IsToggleActive(240));Near(TEXT("Activation charges mana once"),S->Mana.Current,Before-76);
+ TActorIterator<ACelestHealerIceVisual> FrostActivation(W);
+ if(TestTrue(TEXT("Permafrost activation spawns a local visual"),bool(FrostActivation)))
+     Near(TEXT("Permafrost activation visual expires independently of the buff"),FrostActivation->GetLifeSpan(),.76);
  auto Snap=S->Snapshot();const auto* Saved=Snap.ActiveBuffs.FindByPredicate([](const auto& B){return B.Number==240;});TestTrue(TEXT("Toggle persists without finite duration"),Saved&&Saved->RemainingSeconds==0);
 Near(TEXT("Ice cooldown minimum one second"),S->EffectiveSkillCooldown(3,29),1);Near(TEXT("Non-ice cooldown untouched"),S->EffectiveSkillCooldown(3,240),3);Near(TEXT("Freeze chance additional one percent"),S->PermafrostFreezeChance(),.01);
  auto CheckFreeze=[&](int32 Number,double Chance,double Seconds,double DotSeconds)

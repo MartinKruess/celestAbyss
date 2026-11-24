@@ -49,9 +49,10 @@ return pow(1. - smoothstep(.035, 1., form), 1.5) * Weight;
 
 
 class FrostShowerSnowPreview:
-    def __init__(self, actors, origin, editor):
+    def __init__(self, actors, origin, editor, display_scale=1.):
         self.origin = origin
         self.editor = editor
+        self.display_scale = display_scale
         owner = actors.spawn_actor_from_class(u.Actor, origin)
         owner.set_actor_label("Frostschauer – Schneetreiben")
         subsystem = u.get_engine_subsystem(u.SubobjectDataSubsystem)
@@ -60,7 +61,8 @@ class FrostShowerSnowPreview:
         mesh = u.load_asset("/Engine/BasicShapes/Plane")
         rng = Random(239)
         self.layers = []
-        for count, opacity, drifting_frost in ((FLAKE_COUNT, .64, False), (GUST_COUNT, .075, True)):
+        for full_count, opacity, drifting_frost in ((FLAKE_COUNT, .64, False), (GUST_COUNT, .075, True)):
+            count = max(1, round(full_count * display_scale))
             previous = set(owner.get_components_by_class(u.InstancedStaticMeshComponent))
             params = u.AddNewSubobjectParams(parent_handle=parent, new_class=u.InstancedStaticMeshComponent)
             subsystem.add_new_subobject(params)
@@ -99,8 +101,8 @@ class FrostShowerSnowPreview:
                     fade = min(across_fade, falling * 14., (1. - falling) * 14.)
                     width, height = 9. + 10. * fall ** 2, 4.4 - 1.2 * fall
                     direction = u.Vector(1, .13 * sin(across * 21. + age * 2.), -.31 - .28 * fall)
-                position = self.origin + u.Vector(x, y, z)
+                position = self.origin + u.Vector(x, y, z) * self.display_scale
                 rotation = u.MathLibrary.make_rot_from_zx(camera - position, direction)
-                scale = size * fade / 100.
+                scale = size * fade * self.display_scale / 100.
                 transforms.append(u.Transform(location=position, rotation=rotation, scale=u.Vector(width * scale, height * scale, 1)))
             assert layer.batch_update_instances_transforms(0, transforms, True, True, True)

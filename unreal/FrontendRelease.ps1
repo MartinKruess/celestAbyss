@@ -60,7 +60,8 @@ function Get-FrontendSourceHashes {
 }
 function Get-HealerIceAssetPaths {
     foreach($name in @('M_IceLance_Pack','M_WaterSphere_Crystal','M_WaterSphere_Liquid','M_WaterSphere_Shards',
-        'SM_WaterSphere_Crystal','SM_WaterSphere_Shard0','SM_WaterSphere_Shard1','SM_WaterSphere_Shard2','SM_WaterSphere_Shard3')){
+        'SM_WaterSphere_Crystal','SM_WaterSphere_Shard0','SM_WaterSphere_Shard1','SM_WaterSphere_Shard2','SM_WaterSphere_Shard3',
+        'M_FrostShowerRime','M_FrostShowerSnow','M_PermafrostActivationSnowflake')){
         'Combat/VFX/HealerIce/'+$name+'.uasset'
     }
 }
