@@ -15,7 +15,7 @@ FADE = 4.8
 FINISH = 5.25
 TILT_DEGREES = 20.
 HIT_HEIGHT = 114.
-PLANTED_HEIGHT = -14.
+PLANTED_HEIGHT = -29.
 SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
 
 
