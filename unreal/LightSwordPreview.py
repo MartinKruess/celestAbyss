@@ -326,66 +326,6 @@ return float4(tint, opacity);
     return target
 
 
-def floating_rune(actors, origin):
-    actor = actors.spawn_actor_from_class(u.DynamicMeshActor, origin)
-    actor.set_actor_label("Schwert des Lichts – Schwebende Lichtrune")
-    component = actor.get_dynamic_mesh_component()
-    component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-    component.set_cast_shadow(False)
-
-    # Contour traced from the reference, including the recurved end points.
-    outline = ((655, 189), (646, 338), (632, 254), (463, 420), (674, 512),
-               (431, 751), (443, 576), (457, 664), (607, 526), (394, 428))
-    face = ((0, 1, 2), (9, 0, 2), (9, 2, 3), (9, 3, 4), (5, 6, 7), (4, 5, 7), (4, 7, 8), (4, 8, 9))
-    span = len(outline)
-    levels = (19., 9., -7.)
-    vertices = [u.Vector((535 - x) * .56, (470 - y) * .56, depth) for depth in levels for x, y in outline]
-    colors = [u.LinearColor(level, 0, 0, 1) for level in (.94, .46, .10) for _ in outline]
-    # Raised face, narrow gold shoulder, and lower cap form one closed mesh.
-    for i in range(span):
-        vertices[i] = u.Vector(vertices[i].x * .93, vertices[i].y * .93, vertices[i].z)
-    bottom = span * (len(levels) - 1)
-    triangles = [u.IntVector(a, c, b) for a, b, c in face]
-    triangles.extend(u.IntVector(bottom + a, bottom + b, bottom + c) for a, b, c in face)
-    for layer in range(len(levels) - 1):
-        for i in range(span):
-            a = layer * span + i
-            b = layer * span + (i + 1) % span
-            triangles.extend((u.IntVector(a, b, a + span), u.IntVector(b, b + span, a + span)))
-    buffers = u.GeometryScriptSimpleMeshBuffers()
-    buffers.set_editor_property("vertices", vertices)
-    buffers.set_editor_property("triangles", triangles)
-    buffers.set_editor_property("vertex_colors", colors)
-    mesh = component.get_dynamic_mesh()
-    u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
-    assert u.GeometryScript_MeshQueries.get_is_closed_mesh(mesh)
-    u.GeometryScript_Normals.set_per_face_normals(mesh)
-
-    parent, created = material("M_LightSwordReviewFloatingGoldRune", u.BlendMode.BLEND_OPAQUE, REVIEW)
-    if created:
-        colors = expression(parent, u.MaterialExpressionVertexColor, -440, 0)
-        strength = expression(parent, u.MaterialExpressionScalarParameter, -440, 170, parameter_name="Strength")
-        glow = expression(parent, u.MaterialExpressionCustom, -135, 0,
-                          output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code=f"""
-float3 amber = float3{HOLY_GOLD_CORE} * .36;
-float3 gold = float3{HOLY_GOLD_HIGHLIGHT};
-return lerp(amber, gold, pow(Facet.r, 1.6)) * Strength;
-""")
-        inputs = []
-        for name in ("Facet", "Strength"):
-            pin = u.CustomInput()
-            pin.set_editor_property("input_name", name)
-            inputs.append(pin)
-        glow.set_editor_property("inputs", inputs)
-        connect(colors, glow, "Facet")
-        connect(strength, glow, "Strength")
-        output(glow, u.MaterialProperty.MP_EMISSIVE_COLOR)
-        parent.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
-        parent.set_editor_property("two_sided", True)
-    component.set_material(0, parent)
-    return actor, component.create_dynamic_material_instance(0)
-
-
 def spawn_mesh(actors, asset, name, point):
     actor = actors.spawn_actor_from_class(u.StaticMeshActor, point)
     actor.set_actor_label(f"Schwert des Lichts – {name}")
@@ -435,18 +375,13 @@ class GoldField:
         sphere = u.load_asset("/Engine/BasicShapes/Sphere")
         glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
         core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
-        rune_scale = .41 if display_scale == 1. else .21
-        self.rune_height = 103. if display_scale == 1. else 53.
+        self.link_height = 103. if display_scale == 1. else 53.
         self.links = []
         for x, y in ((1, 0), (0, 1), (-1, 0), (0, -1)):
             offset = u.Vector(x, y, 0) * (self.radius * .941)
-            rune, look = floating_rune(actors, origin + offset)
-            assert look
-            rune.set_actor_scale3d(u.Vector(rune_scale, rune_scale, rune_scale))
-            rune.set_actor_rotation(u.Rotator(roll=-44), False)
             lights = [gold_mote(actors, sphere, core, "Wandernder Lichtpunkt", origin,
                                 u.LinearColor(2.7, 1.64, .54, 1)) for _ in range(5)]
-            self.links.append((offset, rune, look, lights))
+            self.links.append((offset, lights))
         self.motes = []
         for i, fraction in enumerate((.66, .94, .43, .82, .71, .52, .88, .62)):
             angle = i * 2.39996
@@ -466,20 +401,15 @@ class GoldField:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
             self.look.set_scalar_parameter_value("FieldAge", field_age)
-        for index, (offset, rune, look, lights) in enumerate(self.links):
-            linked = visible and sweep >= .90
-            rune.set_is_temporarily_hidden_in_editor(not linked)
-            hover = self.rune_height + 6. * math.sin(field_age * 2.7 + index * .55)
-            if linked:
-                rune.set_actor_location(self.origin + offset + u.Vector(0, 0, hover), False, False)
-                look.set_scalar_parameter_value("Strength", strength * min(1., (field_age - .56) / .16))
+        for index, (offset, lights) in enumerate(self.links):
+            end_height = self.link_height + 6. * math.sin(field_age * 2.7 + index * .55)
             for point, light in enumerate(lights):
                 phase = (field_age * .92 + point / len(lights) + index * .105) % 1.
                 active = visible and phase < sweep
                 light.set_is_temporarily_hidden_in_editor(not active)
                 if active:
                     # Keep the linked dots slightly above the width of the ground wash.
-                    height = 34. + (hover - 34.) * phase ** 2 - 20. * math.sin(math.pi * phase)
+                    height = 34. + (end_height - 34.) * phase ** 2 - 20. * math.sin(math.pi * phase)
                     light.set_actor_location(self.origin + offset * phase + u.Vector(0, 0, height), False, False)
                     size = .063 * math.sin(math.pi * phase) ** .6 * strength
                     light.set_actor_scale3d(u.Vector(size * 1.22, size, size))
