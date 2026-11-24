@@ -1094,6 +1094,10 @@ Der optionale Materialvergleich verwendet die Ice Material Pack 2-Texturen `t_te
 
 Die Vorschau nutzt die vorhandenen Kometenmaterialien mit einem warmweißen Kern, gelbem Rand und kurzem Schweif. Beim Auftreffen erscheint eine gelbe, schildartige Lichtwelle. Die Schleife vergleicht den normalen Treffer mit einer um 60 Prozent größeren Lichtwelle für den Krit. `--focus-energy-strike` öffnet die Nahansicht. Der Krit-Wechsel ist Teil der Vorschau.
 
+Im Spiel verwendet #36 für Heiler und Priester denselben warmweißen Kometen und die gelbe Lichtwelle. Die Welle entsteht am bestätigten Trefferpunkt. Ihr Durchmesser wächst um 60 Prozent, wenn der Dedicated Server einen kritischen Treffer bestätigt.
+
+Am 24.11.2026 im Hauptprojekt installiert. 48 native Kampfgruppen und 14 Frontend-Tests bestanden. Der Projektiltest prüft die Wellengröße für bestätigte normale und kritische Treffer sowie ein immunes Ziel. Der reguläre Beitritt zum lokalen Dedicated mit Heili auf Stufe 65 hat 32 Skills, die Charakterwerte und das HUD geladen. Die Trefferanimation im regulären Spielclient steht noch zur Sichtprüfung.
+
 ## Brecher-Laufzeiten und Trefferprüfung – 30. Oktober 2026
 
 Nutzertest bestätigte zu kurze Laufzeit bei Brecher der Deckung #19 auf Rang 10 (24 s gegenüber 30 s bei Brecher des Geistes #55). #19 steigt nun bei unveränderter Anfangsdauer von 15 s gleichmäßig auf exakt 30 s bei Rang 10; Effektkurve, allgemeine Dauer, Fortschrittsregeln und deutsche/englische Beschreibung gemeinsam angepasst. #55 erreicht bereits 30 s. Schaden, 1-prozentige P-Abwehrsenkung von #19, Kosten, Cooldowns und normale Trefferberechnung unverändert. Skript scripts/fixShieldBreakerDuration.js sichert die vorherige Entwicklungsdefinition und prüft optimistisch auf gleichzeitige Änderungen; Export und echte Rangfixtures aktualisiert. 76 Backendtests und 18 native Gruppen bestanden. Laufende Charaktere übernehmen neue Definitionen beim nächsten Laden; kein nativer Neuaufbau oder Editor-Neustart erforderlich.

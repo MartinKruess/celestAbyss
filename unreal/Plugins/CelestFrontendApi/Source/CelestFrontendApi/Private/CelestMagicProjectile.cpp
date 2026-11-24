@@ -3,6 +3,7 @@
 #include "CelestCometStyle.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
+#include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestPlayerState.h"
 #include "GameFramework/Controller.h"
@@ -85,6 +86,8 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
     Launch(AimPoint,Damage,Variant,SurfaceNormal);
     Flight.VisualStyle = SourceSkillNumber == CelestIceLanceV2::Skill && ACelestIceLanceV2Visual::HasFormation()
         ? CelestIceLanceV2::ProjectileStyle : FMath::Min<uint8>(VisualStyle, 3);
+    if (SourceSkillNumber == CelestMagic::EnergyStrikeSkill && VisualStyle == CelestMagic::HealerEnergyStrikeStyle)
+        Flight.VisualStyle = VisualStyle;
     ApplyCometPalette();
     Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
@@ -175,6 +178,18 @@ void ACelestMagicProjectile::ApplyCometPalette()
         Spark->SetVisibility(bShowComet);
     if (!bShowComet)
         return;
+    if (Flight.VisualStyle == CelestMagic::HealerEnergyStrikeStyle)
+    {
+        const FLinearColor HaloHot(.96f,.54f,.09f);
+        CelestMagic::TintComet(*Orb,FLinearColor(.88f,.70f,.28f),CelestMagic::StrikeWhite);
+        CelestMagic::TintComet(*CometHalo,CelestMagic::StrikeGold,HaloHot);
+        CelestMagic::TintComet(*CometTail,CelestMagic::StrikeGold,FLinearColor(.43f,.23f,.022f));
+        CometHalo->SetRelativeScale3D(FVector(1.65,1.33,1.33));
+        CometTail->SetRelativeScale3D(FVector(.064,.064,.29));
+        for (UStaticMeshComponent* Spark : CometSparks)
+            CelestMagic::TintComet(*Spark,CelestMagic::StrikeGold,HaloHot);
+        return;
+    }
     CelestMagic::ApplyCometStyle(Orb,Flight.VisualStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,Flight.VisualStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,Flight.VisualStyle,TEXT("Tail"));
     for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,Flight.VisualStyle,TEXT("Glow"));
 }
@@ -184,7 +199,8 @@ void ACelestMagicProjectile::UpdateCometVisual()
     if(Movement.SizeSquared()>.0001)VisualDirection=Movement.GetSafeNormal();
     PreviousVisualLocation=Current;
     // Orient only the cosmetic tail. Never resize registered Lumen primitives.
-    CometTail->SetWorldLocation(Current-VisualDirection*(CelestMagic::CometTailOffsetCm*VisualScale));
+    const double TailOffset = Flight.VisualStyle == CelestMagic::HealerEnergyStrikeStyle ? 4.0 : CelestMagic::CometTailOffsetCm * VisualScale;
+    CometTail->SetWorldLocation(Current-VisualDirection*TailOffset);
     CometTail->SetWorldRotation(FRotationMatrix::MakeFromZ(-VisualDirection).Rotator());
     FVector Side=FVector::CrossProduct(VisualDirection,FVector::UpVector).GetSafeNormal();
     if(Side.IsNearlyZero())Side=FVector::RightVector;
@@ -207,8 +223,14 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
     {
         auto Event=CelestCombat::HitEvent({0,DamageSnapshot},AttackerLevelSnapshot);Event.SkillNumber=SourceSkillNumber;Event.Debuffs=DebuffEffects;Event.HitEffects=HitEffects;
         Event.PassiveSource=PassiveSource;Event.PassiveActionId=PassiveActionId;
+        const bool bEnergyStrike = Flight.VisualStyle == CelestMagic::HealerEnergyStrikeStyle;
+        if (bEnergyStrike)
+            Event.ResolvedOutcome = MakeShared<CelestCombat::FHitOutcome>();
         CombatSource.Apply(Event);
         Applied=Target->TakeDamage(static_cast<float>(DamageSnapshot),Event,CombatSource.ActiveController(),this);
+        if (bEnergyStrike && Applied > 0)
+            ACelestEnergyStrikeImpactVisual::AtImpact(*GetWorld(), Hit.ImpactPoint, LastHomingDirection,
+                                                      Event.ResolvedOutcome->bCritical);
         if (Applied > 0 && Flight.VisualStyle == CelestIceLanceV2::ProjectileStyle)
             ACelestIceLanceV2Visual::AtImpact(*GetWorld(), *Target, GetInstigator(), LaunchOrigin);
     }

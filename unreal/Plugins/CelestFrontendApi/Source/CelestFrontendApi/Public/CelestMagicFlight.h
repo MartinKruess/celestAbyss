@@ -14,6 +14,8 @@ namespace CelestMagic
     constexpr double CometTailLengthCm=3.;
     constexpr double CometTailOffsetCm=3.5; // Head front +3, tail tip -5: total 8cm.
     constexpr double PursuitRangeMultiplier=1.5;
+    constexpr int32 EnergyStrikeSkill=36;
+    constexpr uint8 HealerEnergyStrikeStyle=5;
     inline bool IsMagicAutoAttackClass(const FString& ClassKey)
     { return ClassKey.Equals(TEXT("herbalist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("ritualist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("luminet"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("healer"),ESearchCase::IgnoreCase); }
     // Shared projectile family; explicit class palettes from the user's reference.
@@ -28,7 +30,8 @@ namespace CelestMagic
     {
         if(Number==232)return 1;
         if(ClassKey.Equals(TEXT("druid"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Druide"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Alchemist"),ESearchCase::IgnoreCase))return 0;
-        if(ClassKey.Equals(TEXT("Healer"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Priest"),ESearchCase::IgnoreCase))return 3;
+        if(ClassKey.Equals(TEXT("Healer"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Priest"),ESearchCase::IgnoreCase))
+            return Number==EnergyStrikeSkill ? HealerEnergyStrikeStyle : 3;
         return 2;
     }
     struct FAutoAttackTiming

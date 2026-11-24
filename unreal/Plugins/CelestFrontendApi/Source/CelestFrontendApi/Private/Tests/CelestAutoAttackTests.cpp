@@ -32,8 +32,9 @@ bool FCelestAutoAttackTimingTest::RunTest(const FString&)
     TestEqual(TEXT("German database class Druide uses green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Druide")),uint8(0));
     TestEqual(TEXT("Canonical druid uses green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("druid")),uint8(0));
     TestEqual(TEXT("Alchemist keeps green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Alchemist")),uint8(0));
-    TestEqual(TEXT("Database Healer case uses blue Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Healer")),uint8(3));
-    TestEqual(TEXT("Priest keeps blue Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Priest")),uint8(3));
+    TestEqual(TEXT("Healer Energy Strike uses its warm palette"),CelestMagic::SkillCometStyle(36,TEXT("Healer")),CelestMagic::HealerEnergyStrikeStyle);
+    TestEqual(TEXT("Priest Energy Strike uses the same warm palette"),CelestMagic::SkillCometStyle(36,TEXT("Priest")),CelestMagic::HealerEnergyStrikeStyle);
+    TestEqual(TEXT("Other Healer skills retain the blue palette"),CelestMagic::SkillCometStyle(68,TEXT("Healer")),uint8(3));
     TestEqual(TEXT("Luminet Energy Strike remains violet"),CelestMagic::SkillCometStyle(36,TEXT("Luminet")),uint8(2));
     TestEqual(TEXT("Dark Pulse explicitly uses dark palette"),CelestMagic::SkillCometStyle(232,TEXT("Ritualist")),uint8(1));
     return true;

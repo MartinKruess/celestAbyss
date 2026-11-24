@@ -3,6 +3,7 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
+#include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestMagicProjectile.h"
 #include "CelestItemSlotWidget.h"
@@ -67,6 +68,47 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestEqual(TEXT("Moving a skill to another hotkey cannot reset its cooldown"),Pawn->CastingSkill,0);
  TestEqual(TEXT("Moving a skill never spends additional mana"),State->Mana.Current,84.);
  State->Progress.ToolbarSkills[0].Index=0;
+
+ // A deterministic combat result selects the Healer's impact size exactly once.
+ auto CheckEnergyStrike = [&](bool bCritical, bool bImmune)
+ {
+     auto* Victim = World->SpawnActor<ACelestCreature>(FVector(600,100,150), FRotator::ZeroRotator);
+     Victim->InitializeCreature(1,1000,0,0);
+     Victim->bDamageImmune = bImmune;
+     auto* Projectile = World->SpawnActor<ACelestSkillProjectile>(FVector(50,100,150), FRotator::ZeroRotator);
+     Projectile->SourceSkillNumber = CelestMagic::EnergyStrikeSkill;
+     Projectile->HitEffects.bGuaranteedHit = true;
+     Projectile->HitEffects.bGuaranteedCritical = bCritical;
+     Projectile->LaunchHoming(Victim->GetActorLocation(), Victim, 50.0, CelestMagic::AttackRange, 0,
+                             FVector::ZeroVector, CelestMagic::SkillCometStyle(CelestMagic::EnergyStrikeSkill,TEXT("Healer")));
+     Projectile->CombatSource.bHasRatings = true;
+     TestEqual(TEXT("The Healer launch replicates the warm comet style"), Projectile->Flight.VisualStyle,
+               CelestMagic::HealerEnergyStrikeStyle);
+     FHitResult Hit;
+     Hit.HitObjectHandle = FActorInstanceHandle(Victim);
+     Hit.ImpactPoint = FVector(560,100,150);
+     Projectile->Impact(Hit);
+     Projectile->Impact(Hit);
+     int32 Waves = 0;
+     double WaveSize = 0.0;
+     for (TActorIterator<ACelestEnergyStrikeImpactVisual> It(World); It; ++It)
+     {
+         ++Waves;
+         TestEqual(TEXT("The impact visual receives the resolved crit bit"), It->bCriticalHit, bCritical);
+         TestEqual(TEXT("The wave originates at the contact"), It->GetActorLocation(), Hit.ImpactPoint);
+         TestEqual(TEXT("The wave is cosmetic"), It->Wave->GetCollisionEnabled(), ECollisionEnabled::NoCollision);
+         It->UpdateVisual(.05);
+         WaveSize = It->Wave->GetRelativeScale3D().Y;
+         It->Destroy();
+     }
+     TestEqual(TEXT("Only a landed hit produces one wave"), Waves, bImmune ? 0 : 1);
+     return WaveSize;
+ };
+ const double NormalWave = CheckEnergyStrike(false, false);
+ const double CriticalWave = CheckEnergyStrike(true, false);
+ TestTrue(TEXT("A crit expands the same wave by sixty percent"),
+          NormalWave > 0.0 && FMath::IsNearlyEqual(CriticalWave, NormalWave * 1.6));
+ CheckEnergyStrike(true, true);
 
  // Same path for Ritualist, selected by the authoritative binding and catalog.
  State->Character.ClassKey=TEXT("ritualist");State->Skills[0].Number=232;State->Skills[0].ProjectileRanks[0].BaseDamage=42;State->Skills[0].ProjectileRanks[0].Mana=11;State->Progress.ToolbarSkills[0].Number=232;
