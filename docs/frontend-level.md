@@ -1090,6 +1090,10 @@ Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit H
 
 Der optionale Materialvergleich verwendet die Ice Material Pack 2-Texturen `t_texture_{3,7,9}_BaseColor` und `t_texture_{3,7}_Normal`. Die Dateien bleiben lokal unter `/Game/sAh_Ice_Materials_2/Materials/Textures`. Für die Lanze mischt der Entwurf #9 und #3, für die Kugel #3 und #7. Ohne diese Texturen nutzt die Testkarte die bestehenden Eismaterialien.
 
+### Energieschlag (#36) auf der Heiler-Vorschaukarte
+
+Die Vorschau nutzt die vorhandenen Kometenmaterialien mit einem warmweißen Kern, gelbem Rand und kurzem Schweif. Beim Auftreffen erscheint eine gelbe, schildartige Lichtwelle. Die Schleife vergleicht den normalen Treffer mit einer um 60 Prozent größeren Lichtwelle für den Krit. `--focus-energy-strike` öffnet die Nahansicht. Der Krit-Wechsel ist Teil der Vorschau.
+
 ## Brecher-Laufzeiten und Trefferprüfung – 30. Oktober 2026
 
 Nutzertest bestätigte zu kurze Laufzeit bei Brecher der Deckung #19 auf Rang 10 (24 s gegenüber 30 s bei Brecher des Geistes #55). #19 steigt nun bei unveränderter Anfangsdauer von 15 s gleichmäßig auf exakt 30 s bei Rang 10; Effektkurve, allgemeine Dauer, Fortschrittsregeln und deutsche/englische Beschreibung gemeinsam angepasst. #55 erreicht bereits 30 s. Schaden, 1-prozentige P-Abwehrsenkung von #19, Kosten, Cooldowns und normale Trefferberechnung unverändert. Skript scripts/fixShieldBreakerDuration.js sichert die vorherige Entwicklungsdefinition und prüft optimistisch auf gleichzeitige Änderungen; Export und echte Rangfixtures aktualisiert. 76 Backendtests und 18 native Gruppen bestanden. Laufende Charaktere übernehmen neue Definitionen beim nächsten Laden; kein nativer Neuaufbau oder Editor-Neustart erforderlich.

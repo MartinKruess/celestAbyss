@@ -2,7 +2,7 @@
 
 Run in FrontendApiHost with "py <absolute path to this file>".
 The generated map loops the native healing effects and the attack previews.
-Pass --focus-ice, --focus-vines or --focus-water-sphere for a close view.
+Pass --focus-ice, --focus-vines, --focus-water-sphere or --focus-energy-strike for a close view.
 """
 import json
 import math
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
+from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
@@ -26,7 +27,9 @@ GAP_SECONDS = 1.0
 HEALING = {64: (0, 1.2), 78: (1, 1.2), 58: (2, 1.4), 124: (3, 15.8)}
 ICE_LANCE = 29
 ICE_VINES = 30
+ENERGY_STRIKE = 36
 WATER_SPHERE = 68
+ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE)
 COLUMNS = 4
 
 
@@ -35,7 +38,7 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive"]
-    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE} <= {skill["nr"] for skill in active}
+    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE} <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
@@ -84,7 +87,7 @@ def make_review(focus=None):
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
         stations[skill["nr"]] = origin
-        title_height = {ICE_VINES: 169, WATER_SPHERE: 195}.get(focus, 345) if focus else 235
+        title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190}.get(focus, 345) if focus else 235
         title_offset = u.Vector(0, 45 if focus else 100, title_height)
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
         display_name = "Kristallisierte Wassersphäre" if skill["nr"] == WATER_SPHERE else skill["skillName_de"]
@@ -103,12 +106,12 @@ def make_review(focus=None):
             effect = actors.spawn_actor_from_class(healing_class, origin)
             effect.start(anchor, style, 15.0)
             effects.append((effect, fade_end))
-            if focus in (ICE_LANCE, WATER_SPHERE):
+            if focus in ISOLATED_FOCUS:
                 effect.set_is_temporarily_hidden_in_editor(True)
     if focus:
         origin = stations[focus]
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
-        camera = origin + (u.Vector(0, -385, 166) if focus == WATER_SPHERE else u.Vector(95, -500, 227))
+        camera = origin + (u.Vector(0, -385, 166) if focus in (WATER_SPHERE, ENERGY_STRIKE) else u.Vector(95, -500, 227))
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -117,8 +120,9 @@ def make_review(focus=None):
     ice = IceLanceV2Preview(actors, stations[ICE_LANCE], review_material=lance_material)
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
+    energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
     previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
-                WATER_SPHERE: (sphere, SPHERE_FINISH)}
+                WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH)}
     for preview, duration in previews.values():
         preview.update(duration)
     actors.clear_actor_selection_set()
@@ -133,7 +137,7 @@ def make_review(focus=None):
     (report / "stations.json").write_text(json.dumps({
         "active": [title.get_actor_label() for title in labels],
         "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
-        "projectileLoops": ["Kristallisierte Wassersphäre"], "gap": GAP_SECONDS,
+        "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
@@ -141,6 +145,8 @@ def make_review(focus=None):
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
+        ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
+                        ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
@@ -172,7 +178,7 @@ def make_review(focus=None):
         facing = u.MathLibrary.find_look_at_rotation(u.Vector(), view - center)
         for title in labels:
             title.set_actor_rotation(facing, False)
-        if focus in (ICE_LANCE, WATER_SPHERE):
+        if focus in ISOLATED_FOCUS:
             preview, duration = previews[focus]
             preview.update(elapsed % (duration + GAP_SECONDS))
         else:
@@ -194,6 +200,8 @@ def make_review(focus=None):
 
 if "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLibrary.get_command_line():
     make_review(WATER_SPHERE)
+elif "--focus-energy-strike" in sys.argv:
+    make_review(ENERGY_STRIKE)
 elif "--focus-vines" in sys.argv:
     make_review(ICE_VINES)
 else:
