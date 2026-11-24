@@ -20,34 +20,57 @@ FIELD_RADIUS_CM = 750.
 FIELD_SWEEP_SECONDS = .66
 SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
 HOLY_SPLINE = "/Game/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy"
+HOLY_GOLD_CORE = (1.58, .69, .12)
+HOLY_GOLD_HIGHLIGHT = (2.65, 1.56, .48)
 
 
 def sword_material():
-    target, created = material("M_LightSwordReview", u.BlendMode.BLEND_MASKED, REVIEW)
+    target, created = material("M_LightSwordReviewGoldBlade", u.BlendMode.BLEND_MASKED, REVIEW)
     if not created:
         return target
     position = expression(target, u.MaterialExpressionWorldPosition, -550, 0)
+    local = expression(target, u.MaterialExpressionTransformPosition, -550, 540,
+                       transform_source_type=u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD,
+                       transform_type=u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
+    connect(position, local, "")
     rim = expression(target, u.MaterialExpressionFresnel, -550, 135, exponent=2.5)
     cutoff = expression(target, u.MaterialExpressionScalarParameter, -550, 270,
                         parameter_name="RevealHeight", default_value=690.)
     strength = expression(target, u.MaterialExpressionScalarParameter, -550, 405,
                           parameter_name="Strength", default_value=1.)
     look = expression(target, u.MaterialExpressionCustom, -200, 0,
-                      output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
+                      output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code=f"""
 float depth = RevealHeight - Point.z;
 float revealEdge = 1. - smoothstep(0., 20., depth);
-float3 gold = float3(1.35, .57, .095);
-float3 ivory = float3(2.4, 1.82, .78);
-float3 tint = lerp(gold, ivory, saturate(.52 + .48 * Rim));
-return float4(tint * (1. + .55 * revealEdge) * Strength, step(0., depth));
+float z = Local.z;
+float x = abs(Local.x);
+float halfBlade = lerp(4.1, 3., saturate((z - 19.) / 75.));
+halfBlade *= lerp(1., .08, saturate((z - 93.) / 29.));
+float bevel = smoothstep(.61, .98, x / halfBlade);
+float fuller = 1. - smoothstep(.48, .77, x);
+fuller *= smoothstep(21., 26., z) * (1. - smoothstep(85., 99., z));
+float inscription = 1. - smoothstep(.13, .29, abs(x - .34 - abs(frac((z - .8) / 7.) - .5) * 2.45));
+inscription *= smoothstep(24., 27., z) * (1. - smoothstep(48., 52., z)) * (1. - bevel);
+float grip = smoothstep(-15., -11., z) * (1. - smoothstep(9., 12., z));
+float winding = .14 * pow(.5 + .5 * cos((z + Local.x * .56) * 2.09), 5.);
+float blade = smoothstep(16.5, 19.5, z);
+float casting = saturate(.26 + .72 * bevel + .22 * Rim + .60 * inscription - .20 * fuller);
+float hilt = (.38 + Rim * .29) * (1. - .74 * grip) + winding * grip;
+float3 core = float3{HOLY_GOLD_CORE};
+float3 bloom = float3{HOLY_GOLD_HIGHLIGHT};
+float3 bladeTint = lerp(core * .42, bloom, casting);
+float3 hiltTint = lerp(core * .16, bloom, hilt);
+float3 tint = lerp(hiltTint, bladeTint, blade) + bloom * revealEdge * .35;
+return float4(tint * Strength, step(0., depth));
 """)
     inputs = []
-    for name in ("Point", "Rim", "RevealHeight", "Strength"):
+    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
     look.set_editor_property("inputs", inputs)
-    for node, name in zip((position, rim, cutoff, strength), ("Point", "Rim", "RevealHeight", "Strength")):
+    for node, name in zip((position, local, rim, cutoff, strength),
+                          ("Point", "Local", "Rim", "RevealHeight", "Strength")):
         connect(node, look, name)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY_MASK)):
         mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
@@ -269,15 +292,15 @@ def floating_rune(actors, origin):
     assert u.GeometryScript_MeshQueries.get_is_closed_mesh(mesh)
     u.GeometryScript_Normals.set_per_face_normals(mesh)
 
-    parent, created = material("M_LightSwordReviewFloatingRune", u.BlendMode.BLEND_OPAQUE, REVIEW)
+    parent, created = material("M_LightSwordReviewFloatingGoldRune", u.BlendMode.BLEND_OPAQUE, REVIEW)
     if created:
         colors = expression(parent, u.MaterialExpressionVertexColor, -440, 0)
         strength = expression(parent, u.MaterialExpressionScalarParameter, -440, 170, parameter_name="Strength")
         glow = expression(parent, u.MaterialExpressionCustom, -135, 0,
-                          output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
-float3 amber = float3(.86, .30, .061);
-float3 white = float3(2.7, 2.39, 1.54);
-return lerp(amber, white, pow(Facet.r, 1.3)) * Strength;
+                          output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code=f"""
+float3 amber = float3{HOLY_GOLD_CORE} * .36;
+float3 gold = float3{HOLY_GOLD_HIGHLIGHT};
+return lerp(amber, gold, pow(Facet.r, 1.6)) * Strength;
 """)
         inputs = []
         for name in ("Facet", "Strength"):
