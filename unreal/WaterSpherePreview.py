@@ -135,7 +135,10 @@ class WaterSpherePreview:
     def build_fragments(self, actors, material):
         rng = random.Random(168)
         self.fragments = []
-        lengths = (19., 16., 14., 11., 9., 8., 7., 6., 5., 5., 4., 4., 3., 3., 2., 2.)
+        lengths = (
+            19., 16., 14., 11., 9., 8., 7., 6., 5., 5., 4., 4., 3., 3., 2., 2.,
+            7., 6., 6., 5., 5., 4.5, 4.5, 4., 4., 3.5, 3.5, 3., 3., 2.5, 2.5, 2.,
+        )
         for index, length in enumerate(lengths):
             angle = index * 2.399963 + rng.uniform(-.24, .24)
             lateral = u.Vector(0, math.cos(angle), math.sin(angle))
