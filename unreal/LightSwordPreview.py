@@ -161,7 +161,7 @@ def target_material():
 
 
 def field_material():
-    target, created = material("M_LightSwordReviewFieldSigil", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
+    target, created = material("M_LightSwordReviewFieldLightRune", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
     if not created:
         return target
     uv = expression(target, u.MaterialExpressionTextureCoordinate, -510, 0)
@@ -170,55 +170,23 @@ def field_material():
     clock = expression(target, u.MaterialExpressionScalarParameter, -510, 450, parameter_name="FieldAge")
     light = expression(target, u.MaterialExpressionCustom, -190, 90,
                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
-struct SigilInk {
-    float Line(float2 p, float2 a, float2 b) {
-        float2 stroke = b - a;
-        return length(p - a - stroke * saturate(dot(p - a, stroke) / dot(stroke, stroke)));
-    }
-    float Circle(float radius, float ringRadius) {
-        return 1. - smoothstep(.0015, .0055, abs(radius - ringRadius));
-    }
-};
-SigilInk ink;
 float2 p = (UV - .5) * 2.10;
 float radius = length(p);
+float angle = atan2(p.y, p.x + 1.e-6);
 float fade = 1. - smoothstep(.99, 1.015, radius);
 float covered = 1. - smoothstep(Sweep - .035, Sweep + .015, radius);
 float wave = (1. - smoothstep(.004, .038, abs(radius - Sweep))) * (1. - smoothstep(.88, 1., Sweep));
-float border = max(ink.Circle(radius, .991), ink.Circle(radius, .965) * .77);
-border = max(border, max(ink.Circle(radius, .833) * .77, ink.Circle(radius, .813) * .51));
-
-// Fold the ring into sixteen cells. The four cardinal cells hold longer light points.
-float angle = atan2(p.y, p.x + 1.e-6);
-float cellWidth = .39269908;
-float sector = round(angle / cellWidth);
-float localAngle = angle - sector * cellWidth;
-float2 q = float2(sin(localAngle) * radius, cos(localAngle) * radius - .90);
-float kind = sector - floor(sector / 4.) * 4.;
-float2 a = float2(-.019, -.028), b = float2(-.017, .030);
-float2 c = float2(.022, .015), d = float2(.014, -.028);
-float stroke = ink.Line(q, a, b);
-stroke = min(stroke, ink.Line(q, b, c));
-stroke = min(stroke, kind < 2. ? ink.Line(q, c, a) : ink.Line(q, c, d));
-if (kind > 2.) {
-    stroke = min(stroke, ink.Line(q, d, a));
-}
-float rune = (1. - smoothstep(.002, .005, stroke)) * step(.5, kind);
-
-float2 points = abs(q - float2(0., .022));
-float starDistance = min(points.x / .046 + pow(points.y / .073, .43),
-                         points.y / .066 + pow(points.x / .061, .43));
-float star = (1. - smoothstep(.82, 1.04, starDistance)) * (1. - step(.5, kind));
-float halo = exp(-1000. * dot(points, points)) * (1. - step(.5, kind));
-float streakPhase = angle * 3. - FieldAge * 1.35;
-float streak = pow(saturate(cos(streakPhase)), 9.)
-             * (1. - smoothstep(.003, .025, abs(radius - (.948 + .019 * sin(streakPhase + .9)))));
-float ground = lerp(.025, .075, smoothstep(.47, 1., radius));
-float detail = max(border * .64, max(rune * .75, star));
-float opacity = fade * saturate(covered * (ground + detail + halo * .14 + streak * .28) + wave * .84) * Strength;
-float accent = saturate(max(wave, detail + star * .35 + streak * .39));
-float3 gold = lerp(float3(.98, .46, .09), float3(2.95, 1.82, .57), accent);
-return float4(gold, opacity);
+float mainLine = 1. - smoothstep(.0015, .007, abs(radius - .99));
+float phase = angle * 3. - FieldAge * 1.4;
+float filamentRadius = .965 + .015 * sin(angle * 5. + FieldAge * 1.8);
+float filament = (1. - smoothstep(.001, .012, abs(radius - filamentRadius)))
+                 * (.18 + .82 * pow(saturate(cos(phase)), 5.));
+float halo = (1. - smoothstep(.004, .066, abs(radius - .976))) * (.32 + .68 * pow(saturate(cos(phase + 1.)), 3.));
+float ground = lerp(.01, .05, smoothstep(.47, 1., radius));
+float opacity = fade * saturate(covered * (ground + mainLine * .55 + filament * .47 + halo * .23) + wave * .84) * Strength;
+float ivory = saturate(max(wave, mainLine * .69 + filament * .60));
+float3 tint = lerp(float3(1.22, .51, .14), float3(2.24, 2.08, 1.65), ivory);
+return float4(tint, opacity);
 """)
     inputs = []
     for name in ("UV", "Sweep", "Strength", "FieldAge"):
@@ -237,6 +205,66 @@ return float4(gold, opacity);
     return target
 
 
+def floating_rune(actors, origin):
+    actor = actors.spawn_actor_from_class(u.DynamicMeshActor, origin)
+    actor.set_actor_label("Schwert des Lichts – Schwebende Lichtrune")
+    component = actor.get_dynamic_mesh_component()
+    component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    component.set_cast_shadow(False)
+
+    # Contour traced from the reference, including the recurved end points.
+    outline = ((655, 189), (646, 338), (632, 254), (463, 420), (674, 512),
+               (431, 751), (443, 576), (457, 664), (607, 526), (394, 428))
+    face = ((0, 1, 2), (9, 0, 2), (9, 2, 3), (9, 3, 4), (5, 6, 7), (4, 5, 7), (4, 7, 8), (4, 8, 9))
+    span = len(outline)
+    levels = (19., 9., -7.)
+    vertices = [u.Vector((535 - x) * .56, (470 - y) * .56, depth) for depth in levels for x, y in outline]
+    colors = [u.LinearColor(level, 0, 0, 1) for level in (.94, .46, .10) for _ in outline]
+    # Raised face, narrow gold shoulder, and lower cap form one closed mesh.
+    for i in range(span):
+        vertices[i] = u.Vector(vertices[i].x * .93, vertices[i].y * .93, vertices[i].z)
+    bottom = span * (len(levels) - 1)
+    triangles = [u.IntVector(a, c, b) for a, b, c in face]
+    triangles.extend(u.IntVector(bottom + a, bottom + b, bottom + c) for a, b, c in face)
+    for layer in range(len(levels) - 1):
+        for i in range(span):
+            a = layer * span + i
+            b = layer * span + (i + 1) % span
+            triangles.extend((u.IntVector(a, b, a + span), u.IntVector(b, b + span, a + span)))
+    buffers = u.GeometryScriptSimpleMeshBuffers()
+    buffers.set_editor_property("vertices", vertices)
+    buffers.set_editor_property("triangles", triangles)
+    buffers.set_editor_property("vertex_colors", colors)
+    mesh = component.get_dynamic_mesh()
+    u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
+    assert u.GeometryScript_MeshQueries.get_is_closed_mesh(mesh)
+    u.GeometryScript_Normals.set_per_face_normals(mesh)
+
+    parent, created = material("M_LightSwordReviewFloatingRune", u.BlendMode.BLEND_OPAQUE, REVIEW)
+    if created:
+        colors = expression(parent, u.MaterialExpressionVertexColor, -440, 0)
+        strength = expression(parent, u.MaterialExpressionScalarParameter, -440, 170, parameter_name="Strength")
+        glow = expression(parent, u.MaterialExpressionCustom, -135, 0,
+                          output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
+float3 amber = float3(.86, .30, .061);
+float3 white = float3(2.7, 2.39, 1.54);
+return lerp(amber, white, pow(Facet.r, 1.3)) * Strength;
+""")
+        inputs = []
+        for name in ("Facet", "Strength"):
+            pin = u.CustomInput()
+            pin.set_editor_property("input_name", name)
+            inputs.append(pin)
+        glow.set_editor_property("inputs", inputs)
+        connect(colors, glow, "Facet")
+        connect(strength, glow, "Strength")
+        output(glow, u.MaterialProperty.MP_EMISSIVE_COLOR)
+        parent.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
+        parent.set_editor_property("two_sided", True)
+    component.set_material(0, parent)
+    return actor, component.create_dynamic_material_instance(0)
+
+
 class GoldField:
     def __init__(self, actors, origin, display_scale):
         self.origin = origin
@@ -247,6 +275,10 @@ class GoldField:
         self.floor.set_actor_scale3d(u.Vector(width, width, 1))
         self.look = self.floor.static_mesh_component.create_dynamic_material_instance(0, field_material())
         assert self.look
+        self.rune, self.rune_look = floating_rune(actors, origin)
+        assert self.rune_look
+        rune_scale = 1.20 if display_scale == 1. else .70
+        self.rune.set_actor_scale3d(u.Vector(rune_scale, rune_scale, rune_scale))
         sphere = u.load_asset("/Engine/BasicShapes/Sphere")
         glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
         self.motes = []
@@ -277,10 +309,14 @@ class GoldField:
         field_age = age - PLANTED
         strength = max(0., min(1., (FINISH - age) / (FINISH - FADE)))
         sweep = min(1.02, field_age * 1.02 / FIELD_SWEEP_SECONDS)
+        self.rune.set_is_temporarily_hidden_in_editor(not visible)
         if visible:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
             self.look.set_scalar_parameter_value("FieldAge", field_age)
+            hover = 42. + 5. * math.sin(field_age * 2.7)
+            self.rune.set_actor_location(self.origin + u.Vector(0, 0, hover), False, False)
+            self.rune_look.set_scalar_parameter_value("Strength", strength * min(1., field_age / .25))
         for i, (mote, offset, fraction) in enumerate(self.motes):
             active = visible and sweep >= fraction
             mote.set_is_temporarily_hidden_in_editor(not active)
