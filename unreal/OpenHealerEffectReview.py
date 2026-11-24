@@ -2,7 +2,8 @@
 
 Run in FrontendApiHost with "py <absolute path to this file>".
 The generated map loops the native healing effects and the attack previews.
-Pass --focus-ice, --focus-vines, --focus-water-sphere, --focus-energy-strike or --focus-assimilation for a close view.
+Pass --focus-ice, --focus-vines, --focus-water-sphere, --focus-energy-strike, --focus-assimilation
+or --focus-permafrost for a close view.
 """
 import json
 import math
@@ -21,6 +22,7 @@ from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
+from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
 
 GAP_SECONDS = 1.0
@@ -30,9 +32,10 @@ ICE_LANCE = 29
 ICE_VINES = 30
 ENERGY_STRIKE = 36
 WATER_SPHERE = 68
+PERMAFROST = 240
 ASSIMILATION = 242
 REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
-ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, ASSIMILATION)
+ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, PERMAFROST, ASSIMILATION)
 COLUMNS = 4
 
 
@@ -41,7 +44,7 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in REVIEWED_COMPANION_SKILLS]
-    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, ASSIMILATION} <= {skill["nr"] for skill in active}
+    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, PERMAFROST, ASSIMILATION} <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
@@ -90,7 +93,8 @@ def make_review(focus=None):
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
         stations[skill["nr"]] = origin
-        title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190, ASSIMILATION: 232}.get(focus, 345) if focus else 235
+        title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190,
+                        PERMAFROST: 192, ASSIMILATION: 232}.get(focus, 345) if focus else 235
         title_offset = u.Vector(0, 45 if focus else 100, title_height)
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
         display_name = "Kristallisierte Wassersphäre" if skill["nr"] == WATER_SPHERE else skill["skillName_de"]
@@ -115,6 +119,9 @@ def make_review(focus=None):
         origin = stations[focus]
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
         camera = origin + (u.Vector(0, -385, 166) if focus in (WATER_SPHERE, ENERGY_STRIKE) else u.Vector(95, -500, 227))
+        if focus == PERMAFROST:
+            center = origin + u.Vector(0, 0, 144)
+            camera = origin + u.Vector(22, -250, 157)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -124,10 +131,11 @@ def make_review(focus=None):
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
+    permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST])
     assimilation = AssimilationPreview(actors, stations[ASSIMILATION])
     previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
                 WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH),
-                ASSIMILATION: (assimilation, ASSIMILATION_FINISH)}
+                PERMAFROST: (permafrost, PERMAFROST_FINISH), ASSIMILATION: (assimilation, ASSIMILATION_FINISH)}
     for preview, duration in previews.values():
         preview.update(duration)
     actors.clear_actor_selection_set()
@@ -143,11 +151,13 @@ def make_review(focus=None):
         "active": [title.get_actor_label() for title in labels],
         "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
-        "selfBuffLoops": ["Assimilation"],
+        "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
         "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
+        PERMAFROST: [("permafrost-activation-start", .03), ("permafrost-activation-flash", .34),
+                     ("permafrost-activation-fade", .47)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
@@ -211,6 +221,8 @@ elif "--focus-energy-strike" in sys.argv:
     make_review(ENERGY_STRIKE)
 elif "--focus-assimilation" in sys.argv:
     make_review(ASSIMILATION)
+elif "--focus-permafrost" in sys.argv or "-CelestFocusPermafrost" in u.SystemLibrary.get_command_line():
+    make_review(PERMAFROST)
 elif "--focus-vines" in sys.argv:
     make_review(ICE_VINES)
 else:
