@@ -1,0 +1,100 @@
+"""Preview the Healer's crystallized projectile and its impact on the review map."""
+
+import math
+
+import unreal as u
+
+from BuildIceLanceV2 import ASSET_DIR, MATERIAL_NAME
+
+
+CAST_TIME = .20
+IMPACT_TIME = CAST_TIME + .42
+FINISH = IMPACT_TIME + .52
+RADIUS = 24.0
+
+
+def build_sphere_mesh(mesh):
+    sides = 9
+    vertices = [u.Vector(0, 0, -RADIUS)]
+    for ring, latitude in enumerate((-1.01, -.53, 0, .55, 1.04)):
+        for side in range(sides):
+            azimuth = math.tau * (side + .5 * (ring % 2)) / sides
+            radius = RADIUS * (1 + .075 * math.sin(side * 12.1 + ring * 7.3))
+            vertices.append(u.Vector(radius * math.cos(latitude) * math.cos(azimuth),
+                                     radius * math.cos(latitude) * math.sin(azimuth),
+                                     radius * math.sin(latitude)))
+    vertices.append(u.Vector(0, 0, RADIUS))
+
+    triangles = []
+    for side in range(sides):
+        other = (side + 1) % sides
+        triangles.append(u.IntVector(0, 1 + side, 1 + other))
+        for ring in range(4):
+            a, b = 1 + ring * sides + side, 1 + ring * sides + other
+            triangles.extend((u.IntVector(a, a + sides, b), u.IntVector(b, a + sides, b + sides)))
+        triangles.append(u.IntVector(len(vertices) - 1, 1 + 4 * sides + other, 1 + 4 * sides + side))
+
+    buffers = u.GeometryScriptSimpleMeshBuffers()
+    buffers.set_editor_property("vertices", vertices)
+    buffers.set_editor_property("triangles", triangles)
+    buffers.set_editor_property("uv0", [u.Vector2D((v.x + v.y) / (2 * RADIUS), v.z / RADIUS) for v in vertices])
+    buffers.set_editor_property("vertex_colors", [u.LinearColor(.65 + .23 * math.sin(i * 2.1),
+                                                              .40 + .30 * math.cos(i * 1.3), 0, 1)
+                                                 for i in range(len(vertices))])
+    u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
+    assert mesh.get_triangle_count() == len(triangles)
+    assert u.GeometryScript_MeshQueries.get_is_closed_mesh(mesh)
+    u.GeometryScript_Normals.set_per_face_normals(mesh)
+
+
+class WaterSpherePreview:
+    def __init__(self, actors, origin):
+        self.start = origin + u.Vector(-135, 0, 103)
+        self.impact = origin + u.Vector(108, 0, 103)
+        self.sphere = actors.spawn_actor_from_class(u.DynamicMeshActor, self.start)
+        self.sphere.set_actor_label("Wassersphäre – Kristallkugel")
+        component = self.sphere.get_dynamic_mesh_component()
+        build_sphere_mesh(component.get_dynamic_mesh())
+        ice = u.load_asset(f"{ASSET_DIR}/{MATERIAL_NAME}")
+        assert ice
+        component.set_material(0, ice)
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+
+        splinter = u.load_asset("/Game/Combat/VFX/IceVines/SM_IceVines_Splinter")
+        assert splinter
+        self.fragments = []
+        for index in range(12):
+            angle = index * math.tau / 12
+            fragment = actors.spawn_actor_from_class(u.StaticMeshActor, self.impact)
+            fragment.set_actor_label("Wassersphäre – Eissplitter")
+            part = fragment.static_mesh_component
+            part.set_mobility(u.ComponentMobility.MOVABLE)
+            part.set_static_mesh(splinter)
+            part.set_material(0, ice)
+            part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+            spread = 95 + 16 * (index % 4)
+            velocity = u.Vector(58 + math.cos(angle * 3) * 84, math.cos(angle) * spread,
+                                38 + math.sin(angle) * spread)
+            self.fragments.append((fragment, velocity, .62 + .23 * (index % 5), angle))
+
+    def update(self, age):
+        flying = age < IMPACT_TIME
+        self.sphere.set_is_temporarily_hidden_in_editor(not flying)
+        if flying:
+            travel = max(0., (age - CAST_TIME) / (IMPACT_TIME - CAST_TIME))
+            scale = min(1., max(.01, age / CAST_TIME))
+            self.sphere.set_actor_location(self.start + (self.impact - self.start) * travel, False, False)
+            self.sphere.set_actor_scale3d(u.Vector(scale * (1 + .18 * travel), scale, scale))
+            self.sphere.set_actor_rotation(u.Rotator(pitch=age * 210, yaw=age * 105, roll=age * 270), False)
+
+        bursting = IMPACT_TIME <= age < FINISH
+        for fragment, velocity, size, angle in self.fragments:
+            fragment.set_is_temporarily_hidden_in_editor(not bursting)
+            if bursting:
+                elapsed = age - IMPACT_TIME
+                offset = velocity * (.09 + elapsed) + u.Vector(0, 0, -240 * elapsed ** 2)
+                fragment.set_actor_location(self.impact + offset, False, False)
+                fragment.set_actor_rotation(u.Rotator(pitch=elapsed * 520, yaw=math.degrees(angle),
+                                                      roll=elapsed * 380), False)
+                scale = size * min(1., (FINISH - age) / .18)
+                fragment.set_actor_scale3d(u.Vector(scale, scale, scale * 1.45))

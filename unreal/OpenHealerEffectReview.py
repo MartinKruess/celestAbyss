@@ -1,8 +1,8 @@
 """Open the Healer's named VFX stations in the isolated Unreal review project.
 
 Run in FrontendApiHost with "py <absolute path to this file>".
-The generated map loops the native healing effects and the ice previews.
-Pass --focus-ice or --focus-vines for a close view.
+The generated map loops the native healing effects and the attack previews.
+Pass --focus-ice, --focus-vines or --focus-water-sphere for a close view.
 """
 import json
 import math
@@ -18,12 +18,14 @@ HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
+from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
 
 GAP_SECONDS = 1.0
 # Style and duration from CelestHealingVisual. Recovery uses its full five-pulse preview.
 HEALING = {64: (0, 1.2), 78: (1, 1.2), 58: (2, 1.4), 124: (3, 15.8)}
 ICE_LANCE = 29
 ICE_VINES = 30
+WATER_SPHERE = 68
 COLUMNS = 4
 
 
@@ -32,7 +34,7 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive"]
-    assert {*HEALING, ICE_LANCE, ICE_VINES} <= {skill["nr"] for skill in active}
+    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE} <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
@@ -81,11 +83,13 @@ def make_review(focus=None):
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
         stations[skill["nr"]] = origin
-        title_offset = u.Vector(0, 45, 169 if focus == ICE_VINES else 345) if focus else u.Vector(0, 100, 235)
+        title_height = {ICE_VINES: 169, WATER_SPHERE: 195}.get(focus, 345) if focus else 235
+        title_offset = u.Vector(0, 45 if focus else 100, title_height)
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
-        title.set_actor_label(skill["skillName_de"])
+        display_name = "Kristallisierte Wassersphäre" if skill["nr"] == WATER_SPHERE else skill["skillName_de"]
+        title.set_actor_label(display_name)
         text = title.text_render
-        text.set_text(skill["skillName_de"])
+        text.set_text(display_name)
         text.set_world_size(31 if focus else 43)
         text.set_text_material(label_material)
         text.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
@@ -98,40 +102,63 @@ def make_review(focus=None):
             effect = actors.spawn_actor_from_class(healing_class, origin)
             effect.start(anchor, style, 15.0)
             effects.append((effect, fade_end))
+            if focus == WATER_SPHERE:
+                effect.set_is_temporarily_hidden_in_editor(True)
     if focus:
         origin = stations[focus]
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
-        camera = origin + u.Vector(95, -500, 227)
+        camera = origin + (u.Vector(0, -385, 166) if focus == WATER_SPHERE else u.Vector(95, -500, 227))
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     ice = IceLanceV2Preview(actors, stations[ICE_LANCE])
     vines = IceVinesPreview(actors, stations[ICE_VINES])
-    ice.update(ice.active_seconds)
-    vines.update(VINES_FINISH)
+    sphere = WaterSpherePreview(actors, stations[WATER_SPHERE])
+    previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
+                WATER_SPHERE: (sphere, SPHERE_FINISH)}
+    for preview, duration in previews.values():
+        preview.update(duration)
     actors.clear_actor_selection_set()
 
     started = time.monotonic()
     next_frame = 0.0
     capture_until = 0.0
+    pending_capture = None
+    written_capture = None
     report = ROOT / "tmp/healer-effect-review"
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({
-        "active": [skill["skillName_de"] for skill in skills],
-        "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"], "gap": GAP_SECONDS,
+        "active": [title.get_actor_label() for title in labels],
+        "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
+        "projectileLoops": ["Kristallisierte Wassersphäre"], "gap": GAP_SECONDS,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
+        WATER_SPHERE: [("water-sphere-cast", .17), ("water-sphere-flight", .44),
+                       ("water-sphere-impact", IMPACT_TIME + .11)],
     }.get(focus, [("healer-stations", .85)])
 
     def animate(_delta):
-        nonlocal next_frame, capture_until
+        nonlocal next_frame, capture_until, pending_capture, written_capture
         if editor.get_editor_world() != world:
             u.unregister_slate_post_tick_callback(handle)
             return
         elapsed = time.monotonic() - started
+        if written_capture:
+            path, previous_write = written_capture
+            if elapsed < capture_until and (not path.exists() or path.stat().st_mtime_ns == previous_write):
+                return
+            written_capture = None
+            capture_until = 0.0
+        if pending_capture and elapsed >= capture_until:
+            path = report / f"{pending_capture}.png"
+            written_capture = path, path.stat().st_mtime_ns if path.exists() else None
+            u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(path))
+            capture_until = elapsed + 3.0
+            pending_capture = None
+            return
         if elapsed < max(next_frame, capture_until):
             return
         next_frame = elapsed + 1 / 30
@@ -139,28 +166,28 @@ def make_review(focus=None):
         facing = u.MathLibrary.find_look_at_rotation(u.Vector(), view - center)
         for title in labels:
             title.set_actor_rotation(facing, False)
-        ice_age = elapsed % (ice.active_seconds + GAP_SECONDS)
-        vines_age = elapsed % (VINES_FINISH + GAP_SECONDS)
-        ice.update(ice_age)
-        vines.update(vines_age)
-        for effect, duration in effects:
-            healing_age = elapsed % (duration + GAP_SECONDS)
-            effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
-            effect.preview_at(min(healing_age, duration), view)
+        if focus == WATER_SPHERE:
+            sphere.update(elapsed % (SPHERE_FINISH + GAP_SECONDS))
+        else:
+            for preview, duration in previews.values():
+                preview.update(elapsed % (duration + GAP_SECONDS))
+            for effect, duration in effects:
+                healing_age = elapsed % (duration + GAP_SECONDS)
+                effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
+                effect.preview_at(min(healing_age, duration), view)
         if capture and samples and elapsed >= 5:
-            age = vines_age if focus == ICE_VINES else ice_age
-            name, sample = samples[0]
-            if sample <= age <= sample + .10:
-                if focus == ICE_VINES:
-                    vines.update(sample)
-                else:
-                    ice.update(sample)
-                capture_until = elapsed + .20
-                u.AutomationLibrary.take_high_res_screenshot(1440, 900, str(report / f"{name}.png"))
-                samples.pop(0)
+            preview, _ = previews[focus or ICE_LANCE]
+            pending_capture, sample = samples.pop(0)
+            preview.update(sample)
+            capture_until = elapsed + .22
 
     handle = u.register_slate_post_tick_callback(animate)
-    u.log(f"Healer review ready: {len(labels)} stations, {len(effects)} healing loops, Ice Lance V2 and Ice Vines")
+    u.log(f"Healer review ready: {len(labels)} stations, {len(effects)} healing loops, {len(previews)} attack previews")
 
 
-make_review(ICE_VINES if "--focus-vines" in sys.argv else ICE_LANCE if "--focus-ice" in sys.argv else None)
+if "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLibrary.get_command_line():
+    make_review(WATER_SPHERE)
+elif "--focus-vines" in sys.argv:
+    make_review(ICE_VINES)
+else:
+    make_review(ICE_LANCE if "--focus-ice" in sys.argv else None)

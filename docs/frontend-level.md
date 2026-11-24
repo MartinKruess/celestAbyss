@@ -1082,6 +1082,12 @@ Prüfung: 75 Backendtests und 18 native Gruppen bestanden. Zusätzliche echte Ba
 
 Der Client zeigt die Frostkristall-Ranken an Gegnern und Spielern, solange der bestätigte Fesselstatus von Skill 30 aktiv ist. Je Ziel entstehen bis zu drei Ranken mit festen Bodenankern. Die Wicklungen folgen passenden Knochen oder nutzen bei anderen Kreaturen deren Körperabmessungen. Die Netzstruktur wird beim Anlegen übernommen. Während der Haltephase berechnet der Client die Geometrie erst bei einer ausreichend veränderten Zielpose neu. Das Material `M_IceVines_FrostedCrystal` und seine Maskentextur werden über die Pluginfreigabe ins Spielprojekt übernommen. Treffer, Fesselwirkung und DoT bleiben im vorhandenen Dedicated-Pfad.
 
+Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit HUD und vollständigem Skillkatalog sowie drei sichtbare Ranken, die nach Ende der Fesselung verschwanden. Nachspannen, sichtbare Gegenwehr und die Verfeinerung von Farbe und Material gehören zur späteren Effektrunde.
+
+### Kristallisierte Wassersphäre (#68) auf der Heiler-Vorschaukarte
+
+`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den ersten Effektentwurf mit kurzem Aufbau, einer facettierten Eiskugel im Flug und Splittern am Auftreffpunkt. `--focus-water-sphere` öffnet die Nahansicht. Flug- und Splitterzeiten gehören zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
+
 ## Brecher-Laufzeiten und Trefferprüfung – 30. Oktober 2026
 
 Nutzertest bestätigte zu kurze Laufzeit bei Brecher der Deckung #19 auf Rang 10 (24 s gegenüber 30 s bei Brecher des Geistes #55). #19 steigt nun bei unveränderter Anfangsdauer von 15 s gleichmäßig auf exakt 30 s bei Rang 10; Effektkurve, allgemeine Dauer, Fortschrittsregeln und deutsche/englische Beschreibung gemeinsam angepasst. #55 erreicht bereits 30 s. Schaden, 1-prozentige P-Abwehrsenkung von #19, Kosten, Cooldowns und normale Trefferberechnung unverändert. Skript scripts/fixShieldBreakerDuration.js sichert die vorherige Entwicklungsdefinition und prüft optimistisch auf gleichzeitige Änderungen; Export und echte Rangfixtures aktualisiert. 76 Backendtests und 18 native Gruppen bestanden. Laufende Charaktere übernehmen neue Definitionen beim nächsten Laden; kein nativer Neuaufbau oder Editor-Neustart erforderlich.
