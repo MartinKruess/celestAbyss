@@ -1,6 +1,7 @@
 """Preview a single light sword descending through a fixed reveal plane."""
 
 import math
+from pathlib import Path
 
 import unreal as u
 
@@ -24,8 +25,31 @@ HOLY_GOLD_CORE = (1.58, .69, .12)
 HOLY_GOLD_HIGHLIGHT = (2.65, 1.56, .48)
 
 
+def sword_atlas():
+    name = "T_LightSwordAtlas"
+    path = f"{REVIEW}/{name}"
+    if u.EditorAssetLibrary.does_asset_exist(path):
+        atlas = u.load_asset(path)
+        assert isinstance(atlas, u.Texture2D)
+        assert u.EditorAssetLibrary.save_loaded_asset(atlas, True)
+        return atlas
+    source = Path(__file__).resolve().parent / "ArtSource/Weapons/LightSword" / f"{name}.png"
+    assert source.is_file(), source
+    task = u.AssetImportTask()
+    task.set_editor_property("filename", str(source))
+    task.set_editor_property("destination_path", REVIEW)
+    task.set_editor_property("automated", True)
+    u.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    atlas = next((asset for asset in task.get_objects() if isinstance(asset, u.Texture2D)), None)
+    assert atlas, source
+    atlas.set_editor_property("srgb", True)
+    assert u.EditorAssetLibrary.save_loaded_asset(atlas)
+    return atlas
+
+
 def sword_material():
-    target, created = material("M_LightSwordReviewGoldBlade", u.BlendMode.BLEND_MASKED, REVIEW)
+    atlas_texture = sword_atlas()
+    target, created = material("M_LightSwordReviewAtlasBlade", u.BlendMode.BLEND_MASKED, REVIEW)
     if not created:
         return target
     position = expression(target, u.MaterialExpressionWorldPosition, -550, 0)
@@ -33,6 +57,31 @@ def sword_material():
                        transform_source_type=u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD,
                        transform_type=u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
     connect(position, local, "")
+    atlas = expression(target, u.MaterialExpressionTextureObject, -550, 680, texture=atlas_texture)
+    surface = expression(target, u.MaterialExpressionCustom, -205, 580,
+                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
+float z = Local.z;
+float halfWidth = lerp(4.1, 3., saturate((z - 19.) / 75.));
+halfWidth *= lerp(1., .08, saturate((z - 93.) / 29.));
+float4 grain = float4(385., 751., 450., 88.);
+float2 blade = lerp(grain.xy, grain.zw, float2(saturate(.5 + Local.x / (2. * halfWidth)), saturate((z - 19.) / 103.)));
+float wrap = frac(atan2(Local.y, Local.x) * .15915494 + .5);
+float2 grip = lerp(float2(587., 601.), float2(677., 386.), float2(wrap, saturate((z + 14.) / 28.)));
+float2 fittings = lerp(float2(922., 42.), float2(1147., 23.),
+                       float2(saturate(.5 + Local.x / 30.), saturate((z - 9.) / 12.)));
+float2 pommel = lerp(float2(980., 482.), float2(1040., 430.),
+                     float2(saturate(.5 + Local.x / 5.2), saturate((z + 23.) / 10.)));
+float2 mapUV = z >= 19. ? blade : (z >= 10. ? fittings : (z >= -13. ? grip : pommel));
+return Texture2DSample(Atlas, AtlasSampler, mapUV / float2(1774., 887.)).rgb;
+""")
+    surface_pins = []
+    for name in ("Local", "Atlas"):
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", name)
+        surface_pins.append(pin)
+    surface.set_editor_property("inputs", surface_pins)
+    connect(local, surface, "Local")
+    connect(atlas, surface, "Atlas")
     rim = expression(target, u.MaterialExpressionFresnel, -550, 135, exponent=2.5)
     cutoff = expression(target, u.MaterialExpressionScalarParameter, -550, 270,
                         parameter_name="RevealHeight", default_value=690.)
@@ -54,30 +103,38 @@ inscription *= smoothstep(24., 27., z) * (1. - smoothstep(48., 52., z)) * (1. - 
 float grip = smoothstep(-15., -11., z) * (1. - smoothstep(9., 12., z));
 float winding = .14 * pow(.5 + .5 * cos((z + Local.x * .56) * 2.09), 5.);
 float blade = smoothstep(16.5, 19.5, z);
-float casting = saturate(.26 + .72 * bevel + .22 * Rim + .60 * inscription - .20 * fuller);
-float hilt = (.38 + Rim * .29) * (1. - .74 * grip) + winding * grip;
+float ridge = (1. - smoothstep(.11, .29, x)) * (1. - .65 * fuller);
+float casting = (.08 + .58 * bevel + .28 * ridge + .32 * inscription + .20 * Rim);
+float hilt = (.19 + Rim * .23) * (1. - .83 * grip) + winding * grip * .25;
 float3 core = float3{HOLY_GOLD_CORE};
 float3 bloom = float3{HOLY_GOLD_HIGHLIGHT};
-float3 bladeTint = lerp(core * .42, bloom, casting);
-float3 hiltTint = lerp(core * .16, bloom, hilt);
-float3 tint = lerp(hiltTint, bladeTint, blade) + bloom * revealEdge * .35;
+float3 bladeTint = lerp(core * .08, bloom, casting);
+float3 hiltTint = lerp(core * .025, bloom, hilt);
+float3 tint = lerp(hiltTint, bladeTint, blade) + Surface * (.18 + .16 * blade) + bloom * revealEdge * .26;
 return float4(tint * Strength, step(0., depth));
 """)
     inputs = []
-    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength"):
+    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
     look.set_editor_property("inputs", inputs)
-    for node, name in zip((position, local, rim, cutoff, strength),
-                          ("Point", "Local", "Rim", "RevealHeight", "Strength")):
+    for node, name in zip((position, local, rim, cutoff, strength, surface),
+                          ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface")):
         connect(node, look, name)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY_MASK)):
         mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
                           r=not alpha, g=not alpha, b=not alpha, a=alpha)
         connect(look, mask, "")
         output(mask, prop)
-    target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
+    base = expression(target, u.MaterialExpressionMultiply, 85, 700)
+    connect(surface, base, "A")
+    connect(strength, base, "B")
+    output(base, u.MaterialProperty.MP_BASE_COLOR)
+    for value, prop, y in ((.46, u.MaterialProperty.MP_ROUGHNESS, 510),
+                           (.37, u.MaterialProperty.MP_METALLIC, 640)):
+        output(expression(target, u.MaterialExpressionConstant, 110, y, r=value), prop)
+    target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_DEFAULT_LIT)
     return target
 
 
@@ -99,6 +156,7 @@ class LightSwordPreview:
         self.impact_point = origin + u.Vector(0, 0, HIT_HEIGHT)
         angle = math.radians(TILT_DEGREES)
         self.down = u.Vector(math.sin(angle), 0, -math.cos(angle))
+        self.cross_axis = u.Vector(math.cos(angle), 0, math.sin(angle))
         field_center = self.impact_point + self.down * (-HIT_HEIGHT / self.down.z)
         self.reveal_height = 670.
         length_scale = 2.5
@@ -106,6 +164,7 @@ class LightSwordPreview:
         assert asset
         bounds = asset.get_bounds()
         self.tip_offset = self.down * ((bounds.origin.z + bounds.box_extent.z) * length_scale)
+        self.blade_length = bounds.box_extent.z * 2. * length_scale
         self.sword = actors.spawn_actor_from_class(u.StaticMeshActor, origin)
         self.sword.set_actor_label("Schwert des Lichts – Fallende Klinge")
         self.sword.set_actor_rotation(u.MathLibrary.make_rot_from_zy(self.down, u.Vector(0, 1, 0)), False)
@@ -131,26 +190,20 @@ class LightSwordPreview:
         ring.set_cast_shadow(False)
         self.mark_look = ring.create_dynamic_material_instance(0, target_material())
         assert self.mark_look
-        beam_mesh = u.load_asset("/Engine/BasicShapes/Cylinder")
-        beam_material = u.load_asset("/Game/Combat/SelfBuffs/Drafts/M_SelfBuffBeam")
-        self.guides = []
-        for side, width, length in ((-1, .052, 370.), (1, .037, 430.)):
-            guide = spawn_mesh(actors, beam_mesh, "Lichtfaden im Anflug", origin)
-            guide.set_actor_rotation(u.MathLibrary.make_rot_from_z(-self.down), False)
-            guide.set_actor_scale3d(u.Vector(width, width, length / 100.))
-            glow = guide.static_mesh_component.create_dynamic_material_instance(0, beam_material)
-            assert glow
-            glow.set_vector_parameter_value("Tint", u.LinearColor(2.55, 1.72, .65, 1))
-            self.guides.append((guide, glow, side, length))
+        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
+        core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
+        glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
+        self.embers = [
+            gold_mote(actors, sphere, glow if i % 3 == 0 else core, "Funke an der Klinge", origin,
+                      u.LinearColor(2.9, 1.58, .38, 1))
+            for i in range(24)
+        ]
         self.field = GoldField(actors, field_center, field_scale)
 
     def update(self, age):
         self.field.update(age)
         visible = REVEAL <= age < FINISH
         self.sword.set_is_temporarily_hidden_in_editor(not visible)
-        guiding = REVEAL <= age < PLANTED + .25
-        for guide, _, _, _ in self.guides:
-            guide.set_is_temporarily_hidden_in_editor(not guiding)
         marked = age < PLANTED + .20
         self.marker.set_is_temporarily_hidden_in_editor(not marked)
         if marked:
@@ -171,14 +224,30 @@ class LightSwordPreview:
             self.sword.set_actor_location(tip - self.tip_offset, False, False)
             strength = 1. - max(0., (age - FADE) / (FINISH - FADE))
             self.look.set_scalar_parameter_value("Strength", strength)
-            if guiding:
-                fade_in = min(1., (age - REVEAL) / .13)
-                fade_out = min(1., (PLANTED + .25 - age) / .25)
-                for guide, glow, side, length in self.guides:
-                    drift = math.sin(age * 8. + side) * 5.
-                    offset = u.Vector(side * (34. + drift), 11. * side, 0.)
-                    guide.set_actor_location(tip - self.down * (length * .5 + 75.) + offset, False, False)
-                    glow.set_scalar_parameter_value("Fade", .36 * fade_in * fade_out)
+            self.update_embers(age, tip, strength)
+        else:
+            for ember in self.embers:
+                ember.set_is_temporarily_hidden_in_editor(True)
+
+    def update_embers(self, age, tip, strength):
+        airborne = age < PLANTED
+        ground = self.impact_point.z - HIT_HEIGHT
+        envelope = min(1., (age - REVEAL) / .15) * strength
+        if not airborne:
+            envelope *= .70
+        for i, ember in enumerate(self.embers):
+            phase = (age * (.47 + .04 * (i % 4)) + i * .61803399) % 1.
+            azimuth = i * 2.39996 + phase * math.tau * 1.8 + age * 1.15
+            radius = (18. + 5. * (i % 5)) * (.68 + .45 * phase)
+            distance = self.blade_length * phase
+            point = tip - self.down * distance + self.cross_axis * (math.cos(azimuth) * radius)
+            point += u.Vector(0, math.sin(azimuth) * radius, 0)
+            active = ground + 8. < point.z <= ground + self.reveal_height
+            ember.set_is_temporarily_hidden_in_editor(not active)
+            if active:
+                size = (.034 + .009 * (i % 5)) * math.sin(math.pi * phase) * envelope
+                ember.set_actor_location(point, False, False)
+                ember.set_actor_scale3d(u.Vector(size, size, size * 1.2))
 
 
 def target_material():
