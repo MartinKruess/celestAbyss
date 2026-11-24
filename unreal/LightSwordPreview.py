@@ -19,6 +19,7 @@ PLANTED_HEIGHT = -29.
 FIELD_RADIUS_CM = 750.
 FIELD_SWEEP_SECONDS = .66
 SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
+HOLY_SPLINE = "/Game/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy"
 
 
 def sword_material():
@@ -313,6 +314,21 @@ def gold_mote(actors, sphere, glow, label, point, hot):
     return mote
 
 
+def holy_ring(actors, origin, radius):
+    if not u.EditorAssetLibrary.does_asset_exist(HOLY_SPLINE):
+        return None
+    blueprint = u.EditorAssetLibrary.load_blueprint_class(HOLY_SPLINE)
+    ring = actors.spawn_actor_from_class(blueprint, origin)
+    ring.set_actor_label("Schwert des Lichts – Holy-Spline")
+    spline = ring.get_component_by_class(u.SplineComponent)
+    steps = 24
+    points = [u.Vector(radius * math.cos(math.tau * i / steps), radius * math.sin(math.tau * i / steps), 3.)
+              for i in range(steps)]
+    spline.set_spline_points(points, u.SplineCoordinateSpace.LOCAL, False)
+    spline.set_closed_loop(True, True)
+    return ring
+
+
 class GoldField:
     def __init__(self, actors, origin, display_scale):
         self.origin = origin
@@ -323,6 +339,7 @@ class GoldField:
         self.floor.set_actor_scale3d(u.Vector(width, width, 1))
         self.look = self.floor.static_mesh_component.create_dynamic_material_instance(0, field_material())
         assert self.look
+        self.holy = holy_ring(actors, origin, self.radius * .985)
         sphere = u.load_asset("/Engine/BasicShapes/Sphere")
         glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
         core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
@@ -351,6 +368,8 @@ class GoldField:
         field_age = age - PLANTED
         strength = max(0., min(1., (FINISH - age) / (FINISH - FADE)))
         sweep = min(1.02, field_age * 1.02 / FIELD_SWEEP_SECONDS)
+        if self.holy:
+            self.holy.set_is_temporarily_hidden_in_editor(not (visible and field_age >= FIELD_SWEEP_SECONDS))
         if visible:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
