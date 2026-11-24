@@ -5,6 +5,7 @@
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
+#include "CelestWaterSphereVisual.h"
 #include "CelestPlayerState.h"
 #include "GameFramework/Controller.h"
 #include "Components/SphereComponent.h"
@@ -88,6 +89,8 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
         ? CelestIceLanceV2::ProjectileStyle : FMath::Min<uint8>(VisualStyle, 3);
     if (SourceSkillNumber == CelestMagic::EnergyStrikeSkill && VisualStyle == CelestMagic::HealerEnergyStrikeStyle)
         Flight.VisualStyle = VisualStyle;
+    if (SourceSkillNumber == CelestHealerIce::WaterSphereSkill && WaterCrystal && WaterCrystal->GetStaticMesh())
+        Flight.VisualStyle = CelestMagic::WaterSphereStyle;
     ApplyCometPalette();
     Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
@@ -171,7 +174,14 @@ void ACelestMagicProjectile::Tick(float Seconds)
 void ACelestMagicProjectile::ApplyCometPalette()
 {
     if(GetNetMode()==NM_DedicatedServer)return;
-    const bool bShowComet = Flight.bActive && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
+    const bool bShowCrystal = Flight.bActive && Flight.VisualStyle == CelestMagic::WaterSphereStyle && WaterCrystal;
+    if (WaterCrystal)
+    {
+        WaterCrystal->SetVisibility(bShowCrystal);
+        if (bShowCrystal)
+            CelestHealerIce::ApplyPack(WaterCrystal->CreateDynamicMaterialInstance(0), 3, 7);
+    }
+    const bool bShowComet = Flight.bActive && !bShowCrystal && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
     Orb->SetVisibility(bShowComet, true);
     CometTail->SetVisibility(bShowComet);
     for (UStaticMeshComponent* Spark : CometSparks)
@@ -198,6 +208,19 @@ void ACelestMagicProjectile::UpdateCometVisual()
     const FVector Current=GetActorLocation(),Movement=Current-PreviousVisualLocation;
     if(Movement.SizeSquared()>.0001)VisualDirection=Movement.GetSafeNormal();
     PreviousVisualLocation=Current;
+    if (Flight.VisualStyle == CelestMagic::WaterSphereStyle && WaterCrystal)
+    {
+        const double Distance = FVector::Distance(Flight.Origin, Current);
+        const double Progress = FMath::Min(1., Distance / 42.);
+        const double Stretch = FMath::Lerp(1., CelestHealerIce::FlightStretch, Progress);
+        const double Front = CelestHealerIce::CrystalFront(*WaterCrystal) * Stretch - Sphere->GetScaledSphereRadius();
+        WaterCrystal->SetWorldLocation(Current - VisualDirection * Front * Progress);
+        FRotator Rotation = VisualDirection.Rotation();
+        Rotation.Roll = FMath::Fmod(325. * Distance / FlightSpeed(), 360.);
+        WaterCrystal->SetWorldRotation(Rotation);
+        WaterCrystal->SetRelativeScale3D(FVector(Stretch, 1., 1.));
+        return;
+    }
     // Orient only the cosmetic tail. Never resize registered Lumen primitives.
     const double TailOffset = Flight.VisualStyle == CelestMagic::HealerEnergyStrikeStyle ? 4.0 : CelestMagic::CometTailOffsetCm * VisualScale;
     CometTail->SetWorldLocation(Current-VisualDirection*TailOffset);
@@ -235,12 +258,23 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
             ACelestIceLanceV2Visual::AtImpact(*GetWorld(), *Target, GetInstigator(), LaunchOrigin);
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
+    if (Flight.VisualStyle == CelestMagic::WaterSphereStyle)
+        ACelestWaterSphereVisual::Shatter(*GetWorld(), Hit.ImpactPoint, LastHomingDirection);
     Destroy();
 }
 
 ACelestSkillProjectile::ACelestSkillProjectile() { ConfigureLargeSkillVisual(); }
 void ACelestMagicProjectile::ConfigureLargeSkillVisual()
 {
+    WaterCrystal = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WaterCrystal"));
+    WaterCrystal->SetupAttachment(Sphere);
+    ACelestWaterSphereVisual::ConfigureCrystal(*WaterCrystal);
+    WaterCrystal->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    WaterCrystal->SetGenerateOverlapEvents(false);
+    WaterCrystal->SetCanEverAffectNavigation(false);
+    WaterCrystal->SetCastShadow(false);
+    WaterCrystal->SetAffectDistanceFieldLighting(false);
+    WaterCrystal->SetVisibility(false);
     VisualScale=2.;
     Orb->SetRelativeScale3D(FVector(CelestMagic::OrbScale*VisualScale));
     CometTail->SetRelativeScale3D(CometTail->GetRelativeScale3D()*VisualScale);

@@ -73,7 +73,7 @@ bool FCelestRogueAreaTest::RunTest(const FString&)
     Close(TEXT("Execution retains source speed"),Segments[0].GetValidPlayRate(),1.);
    }
    C->CastingSkill=0; // Client may receive the montage RPC before the skill-number property.
-   C->MulticastSkillWindup_Implementation(FVector(100,0,0),.1f);
+   C->MulticastSkillWindup_Implementation(FVector(100,0,0),.1f,false);
    TestTrue(TEXT("Generic magic windup preserves selected Rogue action"),C->AttackMontage==Selected);
    TestTrue(TEXT("Selected action protects recovery"),C->IsSkillMontagePlaying());
    TestNull(TEXT("Autoattack cannot overwrite skill recovery"),C->PlayCombatMontage(

@@ -51,11 +51,18 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-RelocatedGreatswordAnimationPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-IceLanceV2AssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-IceVineAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-HealerIceAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
     $result=[ordered]@{}
     foreach($path in ($paths | Sort-Object)){$result[[IO.Path]::GetRelativePath($root,$path).Replace('\','/')]=(Get-FileHash -LiteralPath $path).Hash}
     return $result
+}
+function Get-HealerIceAssetPaths {
+    foreach($name in @('M_IceLance_Pack','M_WaterSphere_Crystal','M_WaterSphere_Liquid','M_WaterSphere_Shards',
+        'SM_WaterSphere_Crystal','SM_WaterSphere_Shard0','SM_WaterSphere_Shard1','SM_WaterSphere_Shard2','SM_WaterSphere_Shard3')){
+        'Combat/VFX/HealerIce/'+$name+'.uasset'
+    }
 }
 function Get-IceVineAssetPaths {
     return @(

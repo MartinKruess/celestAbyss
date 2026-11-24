@@ -8,11 +8,14 @@ REVIEW = "/Game/Combat/Previews/LocalHealerMaterials"
 EDIT = u.MaterialEditingLibrary
 
 
-def material(name, mode):
-    existing = u.find_object(None, f"{REVIEW}/{name}.{name}")
+def material(name, mode, directory):
+    path = f"{directory}/{name}"
+    existing = u.find_object(None, f"{path}.{name}")
+    if not existing and u.EditorAssetLibrary.does_asset_exist(path):
+        existing = u.load_asset(path)
     if existing:
         return existing, False
-    result = u.AssetToolsHelpers.get_asset_tools().create_asset(name, REVIEW, u.Material, u.MaterialFactoryNew())
+    result = u.AssetToolsHelpers.get_asset_tools().create_asset(name, directory, u.Material, u.MaterialFactoryNew())
     assert result, name
     result.set_editor_property("blend_mode", mode)
     return result, True
@@ -39,21 +42,31 @@ def texture(variant, channel):
     return u.load_asset(path) if u.EditorAssetLibrary.does_asset_exist(path) else None
 
 
-def ice(name, body_variant, frost_variant, amount, scatter, cut=False, opacity=None):
-    body_texture = texture(body_variant, "BaseColor")
-    frost_texture = texture(frost_variant, "BaseColor")
-    normal_texture = texture(frost_variant, "Normal")
+def ice(name, body_variant, frost_variant, amount, scatter, cut=False, opacity=None, directory=REVIEW):
+    runtime = directory != REVIEW
+    diffuse = u.load_asset("/Engine/EngineMaterials/DefaultDiffuse") if runtime else None
+    body_texture = diffuse if runtime else texture(body_variant, "BaseColor")
+    frost_texture = diffuse if runtime else texture(frost_variant, "BaseColor")
+    normal_texture = (u.load_asset("/Engine/EngineMaterials/DefaultNormal") if runtime
+                      else texture(frost_variant, "Normal"))
     if not (body_texture and frost_texture and normal_texture):
         return None
     mode = u.BlendMode.BLEND_MASKED if cut else u.BlendMode.BLEND_OPAQUE
     if opacity:
         mode = u.BlendMode.BLEND_TRANSLUCENT
-    target, created = material(name, mode)
+    target, created = material(name, mode, directory)
     if not created:
         return target
 
-    body = expression(target, u.MaterialExpressionTextureSample, -620, -100, texture=body_texture)
-    frost = expression(target, u.MaterialExpressionTextureSample, -620, 130, texture=frost_texture)
+    def sample(label, tex, y, **properties):
+        kind = u.MaterialExpressionTextureSample
+        if runtime:
+            kind = u.MaterialExpressionTextureSampleParameter2D
+            properties["parameter_name"] = label
+        return expression(target, kind, -620, y, texture=tex, **properties)
+
+    body = sample("IceBody", body_texture, -100)
+    frost = sample("IceFrost", frost_texture, 130)
     rim = expression(target, u.MaterialExpressionFresnel, -620, 380, exponent=3.1)
     colors = expression(target, u.MaterialExpressionVertexColor, -620, 570)
     mask = expression(target, u.MaterialExpressionCustom, -325, 350,
@@ -71,12 +84,26 @@ def ice(name, body_variant, frost_variant, amount, scatter, cut=False, opacity=N
     connect(body, mix, "A", "RGB")
     connect(frost, mix, "B", "RGB")
     connect(mask, mix, "Alpha")
+    if runtime:
+        fallback = expression(target, u.MaterialExpressionCustom, -230, -120,
+                              output_type=u.CustomMaterialOutputType.CMOT_FLOAT3,
+                              code="return lerp(float3(.088,.24,.35), float3(.50,.73,.87), Frost);")
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", "Frost")
+        fallback.set_editor_property("inputs", [pin])
+        connect(mask, fallback, "Frost")
+        pack = expression(target, u.MaterialExpressionScalarParameter, -230, -225,
+                          parameter_name="IcePackBlend", default_value=0.)
+        selected = expression(target, u.MaterialExpressionLinearInterpolate, 20, -90)
+        connect(fallback, selected, "A")
+        connect(mix, selected, "B")
+        connect(pack, selected, "Alpha")
+        mix = selected
     output(mix, u.MaterialProperty.MP_BASE_COLOR)
     bounced_light = expression(target, u.MaterialExpressionMultiply, 150, 60, const_b=scatter)
     connect(mix, bounced_light, "A")
     output(bounced_light, u.MaterialProperty.MP_EMISSIVE_COLOR)
-    normal = expression(target, u.MaterialExpressionTextureSample, -290, -300,
-                        texture=normal_texture, sampler_type=u.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    normal = sample("IceNormal", normal_texture, -300, sampler_type=u.MaterialSamplerType.SAMPLERTYPE_NORMAL)
     if opacity:
         target.set_editor_property("translucency_lighting_mode",
                                    u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
@@ -121,8 +148,8 @@ def ice(name, body_variant, frost_variant, amount, scatter, cut=False, opacity=N
     return target
 
 
-def water():
-    target, created = material("M_HealerIceReview_Water", u.BlendMode.BLEND_TRANSLUCENT)
+def water(name="M_HealerIceReview_Water", directory=REVIEW):
+    target, created = material(name, u.BlendMode.BLEND_TRANSLUCENT, directory)
     if not created:
         return target
     target.set_editor_property("translucency_lighting_mode", u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)

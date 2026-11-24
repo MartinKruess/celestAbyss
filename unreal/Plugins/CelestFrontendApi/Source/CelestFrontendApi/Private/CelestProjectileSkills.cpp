@@ -8,6 +8,7 @@
 #include "CelestCreature.h"
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
+#include "CelestWaterSphereVisual.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCombatRange.h"
 #include "CelestSkillDamage.h"
@@ -213,7 +214,7 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
     if (Rank.bPhysicalDirect || Rank.bPhysicalProjectile)
         MulticastArrowFacing(Target->GetActorLocation());
     else
-        MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
+        MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == CelestHealerIce::WaterSphereSkill);
     if (bButcherDirectStrike)
         MulticastButcherShockwaveStart(Skill->Number, float(FirstContact));
     if (bPackAttack)
@@ -268,12 +269,18 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
     else
         GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, FirstContact, false);
 }
-void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float CastSeconds)
+void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float CastSeconds, bool bWaterSphere)
 {
     FRotator Facing = (Aim - GetActorLocation()).Rotation();
     Facing.Pitch = 0;
     Facing.Roll = 0;
     SetActorRotation(Facing);
+    if (bWaterSphere)
+    {
+        if (auto* Current = WaterSphereGathering.Get())
+            Current->Destroy();
+        WaterSphereGathering = ACelestWaterSphereVisual::Gather(*this, CastSeconds);
+    }
     // BeginSkillAction already started the selected Rogue gesture. The generic
     // orb windup must not replace it for magical/status-based dagger skills.
     const auto* State = GetPlayerState<ACelestPlayerState>();

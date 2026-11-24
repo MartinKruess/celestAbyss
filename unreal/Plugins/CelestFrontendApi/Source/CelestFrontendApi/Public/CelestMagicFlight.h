@@ -16,6 +16,7 @@ namespace CelestMagic
     constexpr double PursuitRangeMultiplier=1.5;
     constexpr int32 EnergyStrikeSkill=36;
     constexpr uint8 HealerEnergyStrikeStyle=5;
+    constexpr uint8 WaterSphereStyle=6;
     inline bool IsMagicAutoAttackClass(const FString& ClassKey)
     { return ClassKey.Equals(TEXT("herbalist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("ritualist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("luminet"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("healer"),ESearchCase::IgnoreCase); }
     // Shared projectile family; explicit class palettes from the user's reference.

@@ -42,6 +42,9 @@ private:
     UPROPERTY()
     TObjectPtr<class UMaterialInstanceDynamic> ClippedIce;
 
+    UPROPERTY()
+    TObjectPtr<class UMaterialInterface> PackMaterial;
+
     UPROPERTY(Replicated)
     double StartedAt = 0;
 

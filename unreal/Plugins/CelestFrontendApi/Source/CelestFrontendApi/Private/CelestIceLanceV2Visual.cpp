@@ -1,4 +1,5 @@
 #include "CelestIceLanceV2Visual.h"
+#include "CelestWaterSphereVisual.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -49,6 +50,9 @@ ACelestIceLanceV2Visual::ACelestIceLanceV2Visual()
         TEXT("/Game/Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.SM_IceLanceV2_Formation"));
     if (Mesh.Succeeded())
         Formation->SetStaticMesh(Mesh.Object);
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> PreviewMaterial(
+        TEXT("/Game/Combat/VFX/HealerIce/M_IceLance_Pack.M_IceLance_Pack"));
+    PackMaterial = PreviewMaterial.Object;
 }
 
 bool ACelestIceLanceV2Visual::HasFormation()
@@ -96,7 +100,13 @@ void ACelestIceLanceV2Visual::BeginPlay()
     Super::BeginPlay();
     if (GetNetMode() != NM_DedicatedServer)
     {
-        ClippedIce = Formation->CreateDynamicMaterialInstance(0);
+        const bool bUsePack = PackMaterial && CelestHealerIce::HasPack(9, 3);
+        ClippedIce = Formation->CreateDynamicMaterialInstance(0, bUsePack ? PackMaterial.Get() : nullptr);
+        if (bUsePack)
+        {
+            CelestHealerIce::ApplyPack(ClippedIce, 9, 3);
+            CelestHealerIce::ApplyPack(Shelf->CreateDynamicMaterialInstance(0, PackMaterial), 9, 3);
+        }
         UpdateFormation();
     }
 }

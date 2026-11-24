@@ -1,0 +1,11 @@
+{
+  "id": "water-sphere-cast-half-second",
+  "collection": "skills",
+  "filter": {"nr": 68},
+  "expectedHash": "4d8ead9d42e7df064a677aa741d0e913a5ecea6873e9b7b6de0de793c5001147",
+  "set": {
+    "castTimeSeconds": 0.5,
+    "description_de": "Schleudert eine Eiskugel auf dein Ziel, die beim Aufprall zerspringt und einmalig magischen Schaden verursacht. Der Grundschaden steigt von 137 um 27 je weiterer Stufe auf 380 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +7 je weiterer Stufe, maximal 97 auf Stufe 10. Der Cooldown 30 Sekunden auf Stufe 1 und 26 Sekunden auf Stufe 10. Castzeit 0,5 Sekunden. Die vorläufige Animation dauert 1 Sekunde; keine anhaltende Wirkungsdauer oder zusätzlicher Kontrolleffekt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+    "description_eng": "Hurls an ice sphere at your target, shattering on impact and dealing magical damage once. Base damage increases from 137 by 27 per additional level to 380 at level 10. Mana cost 34 at level 1, maximum 97 at level 10. Cooldown 30 seconds at level 1 and 26 seconds at level 10. Cast time is 0.5 seconds. Provisional animation lasts 1 second; no lasting effect or additional control effect."
+  }
+}

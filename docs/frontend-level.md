@@ -1084,11 +1084,13 @@ Der Client zeigt die Frostkristall-Ranken an Gegnern und Spielern, solange der b
 
 Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit HUD und vollständigem Skillkatalog sowie drei sichtbare Ranken, die nach Ende der Fesselung verschwanden. Nachspannen, sichtbare Gegenwehr und die Verfeinerung von Farbe und Material gehören zur späteren Effektrunde.
 
-### Kristallisierte Wassersphäre (#68) auf der Heiler-Vorschaukarte
+### Kristallisierte Wassersphäre (#68) und Eislanze (#29)
 
-`unreal/OpenHealerEffectReview.py` zeigt in `FrontendApiHost` den Effektentwurf mit einzelnen Wassertropfen. Sie bilden zunächst einen flüssigen Kern. Die Kugel gefriert kurz vor dem Abwurf bei 0,5 Sekunden. Die gefrorene Kugel hat eine unregelmäßige, leicht durchscheinende Oberfläche. Beim Auftreffen brechen verschieden große Eisstücke an der in Flugrichtung vordersten Stelle aus. `--focus-water-sphere` öffnet die Nahansicht. Das Timing gehört zur Vorschau. Im Spiel gilt weiterhin der vorhandene Einzelziel-Projektilpfad.
+Die Kristallisierte Wassersphäre sammelt sechs Tropfen an der Zauberhand. Bei 72 Prozent der Aufladezeit gefriert der flüssige Kern zu einer unregelmäßigen, leicht durchscheinenden Kugel. Beim bestätigten Projektilkontakt gehen 32 unterschiedlich große Eisstücke von der Vorderseite aus. Die Splitter sind rein visuell. Die Migration `water-sphere-cast-half-second` setzt die Aufladezeit für Heiler und Priester auf die in der Vorschau abgestimmten 0,5 Sekunden. Abbruch, Projektilkollision und einmaliger Schaden verwenden den bestehenden Einzelzielpfad.
 
-Der optionale Materialvergleich verwendet die Ice Material Pack 2-Texturen `t_texture_{3,7,9}_BaseColor` und `t_texture_{3,7}_Normal`. Die Dateien bleiben lokal unter `/Game/sAh_Ice_Materials_2/Materials/Textures`. Für die Lanze mischt der Entwurf #9 und #3, für die Kugel #3 und #7. Ohne diese Texturen nutzt die Testkarte die bestehenden Eismaterialien.
+Ice Material Pack 2 liefert die Farbe #9 und Frostschicht #3 für die Lanze, #3 und #7 für die Kugel sowie #7 und #3 für die Splitter. Die fünf verwendeten Pack-Texturen bleiben lokal unter `/Game/sAh_Ice_Materials_2/Materials/Textures`. Die Spielmaterialien haben eigene Standardwerte, und die Eislanze verwendet bei fehlendem Pack ihr ursprüngliches Gletschereis. Für eine Paketversion mit den Fab-Texturen müssen die lokalen Texturen mitgekocht werden. `unreal/OpenHealerEffectReview.py` öffnet die Übersicht in `FrontendApiHost`. `--focus-water-sphere` wechselt zur Nahansicht.
+
+Am 24.11.2026 im Hauptprojekt installiert und die Castzeit in der Entwicklungsdatenbank abgeglichen. 48 native Kampfgruppen, 14 Frontend-Tests und 20 gezielte Backendtests bestanden. Der reguläre Dedicated-Beitritt mit Heili auf Stufe 65 zeigte Werte, 32 Skills und HUD. Der native Projektiltest prüft Sammeln, Gefrieren, Abbruch, Flug, einen Schadenskontakt und 32 Splitter. Die Sichtprüfung eines ausgelösten Treffers im regulären Spielclient steht aus.
 
 ### Energieschlag (#36) auf der Heiler-Vorschaukarte
 

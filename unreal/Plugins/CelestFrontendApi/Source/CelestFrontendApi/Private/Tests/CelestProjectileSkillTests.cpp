@@ -6,6 +6,7 @@
 #include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestMagicProjectile.h"
+#include "CelestWaterSphereVisual.h"
 #include "CelestItemSlotWidget.h"
 #include "CelestSkillTooltipWidget.h"
 #include "CelestSkillIcons.h"
@@ -19,6 +20,7 @@
 #include "Blueprint/WidgetBlueprintGeneratedClass.h"
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
@@ -109,6 +111,67 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestTrue(TEXT("A crit expands the same wave by sixty percent"),
           NormalWave > 0.0 && FMath::IsNearlyEqual(CriticalWave, NormalWave * 1.6));
  CheckEnergyStrike(true, true);
+
+ // The approved crystal uses the ordinary toolbar, cancel, and contact paths.
+ State->Character.ClassKey = TEXT("healer");
+ State->Skills[0].Number = CelestHealerIce::WaterSphereSkill;
+ State->Progress.ToolbarSkills[0].Number = CelestHealerIce::WaterSphereSkill;
+ State->Skills[0].ProjectileRanks[0].CastSeconds = .5;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("The toolbar starts the Water Sphere cast"), Pawn->CastingSkill, CelestHealerIce::WaterSphereSkill);
+ // This transient world has no network context. Exercise the client RPC receivers explicitly.
+ Pawn->MulticastSkillWindup_Implementation(Target->GetActorLocation(), .5f, true);
+ if (auto* Gathering = Pawn->WaterSphereGathering.Get())
+ {
+     Gathering->UpdateCast(.2);
+     TestTrue(TEXT("Gathering uses water and individual droplets"), Gathering->Liquid->IsVisible() &&
+         Gathering->Droplets.Num() == 6 && Gathering->Droplets[0]->IsVisible());
+     Gathering->UpdateCast(.45);
+     TestTrue(TEXT("Cast freezes before release"), Gathering->Crystal->IsVisible() && !Gathering->Liquid->IsVisible());
+ }
+ else
+     AddError(TEXT("Water Sphere did not start its gathering visual"));
+ Pawn->CancelSkillCast();
+ Pawn->MulticastCancelMagicWindup_Implementation();
+ TestFalse(TEXT("Cancellation clears the gathering visual"), Pawn->WaterSphereGathering.IsValid());
+ TestEqual(TEXT("Cancelling the sphere preserves mana"), State->Mana.Current, 84.);
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ Pawn->CompleteSkillCast();
+ ACelestSkillProjectile* CrystalShot = nullptr;
+ for (TActorIterator<ACelestSkillProjectile> It(World); It; ++It)
+     if (It->Flight.VisualStyle == CelestMagic::WaterSphereStyle)
+         CrystalShot = *It;
+ if (TestNotNull(TEXT("Released Water Sphere uses its crystal projectile"), CrystalShot))
+ {
+     TestTrue(TEXT("Crystal mesh is visible without the comet"), CrystalShot->WaterCrystal->IsVisible() && !CrystalShot->Orb->IsVisible());
+     const double Before = Target->Health;
+     FHitResult Hit;
+     Hit.HitObjectHandle = FActorInstanceHandle(Target);
+     Hit.ImpactPoint = FVector(455,0,150);
+     CrystalShot->Impact(Hit);
+     CrystalShot->Impact(Hit);
+     TestEqual(TEXT("Water Sphere damages the intended target once"), Target->Health, Before - 76.);
+     int32 Impacts = 0;
+     for (TActorIterator<ACelestWaterSphereVisual> It(World); It; ++It)
+     {
+         if (It->CastDuration > 0.)
+             continue;
+         ++Impacts;
+         if (!It->HasActorBegunPlay())
+             It->DispatchBeginPlay();
+         int32 Count = 0;
+         for (const UInstancedStaticMeshComponent* Group : It->Fragments)
+             Count += Group->GetInstanceCount();
+         TestEqual(TEXT("The thirty-two fragments are emitted at the forward contact"), Count, 32);
+         TestEqual(TEXT("The shatter is positioned on the contact"), It->GetActorLocation(), Hit.ImpactPoint);
+     }
+     TestEqual(TEXT("One collision produces one cosmetic shatter"), Impacts, 1);
+ }
+ if (auto* Gathering = Pawn->WaterSphereGathering.Get())
+     Gathering->Destroy();
+ State->Mana.Current = 84.;
+ State->SkillCooldowns.Pop();
+ State->Skills[0].ProjectileRanks[0].CastSeconds = .1;
 
  // Same path for Ritualist, selected by the authoritative binding and catalog.
  State->Character.ClassKey=TEXT("ritualist");State->Skills[0].Number=232;State->Skills[0].ProjectileRanks[0].BaseDamage=42;State->Skills[0].ProjectileRanks[0].Mana=11;State->Progress.ToolbarSkills[0].Number=232;

@@ -55,6 +55,7 @@ private:
     void AdvanceHoming(double EndAge);
     bool MoveFlight(const FVector& Destination);
     UPROPERTY() TObjectPtr<class USphereComponent> Sphere;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> WaterCrystal;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> Orb;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometHalo;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometTail;

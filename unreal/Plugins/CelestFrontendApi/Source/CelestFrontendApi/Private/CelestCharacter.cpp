@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestWaterSphereVisual.h"
 #include "CelestButcherPresentation.h"
 #include "CelestBreakerVisual.h"
 #include "CelestSoulVisual.h"
@@ -373,6 +374,9 @@ void ACelestCharacter::CancelMagicWindup()
 }
 void ACelestCharacter::MulticastCancelMagicWindup_Implementation()
 {
+    if (auto* Gathering = WaterSphereGathering.Get())
+        Gathering->Destroy();
+    WaterSphereGathering.Reset();
     if (!HasAuthority() && Shield.RootMotionId)
         ResetShieldSkill();
     GetWorldTimerManager().ClearTimer(ChargeTimer);
