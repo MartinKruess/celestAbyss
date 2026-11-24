@@ -7,7 +7,7 @@ import unreal as u
 from HealerIceReviewMaterials import REVIEW
 
 
-ASSET = f"{REVIEW}/SM_LightSwordAtlasReview"
+ASSET = f"{REVIEW}/SM_LightSwordAtlasCollaredReview"
 ATLAS_WIDTH = 1774.
 ATLAS_HEIGHT = 887.
 
@@ -36,7 +36,8 @@ def sword_mesh():
 
     blade = []
     for z, picture_y, low, high, ridge in (
-        (24., 693., 391., 455., 1.35), (42., 573., 391., 454., 1.30),
+        (24., 693., 411., 435., .78), (31., 646., 406., 440., 1.00),
+        (38., 601., 392., 454., 1.29), (47., 539., 391., 454., 1.30),
         (78., 323., 388., 452., 1.15), (100., 175., 388., 451., 1.08),
         (109., 112., 378., 453., .92), (116., 62., 398., 441., .59),
         (121., 20., 419., 427., .16), (122., 14., 422., 424., .035),
@@ -70,6 +71,30 @@ def sword_mesh():
             (width, ridge, 17. + (middle - 214.) * .122, x, middle),
         ))
     loft(guard)
+
+    # This lower fitting wraps both sides of the blade root. Its UVs follow
+    # the ornament directly beneath the diamond on the same atlas island.
+    collar = []
+    for z, width, left, right, picture_y, edge, ridge in (
+        (22.0, 3.15, 765., 828., 263., .79, 2.15),
+        (25.5, 3.12, 766., 828., 294., .90, 2.46),
+        (30.0, 2.72, 769., 828., 328., .93, 2.50),
+        (35.0, 4.56, 731., 866., 340., .62, 2.39),
+        (37.0, 4.19, 747., 851., 366., .62, 2.25),
+        (40.0, 3.52, 758., 840., 407., .74, 2.07),
+        (45.0, 2.36, 772., 825., 484., .89, 1.87),
+        (49.0, 1.58, 782., 814., 542., 1.00, 1.62),
+        (52.0, .04, 798., 801., 599., 1.34, 1.43),
+    ):
+        collar.append((
+            (-width, -edge, z, left, picture_y),
+            (0., -ridge, z, 799., picture_y),
+            (width, -edge, z, right, picture_y),
+            (width, edge, z, right, picture_y),
+            (0., ridge, z, 799., picture_y),
+            (-width, edge, z, left, picture_y),
+        ))
+    loft(collar)
 
     def grip_row(z, radius, picture_y):
         return [

@@ -49,7 +49,7 @@ def sword_atlas():
 
 def sword_material():
     atlas_texture = sword_atlas()
-    target, created = material("M_LightSwordReviewOrnateAtlas", u.BlendMode.BLEND_MASKED, REVIEW)
+    target, created = material("M_LightSwordReviewCollaredAtlas", u.BlendMode.BLEND_MASKED, REVIEW)
     if not created:
         return target
     position = expression(target, u.MaterialExpressionWorldPosition, -550, 0)
@@ -87,7 +87,7 @@ float bevel = smoothstep(.61, .98, x / halfBlade);
 float fuller = 1. - smoothstep(.48, .77, x);
 fuller *= smoothstep(21., 26., z) * (1. - smoothstep(85., 99., z));
 float grip = smoothstep(-15., -11., z) * (1. - smoothstep(9., 12., z));
-float blade = smoothstep(27.0, 30., z);
+float blade = 1. - step(.30, AtlasUV.x);
 float ridge = (1. - smoothstep(.11, .29, x)) * (1. - .65 * fuller);
 float casting = (.04 + .27 * bevel + .38 * ridge + .16 * Rim);
 float hilt = (.04 + Rim * .24) * (1. - .87 * grip);
@@ -99,13 +99,13 @@ float3 tint = lerp(hiltTint, bladeTint, blade) + Surface * (.66 - .40 * grip) + 
 return float4(tint * Strength, step(0., depth));
 """)
     inputs = []
-    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface"):
+    for name in ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "AtlasUV"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
     look.set_editor_property("inputs", inputs)
-    for node, name in zip((position, local, rim, cutoff, strength, surface),
-                          ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface")):
+    for node, name in zip((position, local, rim, cutoff, strength, surface, uv),
+                          ("Point", "Local", "Rim", "RevealHeight", "Strength", "Surface", "AtlasUV")):
         connect(node, look, name)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY_MASK)):
         mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
