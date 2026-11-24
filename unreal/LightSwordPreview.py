@@ -161,40 +161,72 @@ def target_material():
 
 
 def field_material():
-    target, created = material("M_LightSwordReviewField", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
+    target, created = material("M_LightSwordReviewFieldSigil", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
     if not created:
         return target
     uv = expression(target, u.MaterialExpressionTextureCoordinate, -510, 0)
     sweep = expression(target, u.MaterialExpressionScalarParameter, -510, 150, parameter_name="Sweep")
     strength = expression(target, u.MaterialExpressionScalarParameter, -510, 300, parameter_name="Strength")
+    clock = expression(target, u.MaterialExpressionScalarParameter, -510, 450, parameter_name="FieldAge")
     light = expression(target, u.MaterialExpressionCustom, -190, 90,
                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
+struct SigilInk {
+    float Line(float2 p, float2 a, float2 b) {
+        float2 stroke = b - a;
+        return length(p - a - stroke * saturate(dot(p - a, stroke) / dot(stroke, stroke)));
+    }
+    float Circle(float radius, float ringRadius) {
+        return 1. - smoothstep(.0015, .0055, abs(radius - ringRadius));
+    }
+};
+SigilInk ink;
 float2 p = (UV - .5) * 2.10;
 float radius = length(p);
 float fade = 1. - smoothstep(.99, 1.015, radius);
 float covered = 1. - smoothstep(Sweep - .035, Sweep + .015, radius);
-float wave = (1. - smoothstep(.005, .060, abs(radius - Sweep))) * (1. - smoothstep(.86, 1., Sweep));
-float border = 1. - smoothstep(.002, .013, abs(radius - .994));
+float wave = (1. - smoothstep(.004, .038, abs(radius - Sweep))) * (1. - smoothstep(.88, 1., Sweep));
+float border = max(ink.Circle(radius, .991), ink.Circle(radius, .965) * .77);
+border = max(border, max(ink.Circle(radius, .833) * .77, ink.Circle(radius, .813) * .51));
 
-// Four diamonds with rays at the diagonal points on the ring.
-float2 q = float2(abs(p.x) + abs(p.y), abs(p.y) - abs(p.x)) * .70710678;
-q.x -= .89;
-float diamond = 1. - smoothstep(.004, .008, abs(abs(q.x) + abs(q.y) * 1.25 - .039));
-float ray = (1. - smoothstep(.004, .007, abs(q.y)))
-          * smoothstep(.047, .053, abs(q.x)) * (1. - smoothstep(.070, .075, abs(q.x)));
-float rune = max(diamond, ray);
-float ground = lerp(.045, .12, smoothstep(.43, 1., radius));
-float opacity = fade * saturate(covered * (ground + border * .59 + rune * .66) + wave * .88) * Strength;
-float3 gold = lerp(float3(.95, .49, .13), float3(2.6, 1.65, .57), max(wave, max(border, rune)));
+// Fold the ring into sixteen cells. The four cardinal cells hold longer light points.
+float angle = atan2(p.y, p.x + 1.e-6);
+float cellWidth = .39269908;
+float sector = round(angle / cellWidth);
+float localAngle = angle - sector * cellWidth;
+float2 q = float2(sin(localAngle) * radius, cos(localAngle) * radius - .90);
+float kind = sector - floor(sector / 4.) * 4.;
+float2 a = float2(-.019, -.028), b = float2(-.017, .030);
+float2 c = float2(.022, .015), d = float2(.014, -.028);
+float stroke = ink.Line(q, a, b);
+stroke = min(stroke, ink.Line(q, b, c));
+stroke = min(stroke, kind < 2. ? ink.Line(q, c, a) : ink.Line(q, c, d));
+if (kind > 2.) {
+    stroke = min(stroke, ink.Line(q, d, a));
+}
+float rune = (1. - smoothstep(.002, .005, stroke)) * step(.5, kind);
+
+float2 points = abs(q - float2(0., .022));
+float starDistance = min(points.x / .046 + pow(points.y / .073, .43),
+                         points.y / .066 + pow(points.x / .061, .43));
+float star = (1. - smoothstep(.82, 1.04, starDistance)) * (1. - step(.5, kind));
+float halo = exp(-1000. * dot(points, points)) * (1. - step(.5, kind));
+float streakPhase = angle * 3. - FieldAge * 1.35;
+float streak = pow(saturate(cos(streakPhase)), 9.)
+             * (1. - smoothstep(.003, .025, abs(radius - (.948 + .019 * sin(streakPhase + .9)))));
+float ground = lerp(.025, .075, smoothstep(.47, 1., radius));
+float detail = max(border * .64, max(rune * .75, star));
+float opacity = fade * saturate(covered * (ground + detail + halo * .14 + streak * .28) + wave * .84) * Strength;
+float accent = saturate(max(wave, detail + star * .35 + streak * .39));
+float3 gold = lerp(float3(.98, .46, .09), float3(2.95, 1.82, .57), accent);
 return float4(gold, opacity);
 """)
     inputs = []
-    for name in ("UV", "Sweep", "Strength"):
+    for name in ("UV", "Sweep", "Strength", "FieldAge"):
         pin = u.CustomInput()
         pin.set_editor_property("input_name", name)
         inputs.append(pin)
     light.set_editor_property("inputs", inputs)
-    for node, name in zip((uv, sweep, strength), ("UV", "Sweep", "Strength")):
+    for node, name in zip((uv, sweep, strength, clock), ("UV", "Sweep", "Strength", "FieldAge")):
         connect(node, light, name)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY)):
         mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
@@ -248,6 +280,7 @@ class GoldField:
         if visible:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
+            self.look.set_scalar_parameter_value("FieldAge", field_age)
         for i, (mote, offset, fraction) in enumerate(self.motes):
             active = visible and sweep >= fraction
             mote.set_is_temporarily_hidden_in_editor(not active)
