@@ -94,7 +94,7 @@ def make_review(focus=None):
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
         stations[skill["nr"]] = origin
         title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190,
-                        PERMAFROST: 192, ASSIMILATION: 232}.get(focus, 345) if focus else 235
+                        PERMAFROST: 234, ASSIMILATION: 232}.get(focus, 345) if focus else 235
         title_offset = u.Vector(0, 45 if focus else 100, title_height)
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
         display_name = "Kristallisierte Wassersphäre" if skill["nr"] == WATER_SPHERE else skill["skillName_de"]
@@ -120,8 +120,8 @@ def make_review(focus=None):
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
         camera = origin + (u.Vector(0, -385, 166) if focus in (WATER_SPHERE, ENERGY_STRIKE) else u.Vector(95, -500, 227))
         if focus == PERMAFROST:
-            center = origin + u.Vector(0, 0, 144)
-            camera = origin + u.Vector(22, -250, 157)
+            center = origin + u.Vector(0, 0, 165)
+            camera = origin + u.Vector(22, -283, 180)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -156,8 +156,8 @@ def make_review(focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
-        PERMAFROST: [("permafrost-activation-start", .03), ("permafrost-activation-flash", .34),
-                     ("permafrost-activation-fade", .47)],
+        PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
+                     ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],

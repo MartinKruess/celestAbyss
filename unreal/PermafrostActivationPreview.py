@@ -1,14 +1,27 @@
-"""Present the Permafrost activation material on a plane in front of a review character."""
+"""Preview a short fall of Permafrost snowflakes around the caster."""
 
 import unreal as u
 
 from HealerIceReviewMaterials import connect, expression, material
 
 
-FINISH = .55
+FADE_START = .36
+MATERIAL_FINISH = .55
+FLAKE_LIFETIME = .54
+GRAVITY = 490.  # Half of Unreal's default gravity, in cm/s².
+FLAKE_CM = 5.
 PLANE_CM = 36.
 ASSET_DIR = "/Game/Combat/VFX/HealerIce"
 ASSET_NAME = "M_PermafrostActivationSnowflake"
+FLAKES = (
+    (.00, (-17, -35, 209), -11),
+    (.05, (10, -47, 215), 9),
+    (.10, (-7, -26, 222), 4),
+    (.13, (25, -36, 208), 11),
+    (.17, (-30, -46, 206), -8),
+    (.22, (1, -55, 202), -3),
+)
+FINISH = FLAKES[-1][0] + FLAKE_LIFETIME
 
 
 def activation_material():
@@ -39,7 +52,7 @@ float aa = max(fwidth(ink), .002);
 float flake = 1. - smoothstep(-aa, aa, ink);
 float frost = 1. - smoothstep(-aa, .105, ink);
 float flash = 1. - smoothstep(.01, .18, abs(Age - .32));
-float fade = step(0., Age) * (1. - smoothstep(.36, {FINISH}, Age));
+float fade = step(0., Age) * (1. - smoothstep({FADE_START}, {MATERIAL_FINISH}, Age));
 float3 blue = float3(.095, .49, .91);
 float3 white = float3(.65, .91, 1.);
 float fine = 1. - smoothstep(.007, .024, abs(q.x - .025));
@@ -80,19 +93,34 @@ class PermafrostActivationPreview:
         center, extent = body.get_actor_bounds(False)
         body.set_actor_location(origin + (origin - center) + u.Vector(0, 0, extent.z), False, False)
 
-        anchor = body.get_actor_location() + u.Vector(0, -33, 133)
-        self.symbol = actors.spawn_actor_from_class(u.StaticMeshActor, anchor, u.Rotator(roll=90))
-        self.symbol.set_actor_label("Permafrost – Aktivierungskristall")
-        self.symbol.set_actor_location(anchor, False, False)
-        self.symbol.set_actor_rotation(u.Rotator(roll=90), False)
-        self.symbol.set_actor_scale3d(u.Vector(PLANE_CM / 100, PLANE_CM / 100, 1))
-        plane = self.symbol.static_mesh_component
-        plane.set_static_mesh(u.load_asset("/Engine/BasicShapes/Plane"))
-        plane.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-        plane.set_cast_shadow(False)
-        self.effect = u.MaterialLibrary.create_dynamic_material_instance(self.symbol, activation_material())
-        plane.set_material(0, self.effect)
+        plane_mesh = u.load_asset("/Engine/BasicShapes/Plane")
+        parent_material = activation_material()
+        scale = PLANE_CM * (FLAKE_CM / 30.) / 100.
+        self.flakes = []
+        for index, (delay, offset, drift) in enumerate(FLAKES, start=1):
+            anchor = body.get_actor_location() + u.Vector(*offset)
+            symbol = actors.spawn_actor_from_class(u.StaticMeshActor, anchor)
+            symbol.set_actor_label(f"Permafrost – Schneeflocke {index}")
+            symbol.set_actor_scale3d(u.Vector(scale, scale, 1))
+            plane = symbol.static_mesh_component
+            plane.set_mobility(u.ComponentMobility.MOVABLE)
+            plane.set_static_mesh(plane_mesh)
+            plane.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+            plane.set_cast_shadow(False)
+            effect = u.MaterialLibrary.create_dynamic_material_instance(symbol, parent_material)
+            plane.set_material(0, effect)
+            self.flakes.append((symbol, effect, delay, anchor, drift))
 
     def update(self, age):
-        self.symbol.set_is_temporarily_hidden_in_editor(not 0 <= age < FINISH)
-        self.effect.set_scalar_parameter_value("ActivationAge", age)
+        for symbol, effect, delay, anchor, drift in self.flakes:
+            fall_age = age - delay
+            visible = 0 <= fall_age < FLAKE_LIFETIME
+            symbol.set_is_temporarily_hidden_in_editor(not visible)
+            if not visible:
+                continue
+            fall_distance = 9. * fall_age + .5 * GRAVITY * fall_age ** 2
+            symbol.set_actor_location(anchor + u.Vector(drift * fall_age, 0, -fall_distance), False, False)
+            symbol.set_actor_rotation(u.Rotator(pitch=drift * (4. + fall_age * 3.), roll=90), False)
+            # Use the already fully open part of the material so falling flakes keep a fixed size.
+            fade = max(0., (fall_age - .29) / (FLAKE_LIFETIME - .29))
+            effect.set_scalar_parameter_value("ActivationAge", FADE_START + (MATERIAL_FINISH - FADE_START) * fade)
