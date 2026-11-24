@@ -21,6 +21,7 @@ from AssimilationPreview import AssimilationPreview, FINISH as ASSIMILATION_FINI
 from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from FrostShowerFieldPreview import place_frost_field
+from FrostShowerSnowPreview import FrostShowerSnowPreview
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
@@ -118,6 +119,7 @@ def make_review(focus=None):
             effects.append((effect, fade_end))
             if focus in ISOLATED_FOCUS:
                 effect.set_is_temporarily_hidden_in_editor(True)
+    snow = None
     if focus:
         origin = stations[focus]
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
@@ -126,9 +128,10 @@ def make_review(focus=None):
             center = origin + u.Vector(0, 0, 196)
             camera = origin + u.Vector(22, -245, 208)
         if focus == FROST_SHOWER:
-            center = origin
-            camera = origin + u.Vector(0, -810, 1190)
+            center = origin + u.Vector(0, 5, 155)
+            camera = origin + u.Vector(100, -1310, 910)
             place_frost_field(actors, origin)
+            snow = FrostShowerSnowPreview(actors, origin, editor)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -163,7 +166,7 @@ def make_review(focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
-        FROST_SHOWER: [("frost-shower-ground", 0.)],
+        FROST_SHOWER: [("frost-shower-storm", 1.1), ("frost-shower-gust", 2.5)],
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
@@ -207,6 +210,8 @@ def make_review(focus=None):
             if focus in previews:
                 preview, duration = previews[focus]
                 preview.update(elapsed % (duration + GAP_SECONDS))
+            if snow:
+                snow.update(elapsed)
         else:
             for preview, duration in previews.values():
                 preview.update(elapsed % (duration + GAP_SECONDS))
@@ -218,7 +223,9 @@ def make_review(focus=None):
             if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
-            if focus != FROST_SHOWER:
+            if snow:
+                snow.update(sample)
+            else:
                 preview, _ = previews[focus or ICE_LANCE]
                 preview.update(sample)
             capture_until = elapsed + .22
