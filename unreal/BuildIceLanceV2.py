@@ -270,12 +270,15 @@ def ice_asset(material, name, rebuild=False):
 class IceLanceV2Preview:
     active_seconds = RISE_TIME + HOLD_TIME + COLLAPSE_TIME
 
-    def __init__(self, actors, origin, asset=None, shelf=None):
+    def __init__(self, actors, origin, asset=None, shelf=None, review_material=None):
         self.origin = origin
         self.formation = self.spawn(actors, asset or u.load_asset(f"{ASSET_DIR}/{MESH_NAME}"),
                                     "Eislanze V2 – Polygonextrusion")
         self.shelf = self.spawn(actors, shelf or u.load_asset(f"{ASSET_DIR}/{SHELF_NAME}"),
                                 "Eislanze V2 – ruhende Eisfläche")
+        if review_material:
+            self.formation.static_mesh_component.set_material(0, review_material)
+            self.shelf.static_mesh_component.set_material(0, review_material)
         self.clipped_ice = self.formation.static_mesh_component.create_dynamic_material_instance(0)
 
     def spawn(self, actors, mesh, label):

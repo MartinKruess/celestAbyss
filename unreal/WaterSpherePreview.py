@@ -7,7 +7,8 @@ import unreal as u
 from BuildIceLanceV2 import ASSET_DIR, MATERIAL_NAME
 
 
-CAST_TIME = .20
+CAST_TIME = .50
+FREEZE_TIME = .36
 IMPACT_TIME = CAST_TIME + .42
 FINISH = IMPACT_TIME + .52
 RADIUS = 24.0
@@ -22,25 +23,27 @@ DROPLETS = (
 
 
 def build_sphere_mesh(mesh):
-    sides = 9
+    sides = 14
+    latitudes = (-1.16, -.77, -.38, 0, .40, .76, 1.16)
     vertices = [u.Vector(0, 0, -RADIUS)]
-    for ring, latitude in enumerate((-1.01, -.53, 0, .55, 1.04)):
+    for ring, latitude in enumerate(latitudes):
         for side in range(sides):
             azimuth = math.tau * (side + .5 * (ring % 2)) / sides
-            radius = RADIUS * (1 + .075 * math.sin(side * 12.1 + ring * 7.3))
+            radius = RADIUS * (1 + .048 * math.sin(side * 12.1 + ring * 7.3))
             vertices.append(u.Vector(radius * math.cos(latitude) * math.cos(azimuth),
                                      radius * math.cos(latitude) * math.sin(azimuth),
                                      radius * math.sin(latitude)))
     vertices.append(u.Vector(0, 0, RADIUS))
 
     triangles = []
+    top_ring = 1 + (len(latitudes) - 1) * sides
     for side in range(sides):
         other = (side + 1) % sides
         triangles.append(u.IntVector(0, 1 + side, 1 + other))
-        for ring in range(4):
+        for ring in range(len(latitudes) - 1):
             a, b = 1 + ring * sides + side, 1 + ring * sides + other
             triangles.extend((u.IntVector(a, a + sides, b), u.IntVector(b, a + sides, b + sides)))
-        triangles.append(u.IntVector(len(vertices) - 1, 1 + 4 * sides + other, 1 + 4 * sides + side))
+        triangles.append(u.IntVector(len(vertices) - 1, top_ring + other, top_ring + side))
 
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.set_editor_property("vertices", vertices)
@@ -56,7 +59,7 @@ def build_sphere_mesh(mesh):
 
 
 class WaterSpherePreview:
-    def __init__(self, actors, origin):
+    def __init__(self, actors, origin, water_material=None, ice_material=None, shard_material=None):
         self.start = origin + u.Vector(-135, 0, 103)
         self.impact = origin + u.Vector(108, 0, 103)
         self.sphere = actors.spawn_actor_from_class(u.DynamicMeshActor, self.start)
@@ -65,10 +68,21 @@ class WaterSpherePreview:
         build_sphere_mesh(component.get_dynamic_mesh())
         ice = u.load_asset(f"{ASSET_DIR}/{MATERIAL_NAME}")
         assert ice
-        component.set_material(0, ice)
+        component.set_material(0, ice_material or ice)
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
-        self.build_droplets(actors, ice)
+        smooth_sphere = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
+        assert smooth_sphere
+        water_material = water_material or ice
+        self.liquid = actors.spawn_actor_from_class(u.StaticMeshActor, self.start)
+        self.liquid.set_actor_label("Wassersphäre – flüssiger Kern")
+        liquid = self.liquid.static_mesh_component
+        liquid.set_mobility(u.ComponentMobility.MOVABLE)
+        liquid.set_static_mesh(smooth_sphere)
+        liquid.set_material(0, water_material)
+        liquid.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        liquid.set_cast_shadow(False)
+        self.build_droplets(actors, smooth_sphere, water_material)
         splinter = u.load_asset("/Game/Combat/VFX/IceVines/SM_IceVines_Splinter")
         assert splinter
         self.fragments = []
@@ -79,16 +93,14 @@ class WaterSpherePreview:
             part = fragment.static_mesh_component
             part.set_mobility(u.ComponentMobility.MOVABLE)
             part.set_static_mesh(splinter)
-            part.set_material(0, ice)
+            part.set_material(0, shard_material or ice_material or ice)
             part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
             spread = 95 + 16 * (index % 4)
             velocity = u.Vector(58 + math.cos(angle * 3) * 84, math.cos(angle) * spread,
                                 38 + math.sin(angle) * spread)
             self.fragments.append((fragment, velocity, .62 + .23 * (index % 5), angle))
 
-    def build_droplets(self, actors, ice):
-        droplet_mesh = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
-        assert droplet_mesh
+    def build_droplets(self, actors, droplet_mesh, water_material):
         self.droplets = []
         for offset, radius, delay in DROPLETS:
             droplet = actors.spawn_actor_from_class(u.StaticMeshActor, self.start)
@@ -96,14 +108,14 @@ class WaterSpherePreview:
             part = droplet.static_mesh_component
             part.set_mobility(u.ComponentMobility.MOVABLE)
             part.set_static_mesh(droplet_mesh)
-            part.set_material(0, ice)
+            part.set_material(0, water_material)
             part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
             part.set_cast_shadow(False)
             self.droplets.append((droplet, u.Vector(*offset), radius / 50, delay))
 
     def update_gathering(self, age):
         for droplet, offset, size, delay in self.droplets:
-            progress = (age - delay) / (.18 - delay)
+            progress = (age - delay) / (FREEZE_TIME - delay)
             gathering = 0 < progress < 1
             droplet.set_is_temporarily_hidden_in_editor(not gathering)
             if gathering:
@@ -115,14 +127,20 @@ class WaterSpherePreview:
 
     def update(self, age):
         self.update_gathering(age)
-        flying = age < IMPACT_TIME
-        self.sphere.set_is_temporarily_hidden_in_editor(not flying)
-        if flying:
+        liquid = .025 < age < FREEZE_TIME
+        self.liquid.set_is_temporarily_hidden_in_editor(not liquid)
+        if liquid:
+            scale = RADIUS / 50 * .90 * (age / FREEZE_TIME) ** .65
+            self.liquid.set_actor_scale3d(u.Vector(scale, scale, scale * .95))
+        frozen = FREEZE_TIME <= age < IMPACT_TIME
+        self.sphere.set_is_temporarily_hidden_in_editor(not frozen)
+        if frozen:
             travel = max(0., (age - CAST_TIME) / (IMPACT_TIME - CAST_TIME))
-            scale = min(1., max(.01, age / CAST_TIME))
+            scale = min(1., .90 + .10 * (age - FREEZE_TIME) / (CAST_TIME - FREEZE_TIME))
             self.sphere.set_actor_location(self.start + (self.impact - self.start) * travel, False, False)
             self.sphere.set_actor_scale3d(u.Vector(scale * (1 + .18 * travel), scale, scale))
-            self.sphere.set_actor_rotation(u.Rotator(pitch=age * 210, yaw=age * 105, roll=age * 270), False)
+            moving = max(0., age - CAST_TIME)
+            self.sphere.set_actor_rotation(u.Rotator(pitch=moving * 210, yaw=moving * 105, roll=moving * 270), False)
 
         bursting = IMPACT_TIME <= age < FINISH
         for fragment, velocity, size, angle in self.fragments:

@@ -6,6 +6,9 @@ node_modules
 /outputs/
 # Machine-local code-signing certificate selection; never store private keys here.
 /unreal/Signing.local.json
+# Licensed textures and generated materials used by the local Healer preview.
+/unreal/FrontendApiHost/Content/sAh_Ice_Materials_2/
+/unreal/FrontendApiHost/Content/Combat/Previews/LocalHealerMaterials/
 # Generated Python bytecode from Unreal authoring scripts.
 __pycache__/
 *.pyc

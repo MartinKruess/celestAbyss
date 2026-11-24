@@ -18,6 +18,7 @@ HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
+from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
 
 GAP_SECONDS = 1.0
@@ -102,7 +103,7 @@ def make_review(focus=None):
             effect = actors.spawn_actor_from_class(healing_class, origin)
             effect.start(anchor, style, 15.0)
             effects.append((effect, fade_end))
-            if focus == WATER_SPHERE:
+            if focus in (ICE_LANCE, WATER_SPHERE):
                 effect.set_is_temporarily_hidden_in_editor(True)
     if focus:
         origin = stations[focus]
@@ -110,9 +111,12 @@ def make_review(focus=None):
         camera = origin + (u.Vector(0, -385, 166) if focus == WATER_SPHERE else u.Vector(95, -500, 227))
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
-    ice = IceLanceV2Preview(actors, stations[ICE_LANCE])
+    lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
+    sphere_material = review_ice("M_HealerIceReview_Sphere", 3, 7, .42, .22)
+    shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
+    ice = IceLanceV2Preview(actors, stations[ICE_LANCE], review_material=lance_material)
     vines = IceVinesPreview(actors, stations[ICE_VINES])
-    sphere = WaterSpherePreview(actors, stations[WATER_SPHERE])
+    sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
                 WATER_SPHERE: (sphere, SPHERE_FINISH)}
     for preview, duration in previews.values():
@@ -130,13 +134,14 @@ def make_review(focus=None):
         "active": [title.get_actor_label() for title in labels],
         "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
         "projectileLoops": ["Kristallisierte Wassersphäre"], "gap": GAP_SECONDS,
+        "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
         ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
                     ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
-        WATER_SPHERE: [("water-sphere-gather", .085), ("water-sphere-flight", .44),
+        WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
     }.get(focus, [("healer-stations", .85)])
 
@@ -166,8 +171,9 @@ def make_review(focus=None):
         facing = u.MathLibrary.find_look_at_rotation(u.Vector(), view - center)
         for title in labels:
             title.set_actor_rotation(facing, False)
-        if focus == WATER_SPHERE:
-            sphere.update(elapsed % (SPHERE_FINISH + GAP_SECONDS))
+        if focus in (ICE_LANCE, WATER_SPHERE):
+            preview, duration = previews[focus]
+            preview.update(elapsed % (duration + GAP_SECONDS))
         else:
             for preview, duration in previews.values():
                 preview.update(elapsed % (duration + GAP_SECONDS))
@@ -190,4 +196,4 @@ if "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLi
 elif "--focus-vines" in sys.argv:
     make_review(ICE_VINES)
 else:
-    make_review(ICE_LANCE if "--focus-ice" in sys.argv else None)
+    make_review(ICE_LANCE if "--focus-ice" in sys.argv or "-CelestFocusIceLance" in u.SystemLibrary.get_command_line() else None)
