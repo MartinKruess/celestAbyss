@@ -107,12 +107,26 @@ class LightSwordPreview:
         ring.set_cast_shadow(False)
         self.mark_look = ring.create_dynamic_material_instance(0, target_material())
         assert self.mark_look
+        beam_mesh = u.load_asset("/Engine/BasicShapes/Cylinder")
+        beam_material = u.load_asset("/Game/Combat/SelfBuffs/Drafts/M_SelfBuffBeam")
+        self.guides = []
+        for side, width, length in ((-1, .052, 370.), (1, .037, 430.)):
+            guide = spawn_mesh(actors, beam_mesh, "Lichtfaden im Anflug", origin)
+            guide.set_actor_rotation(u.MathLibrary.make_rot_from_z(-self.down), False)
+            guide.set_actor_scale3d(u.Vector(width, width, length / 100.))
+            glow = guide.static_mesh_component.create_dynamic_material_instance(0, beam_material)
+            assert glow
+            glow.set_vector_parameter_value("Tint", u.LinearColor(2.55, 1.72, .65, 1))
+            self.guides.append((guide, glow, side, length))
         self.field = GoldField(actors, field_center, field_scale)
 
     def update(self, age):
         self.field.update(age)
         visible = REVEAL <= age < FINISH
         self.sword.set_is_temporarily_hidden_in_editor(not visible)
+        guiding = REVEAL <= age < PLANTED + .25
+        for guide, _, _, _ in self.guides:
+            guide.set_is_temporarily_hidden_in_editor(not guiding)
         marked = age < PLANTED + .20
         self.marker.set_is_temporarily_hidden_in_editor(not marked)
         if marked:
@@ -133,6 +147,14 @@ class LightSwordPreview:
             self.sword.set_actor_location(tip - self.tip_offset, False, False)
             strength = 1. - max(0., (age - FADE) / (FINISH - FADE))
             self.look.set_scalar_parameter_value("Strength", strength)
+            if guiding:
+                fade_in = min(1., (age - REVEAL) / .13)
+                fade_out = min(1., (PLANTED + .25 - age) / .25)
+                for guide, glow, side, length in self.guides:
+                    drift = math.sin(age * 8. + side) * 5.
+                    offset = u.Vector(side * (34. + drift), 11. * side, 0.)
+                    guide.set_actor_location(tip - self.down * (length * .5 + 75.) + offset, False, False)
+                    glow.set_scalar_parameter_value("Fade", .36 * fade_in * fade_out)
 
 
 def target_material():
@@ -161,7 +183,7 @@ def target_material():
 
 
 def field_material():
-    target, created = material("M_LightSwordReviewFieldLightRune", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
+    target, created = material("M_LightSwordReviewRuneField", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
     if not created:
         return target
     uv = expression(target, u.MaterialExpressionTextureCoordinate, -510, 0)
@@ -177,14 +199,20 @@ float fade = 1. - smoothstep(.99, 1.015, radius);
 float covered = 1. - smoothstep(Sweep - .035, Sweep + .015, radius);
 float wave = (1. - smoothstep(.004, .038, abs(radius - Sweep))) * (1. - smoothstep(.88, 1., Sweep));
 float mainLine = 1. - smoothstep(.0015, .007, abs(radius - .99));
+float innerLine = 1. - smoothstep(.001, .006, abs(radius - .89));
+float2 starOffset = float2(min(abs(p.x), abs(p.y)), abs(max(abs(p.x), abs(p.y)) - .941));
+float starDistance = min(starOffset.x / .032 + pow(starOffset.y / .065, .52),
+                         starOffset.y / .035 + pow(starOffset.x / .071, .52));
+float star = 1. - smoothstep(.79, 1.02, starDistance);
 float phase = angle * 3. - FieldAge * 1.4;
 float filamentRadius = .965 + .015 * sin(angle * 5. + FieldAge * 1.8);
 float filament = (1. - smoothstep(.001, .012, abs(radius - filamentRadius)))
                  * (.18 + .82 * pow(saturate(cos(phase)), 5.));
 float halo = (1. - smoothstep(.004, .066, abs(radius - .976))) * (.32 + .68 * pow(saturate(cos(phase + 1.)), 3.));
 float ground = lerp(.01, .05, smoothstep(.47, 1., radius));
-float opacity = fade * saturate(covered * (ground + mainLine * .55 + filament * .47 + halo * .23) + wave * .84) * Strength;
-float ivory = saturate(max(wave, mainLine * .69 + filament * .60));
+float detail = mainLine * .55 + innerLine * .30 + filament * .47 + halo * .23 + star * .82;
+float opacity = fade * saturate(covered * (ground + detail) + wave * .84) * Strength;
+float ivory = saturate(max(wave, mainLine * .69 + innerLine * .34 + filament * .60 + star));
 float3 tint = lerp(float3(1.22, .51, .14), float3(2.24, 2.08, 1.65), ivory);
 return float4(tint, opacity);
 """)
@@ -265,43 +293,57 @@ return lerp(amber, white, pow(Facet.r, 1.3)) * Strength;
     return actor, component.create_dynamic_material_instance(0)
 
 
+def spawn_mesh(actors, asset, name, point):
+    actor = actors.spawn_actor_from_class(u.StaticMeshActor, point)
+    actor.set_actor_label(f"Schwert des Lichts – {name}")
+    mesh = actor.static_mesh_component
+    mesh.set_mobility(u.ComponentMobility.MOVABLE)
+    mesh.set_static_mesh(asset)
+    mesh.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    mesh.set_cast_shadow(False)
+    return actor
+
+
+def gold_mote(actors, sphere, glow, label, point, hot):
+    mote = spawn_mesh(actors, sphere, label, point)
+    tint = mote.static_mesh_component.create_dynamic_material_instance(0, glow)
+    assert tint
+    tint.set_vector_parameter_value("EnergyColor", u.LinearColor(.65, .29, .055, 1))
+    tint.set_vector_parameter_value("HotColor", hot)
+    return mote
+
+
 class GoldField:
     def __init__(self, actors, origin, display_scale):
         self.origin = origin
         self.radius = FIELD_RADIUS_CM * display_scale
         plane = u.load_asset("/Engine/BasicShapes/Plane")
-        self.floor = self.spawn(actors, plane, "Goldenes Bufffeld", origin + u.Vector(0, 0, 1.5))
+        self.floor = spawn_mesh(actors, plane, "Goldenes Bufffeld", origin + u.Vector(0, 0, 1.5))
         width = 2.10 * self.radius / 100.
         self.floor.set_actor_scale3d(u.Vector(width, width, 1))
         self.look = self.floor.static_mesh_component.create_dynamic_material_instance(0, field_material())
         assert self.look
-        self.rune, self.rune_look = floating_rune(actors, origin)
-        assert self.rune_look
-        rune_scale = 1.20 if display_scale == 1. else .70
-        self.rune.set_actor_scale3d(u.Vector(rune_scale, rune_scale, rune_scale))
         sphere = u.load_asset("/Engine/BasicShapes/Sphere")
         glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
+        core = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometCore")
+        rune_scale = .41 if display_scale == 1. else .21
+        self.rune_height = 103. if display_scale == 1. else 53.
+        self.links = []
+        for x, y in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            offset = u.Vector(x, y, 0) * (self.radius * .941)
+            rune, look = floating_rune(actors, origin + offset)
+            assert look
+            rune.set_actor_scale3d(u.Vector(rune_scale, rune_scale, rune_scale))
+            rune.set_actor_rotation(u.Rotator(roll=-44), False)
+            lights = [gold_mote(actors, sphere, core, "Wandernder Lichtpunkt", origin,
+                                u.LinearColor(2.7, 1.64, .54, 1)) for _ in range(5)]
+            self.links.append((offset, rune, look, lights))
         self.motes = []
         for i, fraction in enumerate((.66, .94, .43, .82, .71, .52, .88, .62)):
             angle = i * 2.39996
             offset = u.Vector(math.cos(angle), math.sin(angle), 0) * (self.radius * fraction)
-            mote = self.spawn(actors, sphere, "Goldpartikel", origin + offset)
-            tint = mote.static_mesh_component.create_dynamic_material_instance(0, glow)
-            assert tint
-            tint.set_vector_parameter_value("EnergyColor", u.LinearColor(.65, .29, .055, 1))
-            tint.set_vector_parameter_value("HotColor", u.LinearColor(1.8, 1.0, .22, 1))
+            mote = gold_mote(actors, sphere, glow, "Goldpartikel", origin + offset, u.LinearColor(1.8, 1.0, .22, 1))
             self.motes.append((mote, offset, fraction))
-
-    @staticmethod
-    def spawn(actors, asset, name, point):
-        actor = actors.spawn_actor_from_class(u.StaticMeshActor, point)
-        actor.set_actor_label(f"Schwert des Lichts – {name}")
-        mesh = actor.static_mesh_component
-        mesh.set_mobility(u.ComponentMobility.MOVABLE)
-        mesh.set_static_mesh(asset)
-        mesh.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-        mesh.set_cast_shadow(False)
-        return actor
 
     def update(self, age):
         visible = PLANTED <= age < FINISH
@@ -309,14 +351,27 @@ class GoldField:
         field_age = age - PLANTED
         strength = max(0., min(1., (FINISH - age) / (FINISH - FADE)))
         sweep = min(1.02, field_age * 1.02 / FIELD_SWEEP_SECONDS)
-        self.rune.set_is_temporarily_hidden_in_editor(not visible)
         if visible:
             self.look.set_scalar_parameter_value("Sweep", sweep)
             self.look.set_scalar_parameter_value("Strength", strength)
             self.look.set_scalar_parameter_value("FieldAge", field_age)
-            hover = 42. + 5. * math.sin(field_age * 2.7)
-            self.rune.set_actor_location(self.origin + u.Vector(0, 0, hover), False, False)
-            self.rune_look.set_scalar_parameter_value("Strength", strength * min(1., field_age / .25))
+        for index, (offset, rune, look, lights) in enumerate(self.links):
+            linked = visible and sweep >= .90
+            rune.set_is_temporarily_hidden_in_editor(not linked)
+            hover = self.rune_height + 6. * math.sin(field_age * 2.7 + index * .55)
+            if linked:
+                rune.set_actor_location(self.origin + offset + u.Vector(0, 0, hover), False, False)
+                look.set_scalar_parameter_value("Strength", strength * min(1., (field_age - .56) / .16))
+            for point, light in enumerate(lights):
+                phase = (field_age * .92 + point / len(lights) + index * .105) % 1.
+                active = visible and phase < sweep
+                light.set_is_temporarily_hidden_in_editor(not active)
+                if active:
+                    # Keep the linked dots slightly above the width of the ground wash.
+                    height = 34. + (hover - 34.) * phase ** 2 - 20. * math.sin(math.pi * phase)
+                    light.set_actor_location(self.origin + offset * phase + u.Vector(0, 0, height), False, False)
+                    size = .063 * math.sin(math.pi * phase) ** .6 * strength
+                    light.set_actor_scale3d(u.Vector(size * 1.22, size, size))
         for i, (mote, offset, fraction) in enumerate(self.motes):
             active = visible and sweep >= fraction
             mote.set_is_temporarily_hidden_in_editor(not active)
