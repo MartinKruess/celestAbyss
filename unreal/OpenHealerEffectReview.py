@@ -120,8 +120,8 @@ def make_review(focus=None):
         center = origin + u.Vector(0, 0, 144 if focus == ICE_LANCE else 100)
         camera = origin + (u.Vector(0, -385, 166) if focus in (WATER_SPHERE, ENERGY_STRIKE) else u.Vector(95, -500, 227))
         if focus == PERMAFROST:
-            center = origin + u.Vector(0, 0, 165)
-            camera = origin + u.Vector(22, -283, 180)
+            center = origin + u.Vector(0, 0, 196)
+            camera = origin + u.Vector(22, -245, 208)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -207,6 +207,8 @@ def make_review(focus=None):
                 effect.preview_at(min(healing_age, duration), view)
         if capture and samples and elapsed >= 5:
             preview, _ = previews[focus or ICE_LANCE]
+            if focus == PERMAFROST:
+                editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
             preview.update(sample)
             capture_until = elapsed + .22

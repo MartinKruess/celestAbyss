@@ -1,4 +1,4 @@
-"""Preview a short fall of Permafrost snowflakes around the caster."""
+"""Preview the Permafrost activation snowfall at its review station."""
 
 import unreal as u
 
@@ -82,23 +82,12 @@ return float4(tint * (1.10 + flash * .72), saturate(flake + frost * (.16 + flash
 
 class PermafrostActivationPreview:
     def __init__(self, actors, origin):
-        body = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin, u.Rotator(yaw=-161))
-        body.set_actor_label("Permafrost – Zaubernde")
-        component = body.skeletal_mesh_component
-        component.set_skeletal_mesh_asset(u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"))
-        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-        idle = u.load_asset("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle")
-        component.override_animation_data(idle, True, False, 0, 1)
-        u.CelestBreathingEditorLibrary.preview_animation_pose(component, idle, .55)
-        center, extent = body.get_actor_bounds(False)
-        body.set_actor_location(origin + (origin - center) + u.Vector(0, 0, extent.z), False, False)
-
         plane_mesh = u.load_asset("/Engine/BasicShapes/Plane")
         parent_material = activation_material()
         scale = PLANE_CM * (FLAKE_CM / 30.) / 100.
         self.flakes = []
         for index, (delay, offset, drift) in enumerate(FLAKES, start=1):
-            anchor = body.get_actor_location() + u.Vector(*offset)
+            anchor = origin + u.Vector(*offset)
             symbol = actors.spawn_actor_from_class(u.StaticMeshActor, anchor)
             symbol.set_actor_label(f"Permafrost – Schneeflocke {index}")
             symbol.set_actor_scale3d(u.Vector(scale, scale, 1))
