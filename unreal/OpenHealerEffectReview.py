@@ -3,7 +3,7 @@
 Run in FrontendApiHost with "py <absolute path to this file>".
 The generated map loops the native healing effects and the attack previews.
 Pass --focus-ice, --focus-vines, --focus-water-sphere, --focus-energy-strike, --focus-assimilation
-or --focus-permafrost for a close view.
+--focus-permafrost or --focus-frost-shower for a dedicated view.
 """
 import json
 import math
@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from AssimilationPreview import AssimilationPreview, FINISH as ASSIMILATION_FINISH
 from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
+from FrostShowerFieldPreview import place_frost_field
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
@@ -32,10 +33,11 @@ ICE_LANCE = 29
 ICE_VINES = 30
 ENERGY_STRIKE = 36
 WATER_SPHERE = 68
+FROST_SHOWER = 239
 PERMAFROST = 240
 ASSIMILATION = 242
 REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
-ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, PERMAFROST, ASSIMILATION)
+ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, FROST_SHOWER, PERMAFROST, ASSIMILATION)
 COLUMNS = 4
 
 
@@ -44,7 +46,8 @@ def healer_skills():
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
     active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in REVIEWED_COMPANION_SKILLS]
-    assert {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, PERMAFROST, ASSIMILATION} <= {skill["nr"] for skill in active}
+    expected = {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, FROST_SHOWER, PERMAFROST, ASSIMILATION}
+    assert expected <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
     return sorted(active, key=lambda skill: (order.get(skill["nr"], len(HEALING)), skill["nr"]))
 
@@ -105,7 +108,7 @@ def make_review(focus=None):
         text.set_text_material(label_material)
         text.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
         text.set_text_render_color(u.Color(255, 255, 255, 255))
-        title.set_is_temporarily_hidden_in_editor(focus is not None and skill["nr"] != focus)
+        title.set_is_temporarily_hidden_in_editor(focus is not None and (skill["nr"] != focus or focus == FROST_SHOWER))
         labels.append(title)
         if skill["nr"] in HEALING:
             style, fade_end = HEALING[skill["nr"]]
@@ -122,6 +125,10 @@ def make_review(focus=None):
         if focus == PERMAFROST:
             center = origin + u.Vector(0, 0, 196)
             camera = origin + u.Vector(22, -245, 208)
+        if focus == FROST_SHOWER:
+            center = origin
+            camera = origin + u.Vector(0, -810, 1190)
+            place_frost_field(actors, origin)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
@@ -156,6 +163,7 @@ def make_review(focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
+        FROST_SHOWER: [("frost-shower-ground", 0.)],
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
@@ -196,8 +204,9 @@ def make_review(focus=None):
         for title in labels:
             title.set_actor_rotation(facing, False)
         if focus in ISOLATED_FOCUS:
-            preview, duration = previews[focus]
-            preview.update(elapsed % (duration + GAP_SECONDS))
+            if focus in previews:
+                preview, duration = previews[focus]
+                preview.update(elapsed % (duration + GAP_SECONDS))
         else:
             for preview, duration in previews.values():
                 preview.update(elapsed % (duration + GAP_SECONDS))
@@ -206,11 +215,12 @@ def make_review(focus=None):
                 effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
                 effect.preview_at(min(healing_age, duration), view)
         if capture and samples and elapsed >= 5:
-            preview, _ = previews[focus or ICE_LANCE]
-            if focus == PERMAFROST:
+            if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
-            preview.update(sample)
+            if focus != FROST_SHOWER:
+                preview, _ = previews[focus or ICE_LANCE]
+                preview.update(sample)
             capture_until = elapsed + .22
 
     handle = u.register_slate_post_tick_callback(animate)
@@ -225,6 +235,8 @@ elif "--focus-assimilation" in sys.argv:
     make_review(ASSIMILATION)
 elif "--focus-permafrost" in sys.argv or "-CelestFocusPermafrost" in u.SystemLibrary.get_command_line():
     make_review(PERMAFROST)
+elif "--focus-frost-shower" in sys.argv or "-CelestFocusFrostShower" in u.SystemLibrary.get_command_line():
+    make_review(FROST_SHOWER)
 elif "--focus-vines" in sys.argv:
     make_review(ICE_VINES)
 else:
