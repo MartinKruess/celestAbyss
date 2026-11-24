@@ -14,6 +14,8 @@ PLANTED = .84
 FADE = 4.8
 FINISH = 5.25
 TILT_DEGREES = 20.
+HIT_HEIGHT = 114.
+PLANTED_HEIGHT = -14.
 SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
 
 
@@ -68,7 +70,7 @@ class LightSwordPreview:
         center, extent = target.get_actor_bounds(False)
         target.set_actor_location(origin + u.Vector(0, 0, origin.z - (center.z - extent.z)), False, False)
 
-        self.origin = origin
+        self.impact_point = origin + u.Vector(0, 0, HIT_HEIGHT)
         angle = math.radians(TILT_DEGREES)
         self.down = u.Vector(math.sin(angle), 0, -math.cos(angle))
         self.reveal_height = 670.
@@ -116,11 +118,13 @@ class LightSwordPreview:
         if visible:
             if age < HIT:
                 progress = (age - REVEAL) / (HIT - REVEAL)
-                height = self.reveal_height + 2. - (self.reveal_height + 2. - 114.) * progress ** 1.36
+                start_height = self.reveal_height + 2.
+                height = start_height + (HIT_HEIGHT - start_height) * progress ** 1.36
             else:
                 plunge = min(1., (age - HIT) / (PLANTED - HIT))
-                height = -14. + 128. * (1. - plunge) ** 2
-            tip = self.origin + u.Vector(0, 0, height)
+                height = PLANTED_HEIGHT + (HIT_HEIGHT - PLANTED_HEIGHT) * (1. - plunge) ** 2
+            travel_from_hit = (height - HIT_HEIGHT) / self.down.z
+            tip = self.impact_point + self.down * travel_from_hit
             self.sword.set_actor_location(tip - self.tip_offset, False, False)
             strength = 1. - max(0., (age - FADE) / (FINISH - FADE))
             self.look.set_scalar_parameter_value("Strength", strength)

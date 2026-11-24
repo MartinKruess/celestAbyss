@@ -201,7 +201,7 @@ def make_review(focus=None):
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
-        LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-impact", SWORD_HIT + .025),
+        LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-flight", .48), ("light-sword-impact", SWORD_HIT + .025),
                       ("light-sword-planted", 1.4)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
