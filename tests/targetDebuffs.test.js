@@ -50,6 +50,18 @@ test('freeze protection shares the successful freeze roll and never applies inde
  const d=buildProjectileRanks(get(46),'herbalist')[0].debuffs;assert.equal(d.length,2);
  assert.equal(d[0].chance,.5);assert.equal(d[1].kind,'reduction');assert.equal(d[1].value,.2);assert.equal(d[1].group,d[0].key);
 });
+test('Frost Shower carries a five-percent freeze on damaging waves without a separate area effect',()=>{
+ const ranks=buildProjectileRanks(get(239),'healer');
+ assert.equal(ranks.length,10);
+ for(const rank of ranks){
+  const freezes=rank.debuffs.filter(effect=>effect.kind==='freeze');
+  assert.equal(freezes.length,1);
+  assert.equal(freezes[0].chance,.05);
+  assert.equal(freezes[0].seconds,1);
+  assert.ok(rank.areaExecution.effects.every(effect=>effect.kind!=='freeze'));
+ }
+ assert.deepEqual(ranks.at(-1).areaExecution.phases.map(phase=>phase.at),[1.5,3,4.5,6,7.5]);
+});
 test('effect compiler rejects invalid effect magnitudes and ignores conditional passive triggers',()=>{
  assert.deepEqual(targetDebuffs(get(152)),[]);
  assert.throws(()=>targetDebuffs({nr:1,effects:[{key:'bad',type:'statModifier',target:'enemy',stat:'pdef',value:-2,unit:'fraction',durationSeconds:2}]}));

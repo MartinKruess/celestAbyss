@@ -5,6 +5,8 @@
 
 namespace
 {
+constexpr int32 FrostShower = 239;
+
 bool ProcRank(const ACelestPlayerState* S,int32 Number,FCelestTargetProcRank& Out)
 {
     const auto* Skill=S->Skills.FindByPredicate([=](const auto& V){return V.Number==Number;});
@@ -31,7 +33,7 @@ uint64 ACelestPlayerState::BeginTargetPassiveAction(int32 Number)
     if(Number==0)for(const auto& B:ActiveBuffs)if(B.Number==257&&B.Until>A.Created)if(const auto* D=BuffDefinition(B))if(D->MovementBuffRanks.IsValidIndex(B.Level-1))
     {A.BasicMagicDamage=D->MovementBuffRanks[B.Level-1].SuccessfulBasicMagicDamage;A.BasicManaGain=D->MovementBuffRanks[B.Level-1].SuccessfulBasicManaGain;}
     const bool Elemental=ProcRank(this,32,A.Elemental),Frost=A.bIce&&ProcRank(this,54,A.Frostburn),Electric=A.bElectric&&ProcRank(this,84,A.Paralysis);
-    if(!Elemental&&!Frost&&!Electric&&A.ExtraFreezeChance<=0&&A.ExtraFreezeSeconds<=0&&!HasSuccessfulProc&&A.BasicMagicDamage<=0&&A.BasicManaGain<=0&&A.BasicDamageMultiplier==1)return 0;
+    if(Number!=FrostShower&&!Elemental&&!Frost&&!Electric&&A.ExtraFreezeChance<=0&&A.ExtraFreezeSeconds<=0&&!HasSuccessfulProc&&A.BasicMagicDamage<=0&&A.BasicManaGain<=0&&A.BasicDamageMultiplier==1)return 0;
     if(Elemental){ElementalAttackCount=(ElementalAttackCount+1)%FMath::Max(1,A.Elemental.EveryAttackActions);A.bElementalEligible=ElementalAttackCount==0&&SkillCooldownRemaining(32,A.Created)<=0;}
     A.bParalysisEligible=Electric&&SkillCooldownRemaining(84,A.Created)<=0;
     for(auto It=TargetPassiveActions.CreateIterator();It;++It)if(It.Value().Created<A.Created-120)It.RemoveCurrent();
@@ -51,13 +53,23 @@ void ACelestPlayerState::PrepareTargetPassiveHit(uint64 Id,ACelestCreature* Targ
     if(!A||A->SkillNumber!=Event.SkillNumber||Event.bPeriodic||Event.bReplay)return;
     if(A->SkillNumber==0&&!Event.bActionBonusPrepared&&Event.bHasDamageParts)
     {Event.Parts.Physical*=A->BasicDamageMultiplier;Event.Parts.Magical*=A->BasicDamageMultiplier;if(!A->bBasicBonusDelivered)Event.Parts.Magical+=A->BasicMagicDamage;Event.bActionBonusPrepared=true;}
-    if(!A->bIce||Target->bBoss||A->LandedTargets.Contains(Target))return;
+    const bool bFrostShower = A->SkillNumber == FrostShower;
+    if(!A->bIce||Target->bBoss||(!bFrostShower&&A->LandedTargets.Contains(Target)))return;
+    // The field can hit the same target on different waves. Read the toggle at impact.
+    double ExtraFreezeChance = A->ExtraFreezeChance;
+    double ExtraFreezeSeconds = A->ExtraFreezeSeconds;
+    if (bFrostShower)
+    {
+        const auto* Rank = ActivePermafrostRank();
+        ExtraFreezeChance = Rank ? Rank->FreezeChanceBonus : 0.;
+        ExtraFreezeSeconds = Rank ? Rank->FreezeDurationBonus : 0.;
+    }
     auto* Freeze=Event.Debuffs.FindByPredicate([](const auto& E){return E.Kind==TEXT("freeze");});
-    if(A->Frostburn.Chance<=0&&(!Freeze||(A->ExtraFreezeChance<=0&&A->ExtraFreezeSeconds<=0)))return;
+    if(A->Frostburn.Chance<=0&&(!Freeze||(ExtraFreezeChance<=0&&ExtraFreezeSeconds<=0)))return;
     if(A->Frostburn.Chance>0&&Event.Debuffs.Num()+(Freeze?1:2)>16)return;
     if(!Freeze){FCelestDebuffSpec E;E.Key=TEXT("frostburn-freeze");E.Kind=TEXT("freeze");E.Value=1;E.Seconds=A->Frostburn.DurationSeconds;E.Chance=0;E.SourceSkillOverride=54;Event.Debuffs.Add(E);Freeze=&Event.Debuffs.Last();}
-    Freeze->Chance=FMath::Min(1.,Freeze->Chance+A->Frostburn.Chance+A->ExtraFreezeChance);
-    Freeze->Seconds=FMath::Min(86400.,Freeze->Seconds+A->ExtraFreezeSeconds);
+    Freeze->Chance=FMath::Min(1.,Freeze->Chance+A->Frostburn.Chance+ExtraFreezeChance);
+    Freeze->Seconds=FMath::Min(86400.,Freeze->Seconds+ExtraFreezeSeconds);
     if(Freeze->Group.IsNone())Freeze->Group=Freeze->Key;
     if(A->Frostburn.Chance<=0)return;
     FCelestDebuffSpec Dot;Dot.DamageSchool=TEXT("ice");Dot.Key=TEXT("frostburn-periodic-damage");Dot.Kind=TEXT("dot");Dot.Group=Freeze->Key;Dot.SourceSkillOverride=54;

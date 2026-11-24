@@ -21,7 +21,11 @@ export function areaExecution(s){
   if(![9,112,239].includes(n))add(n===110?.5:n===217?2:0,s[physical?'patk':'matk']??0,physical,1,n===62?'primary':'area');
   for(const e of s.effects??[])if(e.type==='periodicDamage')for(let at=e.firstTickAfterSeconds;at<=e.durationSeconds+1e-6;at+=e.intervalSeconds)add(at,e.initialCalculatedDamageFraction?(s.matk??0):e.value,false,e.initialCalculatedDamageFraction??1);
  }
- for(const e of s.effects??[])if(['statModifier','control','damageTakenBonus'].includes(e.type)&&['enemy','enemiesInArea'].includes(e.target)&&e.controlKind!=='pull')p.effects.push({key:e.key,kind:e.type==='control'?e.controlKind:e.type==='damageTakenBonus'?'electricVulnerability':e.unit==='flat'?'flatStat':'stat',stat:({pdef:'physicalDefense',mdef:'magicalDefense',accuracy:'accuracy',movementSpeed:'movementSpeed'})[e.stat]??'',value:Math.abs(e.value??0),seconds:e.durationSeconds??1,aura:!!e.onlyWhileTargetInsideArea,stack:e.additionalSlowFractionPerHit??0,cap:e.maximumSlowFraction??0});
+ for(const e of s.effects??[])if(['statModifier','control','damageTakenBonus'].includes(e.type)&&['enemy','enemiesInArea'].includes(e.target)&&e.controlKind!=='pull'){
+  // This freeze travels in the landed-hit debuffs, where it can share the passive chance roll.
+  if(e.key==='frost-shower-freeze')continue;
+  p.effects.push({key:e.key,kind:e.type==='control'?e.controlKind:e.type==='damageTakenBonus'?'electricVulnerability':e.unit==='flat'?'flatStat':'stat',stat:({pdef:'physicalDefense',mdef:'magicalDefense',accuracy:'accuracy',movementSpeed:'movementSpeed'})[e.stat]??'',value:Math.abs(e.value??0),seconds:e.durationSeconds??1,aura:!!e.onlyWhileTargetInsideArea,stack:e.additionalSlowFractionPerHit??0,cap:e.maximumSlowFraction??0});
+ }
  if(!p.phases.length||p.phases.some(x=>![x.at,x.base,x.multiplier].every(Number.isFinite)))throw Error('Invalid area phases '+n);
  return p;
 }
