@@ -25,7 +25,8 @@ from FrostShowerSnowPreview import FrostShowerSnowPreview
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from IceVineBindingZones import WOLF_MESH
-from LightSwordPreview import FINISH as SWORD_FINISH, HIT as SWORD_HIT, LightSwordPreview, TILT_DEGREES
+from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
+                               HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
 from OpenTamingReview import CAST as TAMING_CAST, LOOP as TAMING_LOOP, Review as TamingReview
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
@@ -167,7 +168,7 @@ def make_review(focus=None):
                 WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH),
                 PERMAFROST: (permafrost, PERMAFROST_FINISH), ASSIMILATION: (assimilation, ASSIMILATION_FINISH)}
     if focus in (None, LIGHT_SWORD):
-        previews[LIGHT_SWORD] = LightSwordPreview(actors, stations[LIGHT_SWORD]), SWORD_FINISH
+        previews[LIGHT_SWORD] = LightSwordPreview(actors, stations[LIGHT_SWORD], 1. if focus else .24), SWORD_FINISH
     for preview, duration in previews.values():
         preview.update(duration)
     actors.clear_actor_selection_set()
@@ -185,8 +186,9 @@ def make_review(focus=None):
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
         "fieldPreviews": ["Frostschauer"] if snow else [],
-        "lightSwordPreview": {"impactSeconds": SWORD_HIT, "tiltFromVerticalDegrees": TILT_DEGREES}
-        if LIGHT_SWORD in previews else None,
+        "lightSwordPreview": {"impactSeconds": SWORD_HIT, "tiltFromVerticalDegrees": TILT_DEGREES,
+                              "fieldStartSeconds": SWORD_PLANTED, "fieldRadiusMeters": FIELD_RADIUS_CM / 100.,
+                              "fieldSweepSeconds": FIELD_SWEEP_SECONDS} if LIGHT_SWORD in previews else None,
         "tamingPreview": {"castSeconds": TAMING_CAST, "progressVisible": False} if taming else None,
         "icePackMaterials": bool(lance_material and sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -202,7 +204,7 @@ def make_review(focus=None):
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
         LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-flight", .48), ("light-sword-impact", SWORD_HIT + .025),
-                      ("light-sword-planted", 1.4)],
+                      ("light-sword-field-wave", SWORD_PLANTED + .36), ("light-sword-field", 2.15)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
@@ -253,6 +255,11 @@ def make_review(focus=None):
             if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
             pending_capture, sample = samples.pop(0)
+            if focus == LIGHT_SWORD and sample >= SWORD_PLANTED:
+                field_center = stations[LIGHT_SWORD] + u.Vector(40, 0, 75)
+                field_camera = field_center + u.Vector(60, -1660, 1480)
+                editor.set_level_viewport_camera_info(
+                    field_camera, u.MathLibrary.find_look_at_rotation(field_camera, field_center))
             if focus == FROST_SHOWER:
                 snow.update(sample)
             else:
@@ -260,7 +267,7 @@ def make_review(focus=None):
                 preview.update(sample)
                 if focus is None:
                     permafrost.update(.33)
-                    previews[LIGHT_SWORD][0].update(1.4)
+                    previews[LIGHT_SWORD][0].update(2.15)
                 if taming:
                     taming.update(1.92, True, view)
             capture_until = elapsed + .22

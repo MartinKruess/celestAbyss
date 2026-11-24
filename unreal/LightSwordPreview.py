@@ -16,6 +16,8 @@ FINISH = 5.25
 TILT_DEGREES = 20.
 HIT_HEIGHT = 114.
 PLANTED_HEIGHT = -29.
+FIELD_RADIUS_CM = 750.
+FIELD_SWEEP_SECONDS = .66
 SWORD_MESH = "/Game/Combat/Weapons/Adventurer/Draft/SM_AdventurerGreatsword"
 
 
@@ -56,7 +58,7 @@ return float4(tint * (1. + .55 * revealEdge) * Strength, step(0., depth));
 
 
 class LightSwordPreview:
-    def __init__(self, actors, origin):
+    def __init__(self, actors, origin, field_scale=1.):
         target = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin, u.Rotator(yaw=-90))
         target.set_actor_label("Schwert des Lichts – Markiertes Ziel")
         mannequin = target.skeletal_mesh_component
@@ -73,6 +75,7 @@ class LightSwordPreview:
         self.impact_point = origin + u.Vector(0, 0, HIT_HEIGHT)
         angle = math.radians(TILT_DEGREES)
         self.down = u.Vector(math.sin(angle), 0, -math.cos(angle))
+        field_center = self.impact_point + self.down * (-HIT_HEIGHT / self.down.z)
         self.reveal_height = 670.
         length_scale = 2.5
         asset = u.load_asset(SWORD_MESH)
@@ -104,8 +107,10 @@ class LightSwordPreview:
         ring.set_cast_shadow(False)
         self.mark_look = ring.create_dynamic_material_instance(0, target_material())
         assert self.mark_look
+        self.field = GoldField(actors, field_center, field_scale)
 
     def update(self, age):
+        self.field.update(age)
         visible = REVEAL <= age < FINISH
         self.sword.set_is_temporarily_hidden_in_editor(not visible)
         marked = age < PLANTED + .20
@@ -153,3 +158,101 @@ def target_material():
     output(ring, u.MaterialProperty.MP_OPACITY_MASK)
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
     return target
+
+
+def field_material():
+    target, created = material("M_LightSwordReviewField", u.BlendMode.BLEND_TRANSLUCENT, REVIEW)
+    if not created:
+        return target
+    uv = expression(target, u.MaterialExpressionTextureCoordinate, -510, 0)
+    sweep = expression(target, u.MaterialExpressionScalarParameter, -510, 150, parameter_name="Sweep")
+    strength = expression(target, u.MaterialExpressionScalarParameter, -510, 300, parameter_name="Strength")
+    light = expression(target, u.MaterialExpressionCustom, -190, 90,
+                       output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
+float2 p = (UV - .5) * 2.10;
+float radius = length(p);
+float fade = 1. - smoothstep(.99, 1.015, radius);
+float covered = 1. - smoothstep(Sweep - .035, Sweep + .015, radius);
+float wave = (1. - smoothstep(.005, .060, abs(radius - Sweep))) * (1. - smoothstep(.86, 1., Sweep));
+float border = 1. - smoothstep(.002, .013, abs(radius - .994));
+
+// Four diamonds with rays at the diagonal points on the ring.
+float2 q = float2(abs(p.x) + abs(p.y), abs(p.y) - abs(p.x)) * .70710678;
+q.x -= .89;
+float diamond = 1. - smoothstep(.004, .008, abs(abs(q.x) + abs(q.y) * 1.25 - .039));
+float ray = (1. - smoothstep(.004, .007, abs(q.y)))
+          * smoothstep(.047, .053, abs(q.x)) * (1. - smoothstep(.070, .075, abs(q.x)));
+float rune = max(diamond, ray);
+float ground = lerp(.045, .12, smoothstep(.43, 1., radius));
+float opacity = fade * saturate(covered * (ground + border * .59 + rune * .66) + wave * .88) * Strength;
+float3 gold = lerp(float3(.95, .49, .13), float3(2.6, 1.65, .57), max(wave, max(border, rune)));
+return float4(gold, opacity);
+""")
+    inputs = []
+    for name in ("UV", "Sweep", "Strength"):
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", name)
+        inputs.append(pin)
+    light.set_editor_property("inputs", inputs)
+    for node, name in zip((uv, sweep, strength), ("UV", "Sweep", "Strength")):
+        connect(node, light, name)
+    for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY)):
+        mask = expression(target, u.MaterialExpressionComponentMask, 120, 160 * int(alpha),
+                          r=not alpha, g=not alpha, b=not alpha, a=alpha)
+        connect(light, mask, "")
+        output(mask, prop)
+    target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
+    return target
+
+
+class GoldField:
+    def __init__(self, actors, origin, display_scale):
+        self.origin = origin
+        self.radius = FIELD_RADIUS_CM * display_scale
+        plane = u.load_asset("/Engine/BasicShapes/Plane")
+        self.floor = self.spawn(actors, plane, "Goldenes Bufffeld", origin + u.Vector(0, 0, 1.5))
+        width = 2.10 * self.radius / 100.
+        self.floor.set_actor_scale3d(u.Vector(width, width, 1))
+        self.look = self.floor.static_mesh_component.create_dynamic_material_instance(0, field_material())
+        assert self.look
+        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
+        glow = u.load_asset("/Game/Combat/Materials/M_AutoAttackCometGlow")
+        self.motes = []
+        for i, fraction in enumerate((.66, .94, .43, .82, .71, .52, .88, .62)):
+            angle = i * 2.39996
+            offset = u.Vector(math.cos(angle), math.sin(angle), 0) * (self.radius * fraction)
+            mote = self.spawn(actors, sphere, "Goldpartikel", origin + offset)
+            tint = mote.static_mesh_component.create_dynamic_material_instance(0, glow)
+            assert tint
+            tint.set_vector_parameter_value("EnergyColor", u.LinearColor(.65, .29, .055, 1))
+            tint.set_vector_parameter_value("HotColor", u.LinearColor(1.8, 1.0, .22, 1))
+            self.motes.append((mote, offset, fraction))
+
+    @staticmethod
+    def spawn(actors, asset, name, point):
+        actor = actors.spawn_actor_from_class(u.StaticMeshActor, point)
+        actor.set_actor_label(f"Schwert des Lichts – {name}")
+        mesh = actor.static_mesh_component
+        mesh.set_mobility(u.ComponentMobility.MOVABLE)
+        mesh.set_static_mesh(asset)
+        mesh.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        mesh.set_cast_shadow(False)
+        return actor
+
+    def update(self, age):
+        visible = PLANTED <= age < FINISH
+        self.floor.set_is_temporarily_hidden_in_editor(not visible)
+        field_age = age - PLANTED
+        strength = max(0., min(1., (FINISH - age) / (FINISH - FADE)))
+        sweep = min(1.02, field_age * 1.02 / FIELD_SWEEP_SECONDS)
+        if visible:
+            self.look.set_scalar_parameter_value("Sweep", sweep)
+            self.look.set_scalar_parameter_value("Strength", strength)
+        for i, (mote, offset, fraction) in enumerate(self.motes):
+            active = visible and sweep >= fraction
+            mote.set_is_temporarily_hidden_in_editor(not active)
+            if active:
+                phase = (field_age * (.55 + .06 * i) + .24 * i) % 1.
+                size = .075 * math.sin(math.pi * phase) * strength
+                mote.set_actor_location(self.origin + offset + u.Vector(0, 0, 8 + 38 * phase), False, False)
+                mote.set_actor_scale3d(u.Vector(size, size, size * 1.35))
