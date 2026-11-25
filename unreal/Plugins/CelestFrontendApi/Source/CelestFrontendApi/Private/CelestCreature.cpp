@@ -1,4 +1,5 @@
 #include "CelestCreature.h"
+#include "CelestDevMap.h"
 #include "CelestCompanionActor.h"
 #include "CelestDevMonster.h"
 #include "EngineUtils.h"
@@ -44,6 +45,8 @@ bool ACelestCreature::InitializeCreature(int32 InLevel, double InMaximumHealth, 
 }
 float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, AController* EventInstigator, AActor* Causer)
 {
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(EventInstigator ? EventInstigator->GetPawn() : nullptr))
+        return 0;
     if (!HasAuthority() || !IsAlive() || !FMath::IsFinite(Damage) || Damage <= 0 || Damage > 1e12f) return 0;
     if(!Event.IsOfType(FCelestDamageEvent::ClassID)||!static_cast<const FCelestDamageEvent&>(Event).bReplay)ProcessReplayMarks();
     if(!IsAlive())return 0;

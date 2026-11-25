@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestDevMap.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
 #include "CelestButcherPresentation.h"
@@ -26,7 +27,7 @@
 bool ACelestCharacter::ValidateSkillTarget(ACelestCreature *Target, double Range) const
 {
     const auto *S = GetPlayerState<ACelestPlayerState>();
-    return (!S || !S->ForcedAttackTarget() || S->ForcedAttackTarget() == Target) && IsValid(Target) && !Target->bDead &&
+    return !CelestDevMap::IsInTown(this) && !CelestDevMap::IsInTown(Target) && (!S || !S->ForcedAttackTarget() || S->ForcedAttackTarget() == Target) && IsValid(Target) && !Target->bDead &&
            CelestCombatRange::VisibleWithin(const_cast<ACelestCharacter *>(this), Target,
                                             Range > 0 ? Range
                                             : S       ? CelestCombatRange::ForClass(S->Character.ClassKey)

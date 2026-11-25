@@ -1,5 +1,6 @@
 #include "CelestGameMode.h"
 #include "CelestDevMap.h"
+#include "CelestSkills.h"
 #include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
@@ -15,8 +16,19 @@
 bool CelestDevMap::IsTown(const UWorld& World, const FVector& Position)
 {
     // The central town on the prototype map ends at the existing weapon transition boundaries.
-    return World.GetMapName().EndsWith(TEXT("Lvl_ThirdPerson")) &&
-        Position.X < 1950 && Position.X > -1900 && Position.Y < 1900 && Position.Y > -1900;
+    return Position.X < 1950 && Position.X > -1900 && Position.Y < 1900 && Position.Y > -1900 &&
+        World.GetMapName().EndsWith(TEXT("Lvl_ThirdPerson"));
+}
+
+bool CelestDevMap::IsInTown(const AActor* Actor)
+{
+    return IsValid(Actor) && Actor->GetWorld() && IsTown(*Actor->GetWorld(), Actor->GetActorLocation());
+}
+
+bool CelestDevMap::IsHostileSkill(const FCelestSkillSummary& Skill)
+{
+    // Taming acts on a wild creature through its own execution path.
+    return !Skill.ProjectileRanks.IsEmpty() || Skill.Number == 133;
 }
 
 void ACelestGameMode::SpawnDevMapFixtures()

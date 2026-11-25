@@ -1,4 +1,5 @@
 #include "CelestTrainingTarget.h"
+#include "CelestDevMap.h"
 #include "CelestCharacter.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCombatHit.h"
@@ -77,6 +78,8 @@ void ACelestTrainingTarget::ConfigureDpsTarget()
 {if(HasAuthority()){bDpsTarget=true;bProjectileMovementTest=false;Health=MaximumHealth;RefreshAppearance();ForceNetUpdate();}}
 float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event, AController* EventInstigator, AActor* Causer)
 {
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(EventInstigator ? EventInstigator->GetPawn() : nullptr))
+        return 0;
     if(!HasAuthority() || !FMath::IsFinite(Damage) || Damage<=0 || Damage>1e12f) return 0;
     if(!Event.IsOfType(FCelestDamageEvent::ClassID)||!static_cast<const FCelestDamageEvent&>(Event).bReplay)ProcessReplayMarks();
     CelestCombat::FHitOutcome Outcome;

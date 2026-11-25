@@ -1,4 +1,5 @@
 #include "CelestPlayerState.h"
+#include "CelestDevMap.h"
 #include "CelestCharacter.h"
 #include "CelestCombatHit.h"
 #include "CelestIceVineVisual.h"
@@ -42,6 +43,8 @@ double ACelestPlayerState::DebuffAttackMultiplier() const
 }
 bool ACelestPlayerState::CanUseSkill(const FCelestSkillSummary &Skill) const
 {
+    if (CelestDevMap::IsHostileSkill(Skill) && CelestDevMap::IsInTown(GetPawn()))
+        return false;
     if (IsStunned() || CelestDebuffs::Control(Debuffs, TEXT("taunt"), CelestDebuffs::Now(this)))
         return false;
     if (!IsSilenced())

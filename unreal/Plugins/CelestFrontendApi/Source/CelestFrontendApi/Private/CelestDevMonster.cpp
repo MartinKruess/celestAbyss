@@ -9,6 +9,7 @@
 #include "CelestCombatRange.h"
 #include "CelestCompanionActor.h"
 #include "EngineUtils.h"
+#include "CelestDevMap.h"
 #include "CelestDevMapConfig.inl"
 
 ACelestDevMonster::ACelestDevMonster()
@@ -34,24 +35,24 @@ void ACelestDevMonster::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 bool ACelestDevMonster::VisiblePlayer(ACelestPlayerController* Player) const
 {
     const auto* S=Player?Player->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=Player?Player->GetPawn():nullptr;
-    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
+    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||CelestDevMap::IsInTown(Pawn))return false;
     FHitResult Hit;FCollisionQueryParams Q;Q.AddIgnoredActor(this);
     return !GetWorld()->LineTraceSingleByChannel(Hit,GetActorLocation(),Pawn->GetActorLocation(),ECC_Visibility,Q)||Hit.GetActor()==Pawn;
 }
 bool ACelestDevMonster::Engage(ACelestPlayerController* Player)
 {
     const auto* State=Player?Player->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=Player?Player->GetPawn():nullptr;
-    if(!HasAuthority()||!bConfigured||bDead||Behavior==ECelestDevMonsterState::Returning||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX)return false;
+    if(!HasAuthority()||!bConfigured||bDead||Behavior==ECelestDevMonsterState::Returning||!State||!State->bCharacterLoaded||State->Health.Current<=0||State->IsStealthed()||!Pawn||CelestDevMap::IsInTown(Pawn))return false;
     if(Behavior==ECelestDevMonsterState::Idle){EngagementOrigin=GetActorLocation();NextAttack=GetWorld()->GetTimeSeconds()+.5;}
     EnemyCompanion.Reset();Enemy=Player;Behavior=ECelestDevMonsterState::Chasing;LastProgress=GetWorld()->GetTimeSeconds();PreviousDistance=1e9;RefreshCreature();ForceNetUpdate();return true;
 }
 bool ACelestDevMonster::CanTargetCompanion(const ACelestCompanionActor* Pet) const
 {
-    if (!IsValid(Pet) || !Pet->IsAlive() || Pet->GetActorLocation().X<CelestDevMap::cityBoundaryX) return false;
+    if (!IsValid(Pet) || !Pet->IsAlive() || CelestDevMap::IsInTown(Pet)) return false;
     const auto* PC=Cast<ACelestPlayerController>(Pet->GetOwner());
     const auto* State=PC ? PC->GetPlayerState<ACelestPlayerState>() : nullptr;
     return State && State->bCharacterLoaded && !State->bDead && PC->GetPawn() &&
-        PC->GetPawn()->GetActorLocation().X>=CelestDevMap::cityBoundaryX;
+        !CelestDevMap::IsInTown(PC->GetPawn());
 }
 bool ACelestDevMonster::RegisterCompanionHit(ACelestCompanionActor* Pet)
 {
@@ -88,7 +89,6 @@ void ACelestDevMonster::ReturnHome()
 float ACelestDevMonster::TakeDamage(float Damage,const FDamageEvent& Event,AController* Source,AActor* Causer)
 {
     if(Behavior==ECelestDevMonsterState::Returning)return 0;
-    if(const auto* PC=Cast<ACelestPlayerController>(Source))if(PC->GetPawn()&&PC->GetPawn()->GetActorLocation().X<CelestDevMap::cityBoundaryX)return 0;
     const float Applied=Super::TakeDamage(Damage,Event,Source,Causer);
     if(Applied>0&&!bDead&&Behavior==ECelestDevMonsterState::Idle)Engage(Cast<ACelestPlayerController>(Source));
     return Applied;
@@ -174,7 +174,7 @@ void ACelestDevMonster::StepAi()
         return;
     }
     auto* PC=Enemy.Get();auto* S=PC?PC->GetPlayerState<ACelestPlayerState>():nullptr;APawn* Pawn=PC?PC->GetPawn():nullptr;
-    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||Pawn->GetActorLocation().X<CelestDevMap::cityBoundaryX
+    if(!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsStealthed()||!Pawn||CelestDevMap::IsInTown(Pawn)
         ||FVector::Dist2D(Pawn->GetActorLocation(),EngagementOrigin)>CelestDevMap::leashRadiusCentimeters||FVector::Dist2D(GetActorLocation(),EngagementOrigin)>CelestDevMap::leashRadiusCentimeters)
     {ReturnHome();return;}
     FVector Surface;const double Distance=CelestCombatRange::FacingSurface(Pawn,GetActorLocation(),Surface)?FVector::Distance(GetActorLocation(),Surface):FVector::Distance(GetActorLocation(),Pawn->GetActorLocation());

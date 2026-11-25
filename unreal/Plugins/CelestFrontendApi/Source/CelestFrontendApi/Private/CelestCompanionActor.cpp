@@ -1,4 +1,5 @@
 #include "CelestCompanionActor.h"
+#include "CelestDevMap.h"
 #include "CelestCharacter.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
@@ -457,6 +458,8 @@ void ACelestCompanionActor::Step()
     const double Now=GetWorld()->GetTimeSeconds();
     // No following or attacking before the confirmed entry and landing reaction end.
     if(SummonProfile&&SummonStartedAt>=0&&Now<SummonStartedAt+SummonProfile->Duration)return;
+    const bool CombatAllowed = !CelestDevMap::IsInTown(Pawn) && !CelestDevMap::IsInTown(this);
+    if (!CombatAllowed && SlimeAttackStartedAt >= 0) CancelSlimeAttack();
     auto* ExpressionTarget=RecentAssistTarget();
     if(!ExpressionTarget)ExpressionTarget=Pawn->CompanionAttackTarget();
     const bool Combat=SlimeAttackStartedAt>=0&&Now<SlimeAttackStartedAt+SlimeAttackDuration;
@@ -480,7 +483,7 @@ void ACelestCompanionActor::Step()
         const double Age=Now-SlimeAttackStartedAt;
         auto* Victim=SlimeAttackTarget.Get();
         if(Age>=SlimeAttackDuration)CancelSlimeAttack();
-        else if(!bSlimeContactResolved&&(!IsValid(Victim)||!Victim->IsAlive()||
+        else if(!bSlimeContactResolved&&(CelestDevMap::IsInTown(Victim)||!IsValid(Victim)||!Victim->IsAlive()||
             !CelestCombatRange::VisibleWithin(this,Victim,CompanionAttackRange)||
             FVector::DistSquared(Victim->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.)))
             CancelSlimeAttack();
@@ -493,6 +496,7 @@ void ACelestCompanionActor::Step()
     }
     auto* Target=RecentAssistTarget();
     if (!Target) Target=Pawn->CompanionAttackTarget();
+    if (!CombatAllowed || CelestDevMap::IsInTown(Target)) Target=nullptr;
     if(Target)UpdateHungerHint(false);
     const FVector Follow=Pawn->GetActorLocation()-Pawn->GetActorForwardVector()*110.+Pawn->GetActorRightVector()*90.*Side;
     if (Target && FVector::DistSquared(Target->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.))

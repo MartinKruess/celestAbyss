@@ -1,4 +1,5 @@
 #include "CelestCreature.h"
+#include "CelestDevMap.h"
 #include "CelestCombatHit.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
@@ -8,6 +9,8 @@
 
 bool ACelestCreature::ApplyStatusHit(const FCelestDamageEvent& Event,AController* SourceController,AActor* Causer)
 {
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(SourceController ? SourceController->GetPawn() : nullptr))
+        return false;
     if(!HasAuthority()||bDead||bDamageImmune||!IsValid(Causer)||Causer->GetWorld()!=GetWorld()||!Event.HitEffects.IsValid())return false;
     auto* Source=SourceController?SourceController->GetPlayerState<ACelestPlayerState>():nullptr;
     if(!Source||!Source->bCharacterLoaded||Source->bDead||Source->Health.Current<=0)return false;

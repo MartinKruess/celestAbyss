@@ -25,15 +25,6 @@
 #include "Net/UnrealNetwork.h"
 namespace
 {
-bool CanCastAreaHere(const ACelestCharacter& Caster, int32 SkillNumber)
-{
-    if (SkillNumber != 40 || !CelestDevMap::IsTown(*Caster.GetWorld(), Caster.GetActorLocation()))
-        return true;
-    if (auto* PC = Cast<ACelestPlayerController>(Caster.GetController()))
-        PC->ClientInventoryNotice(TEXT("Erlösendes Feld ist in der Stadt nicht einsetzbar."));
-    return false;
-}
-
 double N(const TSharedPtr<FJsonObject> &P, const TCHAR *K, double Default = 0)
 {
     double V;
@@ -416,7 +407,7 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     auto Plan = Read(Rank.AreaExecutionJson);
     if (!State || !CelestBatchArea::Validate(Plan, Skill.Number))
         return;
-    if (!CanCastAreaHere(*this, Skill.Number))
+    if (CelestDevMap::IsInTown(this))
         return;
     if (B(Plan, TEXT("resourceGate")))
     {
@@ -470,11 +461,6 @@ void ACelestCharacter::CompleteBatchArea()
         CancelSkillCast();
         return;
     }
-    if (!CanCastAreaHere(*this, Num))
-    {
-        CancelSkillCast();
-        return;
-    }
     const double Sacrifice = State->Health.Maximum * N(P, TEXT("healthFraction"));
     if (!State->CanPayAttackSkill(Rank.Mana, Sacrifice))
     {
@@ -523,7 +509,7 @@ void ACelestBatchArea::Tick(float Delta)
         return;
     auto *C = Caster.Get();
     auto *State = C ? C->GetPlayerState<ACelestPlayerState>() : nullptr;
-    if (!State || !State->bCharacterLoaded || State->CombatLifeId != LifeId ||
+    if (!State || !State->bCharacterLoaded || CelestDevMap::IsInTown(C) || State->CombatLifeId != LifeId ||
         ((State->bDead || State->Health.Current <= 0) && !(Execution.bFollowCaster && PhaseIndex > 0)))
     {
         Destroy();
@@ -564,7 +550,7 @@ void ACelestBatchArea::Tick(float Delta)
         {
             const double Dist = FVector::Dist2D(Target->GetActorLocation(), GetActorLocation()),
                          Radius = Execution.PullRadius;
-            if (Dist <= Radius && Radius > 0)
+            if (!CelestDevMap::IsInTown(Target) && Dist <= Radius && Radius > 0)
             {
                 const double Fraction = Dist / Radius;
                 Target->ApplyPullStep(GetActorLocation(), 285 * Execution.PullSpeed(Fraction) * Delta);
@@ -675,7 +661,7 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
                 CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()))
                 Candidates.Add(Target);
     const auto Query = AreaVisibilityQuery(GetWorld(), this, C);
-    Candidates.RemoveAll([&](ACelestCreature *T) { return !VisibleFromArea(GetWorld(), AreaCenter(), T, Query); });
+    Candidates.RemoveAll([&](ACelestCreature *T) { return CelestDevMap::IsInTown(T) || !VisibleFromArea(GetWorld(), AreaCenter(), T, Query); });
     if (Execution.bRandom)
         Shuffle(Candidates);
     int32 Max = int32(Execution.MaxTargets);

@@ -10,6 +10,7 @@
 #include "Net/UnrealNetwork.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "CelestDevMap.h"
 #include "CelestDevMapConfig.inl"
 #include "CelestSlimeMotion.inl"
 #include "CelestCombatRange.h"
@@ -67,7 +68,7 @@ bool ACelestDevSlime::UpdatePendingAttack()
     if(!IsValid(Target)||!IsAlive()||IsStunned()||IsBeingKnockedBack()||Behavior!=ECelestDevMonsterState::Chasing||
         (Player&&(!Enemy.IsValid()||Enemy->GetPlayerState<ACelestPlayerState>()!=Player))||(Pet&&Enemy.IsValid())||
         GetAttackSpeedMultiplier()<=0||(Player&&(!Player->bCharacterLoaded||Player->Health.Current<=0||Player->IsStealthed()))||
-        (Pet&&!Pet->IsAlive())||Target->GetActorLocation().X<CelestDevMap::cityBoundaryX||
+        (Pet&&!Pet->IsAlive())||CelestDevMap::IsInTown(Target)||
         FVector::Dist2D(GetActorLocation(),Target->GetActorLocation())>250.||
         FVector::Dist2D(GetActorLocation(),EngagementOrigin)>CelestDevMap::leashRadiusCentimeters)
     {CancelAttack();return false;}

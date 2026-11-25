@@ -6,6 +6,7 @@
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
 #include "CelestDevMap.h"
+#include "Engine/DamageEvents.h"
 #include "CelestHealerIceVisual.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -21,8 +22,12 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
 {
  FString Path,Text;TArray<TSharedPtr<FJsonValue>> Cases;
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
+ TMap<int32, FCelestSkillSummary> PeacefulSkills;
  FCelestAdmission A;TMap<int32,FCelestSkillSummary> Skills;
- for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
+ for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(const auto& Skill : Candidate.Skills)
+     if (Skill.Number==14 || Skill.Number==41 || Skill.Number==75 || Skill.Number==136 ||
+         Skill.Number==137 || Skill.Number==150 || Skill.Number==250) PeacefulSkills.Add(Skill.Number,Skill);
+ for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
  TestEqual(TEXT("All twenty-two defined plans cross real admission protocol"),Skills.Num(),22);
  auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
  const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
@@ -48,6 +53,16 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  const double FieldManaBefore=State->Mana.Current;
  C->SetActorLocation({800,0,100});
  TestTrue(TEXT("The central area on the development map is town"),CelestDevMap::IsTown(*W,C->GetActorLocation()));
+ TestEqual(TEXT("Peaceful movement, healing, buffs and pet examples loaded"),PeacefulSkills.Num(),7);
+ for (const auto& Entry : PeacefulSkills)
+     TestTrue(FString::Printf(TEXT("Peaceful skill %d allowed in town"),Entry.Key), State->CanUseSkill(Entry.Value));
+ auto* AcrossGate=W->SpawnActor<ACelestCreature>(FVector(2000,0,100),FRotator::ZeroRotator);
+ AcrossGate->InitializeCreature(1,1000,0,0);
+ C->ServerToggleAutoAttack_Implementation(AcrossGate);
+ TestFalse(TEXT("Town cannot enable direct autoattack"),C->AutoAttack.bEnabled);
+ TestFalse(TEXT("Hostile area skill blocked regardless of skill number"),State->CanUseSkill(Skills[8]));
+ TestEqual(TEXT("A delayed player hit cannot originate inside town"),AcrossGate->TakeDamage(100,FDamageEvent(),PC,C),0.f);
+ AcrossGate->Destroy();
  for (int32 Attempt=0; Attempt<3; ++Attempt)
      C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
  TestEqual(TEXT("Spamming Redeeming Field in town cannot begin a cast"),C->CastingSkill,0);
@@ -69,9 +84,9 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  for(TActorIterator<ACelestBatchArea> Area(W);Area;++Area) Area->Destroy();
  State->ActiveBuffs.Reset();State->Mana.Current=FieldManaBefore;State->Character.ClassKey=TestClass;
  auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
- C->SetActorLocation({800,0,100});
- auto* SwordTarget=Spawn({1000,0,100});
- auto* SwordBystander=Spawn({1050,100,100});
+ C->SetActorLocation({800,3000,100});
+ auto* SwordTarget=Spawn({1000,3000,100});
+ auto* SwordBystander=Spawn({1050,3100,100});
  auto* Sword=W->SpawnActor<ACelestBatchArea>();
  const double IntelligenceBefore=State->CombatStat(TEXT("intelligence"));
  const auto SwordPlan=Parse(101);
@@ -86,10 +101,10 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  W->TimeSeconds+=.20;
  Sword->Tick(.02f);
  TestEqual(TEXT("Caster inside receives the rank ten field bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore+17.5);
- C->SetActorLocation({2000,0,100});
+ C->SetActorLocation({2000,3000,100});
  Sword->Tick(.02f);
  TestEqual(TEXT("Leaving the radius removes the bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore);
- C->SetActorLocation({800,0,100});
+ C->SetActorLocation({800,3000,100});
  Sword->Tick(.02f);
  TestEqual(TEXT("Re-entering reapplies the bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore+17.5);
  TestEqual(TEXT("The sword only deals one hit"),SwordTarget->Health,SwordHealth);

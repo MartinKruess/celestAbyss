@@ -1,13 +1,15 @@
 #include "CelestCreature.h"
+#include "CelestDevMap.h"
 #include "CelestDevMonster.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
-#include "CelestDevMapConfig.inl"
 #include "GameFramework/Pawn.h"
 #include "Engine/World.h"
 void ACelestCreature::ForgetThreat(AController* Source){if(HasAuthority())Threat.Remove(Source);}
 void ACelestCreature::AddThreat(AController* Source,double Amount,bool bFromDamage)
 {
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(Source ? Source->GetPawn() : nullptr))
+        return;
  if(!HasAuthority()||!IsAlive()||!IsValid(Source)||Source->GetWorld()!=GetWorld()||!FMath::IsFinite(Amount)||Amount<=0)return;
  auto* S=Source->GetPlayerState<ACelestPlayerState>();if(!S||!S->bCharacterLoaded||S->bDead||S->Health.Current<=0)return;
  HighestThreatTarget();if(Threat.Num()>=128&&!Threat.Contains(Source))return;
@@ -25,7 +27,7 @@ AController* ACelestCreature::HighestThreatTarget()
 }
 void ACelestDevMonster::AddThreat(AController* Source,double Amount,bool bFromDamage)
 {
- if(Behavior==ECelestDevMonsterState::Returning||!Source||!Source->GetPawn()||Source->GetPawn()->GetActorLocation().X<CelestDevMap::cityBoundaryX)return;
+ if(Behavior==ECelestDevMonsterState::Returning||!Source||!Source->GetPawn()||CelestDevMap::IsInTown(Source->GetPawn()))return;
  Super::AddThreat(Source,Amount,bFromDamage);
  if(auto* PC=Cast<ACelestPlayerController>(HighestThreatTarget()))if(PC!=Enemy.Get())Engage(PC);
 }

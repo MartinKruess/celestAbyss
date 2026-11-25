@@ -32,7 +32,8 @@ bool FCelestDevMapTest::RunTest(const FString&)
     One.Add(15.1,-1);TestEqual(TEXT("Invalid damage never replaces the result"),One.Total,40.);
     One.Add(17,60);TestEqual(TEXT("Hit within three seconds extends the current series"),One.Total,100.);
     One.Add(20,7);TestEqual(TEXT("Hit exactly at the three-second boundary starts a new series"),One.Total,7.);
-    auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
+    auto* MapPackage=CreatePackage(TEXT("/Temp/CelestDevMonsterTest/Lvl_ThirdPerson"));
+    auto* W=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,MapPackage);W->TimeSeconds=10;
     auto* Block=W->SpawnActor<ACelestTrainingTarget>(FVector(-1100,3700,100),FRotator::ZeroRotator);
     Block->SetTargetNumber(40);Block->ConfigureDpsTarget();
     TestTrue(TEXT("Damage block derives its two-metre size from the existing replicated fixture identity"),Block->GetActorScale3D().Equals(FVector(2)));
@@ -44,7 +45,7 @@ bool FCelestDevMapTest::RunTest(const FString&)
     auto* Neutral=W->SpawnActor<ACelestDevMonster>(FVector(3500,0,52),FRotator::ZeroRotator);Neutral->Configure(false,3);
     TestEqual(TEXT("Monster is level fifty"),Neutral->Level,50);TestEqual(TEXT("Wolf growth provides 2778 HP"),Neutral->Health,2778.);
     Neutral->StepAi();TestEqual(TEXT("Neutral monster ignores a nearby player"),Neutral->Behavior,ECelestDevMonsterState::Idle);
-    FDamageEvent Hit;C->SetActorLocation({2000,200,96});
+    FDamageEvent Hit;C->SetActorLocation({1800,200,96});
     TestEqual(TEXT("Safe town cannot be used to shoot monsters without retaliation"),Neutral->TakeDamage(100,Hit,PC,C),0.f);TestEqual(TEXT("Town attacks leave health unchanged"),Neutral->Health,2778.);
     C->SetActorLocation({3500,200,96});Neutral->TakeDamage(100,Hit,PC,C);
     TestEqual(TEXT("Damaging a neutral monster starts combat"),Neutral->Behavior,ECelestDevMonsterState::Chasing);
@@ -52,7 +53,7 @@ bool FCelestDevMapTest::RunTest(const FString&)
     C->SetActorLocation({3500,500,96});const FVector Before=Neutral->GetActorLocation();Neutral->StepAi();
     TestTrue(TEXT("Chasing moves toward the player on the floor"),Neutral->GetActorLocation().Y>Before.Y);
     for(int32 I=0;I<8;++I){W->TimeSeconds+=.1;Neutral->StepAi();}
-    C->SetActorLocation({2000,500,96});Neutral->StepAi();
+    C->SetActorLocation({1800,500,96});Neutral->StepAi();
     TestEqual(TEXT("Entering town ends combat even inside thirty metres"),Neutral->Behavior,ECelestDevMonsterState::Returning);
     const double ReturningHealth=Neutral->Health;TestEqual(TEXT("Returning monster ignores further hits"),Neutral->TakeDamage(100,Hit,PC,C),0.f);
     Neutral->StepAi();TestTrue(TEXT("Returning heals quickly"),Neutral->Health>=ReturningHealth);

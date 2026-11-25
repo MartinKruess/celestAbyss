@@ -1,4 +1,5 @@
 #include "CelestPlayerController.h"
+#include "CelestDevMap.h"
 #include "CelestButcherAutoAttackContact.h"
 #include "CelestResourceNode.h"
 #include "CelestInteraction.h"
@@ -157,6 +158,8 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
         && Skill->MovementBuffRanks[RankIndex].bToggle && State->IsToggleActive(Skill->Number);
     if(State->SkillCooldownRemaining(Skill->Number,Now)>0 && !bDeactivatingToggle)return;
     if(CharacterPawn->IsCastingSkill() && (!CharacterPawn->IsCastingLifeTransfer() || Skill->DashRanks.IsEmpty()))return;
+    if(CelestDevMap::IsHostileSkill(*Skill) && CelestDevMap::IsInTown(CharacterPawn))
+    {ClientInventoryNotice(TEXT("Angriffe sind in der Stadt gesperrt."));return;}
     if(!State->CanUseSkill(*Skill)){ClientInventoryNotice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
     if(Skill->Number==250)
     {

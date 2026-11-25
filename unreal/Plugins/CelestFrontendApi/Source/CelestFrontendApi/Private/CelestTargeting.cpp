@@ -1,4 +1,5 @@
 #include "CelestTargeting.h"
+#include "CelestDevMap.h"
 #include "CelestPlayerController.h"
 #include "CelestCombatRange.h"
 #include "CelestCharacter.h"
@@ -58,6 +59,12 @@ void ACelestPlayerController::CancelAttackApproach()
 }
 void ACelestPlayerController::QueueAttackApproach(ACelestCreature* Target,double Range,int32 Bar,int32 Index,int32 Number,bool bAuto)
 {
+    if (CelestDevMap::IsInTown(GetPawn()) || CelestDevMap::IsInTown(Target))
+    {
+        CancelAttackApproach();
+        ClientInventoryNotice(TEXT("Angriffe sind in der Stadt gesperrt."));
+        return;
+    }
     if(!IsValid(Target)||Target->bDead||!FMath::IsFinite(Range)||Range<=0||HasManualMovementInput()
         ||!CelestCombatRange::VisibleWithin(GetPawn(),Target,CelestTargeting::ReleaseRange))
     {CancelAttackApproach();ClientInventoryNotice(TEXT("Angriff: bitte anhalten; Ziel muss sichtbar und innerhalb von 20 Metern sein."));return;}
@@ -73,7 +80,7 @@ void ACelestPlayerController::TickAttackApproach()
     auto* C=Cast<ACelestCharacter>(GetPawn());auto* Target=ApproachTarget.Get();const auto* S=GetPlayerState<ACelestPlayerState>();
     const double Now=GetWorld()->GetTimeSeconds();
     if(!C||!S||!S->bCharacterLoaded||S->Health.Current<=0||S->IsRooted()||!IsTrainingInputAllowed()||HasManualMovementInput()
-        ||!IsValid(Target)||Target->bDead||Target!=TrainingTarget.Get()||Now-ApproachStarted>CelestTargeting::MaximumApproachSeconds
+        ||!IsValid(Target)||Target->bDead||CelestDevMap::IsInTown(C)||CelestDevMap::IsInTown(Target)||Target!=TrainingTarget.Get()||Now-ApproachStarted>CelestTargeting::MaximumApproachSeconds
         ||!CelestCombatRange::VisibleWithin(C,Target,CelestTargeting::ReleaseRange)||C->GetCharacterMovement()->IsFalling())
     {CancelAttackApproach();return;}
     if (bApproachAuto && C->IsWaitingForAdventurerWeaponDraw())

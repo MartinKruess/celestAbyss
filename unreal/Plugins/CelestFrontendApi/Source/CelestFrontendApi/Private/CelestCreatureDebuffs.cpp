@@ -1,4 +1,5 @@
 #include "CelestBoundTether.h"
+#include "CelestDevMap.h"
 #include "CelestCreature.h"
 #include "CelestPlayerState.h"
 #include "CelestCombatHit.h"
@@ -43,6 +44,8 @@ bool ACelestCreature::ApplyDebuff(int32 Number, AController *Source, double Seco
 bool ACelestCreature::ApplyDebuffEffect(int32 Number, AActor *Source, AController *SourceController,
                                         const FCelestDebuffSpec &Spec)
 {
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(SourceController ? SourceController->GetPawn() : nullptr))
+        return false;
     if (bBoss && (Spec.Kind == TEXT("freeze") || Spec.Kind == TEXT("stun") || Spec.Kind == TEXT("dazed") ||
                   Spec.Kind == TEXT("paralysis")))
         return false;

@@ -307,7 +307,7 @@ void ACelestCharacter::MulticastPreviewWindGesture_Implementation()
 }
 bool ACelestCharacter::ValidateMagicTarget(ACelestCreature *Target) const
 {
-    return IsValid(Target) && !Target->bDead &&
+    return IsValid(Target) && !Target->bDead && !CelestDevMap::IsInTown(this) && !CelestDevMap::IsInTown(Target) &&
            CelestCombatRange::VisibleWithin(const_cast<ACelestCharacter *>(this), Target, CelestCombatRange::Magic);
 }
 void ACelestCharacter::ServerCastUnarmedMagic_Implementation(ACelestCreature *Target)
@@ -325,6 +325,12 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature *Ta
     if (!State || !State->bCharacterLoaded || State->Health.Current <= 0 || !IsValid(Target) || Target->bDead ||
         Target->GetWorld() != GetWorld())
         return;
+    if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(Target))
+    {
+        if (auto* PC = Cast<ACelestPlayerController>(GetController()))
+            PC->ClientInventoryNotice(TEXT("Angriffe sind in der Stadt gesperrt."));
+        return;
+    }
     if (!CelestMagic::IsMagicAutoAttackClass(State->Character.ClassKey) &&
         !CelestArrow::IsAutoAttackClass(State->Character.ClassKey) &&
         !CelestMeleeAuto::IsClass(State->Character.ClassKey))
@@ -763,7 +769,7 @@ void ACelestCharacter::Tick(float Seconds)
                 TickShieldCharge();
             if (AutoAttack.bEnabled)
             {
-                if (!AutoAttackTarget.IsValid() || AutoAttackTarget->bDead)
+                if (!AutoAttackTarget.IsValid() || AutoAttackTarget->bDead || CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(AutoAttackTarget.Get()))
                     StopAutoAttack();
                 else
                     TryUnarmedMagic(AutoAttackTarget.Get(), true);
