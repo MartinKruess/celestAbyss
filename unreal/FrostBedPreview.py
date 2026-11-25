@@ -3,7 +3,9 @@ import math
 import random
 import unreal as u
 
-from HealerIceReviewMaterials import EDIT, REVIEW, connect, expression, material, output
+from FrostSurfaceGrowth import freeze_surface
+
+from HealerIceReviewMaterials import EDIT, REVIEW, connect, expression, material, output, ice
 
 
 def fern_material():
@@ -37,6 +39,7 @@ def fern_material():
 class FrostBed:
     def __init__(self, spawn, rime):
         rng = random.Random(2917)
+        seeds = []
         needles = []
         needle_rng = random.Random(2931)
         self.veins = spawn("Eisblumen – verzweigter Bodenreif", u.Vector(0, 0, .42), fern_material())
@@ -50,6 +53,8 @@ class FrostBed:
             forks = []
             for j in range(steps + 1):
                 t = j / steps
+                if depth >= 1 or j == steps:
+                    seeds.append((x, y, age))
                 half = width * (1. - .96*t) * rng.uniform(.87, 1.12)
                 nx, ny = -math.sin(heading)*half, math.cos(heading)*half
                 for sign in (-1, 1):
@@ -103,36 +108,46 @@ class FrostBed:
         u.GeometryScript_Normals.set_per_face_normals(mesh)
         self.clock = component.create_dynamic_material_instance(0)
 
-        self.base = spawn("Eislanze – gewachsene Frostbasis", u.Vector(0, 0, .46), rime)
+        coating = ice("M_LanceCoalescingIce", 9, 3, .38, .28) or rime
+        if coating == rime:
+            # A dedicated mask is also needed on review hosts without the optional textures.
+            coating = fern_material()
+        else:
+            coating.set_editor_property("blend_mode", u.BlendMode.BLEND_MASKED)
+            if not EDIT.get_material_property_input_node(coating, u.MaterialProperty.MP_OPACITY_MASK):
+                clock = expression(coating, u.MaterialExpressionScalarParameter, -430, 850,
+                                   parameter_name="GrowthAge", default_value=0.)
+                layers = expression(coating, u.MaterialExpressionVertexColor, -430, 1020)
+                reveal = expression(coating, u.MaterialExpressionSubtract, -150, 890)
+                connect(clock, reveal, "A")
+                connect(layers, reveal, "B", "R")
+                coating.set_editor_property("opacity_mask_clip_value", .001)
+                output(reveal, u.MaterialProperty.MP_OPACITY_MASK)
+                EDIT.recompile_material(coating)
+        self.base = spawn("Eislanze - zusammenwachsender Bodenfrost", u.Vector(0, 0, .18), coating)
         component = self.base.get_dynamic_mesh_component()
         mesh = component.get_dynamic_mesh()
-        vertices = [u.Vector(0, 0, 11)]
+        columns, rows, surface = freeze_surface(seeds)
+        vertices = [u.Vector(x,y,height) for x,y,height,_,_ in surface]
+        colors = [u.LinearColor(min(1., time/3.), .2+.75*ridge, 0., 1.)
+                  for _,_,_,time,ridge in surface]
         triangles = []
-        count = 76
-        for row in range(1, 8):
-            t = row / 7
-            for j in range(count):
-                a = math.tau*j/count
-                contour = 1 + .12*math.sin(3*a+.7) + .08*math.cos(7*a) + .04*math.sin(13*a+.6)
-                x, y = 78*t*contour*math.cos(a), 49*t*contour*math.sin(a)
-                relief = math.sin(.15*x+.07*y) + .68*math.cos(.16*y-.04*x)
-                vertices.append(u.Vector(x, y, .12 + (1-t**2)*(10 + 2*relief)))
-                lo = 1 + (row-1)*count
-                b, c = lo+j, lo+(j+1)%count
-                if row == 1:
-                    triangles.append(u.IntVector(0,c,b))
-                else:
-                    triangles.extend((u.IntVector(b-count,c,b), u.IntVector(b-count,c-count,c)))
+        for row in range(rows-1):
+            for col in range(columns-1):
+                a = row*columns+col
+                triangles.extend((u.IntVector(a,a+columns,a+1),
+                                  u.IntVector(a+1,a+columns,a+columns+1)))
         buffers = u.GeometryScriptSimpleMeshBuffers()
-        buffers.vertices, buffers.triangles = vertices, triangles
+        buffers.vertices, buffers.triangles, buffers.vertex_colors = vertices, triangles, colors
         buffers.uv0 = [u.Vector2D(v.x/69, v.y/69) for v in vertices]
         u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
         u.GeometryScript_Normals.set_per_vertex_normals(mesh)
+        self.coating_clock = component.create_dynamic_material_instance(0)
 
     def update(self, age, visible):
         self.veins.set_is_temporarily_hidden_in_editor(not visible)
         self.clock.set_scalar_parameter_value("GrowthAge", age)
-        t = min(1., max(0., (age-.52)/1.30))
-        self.base.set_is_temporarily_hidden_in_editor(not visible or t <= 0)
-        width = max(.001, t*(2-t))
-        self.base.set_actor_scale3d(u.Vector(width, width, max(.001,t*t)))
+        self.coating_clock.set_scalar_parameter_value("GrowthAge", min(age, 2.5)/3.)
+        t = min(1., max(0., (age-.70)/1.1))
+        self.base.set_is_temporarily_hidden_in_editor(not visible or age < .62)
+        self.base.set_actor_scale3d(u.Vector(1., 1., .015 + .985*t*t*(3.-2.*t)))
