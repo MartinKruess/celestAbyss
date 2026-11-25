@@ -1,4 +1,5 @@
 #include "CelestBuffStrip.h"
+#include "CelestBuffTooltip.h"
 #include "CelestPlayerState.h"
 #include "CelestSkillIcons.h"
 #include "CelestUiStyle.h"
@@ -7,15 +8,15 @@
 #include "Components/SizeBox.h"
 #include "Components/Border.h"
 #include "Components/Image.h"
-#include "Components/TextBlock.h"
 #include "GameFramework/GameStateBase.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 
 namespace
 {
-void AppendBuffValues(FString& Text, const FCelestSkillSummary& Skill, const FCelestActiveBuff& Buff)
+TArray<TPair<FString,FString>> BuffValues(const FCelestSkillSummary& Skill, const FCelestActiveBuff& Buff)
 {
+    TArray<TPair<FString,FString>> Values;
     const int32 RankIndex = Buff.Level - 1;
     for (const auto& Column : Skill.TooltipRows)
     {
@@ -34,27 +35,10 @@ void AppendBuffValues(FString& Text, const FCelestSkillSummary& Skill, const FCe
         }
         if (Column.Key.EndsWith(TEXT(".range")) && Buff.RolledDamage > 0)
             Value = TEXT("+") + FText::AsNumber(Buff.RolledDamage).ToString();
-        Text += TEXT("\n") + Label + TEXT(" ") + Value;
+        Values.Emplace(MoveTemp(Label), MoveTemp(Value));
     }
+    return Values;
 }
-}
-
-FString UCelestBuffStrip::FormatRemaining(double Seconds)
-{
-    const int32 Total=FMath::CeilToInt(FMath::Clamp(Seconds,0.,double(MAX_int32-1)));
-    return FString::Printf(TEXT("%d:%02d"),Total/60,Total%60);
-}
-UTextBlock* UCelestBuffStrip::AttachTooltip(UWidgetTree& Tree, UWidget& Icon)
-{
-    auto* Tip = Tree.ConstructWidget<UBorder>();
-    Tip->SetPadding(FMargin(12,8));
-    Tip->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),4,CelestUi::Color(TEXT("344D60"))));
-    auto* Text = Tree.ConstructWidget<UTextBlock>();
-    Text->SetFont(CelestUi::CompactFont(13));
-    Text->SetColorAndOpacity(CelestUi::Ink());
-    Tip->AddChild(Text);
-    Icon.SetToolTip(Tip);
-    return Text;
 }
 
 void UCelestBuffStrip::NativeOnInitialized()
@@ -109,17 +93,16 @@ void UCelestBuffStrip::Refresh()
                 Frame->SetVisibility(ESlateVisibility::Visible);
                 auto* Icon=WidgetTree->ConstructWidget<UImage>();Icon->SetBrushFromTexture(CelestSkillIcon(FMath::Abs(B.Number)));
                 Icon->SetVisibility(ESlateVisibility::HitTestInvisible);Frame->AddChild(Icon);
-                Icons.Add(B.Number,Size);Tooltips.Add(B.Number,AttachTooltip(*WidgetTree,*Frame));
+                Icons.Add(B.Number,Size);Tooltips.Add(B.Number,UCelestBuffTooltip::Attach(*WidgetTree,*Frame,B.Number));
             }
             const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==FMath::Abs(B.Number);});
             const FString Name=S&&!S->Name.IsEmpty()?S->Name:(FString(B.Number<0?TEXT("Debuff "):TEXT("Buff "))+FString::FromInt(FMath::Abs(B.Number)));
-            FString Content = Name;
-            if (B.Until != MAX_dbl)
-                Content += TEXT(" · ") + FormatRemaining(B.Until - Now);
-            if (S && B.Number > 0)
-                AppendBuffValues(Content, *S, B);
-            const FText Text=FText::FromString(Content);
-            if(!Tooltips[B.Number]->GetText().EqualTo(Text))Tooltips[B.Number]->SetText(Text);
+            const bool bDebuff=B.Number<0;
+            const TCHAR* Category=bDebuff ? TEXT("Debuff") :
+                S && S->TooltipCategory.StartsWith(TEXT("Gruppenbuff")) ? TEXT("Gruppenbuff") : TEXT("Selbstbuff");
+            Tooltips[B.Number]->Update(Name, Category, S && !bDebuff ? S->Description : FString(),
+                B.Until == MAX_dbl ? MAX_dbl : B.Until - Now,
+                S && !bDebuff ? BuffValues(*S, B) : TArray<TPair<FString,FString>>());
         }
     }
     TArray<int32> Removed;

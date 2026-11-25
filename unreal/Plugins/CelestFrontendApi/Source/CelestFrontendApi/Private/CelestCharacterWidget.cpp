@@ -8,6 +8,7 @@
 #include "CelestCharacterHudLayout.h"
 #include "CelestClassEmblems.h"
 #include "CelestBuffStrip.h"
+#include "CelestBuffTooltip.h"
 #include "CelestCompanionActor.h"
 #include "CelestCompanionState.h"
 #include "CelestSkillIcons.h"
@@ -260,7 +261,7 @@ void UCelestCharacterWidget::BuildCompanionCards()
             Icon->SetBrushFromTexture(CelestSkillIcon(Number));
             Icon->SetVisibility(ESlateVisibility::HitTestInvisible);
             IconBox->AddChild(Icon);
-            CompanionBuffTooltips.Add(UCelestBuffStrip::AttachTooltip(*WidgetTree,*IconBox));
+            CompanionBuffTooltips.Add(UCelestBuffTooltip::Attach(*WidgetTree,*IconBox,Number));
         }
     }
     auto* EmptySide=WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(),TEXT("HudCompanionEmptySide"));
@@ -338,19 +339,18 @@ void UCelestCharacterWidget::RefreshCompanionCards()
 
             bHasBuff=true;
             const auto* Skill=State->Skills.FindByPredicate([Number](const auto& Entry){return Entry.Number==Number;});
-            FString Content=Skill && !Skill->Name.IsEmpty() ? Skill->Name :
+            const FString BuffName=Skill && !Skill->Name.IsEmpty() ? Skill->Name :
                 FString(Number==75 ? TEXT("Verstärkung des Körpers") : TEXT("Macht des Begleiters"));
-            Content+=TEXT(" · ")+UCelestBuffStrip::FormatRemaining(EndsAt-Now);
-            const auto Append=[&Content](const TCHAR* Label,double Value) {
-                if (Value>0.) Content+=FString::Printf(TEXT("\n%s +%s"),Label,*N(Value));
+            TArray<TPair<FString,FString>> BuffValues;
+            const auto Append=[&BuffValues](const TCHAR* Label,double Value) {
+                if (Value>0.) BuffValues.Emplace(Label,TEXT("+")+N(Value));
             };
             Append(TEXT("Stärke"),Bonus.Strength);
             Append(TEXT("Vitalität"),Bonus.Vitality);
             Append(TEXT("Geschick"),Bonus.Dexterity);
             Append(TEXT("Willenskraft"),Bonus.Wisdom);
             auto* Tooltip=CompanionBuffTooltips[SlotIndex*UE_ARRAY_COUNT(CompanionBuffNumbers)+Index].Get();
-            const FText Text=FText::FromString(Content);
-            if (!Tooltip->GetText().EqualTo(Text)) Tooltip->SetText(Text);
+            Tooltip->Update(BuffName, TEXT("Begleiterbuff"), Skill ? Skill->Description : FString(), EndsAt-Now, BuffValues);
         }
         Buffs->SetVisibility(bHasBuff ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
         bHasBuffCountdown|=bHasBuff;

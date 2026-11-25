@@ -9,8 +9,6 @@ class CELESTFRONTENDAPI_API UCelestBuffStrip : public UUserWidget
     GENERATED_BODY()
 public:
     void BindState(class ACelestPlayerState* NewState);
-    static FString FormatRemaining(double Seconds);
-    static class UTextBlock* AttachTooltip(class UWidgetTree& Tree, UWidget& Icon);
     static constexpr float IconSize=32;
     static constexpr float IconGap=6;
     static constexpr int32 Columns=8;
@@ -30,6 +28,6 @@ private:
     TArray<int32> DisplayedOrder;
     UPROPERTY() TObjectPtr<class UWrapBox> Row;
     UPROPERTY() TMap<int32,TObjectPtr<class USizeBox>> Icons;
-    UPROPERTY() TMap<int32,TObjectPtr<class UTextBlock>> Tooltips;
+    UPROPERTY() TMap<int32,TObjectPtr<class UCelestBuffTooltip>> Tooltips;
     void Refresh();
 };
