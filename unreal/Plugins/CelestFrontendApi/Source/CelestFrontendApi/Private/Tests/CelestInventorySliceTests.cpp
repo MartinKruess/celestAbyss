@@ -501,9 +501,14 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     const FString BeforePetKills=FCommandLine::Get();
     FCommandLine::Append(TEXT(" -CelestInventoryTestPickups"));
     ACelestCompanionActor* ContributingPet=nullptr;
+    ACelestCompanionActor* SecondPet=nullptr;
     for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
+    {
         if (PetActor->PetId==First) ContributingPet=*PetActor;
+        if (PetActor->PetId==Second) SecondPet=*PetActor;
+    }
     TestNotNull(TEXT("First summoned pet can contribute to a kill"),ContributingPet);
+    TestNotNull(TEXT("Second summoned pet is present for assist"),SecondPet);
     const auto RewardKill=[&](bool bContributes=false)
     {
         auto* Enemy=World->SpawnActor<ACelestCreature>(FVector(3800,900,300),FRotator::ZeroRotator);
@@ -512,9 +517,17 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
         {
             auto Hit=CelestCombat::HitEvent({1.,0.},1);
             Hit.HitEffects.bGuaranteedHit=true;
+            auto* OtherPlayer=World->SpawnActor<ACelestPlayerController>();
+            TestTrue(TEXT("Another player lands a direct hit"),Enemy->TakeDamage(1.f,Hit,OtherPlayer,OtherPlayer)>0.f);
+            if (ContributingPet && SecondPet)
+                TestTrue(TEXT("Another player's hit signals neither pet"),
+                    ContributingPet->RecentAssistTarget()!=Enemy && SecondPet->RecentAssistTarget()!=Enemy);
+            OtherPlayer->Destroy();
             Enemy->TakeDamage(1.f,Hit,PC,PC->GetPawn());
             if (ContributingPet)
                 TestTrue(TEXT("A player hit signals the active pet without player auto-attacks"),ContributingPet->RecentAssistTarget()==Enemy);
+            if (SecondPet)
+                TestTrue(TEXT("The same hit signals the owner's second pet"),SecondPet->RecentAssistTarget()==Enemy);
             Enemy->bUseMonsterArmor=true;
             Enemy->PhysicalDefense=60.;
             Hit.bHasAttackerRatings=true;
@@ -557,9 +570,6 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Trust increases health, mana and accuracy using the attribute conversions"),
         FMath::IsNearlyEqual(Trusted.Health-Grown.Health,30.) && FMath::IsNearlyEqual(Trusted.Mana-Grown.Mana,30.) &&
         FMath::IsNearlyEqual(Trusted.Accuracy-Grown.Accuracy,1.6));
-    ACelestCompanionActor* SecondPet=nullptr;
-    for (TActorIterator<ACelestCompanionActor> PetActor(World); PetActor; ++PetActor)
-        if (PetActor->PetId==Second) SecondPet=*PetActor;
     if (!TestNotNull(TEXT("First active companion"),ContributingPet) ||
         !TestNotNull(TEXT("Second active companion"),SecondPet)) return false;
     const double BeforeBuffHealth=SecondPet->MaxHealth;

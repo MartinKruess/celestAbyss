@@ -2,7 +2,6 @@
 #include "CelestDevMap.h"
 #include "CelestCompanionActor.h"
 #include "CelestDevMonster.h"
-#include "EngineUtils.h"
 #include "CelestCombatHit.h"
 #include "CelestArrowProjectile.h"
 #include "Net/UnrealNetwork.h"
@@ -73,9 +72,13 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     }
     const double Applied = FMath::Min(Health,Resolved);
     Health -= Applied;
-    if (!bCompanionAttack && Health>0 && !Prepared.bPeriodic && !Prepared.bReplay && IsValid(Cast<ACelestPlayerController>(EventInstigator)))
-        for (TActorIterator<ACelestCompanionActor> Pet(GetWorld()); Pet; ++Pet)
-            if (Pet->GetOwner()==EventInstigator && !Pet->IsActorBeingDestroyed()) Pet->AssistAgainst(this);
+    if (!bCompanionAttack && Health>0 && !Prepared.bPeriodic && !Prepared.bReplay)
+    {
+        if (auto* Player=Cast<ACelestPlayerController>(EventInstigator); IsValid(Player))
+            for (AActor* OwnedActor : Player->Children)
+                if (auto* Pet=Cast<ACelestCompanionActor>(OwnedActor); IsValid(Pet) && Pet->IsAlive())
+                    Pet->AssistAgainst(this);
+    }
     auto* Monster=Cast<ACelestDevMonster>(this);
     if(Health>0 && (!bCompanionAttack || !Monster || !Monster->RegisterCompanionHit(Cast<ACelestCompanionActor>(Causer))))
         AddThreat(EventInstigator,Applied);
