@@ -21,6 +21,7 @@ struct FCelestCastContext
     TWeakObjectPtr<class ACelestCompanionActor> SupportTarget;
     int32 SupportPulses=0;
     TWeakObjectPtr<class ACelestCreature> Target;
+    TWeakObjectPtr<class ACelestCreature> FollowUpTarget;
     FCelestTimedStrikeState TimedStrike;
     FTimerHandle Timer;
 };
@@ -255,7 +256,7 @@ private:
     UPROPERTY(Replicated) int32 CastingSkill=0;
     // The replicated skill number is presentation; this context is Dedicated-only.
     FCelestCastContext CastAction;
-    void FinishSkillAction();
+    void FinishSkillAction(bool bCompleted=true);
     void StartRogueTimedStrike(const FCelestSkillSummary& Skill, const FCelestProjectileRank& Rank, class ACelestCreature* Target);
     void ReleaseRogueTimedStrike();
     void StartCompanionBuff(const FCelestSkillSummary& Skill);
@@ -315,6 +316,7 @@ private:
     bool TryMeleeAutoAttack(class ACelestCreature* Target,bool bSilent);
     void ReleaseMeleeAutoAttack();
     void CancelMeleeAutoAttack();
+    TWeakObjectPtr<class ACelestCreature> SelectedCombatTarget;
     CelestMagic::FAutoAttackTiming AutoAttack;
     TWeakObjectPtr<class ACelestCreature> AutoAttackTarget;
     bool IsSkillMontagePlaying() const;

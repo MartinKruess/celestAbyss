@@ -343,10 +343,11 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature *Ta
     AutoAttack.bEnabled = true;
     AutoAttackTarget = Target;
     if (auto *PC = Cast<ACelestPlayerController>(GetController()))
-        PC->ClientInventoryNotice(TEXT("Auto-Attack an (Rechtsklick: aus)."));
+        PC->ClientInventoryNotice(TEXT("Auto-Attack an."));
 }
 void ACelestCharacter::ServerUpdateAutoAttackTarget_Implementation(ACelestCreature *Target)
 {
+    SelectedCombatTarget=Target;
     if (!Target) ServerOrderCompanionAttack_Implementation(nullptr);
     StopAutoAttack();
 }
@@ -354,6 +355,7 @@ void ACelestCharacter::StopAutoAttack()
 {
     if (!HasAuthority())
         return;
+    CastAction.FollowUpTarget.Reset();
     AutoAttack.bEnabled = false;
     AutoAttackTarget.Reset();
     CancelMagicWindup();
@@ -447,6 +449,13 @@ void ACelestCharacter::BeginSkillAction(double Duration)
         return;
     if (CastingSkill)
     {
+        // A new action owns the next swing. Only a committed attack skill can arm it again.
+        AutoAttack.bEnabled=false;
+        AutoAttackTarget.Reset();
+        const auto* State=GetPlayerState<ACelestPlayerState>();
+        const auto* Skill=State ? State->Skills.FindByPredicate([this](const auto& Entry){return Entry.Number==CastingSkill;}) : nullptr;
+        CastAction.FollowUpTarget=Skill && !Skill->ProjectileRanks.IsEmpty()
+            ? (CastAction.Target.IsValid() ? CastAction.Target : SelectedCombatTarget) : nullptr;
         CastAction.Kind = CastAction.HealingLevel > 0 ? ECelestCastKind::Healing
                           : CastAction.BuffLevel > 0  ? ECelestCastKind::Buff
                                                       : ECelestCastKind::Attack;
@@ -754,6 +763,9 @@ void ACelestCharacter::Tick(float Seconds)
             if (GetCharacterMovement()->IsFalling() ||
                 (!Shield.bActive && !bDashActive && GetVelocity().SizeSquared2D() > 25))
             {
+                AutoAttack.bEnabled=false;
+                AutoAttackTarget.Reset();
+                CastAction.FollowUpTarget.Reset();
                 CancelMagicWindup();
                 CancelSkillCast();
             }

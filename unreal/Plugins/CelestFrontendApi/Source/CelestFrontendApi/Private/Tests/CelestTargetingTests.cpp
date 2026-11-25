@@ -74,6 +74,15 @@ bool FCelestTargetingTest::RunTest(const FString&)
     C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
     C->CompleteSkillCast();TestEqual(TEXT("Release spends mana exactly once"),S->Mana.Current,95.);
     TestEqual(TEXT("Release starts one cooldown"),S->SkillCooldowns.Num(),1);
+    TestTrue(TEXT("Successful toolbar release arms follow-up against the skill target"),
+        C->AutoAttack.bEnabled && C->AutoAttackTarget.Get()==T);
+    TestTrue(TEXT("A follow-up respects the half-second recovery"),C->AutoAttack.SkillUntil>=W->GetTimeSeconds()+.5);
+    C->GetCharacterMovement()->Velocity=FVector(100,0,0);
+    C->Tick(.01f);
+    C->GetCharacterMovement()->Velocity=FVector::ZeroVector;
+    C->Tick(.01f);
+    TestFalse(TEXT("Stepping away then stopping cannot resume autoattack"),C->AutoAttack.bEnabled);
+
     T->SetActorLocation({2350,0,100});C->SetActorLocation({800,0,100});
     TestTrue(TEXT("Target surface is selectable at exactly fifteen metres"),CelestCombatRange::VisibleWithin(C,T,AcquireRange));
     T->SetActorLocation({2351,0,100});TestFalse(TEXT("Beyond fifteen metres cannot be newly selected"),CelestCombatRange::VisibleWithin(C,T,AcquireRange));
@@ -108,7 +117,9 @@ bool FCelestTargetingTest::RunTest(const FString&)
     C->BowPresentation = 0;
     C->PreviousDrawPresentation = 0;
     C->ConsumeMovementInputVector();
-    PC->ToggleAutoAttack();
+    PC->StopPlayerAttack();
+    TestFalse(TEXT("Right click while idle never initiates combat"),C->AutoAttack.bEnabled || PC->ApproachRange>0);
+    PC->QueueAttackApproach(T,200,-1,-1,0,true);
     PC->TickAttackApproach();
     TestTrue(TEXT("Autoattack waits in place while the Abenteurer is stowed"),
         PC->bApproachAuto && C->GetPendingMovementInputVector().IsNearlyZero());

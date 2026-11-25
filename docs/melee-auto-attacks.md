@@ -1,5 +1,13 @@
 # Nahkampf Autoattacks
 
+## Kampfeinstieg über die Skillleiste – 25. November 2026
+
+Tab erfasst sichtbare Gegner bis 15 Meter. Ein gezielter Angriffsskill lässt die Figur bei Bedarf
+in Reichweite laufen. Nach erfolgreicher Ausführung folgen am selben lebenden Gegner reguläre
+Autoangriffe im Waffentempo. Die Erholung beträgt mindestens 0,5 Sekunden. Beim Kunai-Todesstoß
+bleibt zusätzlich das Eingabefenster für weitere erlaubte Stöße frei. Eigene Bewegung, Abwahl
+oder Rechtsklick beenden die Folgeangriffe. Der manuelle Einzelschlag liegt auf T.
+
 ## Räumliche Trefferprüfung – 22. November 2026
 
 Der Dedicated prüft Autoattacks mit Kristallaxt, Abenteurer-Zweihandschwert

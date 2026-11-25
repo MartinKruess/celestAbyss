@@ -79,7 +79,7 @@ void ACelestPlayerController::SetupInputComponent()
     InputComponent->BindKey(EKeys::Tab,IE_Pressed,this,&ACelestPlayerController::CycleTrainingTarget);
     InputComponent->BindKey(EKeys::B,IE_Pressed,this,&ACelestPlayerController::CycleCompanionSelection);
     InputComponent->BindKey(EKeys::Escape,IE_Pressed,this,&ACelestPlayerController::EscapeCombat);
-    InputComponent->BindKey(EKeys::RightMouseButton,IE_Pressed,this,&ACelestPlayerController::ToggleAutoAttack);
+    InputComponent->BindKey(EKeys::RightMouseButton,IE_Pressed,this,&ACelestPlayerController::StopPlayerAttack);
     InputComponent->BindKey(EKeys::T,IE_Pressed,this,&ACelestPlayerController::TrainingSingleAttack);
     InputComponent->BindKey(EKeys::G,IE_Pressed,this,&ACelestPlayerController::TrainingAreaAttack);
     const FKey SkillKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine,EKeys::Zero};
@@ -193,7 +193,13 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
     if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
-    const double Range=CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)?CelestCombatRange::ForClass(State->Character.ClassKey):Rank.RangeCentimeters;
+    double Range=CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)?CelestCombatRange::ForClass(State->Character.ClassKey):Rank.RangeCentimeters;
+    if (Rank.bPhysicalDirect && Range<=CelestMeleeAuto::Range && CharacterPawn->GetMesh()->GetSkeletalMeshAsset())
+    {
+        const auto Weapon=CelestMeleeWeaponContact::WeaponForClass(State->Character.ClassKey);
+        if (Weapon!=CelestMeleeWeaponContact::EWeapon::None)
+            Range=FMath::Min(Range,CelestMeleeWeaponContact::ApproachRange(Weapon));
+    }
     if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range)||GetPawn()->GetVelocity().SizeSquared2D()>25)
     {if(State->IsRooted()){ClientInventoryNotice(TEXT("Gefesselt: Ziel ausser Reichweite."));return;}QueueAttackApproach(Target,Range,Bar,Index,Skill->Number);return;}
     CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);
@@ -585,22 +591,14 @@ ACelestCreature* ACelestPlayerController::ResolveTrainingTarget()
     ClientInventoryNotice(TEXT("Kein sichtbares Ziel innerhalb von 15 Metern."));
     return nullptr;
 }
-void ACelestPlayerController::ToggleAutoAttack()
+void ACelestPlayerController::StopPlayerAttack()
 {
-    if(!IsTrainingInputAllowed())return;
-    SetCompanionFocus(INDEX_NONE);
-    if(auto* PawnCharacter=Cast<ACelestCharacter>(GetPawn()))
+    if (!IsTrainingInputAllowed()) return;
+    CancelAttackApproach();
+    if (auto* CharacterPawn=Cast<ACelestCharacter>(GetPawn()))
     {
-        if(ApproachTarget.IsValid()||PawnCharacter->bAutoAttackActive)
-        {CancelAttackApproach();PawnCharacter->ServerCancelCombatAction();return;}
-        auto* Target=ResolveTrainingTarget();const auto* S=GetPlayerState<ACelestPlayerState>();if(!Target||!S)return;
-        const auto Weapon=CelestMeleeWeaponContact::WeaponForClass(S->Character.ClassKey);
-        const double Range=Weapon==CelestMeleeWeaponContact::EWeapon::None
-            ? CelestCombatRange::ForAutoAttack(S->Character.ClassKey) : CelestMeleeWeaponContact::ApproachRange(Weapon);
-        if(PawnCharacter->IsWaitingForAdventurerWeaponDraw() ||
-           !CelestCombatRange::VisibleWithin(GetPawn(),Target,Range))
-            QueueAttackApproach(Target,Range,-1,-1,0,true);
-        else PawnCharacter->ServerToggleAutoAttack(Target);
+        if (CharacterPawn->HasAuthority()) CharacterPawn->StopAutoAttack();
+        else CharacterPawn->ServerCancelCombatAction();
     }
 }
 void ACelestPlayerController::TrainingSingleAttack()

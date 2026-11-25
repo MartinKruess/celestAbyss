@@ -333,14 +333,14 @@ void ACelestCharacter::CancelSkillCast()
     ResetShieldSkill();
     if (!CastingSkill)
     {
-        FinishSkillAction();
+        FinishSkillAction(false);
         return;
     }
     if (CelestArrow::IsSkill(CastingSkill))
         MulticastArrowCharge(0, false);
     if (HasAuthority() && CastingSkill == 133)
         MulticastTamingVisual(nullptr, FVector::ZeroVector, 0.f, uint8(ECelestTamingVisualPhase::Cancel));
-    FinishSkillAction();
+    FinishSkillAction(false);
     AutoAttack.SkillUntil = GetWorld()->GetTimeSeconds() + CelestMagic::SkillRecoverySeconds;
     MulticastCancelMagicWindup();
 }
@@ -502,7 +502,9 @@ void ACelestCharacter::CompleteSkillCast()
         State->StatsChanged.Broadcast();
         State->ForceNetUpdate();
     }
-    FinishSkillAction();
+    // The shield combo and cross strike keep the same action through their final contact.
+    const bool bMoreContacts=Physical && ((Number==19 && Shield.bActive) || Number==248);
+    if (!bMoreContacts) FinishSkillAction();
     if (Rank.bPhysicalDirect && CelestButcher::UsesDirectStrikePresentation(Number) &&
         CelestButcher::IsClass(State->Character.ClassKey))
         MulticastButcherShockwaveRelease();
@@ -599,8 +601,21 @@ void ACelestCharacter::CompleteSkillCast()
            Damage, Rank.Mana, Rank.CooldownSeconds, Rank.CastSeconds);
 }
 
-void ACelestCharacter::FinishSkillAction()
+void ACelestCharacter::FinishSkillAction(bool bCompleted)
 {
+    auto* Target=CastAction.FollowUpTarget.Get();
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    if (bCompleted && CastAction.Kind==ECelestCastKind::Attack && IsValid(Target) && Target->IsAlive() &&
+        State && State->bCharacterLoaded && !State->bDead && State->Health.Current>0 &&
+        !CelestDevMap::IsInTown(this) && !CelestDevMap::IsInTown(Target))
+    {
+        const double Now=GetWorld()->GetTimeSeconds();
+        AutoAttack.bEnabled=true;
+        AutoAttackTarget=Target;
+        AutoAttack.SkillUntil=FMath::Max(AutoAttack.SkillUntil,Now+CelestMagic::SkillRecoverySeconds);
+        if (CastingSkill==70 && State->KunaiUses<State->KunaiAllowedUses)
+            AutoAttack.SkillUntil=FMath::Max(AutoAttack.SkillUntil,State->KunaiWindowUntil+1e-6);
+    }
     GetWorldTimerManager().ClearTimer(CastAction.Timer);
     CastingSkill = 0;
     CastAction = FCelestCastContext{};

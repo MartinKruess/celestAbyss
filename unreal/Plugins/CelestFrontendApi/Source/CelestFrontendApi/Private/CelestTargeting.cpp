@@ -100,9 +100,12 @@ void ACelestPlayerController::TickAttackApproach()
     FVector Surface;if(!CelestCombatRange::FacingSurface(Target,C->GetActorLocation(),Surface)){CancelAttackApproach();return;}
     if(FVector::DistSquared(C->GetActorLocation(),Surface)<=FMath::Square(FMath::Max(1.,ApproachRange-CelestTargeting::ArrivalMargin)))
     {
-        C->ConsumeMovementInputVector();C->GetCharacterMovement()->StopMovementImmediately();
+        // Let CharacterMovement simulate the same braking on the client and the Dedicated.
+        C->ConsumeMovementInputVector();
+        if (C->GetVelocity().SizeSquared2D()>25) { ApproachSettled=-1; return; }
         if(ApproachSettled<0)ApproachSettled=Now;
         if(Now-ApproachSettled<CelestTargeting::SettleSeconds)return;
+        if (!C->HasAuthority()) C->GetCharacterMovement()->FlushServerMoves();
         const int32 Bar=ApproachBar,Index=ApproachIndex;const bool Auto=bApproachAuto;
         UE_LOG(LogTemp,Display,TEXT("[CelestApproach] arrived skill=%d bar=%d index=%d auto=%d"),ApproachNumber,Bar,Index,Auto);
         CancelAttackApproach();

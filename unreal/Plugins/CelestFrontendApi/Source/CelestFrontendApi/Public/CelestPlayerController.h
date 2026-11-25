@@ -180,7 +180,7 @@ private:
     void StartRunning();
     void ActivateItemSlot(int32 Index);
     void PreviewWindGesture();
-    void ToggleAutoAttack();
+    void StopPlayerAttack();
     void StopRunning();
     void ZoomCameraIn();
     void ZoomCameraOut();
