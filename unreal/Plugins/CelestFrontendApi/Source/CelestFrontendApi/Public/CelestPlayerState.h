@@ -127,6 +127,8 @@ public:
     double SkillCooldownRemaining(int32 Number,double ServerNow) const
     {
         const auto* C=SkillCooldowns.FindByPredicate([=](const auto& V){return V.Number==Number;});
+        // Kunai permits a final input at the inclusive end of its burst window.
+        if (Number==70 && C && ServerNow<=C->StartsAt+1e-6) return 0.;
         return C&&ServerNow>=C->StartsAt?FMath::Clamp(C->Until-ServerNow,0.,C->Duration):0.;
     }
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") bool bSkillsLoaded = false;

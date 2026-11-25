@@ -51,13 +51,14 @@ bool FCelestSpecialMechanicsTest::RunTest(const FString&)
  W->TimeSeconds+=15.1;S->RefreshMovementBuffs();TestTrue(TEXT("Expiry restores vitality"),FMath::IsNearlyEqual(S->Stats.Get(TEXT("vitality")),Vitality,1e-7));TestEqual(TEXT("Expiry does not heal"),S->Health.Current,During);
  if(!Load(TEXT("villian"),70)){W->DestroyWorld(false);return false;}
  auto* Kunai=S->Skills.FindByPredicate([](const auto& V){return V.Number==70;});auto R=Kunai->ProjectileRanks.Last();R.HitEffects.bGuaranteedHit=true;
- TestEqual(TEXT("One-second Kunai window transported"),R.BurstWindowSeconds,1.);const double Start=W->TimeSeconds;
+ TestEqual(TEXT("Kunai input window transported"),R.BurstWindowSeconds,1.1);const double Start=W->TimeSeconds;
  TestTrue(TEXT("First Kunai permitted"),S->CanUseKunai(R,Start));S->CommitKunai(R,.04,Start);
- TestFalse(TEXT("Half-second interval enforced"),S->CanUseKunai(R,Start+.49));TestTrue(TEXT("Second Kunai at half second"),S->CanUseKunai(R,Start+.5));S->CommitKunai(R,.2,Start+.5);
- TestTrue(TEXT("Third Kunai allowed exactly at one second even after target healing"),S->CanUseKunai(R,Start+1.));S->CommitKunai(R,.04,Start+1.);
- TestFalse(TEXT("Fourth Kunai is forbidden"),S->CanUseKunai(R,Start+1.));TestTrue(TEXT("Cooldown deadline is window end plus sixteen"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().Until,Start+17.,1e-8));
- TestEqual(TEXT("Regular cooldown does not run before window end"),S->SkillCooldownRemaining(70,Start+.5),0.);TestEqual(TEXT("Regular cooldown begins at window end"),S->SkillCooldownRemaining(70,Start+1.),16.);
- S->SkillCooldowns.Reset();S->KunaiUses=0;S->CommitKunai(R,.04,Start);TestTrue(TEXT("Using only one strike still schedules cooldown"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().Until,Start+17.,1e-8));
+ TestFalse(TEXT("Minimum interval enforced"),S->CanUseKunai(R,Start+.39));TestTrue(TEXT("Second Kunai at 400 milliseconds"),S->CanUseKunai(R,Start+.4));S->CommitKunai(R,.2,Start+.4);
+ TestTrue(TEXT("Third Kunai allowed exactly at the inclusive endpoint even after target healing"),S->CanUseKunai(R,Start+1.1));S->CommitKunai(R,.04,Start+1.1);
+ TestFalse(TEXT("Fourth Kunai is forbidden"),S->CanUseKunai(R,Start+1.1));TestTrue(TEXT("Cooldown deadline is window end plus sixteen"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().Until,Start+17.1,1e-8));
+ TestEqual(TEXT("Regular cooldown does not run before window end"),S->SkillCooldownRemaining(70,Start+.4),0.);TestEqual(TEXT("Client permits the final input at window end"),S->SkillCooldownRemaining(70,Start+1.1),0.);
+ TestTrue(TEXT("Cooldown blocks immediately after the endpoint"),S->SkillCooldownRemaining(70,Start+1.101)>0);
+ S->SkillCooldowns.Reset();S->KunaiUses=0;S->CommitKunai(R,.04,Start);TestTrue(TEXT("Using only one strike still schedules cooldown"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().Until,Start+17.1,1e-8));
  auto* Armor=Mob();Armor->bUseMonsterArmor=true;Armor->PhysicalDefense=1e9;Armor->DamageReduction=.2;
  auto Hit=CelestCombat::HitEvent({100,0},100);Hit.bHasAttackerRatings=true;Hit.AttackerRatings.BaseHitChance=1;Hit.HitEffects.ArmorIgnoreFraction=1;
  TestEqual(TEXT("Armor ignore retains other reductions"),Armor->TakeDamage(100,Hit,PC,S),80.f);Hit.HitEffects.ArmorIgnoreFraction=0;TestEqual(TEXT("Normal healed-target hit retains armor"),Armor->TakeDamage(100,Hit,PC,S),0.f);
@@ -68,8 +69,8 @@ bool FCelestSpecialMechanicsTest::RunTest(const FString&)
  auto* Finisher=Mob();Finisher->SetActorLocation(FVector(0,200,150));Finisher->bUseMonsterArmor=true;Finisher->PhysicalDefense=1e9;Finisher->DamageReduction=.2;Finisher->Health=4000;
  const double FinisherStart=W->TimeSeconds,ExpectedFinisher=(R.BaseDamage+S->CombatStat(TEXT("physicalAttack")))*1.5*.8;
  C->ServerCastToolbarSkill_Implementation(1,0,Finisher);TestTrue(TEXT("Actual first Kunai applies multiplier and ignores armor below threshold"),FMath::IsNearlyEqual(4000.-Finisher->Health,ExpectedFinisher,1e-3));
- W->TimeSeconds=FinisherStart+.5;Finisher->Health=20000;C->ServerCastToolbarSkill_Implementation(1,0,Finisher);TestEqual(TEXT("Actual second Kunai rechecks healing and does not ignore armor"),Finisher->Health,20000.);
- W->TimeSeconds=FinisherStart+1.;Finisher->Health=4000;C->ServerCastToolbarSkill_Implementation(1,0,Finisher);TestTrue(TEXT("Actual third Kunai at endpoint regains conditional finisher bonus"),FMath::IsNearlyEqual(4000.-Finisher->Health,ExpectedFinisher,1e-3));
+ W->TimeSeconds=FinisherStart+.45;Finisher->Health=20000;C->ServerCastToolbarSkill_Implementation(1,0,Finisher);TestEqual(TEXT("Actual second Kunai rechecks healing and does not ignore armor"),Finisher->Health,20000.);
+ W->TimeSeconds=FinisherStart+.90;Finisher->Health=4000;C->ServerCastToolbarSkill_Implementation(1,0,Finisher);TestTrue(TEXT("Actual third Kunai with input margin regains conditional finisher bonus"),FMath::IsNearlyEqual(4000.-Finisher->Health,ExpectedFinisher,1e-3));
  TestEqual(TEXT("Actual sequence counts three uses without restarting cooldown"),S->KunaiUses,3);
  if(!Load(TEXT("summoner"),184)){W->DestroyWorld(false);return false;}
  auto* ArrowSkill=S->Skills.FindByPredicate([](const auto& V){return V.Number==184;});

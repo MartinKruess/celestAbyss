@@ -15,8 +15,8 @@ test('vitality exchange exports the confirmed rank fraction and preserves its on
  const b={number:175,level:10,remainingSeconds:10,exchangedVitality:12.5};assert.deepEqual(normalizeActiveBuffs([b],[{number:175,level:10}]),[b]);
  assert.throws(()=>normalizeActiveBuffs([{...b,exchangedVitality:-1}],[{number:175,level:10}]));
 });
-test('Kunai exports one-second inclusive burst, half-second interval and existing finisher ranks',()=>{
- const ranks=buildProjectileRanks(get(70),'villian');assert.equal(ranks.at(-1).burstWindowSeconds,1);assert.equal(ranks.at(-1).burstIntervalSeconds,.5);assert.equal(ranks.at(-1).burstUses,3);assert.equal(ranks.at(-1).burstThreshold,.06);assert.equal(ranks.at(-1).burstArmorIgnore,1);assert.equal(ranks.at(-1).cooldownSeconds,16);
+test('Kunai exports 1.1-second inclusive burst, 0.4-second interval and existing finisher ranks',()=>{
+ const ranks=buildProjectileRanks(get(70),'villian');assert.equal(ranks.at(-1).burstWindowSeconds,1.1);assert.equal(ranks.at(-1).burstIntervalSeconds,.4);assert.equal(ranks.at(-1).burstUses,3);assert.equal(ranks.at(-1).burstThreshold,.06);assert.equal(ranks.at(-1).burstArmorIgnore,1);assert.equal(ranks.at(-1).cooldownSeconds,16);
  assert.equal(get(70).burstUsage.recheckHealthThresholdEachUse,true);
 });
 test('physical projectile ranks carry replay and individual hit rules without changing other shots',()=>{
