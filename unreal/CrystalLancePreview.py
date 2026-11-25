@@ -28,6 +28,7 @@ def ring_mesh(actor, rings, tip, uv_scale):
     mesh = actor.get_dynamic_mesh_component().get_dynamic_mesh()
     build_mesh(mesh, vertices, faces, uv_scale)
     u.GeometryScript_Normals.set_per_face_normals(mesh)
+    return vertices, faces
 
 
 def crystal_surface():
@@ -106,7 +107,9 @@ class CrystalLancePreview:
                     ring.append(u.Vector(dx*z + radius*w*width*math.cos(angle),
                                          dy*z + radius*.77*w*width*math.sin(angle), height*z))
                 rings.append(ring)
-            ring_mesh(actor, rings, u.Vector(dx, dy, height), 105)
+            geometry = ring_mesh(actor, rings, u.Vector(dx, dy, height), 105)
+            if i == 0:
+                self.main_geometry = geometry
             self.crystals.append((actor, onset))
 
     def update(self, age):
