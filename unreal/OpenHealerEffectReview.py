@@ -24,6 +24,7 @@ from FrostShowerSnowPreview import FrostShowerSnowPreview
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from IceVineBindingZones import WOLF_MESH
+from LunarIncarnationPreview import LunarPreview, FINISH as LUNAR_FINISH
 from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
                                HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
 from OpenTamingReview import CAST as TAMING_CAST, LOOP as TAMING_LOOP, Review as TamingReview
@@ -41,9 +42,10 @@ LIGHT_SWORD = 101
 TAMING = 133
 FROST_SHOWER = 239
 PERMAFROST = 240
+LUNAR = 206
 ASSIMILATION = 242
 REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
-ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, FROST_SHOWER, PERMAFROST, ASSIMILATION)
+ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, FROST_SHOWER, PERMAFROST, ASSIMILATION, LUNAR)
 COLUMNS = 4
 
 
@@ -112,7 +114,7 @@ def make_review(focus=None):
         title_offset = (u.Vector(190 if focus else -105, 65, 188) if skill["nr"] == LIGHT_SWORD
                         else u.Vector(0, 45 if focus else 100, title_height))
         title = actors.spawn_actor_from_class(u.TextRenderActor, origin + title_offset)
-        display_name = {WATER_SPHERE: "Kristallisierte Wassersphäre", LIGHT_SWORD: "Schwert des Lichts"}.get(
+        display_name = {LUNAR: "Lunare Inkarnation", WATER_SPHERE: "Kristallisierte Wassersphäre", LIGHT_SWORD: "Schwert des Lichts"}.get(
             skill["nr"], skill["skillName_de"])
         title.set_actor_label(display_name)
         text = title.text_render
@@ -168,6 +170,9 @@ def make_review(focus=None):
     previews = {ICE_LANCE: (ice.preview_at, 4.), ICE_VINES: (vines.update, VINES_FINISH),
                 WATER_SPHERE: (sphere.update, SPHERE_FINISH), ENERGY_STRIKE: (energy.update, ENERGY_FINISH),
                 PERMAFROST: (permafrost.update, PERMAFROST_FINISH), ASSIMILATION: (assimilation.update, ASSIMILATION_FINISH)}
+    if focus in (None, LUNAR):
+        lunar = LunarPreview(actors, stations[LUNAR])
+        previews[LUNAR] = lunar.update, LUNAR_FINISH
     if focus in (None, LIGHT_SWORD):
         sword = LightSwordPreview(actors, stations[LIGHT_SWORD], 1. if focus else .24)
         previews[LIGHT_SWORD] = sword.update, SWORD_FINISH
@@ -196,6 +201,7 @@ def make_review(focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
+        LUNAR: [("lunar-ring",1.2),("lunar-spirale",2.9),("lunar-sichel",4.98)],
         FROST_SHOWER: [("frost-shower-storm", 1.1), ("frost-shower-gust", 2.5)],
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
@@ -288,7 +294,9 @@ def make_review(focus=None):
     u.log(f"Healer review ready: {len(labels)} stations, {len(effects)} healing loops, {len(previews)} effect previews")
 
 
-if "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLibrary.get_command_line():
+if "--focus-lunar" in sys.argv:
+    make_review(LUNAR)
+elif "--focus-water-sphere" in sys.argv or "-CelestFocusWaterSphere" in u.SystemLibrary.get_command_line():
     make_review(WATER_SPHERE)
 elif "--focus-energy-strike" in sys.argv:
     make_review(ENERGY_STRIKE)
