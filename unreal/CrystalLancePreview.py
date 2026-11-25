@@ -95,7 +95,10 @@ class CrystalLancePreview:
                  (-7, -5, 146, 31, -47, -4, .83), (24, -9, 117, 21, 9, 5, .86),
                  (-27, 9, 83, 23, -28, 3, 1.04), (2, -24, 78, 20, -13, -7, .77),
                  (36, 8, 63, 19, 24, 3, 1.08), (-43, -8, 34, 14, -13, -4, .92)]
+        # Extra tip reach in cm. Keep the joined lower quarter intact.
+        tip_offsets = {1: (24, 1), 2: (-16, -7), 4: (-14, 3), 5: (2, -18)}
         for i, (x, y, height, radius, dx, dy, onset) in enumerate(specs):
+            tip_x, tip_y = tip_offsets.get(i, (0, 0))
             actor = spawn("Eislanze – Kristall %02d" % i, u.Vector(x, y, 1), crystal)
             angles = [math.tau * (j + rng.uniform(-.20, .20)) / 9 for j in range(9)]
             widths = [rng.uniform(.83, 1.13) for _ in angles]
@@ -104,10 +107,11 @@ class CrystalLancePreview:
                 ring = []
                 for angle, w in zip(angles, widths):
                     z = level + (rng.uniform(-.04, .04) if level else 0)
-                    ring.append(u.Vector(dx*z + radius*w*width*math.cos(angle),
-                                         dy*z + radius*.77*w*width*math.sin(angle), height*z))
+                    bend = max(0., (z - .25) / .75) ** 1.4
+                    ring.append(u.Vector(dx*z + tip_x*bend + radius*w*width*math.cos(angle),
+                                         dy*z + tip_y*bend + radius*.77*w*width*math.sin(angle), height*z))
                 rings.append(ring)
-            geometry = ring_mesh(actor, rings, u.Vector(dx, dy, height), 105)
+            geometry = ring_mesh(actor, rings, u.Vector(dx + tip_x, dy + tip_y, height), 105)
             if i == 0:
                 self.main_geometry = geometry
             self.crystals.append((actor, onset))

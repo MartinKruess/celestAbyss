@@ -22,8 +22,9 @@ from CrystalLancePreview import CrystalLancePreview
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from FrostShowerFieldPreview import place_frost_field
 from FrostShowerSnowPreview import FrostShowerSnowPreview
+from IceLanceFacetMaterials import depth_ice, mark_creases
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
-from HealerIceReviewMaterials import ice as review_ice, water as review_water
+from HealerIceReviewMaterials import ice as review_ice, texture, water as review_water
 from IceVineBindingZones import WOLF_MESH
 from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
                                HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
@@ -158,6 +159,14 @@ def make_review(focus=None):
     sphere_material = review_ice("M_HealerIceReview_CrystalSphere", 3, 7, .27, .14, opacity=(.89, .96))
     shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
     ice = CrystalLancePreview(actors, stations[ICE_LANCE])
+    if all(texture(n, channel) for n, channel in ((9, "BaseColor"), (5, "BaseColor"),
+            (5, "Normal"), (3, "BaseColor"), (3, "Normal"))):
+        main = ice.crystals[0][0].get_dynamic_mesh_component()
+        mark_creases(main.get_dynamic_mesh(), *ice.main_geometry)
+        main.set_material(0, depth_ice(9, main=True))
+        side_material = depth_ice(5, own_surface=True)
+        for shard, _ in ice.crystals[1:]:
+            shard.get_dynamic_mesh_component().set_material(0, side_material)
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
