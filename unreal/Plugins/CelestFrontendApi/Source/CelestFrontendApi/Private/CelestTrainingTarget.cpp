@@ -164,7 +164,7 @@ void ACelestTrainingTarget::RefreshAppearance()
         if(TargetNumber==40 && !GetActorScale3D().Equals(FVector(2))) SetActorScale3D(FVector(2));
         const auto* PC=Cast<ACelestPlayerController>(UGameplayStatics::GetPlayerController(this,0));
         const int32 Percent = TrainingHealthPercent(TargetNumber);
-        const FString Title = Percent == 100 ? TEXT("Trainingspuppe 100 % | R�stung 55 % k�rperlich\n") : Percent ? FString::Printf(TEXT("Trainingspuppe %d %%\n"), Percent) : TEXT("Trainingspuppe\n");
+        const FString Title = Percent == 100 ? TEXT("Trainingspuppe 100 % | 55 % physische Basisminderung\n") : Percent ? FString::Printf(TEXT("Trainingspuppe %d %%\n"), Percent) : TEXT("Trainingspuppe\n");
         const FText Text=FText::FromString(Title+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
         if(!Label->Text.EqualTo(Text)){Label->SetText(Text);Changed.Broadcast();}
         Label->SetTextRenderColor(FColor(235,220,160));return;
