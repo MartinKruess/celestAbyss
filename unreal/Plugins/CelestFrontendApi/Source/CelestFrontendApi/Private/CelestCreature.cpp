@@ -165,7 +165,7 @@ double ACelestCreature::ResolveIncomingDamage(double Damage,const FDamageEvent& 
     }
     CelestCombat::FDefenseProfile Profile;
     const double Now=GetWorld()->GetTimeSeconds();
-    Profile.Physical=PhysicalDefense*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("physicalDefense"),Now));
+    Profile.Physical=PhysicalDefenseForHit(AttackerLevel)*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("physicalDefense"),Now));
     Profile.Magical=MagicalDefense*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("magicalDefense"),Now));
     Profile.Reduction=1.-(1.-DamageReduction)*(1.-CelestDebuffs::Reduction(Debuffs,TEXT("damageReduction"),Now));
     Profile.bImmune=bDamageImmune;Profile.Armor=bUseMonsterArmor?CelestCombat::EArmorRule::Monster:CelestCombat::EArmorRule::None;

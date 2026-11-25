@@ -35,6 +35,7 @@ public:
     UPROPERTY(ReplicatedUsing=RefreshAppearance) FCelestTrainingHits Hits;
     static constexpr double MaximumHealth=1000;
 private:
+    virtual double PhysicalDefenseForHit(int32 AttackerLevel) const override;
     TMap<TWeakObjectPtr<class ACelestPlayerController>,FCelestDpsMeter> PlayerMeters;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileMovementTest=false;
     UPROPERTY(ReplicatedUsing=RefreshAppearance) bool bProjectileSideStep=false;

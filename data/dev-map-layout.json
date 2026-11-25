@@ -110,6 +110,16 @@
       50
     ],
     [
+      -3200,
+      1300,
+      50
+    ],
+    [
+      -2900,
+      1300,
+      50
+    ],
+    [
       -1100,
       2700,
       50
@@ -142,6 +152,6 @@
         500
       ]
     },
-    "note": "Six AoE targets in the far corner, one 2 m damage block opposite, two isolated DPS targets; remaining space reserved."
+    "note": "Six AoE targets in the far corner, one 2 m damage block opposite, a row of three health-profile dummies and one isolated DPS target; remaining space reserved."
   }
 }

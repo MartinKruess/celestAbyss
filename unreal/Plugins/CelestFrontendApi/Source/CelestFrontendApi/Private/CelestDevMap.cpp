@@ -47,10 +47,12 @@ void ACelestGameMode::SpawnDevMapFixtures()
     for(int32 Kind=0;Kind<4;++Kind)
         if(const auto P=Ground(FVector(1300,-900+Kind*300,0),0);P.IsSet())
             if(auto* Node=GetWorld()->SpawnActor<ACelestResourceNode>(P.GetValue(),FRotator::ZeroRotator))Node->Configure(Kind);
+    constexpr int32 DpsTargetNumbers[] = {2, 42, 43, 41};
+    static_assert(UE_ARRAY_COUNT(DpsTargetNumbers) == UE_ARRAY_COUNT(CelestDevMap::dpsPositions));
     for(int32 I=0;I<UE_ARRAY_COUNT(CelestDevMap::dpsPositions);++I)
         if(const auto P=Ground(CelestDevMap::dpsPositions[I],50);P.IsSet())
             if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
-            {Target->SetTargetNumber(I==0?2:41);Target->ConfigureDpsTarget();}
+            {Target->SetTargetNumber(DpsTargetNumbers[I]);Target->ConfigureDpsTarget();}
     if(const auto P=Ground(CelestDevMap::damageBlockPosition,100);P.IsSet())
         if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
         {Target->SetTargetNumber(40);Target->ConfigureDpsTarget();}

@@ -3,6 +3,7 @@
 
 namespace CelestCombat
 {
+    inline constexpr double MonsterArmorPerLevel = 25. / 6.;
     enum class EArmorRule : uint8 { None, Player, Monster };
     struct FRatings
     {
@@ -101,7 +102,7 @@ namespace CelestCombat
             if(Target.Armor==EArmorRule::Player)
             {const double Divisor=Physical?3.268:3.248;Reduction=Defense>0?FMath::Clamp(1.-.5*AttackerLevel*Divisor/Defense,0.,1.):0.;}
             else if(Target.Armor==EArmorRule::Monster)
-            {const double Ratio=Defense/(25./6.)/AttackerLevel;Reduction=FMath::Clamp(Ratio<=1?.1+.2*Ratio:.3+Ratio-1.,.1,1.);}
+            {const double Ratio=Defense/MonsterArmorPerLevel/AttackerLevel;Reduction=FMath::Clamp(Ratio<=1?.1+.2*Ratio:.3+Ratio-1.,.1,1.);}
             return Amount*(1.-Reduction)*(1.-Target.Reduction);
         };
         Out={Apply(Raw.Physical,Target.Physical,true),Apply(Raw.Magical,Target.Magical,false)};

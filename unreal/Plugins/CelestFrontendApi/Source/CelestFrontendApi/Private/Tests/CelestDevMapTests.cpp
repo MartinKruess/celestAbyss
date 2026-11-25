@@ -37,6 +37,48 @@ bool FCelestDevMapTest::RunTest(const FString&)
     auto* Block=W->SpawnActor<ACelestTrainingTarget>(FVector(-1100,3700,100),FRotator::ZeroRotator);
     Block->SetTargetNumber(40);Block->ConfigureDpsTarget();
     TestTrue(TEXT("Damage block derives its two-metre size from the existing replicated fixture identity"),Block->GetActorScale3D().Equals(FVector(2)));
+    FCelestDamageEvent TrainingHit;
+    TrainingHit.HitEffects.ArmorIgnoreFraction = 1.;
+    int32 DummyIndex = 0;
+    for (int32 Number : {2, 42, 43})
+    {
+        auto* Dummy = W->SpawnActor<ACelestTrainingTarget>(FVector(-3500 + DummyIndex++ * 300, 1300, 50), FRotator::ZeroRotator);
+        Dummy->SetTargetNumber(Number);
+        Dummy->ConfigureDpsTarget();
+        const double Start = Number == 2 ? 100000. : Number == 42 ? 50000. : 4000.;
+        TestEqual(TEXT("Profile shares the same maximum HP"), Dummy->MaxHealth, 100000.);
+        TestEqual(TEXT("Profile starts at its configured HP"), Dummy->Health, Start);
+        Dummy->TakeDamage(200, TrainingHit, nullptr, nullptr);
+        TestEqual(TEXT("Only full-health dummy holds its HP on ordinary hits"), Dummy->Health, Number == 2 ? Start : Start - 200.);
+        Dummy->TakeDamage(Start + 500, TrainingHit, nullptr, nullptr);
+        TestEqual(TEXT("Depleting hit resets immediately"), Dummy->Health, Start);
+        TestTrue(TEXT("Follow-up always sees a living target"), Dummy->IsAlive());
+        TestEqual(TEXT("Overkill counted without clamping to remaining HP"), Dummy->Hits.TotalDamage, Start + 700.);
+        Dummy->TakeDamage(Start, TrainingHit, nullptr, nullptr);
+        TestEqual(TEXT("Exact depletion also resets"), Dummy->Health, Start);
+        if (Number == 2)
+        {
+            for (int32 AttackerLevel : {1, 50, 65})
+            {
+                const auto Hit = CelestCombat::HitEvent({1000., 0.}, AttackerLevel);
+                TestEqual(TEXT("Full dummy mitigates 55% at each attacker level"),
+                    Dummy->TakeDamage(1000.f, Hit, nullptr, nullptr), 450.f);
+            }
+            FCelestDebuffSpec Shred;
+            Shred.Key = Shred.Group = TEXT("trainingArmorTest");
+            Shred.Kind = TEXT("stat");
+            Shred.Stat = TEXT("physicalDefense");
+            Shred.Value = .05;
+            Shred.Seconds = 10.;
+            TestTrue(TEXT("Apply five percent armor shred"), Dummy->ApplyDebuffEffect(19, Block, nullptr, Shred));
+            for (int32 AttackerLevel : {65, 1, 50})
+            {
+                const auto Hit = CelestCombat::HitEvent({1000., 0.}, AttackerLevel);
+                TestEqual(TEXT("Shred uses the current attacker's armor baseline"),
+                    Dummy->TakeDamage(1000.f, Hit, nullptr, nullptr), 512.5f);
+            }
+        }
+    }
     auto* FloorActor=W->SpawnActor<AActor>();auto* Floor=NewObject<UBoxComponent>(FloorActor);FloorActor->SetRootComponent(Floor);Floor->InitBoxExtent({6000,3000,10});Floor->SetCollisionProfileName(TEXT("BlockAll"));Floor->RegisterComponent();FloorActor->SetActorLocation({3000,0,-10});
     auto* C=W->SpawnActor<ACelestCharacter>(FVector(3500,200,96),FRotator::ZeroRotator);
     auto* PC=W->SpawnActor<ACelestPlayerController>();auto* S=W->SpawnActor<ACelestPlayerState>();PC->SetPlayerState(S);PC->Possess(C);C->SetPlayerState(S);

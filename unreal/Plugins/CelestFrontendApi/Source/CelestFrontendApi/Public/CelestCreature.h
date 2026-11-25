@@ -110,6 +110,7 @@ public:
     virtual void BeginPlay() override;
     FCelestCreatureChanged Changed;
 protected:
+    virtual double PhysicalDefenseForHit(int32 AttackerLevel) const { return PhysicalDefense; }
     UFUNCTION() void OnRep_Debuffs();
     FTimerHandle DebuffTimer;
     void RemoveEmbeddedArrows();

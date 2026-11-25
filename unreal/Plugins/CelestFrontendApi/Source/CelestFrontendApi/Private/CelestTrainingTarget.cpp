@@ -74,8 +74,40 @@ void ACelestTrainingTarget::AdvanceMovementTest(float Seconds)
 void ACelestTrainingTarget::SetTargetNumber(int32 Number)
 { if(HasAuthority()) { TargetNumber=Number; RefreshAppearance(); ForceNetUpdate(); } }
 void ACelestTrainingTarget::SetSelected(bool Value) { bSelected=Value; RefreshAppearance(); }
+namespace
+{
+int32 TrainingHealthPercent(int32 TargetNumber)
+{
+    switch (TargetNumber)
+    {
+    case 2: return 100;
+    case 42: return 50;
+    case 43: return 4;
+    default: return 0;
+    }
+}
+}
+
+double ACelestTrainingTarget::PhysicalDefenseForHit(int32 AttackerLevel) const
+{
+    // On the upper branch, a ratio of 1.25 gives 0.30 + 0.25 = 55% mitigation.
+    if (bDpsTarget && TrainingHealthPercent(TargetNumber) == 100)
+        return FMath::Max(1, AttackerLevel) * CelestCombat::MonsterArmorPerLevel * 1.25;
+    return Super::PhysicalDefenseForHit(AttackerLevel);
+}
+
 void ACelestTrainingTarget::ConfigureDpsTarget()
-{if(HasAuthority()){bDpsTarget=true;bProjectileMovementTest=false;Health=MaximumHealth;RefreshAppearance();ForceNetUpdate();}}
+{
+    if (!HasAuthority()) return;
+    bDpsTarget = true;
+    bProjectileMovementTest = false;
+    const int32 Percent = TrainingHealthPercent(TargetNumber);
+    bUseMonsterArmor = Percent == 100;
+    MaxHealth = Percent ? 100000. : MaximumHealth;
+    Health = Percent ? MaxHealth * Percent / 100. : MaxHealth;
+    RefreshAppearance();
+    ForceNetUpdate();
+}
 float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event, AController* EventInstigator, AActor* Causer)
 {
     if (CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(EventInstigator ? EventInstigator->GetPawn() : nullptr))
@@ -98,12 +130,15 @@ float ACelestTrainingTarget::TakeDamage(float Damage, FDamageEvent const& Event,
         return 0;
     }
     // Health is a replicated targeting fixture; reaching zero does not destroy it.
-    const double Before=Health;
-    Health=FMath::Clamp(Health-Resolved,0.,MaximumHealth);
-    if(Before>Health)AddThreat(EventInstigator,Before-Health);
-    CollectReplayDamage(Before-Health,*Effective,EventInstigator);
-    ApplyHitHealing(Before-Health,*Effective,EventInstigator);
-    if(Before>Health)StartReplayMark(*Effective,EventInstigator);
+    const double AppliedDamage = FMath::Min(Health, Resolved);
+    const int32 Percent = bDpsTarget ? TrainingHealthPercent(TargetNumber) : 0;
+    Health -= AppliedDamage;
+    if (Percent == 100 || (Percent && Health <= 0.))
+        Health = MaxHealth * Percent / 100.;
+    if (AppliedDamage > 0.) AddThreat(EventInstigator, AppliedDamage);
+    CollectReplayDamage(AppliedDamage, *Effective, EventInstigator);
+    ApplyHitHealing(AppliedDamage, *Effective, EventInstigator);
+    if (AppliedDamage > 0.) StartReplayMark(*Effective, EventInstigator);
     Hits.Count=FMath::Min(Hits.Count+1,1000000000); Hits.LastDamage=Resolved; Hits.TotalDamage+=Resolved;
     ReportDamageNumber(Resolved,*Effective,EventInstigator,Outcome.bCritical);
     ApplyLandedDebuffs(*Effective,EventInstigator,Causer);
@@ -128,7 +163,9 @@ void ACelestTrainingTarget::RefreshAppearance()
         // execution/replication field just to present the same two-metre cube.
         if(TargetNumber==40 && !GetActorScale3D().Equals(FVector(2))) SetActorScale3D(FVector(2));
         const auto* PC=Cast<ACelestPlayerController>(UGameplayStatics::GetPlayerController(this,0));
-        const FText Text=FText::FromString(TEXT("Trainingspuppe\n")+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
+        const int32 Percent = TrainingHealthPercent(TargetNumber);
+        const FString Title = Percent == 100 ? TEXT("Trainingspuppe 100 % | R�stung 55 % k�rperlich\n") : Percent ? FString::Printf(TEXT("Trainingspuppe %d %%\n"), Percent) : TEXT("Trainingspuppe\n");
+        const FText Text=FText::FromString(Title+(PC?PC->TrainingMeterText(this):FCelestDpsMeter().Text(0)));
         if(!Label->Text.EqualTo(Text)){Label->SetText(Text);Changed.Broadcast();}
         Label->SetTextRenderColor(FColor(235,220,160));return;
     }
