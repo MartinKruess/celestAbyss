@@ -79,7 +79,7 @@ const summaries = {
   98:'Eine Schockwelle verletzt nahe Gegner und heilt dich abhängig vom verursachten Schaden.',
   99:'Opfert einen Teil deines maximalen Lebens, sammelt Energie und entfesselt eine einmalige Explosion rund um dich. Getroffene Gegner werden zurückgestoßen; Bosse bleiben stehen.',
   100:'Opfert eigenes Leben und Mana, um die physische und magische Verteidigung eines Gegners zu schwächen.',
-  101:'Ein Lichtschwert trifft das anvisierte Ziel einmal magisch. Das zurückbleibende Feld erhöht die Intelligenz von dir und Verbündeten, solange sie darin stehen.',
+  101:'Ein Lichtschwert trifft das anvisierte Ziel einmal magisch. Das zurückbleibende Feld erhöht deine Intelligenz, solange du darin stehst.',
   107:'Erhöht vorübergehend die physische und magische Verteidigung naher Verbündeter.',
   108:'Ein mit dir wanderndes Aurafeld heilt dich und nahe Verbündete. Eigene Angriffe, jede andere aktive Fähigkeit und handlungsunterbrechende Kontrolle wie Betäubung beenden es. Bewegung, reine Fesseln und erlittener Schaden brechen es nicht ab.',
   109:'Trifft Gegner rund um dich einmal physisch. Kann nur eingesetzt werden, solange der Buff Ausbruch der Wut aktiv ist.',

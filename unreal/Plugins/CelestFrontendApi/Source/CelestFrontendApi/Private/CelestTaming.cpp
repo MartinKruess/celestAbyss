@@ -1,6 +1,7 @@
 #include "CelestCharacter.h"
 #include "CelestDevMonster.h"
 #include "CelestGameMode.h"
+#include "CelestHealerSkillVisual.h"
 #include "CelestPlayerController.h"
 #include "CelestPlayerState.h"
 #include "CelestTamingChance.h"
@@ -69,6 +70,7 @@ void ACelestCharacter::StartTamingCast(const FCelestSkillSummary& Skill, ACelest
     BeginSkillAction(Duration);
     State->BreakStealth();
     Wolf->AddThreat(Player, 1., false);
+    MulticastTamingVisual(Wolf, FVector::ZeroVector, float(Duration), uint8(ECelestTamingVisualPhase::Channel));
     if (Duration <= 0) CompleteTamingCast();
     else GetWorldTimerManager().SetTimer(CastAction.Timer, this, &ACelestCharacter::CompleteSkillCast, Duration, false);
 }
@@ -128,9 +130,39 @@ bool ACelestGameMode::ResolveCreatureTaming(ACelestPlayerController* Player, ACe
     State->Progress.Inventory = MoveTemp(Proposed.Inventory);
     State->Progress.Companions = MoveTemp(Proposed.Companions);
     State->RecordSkillCooldown(Tamen, Cooldown, GetWorld()->GetTimeSeconds());
+    if (auto* Caster = Cast<ACelestCharacter>(Player->GetPawn()))
+    {
+        const FVector Ground = Wolf->GetActorLocation() - FVector(0, 0, Wolf->GetSimpleCollisionHalfHeight() - 2.);
+        Caster->MulticastTamingVisual(Wolf, Ground, 0.f,
+            uint8(bSuccess ? ECelestTamingVisualPhase::Success : ECelestTamingVisualPhase::Failure));
+    }
     if (bSuccess) Wolf->CompleteTaming();
     CompleteInventoryMutation(Player);
     if (bSuccess) Player->OfferCaughtCompanionName(State->Progress.Companions.Last().Id);
     Player->ClientInventoryNotice(bSuccess ? FString::Printf(TEXT("%s gezähmt."), Definition->Name) : TEXT("Zähmung fehlgeschlagen."));
     return true;
+}
+
+void ACelestCharacter::MulticastTamingVisual_Implementation(AActor* Target, FVector_NetQuantize Ground, float Duration, uint8 Phase)
+{
+    if (GetNetMode() == NM_DedicatedServer || Phase > uint8(ECelestTamingVisualPhase::Cancel))
+        return;
+    const auto Outcome = ECelestTamingVisualPhase(Phase);
+    if (Outcome == ECelestTamingVisualPhase::Channel)
+    {
+        if (IsValid(TamingVisual))
+            TamingVisual->Destroy();
+        TamingVisual = nullptr;
+        if (IsValid(Target))
+            if (auto* Visual = GetWorld()->SpawnActor<ACelestHealerSkillVisual>())
+            {
+                TamingVisual = Visual;
+                Visual->StartTaming(this, Target, Duration);
+            }
+    }
+    else if (IsValid(TamingVisual))
+    {
+        TamingVisual->EndTaming(Outcome, Ground);
+        TamingVisual = nullptr;
+    }
 }

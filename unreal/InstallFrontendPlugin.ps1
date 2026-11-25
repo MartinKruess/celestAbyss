@@ -40,7 +40,7 @@ foreach($path in Get-RelocatedGreatswordAnimationPaths){
 foreach($path in Get-IceLanceV2AssetPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
-foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths))){
+foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths))){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
 $changed=@()
@@ -82,7 +82,10 @@ if(!(Test-Path (Join-Path $repoRoot ('unreal/'+$obsoleteRelative))) -and (Test-P
 }
 $gameConfig=Join-Path $targetRoot 'Config/DefaultGame.ini'
 $gameText=if(Test-Path -LiteralPath $gameConfig){Get-Content -LiteralPath $gameConfig -Raw}else{''}
-$cookLines=@('+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/IceVines")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerIce")')
+$cookLines=@('+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/IceVines")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerIce")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerSkills")')
+if(Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy.uasset')){
+ $cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/_SplineVFX")'
+}
 $missingCookLines=@($cookLines | Where-Object { !$gameText.Contains($_) })
 if($missingCookLines.Count){
  if(Test-Path -LiteralPath $gameConfig){$saved=Join-Path $backup 'Config/DefaultGame.ini';New-Item -ItemType Directory -Path (Split-Path $saved) -Force |Out-Null;Copy-Item -LiteralPath $gameConfig -Destination $saved}

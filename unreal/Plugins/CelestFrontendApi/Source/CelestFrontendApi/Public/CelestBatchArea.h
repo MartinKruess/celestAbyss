@@ -24,6 +24,8 @@ public:
  UFUNCTION() void OnRep_Platform();
  UPROPERTY(ReplicatedUsing=OnRep_FrostShowerVisual) bool bFrostShowerVisual=false;
  UFUNCTION() void OnRep_FrostShowerVisual();
+ UPROPERTY(ReplicatedUsing=OnRep_LightSwordVisual) float LightSwordStartedAt = -1.f;
+ UFUNCTION() void OnRep_LightSwordVisual();
  UPROPERTY() TObjectPtr<class UStaticMeshComponent> PlatformMesh;
  FVector PlatformStart,EffectCenter;
  FVector AreaCenter() const { return bPlatform?EffectCenter:GetActorLocation(); }
@@ -41,4 +43,6 @@ public:
  double SnapshotPhysical=0,SnapshotMagical=0;
  TMap<TWeakObjectPtr<class ACelestCreature>,int32> HitCounts;
  TSet<TWeakObjectPtr<class ACelestCreature>> AuraTargets;
+ TWeakObjectPtr<class ACelestPlayerState> LightSwordBeneficiary;
+ FName LightSwordStatSource;
 };

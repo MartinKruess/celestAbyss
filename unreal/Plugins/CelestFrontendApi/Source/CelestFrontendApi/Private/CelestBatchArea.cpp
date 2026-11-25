@@ -1,5 +1,6 @@
 #include "CelestBatchArea.h"
 #include "CelestHealerIceVisual.h"
+#include "CelestHealerSkillVisual.h"
 #include "CelestButcherPresentation.h"
 #include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
@@ -62,6 +63,8 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
     Out.FollowSpeed = N(Json, TEXT("followSpeed"));
     Out.PullRadius = N(Json, TEXT("pullRadius"));
     Out.AlliedMagicBonus = N(Json, TEXT("alliedMagicBonus"));
+    Out.FieldIntelligence = N(Json, TEXT("fieldIntelligence"));
+    Out.FieldStartSeconds = N(Json, TEXT("fieldStartSeconds"));
     Out.SacrificeMultiplier = N(Json, TEXT("sacrificeMultiplier"));
     Out.Knockback = N(Json, TEXT("knockback"));
     Out.bRandom = B(Json, TEXT("random"));
@@ -119,7 +122,7 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
 }
 bool Known(int32 N)
 {
-    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 106, 109, 110, 112, 118, 127, 180, 217, 227, 235, 239, 256, 258})
+    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 118, 127, 180, 217, 227, 235, 239, 256, 258})
         if (N == V)
             return true;
     return false;
@@ -184,6 +187,18 @@ bool CelestBatchArea::Validate(const TSharedPtr<FJsonObject> &P, int32 Number)
     const TArray<TSharedPtr<FJsonValue>> *Phases;
     if (!P->TryGetArrayField(TEXT("phases"), Phases) || Phases->IsEmpty() || Phases->Num() > 64)
         return false;
+    if (Number == 101)
+    {
+        double Intelligence = 0., FieldStart = 0.;
+        if (!P->TryGetNumberField(TEXT("fieldIntelligence"), Intelligence) || !FMath::IsFinite(Intelligence) ||
+            Intelligence < 13. || Intelligence > 17.5 ||
+            !P->TryGetNumberField(TEXT("fieldStartSeconds"), FieldStart) || !FMath::IsNearlyEqual(FieldStart, .52) ||
+            !FMath::IsNearlyEqual(N(P, TEXT("radius")), 750.) || N(P, TEXT("duration")) < 10.5 ||
+            N(P, TEXT("duration")) > 30.53 || Phases->Num() != 1)
+            return false;
+    }
+    else if (P->HasField(TEXT("fieldIntelligence")) || P->HasField(TEXT("fieldStartSeconds")))
+        return false;
     double Previous = -1;
     for (const auto &V : *Phases)
     {
@@ -203,6 +218,9 @@ bool CelestBatchArea::Validate(const TSharedPtr<FJsonObject> &P, int32 Number)
         if (!(*Q)->TryGetBoolField(TEXT("physical"), Flag) || !(*Q)->TryGetBoolField(TEXT("attack"), Flag))
             return false;
         const auto Mode = S(*Q, TEXT("mode"));
+        if (Number == 101 && (Mode != TEXT("primary") || B(*Q, TEXT("physical")) ||
+                              !FMath::IsNearlyEqual(N(*Q, TEXT("at")), .38)))
+            return false;
         if (Mode == TEXT("plate") && Number != 256)
             return false;
         if (Mode != TEXT("area") && Mode != TEXT("primary") && Mode != TEXT("plate"))
@@ -341,6 +359,24 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     }
     Forward = C->GetActorForwardVector().GetSafeNormal2D();
     SetActorLocation(Execution.Center == TEXT("caster") ? C->GetActorLocation() : T->GetActorLocation());
+    if (Num == 101)
+    {
+        FVector Ground = GetActorLocation() - FVector(0, 0, T->GetSimpleCollisionHalfHeight());
+        const FVector Direction = (Ground - C->GetActorLocation()).GetSafeNormal2D();
+        // The contact is over the target. The 20-degree drop continues forward to the ground.
+        Ground += Direction * (114. * FMath::Tan(FMath::DegreesToRadians(20.)));
+        FHitResult Floor;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestLightSwordFloor), false, T);
+        if (GetWorld()->LineTraceSingleByObjectType(Floor, Ground + FVector(0,0,60), Ground - FVector(0,0,200),
+                                                   FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+            Ground = Floor.ImpactPoint;
+        SetActorLocationAndRotation(Ground, Direction.IsNearlyZero() ? C->GetActorRotation() : Direction.Rotation());
+        LightSwordStatSource = FName(*FString::Printf(TEXT("light-sword-%u"), GetUniqueID()));
+        LightSwordStartedAt = float(StartedAt);
+        SetReplicates(true);
+        OnRep_LightSwordVisual();
+        ForceNetUpdate();
+    }
     if (Num == 239)
     {
         bFrostShowerVisual = true;
@@ -524,6 +560,26 @@ void ACelestBatchArea::Tick(float Delta)
             State->AreaMagicalAttackBonuses.Add(this, Execution.AlliedMagicBonus);
         else
             State->AreaMagicalAttackBonuses.Remove(this);
+    }
+    if (Execution.FieldIntelligence > 0.)
+    {
+        // Party membership has no runtime authority yet. A field may affect
+        // its owner without treating an unrelated or hostile player as an ally.
+        const bool Inside = Age >= Execution.FieldStartSeconds && Age < Execution.Duration &&
+            CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation());
+        if (Inside && !LightSwordBeneficiary.IsValid())
+        {
+            FCelestStatBonus Intelligence;
+            Intelligence.Key = TEXT("intelligence");
+            Intelligence.Amount = Execution.FieldIntelligence;
+            if (State->SetStatSource(LightSwordStatSource, ECelestBonusSource::Buff, {Intelligence}))
+                LightSwordBeneficiary = State;
+        }
+        else if (!Inside && LightSwordBeneficiary.IsValid())
+        {
+            LightSwordBeneficiary->RemoveStatSource(LightSwordStatSource);
+            LightSwordBeneficiary.Reset();
+        }
     }
     const auto &Phases = Execution.Phases;
     while (PhaseIndex < Phases.Num() && Phases[PhaseIndex].At <= Age + 1e-6)
@@ -722,6 +778,8 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
 }
 void ACelestBatchArea::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (auto* Beneficiary = LightSwordBeneficiary.Get())
+        Beneficiary->RemoveStatSource(LightSwordStatSource);
     auto *C = Caster.Get();
     auto *State = C ? C->GetPlayerState<ACelestPlayerState>() : nullptr;
     if (State && !Execution.Phases.IsEmpty())
@@ -755,6 +813,13 @@ void ACelestBatchArea::GetLifetimeReplicatedProps(TArray<FLifetimeProperty> &Out
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestBatchArea, bPlatform);
     DOREPLIFETIME_CONDITION(ACelestBatchArea, bFrostShowerVisual, COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestBatchArea, LightSwordStartedAt, COND_InitialOnly);
+}
+void ACelestBatchArea::OnRep_LightSwordVisual()
+{
+    if (LightSwordStartedAt >= 0. && GetNetMode() != NM_DedicatedServer)
+        if (auto* Visual = GetWorld()->SpawnActor<ACelestHealerSkillVisual>())
+            Visual->StartLightSword(this, LightSwordStartedAt);
 }
 void ACelestBatchArea::OnRep_FrostShowerVisual()
 {

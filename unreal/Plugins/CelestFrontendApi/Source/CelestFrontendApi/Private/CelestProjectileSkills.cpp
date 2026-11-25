@@ -9,6 +9,7 @@
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
 #include "CelestWaterSphereVisual.h"
+#include "CelestHealerSkillVisual.h"
 #include "CelestArrowProjectile.h"
 #include "CelestCombatRange.h"
 #include "CelestSkillDamage.h"
@@ -332,6 +333,8 @@ void ACelestCharacter::CancelSkillCast()
     }
     if (CelestArrow::IsSkill(CastingSkill))
         MulticastArrowCharge(0, false);
+    if (HasAuthority() && CastingSkill == 133)
+        MulticastTamingVisual(nullptr, FVector::ZeroVector, 0.f, uint8(ECelestTamingVisualPhase::Cancel));
     FinishSkillAction();
     AutoAttack.SkillUntil = GetWorld()->GetTimeSeconds() + CelestMagic::SkillRecoverySeconds;
     MulticastCancelMagicWindup();

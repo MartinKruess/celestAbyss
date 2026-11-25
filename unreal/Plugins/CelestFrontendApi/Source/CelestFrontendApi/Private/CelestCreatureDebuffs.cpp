@@ -3,6 +3,7 @@
 #include "CelestPlayerState.h"
 #include "CelestCombatHit.h"
 #include "CelestIceVineVisual.h"
+#include "CelestHealerSkillVisual.h"
 #include "GameFramework/Controller.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
@@ -89,6 +90,7 @@ void ACelestCreature::ProcessDebuffs()
 void ACelestCreature::OnRep_Debuffs()
 {
     UCelestIceVineVisual::Sync(this, Debuffs, bDead);
+    UCelestFreezeVisual::Sync(this, Debuffs, bDead);
     Changed.Broadcast();
 }
 bool ACelestCreature::IsStunned() const

@@ -192,6 +192,7 @@ public:
     UFUNCTION(NetMulticast,Reliable) void MulticastArrowCharge(uint8 Style,bool bStart);
     UFUNCTION(NetMulticast,Unreliable) void MulticastMovementBuffActivated();
     UFUNCTION(NetMulticast,Unreliable) void MulticastBodyBuffActivated(uint8 Style);
+    UFUNCTION(NetMulticast,Reliable) void MulticastTamingVisual(AActor* Target, FVector_NetQuantize Ground, float Duration, uint8 Phase);
     virtual bool CanJumpInternal_Implementation() const override;
     virtual void OnJumped_Implementation() override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
@@ -265,6 +266,7 @@ private:
     void CompleteMovementBuffCast();
     void StartHealingCast(const FCelestSkillSummary& Skill);
     void StartTamingCast(const FCelestSkillSummary& Skill, ACelestCreature* Target);
+    UPROPERTY(Transient) TObjectPtr<class ACelestHealerSkillVisual> TamingVisual;
     void CompleteTamingCast();
     void StartCompanionCast(const FCelestSkillSummary& Skill);
     void CompleteCompanionCast();

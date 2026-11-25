@@ -16255,7 +16255,7 @@
     "maxSkillLv": 10,
     "maxUpgradeLv": 10,
     "nr": 101,
-    "skillName_de": "Schwerter des Lichtes",
+    "skillName_de": "Schwert des Lichts",
     "skillpoints": 1,
     "attackArea": {
       "shape": "circle",

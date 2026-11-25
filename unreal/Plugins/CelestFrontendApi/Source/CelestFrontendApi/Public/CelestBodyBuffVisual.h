@@ -5,7 +5,7 @@
 #include "CelestBodyBuffVisual.generated.h"
 
 UENUM()
-enum class ECelestBodyBuffStyle : uint8 { None, Attack, Guard, Permafrost };
+enum class ECelestBodyBuffStyle : uint8 { None, Attack, Guard, Permafrost, Assimilation };
 
 namespace CelestBodyVisual
 {

@@ -52,6 +52,7 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-IceLanceV2AssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-IceVineAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerIceAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-HealerSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
     $result=[ordered]@{}
@@ -63,6 +64,11 @@ function Get-HealerIceAssetPaths {
         'SM_WaterSphere_Crystal','SM_WaterSphere_Shard0','SM_WaterSphere_Shard1','SM_WaterSphere_Shard2','SM_WaterSphere_Shard3',
         'M_FrostShowerRime','M_FrostShowerSnow','M_PermafrostActivationSnowflake')){
         'Combat/VFX/HealerIce/'+$name+'.uasset'
+    }
+}
+function Get-HealerSkillAssetPaths {
+    foreach($name in @('M_LightSwordReviewContinuousAtlas','M_LightSwordReviewRuneField','M_Taming_Ring','M_Taming_WolfLight','SM_LightSwordAtlasContinuousReview','T_LightSwordAtlas','M_FrozenSurface')){
+        'Combat/VFX/HealerSkills/'+$name+'.uasset'
     }
 }
 function Get-IceVineAssetPaths {

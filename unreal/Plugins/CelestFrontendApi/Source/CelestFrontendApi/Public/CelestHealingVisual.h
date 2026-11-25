@@ -32,6 +32,7 @@ public:
     // Style: 0 healing, 1 divine, 2 Aurora's Kiss, 3 recovery.
     UFUNCTION(BlueprintCallable) void Start(AActor* Recipient,int32 Style=0,double Duration=15);
     UFUNCTION(BlueprintCallable) void PreviewAt(double Seconds,FVector Camera);
+    void StartAssimilation(AActor* Recipient);
     virtual void Tick(float Seconds) override;
     void StartForOwner(AActor* Recipient,int32 Style,class APlayerController* Viewer,double Duration=15);
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
@@ -49,7 +50,7 @@ private:
     TWeakObjectPtr<AActor> Target;
     double Age=0,Duration=15;
     int32 Style=0;
-    bool bStarted=false,bPreview=false;
+    bool bStarted=false,bPreview=false,bAssimilation=false;
     FVector PreviewCamera=FVector(300,-200,160);
     void Render();
     void RenderRecovery(FVector Origin,double Scale,FVector Camera);

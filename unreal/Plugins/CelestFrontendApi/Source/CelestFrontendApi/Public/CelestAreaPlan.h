@@ -59,6 +59,8 @@ struct FCelestAreaPlan
     double FollowSpeed = 0;
     double PullRadius = 0;
     double AlliedMagicBonus = 0;
+    double FieldIntelligence = 0;
+    double FieldStartSeconds = 0;
     double SacrificeMultiplier = 0;
     double Knockback = 0;
     bool bRandom = false;

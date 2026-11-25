@@ -6,6 +6,7 @@
 #include "TimerManager.h"
 #include "CelestMovementBuffVisual.h"
 #include "CelestHealerIceVisual.h"
+#include "CelestHealingVisual.h"
 #include "CelestBodyBuffVisual.h"
 #include "CelestAncestorVisual.h"
 #include "CelestCreature.h"
@@ -160,6 +161,7 @@ void ACelestCharacter::CompleteMovementBuffCast()
         if(AncestorVisual)AncestorVisual->Start(this,R.DurationSeconds);
     }
     if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
+    else if(Number==242)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Assimilation));
     else if(bMovementVisual)MulticastMovementBuffActivated();
     else if(BodyStyle!=ECelestBodyBuffStyle::None)MulticastBodyBuffActivated(uint8(BodyStyle));
     const double Now=GetWorld()->GetTimeSeconds();
@@ -182,6 +184,11 @@ void ACelestCharacter::MulticastMovementBuffActivated_Implementation()
 void ACelestCharacter::MulticastBodyBuffActivated_Implementation(uint8 Style)
 {
     if(GetNetMode()==NM_DedicatedServer)return;
+    if(Style==uint8(ECelestBodyBuffStyle::Assimilation))
+    {
+        if(auto* Visual=GetWorld()->SpawnActor<ACelestHealingVisual>())Visual->StartAssimilation(this);
+        return;
+    }
     if(Style==uint8(ECelestBodyBuffStyle::Permafrost))
     {
         if(auto* Visual=GetWorld()->SpawnActor<ACelestHealerIceVisual>())Visual->StartPermafrost(this);

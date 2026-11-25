@@ -1,7 +1,7 @@
 import {curveValue} from './skillProgression.js';
 // Dedicated execution plans. No tooltip parsing and no replication of rank plans.
-export const batchAreaNumbers=[8,9,31,40,48,56,62,99,106,109,110,112,118,127,180,217,227,235,239,256,258];
-export const batchAreaClasses={8:['luminet'],9:['druid','luminet'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],118:['druid'],127:['gladiator'],180:['ritualist'],217:['luminet','healer'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
+export const batchAreaNumbers=[8,9,31,40,48,56,62,99,101,106,109,110,112,118,127,180,217,227,235,239,256,258];
+export const batchAreaClasses={8:['luminet'],9:['druid','luminet'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],101:['healer','priest','luminet','lightmage'],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],118:['druid'],127:['gladiator'],180:['ritualist'],217:['luminet','healer'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
 export function areaExecution(s){
  if(!batchAreaNumbers.includes(s.nr))return undefined;
  const n=s.nr,level=s.effectiveSkillLevel??s.currentSkillLv??1,a={...s.attackArea},x=s.attackExecution??{};
@@ -12,7 +12,14 @@ export function areaExecution(s){
  const physical=['physical','mixed'].includes(s.damageType)||[40,106,109,127,256,258].includes(n);
  const add=(at,base=s[physical?'patk':'matk']??0,physicalDamage=physical,multiplier=1,mode='area',attack=true)=>p.phases.push({at,base,physical:physicalDamage,multiplier,mode,attack});
  if([109,127,180].includes(n))p.resourceGate=true;
- if(n===99){p.healthFraction=.25;add(2,(s.matk??666),false);p.sacrificeMultiplier=curveValue(x.additionalDamageFromSacrificedHealth,s.effectiveSkillLevel??s.currentSkillLv??1);p.knockback=100;}
+ if(n===101){
+  const field=s.effects.find(e=>e.key==='swords-light-intelligence-field');
+  p.fieldIntelligence=field.value;
+  p.fieldStartSeconds=.52;
+  p.duration=field.durationSeconds+p.fieldStartSeconds;
+  add(.38,s.matk,false,1,'primary');
+ }
+ else if(n===99){p.healthFraction=.25;add(2,(s.matk??666),false);p.sacrificeMultiplier=curveValue(x.additionalDamageFromSacrificedHealth,s.effectiveSkillLevel??s.currentSkillLv??1);p.knockback=100;}
  else if(n===118){add(0,s.patk,true,1,'primary');add(s.dur,s.matk,false);p.pullRadius=100*s.areaSettings.radiusMeters;p.pullSpeeds=[1.1,1,.9];p.pullZones=[.3,.7,1];}
  else if(n===256){for(const at of [0,.4,.8,1.2,2])add(at,s.patk,true,1,'plate');}
  else if(n===235){for(const w of x.meteorWaveSequence)add(w.offsetSeconds,s.patk??s.matk,true,w.damageFraction);p.attackUsesMagic=true;}

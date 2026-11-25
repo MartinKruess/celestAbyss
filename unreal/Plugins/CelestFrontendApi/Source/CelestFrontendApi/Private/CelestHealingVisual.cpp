@@ -105,12 +105,19 @@ void ACelestHealingVisual::Start(AActor* Recipient,int32 InStyle,double InDurati
     VeilMaterial=Veil->CreateDynamicMaterialInstance(0);GlowMaterial=Glow->CreateDynamicMaterialInstance(0);
     SparkMaterial=Spark->CreateDynamicMaterialInstance(0);SymbolMaterial=Symbol->CreateDynamicMaterialInstance(0);Render();
 }
+void ACelestHealingVisual::StartAssimilation(AActor* Recipient)
+{
+    bAssimilation=true;
+    Start(Recipient,0);
+}
 void ACelestHealingVisual::PreviewAt(double Seconds,FVector Camera){bPreview=true;PreviewCamera=Camera;Age=Seconds;Render();}
 void ACelestHealingVisual::Tick(float Seconds)
 {
     Super::Tick(Seconds);if(!bStarted||bPreview)return;
     if(!Target.IsValid()||Target->IsActorBeingDestroyed()||Age>Duration+(Style==3?.8:0)){Destroy();return;}
-    Age+=FMath::Max(0.f,Seconds);Render();
+    const double Delta=FMath::Max(0.f,Seconds);
+    const double FullSpeed=bAssimilation?FMath::Min(Delta,FMath::Max(0.,.25-Age)):Delta;
+    Age+=FullSpeed+(Delta-FullSpeed)*(.95/1.4);Render();
 }
 void ACelestHealingVisual::RenderRecovery(FVector Origin,double Scale,FVector Camera)
 {
@@ -192,7 +199,10 @@ void ACelestHealingVisual::Render()
         if(M==SymbolMaterial)Color=CelestHealingVisual::CrossTint(Style);
         if(M==SparkMaterial&&Style==1)Color=FLinearColor(.78f,1.f,.70f);
         if(M==SparkMaterial&&Style==2)Color=FLinearColor(.96f,1.f,.92f);
-        M->SetVectorParameterValue(TEXT("Tint"),Color*1.8f);
+        if(bAssimilation)
+            Color=M==SymbolMaterial?FLinearColor(.40f,1.04f,1.95f):FLinearColor(.10f,.53f,1.8f);
+        else Color*=1.8f;
+        M->SetVectorParameterValue(TEXT("Tint"),Color);
         const int32 Layer=M==SymbolMaterial?2:M==SparkMaterial?1:0;
         const double Fade=(Style==3?CelestHealingVisual::Strength(Age,true,Duration):CelestHealingVisual::Envelope(Age,Style,Layer))*(M==VeilMaterial?.055:M==GlowMaterial?.09:M==SparkMaterial?.8:.85);
         M->SetScalarParameterValue(TEXT("Fade"),Fade);M->SetScalarParameterValue(TEXT("Opacity"),Fade);

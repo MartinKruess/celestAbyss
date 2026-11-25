@@ -4,6 +4,7 @@
 #include "CelestBreakerVisual.h"
 #include "CelestSoulVisual.h"
 #include "CelestIceVineVisual.h"
+#include "CelestHealerSkillVisual.h"
 #include "CelestKnightWeapons.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
@@ -224,13 +225,19 @@ void ACelestCharacter::BeginPlay()
             ChargeHalo->SetMaterial(0, Material);
     }
     if (const auto* State = GetPlayerState<ACelestPlayerState>())
+    {
         UCelestIceVineVisual::Sync(this, State->Debuffs, State->bDead);
+        UCelestFreezeVisual::Sync(this, State->Debuffs, State->bDead);
+    }
 }
 void ACelestCharacter::OnRep_PlayerState()
 {
     Super::OnRep_PlayerState();
     if (const auto* State = GetPlayerState<ACelestPlayerState>())
+    {
         UCelestIceVineVisual::Sync(this, State->Debuffs, State->bDead);
+        UCelestFreezeVisual::Sync(this, State->Debuffs, State->bDead);
+    }
 }
 
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)

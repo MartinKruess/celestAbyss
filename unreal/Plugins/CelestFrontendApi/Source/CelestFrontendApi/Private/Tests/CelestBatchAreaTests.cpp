@@ -22,7 +22,7 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  FCelestAdmission A;TMap<int32,FCelestSkillSummary> Skills;
  for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
- TestEqual(TEXT("All twenty-one defined plans cross real admission protocol"),Skills.Num(),21);
+ TestEqual(TEXT("All twenty-two defined plans cross real admission protocol"),Skills.Num(),22);
  auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
  const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
  const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestTrue(TEXT("Cone includes its widened side"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{150,200,0}));
@@ -39,6 +39,36 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);auto* State=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(State);PC->Possess(C);C->SetPlayerState(State);State->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  for(const auto& Pair:Skills){State->Skills.RemoveAll([&](const auto& X){return X.Number==Pair.Key;});State->Skills.Add(Pair.Value);}State->Mana.Current=State->Mana.Maximum;
  auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
+ C->SetActorLocation({800,0,100});
+ auto* SwordTarget=Spawn({1000,0,100});
+ auto* SwordBystander=Spawn({1050,100,100});
+ auto* Sword=W->SpawnActor<ACelestBatchArea>();
+ const double IntelligenceBefore=State->CombatStat(TEXT("intelligence"));
+ const auto SwordPlan=Parse(101);
+ TestTrue(TEXT("Light sword initializes against the selected target"),
+     Sword->Initialize(C,SwordTarget,101,Skills[101].ProjectileRanks.Last(),SwordPlan,0));
+ W->TimeSeconds+=.40;
+ Sword->Tick(.02f);
+ TestTrue(TEXT("Light sword hits at contact"),SwordTarget->Health<1e7);
+ TestEqual(TEXT("The field does not hit nearby enemies"),SwordBystander->Health,1e7);
+ TestEqual(TEXT("Intelligence waits for the planted blade"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore);
+ const double SwordHealth=SwordTarget->Health;
+ W->TimeSeconds+=.20;
+ Sword->Tick(.02f);
+ TestEqual(TEXT("Caster inside receives the rank ten field bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore+17.5);
+ C->SetActorLocation({2000,0,100});
+ Sword->Tick(.02f);
+ TestEqual(TEXT("Leaving the radius removes the bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore);
+ C->SetActorLocation({800,0,100});
+ Sword->Tick(.02f);
+ TestEqual(TEXT("Re-entering reapplies the bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore+17.5);
+ TestEqual(TEXT("The sword only deals one hit"),SwordTarget->Health,SwordHealth);
+ W->TimeSeconds+=31.;
+ Sword->Tick(.02f);
+ TestEqual(TEXT("Field expiry removes the bonus"),State->CombatStat(TEXT("intelligence")),IntelligenceBefore);
+ SwordTarget->Destroy();
+ SwordBystander->Destroy();
+ C->SetActorLocation({3000,0,100});
  auto* First=Spawn({3200,0,100});auto* Second=Spawn({3300,0,100});auto* Behind=Spawn({2900,0,100});auto Rank=Skills[8].ProjectileRanks.Last();Rank.CastSeconds=0;const double ManaBefore=State->Mana.Current;FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=8;State->Progress.ToolbarSkills={Binding};State->Skills.FindByPredicate([](const auto& X){return X.Number==8;})->ProjectileRanks.Last().CastSeconds=0;
  C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestTrue(TEXT("Real toolbar cast hits all rectangle recipients"),First->Health<1e7&&Second->Health<1e7);TestEqual(TEXT("Behind enemy is outside rectangle"),Behind->Health,1e7);TestTrue(TEXT("Activation pays mana once"),FMath::IsNearlyEqual(State->Mana.Current,ManaBefore-Rank.Mana,.01));TestTrue(TEXT("One shared cooldown starts"),State->SkillCooldownRemaining(8,W->TimeSeconds)>0);const double After=First->Health;C->CompleteBatchArea();TestEqual(TEXT("Repeated completion does not hit again"),First->Health,After);
  const FString OriginalClass = State->Character.ClassKey;

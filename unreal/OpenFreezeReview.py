@@ -28,9 +28,7 @@ def smooth(value):
     return t * t * (3.0 - 2.0 * t)
 
 
-def ice_overlay():
-    folder = "/Game/Combat/Previews/LocalFreeze"
-    name = "M_FreezeReview_ClearIce"
+def ice_overlay(folder="/Game/Combat/Previews/LocalFreeze", name="M_FreezeReview_ClearIce"):
     edit = u.MaterialEditingLibrary
     material = u.find_object(None, f"{folder}/{name}.{name}")
     if material is None:
@@ -305,4 +303,5 @@ def open_review():
     u.log("Freeze review ready: shared skeletal overlay and three pulsing freezer-burn spots per figure.")
 
 
-open_review()
+if __name__ == "__main__":
+    open_review()

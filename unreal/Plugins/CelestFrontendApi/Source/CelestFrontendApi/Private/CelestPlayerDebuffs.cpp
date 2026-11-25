@@ -2,6 +2,7 @@
 #include "CelestCharacter.h"
 #include "CelestCombatHit.h"
 #include "CelestIceVineVisual.h"
+#include "CelestHealerSkillVisual.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 
@@ -104,6 +105,7 @@ void ACelestPlayerState::ClearDebuffs()
 void ACelestPlayerState::OnRep_Debuffs()
 {
     UCelestIceVineVisual::Sync(GetPawn(), Debuffs, bDead);
+    UCelestFreezeVisual::Sync(GetPawn(), Debuffs, bDead);
     OnStatsChanged();
 }
 
