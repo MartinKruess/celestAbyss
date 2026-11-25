@@ -12,7 +12,7 @@ V = u.Vector
 
 
 def path_material():
-    mat, new = material("M_LunarIncarnationTrail", u.BlendMode.BLEND_ADDITIVE, REVIEW)
+    mat, new = material("M_LunarRisingGold", u.BlendMode.BLEND_ADDITIVE, REVIEW)
     if new:
         mat.set_editor_property("two_sided", True)
         mat.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -27,16 +27,74 @@ float head = exp(-abs(behind)*13.);
 float profile = saturate(1.-abs(UV.y));
 float3 tint = lerp(float3{HOLY_GOLD_CORE},float3(.33,.30,1.3),Layers.r);
 float3 hot = lerp(float3{HOLY_GOLD_HIGHLIGHT},float3(.79,.74,1.7),Layers.r);
-float star = 1.+Layers.b*.35*sin(Age*4.+UV.x*27.);
-float filament = Layers.b > .4 && Layers.b < .6 ? exp(-5.*max(0.,behind)) : 1.;
-return (tint*(.12*profile+1.9*pow(profile,3.))+hot*head*profile*3.)
-    *reveal*Layers.g*star*filament*(1.-smoothstep(5.05,5.8,Age));
+float life = saturate(behind/(1.15+.6*frac(UV.x*4.21)));
+float particle = step(.9,Layers.b);
+float wink = .76+.24*cos(17.*behind+UV.x*19.);
+float star = lerp(1.,sin(life*3.14159)*wink,particle);
+float glyph = step(.42,Layers.b)*(1.-particle);
+float glint = glyph*(.22+.78*pow(saturate(cos(3.7*Age+UV.x*9.)),12.));
+return (tint*(.15*profile+1.85*pow(profile,3.))+hot*profile*(head*2.+glint))
+    *reveal*Layers.g*star*(1.-smoothstep(5.05,5.8,Age));
 """, {"Age":clock, "UV":uv, "Layers":layers})
         output(glow, u.MaterialProperty.MP_EMISSIVE_COLOR)
+        drift = shader(mat, """
+float t=clamp(Age-UV.x,0.,1.75);
+float seed=UV.x*37.;
+return step(.9,Layers.b)*float3(5.*(sin(seed+t*2.)-sin(seed)),
+    6.*(cos(seed+t*1.4)-cos(seed)),t*(29.+22.*frac(seed)));
+""", {"Age":clock, "UV":uv, "Layers":layers})
+        output(drift, u.MaterialProperty.MP_WORLD_POSITION_OFFSET)
         one = expression(mat, u.MaterialExpressionConstant, 300, 350, r=1.)
         output(one, u.MaterialProperty.MP_OPACITY)
         EDIT.recompile_material(mat)
     return mat
+
+
+def moon_object(actors, origin):
+    """Closed, almond-section crescent with two tapered horns."""
+    actor = actors.spawn_actor_from_class(u.DynamicMeshActor, origin + V(0,0,203))
+    actor.set_actor_label("Lunare Inkarnation – schwebende Mondsichel")
+    component = actor.get_dynamic_mesh_component()
+    component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+    points, faces = [], []
+    segments, sides = 64, 12
+    for i in range(segments + 1):
+        t = i / segments
+        a = math.radians(132 + 237*t)
+        thickness = math.sin(math.pi*t)**1.25
+        for j in range(1 if i in (0,segments) else sides):
+            theta = math.tau*j/sides
+            r = 26 + 7.3*thickness*math.cos(theta)
+            points.append(V(r*math.cos(a), 5.7*thickness*math.sin(theta), r*math.sin(a)))
+    for j in range(sides):
+        k = (j+1)%sides
+        faces.append(u.IntVector(0,1+k,1+j))
+        for i in range(segments-2):
+            start = 1+i*sides
+            a,b = start+j,start+k
+            faces.extend((u.IntVector(a,b,b+sides),u.IntVector(a,b+sides,a+sides)))
+        last = len(points)-1-sides
+        faces.append(u.IntVector(last+j,last+k,len(points)-1))
+    buffers = u.GeometryScriptSimpleMeshBuffers()
+    buffers.vertices,buffers.triangles = points,faces
+    mesh = component.get_dynamic_mesh()
+    u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh,buffers)
+    u.GeometryScript_Normals.set_per_vertex_normals(mesh)
+    mat, new = material("M_LunarMoonPearl",u.BlendMode.BLEND_OPAQUE,REVIEW)
+    if new:
+        mat.set_editor_property("two_sided",True)
+        pearl = expression(mat,u.MaterialExpressionConstant3Vector,-450,0,
+                           constant=u.LinearColor(.97,.72,.38,1))
+        output(pearl,u.MaterialProperty.MP_BASE_COLOR)
+        power = expression(mat,u.MaterialExpressionScalarParameter,-450,180,
+                           parameter_name="Radiance",default_value=1.)
+        light = expression(mat,u.MaterialExpressionMultiply,-180,0)
+        connect(pearl,light,"A")
+        connect(power,light,"B")
+        output(light,u.MaterialProperty.MP_EMISSIVE_COLOR)
+        EDIT.recompile_material(mat)
+    component.set_material(0,mat)
+    return actor, component.create_dynamic_material_instance(0)
 
 
 class LunarPreview:
@@ -71,39 +129,41 @@ class LunarPreview:
             return lambda t: V(radius*math.cos(math.tau*t*turns),radius*math.sin(math.tau*t*turns),z)
 
         face = V(0,-1,.25)
-        trace(circle(118,3),lambda t:2.6,0,1.35)
-        trace(circle(125,3),lambda t:1.,.12,1.47,strength=.65)
+        self.moon,self.moon_light = moon_object(actors,origin)
+        trace(circle(118,3),lambda t:2.1,.65,1.95)
+        trace(circle(118,3.1),lambda t:7.4,.65,1.95,strength=.15)
+        trace(circle(125,3),lambda t:1.,.78,2.08,strength=.65)
         for i in range(8):
             angle = math.tau*(i+.5)/8
             def glyph(t):
                 a = angle+(.13+.74*t)*math.tau
-                return V(105*math.cos(angle)+6*math.cos(a),105*math.sin(angle)+6*math.sin(a),3.2)
-            trace(glyph,lambda t:.1+2*math.sin(math.pi*t),.14+1.35*i/8,.4+1.35*i/8,count=26)
-        def spiral(t):
-            a = math.tau*t*1.5
-            radius = 118-61*t-23*math.sin(math.pi*t)**2
-            return V(radius*math.cos(a),radius*math.sin(a),3+172*t)
-        trace(spiral,lambda t:2.8+1.3*math.sin(math.pi*t),1.35,3.35,face)
-        trace(lambda t:spiral(t)+V(0,0,4*math.sin(math.pi*t)**2),
-              lambda t:1.05,1.42,3.42,face,strength=.58)
-        trace(lambda t:circle(57,175)(t+.5),lambda t:1.8,3.35,4.)
-        # From the rim, an ascending filament leads directly into the first horn.
-        trace(lambda t:V(-57+41*t*t,10*math.sin(math.pi*t),175+45*t),
-              lambda t:.9,4.,4.19,face,count=24,star=.5)
-        def moon(t):
-            a=math.radians(130+230*t)
-            return V(25*math.cos(a),0,201+25*math.sin(a))
-        trace(moon,lambda t:.12+7.5*math.sin(math.pi*t)**1.35,4.19,4.85,face,count=86)
-        trace(circle(59,2.5),lambda t:7.,.23,1.14,cool=1.,strength=.32)
+                return V(104*math.cos(angle)+7*math.cos(a),104*math.sin(angle)+7*math.sin(a),3.2)
+            start = .75+1.3*(i+.5)/8
+            for width, strength in ((2.7,1.),(6.,.19)):
+                trace(glyph,lambda t:.08+width*math.sin(math.pi*t),start,start+.16,
+                      count=32,strength=strength,star=.6)
+
+        # Three differently paced paths leave the rim and meet the lower moon.
+        for i,(phase,turns,start,end,width) in enumerate((
+                (0.,1.16,1.95,3.9,2.5),(2.28,.98,2.23,4.30,1.6),(4.12,1.08,2.52,4.69,1.25))):
+            def spiral(t):
+                a = phase+math.tau*turns*t
+                radius = 117*(1-t)**.84
+                return V(radius*math.cos(a),radius*math.sin(a),3+174*t)
+            trace(spiral,lambda t:width*(1.-.57*t),start,end,face,strength=1.-.16*i)
+            trace(spiral,lambda t:3.2*width*(1.-.57*t),start,end,face,strength=.12)
+        trace(circle(59,2.5),lambda t:9.,.08,.65,cool=1.,strength=.26)
         rng=random.Random(206)
-        for _ in range(68):
-            t=rng.random()
-            p=spiral(t)+V(rng.uniform(-14,14),rng.uniform(-14,14),rng.uniform(-8,9))
-            size=rng.uniform(1.2,4.3)
-            at=1.27+2*t+rng.uniform(-.14,.2)
-            for axis in (V(.69,0,0),V(0,0,1)):
-                ribbon([p-axis*size,p,p+axis*size],[.04,size*.22,.04],[at]*3,face,
-                       cool=float(rng.random()<.18),strength=.9,star=1.)
+        for i in range(145):
+            angle=rng.uniform(0,math.tau)
+            cool=i%5==0
+            radius=rng.uniform(18,56) if cool else rng.uniform(111,126)
+            p=V(radius*math.cos(angle),radius*math.sin(angle),rng.uniform(3,8))
+            at=(.18 if cool else .65+1.3*angle/math.tau)+rng.uniform(0,2.95)
+            size=rng.uniform(.8,3.2)
+            for axis in (V(.78,0,0),V(0,0,1),V(0,.78,0)):
+                ribbon([p-axis*size,p,p+axis*size],[.03,size*.27,.03],[at]*3,
+                       V(1,0,0) if axis.y else face,cool=float(cool),strength=.98,star=1.)
         for _ in range(20):
             x,y=rng.uniform(-39,39),rng.uniform(-28,28)
             height=rng.uniform(45,188)
@@ -121,3 +181,9 @@ class LunarPreview:
 
     def update(self, age):
         self.clock.set_scalar_parameter_value("Age",age)
+        appear=min(1.,max(0.,age/.48))
+        fade=min(1.,max(0.,(FINISH-age)/.65))
+        self.moon.set_is_temporarily_hidden_in_editor(appear*fade<=0.)
+        self.moon.set_actor_scale3d(V(1,1,1)*(.001+.999*appear*fade))
+        pulse=math.exp(-((age-3.98)/.23)**2)
+        self.moon_light.set_scalar_parameter_value("Radiance",(.82+.85*pulse)*appear*fade)

@@ -201,7 +201,7 @@ def make_review(focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
-        LUNAR: [("lunar-ring",1.2),("lunar-spirale",2.9),("lunar-sichel",4.98)],
+        LUNAR: [("lunar-mond",.55),("lunar-ring",1.82),("lunar-spirale",3.27),("lunar-sichel",4.71)],
         FROST_SHOWER: [("frost-shower-storm", 1.1), ("frost-shower-gust", 2.5)],
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
