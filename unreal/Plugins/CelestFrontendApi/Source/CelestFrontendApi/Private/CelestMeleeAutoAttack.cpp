@@ -45,14 +45,16 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     if (CelestMeleeAuto::Damage(S->CombatStat(TEXT("physicalAttack")), false) <= 0)
         return false;
     const double RawSpeed = S->Stats.Get(TEXT("attackSpeed"));
-    MeleeCycleSeconds = CelestMeleeAuto::Cycle(RawSpeed, S->DebuffAttackMultiplier());
-    if (!FMath::IsFinite(MeleeCycleSeconds) || MeleeCycleSeconds <= 0)
+    const double AverageCycle = CelestMeleeAuto::Cycle(RawSpeed, S->DebuffAttackMultiplier());
+    if (!FMath::IsFinite(AverageCycle) || AverageCycle <= 0)
         return false;
     CancelHealingAura();
     const double Now = GetWorld()->GetTimeSeconds();
-    AutoAttack.Started(Now, MeleeCycleSeconds);
     if (Now > MeleeComboExpires)
         MeleeSwingIndex = 0;
+    MeleeCycleSeconds = CelestMeleeWeaponContact::SwingCycle(
+        bSpatialContact ? Weapon : CelestMeleeWeaponContact::EWeapon::None, MeleeSwingIndex, AverageCycle);
+    AutoAttack.Started(Now, MeleeCycleSeconds);
     MeleeComboExpires = Now + MeleeCycleSeconds + .15;
     MeleeHitTarget = Target;
     PendingMeleeHand = 0;
@@ -167,12 +169,19 @@ void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim, bool bOf
         {
             const auto& Swing = CelestMeleeWeaponContact::Swing(Weapon, SwingIndex);
             const float Rate = float(Swing.Length() / CycleSeconds);
-            const float Blend = Weapon == CelestMeleeWeaponContact::EWeapon::KnightSword ? .04f : .12f;
-            if (SwingIndex == 0 || !AttackMontage || !Instance->Montage_IsPlaying(AttackMontage))
+            const bool bKnight = Weapon == CelestMeleeWeaponContact::EWeapon::KnightSword;
+            const float Blend = bKnight ? .04f : .12f;
+            const bool bPlaying = AttackMontage && Instance->Montage_IsPlaying(AttackMontage);
+            const bool bNeedsSync = bPlaying && bKnight &&
+                !FMath::IsNearlyEqual(Instance->Montage_GetPosition(AttackMontage), float(Swing.Start), .10f);
+            const bool bRestart = SwingIndex == 0 || !bPlaying || bNeedsSync;
+            if (bRestart)
                 AttackMontage = PlayCombatMontage(Clip, Blend, Blend, Rate, 1, 0.f, true);
             if (AttackMontage)
             {
-                Instance->Montage_SetPosition(AttackMontage, float(Swing.Start));
+                // Small timing differences between confirmed sword strikes must not snap the planted foot.
+                if (bRestart || !bKnight)
+                    Instance->Montage_SetPosition(AttackMontage, float(Swing.Start));
                 Instance->Montage_SetPlayRate(AttackMontage, Rate);
                 return;
             }

@@ -127,8 +127,9 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
         for (const auto& Entry : Weapons)
         {
             const double Distance = Entry.TargetDistance;
-            const auto& Strike = Swing(WeaponForClass(Entry.Class), 0);
-            const float EndTime = float(Strike.ContactEnd / Strike.Length() * CelestMeleeAuto::Cycle(1.) + .02);
+            const auto Weapon = WeaponForClass(Entry.Class);
+            const auto& Strike = Swing(Weapon, 0);
+            const float EndTime = float(Strike.ContactEnd / Strike.Length() * SwingCycle(Weapon, 0, CelestMeleeAuto::Cycle(1.)) + .02);
             Reset(Entry.Class);
             C->MeleeComboExpires = 0.;
             Target->SetActorLocation(FVector(Distance, 0, 150));
@@ -149,6 +150,18 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
             TestEqual(TEXT("A miss clears the pending swing"),C->PendingMeleeHand,INDEX_NONE);
         }
     }
+    const double AverageCycle = CelestMeleeAuto::Cycle(1.3);
+    const double KnightRate = Swing(EWeapon::KnightSword, 0).Length() / SwingCycle(EWeapon::KnightSword, 0, AverageCycle);
+    double ComboTime = 0.;
+    for (int32 Index = 0; Index < 3; ++Index)
+    {
+        const double Cycle = SwingCycle(EWeapon::KnightSword, Index, AverageCycle);
+        TestTrue(TEXT("Knight footwork plays at one source rate across all three swings"),
+            FMath::IsNearlyEqual(Swing(EWeapon::KnightSword, Index).Length() / Cycle, KnightRate));
+        ComboTime += Cycle;
+    }
+    TestTrue(TEXT("Three knight strikes retain the total duration set by attack speed"),
+        FMath::IsNearlyEqual(ComboTime, 3. * AverageCycle));
     C->StopAutoAttack();W->DestroyWorld(false);return true;
 }
 #endif

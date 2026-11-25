@@ -24,6 +24,7 @@ namespace CelestMeleeWeaponContact
     };
 
     const FSwing& Swing(EWeapon Weapon, uint8 Index);
+    double SwingCycle(EWeapon Weapon, uint8 Index, double AverageCycle);
     UAnimSequence* LoadCombo(EWeapon Weapon);
     bool SweepBlade(EWeapon Weapon, AActor& Target, const FTransform& MeshOrigin, uint8 Index, double From, double To);
 }

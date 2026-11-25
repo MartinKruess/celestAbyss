@@ -1,3 +1,18 @@
+## Buff-Karten und Ritter-Auto-Attack – 25. November 2026
+
+Spieler- und Begleiterbuffs teilen sich eine Hover-Karte mit Skillbild, Name, Kategorie,
+Restzeit oder Unendlichzeichen, Kurzbeschreibung und einzelnen Wirkungszeilen.
+Werte mit Plus- bzw. Minuszeichen erscheinen grün bzw. rot.
+
+Im archivierten und im aktiven Ritterclip stimmen Root, Becken, Unterschenkel,
+Füße und Fuß-IK über alle 219 Stichproben positionsgenau überein. Die Fuß-IK-Marker
+liegen weniger als 0,00001 cm neben den zugehörigen Fußknochen. Der Fehler trat
+nach dem Wechsel auf drei Klingenkontaktphasen mit ursprünglich gleich langen
+Angriffstakten auf. Dadurch lief die letzte Phase fast doppelt so schnell wie
+die erste. Die drei Angriffsabstände folgen nun den Anteilen im Clip und ergeben
+in Summe die bisherige Dauer der Dreierkombo. Kleine Abweichungen zwischen
+Bestätigung und laufender Animationsposition springen nicht direkt um.
+
 ## Ritteranimationen und Schildpaket – 22. November 2026
 
 Die Spiel- und Testprojekte laden die Ritteranimationen aus `/Game/Combat/Animations/Shield`. Rüstungsbrecher #19 lädt `A_Knight_019_Ruestungsbrecher_Quinn`, Brecher des Geistes #55 lädt `A_Knight_055_BrecherDesGeistes_Quinn` und Schildstoß #94 lädt `A_Knight_094_Schildstoss_Quinn`. Die Autoattack-Kombo lädt `A_OneHand_ClubCombo_Quinn`. `A_SwordShield_PowerUp_Quinn` bleibt als Kandidat ohne Skillbindung. Schildsturm #95 und Donnernde Lanze #23 verwenden die gemeinsamen `A_ShieldStorm_*_Quinn`-Clips. Alle diese Sequenzen verwenden `/Game/Characters/Mannequins/Meshes/SK_Mannequin`. Unreal verifizierte bei den umbenannten Clips Bildrate, Dauer, Tracknamen und die Posen von Root, Becken, Händen, Füßen und Fuß-IK an jedem Animationsframe.

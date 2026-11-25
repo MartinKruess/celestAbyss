@@ -115,6 +115,16 @@ const CelestMeleeWeaponContact::FSwing& CelestMeleeWeaponContact::Swing(EWeapon 
     return Profile(Weapon).Swings[Index % SwingCount];
 }
 
+double CelestMeleeWeaponContact::SwingCycle(EWeapon Weapon, uint8 Index, double AverageCycle)
+{
+    if (Weapon != EWeapon::KnightSword)
+        return AverageCycle;
+    // Each step keeps its authored share of the combo. Attack speed still sets the total.
+    const auto& Swings = Profile(Weapon).Swings;
+    return AverageCycle * SwingCount * Swing(Weapon, Index).Length() /
+        (Swings[SwingCount - 1].End - Swings[0].Start);
+}
+
 UAnimSequence* CelestMeleeWeaponContact::LoadCombo(EWeapon Weapon)
 {
     static TWeakObjectPtr<UAnimSequence> Clips[int32(EWeapon::KnightSword)];
