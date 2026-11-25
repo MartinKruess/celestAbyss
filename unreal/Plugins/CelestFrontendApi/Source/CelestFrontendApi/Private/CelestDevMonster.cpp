@@ -54,11 +54,43 @@ bool ACelestDevMonster::CanTargetCompanion(const ACelestCompanionActor* Pet) con
     return State && State->bCharacterLoaded && !State->bDead && PC->GetPawn() &&
         !CelestDevMap::IsInTown(PC->GetPawn());
 }
-bool ACelestDevMonster::RegisterCompanionHit(ACelestCompanionActor* Pet)
+void ACelestDevMonster::ClearThreat()
 {
-    if (!HasAuthority() || !bConfigured || bDead) return false;
-    if (Behavior==ECelestDevMonsterState::Idle) EngageCompanion(Pet);
-    return EnemyCompanion.IsValid();
+    Super::ClearThreat();
+    CompanionThreat.Reset();
+}
+
+void ACelestDevMonster::RegisterCompanionHit(ACelestCompanionActor* Pet,double Damage)
+{
+    if (!HasAuthority() || !bConfigured || !IsAlive() || Behavior==ECelestDevMonsterState::Returning ||
+        !CanTargetCompanion(Pet) || !FMath::IsFinite(Damage) || Damage<=0.) return;
+    double& ThreatValue=CompanionThreat.FindOrAdd(Pet);
+    ThreatValue=FMath::Min(1e15,ThreatValue+Damage);
+    SelectThreatTarget();
+}
+
+bool ACelestDevMonster::SelectThreatTarget()
+{
+    double Highest;
+    auto* Player=Cast<ACelestPlayerController>(HighestThreatTarget(&Highest));
+    ACelestCompanionActor* BestPet=nullptr;
+    for (auto It=CompanionThreat.CreateIterator(); It; ++It)
+    {
+        auto* Pet=It.Key().Get();
+        if (!CanTargetCompanion(Pet)) { It.RemoveCurrent(); continue; }
+        if (It.Value()>Highest || (It.Value()==Highest && Pet==EnemyCompanion.Get()))
+        {
+            Highest=It.Value();
+            BestPet=Pet;
+        }
+    }
+    if (BestPet)
+    {
+        if (BestPet!=EnemyCompanion.Get()) EngageCompanion(BestPet);
+        return true;
+    }
+    if (Player && Player!=Enemy.Get()) Engage(Player);
+    return Player!=nullptr;
 }
 
 bool ACelestDevMonster::CanSeeCompanion(const ACelestCompanionActor* Pet) const
@@ -70,12 +102,15 @@ bool ACelestDevMonster::CanSeeCompanion(const ACelestCompanionActor* Pet) const
 }
 void ACelestDevMonster::EngageCompanion(ACelestCompanionActor* Pet)
 {
-    if (!CanTargetCompanion(Pet) || Behavior!=ECelestDevMonsterState::Idle) return;
+    if (!CanTargetCompanion(Pet) || Behavior==ECelestDevMonsterState::Returning) return;
+    if (Behavior==ECelestDevMonsterState::Idle)
+    {
+        EngagementOrigin=GetActorLocation();
+        NextAttack=GetWorld()->GetTimeSeconds()+.5;
+    }
     EnemyCompanion=Pet;
     Enemy.Reset();
-    EngagementOrigin=GetActorLocation();
     LastProgress=GetWorld()->GetTimeSeconds();
-    NextAttack=LastProgress+.5;
     PreviousDistance=1e9;
     Behavior=ECelestDevMonsterState::Chasing;
     RefreshCreature();
@@ -148,7 +183,7 @@ void ACelestDevMonster::StepAi()
         if(FVector::Dist2D(GetActorLocation(),WanderPoint)>30)MoveToward(WanderPoint,Speed*.5);
         return;
     }
-    if(auto* Preferred=Cast<ACelestPlayerController>(HighestThreatTarget()))if(Preferred!=Enemy.Get())Engage(Preferred);
+    SelectThreatTarget();
     if (auto* Pet=EnemyCompanion.Get(); CanTargetCompanion(Pet))
     {
         const double Distance=FVector::Dist(GetActorLocation(),Pet->GetActorLocation());

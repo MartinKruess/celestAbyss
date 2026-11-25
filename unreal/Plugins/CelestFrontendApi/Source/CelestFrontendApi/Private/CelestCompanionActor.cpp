@@ -1,5 +1,7 @@
 #include "CelestCompanionActor.h"
 #include "CelestDevMap.h"
+#include "CelestDevMonster.h"
+#include "CelestTargeting.h"
 #include "CelestCharacter.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionCare.h"
@@ -430,17 +432,23 @@ void ACelestCompanionActor::EndPlay(EEndPlayReason::Type Reason)
     Super::EndPlay(Reason);
 }
 
-void ACelestCompanionActor::AssistAgainst(ACelestCreature* Target)
+void ACelestCompanionActor::SetOrderedTarget(ACelestCreature* Target)
 {
-    if(IsRecalling())return;
+    bHasOwnerOrder=true;
+    if (SlimeAttackStartedAt>=0 && SlimeAttackTarget.Get()!=Target) CancelSlimeAttack();
     AssistTarget=Target;
-    AssistUntil=GetWorld()->GetTimeSeconds()+8.;
 }
 
-ACelestCreature* ACelestCompanionActor::RecentAssistTarget() const
+void ACelestCompanionActor::AssistAgainst(ACelestCreature* Target)
+{
+    if(IsRecalling() || bHasOwnerOrder)return;
+    AssistTarget=Target;
+}
+
+ACelestCreature* ACelestCompanionActor::GetAssistTarget() const
 {
     auto* Target=AssistTarget.Get();
-    return Target && Target->IsAlive() && GetWorld()->GetTimeSeconds()<AssistUntil ? Target : nullptr;
+    return Target && Target->IsAlive() ? Target : nullptr;
 }
 
 void ACelestCompanionActor::Step()
@@ -460,11 +468,16 @@ void ACelestCompanionActor::Step()
     if(SummonProfile&&SummonStartedAt>=0&&Now<SummonStartedAt+SummonProfile->Duration)return;
     const bool CombatAllowed = !CelestDevMap::IsInTown(Pawn) && !CelestDevMap::IsInTown(this);
     if (!CombatAllowed && SlimeAttackStartedAt >= 0) CancelSlimeAttack();
-    auto* ExpressionTarget=RecentAssistTarget();
-    if(!ExpressionTarget)ExpressionTarget=Pawn->CompanionAttackTarget();
+    auto* Target=GetAssistTarget();
+    if (Target && FVector::DistSquared(Target->GetActorLocation(),Pawn->GetActorLocation())>
+        FMath::Square(CelestTargeting::ReleaseRange)) Target=nullptr;
+    if (!CombatAllowed || CelestDevMap::IsInTown(Target)) Target=nullptr;
+    if (auto* Monster=Cast<ACelestDevMonster>(Target); Monster && Monster->Behavior==ECelestDevMonsterState::Returning)
+        Target=nullptr;
+    if (!Target && SlimeAttackStartedAt>=0) CancelSlimeAttack();
+    AssistTarget=Target;
     const bool Combat=SlimeAttackStartedAt>=0&&Now<SlimeAttackStartedAt+SlimeAttackDuration;
-    UpdateSlimeExpression(Combat||(ExpressionTarget&&ExpressionTarget->IsAlive()&&
-        FVector::DistSquared(ExpressionTarget->GetActorLocation(),Pawn->GetActorLocation())<=FMath::Square(1200.)));
+    UpdateSlimeExpression(Combat || Target!=nullptr);
     RefreshSupport(Pet->Trust);
     const auto Stats=CelestCompanions::StatsAtLevel(*Data,Level,Pet->Trust,SupportBonus());
     const auto ApplyAttack=[&](ACelestCreature* Victim)
@@ -484,8 +497,7 @@ void ACelestCompanionActor::Step()
         auto* Victim=SlimeAttackTarget.Get();
         if(Age>=SlimeAttackDuration)CancelSlimeAttack();
         else if(!bSlimeContactResolved&&(CelestDevMap::IsInTown(Victim)||!IsValid(Victim)||!Victim->IsAlive()||
-            !CelestCombatRange::VisibleWithin(this,Victim,CompanionAttackRange)||
-            FVector::DistSquared(Victim->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.)))
+            !CelestCombatRange::VisibleWithin(this,Victim,CompanionAttackRange)))
             CancelSlimeAttack();
         else
         {
@@ -494,13 +506,8 @@ void ACelestCompanionActor::Step()
             return;
         }
     }
-    auto* Target=RecentAssistTarget();
-    if (!Target) Target=Pawn->CompanionAttackTarget();
-    if (!CombatAllowed || CelestDevMap::IsInTown(Target)) Target=nullptr;
     if(Target)UpdateHungerHint(false);
     const FVector Follow=Pawn->GetActorLocation()-Pawn->GetActorForwardVector()*110.+Pawn->GetActorRightVector()*90.*Side;
-    if (Target && FVector::DistSquared(Target->GetActorLocation(),Pawn->GetActorLocation())>FMath::Square(1200.))
-        Target=nullptr;
     if (Target && Target==UnreachableTarget.Get() && Now<RetryUnreachableAt &&
         FVector::DistSquared(Target->GetActorLocation(),UnreachableTargetLocation)<FMath::Square(120.))
         Target=nullptr;

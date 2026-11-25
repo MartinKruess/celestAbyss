@@ -511,7 +511,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestNotNull(TEXT("Second summoned pet is present for assist"),SecondPet);
     const auto RewardKill=[&](bool bContributes=false)
     {
-        auto* Enemy=World->SpawnActor<ACelestCreature>(FVector(3800,900,300),FRotator::ZeroRotator);
+        auto* Enemy=World->SpawnActor<ACelestCreature>(FVector(3300,1400,150),FRotator::ZeroRotator);
         Enemy->InitializeCreature(1,80,0,1);
         if (bContributes)
         {
@@ -521,13 +521,14 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
             TestTrue(TEXT("Another player lands a direct hit"),Enemy->TakeDamage(1.f,Hit,OtherPlayer,OtherPlayer)>0.f);
             if (ContributingPet && SecondPet)
                 TestTrue(TEXT("Another player's hit signals neither pet"),
-                    ContributingPet->RecentAssistTarget()!=Enemy && SecondPet->RecentAssistTarget()!=Enemy);
+                    ContributingPet->GetAssistTarget()!=Enemy && SecondPet->GetAssistTarget()!=Enemy);
             OtherPlayer->Destroy();
-            Enemy->TakeDamage(1.f,Hit,PC,PC->GetPawn());
+            Tamer->ServerOrderCompanionAttack_Implementation(Enemy);
             if (ContributingPet)
-                TestTrue(TEXT("A player hit signals the active pet without player auto-attacks"),ContributingPet->RecentAssistTarget()==Enemy);
+                TestTrue(TEXT("An attack order signals the first pet before impact"),ContributingPet->GetAssistTarget()==Enemy);
             if (SecondPet)
-                TestTrue(TEXT("The same hit signals the owner's second pet"),SecondPet->RecentAssistTarget()==Enemy);
+                TestTrue(TEXT("The same order signals the owner's second pet"),SecondPet->GetAssistTarget()==Enemy);
+            Enemy->TakeDamage(1.f,Hit,PC,PC->GetPawn());
             Enemy->bUseMonsterArmor=true;
             Enemy->PhysicalDefense=60.;
             Hit.bHasAttackerRatings=true;
@@ -652,8 +653,15 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     PetEnemy->StepAi();
     TestEqual(TEXT("An aggressive monster acquires the nearby pet"),PetEnemy->Behavior,ECelestDevMonsterState::Chasing);
     TestFalse(TEXT("The closer pet is targeted ahead of the player"),PetEnemy->Enemy.IsValid());
-    TestTrue(TEXT("A monster can retaliate against the companion itself"),PetEnemy->RegisterCompanionHit(Restored));
+    PetEnemy->RegisterCompanionHit(Restored,1.);
     TestFalse(TEXT("Pet retaliation does not lock onto its owner"),PetEnemy->Enemy.IsValid());
+    PetEnemy->AddThreat(PC,5.,false);
+    TestTrue(TEXT("Player takes the lead on higher threat"),PetEnemy->Enemy.Get()==PC);
+    for (int32 Swing=0; Swing<4; ++Swing) PetEnemy->RegisterCompanionHit(Restored,1.);
+    TestTrue(TEXT("Equal pet threat keeps the incumbent player"),PetEnemy->Enemy.Get()==PC);
+    PetEnemy->RegisterCompanionHit(Restored,1.);
+    TestFalse(TEXT("Accumulated pet threat overtakes the player"),PetEnemy->Enemy.IsValid());
+    TestEqual(TEXT("Pet hits do not add owner threat"),PetEnemy->Threat.FindChecked(PC).Value,5.);
     Restored->ReceiveMonsterHit(*Source,{20.,0.});
     TestTrue(TEXT("Incoming damage lowers the HUD health fraction"),Restored->GetHealthFraction()<1.f && Restored->IsAlive());
     Restored->ReceiveMonsterHit(*Source,{100000.,0.});
@@ -868,7 +876,7 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestFalse(TEXT("Summoned slime hides the wolf cube"),Cast<UStaticMeshComponent>(SlimePet->GetRootComponent())->IsVisible());
     TestEqual(TEXT("Summoned slime uses its actual pet health"),SlimePet->MaxHealth,24.);
     auto* SlimeVictim=World->SpawnActor<ACelestCreature>(FVector(5680,-1000,300),FRotator::ZeroRotator);SlimeVictim->InitializeCreature(1,500,0,1);
-    SlimePet->AssistAgainst(SlimeVictim);SlimePet->Step();
+    SlimePet->SetOrderedTarget(SlimeVictim);SlimePet->Step();
     TestTrue(TEXT("Pet slime begins its jump before contact"),SlimePet->SlimeAttackStartedAt>=0);
     TestEqual(TEXT("Pet slime deals no damage during windup"),SlimeVictim->Health,500.);
     // Remove random hit/miss variation from this presentation/once-only regression.
@@ -879,6 +887,36 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestTrue(TEXT("Slime resolves contact once even if it misses"),SlimePet->bSlimeContactResolved);
     const double SlimeVictimHealth=SlimeVictim->Health;SlimePet->Step();
     TestEqual(TEXT("Same contact cannot deal damage twice"),SlimeVictim->Health,SlimeVictimHealth);
+    const FVector OwnerBeforeRetreat=Tamer->GetActorLocation();
+    Tamer->SetActorLocation(OwnerBeforeRetreat+FVector(1200,0,0));
+    World->TimeSeconds+=9.;
+    SlimePet->Step();
+    TestTrue(TEXT("Without another owner attack the pet starts a fresh swing after a retreat"),
+        SlimePet->SlimeAttackTarget.Get()==SlimeVictim && !SlimePet->bSlimeContactResolved &&
+        FMath::IsNearlyEqual(SlimePet->SlimeAttackStartedAt,World->GetTimeSeconds()));
+    World->TimeSeconds+=SlimePet->SlimeAttackDuration*.5;
+    SlimePet->Step();
+    TestTrue(TEXT("The distant owner's pet resolves its own contact"),
+        SlimePet->SlimeAttackStartedAt>=0 && SlimePet->bSlimeContactResolved);
+    SlimeVictim->bDead=true;
+    SlimePet->Step();
+    SlimeVictim->bDead=false;
+    TestNull(TEXT("The previous engagement is forgotten when the victim dies"),SlimePet->GetAssistTarget());
+    Tamer->SetActorLocation(OwnerBeforeRetreat);
+    SlimePet->SetOrderedTarget(SlimeVictim);
+    Tamer->ServerUpdateAutoAttackTarget_Implementation(Source);
+    TestTrue(TEXT("Selecting another enemy keeps the pet on its ordered target"),SlimePet->GetAssistTarget()==SlimeVictim);
+    SlimePet->SetOrderedTarget(Source);
+    SlimePet->AssistAgainst(SlimeVictim);
+    TestTrue(TEXT("Retaliation cannot undo an explicit switch"),SlimePet->GetAssistTarget()==Source);
+    Tamer->ServerUpdateAutoAttackTarget_Implementation(nullptr);
+    SlimePet->AssistAgainst(SlimeVictim);
+    TestNull(TEXT("Deselecting recalls the pet even under attack"),SlimePet->GetAssistTarget());
+    SlimePet->SetOrderedTarget(SlimeVictim);
+    Tamer->SetActorLocation(OwnerBeforeRetreat+FVector(3000,0,0));
+    SlimePet->Step();
+    TestNull(TEXT("Leaving the combat radius releases a living target"),SlimePet->GetAssistTarget());
+    Tamer->SetActorLocation(OwnerBeforeRetreat);
     const auto BeforeTint=CaughtSlime;
     SlimePet->UpdateSlimeVisual();
     TestTrue(TEXT("An initially visible slime never replays growth"),SlimePet->GrowthStartedAt<0.);

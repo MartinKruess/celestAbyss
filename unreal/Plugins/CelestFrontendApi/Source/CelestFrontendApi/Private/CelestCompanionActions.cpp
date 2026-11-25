@@ -1,4 +1,7 @@
 #include "CelestCharacter.h"
+#include "CelestCombatRange.h"
+#include "CelestDevMap.h"
+#include "CelestTargeting.h"
 #include "CelestCompanionActor.h"
 #include "CelestSummonProfile.h"
 #include "CelestCompanionState.h"
@@ -475,10 +478,17 @@ void ACelestGameMode::RemoveCompanions(ACelestPlayerController* Player)
     for (auto* Pet : ActivePets(GetWorld(),Player,true)) Pet->Destroy();
 }
 
-ACelestCreature* ACelestCharacter::CompanionAttackTarget() const
+void ACelestCharacter::ServerOrderCompanionAttack_Implementation(ACelestCreature* Target)
 {
-    auto* Target=AutoAttackTarget.Get();
-    return AutoAttack.bEnabled && IsValid(Target) && Target->IsAlive() ? Target : nullptr;
+    auto* Player=Cast<ACelestPlayerController>(GetController());
+    auto* State=GetPlayerState<ACelestPlayerState>();
+    if (!HasAuthority() || !Player || !State || !State->bCharacterLoaded || State->bDead) return;
+    if (Target && (!IsValid(Target) || !Target->IsAlive() || Target->GetWorld()!=GetWorld() ||
+        State->Health.Current<=0 || CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(Target) ||
+        !CelestCombatRange::VisibleWithin(this,Target,CelestTargeting::ReleaseRange))) return;
+    for (AActor* Owned : Player->Children)
+        if (auto* Pet=Cast<ACelestCompanionActor>(Owned); IsValid(Pet) && Pet->IsAlive())
+            Pet->SetOrderedTarget(Target);
 }
 
 void ACelestCharacter::StartCompanionCast(const FCelestSkillSummary& Skill)

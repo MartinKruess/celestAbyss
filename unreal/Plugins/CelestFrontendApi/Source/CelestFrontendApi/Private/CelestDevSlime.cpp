@@ -66,7 +66,7 @@ bool ACelestDevSlime::UpdatePendingAttack()
     auto* Player=PendingPlayer.Get();auto* Pet=PendingPet.Get();
     AActor* Target=Pet?static_cast<AActor*>(Pet):Player?Player->GetPawn():nullptr;
     if(!IsValid(Target)||!IsAlive()||IsStunned()||IsBeingKnockedBack()||Behavior!=ECelestDevMonsterState::Chasing||
-        (Player&&(!Enemy.IsValid()||Enemy->GetPlayerState<ACelestPlayerState>()!=Player))||(Pet&&Enemy.IsValid())||
+        (Player&&(!Enemy.IsValid()||Enemy->GetPlayerState<ACelestPlayerState>()!=Player))||(Pet&&Pet!=EnemyCompanion.Get())||
         GetAttackSpeedMultiplier()<=0||(Player&&(!Player->bCharacterLoaded||Player->Health.Current<=0||Player->IsStealthed()))||
         (Pet&&!Pet->IsAlive())||CelestDevMap::IsInTown(Target)||
         FVector::Dist2D(GetActorLocation(),Target->GetActorLocation())>250.||

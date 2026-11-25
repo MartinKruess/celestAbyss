@@ -30,8 +30,8 @@ public:
     TMap<TWeakObjectPtr<AController>,FThreatEntry> Threat;
     virtual void ForgetThreat(AController* Source);
     virtual void AddThreat(AController* Source,double Amount,bool bFromDamage=true);
-    AController* HighestThreatTarget();
-    void ClearThreat(){Threat.Reset();}
+    AController* HighestThreatTarget(double* OutPriority=nullptr);
+    virtual void ClearThreat(){Threat.Reset();}
     struct FReplayMark
     {
         TWeakObjectPtr<class ACelestPlayerState> Source;

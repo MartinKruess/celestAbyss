@@ -312,7 +312,7 @@ bool ACelestCharacter::ValidateMagicTarget(ACelestCreature *Target) const
 }
 void ACelestCharacter::ServerCastUnarmedMagic_Implementation(ACelestCreature *Target)
 {
-    TryUnarmedMagic(Target, false);
+    if (TryUnarmedMagic(Target, false)) ServerOrderCompanionAttack_Implementation(Target);
 }
 void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature *Target)
 {
@@ -339,6 +339,7 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature *Ta
             PC->ClientInventoryNotice(TEXT("Fuer diese Klasse ist noch kein Autoangriff angeschlossen."));
         return;
     }
+    ServerOrderCompanionAttack_Implementation(Target);
     AutoAttack.bEnabled = true;
     AutoAttackTarget = Target;
     if (auto *PC = Cast<ACelestPlayerController>(GetController()))
@@ -346,17 +347,8 @@ void ACelestCharacter::ServerToggleAutoAttack_Implementation(ACelestCreature *Ta
 }
 void ACelestCharacter::ServerUpdateAutoAttackTarget_Implementation(ACelestCreature *Target)
 {
-    CancelMagicWindup();
-    CancelSkillCast();
-    if (!AutoAttack.bEnabled)
-        return;
-    if (!IsValid(Target) || Target->bDead || Target->GetWorld() != GetWorld())
-    {
-        StopAutoAttack();
-        return;
-    }
-    CancelMagicWindup();
-    AutoAttackTarget = Target;
+    if (!Target) ServerOrderCompanionAttack_Implementation(nullptr);
+    StopAutoAttack();
 }
 void ACelestCharacter::StopAutoAttack()
 {

@@ -70,7 +70,7 @@ void ACelestPlayerController::QueueAttackApproach(ACelestCreature* Target,double
     {CancelAttackApproach();ClientInventoryNotice(TEXT("Angriff: bitte anhalten; Ziel muss sichtbar und innerhalb von 20 Metern sein."));return;}
     CancelAttackApproach();
     if(auto* C=Cast<ACelestCharacter>(GetPawn()))
-    {if(C->HasAuthority())C->ServerCancelCombatAction_Implementation();else C->ServerCancelCombatAction();C->SetRunning(false);}
+    {if(C->HasAuthority())C->ServerCancelCombatAction_Implementation();else C->ServerCancelCombatAction();C->SetRunning(false); C->ServerOrderCompanionAttack(Target);}
     ApproachTarget=Target;ApproachRange=Range;ApproachBar=Bar;ApproachIndex=Index;ApproachNumber=Number;bApproachAuto=bAuto;
     ApproachStarted=ApproachProgress=GetWorld()->GetTimeSeconds();ApproachPosition=GetPawn()->GetActorLocation();
 }

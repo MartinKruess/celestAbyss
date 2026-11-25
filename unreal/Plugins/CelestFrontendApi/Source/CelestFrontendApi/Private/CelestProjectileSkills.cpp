@@ -97,6 +97,10 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         Notice(*Skill->BuffUnavailableReason);
         return;
     }
+    if (Target && Skill->ProjectileRanks.IsValidIndex(Skill->LearnedLevel-1) &&
+        State->CanAffordSkillMana(Skill->ProjectileRanks[Skill->LearnedLevel-1].Mana,Skill->Number) &&
+        State->SkillCooldownRemaining(Skill->Number,GetWorld()->GetTimeSeconds())<=0.)
+        ServerOrderCompanionAttack_Implementation(Target);
     if (CelestArrow::CanUseSkill(State->Character.ClassKey, Skill->Number))
     {
         StartArrowSkillCast(*Skill, Target);

@@ -10,5 +10,5 @@ namespace CelestTargeting
     inline double CenterScore(FVector2D Screen,int32 Width,int32 Height)
     {return FVector2D(Screen.X/Width-.5,Screen.Y/Height-.5).SizeSquared();}
     inline int32 NextIndex(int32 Current,int32 Count)
-    {return Count<=0||(Count==1&&Current==0)?INDEX_NONE:Current==INDEX_NONE?0:(Current+1)%Count;}
+    {return Current+1<Count ? Current+1 : INDEX_NONE;}
 }

@@ -165,7 +165,7 @@ public:
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveStart(int32 SkillNumber, float WindupSeconds);
     UFUNCTION(NetMulticast, Reliable) void MulticastButcherShockwaveRelease();
     void StopAutoAttack();
-    class ACelestCreature* CompanionAttackTarget() const;
+    UFUNCTION(Server,Reliable) void ServerOrderCompanionAttack(class ACelestCreature* Target);
     bool IsCastingSkill() const { return CastingSkill!=0; }
     bool IsCastingLifeTransfer() const { return CastingSkill==250; }
     void EnforceDebuffControls();

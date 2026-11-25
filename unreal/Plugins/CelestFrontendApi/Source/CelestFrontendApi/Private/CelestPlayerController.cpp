@@ -179,9 +179,16 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
         CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;
     }
     const auto& Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];
-    if(Skill->Number==8||Skill->Number==40||Skill->Number==99||Skill->Number==106||Skill->Number==109||Skill->Number==127||Skill->Number==180||Skill->Number==227||Skill->Number==258){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
-    if(Skill->Number==230){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
-    if(Rank.AreaRadiusCentimeters>0){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);return;}
+    if (Rank.AreaRadiusCentimeters>0 || Skill->Number==230 || Skill->Number==8 || Skill->Number==40 ||
+        Skill->Number==99 || Skill->Number==106 || Skill->Number==109 || Skill->Number==127 ||
+        Skill->Number==180 || Skill->Number==227 || Skill->Number==258)
+    {
+        if (auto* Selected=TrainingTarget.Get(); Selected && State->CanAffordSkillMana(Rank.Mana,Skill->Number))
+            CharacterPawn->ServerOrderCompanionAttack(Selected);
+        CancelAttackApproach();
+        CharacterPawn->ServerCastToolbarSkill(Bar,Index,nullptr);
+        return;
+    }
     if(!State->CanAffordSkillMana(Rank.Mana,Skill->Number)){ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;

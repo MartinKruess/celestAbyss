@@ -72,16 +72,12 @@ float ACelestCreature::TakeDamage(float Damage, const FDamageEvent& Event, ACont
     }
     const double Applied = FMath::Min(Health,Resolved);
     Health -= Applied;
-    if (!bCompanionAttack && Health>0 && !Prepared.bPeriodic && !Prepared.bReplay)
-    {
-        if (auto* Player=Cast<ACelestPlayerController>(EventInstigator); IsValid(Player))
-            for (AActor* OwnedActor : Player->Children)
-                if (auto* Pet=Cast<ACelestCompanionActor>(OwnedActor); IsValid(Pet) && Pet->IsAlive())
-                    Pet->AssistAgainst(this);
-    }
     auto* Monster=Cast<ACelestDevMonster>(this);
-    if(Health>0 && (!bCompanionAttack || !Monster || !Monster->RegisterCompanionHit(Cast<ACelestCompanionActor>(Causer))))
-        AddThreat(EventInstigator,Applied);
+    if (Health>0)
+    {
+        if (Monster && bCompanionAttack) Monster->RegisterCompanionHit(Cast<ACelestCompanionActor>(Causer),Applied);
+        else AddThreat(EventInstigator,Applied);
+    }
     CollectReplayDamage(Applied,*Effective,EventInstigator);
     ApplyHitHealing(Applied,*Effective,EventInstigator);
     ReportDamageNumber(Applied,*Effective,EventInstigator,Outcome.bCritical);

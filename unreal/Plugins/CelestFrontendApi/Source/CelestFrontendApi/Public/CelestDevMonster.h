@@ -30,13 +30,15 @@ public:
     virtual void AddThreat(AController* Source,double Amount,bool bFromDamage=true) override;
     void StepAi();
     bool Engage(class ACelestPlayerController* Player);
-    bool RegisterCompanionHit(class ACelestCompanionActor* Pet);
+    void RegisterCompanionHit(class ACelestCompanionActor* Pet,double Damage);
+    virtual void ClearThreat() override;
     void ReturnHome();
     UPROPERTY(ReplicatedUsing=RefreshCreature) bool bAggressive=false;
     UPROPERTY(ReplicatedUsing=RefreshCreature) ECelestDevMonsterState Behavior=ECelestDevMonsterState::Idle;
     FVector EngagementOrigin=FVector::ZeroVector;
     TWeakObjectPtr<class ACelestPlayerController> Enemy;
 protected:
+    TWeakObjectPtr<class ACelestCompanionActor> EnemyCompanion;
     virtual void PerformAttack(class ACelestPlayerState* Player,class ACelestCompanionActor* Pet);
     virtual bool UpdatePendingAttack() { return false; }
     virtual void RefreshCreature() override;
@@ -46,7 +48,8 @@ private:
     FVector SpawnPoint=FVector::ZeroVector,WanderPoint=FVector::ZeroVector;
     double NextWander=0,NextAttack=0,LastProgress=0,PreviousDistance=0,IgnoreAggroUntil=0;
     FTimerHandle AiTimer;
-    TWeakObjectPtr<class ACelestCompanionActor> EnemyCompanion;
+    TMap<TWeakObjectPtr<class ACelestCompanionActor>,double> CompanionThreat;
+    bool SelectThreatTarget();
     bool bConfigured=false;
     bool MoveToward(FVector Goal,double Speed);
     bool VisiblePlayer(class ACelestPlayerController* Player) const;

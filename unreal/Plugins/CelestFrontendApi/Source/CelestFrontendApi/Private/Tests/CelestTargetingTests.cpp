@@ -19,7 +19,8 @@ bool FCelestTargetingTest::RunTest(const FString&)
 {
     using namespace CelestTargeting;
     TestEqual(TEXT("Initial Tab uses first ranked candidate"),NextIndex(INDEX_NONE,3),0);
-    TestEqual(TEXT("Tab cycles multiple candidates"),NextIndex(2,3),0);
+    TestEqual(TEXT("Tab advances to the next enemy"),NextIndex(0,3),1);
+    TestEqual(TEXT("Tab after the final enemy clears selection"),NextIndex(2,3),INDEX_NONE);
     TestEqual(TEXT("Repeated Tab clears the only candidate"),NextIndex(0,1),INDEX_NONE);
     TestEqual(TEXT("No candidates clears selection"),NextIndex(0,0),INDEX_NONE);
     TestTrue(TEXT("Screen centre takes priority"),CenterScore({500,400},1000,800)<CenterScore({100,400},1000,800));

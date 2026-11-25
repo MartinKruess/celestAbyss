@@ -15,8 +15,9 @@ public:
     void Configure(const struct FCelestCompanionRecord& Record, class ACelestCharacter* Pawn,int32 Index);
     FString PetId;
     void UpdateLevel(int32 NewLevel);
+    void SetOrderedTarget(class ACelestCreature* Target);
     void AssistAgainst(class ACelestCreature* Target);
-    class ACelestCreature* RecentAssistTarget() const;
+    class ACelestCreature* GetAssistTarget() const;
     int32 GetHudFormationSlot() const { return HudFormationSlot; }
     float GetHealthFraction() const { return HealthFraction; }
     bool IsRecalling() const { return RecallStartedAt>=0.; }
@@ -170,8 +171,8 @@ private:
     double RetryUnreachableAt=0.;
     double LastCloseToOwner=0.;
     double NextAttack=0.;
+    bool bHasOwnerOrder=false;
     TWeakObjectPtr<class ACelestCreature> AssistTarget;
-    double AssistUntil=0.;
 };
 
 UCLASS()
