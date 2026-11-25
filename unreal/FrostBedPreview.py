@@ -37,6 +37,8 @@ def fern_material():
 class FrostBed:
     def __init__(self, spawn, rime):
         rng = random.Random(2917)
+        needles = []
+        needle_rng = random.Random(2931)
         self.veins = spawn("Eisblumen – verzweigter Bodenreif", u.Vector(0, 0, .42), fern_material())
         vertices, colors, triangles = [], [], []
 
@@ -61,6 +63,22 @@ class FrostBed:
                     forks.append((x, y, heading + side*rng.uniform(.49, 1.05),
                                   length*rng.uniform(.17, .43)*(1.-.4*t),
                                   half*rng.uniform(.37, .68), age, speed*rng.uniform(.62, 1.15), depth-1))
+                # Short paired needles give the larger side branches a feathery edge.
+                # Queue them separately to preserve the paths of the original veins.
+                if depth == 1 and 0 < j < steps-1:
+                    for side in (-1, 1):
+                        if needle_rng.random() < .84:
+                            reach = length * needle_rng.uniform(.20, .48) * (1. - .52*t)
+                            needles.append((x, y, heading + side*needle_rng.uniform(.65, 1.1),
+                                            reach, max(.23, half*.50), age,
+                                            speed*needle_rng.uniform(.60, .89), 0))
+                elif depth == 2 and j in (2, 5, 8, 10):
+                    # An extra fan fills some of the open spaces between primary forks.
+                    side = -1 if j % 2 else 1
+                    for spread in (.56, .83, 1.05):
+                        needles.append((x, y, heading + side*spread,
+                                        length*needle_rng.uniform(.12, .25), max(.35, half*.36),
+                                        age, speed*.82, 0))
                 heading += rng.uniform(-.17, .17)
                 x += math.cos(heading)*length/steps
                 y += math.sin(heading)*length/steps
@@ -75,6 +93,8 @@ class FrostBed:
             heading = math.atan2(rng.uniform(-15, 15)-y, rng.uniform(-18, 18)-x)
             branch(x, y, heading, math.hypot(x,y)*rng.uniform(.83, 1.08),
                    rng.uniform(.78, 2.05), rng.uniform(.0, .21), rng.uniform(119, 213), 2)
+        for needle in needles:
+            branch(*needle)
         buffers = u.GeometryScriptSimpleMeshBuffers()
         buffers.vertices, buffers.triangles, buffers.vertex_colors = vertices, triangles, colors
         component = self.veins.get_dynamic_mesh_component()
