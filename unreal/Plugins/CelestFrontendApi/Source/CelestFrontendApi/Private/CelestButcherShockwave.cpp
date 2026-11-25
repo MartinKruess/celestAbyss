@@ -158,7 +158,8 @@ void ACelestCharacter::MulticastButcherShockwaveStart_Implementation(int32 Skill
     auto* Clip = bReviewedGroundJump
         ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Adventurer_106_Game"), AdventurerAttackFolder)
         : bAxeJump ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Erdbrecher_Draft"), EarthbreakerFolder)
-        : (bExecutioner || bChargedStrike) ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_ZornDesHenkers_TiefesAusholen_Draft"), ExecutionerFolder)
+        : bChargedStrike ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Butcher_011_AufgeladenerSchlag"), ExecutionerFolder)
+        : bExecutioner ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_ZornDesHenkers_TiefesAusholen_Draft"), ExecutionerFolder)
         : SkillNumber == CelestButcher::GroundSlamSkill ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Butcher_96_Bodentreffer"), SlamFolder)
         : bSlam ? LoadShockwaveAsset<UAnimSequence>(TEXT("A_Schmetterschlag_Draft"), SlamFolder)
         : LoadShockwaveAsset<UAnimSequence>(TEXT("A_DemonischeSchockwelle_Hochsprung"), HighJumpFolder);
@@ -177,9 +178,12 @@ void ACelestCharacter::MulticastButcherShockwaveStart_Implementation(int32 Skill
     const float PlayRate = (bReviewedGroundJump || bShockwave || bAxeJump || bExecutioner) && WindupSeconds > 0.f
         ? Contact / WindupSeconds : 1.f;
     ButcherShockwaveMontage = PlayCombatMontage(Clip, bChargedStrike ? .10f : .03f, bShockwave ? .25f : (bSlam || bReviewedGroundJump) ? .15f : .05f, bChargedStrike ? .001f : PlayRate, 1,
-        bChargedStrike ? CelestButcher::ChargedStrikePose : 0.f);
+        bChargedStrike ? -1.f : 0.f);
     if (!ButcherShockwaveMontage)
         return;
+
+    if (bChargedStrike)
+        Instance->Montage_SetPosition(ButcherShockwaveMontage, CelestButcher::ChargedStrikePose);
 
     AttackMontage = ButcherShockwaveMontage;
     ButcherShockwaveSequence = Sequence;
@@ -434,6 +438,17 @@ void ACelestCharacter::UpdateButcherShockwave()
         if (!SampleTransform(Binding, Time, Sample, bAxe))
             continue;
 
+        if (bAxe && ButcherGroundAttackSkill == CelestButcher::ChargedStrikeSkill &&
+            Seconds < CelestButcher::ChargedStrikePose + .001f * .10f)
+        {
+            // Follow the blending palm until it reaches the authored axe track at frame 37.
+            const auto& Fight = CelestButcher::Stances[3];
+            const FTransform HoldDock(FQuat(0.11169533, -0.02364272, -0.70459855, 0.70036137), FVector(-7.05844230, 1.22890344, 2.72401995), FVector(1.00000000, 1.00000000, 1.00000000));
+            FTransform Grip;
+            const float Blend = FMath::Clamp(float((Seconds - CelestButcher::ChargedStrikePose) / (.001 * .10)), 0.f, 1.f);
+            Grip.Blend(FTransform(Fight.Rotation, Fight.Position), HoldDock, Blend);
+            Sample = Grip * GetMesh()->GetSocketTransform(TEXT("hand_r"), RTS_Component);
+        }
         if (bAxe && ButcherGroundAttackSkill == CelestButcher::ShockwaveSkill)
             Sample.AddToTranslation(Sample.GetRotation().RotateVector(FVector(0., 0., CelestButcher::GripShiftCentimeters)));
 
