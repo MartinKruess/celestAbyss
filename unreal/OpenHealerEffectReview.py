@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from AssimilationPreview import AssimilationPreview, FINISH as ASSIMILATION_FINISH
-from BuildIceLanceV2 import IceLanceV2Preview, RISE_TIME, HOLD_TIME
+from CrystalLancePreview import CrystalLancePreview
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from FrostShowerFieldPreview import place_frost_field
 from FrostShowerSnowPreview import FrostShowerSnowPreview
@@ -154,10 +154,10 @@ def make_review(focus=None):
         frost_origin = stations[FROST_SHOWER]
         place_frost_field(actors, frost_origin, display_scale)
         snow = FrostShowerSnowPreview(actors, frost_origin, editor, display_scale)
-    lance_material = review_ice("M_HealerIceReview_Lance", 9, 3, .08, .10, cut=True)
+
     sphere_material = review_ice("M_HealerIceReview_CrystalSphere", 3, 7, .27, .14, opacity=(.89, .96))
     shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
-    ice = IceLanceV2Preview(actors, stations[ICE_LANCE], review_material=lance_material)
+    ice = CrystalLancePreview(actors, stations[ICE_LANCE])
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
@@ -182,7 +182,7 @@ def make_review(focus=None):
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({
         "active": [title.get_actor_label() for title in labels],
-        "healingLoops": len(effects), "iceLoops": ["Eislanze V2", "Eisranken"],
+        "healingLoops": len(effects), "iceLoops": ["Eislanze – Kristallwachstum", "Eisranken"],
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
         "fieldPreviews": ["Frostschauer"] if snow else [],
@@ -190,7 +190,7 @@ def make_review(focus=None):
                               "fieldStartSeconds": SWORD_PLANTED, "fieldRadiusMeters": FIELD_RADIUS_CM / 100.,
                               "fieldSweepSeconds": FIELD_SWEEP_SECONDS} if LIGHT_SWORD in previews else None,
         "tamingPreview": {"castSeconds": TAMING_CAST, "progressVisible": False} if taming else None,
-        "icePackMaterials": bool(lance_material and sphere_material and shards_material),
+        "icePackMaterials": bool(sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
     samples = {
@@ -198,8 +198,7 @@ def make_review(focus=None):
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
-        ICE_LANCE: [("ice-lance-rise", .16), ("ice-lance-hold", .9),
-                    ("ice-lance-return", RISE_TIME + HOLD_TIME + .16)],
+        ICE_LANCE: [("ice-lance-phase1", 1.), ("ice-lance-phase2", 1.5), ("ice-lance-final", 2.)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
