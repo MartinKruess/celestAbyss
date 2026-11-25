@@ -7,6 +7,7 @@ import unreal as u
 from BuildIceLanceV2 import ASSET_DIR, MATERIAL_NAME
 from HealerIceReviewMaterials import EDIT, connect, expression, ice, output
 from WaterSpherePreview import build_mesh
+from FrostBedPreview import FrostBed
 
 
 def fraction(value):
@@ -69,7 +70,7 @@ class CrystalLancePreview:
 
     def __init__(self, actors, origin):
         self.crystals = []
-        self.tiles = []
+
         fallback = u.load_asset(f"{ASSET_DIR}/{MATERIAL_NAME}")
         crystal = crystal_surface() or fallback
         rime = ice("M_LanceGrowthRime", 3, 3, .82, .43) or fallback
@@ -83,30 +84,10 @@ class CrystalLancePreview:
             component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
             return actor
 
-        # Tile pivots are on the perimeter. Each tapered plate spreads toward
-        # the common centre and thickens vertically as the crystals develop.
-        outline = []
-        for i in range(42):
-            angle = math.tau * i / 42
-            radius = rng.uniform(.80, 1.06) + .07 * math.cos(5 * angle)
-            outline.append(u.Vector(95 * radius * math.cos(angle), 67 * radius * math.sin(angle), 0))
-        for i, a in enumerate(outline):
-            b = outline[(i + 1) % len(outline)]
-            pivot = (a + b) * .5
-            inward = pivot * -1
-            actor = spawn("Reifplatte %02d" % i, pivot + u.Vector(0, 0, .5), rime)
-            side = (b - a) * .5
-            # Local X runs from the rim to the centre.
-            yaw = math.atan2(inward.y, inward.x)
-            length = inward.length()
-            def local(p, z):
-                return u.Vector(p.x * math.cos(yaw) + p.y * math.sin(yaw),
-                                -p.x * math.sin(yaw) + p.y * math.cos(yaw), z)
-            footprint = [local(inward, 0), local(side * -1, 0), local(side, 0)]
-            rings = [footprint, [v + u.Vector(0, 0, z) for v, z in zip(footprint, (10, .5, .5))]]
-            ring_mesh(actor, rings, u.Vector(length * .63, 0, rng.uniform(6, 9)), 55)
-            actor.set_actor_rotation(u.Rotator(yaw=math.degrees(yaw)), False)
-            self.tiles.append((actor, rng.uniform(0, .21)))
+        self.bed = FrostBed(spawn, rime)
+        # Preserve the reviewed crystal facets from the original seeded layout.
+        for _ in range(84):
+            rng.random()
 
         # Root XY, height, base radius, tip displacement XY, growth onset.
         specs = [(4, 3, 300, 50, -57, 5, .40), (20, 1, 180, 28, -18, 7, .72),
@@ -129,11 +110,7 @@ class CrystalLancePreview:
             self.crystals.append((actor, onset))
 
     def update(self, age):
-        for actor, delay in self.tiles:
-            spread = fraction((age - delay) / .54)
-            actor.set_is_temporarily_hidden_in_editor(spread <= 0 or age > self.active_seconds)
-            actor.set_actor_scale3d(u.Vector(max(.001, spread), max(.001, spread**.6),
-                                             .06 + .94 * fraction(age / 2)))
+        self.bed.update(age, age <= self.active_seconds)
         for actor, onset in self.crystals:
             t = fraction((age - onset) / (2 - onset))
             height = t ** 1.95

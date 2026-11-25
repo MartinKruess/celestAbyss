@@ -198,7 +198,7 @@ def make_review(focus=None):
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
-        ICE_LANCE: [("ice-lance-phase1", 1.), ("ice-lance-phase2", 1.5), ("ice-lance-final", 2.)],
+        ICE_LANCE: [("ice-lance-frost-start", .19), ("ice-lance-frost-branches", .48), ("ice-lance-phase1", 1.), ("ice-lance-phase2", 1.5), ("ice-lance-final", 2.)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
