@@ -26,7 +26,8 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     TestEqual(TEXT("No placeholders when no buffs are active"),Strip->Row->GetChildrenCount(),0);
     TestEqual(TEXT("Empty strip is hidden"),Strip->GetVisibility(),ESlateVisibility::Collapsed);
     FCelestSkillSummary Skill;Skill.Number=191;Skill.Name=TEXT("Flinke Füße");Skill.LearnedLevel=2;
-    Skill.TooltipCategory=TEXT("Gruppenbuff");Skill.Description=TEXT("Verstärkt die Gruppe.");
+    Skill.TooltipCategory=TEXT("Gruppenbuff");
+    Skill.Description=TEXT("Erhöht vorübergehend die physische und magische Verteidigung naher Verbündeter.");
     FCelestSkillValueColumn Speed;Speed.Key=TEXT("stat.movementSpeed");Speed.Label=TEXT("Lauftempo");
     Speed.Values={TEXT("+1 cm/s"),TEXT("+5,5 cm/s")};Skill.TooltipRows.Add(Speed);
     FCelestSkillValueColumn Defense;Defense.Key=TEXT("stat.pdef");Defense.Label=TEXT("Physische Verteidigung");
@@ -45,6 +46,10 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     TestEqual(TEXT("Activation cost is excluded"),Tooltip->Rows->GetChildrenCount(),2);
     auto* Positive=CastChecked<UTextBlock>(Tooltip->Rows->GetChildAt(0));
     auto* Negative=CastChecked<UTextBlock>(Tooltip->Rows->GetChildAt(1));
+    Tooltip->TakeWidget();
+    Tooltip->ForceLayoutPrepass();
+    TestTrue(TEXT("Wrapped summary reserves height above the first effect row"),
+        Tooltip->Description->GetDesiredSize().Y > Positive->GetDesiredSize().Y);
     TestEqual(TEXT("Positive value uses the active rank"),Positive->GetText().ToString(),FString(TEXT("+1 cm/s Lauftempo")));
     TestEqual(TEXT("Negative value retains its sign"),Negative->GetText().ToString(),FString(TEXT("−5 % Physische Verteidigung")));
     const auto PositiveColor=Positive->GetColorAndOpacity().GetSpecifiedColor();

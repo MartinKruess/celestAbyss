@@ -12,12 +12,13 @@
 
 namespace
 {
+constexpr float CardWidth = 320;
+
 UTextBlock* MakeText(UWidgetTree& Tree, int32 Size, FLinearColor Color, bool bBold = false)
 {
     auto* Text = Tree.ConstructWidget<UTextBlock>();
     Text->SetFont(CelestUi::CompactFont(Size, bBold));
     Text->SetColorAndOpacity(Color);
-    Text->SetAutoWrapText(true);
     return Text;
 }
 
@@ -34,7 +35,7 @@ UCelestBuffTooltip* UCelestBuffTooltip::Attach(UWidgetTree& Tree, UWidget& Icon,
     Tip->SetPadding(FMargin(15));
     Tip->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("12161D")), 12, CelestUi::Color(TEXT("292E38"))));
     auto* Width = Tree.ConstructWidget<USizeBox>();
-    Width->SetWidthOverride(320);
+    Width->SetWidthOverride(CardWidth);
     Tip->AddChild(Width);
     auto* Card = Tree.ConstructWidget<UVerticalBox>();
     Width->AddChild(Card);
@@ -60,11 +61,11 @@ UCelestBuffTooltip* UCelestBuffTooltip::Attach(UWidgetTree& Tree, UWidget& Icon,
     IdentitySlot->SetVerticalAlignment(VAlign_Center);
     IdentitySlot->SetPadding(FMargin(8, 0, 10, 0));
     Tip->Title = MakeText(Tree, 16, Gold, true);
+    Tip->Title->SetWrapTextAt(188);
     Identity->AddChildToVerticalBox(Tip->Title);
     Tip->Category = MakeText(Tree, 12, CelestUi::Muted());
     Identity->AddChildToVerticalBox(Tip->Category)->SetPadding(FMargin(0, 2, 0, 0));
     Tip->Timer = MakeText(Tree, 14, Gold, true);
-    Tip->Timer->SetAutoWrapText(false);
     Header->AddChildToHorizontalBox(Tip->Timer)->SetVerticalAlignment(VAlign_Center);
 
     auto* DividerSize = Tree.ConstructWidget<USizeBox>();
@@ -75,6 +76,8 @@ UCelestBuffTooltip* UCelestBuffTooltip::Attach(UWidgetTree& Tree, UWidget& Icon,
     Card->AddChildToVerticalBox(DividerSize)->SetPadding(FMargin(0, 14, 0, 0));
     Tip->Divider = DividerSize;
     Tip->Description = MakeText(Tree, 13, CelestUi::Ink());
+    // Slate must know the wrap width during its desired-size pass before it places the rows below.
+    Tip->Description->SetWrapTextAt(CardWidth);
     Card->AddChildToVerticalBox(Tip->Description)->SetPadding(FMargin(0, 12, 0, 0));
     Tip->Rows = Tree.ConstructWidget<UVerticalBox>();
     Card->AddChildToVerticalBox(Tip->Rows)->SetPadding(FMargin(0, 8, 0, 0));
@@ -111,6 +114,7 @@ void UCelestBuffTooltip::Update(const FString& Name, const FString& Kind, const 
         const auto Color = bPositive ? CelestUi::Color(TEXT("83ECA0")) :
             bNegative ? CelestUi::Color(TEXT("FF8989")) : CelestUi::Ink();
         auto* Line = MakeText(Tree, 13, Color);
+        Line->SetWrapTextAt(CardWidth);
         FString Value = RawValue;
         if (Value.StartsWith(TEXT("-")))
             Value[0] = TEXT('−');
