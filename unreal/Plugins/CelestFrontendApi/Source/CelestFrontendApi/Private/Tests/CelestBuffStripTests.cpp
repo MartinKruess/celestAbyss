@@ -23,12 +23,17 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     auto* State=World->SpawnActor<ACelestPlayerState>();State->bCharacterLoaded=true;Strip->BindState(State);
     TestEqual(TEXT("No placeholders when no buffs are active"),Strip->Row->GetChildrenCount(),0);
     TestEqual(TEXT("Empty strip is hidden"),Strip->GetVisibility(),ESlateVisibility::Collapsed);
-    FCelestSkillSummary Skill;Skill.Number=191;Skill.Name=TEXT("Flinke Füße");State->Skills.Add(Skill);
+    FCelestSkillSummary Skill;Skill.Number=191;Skill.Name=TEXT("Flinke Füße");Skill.LearnedLevel=2;
+    FCelestSkillValueColumn Speed;Speed.Key=TEXT("stat.movementSpeed");Speed.Label=TEXT("Lauftempo");
+    Speed.Values={TEXT("+1 cm/s"),TEXT("+5,5 cm/s")};Skill.TooltipRows.Add(Speed);
+    FCelestSkillValueColumn Cost;Cost.Key=TEXT("cost.mana");Cost.Label=TEXT("Manakosten");
+    Cost.Values={TEXT("10 MP"),TEXT("20 MP")};Skill.TooltipRows.Add(Cost);State->Skills.Add(Skill);
     FCelestActiveBuff B;B.Number=191;B.Level=1;B.Until=World->GetTimeSeconds()+65;State->ActiveBuffs.Add(B);
     State->StatsChanged.Broadcast();
     TestEqual(TEXT("Replicated change displays the buff"),Strip->Row->GetChildrenCount(),1);
     TestEqual(TEXT("Hover can reach the icons"),Strip->GetVisibility(),ESlateVisibility::SelfHitTestInvisible);
-    TestTrue(TEXT("Tooltip names the buff and remaining time"),Strip->Tooltips[191]->GetText().ToString().Contains(TEXT("Flinke Füße\nVerbleibende Laufzeit: 1:05")));
+    TestEqual(TEXT("Timed tooltip uses active buff rank and excludes the activation cost"),
+        Strip->Tooltips[191]->GetText().ToString(),Skill.Name+TEXT(" · 1:05\nLauftempo +1 cm/s"));
     const auto* ExistingIcon=Strip->Icons[191].Get();
     State->ActiveBuffs[0].Until=World->GetTimeSeconds()+600;State->StatsChanged.Broadcast();
     TestTrue(TEXT("Refresh retains the hovered icon"),Strip->Icons[191].Get()==ExistingIcon);
@@ -39,6 +44,14 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     State->ActiveBuffs[0].Until=World->GetTimeSeconds()-1;Strip->Refresh();
     TestEqual(TEXT("Expiry removes the icon"),Strip->Icons.Num(),0);
     TestFalse(TEXT("Empty strip stops its countdown timer"),World->GetTimerManager().IsTimerActive(Strip->CountdownTimer));
+    State->ActiveBuffs.Reset();
+    FCelestSkillSummary Permafrost;Permafrost.Number=240;Permafrost.Name=TEXT("Permafrost");
+    FCelestSkillValueColumn Freeze;Freeze.Key=TEXT("effect.1");Freeze.Label=TEXT("Zusätzliche Einfrierchance");
+    Freeze.Values={TEXT("1 %")};Permafrost.TooltipRows.Add(Freeze);State->Skills.Add(Permafrost);
+    FCelestActiveBuff Toggle;Toggle.Number=240;Toggle.Level=1;Toggle.Until=MAX_dbl;State->ActiveBuffs.Add(Toggle);
+    State->StatsChanged.Broadcast();
+    TestEqual(TEXT("Toggle tooltip has no countdown or duration sentence"),
+        Strip->Tooltips[240]->GetText().ToString(),FString(TEXT("Permafrost\nEinfrieren +1 %")));
     State->ActiveBuffs.Reset();
     for(int32 I=1;I<=18;++I){B.Number=I;B.Until=World->GetTimeSeconds()+200-I;State->ActiveBuffs.Add(B);}
     State->StatsChanged.Broadcast();
@@ -63,7 +76,7 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     D.Key=TEXT("second-effect");D.Until+=1;State->Debuffs.Add(D);State->StatsChanged.Broadcast();
     TestEqual(TEXT("Player debuffs appear once per skill"),Strip->Icons.Num(),1);
     TestTrue(TEXT("Debuff cannot collide with buff icon identity"),Strip->Icons.Contains(-191)&&!Strip->Icons.Contains(191));
-    TestTrue(TEXT("Player debuff tooltip uses skill name"),Strip->Tooltips[-191]->GetText().ToString().Contains(TEXT("Flinke F��e")));
+    TestTrue(TEXT("Player debuff tooltip uses skill name"),Strip->Tooltips[-191]->GetText().ToString().StartsWith(Skill.Name));
     State->Debuffs.Reset();State->StatsChanged.Broadcast();TestTrue(TEXT("Removed player debuff disappears"),Strip->Icons.IsEmpty());
     Strip->BindState(nullptr);TestEqual(TEXT("Departure clears the strip"),Strip->Icons.Num(),0);
     World->DestroyWorld(false);return true;

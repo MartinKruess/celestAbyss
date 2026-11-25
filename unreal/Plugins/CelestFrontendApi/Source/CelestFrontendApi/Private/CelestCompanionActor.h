@@ -22,6 +22,7 @@ public:
     bool IsRecalling() const { return RecallStartedAt>=0.; }
     bool IsAlive() const { return !IsRecalling() && (HasAuthority() ? CurrentHealth>0. : HealthFraction>0.f) && !IsActorBeingDestroyed(); }
     uint8 GetBuffMask() const { return (SupportRanks&15 ? 1 : 0) | (SupportRanks>>4 ? 2 : 0); }
+    CelestCompanions::FSupportBonus SupportForHud(int32 Number, double& EndsAt) const;
     CelestCompanions::FSupportBonus SupportBonus() const;
     void ApplySupportBuff(int32 Number,int32 Rank,double Duration);
     void ReceiveMonsterHit(class ACelestCreature& Source, const CelestCombat::FDamageParts& Damage);
@@ -60,6 +61,8 @@ private:
     void RefreshSupport(int32 Trust);
     uint8 ActiveSupportRanks() const;
     UPROPERTY(ReplicatedUsing=RefreshOwnerHud) uint8 SupportRanks=0;
+    UPROPERTY(ReplicatedUsing=RefreshOwnerHud) float BodySupportEndsAt=0.f;
+    UPROPERTY(ReplicatedUsing=RefreshOwnerHud) float PetSupportEndsAt=0.f;
     struct FSupportBuff { int32 Rank=0; double EndsAt=0.; };
     FSupportBuff BodyBuff,PetBuff;
     UPROPERTY(ReplicatedUsing=RefreshOwnerHud) float HealthFraction=1.f;

@@ -568,6 +568,18 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     TestEqual(TEXT("Both own pets receive both group buffs without a focus"),SecondPet->SupportBonus().Vitality,4.);
     TestEqual(TEXT("Power of the Pet grants dexterity to the first pet too"),ContributingPet->SupportBonus().Dexterity,2.);
     TestEqual(TEXT("Buff icons publish together with the larger health pool"),SecondPet->GetBuffMask(),uint8(3));
+    double BodyExpiry=0.,PetExpiry=0.;
+    const auto BodyTooltip=SecondPet->SupportForHud(75,BodyExpiry);
+    const auto PetTooltip=SecondPet->SupportForHud(150,PetExpiry);
+    TestEqual(TEXT("Body support tooltip shows only its own vitality"),BodyTooltip.Vitality,2.);
+    TestEqual(TEXT("Pet support tooltip shows the actual applied rank"),PetTooltip.Dexterity,2.);
+    TestTrue(TEXT("Both pet tooltips receive their active expiry"),
+        FMath::IsNearlyEqual(BodyExpiry,World->GetTimeSeconds()+600.,.01) &&
+        FMath::IsNearlyEqual(PetExpiry,World->GetTimeSeconds()+600.,.01));
+    SecondPet->ApplySupportBuff(150,1,610.);
+    SecondPet->SupportForHud(150,PetExpiry);
+    TestTrue(TEXT("Refreshing a pet buff at the same rank publishes the new expiry"),
+        FMath::IsNearlyEqual(PetExpiry,World->GetTimeSeconds()+610.,.01));
     TestEqual(TEXT("Buff vitality raises actual maximum health while staying at full health"),SecondPet->MaxHealth,BeforeBuffHealth+120.);
     TestEqual(TEXT("A larger full pool still displays 100 percent"),SecondPet->GetHealthFraction(),1.f);
     FCelestSkillSummary Transfer;

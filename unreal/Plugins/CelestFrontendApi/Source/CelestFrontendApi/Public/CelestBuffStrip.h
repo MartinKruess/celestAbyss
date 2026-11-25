@@ -10,6 +10,7 @@ class CELESTFRONTENDAPI_API UCelestBuffStrip : public UUserWidget
 public:
     void BindState(class ACelestPlayerState* NewState);
     static FString FormatRemaining(double Seconds);
+    static class UTextBlock* AttachTooltip(class UWidgetTree& Tree, UWidget& Icon);
     static constexpr float IconSize=32;
     static constexpr float IconGap=6;
     static constexpr int32 Columns=8;

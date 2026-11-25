@@ -25,8 +25,11 @@
 #include "Components/ButtonSlot.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
+#include "GameFramework/GameStateBase.h"
+#include "TimerManager.h"
 namespace
 {
+    constexpr int32 CompanionBuffNumbers[] = {75,150};
     FString N(double Value) { FNumberFormattingOptions Format; Format.SetMaximumFractionalDigits(2); return FText::AsNumber(Value, &Format).ToString(); }
     float Fraction(double Current, double Max) { return Max > 0 ? static_cast<float>(FMath::Clamp(Current / Max, 0.0, 1.0)) : 0; }
 }
@@ -189,6 +192,7 @@ void UCelestCharacterWidget::RefreshStatusPanel()
 
 void UCelestCharacterWidget::BuildCompanionCards()
 {
+    CompanionBuffTooltips.Reset();
     auto* Cards=CastChecked<UVerticalBox>(WidgetTree->FindWidget(TEXT("HudCompanionCards")));
     auto* Row=WidgetTree->ConstructWidget<UHorizontalBox>();
     Cards->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,0,0,4));
@@ -204,7 +208,7 @@ void UCelestCharacterWidget::BuildCompanionCards()
         Cell->AddChild(Button);
         Button->SetToolTipText(FText::FromString(TEXT("Begleiter fokussieren (B)")));
         auto* Content=WidgetTree->ConstructWidget<UVerticalBox>();
-        Content->SetVisibility(ESlateVisibility::HitTestInvisible);
+        Content->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
         auto* ContentSlot=CastChecked<UButtonSlot>(Button->AddChild(Content));
         ContentSlot->SetHorizontalAlignment(HAlign_Fill);ContentSlot->SetVerticalAlignment(VAlign_Fill);
         ContentSlot->SetPadding(FMargin(6,3));
@@ -246,7 +250,7 @@ void UCelestCharacterWidget::BuildCompanionCards()
             FName(*FString::Printf(TEXT("HudCompanionBuffs%d"),SlotIndex)));
         Buffs->SetVisibility(ESlateVisibility::Collapsed);
         Content->AddChildToVerticalBox(Buffs)->SetHorizontalAlignment(HAlign_Center);
-        for (int32 Number : {75,150})
+        for (int32 Number : CompanionBuffNumbers)
         {
             auto* IconBox=WidgetTree->ConstructWidget<USizeBox>();
             IconBox->SetWidthOverride(16);
@@ -254,7 +258,9 @@ void UCelestCharacterWidget::BuildCompanionCards()
             Buffs->AddChildToHorizontalBox(IconBox)->SetPadding(FMargin(1,2,1,0));
             auto* Icon=WidgetTree->ConstructWidget<UImage>();
             Icon->SetBrushFromTexture(CelestSkillIcon(Number));
+            Icon->SetVisibility(ESlateVisibility::HitTestInvisible);
             IconBox->AddChild(Icon);
+            CompanionBuffTooltips.Add(UCelestBuffStrip::AttachTooltip(*WidgetTree,*IconBox));
         }
     }
     auto* EmptySide=WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(),TEXT("HudCompanionEmptySide"));
@@ -281,6 +287,9 @@ void UCelestCharacterWidget::RefreshCompanionCards()
                 Active[SlotIndex]=*Pet;
         }
     bool bHasCards=false;
+    bool bHasBuffCountdown=false;
+    const auto* GameState=GetWorld() ? GetWorld()->GetGameState() : nullptr;
+    const double Now=GameState ? GameState->GetServerWorldTimeSeconds() : GetWorld() ? GetWorld()->GetTimeSeconds() : 0.;
     const auto SetCardStyle=[](UButton& Button,bool bSelected)
     {
         auto Style=CelestUi::Button(false);
@@ -316,15 +325,47 @@ void UCelestCharacterWidget::RefreshCompanionCards()
         auto* Status=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionStatus%d"),SlotIndex))));
         Status->SetText(FText::FromString(FString::Printf(TEXT("%d %%"),FMath::RoundToInt(Health*100.f))));
         auto* Buffs=CastChecked<UHorizontalBox>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudCompanionBuffs%d"),SlotIndex))));
-        const uint8 Mask=Active[SlotIndex]->GetBuffMask();
-        Buffs->SetVisibility(Mask ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
-        for (int32 Index=0; Index<2; ++Index)
-            Buffs->GetChildAt(Index)->SetVisibility(Mask&(1<<Index) ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+        bool bHasBuff=false;
+        for (int32 Index=0; Index<UE_ARRAY_COUNT(CompanionBuffNumbers); ++Index)
+        {
+            const int32 Number=CompanionBuffNumbers[Index];
+            double EndsAt=0.;
+            const auto Bonus=Active[SlotIndex]->SupportForHud(Number,EndsAt);
+            const bool bShowing=EndsAt>Now;
+            Buffs->GetChildAt(Index)->SetVisibility(bShowing ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+            if (!bShowing)
+                continue;
+
+            bHasBuff=true;
+            const auto* Skill=State->Skills.FindByPredicate([Number](const auto& Entry){return Entry.Number==Number;});
+            FString Content=Skill && !Skill->Name.IsEmpty() ? Skill->Name :
+                FString(Number==75 ? TEXT("Verstärkung des Körpers") : TEXT("Macht des Begleiters"));
+            Content+=TEXT(" · ")+UCelestBuffStrip::FormatRemaining(EndsAt-Now);
+            const auto Append=[&Content](const TCHAR* Label,double Value) {
+                if (Value>0.) Content+=FString::Printf(TEXT("\n%s +%s"),Label,*N(Value));
+            };
+            Append(TEXT("Stärke"),Bonus.Strength);
+            Append(TEXT("Vitalität"),Bonus.Vitality);
+            Append(TEXT("Geschick"),Bonus.Dexterity);
+            Append(TEXT("Willenskraft"),Bonus.Wisdom);
+            auto* Tooltip=CompanionBuffTooltips[SlotIndex*UE_ARRAY_COUNT(CompanionBuffNumbers)+Index].Get();
+            const FText Text=FText::FromString(Content);
+            if (!Tooltip->GetText().EqualTo(Text)) Tooltip->SetText(Text);
+        }
+        Buffs->SetVisibility(bHasBuff ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+        bHasBuffCountdown|=bHasBuff;
     }
     auto* Group=CastChecked<UVerticalBox>(Cards);
     WidgetTree->FindWidget(TEXT("HudCompanionEmptySide"))->SetVisibility(
         VisibleCards==1 ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
     Group->SetVisibility(bHasCards ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+    if (GetWorld())
+    {
+        auto& Timers=GetWorld()->GetTimerManager();
+        if (!bHasBuffCountdown) Timers.ClearTimer(CompanionBuffCountdown);
+        else if (!Timers.IsTimerActive(CompanionBuffCountdown))
+            Timers.SetTimer(CompanionBuffCountdown,this,&UCelestCharacterWidget::RefreshCompanionCards,.25f,true);
+    }
 }
 
 void UCelestCharacterWidget::BindState(ACelestPlayerState* NewState)
@@ -338,7 +379,12 @@ void UCelestCharacterWidget::BindState(ACelestPlayerState* NewState)
 void UCelestCharacterWidget::NativeConstruct()
 { Super::NativeConstruct(); if (auto* PC = GetOwningPlayer()) BindState(PC->GetPlayerState<ACelestPlayerState>()); }
 void UCelestCharacterWidget::NativeDestruct()
-{ if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle); ChangeHandle.Reset(); Super::NativeDestruct(); }
+{
+    if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle);
+    ChangeHandle.Reset();
+    if (GetWorld()) GetWorld()->GetTimerManager().ClearTimer(CompanionBuffCountdown);
+    Super::NativeDestruct();
+}
 void UCelestCharacterWidget::Refresh()
 {
     RefreshStatusPanel();

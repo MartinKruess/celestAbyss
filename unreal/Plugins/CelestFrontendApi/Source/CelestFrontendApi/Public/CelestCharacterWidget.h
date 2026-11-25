@@ -37,6 +37,8 @@ private:
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UProgressBar> XPBar;
     UPROPERTY(Transient, meta=(BindWidgetOptional)) TObjectPtr<UButton> CloseButton;
     UPROPERTY(Transient) TMap<FString, TObjectPtr<UTextBlock>> StatLabels;
+    UPROPERTY(Transient) TArray<TObjectPtr<UTextBlock>> CompanionBuffTooltips;
+    FTimerHandle CompanionBuffCountdown;
     void BuildStatusPanel();
     void RefreshStatusPanel();
     void Refresh();

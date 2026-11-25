@@ -12,11 +12,51 @@
 #include "Engine/World.h"
 #include "TimerManager.h"
 
+namespace
+{
+void AppendBuffValues(FString& Text, const FCelestSkillSummary& Skill, const FCelestActiveBuff& Buff)
+{
+    const int32 RankIndex = Buff.Level - 1;
+    for (const auto& Column : Skill.TooltipRows)
+    {
+        if (!Column.Values.IsValidIndex(RankIndex) ||
+            (!Column.Key.StartsWith(TEXT("stat.")) && !Column.Key.StartsWith(TEXT("effect.")) && Column.Key != TEXT("exchange")) ||
+            Column.Key.EndsWith(TEXT(".skills")) || Column.Key.EndsWith(TEXT(".active")))
+            continue;
+        FString Value = Column.Values[RankIndex];
+        if (Value.IsEmpty() || Value == TEXT("—"))
+            continue;
+        FString Label = Column.Label;
+        if (Skill.Number == 240 && Column.Key == TEXT("effect.1"))
+        {
+            Label = TEXT("Einfrieren");
+            Value = TEXT("+") + Value;
+        }
+        if (Column.Key.EndsWith(TEXT(".range")) && Buff.RolledDamage > 0)
+            Value = TEXT("+") + FText::AsNumber(Buff.RolledDamage).ToString();
+        Text += TEXT("\n") + Label + TEXT(" ") + Value;
+    }
+}
+}
+
 FString UCelestBuffStrip::FormatRemaining(double Seconds)
 {
     const int32 Total=FMath::CeilToInt(FMath::Clamp(Seconds,0.,double(MAX_int32-1)));
     return FString::Printf(TEXT("%d:%02d"),Total/60,Total%60);
 }
+UTextBlock* UCelestBuffStrip::AttachTooltip(UWidgetTree& Tree, UWidget& Icon)
+{
+    auto* Tip = Tree.ConstructWidget<UBorder>();
+    Tip->SetPadding(FMargin(12,8));
+    Tip->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),4,CelestUi::Color(TEXT("344D60"))));
+    auto* Text = Tree.ConstructWidget<UTextBlock>();
+    Text->SetFont(CelestUi::CompactFont(13));
+    Text->SetColorAndOpacity(CelestUi::Ink());
+    Tip->AddChild(Text);
+    Icon.SetToolTip(Tip);
+    return Text;
+}
+
 void UCelestBuffStrip::NativeOnInitialized()
 {
     Super::NativeOnInitialized();SetIsFocusable(false);SetVisibility(ESlateVisibility::SelfHitTestInvisible);
@@ -69,14 +109,16 @@ void UCelestBuffStrip::Refresh()
                 Frame->SetVisibility(ESlateVisibility::Visible);
                 auto* Icon=WidgetTree->ConstructWidget<UImage>();Icon->SetBrushFromTexture(CelestSkillIcon(FMath::Abs(B.Number)));
                 Icon->SetVisibility(ESlateVisibility::HitTestInvisible);Frame->AddChild(Icon);
-                auto* Tip=WidgetTree->ConstructWidget<UBorder>();Tip->SetPadding(FMargin(12,8));
-                Tip->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0B1826")),4,CelestUi::Color(TEXT("344D60"))));
-                auto* Text=WidgetTree->ConstructWidget<UTextBlock>();Text->SetFont(CelestUi::CompactFont(13));Text->SetColorAndOpacity(CelestUi::Ink());Tip->AddChild(Text);
-                Frame->SetToolTip(Tip);Icons.Add(B.Number,Size);Tooltips.Add(B.Number,Text);
+                Icons.Add(B.Number,Size);Tooltips.Add(B.Number,AttachTooltip(*WidgetTree,*Frame));
             }
             const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==FMath::Abs(B.Number);});
             const FString Name=S&&!S->Name.IsEmpty()?S->Name:(FString(B.Number<0?TEXT("Debuff "):TEXT("Buff "))+FString::FromInt(FMath::Abs(B.Number)));
-            const FText Text=FText::FromString(Name+((B.Number==240||B.Number==158)?TEXT("\nAktiv bis zum Ausschalten oder bis das Mana nicht reicht."):TEXT("\nVerbleibende Laufzeit: ")+FormatRemaining(B.Until-Now)));
+            FString Content = Name;
+            if (B.Until != MAX_dbl)
+                Content += TEXT(" · ") + FormatRemaining(B.Until - Now);
+            if (S && B.Number > 0)
+                AppendBuffValues(Content, *S, B);
+            const FText Text=FText::FromString(Content);
             if(!Tooltips[B.Number]->GetText().EqualTo(Text))Tooltips[B.Number]->SetText(Text);
         }
     }

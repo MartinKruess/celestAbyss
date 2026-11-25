@@ -1672,3 +1672,11 @@ Lokal installiert mit Hashprüfung einschließlich der 25 Fab-Abhängigkeiten. 4
 - Permafrost (#240) startet beim Einschalten auf allen drei Rängen mit 60 Sekunden Basisabklingzeit. Ausschalten ist währenddessen möglich. Vor Ablauf kann der Buff nicht erneut aktiviert werden. Die vorbereitete Migration wurde gegen den Entwicklungsdatenbestand geprüft.
 
 Der Unreal-Build, 48 native Kampftestgruppen und 14 Frontendtests mit 29 isolierten HTTP-Aufrufen sind erfolgreich. Die Kampfregression prüft Bodenhöhe unter einem Kreaturenwürfel, den Hotbar-Ausschalter während der Abklingzeit und das gesperrte Wiedereinschalten. Alle 13 Klassenkataloge liegen unter dem Replikationsbudget. Die vollständige Node-Suite meldet 774 von 776 bestandenen Tests. Die beiden oben dokumentierten Butcher-Fehler treten weiterhin auf. Einspielung und Sichtprüfung im Hauptspiel folgen nach der laufenden Charakterrunde.
+
+Die drei Korrekturen wurden danach ins Hauptspiel installiert. Die Permafrost-Migration wurde angewendet und Heili trat mit Werten, HUD und 32 Skills der Hauptmap bei. Der Nutzer bestätigte den Nachtest.
+
+## Tooltips für aktive Spieler- und Begleiterbuffs
+
+Der HUD-Hover zeigt Name und, bei befristeten Buffs, den laufenden Countdown in derselben Zeile. Bei Toggles wie Permafrost oder Provozieren steht nur der Name. Darunter folgen die Wirkungswerte. Beim Spieler kommen die Werte aus den vorhandenen Tooltipspalten des aktiven Buffrangs. Aktivierungskosten, Castdauer und Cooldown erscheinen weiterhin im Skilltooltip.
+
+Begleiter-Hover verwenden die vorhandenen aktiven Support-Ränge je Begleiter und Effekt. Die zwei Ablaufzeiten gehen nur an den Besitzer. Erneutes Wirken auf demselben Rang aktualisiert den Countdown. Die native Regression prüft die Titelzeile, den aktiven Rang, die Auswahl der Wertzeilen und die Ablaufzeiten der beiden Begleiterbuffs. Ausführliche Debuff- und Bossreaktionshinweise sind nach wie vor Teil der HUD-Aufgabe.

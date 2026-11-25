@@ -263,6 +263,8 @@ void ACelestCompanionActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HudFormationSlot,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,HealthFraction,COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestCompanionActor,SupportRanks,COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestCompanionActor,BodySupportEndsAt,COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestCompanionActor,PetSupportEndsAt,COND_OwnerOnly);
 }
 
 uint8 ACelestCompanionActor::ActiveSupportRanks() const
@@ -285,12 +287,41 @@ CelestCompanions::FSupportBonus ACelestCompanionActor::SupportBonus() const
     return {Body.Strength,Body.Vitality+Pet.Vitality,Pet.Dexterity,Pet.Wisdom};
 }
 
+CelestCompanions::FSupportBonus ACelestCompanionActor::SupportForHud(int32 Number, double& EndsAt) const
+{
+    EndsAt = 0.;
+    if (Number == 75)
+    {
+        const int32 Rank = SupportRanks & 15;
+        if (Rank < 1 || Rank > UE_ARRAY_COUNT(BodyBuffRanks))
+            return {};
+        EndsAt = BodySupportEndsAt;
+        const auto& Buff = BodyBuffRanks[Rank-1];
+        return {Buff.Strength, Buff.Vitality, 0., 0.};
+    }
+    if (Number == 150)
+    {
+        const int32 Rank = SupportRanks >> 4;
+        if (Rank < 1 || Rank > UE_ARRAY_COUNT(PetBuffRanks))
+            return {};
+        EndsAt = PetSupportEndsAt;
+        const auto& Buff = PetBuffRanks[Rank-1];
+        return {0., Buff.Vitality, Buff.Dexterity, Buff.Wisdom};
+    }
+    return {};
+}
+
 void ACelestCompanionActor::RefreshSupport(int32 Trust)
 {
-    const uint8 Previous=SupportRanks;
-    SupportRanks=ActiveSupportRanks();
+    const uint8 Ranks = ActiveSupportRanks();
+    const float BodyEndsAt = Ranks & 15 ? float(BodyBuff.EndsAt) : 0.f;
+    const float PetEndsAt = Ranks >> 4 ? float(PetBuff.EndsAt) : 0.f;
+    const bool bChanged = Ranks != SupportRanks || BodyEndsAt != BodySupportEndsAt || PetEndsAt != PetSupportEndsAt;
+    SupportRanks = Ranks;
+    BodySupportEndsAt = BodyEndsAt;
+    PetSupportEndsAt = PetEndsAt;
     RefreshCombatHealth(Trust);
-    if (Previous!=SupportRanks) { ForceNetUpdate(); RefreshOwnerHud(); }
+    if (bChanged) { ForceNetUpdate(); RefreshOwnerHud(); }
 }
 
 void ACelestCompanionActor::RefreshCombatHealth(int32 Trust)
