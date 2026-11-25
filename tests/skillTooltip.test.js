@@ -71,6 +71,12 @@ test('active skills show exact cost, cooldown and conditional mechanics rather t
  assert.equal(column(t,'burst.uses')[3],'3');
  const natural=buildSkillTooltip(get(164),'herbalist');assert.equal(column(natural,'cost.mana')[0],'50 MP');assert.equal(column(natural,'stat.wis')[4],'+6');
  const toggle=buildSkillTooltip(get(158),'knight');assert.deepEqual(column(toggle,'effect.1'),['25 / MP-Tick','45 / MP-Tick']);
+ const permafrost=buildSkillTooltip(get(240),'healer');
+ assert.deepEqual(column(permafrost,'cooldown'),['60 Sekunden','60 Sekunden','60 Sekunden']);
+ const assimilation=buildSkillTooltip(get(242),'healer');
+ assert.deepEqual(column(assimilation,'stat.maxMana'),['+200 MP','+225 MP','+250 MP','+275 MP','+300 MP']);
+ assert.equal(column(assimilation,'stat.manaRegen')[4],'+25 MP/Tick');
+ assert.equal(column(assimilation,'cost.mana')[4],'102 MP');
 });
 
 test('all class catalog transports include rank columns and remain bounded; personal ranks are independent',()=>{

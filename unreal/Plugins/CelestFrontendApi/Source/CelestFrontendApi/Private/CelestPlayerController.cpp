@@ -145,14 +145,17 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     const auto* State=GetPlayerState<ACelestPlayerState>();
     if(!State || !State->bCharacterLoaded || (GameMenu&&GameMenu->IsInViewport()) || QuantityWindow || PetNameWindow)return;
     const auto* Binding=State->Progress.ToolbarSkills.FindByPredicate([=](const auto& B){return B.Bar==Bar&&B.Index==Index;});
-    const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
-    if(Binding&&State->SkillCooldownRemaining(Binding->Number,Now)>0)return;
     if(!Binding)return;
     auto* CharacterPawn=Cast<ACelestCharacter>(GetPawn());if(!CharacterPawn)return;
     // A repeated skill key must not enqueue an approach that cancels its cast.
     // This check precedes target/range/velocity decisions, including charge motion.
     const auto* Skill=State->Skills.FindByPredicate([&](const auto& S){return S.Number==Binding->Number;});
     if(!Skill||!Skill->bLearnedLevelKnown||Skill->LearnedLevel<1)return;
+    const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
+    const int32 RankIndex=Skill->LearnedLevel-1;
+    const bool bDeactivatingToggle=Skill->MovementBuffRanks.IsValidIndex(RankIndex)
+        && Skill->MovementBuffRanks[RankIndex].bToggle && State->IsToggleActive(Skill->Number);
+    if(State->SkillCooldownRemaining(Skill->Number,Now)>0 && !bDeactivatingToggle)return;
     if(CharacterPawn->IsCastingSkill() && (!CharacterPawn->IsCastingLifeTransfer() || Skill->DashRanks.IsEmpty()))return;
     if(!State->CanUseSkill(*Skill)){ClientInventoryNotice(TEXT("Durch Debuff gerade nicht einsetzbar."));return;}
     if(Skill->Number==250)

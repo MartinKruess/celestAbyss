@@ -1,4 +1,5 @@
 #include "CelestHealerIceVisual.h"
+#include "CelestCreature.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -69,9 +70,20 @@ void ACelestHealerIceVisual::StartFrostShower(AActor* Field)
     GroundPosition = Field->GetActorLocation();
     FHitResult Hit;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestFrostShowerFloor), false, Field);
-    if (GetWorld()->LineTraceSingleByObjectType(Hit, GroundPosition + FVector(0,0,100),
-        GroundPosition - FVector(0,0,500), FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+    const FVector TraceStart = GroundPosition + FVector(0,0,100);
+    const FVector TraceEnd = GroundPosition - FVector(0,0,500);
+    while (GetWorld()->LineTraceSingleByObjectType(Hit, TraceStart, TraceEnd,
+        FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+    {
+        // Training cubes are creatures with WorldStatic collision, so they can intercept the floor probe.
+        if (auto* Creature = Cast<ACelestCreature>(Hit.GetActor()))
+        {
+            Query.AddIgnoredActor(Creature);
+            continue;
+        }
         GroundPosition = Hit.ImpactPoint;
+        break;
+    }
     Ground->SetStaticMesh(Plane);
     Ground->SetMaterial(0, Rime);
     Ground->SetWorldLocationAndRotation(GroundPosition + FVector(0,0,.7), FRotator::ZeroRotator);

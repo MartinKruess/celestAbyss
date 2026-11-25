@@ -233,6 +233,9 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
       const unit=key==='movementSpeed'&&s.nr===191?' cm/s':key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
       put('stat.'+key,name,damage?Math.floor(s[key]):s[key]*(s.statBonusUnits?.[key]==='fraction'?100:1),unit,!damage&&key!=='health');
     }
+    // Buff definitions use the legacy mana curve for max mana, independently of resourceCosts.
+    if(['buff','selfBuff'].includes(s.type)&&s.statScaling?.mana?.type)
+      put('stat.maxMana',statNames.maxMana,curveValue(s.statScaling.mana,rank),' MP',true);
     for(const cost of s.resourceCosts??[]) {
       const value=at(cost.scaling,cost.value,rank);
       const name={mana:'Manakosten',health:'Lebenskosten',rage:'Wutkosten',soul:'Seelenkosten',stamina:'Ausdauerkosten'}[cost.resource]??'Ressourcenkosten';

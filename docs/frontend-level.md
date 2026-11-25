@@ -1664,3 +1664,11 @@ Tamen (#133) zeigt den blauen Kreis am bewegten Ziel und reagiert auf das bestä
 Die Node-Suite mit lokalen Testports hat 774 von 776 Tests bestanden. Bereits auf `dev` bei `4a2a44a` schlugen dieselben zwei Tests fehl. Betroffen sind der Butcher-Skillgraph (`butcher: reviewed graph retained with class-capped quarter and half rules`) und die gespeicherte Schadenssimulation (`stored output reconciles damage ledgers and respects all cooldowns`, Schmetterschlag).
 
 Lokal installiert mit Hashprüfung einschließlich der 25 Fab-Abhängigkeiten. 48 native Kampf-Testgruppen und 14 Frontend-Tests mit 29 isolierten HTTP-Aufrufen bestanden. Die Replikationsprüfung deckt alle 13 Klassenkataloge ab. Heili trat dem Dedicated regulär bei und zeigte 26 Werte, 32 Skills und das HUD. Der normale Hotbar-Aufruf des Lichtschwerts löste Mana-Kosten und Cooldown aus. Der Client lud das Schwertmesh und den Holy-Niagara-Effekt. Gemeinsame Sichtabnahme der Effekte im aktuellen Spielstand steht aus.
+
+## Korrekturen aus der Heiler-Spielprüfung vom 25.11.2026
+
+- Frostschauer (#239) überspringt bei der visuellen Bodensuche Kreaturen mit WorldStatic-Kollision, darunter die Trainingswürfel. Schneefläche und Partikel beginnen auf dem Boden. Das Schadensfeld behält seinen Zielmittelpunkt.
+- Assimilation (#242) zeigt im Skilltooltip auf Rang 5 zusätzlich zur Regeneration von 25 MP pro Tick den bestehenden Bonus von 300 maximalem Mana. Aktivierungskosten und Bonus stammen aus ihren jeweiligen Datenfeldern.
+- Permafrost (#240) startet beim Einschalten auf allen drei Rängen mit 60 Sekunden Basisabklingzeit. Ausschalten ist währenddessen möglich. Vor Ablauf kann der Buff nicht erneut aktiviert werden. Die vorbereitete Migration wurde gegen den Entwicklungsdatenbestand geprüft.
+
+Der Unreal-Build, 48 native Kampftestgruppen und 14 Frontendtests mit 29 isolierten HTTP-Aufrufen sind erfolgreich. Die Kampfregression prüft Bodenhöhe unter einem Kreaturenwürfel, den Hotbar-Ausschalter während der Abklingzeit und das gesperrte Wiedereinschalten. Alle 13 Klassenkataloge liegen unter dem Replikationsbudget. Die vollständige Node-Suite meldet 774 von 776 bestandenen Tests. Die beiden oben dokumentierten Butcher-Fehler treten weiterhin auf. Einspielung und Sichtprüfung im Hauptspiel folgen nach der laufenden Charakterrunde.

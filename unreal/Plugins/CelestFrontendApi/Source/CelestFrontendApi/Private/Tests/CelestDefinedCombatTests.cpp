@@ -54,6 +54,7 @@ bool FCelestDefinedCombatTest::RunTest(const FString&)
      if(C->CastingSkill)C->CompleteSkillCast();
  }
  TestTrue(TEXT("Real cast enables indefinite toggle"),S->IsToggleActive(240));Near(TEXT("Activation charges mana once"),S->Mana.Current,Before-76);
+ Near(TEXT("Activation starts a sixty-second cooldown"),S->SkillCooldownRemaining(240,W->TimeSeconds),60);
  TActorIterator<ACelestHealerIceVisual> FrostActivation(W);
  if(TestTrue(TEXT("Permafrost activation spawns a local visual"),bool(FrostActivation)))
      Near(TEXT("Permafrost activation visual expires independently of the buff"),FrostActivation->GetLifeSpan(),.76);
@@ -103,7 +104,16 @@ Near(TEXT("Ice cooldown minimum one second"),S->EffectiveSkillCooldown(3,29),1);
  CheckFreeze(29,0.,0.,0.);
  CheckFreeze(30,.02,2.5,0.);
  CheckFreeze(239,.06,2.5,0.);
- S->DeactivateToggle(240);
+ const double ManaBeforeToggleOff = S->Mana.Current;
+ {
+     TGuardValue<bool> ScriptExecution(GAllowActorScriptExecutionInEditor,true);
+     PC->RequestActivateSkill(1,0);
+ }
+ TestFalse(TEXT("Permafrost can be turned off during its cooldown"),S->IsToggleActive(240));
+ C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+ TestEqual(TEXT("The cooldown blocks a second activation"),C->CastingSkill,0);
+ Near(TEXT("Stopping and blocked reactivation spend no mana"),S->Mana.Current,ManaBeforeToggleOff);
+ Near(TEXT("Stopping leaves the activation cooldown running"),S->SkillCooldownRemaining(240,W->TimeSeconds),60);
  CheckFreeze(239,.05,1.,0.);
  S->ActivateMovementBuff(240,3,0);
  Skill(54)->LearnedLevel=FrostRank;

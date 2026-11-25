@@ -102,6 +102,13 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  State->Character.ClassKey = OriginalClass;
  C->SetActorLocation({10000,0,100});auto* Center=Spawn({10100,0,100});auto* Other=Spawn({10200,0,100});auto* Leaving=Spawn({10000,100,100});auto* Entering=Spawn({11000,0,100});auto Electric=Parse(31);auto ElectricRank=Skills[31].ProjectileRanks.Last();auto* Field=W->SpawnActor<ACelestBatchArea>();Field->Initialize(C,Center,31,ElectricRank,Electric,0);TestTrue(TEXT("Field origin captures selected target"),Field->GetActorLocation().Equals(Center->GetActorLocation(),.01));const double OtherInitial=Other->Health,LeaveInitial=Leaving->Health;Leaving->SetActorLocation({11000,100,100});Entering->SetActorLocation({10100,100,100});Center->SetActorLocation({12000,0,100});W->TimeSeconds+=2;Field->Tick(.02f);TestTrue(TEXT("Stationary field does not follow initial target"),FMath::IsNearlyEqual(Field->GetActorLocation().X,10100.,.01));TestTrue(TEXT("New entrant receives next tick"),Entering->Health<1e7);TestEqual(TEXT("Leaver receives no further tick"),Leaving->Health,LeaveInitial);TestTrue(TEXT("Remaining target receives next tick"),Other->Health<OtherInitial);Field->Destroy();
  C->SetActorLocation({20000,0,100});auto* HealTarget=Spawn({20100,0,100});auto Ether=Parse(9);auto EtherRank=Skills[9].ProjectileRanks.Last();auto* Rain=W->SpawnActor<ACelestBatchArea>();Rain->Initialize(C,HealTarget,9,EtherRank,Ether,0);State->Health.Current=State->Health.Maximum*.25;const double HP=State->Health.Current,TargetHP=HealTarget->Health;TestEqual(TEXT("No initial rain hit"),TargetHP,1e7);W->TimeSeconds+=2;Rain->Tick(.02f);const double Damage=TargetHP-HealTarget->Health;TestTrue(TEXT("Rain deals damage after two seconds"),Damage>0);TestTrue(TEXT("Rain heals fifteen percent of actual health damage"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));Rain->Destroy();
+ auto* Floor=W->SpawnActor<AActor>();
+ auto* FloorBox=NewObject<UBoxComponent>(Floor);
+ Floor->SetRootComponent(FloorBox);
+ FloorBox->InitBoxExtent({700,700,10});
+ FloorBox->SetCollisionProfileName(TEXT("BlockAll"));
+ FloorBox->RegisterComponent();
+ Floor->SetActorLocation({20100,0,-10});
  auto* SnowField=W->SpawnActor<ACelestBatchArea>();
  TestTrue(TEXT("Frost Shower field initializes"),SnowField->Initialize(C,HealTarget,239,Skills[239].ProjectileRanks.Last(),Parse(239),0));
  TestTrue(TEXT("Frost Shower replicates its visual presentation"),SnowField->GetIsReplicated()&&SnowField->bFrostShowerVisual);
@@ -109,11 +116,16 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  if(TestTrue(TEXT("A local view spawns the storm visual"),bool(SnowVisual)))
  {
   auto* Visual=*SnowVisual;
+  TestTrue(TEXT("Storm visual rests on the floor below the creature cube"),
+      Visual->GetActorLocation().Equals(FVector(20100,0,.7),.01));
+  TestTrue(TEXT("Storm keeps its gameplay center on the selected target"),
+      SnowField->GetActorLocation().Equals(HealTarget->GetActorLocation(),.01));
   SnowField->Destroy();
   Visual->Tick(0);
   TestTrue(TEXT("Storm visual ends with its field"),Visual->IsActorBeingDestroyed());
  }
  else SnowField->Destroy();
+ Floor->Destroy();
  auto Pillar=Parse(258);TestFalse(TEXT("Pillar excludes its platform footprint"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{50,0,0}));TestTrue(TEXT("Pillar hits one-meter ring beyond platform"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{150,0,0}));TestFalse(TEXT("Pillar excludes beyond outer four-meter diameter"),CelestBatchArea::Contains(Pillar,FVector::ZeroVector,FVector::ForwardVector,{201,0,0}));
  State->SkillCooldowns.Empty();State->Mana.Current=State->Mana.Maximum;Binding.Number=180;State->Progress.ToolbarSkills={Binding};const double ResourceBefore=State->Mana.Current;C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestEqual(TEXT("Deferred soul skill cannot execute without resource runtime"),State->Mana.Current,ResourceBefore);TestEqual(TEXT("Deferred resource skill cannot start cooldown"),State->SkillCooldownRemaining(180,W->TimeSeconds),0.);
 
