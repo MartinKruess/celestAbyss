@@ -2,6 +2,8 @@
 #include "Misc/AutomationTest.h"
 #include "CelestBuffStrip.h"
 #include "CelestBuffTooltip.h"
+#include "CelestCreature.h"
+#include "CelestTargetWidget.h"
 #include "CelestCharacterWidget.h"
 #include "CelestPlayerState.h"
 #include "CelestCharacterHudLayout.h"
@@ -107,6 +109,32 @@ bool FCelestBuffStripTest::RunTest(const FString&)
     TestEqual(TEXT("Player debuff does not display skill-catalog buff rows"),DebuffTooltip->Rows->GetChildrenCount(),0);
     State->Debuffs.Reset();State->StatsChanged.Broadcast();TestTrue(TEXT("Removed player debuff disappears"),Strip->Icons.IsEmpty());
     Strip->BindState(nullptr);TestEqual(TEXT("Departure clears the strip"),Strip->Icons.Num(),0);
+    auto* TargetBP=Cast<UWidgetBlueprint>(FKismetEditorUtilities::CreateBlueprint(UCelestTargetWidget::StaticClass(),
+        GetTransientPackage(),MakeUniqueObjectName(GetTransientPackage(),UWidgetBlueprint::StaticClass(),TEXT("TargetDebuffFixture")),
+        BPTYPE_Normal,UWidgetBlueprint::StaticClass(),UWidgetBlueprintGeneratedClass::StaticClass()));
+    TargetBP->bCanCallInitializedWithoutPlayerContext=true;FKismetEditorUtilities::CompileBlueprint(TargetBP);
+    auto* TargetHud=CreateWidget<UCelestTargetWidget>(World,TargetBP->GeneratedClass.Get());TargetHud->TakeWidget();
+    auto* Creature=World->SpawnActor<ACelestCreature>();Creature->InitializeCreature(1,100,0,0);
+    FCelestCreatureDebuff Slow;Slow.Number=239;Slow.Kind=TEXT("stat");Slow.Stat=TEXT("movementSpeed");
+    Slow.Value=.1;Slow.Until=World->GetTimeSeconds()+3;
+    FCelestCreatureDebuff TargetFreeze=Slow;TargetFreeze.Kind=TEXT("freeze");TargetFreeze.Until=World->GetTimeSeconds()+1;
+    Creature->Debuffs={Slow,TargetFreeze};
+    TargetHud->BindTarget(Creature);
+    if(TestEqual(TEXT("Effects from one source and skill share a card"),TargetHud->DebuffCards.Num(),1))
+    {
+        auto* Card=TargetHud->DebuffCards[0].Get();
+        TestEqual(TEXT("Target hover uses the longest remaining duration"),Card->Timer->GetText().ToString(),FString(TEXT("00:03")));
+        if(TestEqual(TEXT("Both independent effects are visible"),Card->Rows->GetChildrenCount(),2))
+        {
+            TestEqual(TEXT("Target hover shows the applied slow"),CastChecked<UTextBlock>(Card->Rows->GetChildAt(0))->GetText().ToString(),
+                FString(TEXT("−10 % Bewegungstempo")));
+            TestEqual(TEXT("Shorter effects have their own remaining time"),CastChecked<UTextBlock>(Card->Rows->GetChildAt(1))->GetText().ToString(),
+                FString(TEXT("Eingefroren · 00:01")));
+        }
+        Creature->Debuffs.Pop();TargetHud->RefreshDebuffs();
+        TestTrue(TEXT("Expiring one effect updates the open card in place"),TargetHud->DebuffCards[0].Get()==Card);
+        TestEqual(TEXT("Expired effect is removed from the card"),Card->Rows->GetChildrenCount(),1);
+    }
     World->DestroyWorld(false);return true;
 }
 #endif

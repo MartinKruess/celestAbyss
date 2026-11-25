@@ -14,6 +14,9 @@ protected:
     virtual void NativeDestruct() override;
     virtual void NativeTick(const FGeometry&,float Seconds) override;
 private:
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FCelestBuffStripTest;
+#endif
     TWeakObjectPtr<class ACelestCreature> ObservedTarget;
     FDelegateHandle ChangedHandle;
     UPROPERTY(Transient) TObjectPtr<class UTextBlock> NameLabel;
@@ -21,6 +24,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UProgressBar> HealthBar;
     UPROPERTY(Transient) TObjectPtr<class UWrapBox> DebuffRow;
     UPROPERTY(Transient) TArray<TObjectPtr<class UTextBlock>> DebuffTimes;
+    UPROPERTY(Transient) TArray<TObjectPtr<class UCelestBuffTooltip>> DebuffCards;
     FString DebuffLayout;
     double NextDebuffRefresh=0;
     void Refresh();

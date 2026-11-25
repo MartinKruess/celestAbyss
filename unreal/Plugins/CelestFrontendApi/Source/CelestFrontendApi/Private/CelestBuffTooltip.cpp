@@ -120,8 +120,10 @@ void UCelestBuffTooltip::Update(const FString& Name, const FString& Kind, const 
             Value[0] = TEXT('−');
         if (bPositive || bNegative)
             Line->SetText(FText::FromString(Value + TEXT(" ") + Label));
-        else
+        else if (!Value.IsEmpty())
             Line->SetText(FText::FromString(Label + TEXT(" ") + Value));
+        else
+            Line->SetText(FText::FromString(Label));
         Rows->AddChildToVerticalBox(Line)->SetPadding(FMargin(0, 4, 0, 0));
     }
 }

@@ -1,4 +1,5 @@
 #include "CelestTargetWidget.h"
+#include "CelestBuffTooltip.h"
 #include "CelestCreature.h"
 #include "CelestPlayerState.h"
 #include "CelestSkillIcons.h"
@@ -18,6 +19,65 @@
 #include "Components/Image.h"
 #include "GameFramework/GameStateBase.h"
 #include "Engine/World.h"
+
+namespace
+{
+struct FDebuffGroup
+{
+    const FCelestCreatureDebuff* Longest;
+    TArray<const FCelestCreatureDebuff*,TInlineAllocator<4>> Effects;
+};
+
+FString NumberText(double Value)
+{
+    FNumberFormattingOptions Format;
+    Format.SetMaximumFractionalDigits(2);
+    return FText::AsNumber(Value, &Format).ToString();
+}
+
+void AppendEffectRows(TArray<TPair<FString,FString>>& Rows, const FCelestCreatureDebuff& Effect,
+                      double Now, double GroupEnd)
+{
+    static const TMap<FName, const TCHAR*> Stats{
+        {TEXT("physicalAttack"),TEXT("Physischer Angriff")}, {TEXT("magicalAttack"),TEXT("Magischer Angriff")},
+        {TEXT("physicalDefense"),TEXT("Physische Verteidigung")}, {TEXT("magicalDefense"),TEXT("Magische Verteidigung")},
+        {TEXT("attackSpeed"),TEXT("Angriffstempo")}, {TEXT("movementSpeed"),TEXT("Bewegungstempo")},
+        {TEXT("accuracy"),TEXT("Genauigkeit")}
+    };
+    static const TMap<FName, const TCHAR*> Controls{
+        {TEXT("freeze"),TEXT("Eingefroren")}, {TEXT("root"),TEXT("Bewegung blockiert")},
+        {TEXT("stun"),TEXT("Betäubt")}, {TEXT("dazed"),TEXT("Benommen")},
+        {TEXT("paralysis"),TEXT("Gelähmt")}, {TEXT("spellSuppression"),TEXT("Zauber unterdrückt")},
+        {TEXT("taunt"),TEXT("Zum Angriff auf die Quelle gezwungen")}
+    };
+    const FString Time = Effect.Until < GroupEnd ? TEXT(" · ") + UCelestBuffTooltip::FormatRemaining(Effect.Until-Now) : FString();
+    const auto Add = [&Rows, &Time](const TCHAR* Label, const FString& Value)
+    {
+        Rows.Emplace(FString(Label)+Time, Value);
+    };
+    if (Effect.DamagePerTick > 0.)
+        Add(Effect.Status==TEXT("poison") ? TEXT("Vergiftung · Grundschaden pro Tick") : TEXT("Grundschaden pro Tick"),
+            NumberText(Effect.DamagePerTick));
+    const auto Stat = Stats.Find(Effect.Stat);
+    if (Stat && Effect.Value>0. && (Effect.Kind==TEXT("stat") || Effect.Kind==TEXT("flatStat")))
+        Add(*Stat, Effect.Kind==TEXT("stat") ? TEXT("−")+NumberText(Effect.Value*100.)+TEXT(" %") : TEXT("−")+NumberText(Effect.Value));
+    if (Effect.AttackSlow>0.)
+        Add(TEXT("Angriffstempo"), TEXT("−")+NumberText(Effect.AttackSlow*100.)+TEXT(" %"));
+    if (Effect.MovementSlow>0.)
+        Add(TEXT("Bewegungstempo"), TEXT("−")+NumberText(Effect.MovementSlow*100.)+TEXT(" %"));
+    if (const auto Control = Controls.Find(Effect.Kind))
+        Add(*Control, FString());
+    if (Effect.Kind==TEXT("lightVulnerability") || Effect.Kind==TEXT("electricVulnerability"))
+        Add(Effect.Kind==TEXT("lightVulnerability") ? TEXT("Mehr erlittener Lichtschaden") : TEXT("Mehr erlittener Blitzschaden"),
+            NumberText(Effect.Value*100.)+TEXT(" %"));
+    if (Effect.Kind==TEXT("reduction"))
+        Add(TEXT("Schadensreduktion"), TEXT("+")+NumberText(Effect.Value*100.)+TEXT(" %"));
+    if (Effect.Kind==TEXT("replay"))
+        Add(TEXT("Wiederholter Schaden bei Ablauf"), NumberText(Effect.Value*100.)+TEXT(" %"));
+    if (Effect.Status==TEXT("curse"))
+        Add(TEXT("Verflucht"), FString());
+}
+}
 
 void UCelestTargetWidget::NativeOnInitialized()
 {
@@ -48,7 +108,7 @@ void UCelestTargetWidget::NativeOnInitialized()
 void UCelestTargetWidget::BindTarget(ACelestCreature* Target)
 {
     if(ObservedTarget.IsValid()) ObservedTarget->Changed.Remove(ChangedHandle);
-    ObservedTarget=Target;DebuffLayout.Empty();if(DebuffRow)DebuffRow->ClearChildren();DebuffTimes.Reset();
+    ObservedTarget=Target;DebuffLayout.Empty();if(DebuffRow)DebuffRow->ClearChildren();DebuffTimes.Reset();DebuffCards.Reset();
     if(Target) ChangedHandle=Target->Changed.AddUObject(this,&UCelestTargetWidget::Refresh);
     Refresh();
 }
@@ -72,27 +132,35 @@ void UCelestTargetWidget::RefreshDebuffs()
 {
     const auto* Target=ObservedTarget.Get();if(!Target||!DebuffRow)return;
     const double Now=GetWorld()->GetGameState()?GetWorld()->GetGameState()->GetServerWorldTimeSeconds():GetWorld()->GetTimeSeconds();
-    TArray<const FCelestCreatureDebuff*> Sorted;
+    TArray<FDebuffGroup> Sorted;
     for(const auto& D:Target->Debuffs)if(D.Until>Now)
     {
-        auto* Existing=Sorted.FindByPredicate([&](const auto* V){return V->Number==D.Number&&V->SourceActor==D.SourceActor;});
-        if(!Existing)Sorted.Add(&D);else if((*Existing)->Until<D.Until)*Existing=&D;
+        auto* Group=Sorted.FindByPredicate([&](const auto& V){
+            return V.Longest->Number==D.Number && V.Longest->SourceActor==D.SourceActor && V.Longest->SourceName==D.SourceName;});
+        if(!Group) Group=&Sorted.Add_GetRef({&D,{}});
+        Group->Effects.Add(&D);
+        if(Group->Longest->Until<D.Until) Group->Longest=&D;
     }
-    Sorted.Sort([](const auto& A,const auto& B){return A.Until!=B.Until?A.Until<B.Until:A.Number!=B.Number?A.Number<B.Number:A.SourceName<B.SourceName;});
-    FString Layout;for(const auto* D:Sorted)Layout+=FString::Printf(TEXT("%d:%s:%.4f;"),D->Number,*D->SourceName,D->Until);
+    Sorted.Sort([](const auto& A,const auto& B){
+        const auto* L=A.Longest;const auto* R=B.Longest;
+        return L->Until!=R->Until?L->Until<R->Until:L->Number!=R->Number?L->Number<R->Number:L->SourceName<R->SourceName;});
+    FString Layout;
+    for(const auto& Group:Sorted)
+    {
+        const auto* D=Group.Longest;
+        Layout+=FString::Printf(TEXT("%d:%u:%s;"),D->Number,D->SourceActor?D->SourceActor->GetUniqueID():0,*D->SourceName);
+    }
     if(Layout!=DebuffLayout)
     {
-        DebuffLayout=Layout;DebuffRow->ClearChildren();DebuffTimes.Reset();
-        for(const auto* D:Sorted)
+        DebuffLayout=Layout;DebuffRow->ClearChildren();DebuffTimes.Reset();DebuffCards.Reset();
+        for(const auto& Group:Sorted)
         {
+            const auto* D=Group.Longest;
             auto* Size=WidgetTree->ConstructWidget<USizeBox>();Size->SetWidthOverride(32);Size->SetHeightOverride(36);
             auto* Frame=WidgetTree->ConstructWidget<UBorder>();
             const bool Own=GetOwningPlayer()&&D->Source==GetOwningPlayer()->GetPlayerState<ACelestPlayerState>();
             Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("101F30")),3,Own?CelestUi::Experience():CelestUi::Muted()));Frame->SetPadding(FMargin(2));Size->AddChild(Frame);
-            FString SkillName=FString::Printf(TEXT("Skill %d"),D->Number);
-            if(const auto* State=GetOwningPlayer()?GetOwningPlayer()->GetPlayerState<ACelestPlayerState>():nullptr)
-                if(const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==D->Number;}))SkillName=S->Name;
-            Frame->SetToolTipText(FText::FromString(SkillName+TEXT("\nQuelle: ")+D->SourceName));
+            DebuffCards.Add(UCelestBuffTooltip::Attach(*WidgetTree,*Frame,D->Number));
             auto* Overlay=WidgetTree->ConstructWidget<UOverlay>();Frame->AddChild(Overlay);
             auto* Image=WidgetTree->ConstructWidget<UImage>();Image->SetBrushFromTexture(CelestSkillIcon(D->Number));
             Image->SetVisibility(ESlateVisibility::HitTestInvisible);auto* P=Overlay->AddChildToOverlay(Image);P->SetHorizontalAlignment(HAlign_Fill);P->SetVerticalAlignment(VAlign_Fill);
@@ -101,7 +169,20 @@ void UCelestTargetWidget::RefreshDebuffs()
             DebuffRow->AddChildToWrapBox(Size);
         }
     }
-    for(int32 I=0;I<Sorted.Num()&&I<DebuffTimes.Num();++I)DebuffTimes[I]->SetText(FText::AsNumber(FMath::CeilToInt(Sorted[I]->Until-Now)));
+    const auto* State=GetOwningPlayer()?GetOwningPlayer()->GetPlayerState<ACelestPlayerState>():nullptr;
+    for(int32 I=0;I<Sorted.Num();++I)
+    {
+        const auto& Group=Sorted[I];
+        const auto* D=Group.Longest;
+        const double Remaining=D->Until-Now;
+        DebuffTimes[I]->SetText(FText::AsNumber(FMath::CeilToInt(Remaining)));
+        const auto* Skill=State?State->Skills.FindByPredicate([&](const auto& V){return V.Number==D->Number;}):nullptr;
+        TArray<TPair<FString,FString>> Rows;
+        for(const auto* Effect:Group.Effects) AppendEffectRows(Rows,*Effect,Now,D->Until);
+        FString Name=Skill && !Skill->Name.IsEmpty() ? Skill->Name :
+            FString::Printf(TEXT("Skill %d"),D->Number);
+        DebuffCards[I]->Update(Name,TEXT("Debuff"),FString(),Remaining,Rows);
+    }
     DebuffRow->SetVisibility(Sorted.IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::SelfHitTestInvisible);
 }
 void UCelestTargetWidget::NativeDestruct()
