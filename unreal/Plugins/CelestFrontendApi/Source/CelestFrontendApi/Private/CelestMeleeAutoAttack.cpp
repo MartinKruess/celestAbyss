@@ -1,6 +1,7 @@
 #include "CelestMeleeAutoAttack.h"
 #include "CelestButcherAutoAttackContact.h"
 #include "CelestCharacter.h"
+#include "CelestRoguePresentation.h"
 #include "CelestCombatRange.h"
 #include "CelestCombatHit.h"
 #include "CelestCreature.h"
@@ -156,9 +157,41 @@ void ACelestCharacter::MulticastMeleeWindup_Implementation(FVector Aim, bool bOf
     Facing.Pitch = 0;
     Facing.Roll = 0;
     SetActorRotation(Facing);
-    if (GetNetMode() == NM_DedicatedServer || IsSkillMontagePlaying())
+    if (GetNetMode() == NM_DedicatedServer)
         return;
     const auto *State = GetPlayerState<ACelestPlayerState>();
+    if (State && CelestRogue::IsClass(State->Character.ClassKey))
+    {
+        // A confirmed basic swing may take over Kunai's recovery on DefaultSlot.
+        // A different skill still owns its presentation until it finishes.
+        if (IsSkillMontagePlaying() &&
+            SkillMontage->GetFirstAnimReference() != FindObject<UAnimSequence>(nullptr, CelestRogue::SkillClip(70)))
+            return;
+        auto* Instance = GetMesh()->GetAnimInstance();
+        auto* Thrust = LoadObject<UAnimSequence>(nullptr, CelestRogue::SkillClip(27));
+        if (!Instance || !Thrust || HitDelay <= 0.f)
+            return;
+
+        // The authored thrust extends the right and then the left blade. Times are
+        // source frames at 60 Hz. Each hand uses its own server windup duration.
+        const float Start = (bOffHand ? 50.f : 18.f) / 60.f;
+        const float Contact = (bOffHand ? 78.f : 34.f) / 60.f;
+        const float End = (bOffHand ? 94.f : 51.f) / 60.f;
+        auto* Montage = UAnimMontage::CreateSlotAnimationAsDynamicMontage(
+            Thrust, TEXT("DefaultSlot"), FMath::Min(.08f, HitDelay * .45f), .08f);
+        if (!Montage)
+            return;
+        auto& Segment = Montage->SlotAnimTracks[0].AnimTrack.AnimSegments[0];
+        Segment.AnimStartTime = Start;
+        Segment.AnimEndTime = End;
+        Segment.AnimPlayRate = 1.f / FMath::Max(Thrust->RateScale, UE_SMALL_NUMBER);
+        Montage->SetCompositeLength(End - Start);
+        if (Instance->Montage_Play(Montage, (Contact - Start) / HitDelay) > 0.f)
+            AttackMontage = Montage;
+        return;
+    }
+    if (IsSkillMontagePlaying())
+        return;
     const auto Weapon = State ? CelestMeleeWeaponContact::WeaponForClass(State->Character.ClassKey)
                               : CelestMeleeWeaponContact::EWeapon::None;
     if (Weapon != CelestMeleeWeaponContact::EWeapon::None && !bOffHand && CycleSeconds > 0.f)
