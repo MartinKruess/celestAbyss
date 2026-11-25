@@ -1,4 +1,5 @@
 #include "CelestGameMode.h"
+#include "CelestDevMap.h"
 #include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
@@ -10,6 +11,13 @@
 #include "CelestDamagePreviewArea.h"
 #include "Engine/World.h"
 #include "CelestDevMapConfig.inl"
+
+bool CelestDevMap::IsTown(const UWorld& World, const FVector& Position)
+{
+    // The central town on the prototype map ends at the existing weapon transition boundaries.
+    return World.GetMapName().EndsWith(TEXT("Lvl_ThirdPerson")) &&
+        Position.X < 1950 && Position.X > -1900 && Position.Y < 1900 && Position.Y > -1900;
+}
 
 void ACelestGameMode::SpawnDevMapFixtures()
 {

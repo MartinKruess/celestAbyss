@@ -11,6 +11,7 @@
 #include "CelestCombatHit.h"
 #include "CelestCombatRange.h"
 #include "CelestPhysicalArea.h"
+#include "CelestDevMap.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 #include "Engine/World.h"
@@ -24,6 +25,15 @@
 #include "Net/UnrealNetwork.h"
 namespace
 {
+bool CanCastAreaHere(const ACelestCharacter& Caster, int32 SkillNumber)
+{
+    if (SkillNumber != 40 || !CelestDevMap::IsTown(*Caster.GetWorld(), Caster.GetActorLocation()))
+        return true;
+    if (auto* PC = Cast<ACelestPlayerController>(Caster.GetController()))
+        PC->ClientInventoryNotice(TEXT("Erlösendes Feld ist in der Stadt nicht einsetzbar."));
+    return false;
+}
+
 double N(const TSharedPtr<FJsonObject> &P, const TCHAR *K, double Default = 0)
 {
     double V;
@@ -406,6 +416,8 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     auto Plan = Read(Rank.AreaExecutionJson);
     if (!State || !CelestBatchArea::Validate(Plan, Skill.Number))
         return;
+    if (!CanCastAreaHere(*this, Skill.Number))
+        return;
     if (B(Plan, TEXT("resourceGate")))
     {
         if (auto *PC = Cast<ACelestPlayerController>(GetController()))
@@ -454,6 +466,11 @@ void ACelestCharacter::CompleteBatchArea()
         !CelestBatchArea::Validate(P, Num) || GetVelocity().SizeSquared2D() > 25 ||
         GetCharacterMovement()->IsFalling() ||
         (S(P, TEXT("center")) != TEXT("caster") && !ValidateSkillTarget(Target, 1000)))
+    {
+        CancelSkillCast();
+        return;
+    }
+    if (!CanCastAreaHere(*this, Num))
     {
         CancelSkillCast();
         return;

@@ -8,7 +8,7 @@
 #include "CelestKnightWeapons.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
-#include "CelestDevMapConfig.inl"
+#include "CelestDevMap.h"
 #include "CelestMeleeAutoAttack.h"
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
@@ -642,9 +642,7 @@ void ACelestCharacter::Tick(float Seconds)
     {
         if (!bFieldWeaponsInitialized)
         {
-            const FVector P = GetActorLocation();
-            bFieldWeaponsDrawn = !GetWorld()->GetMapName().EndsWith(TEXT("Lvl_ThirdPerson")) ||
-                P.X >= 1950 || P.X <= -1900 || P.Y >= 1900 || P.Y <= -1900;
+            bFieldWeaponsDrawn = !CelestDevMap::IsTown(*GetWorld(), GetActorLocation());
             bFieldWeaponsInitialized = true;
         }
         if (CastingSkill==250 && (State->bDead || State->IsStunned() || State->IsSilenced() || bDashActive ||

@@ -5,6 +5,7 @@
 #include "CelestPlayerState.h"
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
+#include "CelestDevMap.h"
 #include "CelestHealerIceVisual.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -35,9 +36,38 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(LowRank.AreaExecutionJson),LowCone);
  TestEqual(TEXT("Rank four has no magic channel"),LowCone->GetNumberField(TEXT("magicalBaseDamage")),0.);
  auto Invalid=Parse(31);Invalid->SetNumberField(TEXT("radius"),-1);TestFalse(TEXT("Negative radius rejected"),CelestBatchArea::Validate(Invalid,31));TestFalse(TEXT("Plan cannot substitute another skill"),CelestBatchArea::Validate(Rect,31));
- auto* W=UWorld::CreateWorld(EWorldType::Game,false);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
+ auto* MapPackage=CreatePackage(TEXT("/Temp/CelestBatchAreaTest/Lvl_ThirdPerson"));
+ auto* W=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,MapPackage);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);W->InitializeActorsForPlay(FURL());W->TimeSeconds=10;
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(3000,0,100),FRotator::ZeroRotator);auto* State=W->SpawnActor<ACelestPlayerState>();auto* PC=W->SpawnActor<ACelestPlayerController>();PC->SetPlayerState(State);PC->Possess(C);C->SetPlayerState(State);State->Load(A);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  for(const auto& Pair:Skills){State->Skills.RemoveAll([&](const auto& X){return X.Number==Pair.Key;});State->Skills.Add(Pair.Value);}State->Mana.Current=State->Mana.Maximum;
+
+ const FString TestClass=State->Character.ClassKey;
+ State->Character.ClassKey=TEXT("knight");
+ FCelestToolbarSkill FieldBinding;FieldBinding.Bar=1;FieldBinding.Index=0;FieldBinding.Number=40;
+ State->Progress.ToolbarSkills={FieldBinding};
+ const double FieldManaBefore=State->Mana.Current;
+ C->SetActorLocation({800,0,100});
+ TestTrue(TEXT("The central area on the development map is town"),CelestDevMap::IsTown(*W,C->GetActorLocation()));
+ for (int32 Attempt=0; Attempt<3; ++Attempt)
+     C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+ TestEqual(TEXT("Spamming Redeeming Field in town cannot begin a cast"),C->CastingSkill,0);
+ TestEqual(TEXT("Town rejection spends no mana"),State->Mana.Current,FieldManaBefore);
+ TestEqual(TEXT("Town rejection starts no cooldown"),State->SkillCooldownRemaining(40,W->TimeSeconds),0.);
+ C->SetActorLocation({-1100,2700,100});
+ C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+ TestEqual(TEXT("Training yard allows Redeeming Field without a target"),C->CastingSkill,40);
+ C->SetActorLocation({800,0,100});
+ C->CompleteBatchArea();
+ TestEqual(TEXT("Returning to town during windup cancels the cast"),C->CastingSkill,0);
+ TestEqual(TEXT("Crossing to town before release spends no mana"),State->Mana.Current,FieldManaBefore);
+ TestEqual(TEXT("Crossing to town before release starts no cooldown"),State->SkillCooldownRemaining(40,W->TimeSeconds),0.);
+ C->SetActorLocation({-1100,2700,100});
+ C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+ C->CompleteBatchArea();
+ TestTrue(TEXT("Redeeming Field completes outside town with no enemy present"),State->Mana.Current<FieldManaBefore &&
+     State->SkillCooldownRemaining(40,W->TimeSeconds)>0.);
+ for(TActorIterator<ACelestBatchArea> Area(W);Area;++Area) Area->Destroy();
+ State->ActiveBuffs.Reset();State->Mana.Current=FieldManaBefore;State->Character.ClassKey=TestClass;
  auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
  C->SetActorLocation({800,0,100});
  auto* SwordTarget=Spawn({1000,0,100});
