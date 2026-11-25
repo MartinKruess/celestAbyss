@@ -484,11 +484,16 @@ void ACelestCharacter::ServerOrderCompanionAttack_Implementation(ACelestCreature
     auto* State=GetPlayerState<ACelestPlayerState>();
     if (!HasAuthority() || !Player || !State || !State->bCharacterLoaded || State->bDead) return;
     if (Target && (!IsValid(Target) || !Target->IsAlive() || Target->GetWorld()!=GetWorld() ||
-        State->Health.Current<=0 || CelestDevMap::IsInTown(this) || CelestDevMap::IsInTown(Target) ||
-        !CelestCombatRange::VisibleWithin(this,Target,CelestTargeting::ReleaseRange))) return;
+        State->Health.Current<=0 || !ValidateSkillTarget(Target,CelestTargeting::ReleaseRange))) return;
+    int32 OrderedPets=0;
     for (AActor* Owned : Player->Children)
         if (auto* Pet=Cast<ACelestCompanionActor>(Owned); IsValid(Pet) && Pet->IsAlive())
+        {
             Pet->SetOrderedTarget(Target);
+            ++OrderedPets;
+        }
+    if (OrderedPets && FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))
+        UE_LOG(LogTemp,Display,TEXT("[CelestPetOrder] target=%s pets=%d"),*GetNameSafe(Target),OrderedPets);
 }
 
 void ACelestCharacter::StartCompanionCast(const FCelestSkillSummary& Skill)
