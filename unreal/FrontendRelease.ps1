@@ -33,11 +33,10 @@ function Get-AssignedItemAssetNames {
     return @($manifest.icons | ForEach-Object { $_.assetName+'.uasset' })
 }
 function Get-IceLanceV2AssetPaths {
-    return @(
-        'Combat/VFX/IceLanceV2/M_IceLanceV2_GlacialIce.uasset',
-        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Formation.uasset',
-        'Combat/VFX/IceLanceV2/SM_IceLanceV2_Shelf.uasset'
-    )
+    foreach($name in @('SM_Ferns','SM_Bed','M_Lance09FractureReflection','M_LanceDepthNative_05',
+            'M_LanceDendriticRime','M_LanceCoalescingIce') + @(0..7 | ForEach-Object {"SM_Shard$_"})){
+        'Combat/VFX/CrystalLance/'+$name+'.uasset'
+    }
 }
 function Get-FrontendSourceHashes {
     $root=Split-Path $PSScriptRoot

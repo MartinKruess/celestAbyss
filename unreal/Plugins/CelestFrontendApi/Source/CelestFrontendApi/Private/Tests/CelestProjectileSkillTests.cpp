@@ -244,19 +244,16 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
          ++Formations;
          TArray<UStaticMeshComponent*> Components;
          It->GetComponents(Components);
-         TestEqual(TEXT("The fixed shelf and moving formation are separate"),Components.Num(),2);
+         TestEqual(TEXT("Eight rooted crystals, frost and bed"),Components.Num(),10);
          for (const UStaticMeshComponent* Component : Components)
              TestEqual(TEXT("Neither ice mesh has damage collision"),Component->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
          TestEqual(TEXT("The formation grows without stretching"),It->GetActorScale3D(),FVector::OneVector);
      }
      TestEqual(TEXT("One confirmed contact produces one V2 formation"),Formations,1);
-     const double Quarter = CelestIceLanceV2::RiseSeconds / 4.0;
-     const double Start = CelestIceLanceV2::VerticalOffsetAtAge(0);
-     const double First = CelestIceLanceV2::VerticalOffsetAtAge(Quarter);
-     const double Second = CelestIceLanceV2::VerticalOffsetAtAge(Quarter * 2.0);
-     TestTrue(TEXT("The rise travels equal distances in equal time"),FMath::IsNearlyEqual(First-Start,Second-First));
-     TestEqual(TEXT("Stable phase is at ground height"),CelestIceLanceV2::VerticalOffsetAtAge(.8),0.0);
-     TestTrue(TEXT("The return lowers the ice through the same shelf"),CelestIceLanceV2::VerticalOffsetAtAge(2.10) < 0.0);
+     TestEqual(TEXT("Delayed side crystal starts at its root"),CelestIceLanceV2::GrowthScale(.7,.83),FVector::ZeroVector);
+     TestTrue(TEXT("Main crystal accelerates upwards"),CelestIceLanceV2::GrowthScale(1.5,.4).Z < .6);
+     TestEqual(TEXT("All crystals reach full size at two seconds"),CelestIceLanceV2::GrowthScale(2.,1.08),FVector::OneVector);
+     TestEqual(TEXT("Final hold retains the crystal shape"),CelestIceLanceV2::GrowthScale(3.9,.4),FVector::OneVector);
  }
  // Physical prototype: genuine short-range hit, no ranged substitute or dash.
  State->Character.ClassKey=TEXT("villian");State->Skills[0].Number=27;State->Progress.ToolbarSkills[0].Number=27;

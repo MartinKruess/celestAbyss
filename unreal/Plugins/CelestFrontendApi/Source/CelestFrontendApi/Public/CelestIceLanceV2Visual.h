@@ -8,15 +8,9 @@ namespace CelestIceLanceV2
 {
     inline constexpr int32 Skill = 29;
     inline constexpr uint8 ProjectileStyle = 4;
-    inline constexpr double RiseSeconds = .32;
-    inline constexpr double HoldSeconds = 1.5;
-    inline constexpr double CollapseSeconds = .44;
-    inline constexpr double Lifetime = RiseSeconds + HoldSeconds + CollapseSeconds;
-    inline constexpr double TravelCentimeters = 300.0;
-    inline constexpr double IceSurfaceCentimeters = 5.0;
-
-    double VerticalOffsetAtAge(double Age);
-    bool IsCrossingSurface(double Age);
+    inline constexpr double RiseSeconds = 2.;
+    inline constexpr double Lifetime = 4.;
+    FVector GrowthScale(double Age, double Onset);
 }
 
 UCLASS()
@@ -28,22 +22,23 @@ public:
     ACelestIceLanceV2Visual();
     static bool HasFormation();
     static void AtImpact(UWorld& World, const AActor& Target, const AActor* Caster, const FVector& CastOrigin);
+    UFUNCTION(BlueprintCallable, Category="Ice Lance")
+    void PreviewAt(double Age);
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 private:
     UPROPERTY()
+    TArray<TObjectPtr<class UStaticMeshComponent>> Shards;
+    UPROPERTY()
     TObjectPtr<class UStaticMeshComponent> Shelf;
-
     UPROPERTY()
-    TObjectPtr<class UStaticMeshComponent> Formation;
-
+    TObjectPtr<class UStaticMeshComponent> Ferns;
     UPROPERTY()
-    TObjectPtr<class UMaterialInstanceDynamic> ClippedIce;
-
+    TObjectPtr<class UMaterialInstanceDynamic> ShelfClock;
     UPROPERTY()
-    TObjectPtr<class UMaterialInterface> PackMaterial;
+    TObjectPtr<class UMaterialInstanceDynamic> FernClock;
 
     UPROPERTY(Replicated)
     double StartedAt = 0;

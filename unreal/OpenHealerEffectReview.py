@@ -18,13 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from AssimilationPreview import AssimilationPreview, FINISH as ASSIMILATION_FINISH
-from CrystalLancePreview import CrystalLancePreview
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from FrostShowerFieldPreview import place_frost_field
 from FrostShowerSnowPreview import FrostShowerSnowPreview
-from IceLanceFacetMaterials import depth_ice, mark_creases
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
-from HealerIceReviewMaterials import ice as review_ice, texture, water as review_water
+from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from IceVineBindingZones import WOLF_MESH
 from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
                                HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
@@ -158,28 +156,23 @@ def make_review(focus=None):
 
     sphere_material = review_ice("M_HealerIceReview_CrystalSphere", 3, 7, .27, .14, opacity=(.89, .96))
     shards_material = review_ice("M_HealerIceReview_Shards", 7, 3, .08, .18)
-    ice = CrystalLancePreview(actors, stations[ICE_LANCE])
-    if all(texture(n, channel) for n, channel in ((9, "BaseColor"), (5, "BaseColor"),
-            (5, "Normal"), (3, "BaseColor"), (3, "Normal"))):
-        main = ice.crystals[0][0].get_dynamic_mesh_component()
-        mark_creases(main.get_dynamic_mesh(), *ice.main_geometry)
-        main.set_material(0, depth_ice(9, main=True))
-        side_material = depth_ice(5, own_surface=True)
-        for shard, _ in ice.crystals[1:]:
-            shard.get_dynamic_mesh_component().set_material(0, side_material)
+    lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
+    ice = actors.spawn_actor_from_class(lance_class, stations[ICE_LANCE])
+    ice.set_actor_label("Eislanze 29")
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
     permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST], 1.65 if focus is None else 1.)
     assimilation = AssimilationPreview(actors, stations[ASSIMILATION])
     taming = TamingReview(actors, stations[TAMING]) if focus is None and u.EditorAssetLibrary.does_asset_exist(WOLF_MESH) else None
-    previews = {ICE_LANCE: (ice, ice.active_seconds), ICE_VINES: (vines, VINES_FINISH),
-                WATER_SPHERE: (sphere, SPHERE_FINISH), ENERGY_STRIKE: (energy, ENERGY_FINISH),
-                PERMAFROST: (permafrost, PERMAFROST_FINISH), ASSIMILATION: (assimilation, ASSIMILATION_FINISH)}
+    previews = {ICE_LANCE: (ice.preview_at, 4.), ICE_VINES: (vines.update, VINES_FINISH),
+                WATER_SPHERE: (sphere.update, SPHERE_FINISH), ENERGY_STRIKE: (energy.update, ENERGY_FINISH),
+                PERMAFROST: (permafrost.update, PERMAFROST_FINISH), ASSIMILATION: (assimilation.update, ASSIMILATION_FINISH)}
     if focus in (None, LIGHT_SWORD):
-        previews[LIGHT_SWORD] = LightSwordPreview(actors, stations[LIGHT_SWORD], 1. if focus else .24), SWORD_FINISH
-    for preview, duration in previews.values():
-        preview.update(duration)
+        sword = LightSwordPreview(actors, stations[LIGHT_SWORD], 1. if focus else .24)
+        previews[LIGHT_SWORD] = sword.update, SWORD_FINISH
+    for update, duration in previews.values():
+        update(duration)
     actors.clear_actor_selection_set()
 
     started = time.monotonic()
@@ -247,11 +240,11 @@ def make_review(focus=None):
             title.set_actor_rotation(facing, False)
         if focus in ISOLATED_FOCUS:
             if focus in previews:
-                preview, duration = previews[focus]
-                preview.update(elapsed % (duration + GAP_SECONDS))
+                update, duration = previews[focus]
+                update(elapsed % (duration + GAP_SECONDS))
         else:
-            for preview, duration in previews.values():
-                preview.update(elapsed % (duration + GAP_SECONDS))
+            for update, duration in previews.values():
+                update(elapsed % (duration + GAP_SECONDS))
             for effect, duration in effects:
                 healing_age = elapsed % (duration + GAP_SECONDS)
                 effect.set_is_temporarily_hidden_in_editor(healing_age >= duration)
@@ -282,11 +275,11 @@ def make_review(focus=None):
             if focus == FROST_SHOWER:
                 snow.update(sample)
             else:
-                preview, _ = previews[focus or ICE_LANCE]
-                preview.update(sample)
+                update, _ = previews[focus or ICE_LANCE]
+                update(sample)
                 if focus is None:
                     permafrost.update(.33)
-                    previews[LIGHT_SWORD][0].update(2.15)
+                    previews[LIGHT_SWORD][0](2.15)
                 if taming:
                     taming.update(1.92, True, view)
             capture_until = elapsed + .22
