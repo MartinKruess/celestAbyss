@@ -98,7 +98,9 @@ void ACelestPlayerController::TickAttackApproach()
         {CancelAttackApproach();return;}
     }
     FVector Surface;if(!CelestCombatRange::FacingSurface(Target,C->GetActorLocation(),Surface)){CancelAttackApproach();return;}
-    if(FVector::DistSquared(C->GetActorLocation(),Surface)<=FMath::Square(FMath::Max(1.,ApproachRange-CelestTargeting::ArrivalMargin)))
+    const bool bKnightMelee=ApproachRange<=CelestMeleeAuto::Range && S->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase);
+    const double ArrivalMargin=bKnightMelee ? 20. : CelestTargeting::ArrivalMargin;
+    if(FVector::DistSquared(C->GetActorLocation(),Surface)<=FMath::Square(FMath::Max(1.,ApproachRange-ArrivalMargin)))
     {
         // Let CharacterMovement simulate the same braking on the client and the Dedicated.
         C->ConsumeMovementInputVector();
