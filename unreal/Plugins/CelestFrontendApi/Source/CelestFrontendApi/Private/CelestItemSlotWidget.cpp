@@ -227,7 +227,8 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonDown(const FGeometry&,const FPo
     if (Bar==CompanionBar && Event.GetEffectingButton()==EKeys::LeftMouseButton)
     {
         CompanionSelected.ExecuteIfBound(Index);
-        return InstanceId.IsEmpty() ? FReply::Handled() : UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
+        return !bCompanionEditingEnabled || InstanceId.IsEmpty() ? FReply::Handled()
+            : UWidgetBlueprintLibrary::DetectDragIfPressed(Event,this,EKeys::LeftMouseButton).NativeReply;
     }
     if (Bar==CompanionBar) return FReply::Handled();
     if(Event.GetEffectingButton()==EKeys::RightMouseButton&&!InstanceId.IsEmpty())
@@ -263,6 +264,7 @@ FReply UCelestItemSlotWidget::NativeOnMouseButtonUp(const FGeometry&,const FPoin
 }
 void UCelestItemSlotWidget::NativeOnDragDetected(const FGeometry&,const FPointerEvent&,UDragDropOperation*& Operation)
 {
+    if (Bar==CompanionBar && !bCompanionEditingEnabled) return;
     if ((InstanceId.IsEmpty() && SkillNumber==0) || (Bar>=0 && State.IsValid() && State->Progress.ToolbarSettings.bIsLocked)) return;
     CloseItemActions();
     bItemDragStarted=true;
@@ -279,7 +281,7 @@ bool UCelestItemSlotWidget::NativeOnDrop(const FGeometry&,const FDragDropEvent& 
     if (!Drag || !PC) return false;
     if (Bar==CompanionBar)
     {
-        if (Drag->SourceBar==CompanionBar || Drag->SourceBar==-1)
+        if (bCompanionEditingEnabled && (Drag->SourceBar==CompanionBar || Drag->SourceBar==-1))
             PC->RequestMoveCompanion(Drag->InstanceId,Index,INDEX_NONE);
         return true;
     }

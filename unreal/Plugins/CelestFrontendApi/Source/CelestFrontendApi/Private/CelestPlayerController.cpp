@@ -432,8 +432,12 @@ void ACelestPlayerController::ToggleInventory()
     if (!bEnteredGame || !Flow || Flow->GetStep() != ECelestFrontendStep::Playing) return;
     if (!InventoryWindow) InventoryWindow = CreateWidget<UCelestInventoryWidget>(this);
     if (GameMenu) GameMenu->RemoveFromParent();
-    if (InventoryWindow->IsInViewport()) CloseInventoryWindows();
-    else InventoryWindow->AddToViewport(5);
+    if (InventoryWindow->IsInViewport() && !InventoryWindow->IsStandaloneCompanionFormation()) CloseInventoryWindows();
+    else
+    {
+        InventoryWindow->SetStandaloneCompanionFormation(false);
+        if (!InventoryWindow->IsInViewport()) InventoryWindow->AddToViewport(5);
+    }
     ApplyGameInputMode();
 }
 void ACelestPlayerController::OpenCompanionFormation(int32 Slot)
@@ -441,12 +445,19 @@ void ACelestPlayerController::OpenCompanionFormation(int32 Slot)
     const auto* State=GetPlayerState<ACelestPlayerState>();
     if (Slot<0 || IsDead() || !bEnteredGame || !State || !State->bCharacterLoaded ||
         !State->Progress.Companions.ContainsByPredicate([Slot](const auto& Pet){return Pet.FormationSlot==Slot;})) return;
-
-    if (!InventoryWindow || !InventoryWindow->IsInViewport()) ToggleInventory();
-    if (!InventoryWindow || !InventoryWindow->IsInViewport()) return;
-
+    const auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
+    if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
+    if (!InventoryWindow) InventoryWindow=CreateWidget<UCelestInventoryWidget>(this);
     if (Slot!=GetCompanionSelection()) SelectCompanionSlot(Slot);
-    InventoryWindow->OpenCompanionFormation();
+    InventoryWindow->SetStandaloneCompanionFormation(true);
+    if (!InventoryWindow->IsInViewport()) InventoryWindow->AddToViewport(5);
+    ApplyGameInputMode();
+}
+void ACelestPlayerController::CloseCompanionFormation()
+{
+    if (!InventoryWindow || !InventoryWindow->IsStandaloneCompanionFormation()) return;
+    InventoryWindow->RemoveFromParent();
+    ApplyGameInputMode();
 }
 void ACelestPlayerController::ToggleMouseControl()
 {

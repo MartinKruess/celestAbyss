@@ -150,7 +150,12 @@ void ACelestPlayerController::EscapeCombat()
     if(CharacterWindow&&CharacterWindow->IsInViewport()){ToggleCharacterStats();return;}
     if(StorageWindow&&StorageWindow->IsInViewport()){CloseStorage();return;}
     if(IsMerchantOpen()){CloseMerchant();return;}
-    if(InventoryWindow&&InventoryWindow->IsInViewport()){ToggleInventory();return;}
+    if(InventoryWindow&&InventoryWindow->IsInViewport())
+    {
+        if(InventoryWindow->IsStandaloneCompanionFormation()) CloseCompanionFormation();
+        else ToggleInventory();
+        return;
+    }
     if(CompanionFocus!=INDEX_NONE){SetCompanionFocus(INDEX_NONE);return;}
     if(auto* C=Cast<ACelestCharacter>(GetPawn()))
     {

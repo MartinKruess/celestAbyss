@@ -14,7 +14,8 @@ class CELESTFRONTENDAPI_API UCelestInventoryWidget : public UUserWidget
 {
     GENERATED_BODY()
 public:
-    void OpenCompanionFormation();
+    void SetStandaloneCompanionFormation(bool bStandalone);
+    bool IsStandaloneCompanionFormation() const { return bStandaloneCompanionFormation; }
 protected:
     virtual void NativeOnInitialized() override;
     virtual void NativeConstruct() override;
@@ -22,6 +23,8 @@ protected:
 protected:
     void SetStorageMode();
     bool bStorageMode=false;
+    bool bStandaloneCompanionFormation=false;
+    UPROPERTY(Transient) TObjectPtr<class UBorder> InventoryPanel;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> TitleLabel;
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanelSlot> AnchorSlot;
     UPROPERTY(Transient) TObjectPtr<class UHorizontalBox> GoldCurrencyGroup;

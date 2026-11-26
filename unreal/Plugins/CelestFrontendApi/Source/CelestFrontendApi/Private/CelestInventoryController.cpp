@@ -64,6 +64,7 @@ void ACelestPlayerController::ClientOpenStorage_Implementation()
 {
     if(!bEnteredGame)return;
     if(!InventoryWindow)InventoryWindow=CreateWidget<UCelestInventoryWidget>(this);
+    InventoryWindow->SetStandaloneCompanionFormation(false);
     if(!InventoryWindow->IsInViewport())InventoryWindow->AddToViewport(5);
     if(!StorageWindow)StorageWindow=CreateWidget<UCelestStorageWidget>(this);
     if(!StorageWindow->IsInViewport())StorageWindow->AddToViewport(6);

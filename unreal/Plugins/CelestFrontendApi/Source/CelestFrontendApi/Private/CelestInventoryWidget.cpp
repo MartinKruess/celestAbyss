@@ -74,6 +74,7 @@ void UCelestInventoryWidget::NativeOnInitialized()
     auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
     auto* WindowRow = WidgetTree->ConstructWidget<UHorizontalBox>();
     auto* Panel = WidgetTree->ConstructWidget<UBorder>(); Panel->SetBrush(CelestUi::Panel()); Panel->SetPadding(FMargin(16));
+    InventoryPanel=Panel;
     auto* CompanionPanel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("InventoryCompanions"));
     CompanionPanel->SetBrush(CelestUi::Panel());
     CompanionPanel->SetPadding(FMargin(14));
@@ -312,7 +313,7 @@ void UCelestInventoryWidget::NativeConstruct()
 }
 void UCelestInventoryWidget::NativeDestruct()
 {
-    CloseCompanions();
+    if (auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions"))) Panel->SetVisibility(ESlateVisibility::Collapsed);
     if (State.IsValid()) State->StatsChanged.Remove(Changed);
     Changed.Reset(); State.Reset(); Super::NativeDestruct();
 }
@@ -321,6 +322,7 @@ void UCelestInventoryWidget::RefreshFooter()
     if (!CapacityLabel) return;
     const bool Ready=State.IsValid() && State->bCharacterLoaded;
     RefreshCompanionDetails();
+    if (bStandaloneCompanionFormation) return;
     const auto* Wallet=Ready ? &State->Progress.Inventory : nullptr;
     const int64 Gold=Wallet ? (bStorageMode ? Wallet->StorageGold : Wallet->Gold) : 0;
     const int32 Bronze=Wallet ? Wallet->BronzeRemainder : 0;
@@ -376,18 +378,28 @@ void UCelestInventoryWidget::ToggleCompanions()
         Panel->SetVisibility(Panel->GetVisibility()==ESlateVisibility::Collapsed
             ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
 }
-void UCelestInventoryWidget::OpenCompanionFormation()
+void UCelestInventoryWidget::SetStandaloneCompanionFormation(bool bStandalone)
 {
     if (bStorageMode) return;
-    if (auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions")))
+    auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions"));
+    if (bStandaloneCompanionFormation!=bStandalone)
     {
-        Panel->SetVisibility(ESlateVisibility::Visible);
-        RefreshCompanionDetails();
+        bStandaloneCompanionFormation=bStandalone;
+        InventoryPanel->SetVisibility(bStandalone ? ESlateVisibility::Collapsed : ESlateVisibility::Visible);
+        CastChecked<UHorizontalBoxSlot>(Panel->Slot)->SetPadding(FMargin(0,0,bStandalone ? 0 : 8,0));
+        for (const auto& Item : FormationItems) Item->SetCompanionEditingEnabled(!bStandalone);
+        RefreshFooter();
     }
+    if (bStandalone) Panel->SetVisibility(ESlateVisibility::Visible);
 }
 
 void UCelestInventoryWidget::CloseCompanions()
 {
+    if (bStandaloneCompanionFormation)
+    {
+        if (auto* PC=GetOwningPlayer<ACelestPlayerController>()) PC->CloseCompanionFormation();
+        return;
+    }
     if (auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions")))
         Panel->SetVisibility(ESlateVisibility::Collapsed);
 }

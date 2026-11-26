@@ -28,6 +28,7 @@ public:
     DECLARE_DELEGATE_OneParam(FCompanionSelected,int32);
     FCompanionSelected CompanionSelected;
     void SetCompanionHighlight(bool bSelected);
+    void SetCompanionEditingEnabled(bool bEnabled) { bCompanionEditingEnabled=bEnabled; }
     void Configure(int32 InBar, int32 InIndex, const FString& InKey=TEXT(""),float Size=56);
     static ECelestItemClickAction ResolveItemClick(int32 SourceBar,bool bStorageOpen,bool bShift,bool bDoubleClick);
 protected:
@@ -56,6 +57,7 @@ private:
     UPROPERTY(Transient) TObjectPtr<class UWidget> ItemActionInfo;
     bool bItemDragStarted=false,bShiftItemPress=false,bDragPreview=false;
     bool bCompanionCard=false;
+    bool bCompanionEditingEnabled=true;
     int32 Bar=-1, Index=0;
     FString InstanceId;
     int32 SkillNumber=0;

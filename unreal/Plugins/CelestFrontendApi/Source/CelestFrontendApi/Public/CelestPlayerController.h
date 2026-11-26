@@ -98,6 +98,7 @@ public:
     bool RequestToolbarItem(const FString& Id, int32 Bar, int32 Index);
     void SelectCompanionSlot(int32 Slot);
     void OpenCompanionFormation(int32 Slot);
+    void CloseCompanionFormation();
     int32 GetCompanionSelection() const { return CompanionSelection; }
     int32 GetCompanionFocus() const { return CompanionFocus; }
     void SetCompanionFocus(int32 Slot);

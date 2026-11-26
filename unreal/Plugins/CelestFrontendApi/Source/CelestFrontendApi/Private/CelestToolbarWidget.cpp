@@ -66,7 +66,7 @@ void UCelestToolbarWidget::NativeOnInitialized()
     FormationSpace->SetWidthOverride(FormationWidth);
     auto* FormationSlot = ToolbarRow->AddChildToHorizontalBox(FormationSpace);
     FormationSlot->SetPadding(FMargin(FormationGap, 0, 0, 0));
-    FormationSlot->SetVerticalAlignment(VAlign_Bottom);
+    FormationSlot->SetVerticalAlignment(VAlign_Top);
     auto* FormationSizer = WidgetTree->ConstructWidget<UScaleBox>();
     FormationSizer->SetStretch(EStretch::UserSpecified);
     FormationSizer->SetUserSpecifiedScale(FormationScale);
