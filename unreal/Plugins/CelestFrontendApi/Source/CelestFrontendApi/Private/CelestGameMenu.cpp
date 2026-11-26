@@ -32,6 +32,8 @@ namespace
 constexpr float SlideDuration=.22f;
 constexpr float MinPanelWidth=390.f;
 constexpr float MinTileColumnWidth=128.f;
+constexpr float TilePadding=4.f;
+constexpr float TileWidthReduction=.12f;
 constexpr float PanelLeftPadding=16.f;
 constexpr float PanelRightPadding=8.f;
 using FIconPaths=TArray<TArray<FVector2D>>;
@@ -128,7 +130,7 @@ void UCelestGameMenu::NativeOnInitialized()
         Sections->AddChildToVerticalBox(MakeText(Title,CelestUi::CompactFont(13,true),CelestUi::Accent()))
             ->SetPadding(FMargin(4,0,0,4));
         auto* Grid=WidgetTree->ConstructWidget<UUniformGridPanel>();
-        Grid->SetSlotPadding(FMargin(4));
+        Grid->SetSlotPadding(FMargin(TilePadding));
         TileGroups.Add(Grid);
         Sections->AddChildToVerticalBox(Grid)->SetPadding(FMargin(0,0,0,12));
         for (int32 Index=0; Index<Tiles.Num(); ++Index)
@@ -168,7 +170,7 @@ void UCelestGameMenu::NativeOnInitialized()
             auto* IconSlot=Content->AddChildToVerticalBox(Icon);
             IconSlot->SetHorizontalAlignment(HAlign_Center);
             IconSlot->SetPadding(FMargin(0,0,0,5));
-            auto* Label=MakeText(Tile.Title,CelestUi::CompactFont(12,true),bAvailable ? CelestUi::Ink() : CelestUi::Muted());
+            auto* Label=MakeText(Tile.Title,CelestUi::CompactFont(11,true),bAvailable ? CelestUi::Ink() : CelestUi::Muted());
             Label->SetJustification(ETextJustify::Center);
             Label->SetAutoWrapText(true);
             Content->AddChildToVerticalBox(Label)->SetHorizontalAlignment(HAlign_Fill);
@@ -180,7 +182,7 @@ void UCelestGameMenu::NativeOnInitialized()
         {TEXT("Charakter"),{{{12,3},{15,5},{15,8},{12,10},{9,8},{9,5},{12,3}},{{5,21},{5,17},{8,13},{16,13},{19,17},{19,21}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,OpenCharacter)},
         {TEXT("Inventar"),{{{5,9},{8,6},{16,6},{19,9},{19,21},{5,21},{5,9}},{{9,6},{9,3},{15,3},{15,6}},{{8,13},{16,13},{16,18},{8,18},{8,13}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,OpenInventory)},
         {TEXT("Skills"),{{{4,4},{8,5},{19,16}},{{16,18},{21,13}},{{4,4},{5,8},{16,19}},{{20,4},{16,5},{5,16}},{{3,13},{8,18}},{{20,4},{19,8},{8,19}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,OpenSkills)},
-        {TEXT("Weltkarte"),{{{3,6},{9,3},{15,6},{21,3},{21,18},{15,21},{9,18},{3,21},{3,6}},{{9,3},{9,18}},{{15,6},{15,21}}}},
+        {TEXT("Map"),{{{3,6},{9,3},{15,6},{21,3},{21,18},{15,21},{9,18},{3,21},{3,6}},{{9,3},{9,18}},{{15,6},{15,21}}}},
         {TEXT("Questbuch"),{{{5,3},{18,3},{18,18},{21,18},{19,21},{5,21},{5,3}},{{8,8},{15,8}},{{8,12},{15,12}},{{8,16},{13,16}}}}
     });
     AddGroup(TEXT("Berufe"),{
@@ -219,7 +221,7 @@ void UCelestGameMenu::NativeOnInitialized()
     FooterSlot->SetHorizontalAlignment(HAlign_Right);
     FooterSlot->SetVerticalAlignment(VAlign_Bottom);
     const TArray<FMenuTile> SystemActions{
-        {TEXT("Charakterauswahl"),{{{4,8},{20,8},{17,5}},{{20,16},{4,16},{7,19}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Characters)},
+        {TEXT("Charaktere"),{{{4,8},{20,8},{17,5}},{{20,16},{4,16},{7,19}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Characters)},
         {TEXT("Abmelden"),{{{11,4},{4,4},{4,20},{11,20}},{{9,12},{21,12},{17,8}},{{21,12},{17,16}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Logout)},
         {TEXT("Beenden"),{{{12,3},{12,11}},{{8,5},{4,9},{4,15},{8,20},{16,20},{20,15},{20,9},{16,5}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Quit)}
     };
@@ -300,10 +302,15 @@ void UCelestGameMenu::UpdateTileColumns(double PanelWidth)
     const double CachedWidth=Sections->GetCachedGeometry().GetLocalSize().X;
     const double AvailableWidth=CachedWidth>0. ? CachedWidth : PanelWidth-PanelLeftPadding-PanelRightPadding;
     const int32 Columns=FMath::Clamp(FMath::FloorToInt(AvailableWidth/MinTileColumnWidth),1,4);
-    if (TileColumns==Columns) return;
+    const float TileWidth=FMath::Max(0.,AvailableWidth/Columns-2.*TilePadding);
+    const float SidePadding=TilePadding+TileWidth*TileWidthReduction*.5f;
+    const FMargin SlotPadding(SidePadding,TilePadding);
+    const bool bColumnsChanged=TileColumns!=Columns;
     TileColumns=Columns;
     for (const auto& Grid : TileGroups)
     {
+        if (!FMath::IsNearlyEqual(Grid->GetSlotPadding().Left,SidePadding)) Grid->SetSlotPadding(SlotPadding);
+        if (!bColumnsChanged) continue;
         const int32 TileCount=Grid->GetChildrenCount()-1;
         for (int32 Index=0; Index<TileCount; ++Index)
         {

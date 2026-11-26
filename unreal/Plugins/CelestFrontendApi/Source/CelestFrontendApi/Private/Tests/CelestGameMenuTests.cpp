@@ -4,6 +4,7 @@
 #include "Components/Border.h"
 #include "Components/HorizontalBox.h"
 #include "Components/ScrollBox.h"
+#include "Components/UniformGridPanel.h"
 #include "Engine/World.h"
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Layout/ArrangedChildren.h"
@@ -31,7 +32,10 @@ bool FCelestGameMenuLayoutTest::RunTest(const FString&)
     {
         const auto FirstButton=Menu->Footer->GetChildAt(0)->TakeWidget();
         const auto LastButton=Menu->Footer->GetChildAt(2)->TakeWidget();
-        const TSet<TSharedRef<SWidget>> Widgets{SlatePanel,SlateScroll,FirstButton,LastButton};
+        auto* Grid=Menu->TileGroups[0].Get();
+        const auto SlateGrid=Grid->TakeWidget();
+        const auto FirstTile=Grid->GetChildAt(0)->TakeWidget();
+        const TSet<TSharedRef<SWidget>> Widgets{SlatePanel,SlateScroll,FirstButton,LastButton,SlateGrid,FirstTile};
         const auto CollectGeometry=[&Widgets](const auto& Visit,const FArrangedWidget& Widget,
             TMap<TSharedRef<SWidget>,FGeometry>& Result) -> void
         {
@@ -56,6 +60,10 @@ bool FCelestGameMenuLayoutTest::RunTest(const FString&)
             const auto Scroll=Arranged.FindChecked(SlateScroll).GetRenderBoundingRect();
             const auto First=Arranged.FindChecked(FirstButton).GetRenderBoundingRect();
             const auto Last=Arranged.FindChecked(LastButton).GetRenderBoundingRect();
+            const double CellWidth=Arranged.FindChecked(SlateGrid).GetLocalSize().X/Menu->TileColumns;
+            const double TileWidth=Arranged.FindChecked(FirstTile).GetLocalSize().X;
+            TestTrue(Case+TEXT(" tiles are 12 percent narrower within their columns"),
+                FMath::IsNearlyEqual(TileWidth,(CellWidth-8.)*.88,2.));
 
             TestTrue(Case+TEXT(" panel spans the full height"),
                 FMath::IsNearlyZero(Panel.Top,.5f) && FMath::IsNearlyEqual(Panel.Bottom,static_cast<float>(Size.Y),.5f));
