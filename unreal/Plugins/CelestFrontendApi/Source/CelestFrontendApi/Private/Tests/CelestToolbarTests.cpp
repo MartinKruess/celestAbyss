@@ -8,6 +8,7 @@
 #include "Components/SizeBox.h"
 #include "Components/Button.h"
 #include "Components/Border.h"
+#include "Components/OverlaySlot.h"
 #include "Components/TextBlock.h"
 #include "Engine/World.h"
 #include "WidgetBlueprint.h"
@@ -23,6 +24,24 @@ bool FCelestToolbarTest::RunTest(const FString&)
         BPTYPE_Normal, UWidgetBlueprint::StaticClass(), UWidgetBlueprintGeneratedClass::StaticClass()));
     BP->bCanCallInitializedWithoutPlayerContext = true; FKismetEditorUtilities::CompileBlueprint(BP);
     auto* UI = NewObject<UCelestToolbarWidget>(GetTransientPackage(), BP->GeneratedClass); UI->Initialize(); const auto Slate = UI->TakeWidget();
+    auto* CompanionName=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLabel0")));
+    auto* CompanionLevel=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLevel0")));
+    if (!TestNotNull(TEXT("Formation card has a name"),CompanionName)
+        || !TestNotNull(TEXT("Formation card has a level"),CompanionLevel)) return false;
+    const auto NameSlate=CompanionName->TakeWidget();
+    CompanionName->SetText(FText::FromString(TEXT("Wolf")));
+    NameSlate->SlatePrepass(1.f);
+    const double SingleLineHeight=NameSlate->GetDesiredSize().Y;
+    CompanionName->SetText(FText::FromString(TEXT("WWWWWWWWWWWWWWWWWWWW")));
+    NameSlate->SlatePrepass(1.f);
+    TestTrue(TEXT("Long unbroken names wrap below the portrait"),NameSlate->GetDesiredSize().Y>SingleLineHeight);
+    TestEqual(TEXT("Formation level font is size 9"),CompanionLevel->GetFont().Size,9.f);
+    const auto* BadgeSlot=Cast<UOverlaySlot>(CompanionLevel->GetParent()->GetParent()->Slot);
+    if (TestNotNull(TEXT("Formation level uses the badge overlay"),BadgeSlot))
+    {
+        TestEqual(TEXT("Badge sits on the right"),BadgeSlot->GetHorizontalAlignment(),HAlign_Right);
+        TestEqual(TEXT("Badge sits at the top"),BadgeSlot->GetVerticalAlignment(),VAlign_Top);
+    }
     auto* First = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_0")));
     auto* Second = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_1")));
     auto* Last = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_9")));

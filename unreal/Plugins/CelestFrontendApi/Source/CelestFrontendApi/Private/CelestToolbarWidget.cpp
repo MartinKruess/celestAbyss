@@ -31,8 +31,9 @@
 namespace
 {
 constexpr float ToolbarDown = 5.f;
-constexpr float FormationCardWidth = 98.8f;
+constexpr float FormationCardWidth = 94.f;
 constexpr float FormationScale = .95f;
+constexpr float FormationCardSidePadding = 5.f;
 float SegmentFill(double Fraction, int32 Segment) { return static_cast<float>(FMath::Clamp(Fraction * 10 - Segment, 0., 1.)); }
 }
 void UCelestToolbarWidget::NativeOnInitialized()
@@ -282,7 +283,7 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
     {
         auto* FormationCell=WidgetTree->ConstructWidget<USizeBox>();
         FormationCell->SetWidthOverride(FormationCardWidth);
-        FormationCell->SetHeightOverride(70.3f);
+        FormationCell->SetMinDesiredHeight(62.f);
         Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,4.75f));
         auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
@@ -290,13 +291,15 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         auto* ButtonSlot=CardOverlay->AddChildToOverlay(FormationButton);ButtonSlot->SetHorizontalAlignment(HAlign_Fill);ButtonSlot->SetVerticalAlignment(VAlign_Fill);
         auto* FormationContent=WidgetTree->ConstructWidget<UVerticalBox>();
         FormationContent->SetVisibility(ESlateVisibility::HitTestInvisible);
-        FormationButton->AddChild(FormationContent);
+        auto* ContentSlot=CastChecked<UButtonSlot>(FormationButton->AddChild(FormationContent));
+        ContentSlot->SetPadding(FMargin(0));
+        ContentSlot->SetHorizontalAlignment(HAlign_Fill);
         auto* PortraitBox=WidgetTree->ConstructWidget<USizeBox>();
-        PortraitBox->SetWidthOverride(45.6f);
-        PortraitBox->SetHeightOverride(45.6f);
+        PortraitBox->SetWidthOverride(41.f);
+        PortraitBox->SetHeightOverride(41.f);
         auto* PortraitSlot=FormationContent->AddChildToVerticalBox(PortraitBox);
         PortraitSlot->SetHorizontalAlignment(HAlign_Center);
-        PortraitSlot->SetPadding(FMargin(0,0,0,2.85f));
+        PortraitSlot->SetPadding(FMargin(0,0,0,2.f));
         auto* Portrait=WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex)));
         Portrait->SetBrushFromTexture(WolfPortrait);
@@ -306,14 +309,20 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         FormationLabel->SetFont(CelestUi::CompactFont(9,true));
         FormationLabel->SetColorAndOpacity(CelestUi::Ink());
         FormationLabel->SetJustification(ETextJustify::Center);
-        FormationLabel->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
-        FormationContent->AddChildToVerticalBox(FormationLabel)->SetPadding(FMargin(0,0,22.8f,0));
-        auto* BadgeSize=WidgetTree->ConstructWidget<USizeBox>();BadgeSize->SetWidthOverride(24.7f);BadgeSize->SetHeightOverride(24.7f);
+        FormationLabel->SetWrapTextAt(FormationCardWidth - 2.f * FormationCardSidePadding);
+        FormationLabel->SetWrappingPolicy(ETextWrappingPolicy::AllowPerCharacterWrapping);
+        FormationContent->AddChildToVerticalBox(FormationLabel);
+        auto* BadgeSize=WidgetTree->ConstructWidget<USizeBox>();
+        BadgeSize->SetWidthOverride(18.f);
+        BadgeSize->SetHeightOverride(18.f);
         BadgeSize->SetVisibility(ESlateVisibility::HitTestInvisible);
-        auto* BadgeSlot=CardOverlay->AddChildToOverlay(BadgeSize);BadgeSlot->SetHorizontalAlignment(HAlign_Right);BadgeSlot->SetVerticalAlignment(VAlign_Bottom);BadgeSlot->SetPadding(FMargin(0,0,1,1));
-        auto* Badge=WidgetTree->ConstructWidget<UBorder>();Badge->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),12.35f,CelestUi::Color(TEXT("A6BBC8")),1));Badge->SetPadding(FMargin(0));Badge->SetHorizontalAlignment(HAlign_Center);Badge->SetVerticalAlignment(VAlign_Center);BadgeSize->AddChild(Badge);
+        auto* BadgeSlot=CardOverlay->AddChildToOverlay(BadgeSize);
+        BadgeSlot->SetHorizontalAlignment(HAlign_Right);
+        BadgeSlot->SetVerticalAlignment(VAlign_Top);
+        BadgeSlot->SetPadding(FMargin(0,2,2,0));
+        auto* Badge=WidgetTree->ConstructWidget<UBorder>();Badge->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("09131F")),9.f,CelestUi::Color(TEXT("A6BBC8")),1));Badge->SetPadding(FMargin(0));Badge->SetHorizontalAlignment(HAlign_Center);Badge->SetVerticalAlignment(VAlign_Center);BadgeSize->AddChild(Badge);
         auto* Level=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),FName(*FString::Printf(TEXT("HudFormationLevel%d"),SlotIndex)));
-        Level->SetFont(CelestUi::CompactFont(11,true));Level->SetColorAndOpacity(CelestUi::Ink());Level->SetJustification(ETextJustify::Center);Badge->AddChild(Level);
+        Level->SetFont(CelestUi::CompactFont(9,true));Level->SetColorAndOpacity(CelestUi::Ink());Level->SetJustification(ETextJustify::Center);Badge->AddChild(Level);
         if (SlotIndex==0) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectFirstFormationCard);
         if (SlotIndex==1) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectSecondFormationCard);
         if (SlotIndex==2) FormationButton->OnClicked.AddDynamic(this,&UCelestToolbarWidget::SelectThirdFormationCard);
@@ -341,7 +350,8 @@ void UCelestToolbarWidget::RefreshFormationCards()
 
         const auto Color=CelestUi::Color(PC->GetCompanionSelection()==SlotIndex ? TEXT("D8B77D") : TEXT("344D60"));
         auto Style=CelestUi::Button(false);
-        Style.SetNormalPadding(FMargin(5,2)).SetPressedPadding(FMargin(5,2));
+        const FMargin CardPadding(FormationCardSidePadding,2);
+        Style.SetNormalPadding(CardPadding).SetPressedPadding(CardPadding);
         const auto Brush=CelestUi::Rounded(CelestUi::Color(TEXT("152A3A")),4,Color);
         Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
         FormationButton->SetStyle(Style);
