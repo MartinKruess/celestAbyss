@@ -73,6 +73,7 @@ bool CelestDebuffs::Apply(TArray<FCelestCreatureDebuff> &List, int32 Number, AAc
     D->Status = Spec.Status;
     D->DamageSchool = Spec.DamageSchool;
     D->Kind = Spec.Kind;
+    D->bThornedIceVines = Number == 30 && Spec.Kind == TEXT("root") && Spec.bThornedIceVines;
     D->Group = Spec.Group;
     D->Stat = Spec.Stat;
     D->Value = Spec.Value;

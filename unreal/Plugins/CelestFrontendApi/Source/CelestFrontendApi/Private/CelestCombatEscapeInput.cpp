@@ -21,7 +21,7 @@ namespace CelestTargeting
         virtual bool HandleKeyDownEvent(FSlateApplication&,const FKeyEvent& Event) override
         {
             auto* PC=Controller.Get();
-            if(!PC||Event.GetKey()!=EKeys::Escape||Event.IsControlDown()||Event.IsAltDown()||Event.IsShiftDown())return false;
+            if(!PC||Event.GetKey()!=EKeys::Escape||Event.IsControlDown()||Event.IsAltDown()||Event.IsShiftDown()||Event.IsCommandDown())return false;
             auto* World=PC->GetWorld();const auto* State=PC->GetPlayerState<ACelestPlayerState>();
             if(!World||World->WorldType!=EWorldType::PIE||!State||!State->bCharacterLoaded)return false;
             auto* Viewport=World->GetGameViewport();const auto Widget=Viewport?Viewport->GetGameViewportWidget():nullptr;

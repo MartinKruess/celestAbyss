@@ -44,10 +44,10 @@ void UCelestCharacterSelectionWidget::NativeOnInitialized()
     Cards = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass(), TEXT("SelectionCards")); Scroll->AddChild(Cards);
     auto* Footer = WidgetTree->ConstructWidget<UHorizontalBox>(); Main->AddChildToVerticalBox(Footer)->SetPadding(FMargin(0, 28, 0, 0));
     LogoutButton = Button(Footer, TEXT("SelectionLogoutButton"), TEXT("Zurück zum Login")); LogoutButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::LogoutClicked);
-    DeleteButton = Button(Footer, TEXT("SelectionDeleteButton"), TEXT("Charakter löschen …")); DeleteButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::DeleteClicked);
+    DeleteButton = Button(Footer, TEXT("SelectionDeleteButton"), TEXT("Charakter löschen")); DeleteButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::DeleteClicked);
     CancelButton = Button(Footer, TEXT("SelectionCancelButton"), TEXT("Abbrechen")); CancelButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::CancelClicked);
     Footer->AddChildToHorizontalBox(WidgetTree->ConstructWidget<USpacer>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
-    EnterButton = Button(Footer, TEXT("SelectionEnterButton"), TEXT("Welt betreten"), true); EnterButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::EnterClicked);
+    EnterButton = Button(Footer, TEXT("SelectionEnterButton"), TEXT("Spielen"), true); EnterButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::EnterClicked);
     CreateButton = Button(Footer, TEXT("SelectionCreateButton"), TEXT("Charakter erstellen")); CreateButton->OnClicked.AddDynamic(this, &UCelestCharacterSelectionWidget::CreateClicked);
     Configure({}, TEXT(""), false, false, false);
 }
@@ -90,7 +90,7 @@ void UCelestCharacterSelectionWidget::Configure(const TArray<FCelestCharacterSum
     EnterButton->SetIsEnabled(bReady && bSelection); DeleteButton->SetIsEnabled(bReady && bSelection);
     CreateButton->SetIsEnabled(bReady && bCapacity); ReloadButton->SetIsEnabled(bReady); LogoutButton->SetIsEnabled(bReady);
     CancelButton->SetIsEnabled(bReady); CancelButton->SetVisibility(bConfirmDelete ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
-    Cast<UTextBlock>(DeleteButton->GetChildAt(0))->SetText(FText::FromString(bConfirmDelete ? TEXT("Endgültig löschen") : TEXT("Charakter löschen …")));
+    Cast<UTextBlock>(DeleteButton->GetChildAt(0))->SetText(FText::FromString(bConfirmDelete ? TEXT("Endgültig löschen") : TEXT("Charakter löschen")));
 }
 void UCelestCharacterSelectionWidget::Pick(const FString& Key) { if (bEnabled && ValidIds.Contains(Key)) Selected.Broadcast(Key); }
 void UCelestCharacterSelectionWidget::EnterClicked() { if (EnterButton->GetIsEnabled()) Enter.Broadcast(); }

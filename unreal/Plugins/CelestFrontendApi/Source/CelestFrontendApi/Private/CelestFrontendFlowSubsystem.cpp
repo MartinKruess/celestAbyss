@@ -55,7 +55,8 @@ void UCelestFrontendFlowSubsystem::HandleSession(bool bAuthenticated)
 {
     if (bReturning) return;
     if (bAuthenticated && Step == ECelestFrontendStep::Login) RefreshCharacters();
-    else if (!bAuthenticated) { Characters.Reset(); Classes.Reset(); SelectedId.Reset(); Step = ECelestFrontendStep::Login; bBusy = false; Changed.Broadcast(); }
+    else if (!bAuthenticated && Step != ECelestFrontendStep::Login)
+    { Characters.Reset(); Classes.Reset(); SelectedId.Reset(); Step = ECelestFrontendStep::Login; bBusy = false; Changed.Broadcast(); }
 }
 void UCelestFrontendFlowSubsystem::Report(const FString& Message) { Status = Message; Changed.Broadcast(); }
 void UCelestFrontendFlowSubsystem::AfterMinimumDisplay(TFunction<void()> Completion)
@@ -117,16 +118,24 @@ void UCelestFrontendFlowSubsystem::Run(ECelestFrontendOperation Op, const FCeles
 {
     if (!Api() || bBusy || Step == ECelestFrontendStep::Connecting || Step == ECelestFrontendStep::Playing || Step == ECelestFrontendStep::Saving) return;
     bBusy = true; Status = TEXT("Anfrage laeuft ...");
+    if (Op == ECelestFrontendOperation::ListCharacters && Api()->CanResumeSession())
+        Step = ECelestFrontendStep::Characters;
     if (Op==ECelestFrontendOperation::RequestPlayTicket) { bLoadingAdmission=true; LoadingStartedAt=FPlatformTime::Seconds(); StorageWarning.Reset(); }
     Changed.Broadcast();
-    if (Api()->IsAuthenticated()) { Send(Op, Input); return; }
+    if (Api()->IsAuthenticated() || (Op == ECelestFrontendOperation::Logout && !Api()->CanRefreshSession()))
+    { Send(Op, Input); return; }
     if (!Api()->CanRefreshSession()) { bLoadingAdmission=false; bBusy = false; Step = ECelestFrontendStep::Login; Report(TEXT("Bitte erneut anmelden.")); return; }
     TWeakObjectPtr<UCelestFrontendFlowSubsystem> Weak(this);
     Api()->Execute(ECelestFrontendOperation::RefreshSession, {}, [Weak, Op, Input](const FCelestFrontendResult&, const FCelestFrontendError& Error)
     {
         if (!Weak.IsValid()) return;
-        if (Error.Code.IsEmpty()) Weak->Send(Op, Input);
-        else { Weak->bLoadingAdmission=false; Weak->bBusy = false; Weak->Report(Error.Message.ToString()); }
+        if (Error.Code.IsEmpty() || Op == ECelestFrontendOperation::Logout) Weak->Send(Op, Input);
+        else
+        {
+            Weak->bLoadingAdmission=false; Weak->bBusy = false;
+            if (!Weak->Api()->CanResumeSession()) Weak->Step = ECelestFrontendStep::Login;
+            Weak->Report(Error.Message.ToString());
+        }
     });
 }
 void UCelestFrontendFlowSubsystem::Send(ECelestFrontendOperation Op, FCelestFrontendInput Input)
@@ -136,6 +145,13 @@ void UCelestFrontendFlowSubsystem::Send(ECelestFrontendOperation Op, FCelestFron
     {
         if (!Weak.IsValid()) return;
         auto* Flow = Weak.Get(); Flow->bBusy = false;
+        if (Op == ECelestFrontendOperation::Logout)
+        {
+            Flow->Characters.Reset(); Flow->Classes.Reset(); Flow->SelectedId.Reset();
+            Flow->Step = ECelestFrontendStep::Login;
+            Flow->Report(Error.Code.IsEmpty() ? FString() : Error.Message.ToString());
+            return;
+        }
         if (!Error.Code.IsEmpty())
         {
             Flow->bLoadingAdmission=false;
@@ -157,7 +173,7 @@ void UCelestFrontendFlowSubsystem::Send(ECelestFrontendOperation Op, FCelestFron
         if (Op == ECelestFrontendOperation::CreateCharacter) Flow->SelectedId = Result.CharacterId;
         if (!Flow->Characters.ContainsByPredicate([Flow](const auto& Character) { return Character.CharacterId == Flow->SelectedId; }))
             Flow->SelectedId = Flow->Characters.IsEmpty() ? TEXT("") : Flow->Characters[0].CharacterId;
-        Flow->Status = TEXT("Charakter auswählen oder erstellen."); Flow->Changed.Broadcast();
+        Flow->Status.Reset(); Flow->Changed.Broadcast();
         if (Op == ECelestFrontendOperation::CreateCharacter) Flow->CharacterCreated.Broadcast(Result.CharacterId);
     });
 }

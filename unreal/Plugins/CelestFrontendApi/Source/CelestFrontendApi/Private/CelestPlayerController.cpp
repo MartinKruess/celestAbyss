@@ -67,7 +67,6 @@ void ACelestPlayerController::BeginPlay()
 void ACelestPlayerController::SetupInputComponent()
 {
     Super::SetupInputComponent();
-    InputComponent->BindAction(TEXT("CelestMenu"), IE_Pressed, this, &ACelestPlayerController::ToggleMenu);
     InputComponent->BindAction(TEXT("Characterstats"), IE_Pressed, this, &ACelestPlayerController::ToggleCharacterStats);
     InputComponent->BindAction(TEXT("Skilltree"), IE_Pressed, this, &ACelestPlayerController::ToggleSkills);
     // F6 now belongs to the item row; diagnostics use Ctrl+F6.

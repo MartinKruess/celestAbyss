@@ -141,10 +141,14 @@ void UCelestIceVineVisual::Sync(AActor* Target, const TArray<FCelestCreatureDebu
 
     const double Now = CelestDebuffs::Now(Target);
     double End = 0;
+    bool bThorned = false;
     if (!bDead)
         for (const FCelestCreatureDebuff& Effect : Debuffs)
             if (Effect.Number == 30 && Effect.Kind == TEXT("root") && Effect.Until > Now)
+            {
                 End = FMath::Max(End, Effect.Until);
+                bThorned |= Effect.bThornedIceVines;
+            }
 
     if (auto* Existing = Target->FindComponentByClass<UCelestIceVineVisual>())
     {
@@ -154,7 +158,16 @@ void UCelestIceVineVisual::Sync(AActor* Target, const TArray<FCelestCreatureDebu
         {
             Existing->Until = End;
             if (End > 0)
+            {
                 Existing->ReleaseAt = 0;
+                if (Existing->bThorned != bThorned)
+                {
+                    Existing->bThorned = bThorned;
+                    for (FBinding& Vine : Existing->Vines)
+                        Vine.LastGrowth = -1;
+                    Existing->SetComponentTickIntervalAndCooldown(0);
+                }
+            }
         }
     }
     else if (End > 0)
@@ -162,6 +175,7 @@ void UCelestIceVineVisual::Sync(AActor* Target, const TArray<FCelestCreatureDebu
         auto* Visual = NewObject<UCelestIceVineVisual>(Target);
         Visual->Started = Target->GetWorld()->GetTimeSeconds();
         Visual->Until = End;
+        Visual->bThorned = bThorned;
         if (Visual->Start())
             Visual->RegisterComponent();
         else
@@ -360,7 +374,7 @@ void UCelestIceVineVisual::Deform(FBinding& Vine, double Growth)
         double Height = 0, Sweep = 0;
         const FVector Radial = Centers[Ring] + Vine.Anchor - Base;
         FVector ThornOut = Distance >= CoilStart ? Across(Radial, Axis) : Vine.Outward;
-        for (int32 I = 0; I < UE_ARRAY_COUNT(Thorns); ++I)
+        for (int32 I = 0; bThorned && I < UE_ARRAY_COUNT(Thorns); ++I)
         {
             const FThorn& Thorn = Thorns[I];
             if (FMath::Abs(Distance - Thorn.Position) >= Thorn.Root)

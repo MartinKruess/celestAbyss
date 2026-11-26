@@ -58,7 +58,23 @@ bool FCelestCatalogModifierTest::RunTest(const FString&)
  Bind(30);C->ServerCastToolbarSkill_Implementation(1,0,WindTarget);if(C->CastingSkill)C->CompleteSkillCast();
  ACelestMagicProjectile* RoseShot=nullptr;for(TActorIterator<ACelestMagicProjectile> It(W);It;++It)if(It->SourceSkillNumber==30&&!It->IsActorBeingDestroyed())RoseShot=*It;
  if(TestNotNull(TEXT("Actual thorned ice cast produces projectile"),RoseShot))
- {TestTrue(TEXT("Rose adds 185 once to actual initial hit"),FMath::IsNearlyEqual(RoseShot->DamageSnapshot,Rose.BaseDamage+S->CombatStat(TEXT("magicalAttack"))+185.,1e-6));const auto* Dot=RoseShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("dot");});TestTrue(TEXT("Rose does not increase lingering damage"),Dot&&Dot->Value==44);}
+ {
+  TestTrue(TEXT("Rose adds 185 once to actual initial hit"),FMath::IsNearlyEqual(RoseShot->DamageSnapshot,Rose.BaseDamage+S->CombatStat(TEXT("magicalAttack"))+185.,1e-6));
+  const auto* Dot=RoseShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("dot");});
+  const auto* Root=RoseShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("root");});
+  TestTrue(TEXT("Rose does not increase lingering damage"),Dot&&Dot->Value==44);
+  TestTrue(TEXT("The cast with learned Rose carries thorn geometry on its root"),Root&&Root->bThornedIceVines);
+  RoseShot->Destroy();
+ }
+ if(!Load(TEXT("druid"),{30})){W->DestroyWorld(false);return false;}
+ S->SkillCooldowns.Reset();
+ Bind(30);C->ServerCastToolbarSkill_Implementation(1,0,WindTarget);if(C->CastingSkill)C->CompleteSkillCast();
+ ACelestMagicProjectile* PlainShot=nullptr;for(TActorIterator<ACelestMagicProjectile> It(W);It;++It)if(It->SourceSkillNumber==30&&!It->IsActorBeingDestroyed())PlainShot=*It;
+ if(TestNotNull(TEXT("The druid can cast Ice Vines before learning Rose"),PlainShot))
+ {
+  const auto* Root=PlainShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("root");});
+  TestTrue(TEXT("The root without learned Rose has the plain shape"),Root&&!Root->bThornedIceVines);
+ }
  if(!Load(TEXT("butcher"),{177})){W->DestroyWorld(false);return false;}
  TestEqual(TEXT("Permanent Unbroken skill-only component now reaches physical skills"),S->SkillModifiers(11).FlatPhysical,30.);TestEqual(TEXT("Permanent skill-only bonus excludes autoattacks"),S->SkillModifiers(0).FlatPhysical,0.);
  if(!Load(TEXT("villian"),{67})){W->DestroyWorld(false);return false;}

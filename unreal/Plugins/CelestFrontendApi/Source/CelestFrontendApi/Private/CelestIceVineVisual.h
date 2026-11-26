@@ -45,4 +45,5 @@ private:
     double Started = 0;
     double Until = 0;
     double ReleaseAt = 0;
+    bool bThorned = false;
 };

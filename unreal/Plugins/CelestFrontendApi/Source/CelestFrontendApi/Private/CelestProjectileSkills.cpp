@@ -456,9 +456,17 @@ void ACelestCharacter::CompleteSkillCast()
         return;
     }
     auto Debuffs = Rank.Debuffs;
+    const bool bThornedIceVines = Number == 30 && State->Skills.ContainsByPredicate([](const FCelestSkillSummary& Skill)
+    {
+        return Skill.Number == 261 && Skill.bLearnedLevelKnown && Skill.LearnedLevel > 0;
+    });
     for (auto &Effect : Debuffs)
+    {
         if (Effect.Kind == TEXT("dot"))
             Effect.Value *= DamageMultiplier;
+        else if (Effect.Kind == TEXT("root"))
+            Effect.bThornedIceVines = bThornedIceVines;
+    }
     const double Damage = Raw.Total();
     if (!FMath::IsFinite(Damage) || Damage <= 0)
     {

@@ -1095,6 +1095,13 @@ Prüfung: 75 Backendtests und 18 native Gruppen bestanden. Zusätzliche echte Ba
 
 ### Eisranken im Spiel (#30)
 
+Die Grundranken haben eine kantige Eisoberfläche. Mit gelernter **Dorniger Rose**
+(#261) wachsen an festen Stellen zusätzliche Dornen aus den Ranken. Der
+Dedicated bestimmt die Variante beim Freigeben des Zaubers und überträgt sie
+mit dem bestätigten Fesselstatus. Der Bonus der Passive gehört zum ersten
+Treffer. Die Dauer der Fesselung und der Schaden über Zeit folgen weiterhin
+der Definition von #30.
+
 Der Client zeigt die Frostkristall-Ranken an Gegnern und Spielern, solange der bestätigte Fesselstatus von Skill 30 aktiv ist. Je Ziel entstehen bis zu drei Ranken mit festen Bodenankern. Die Wicklungen folgen passenden Knochen oder nutzen bei anderen Kreaturen deren Körperabmessungen. Die Netzstruktur wird beim Anlegen übernommen. Während der Haltephase berechnet der Client die Geometrie erst bei einer ausreichend veränderten Zielpose neu. Das Material `M_IceVines_FrostedCrystal` und seine Maskentextur werden über die Pluginfreigabe ins Spielprojekt übernommen. Treffer, Fesselwirkung und DoT bleiben im vorhandenen Dedicated-Pfad.
 
 Der Dedicated-Test vom 23. November bestätigte normalen Charakterbeitritt mit HUD und vollständigem Skillkatalog sowie drei sichtbare Ranken, die nach Ende der Fesselung verschwanden. Nachspannen, sichtbare Gegenwehr und die Verfeinerung von Farbe und Material gehören zur späteren Effektrunde.

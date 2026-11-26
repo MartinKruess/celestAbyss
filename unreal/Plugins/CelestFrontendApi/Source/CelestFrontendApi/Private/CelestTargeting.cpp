@@ -158,5 +158,10 @@ void ACelestPlayerController::EscapeCombat()
         if(ApproachRange>0||(C->bCombatActionActive&&!bAwaitingCombatCancel))
         {CancelAttackApproach();if(C->HasAuthority())C->ServerCancelCombatAction_Implementation();else C->ServerCancelCombatAction();bAwaitingCombatCancel=true;return;}
     }
-    SetTrainingTarget(nullptr);
+    if (TrainingTarget.IsValid())
+    {
+        SetTrainingTarget(nullptr);
+        return;
+    }
+    ToggleMenu();
 }

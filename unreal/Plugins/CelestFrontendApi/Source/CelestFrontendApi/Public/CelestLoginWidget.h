@@ -23,10 +23,11 @@ protected:
     UPROPERTY(meta=(BindWidget)) TObjectPtr<UEditableTextBox> PasswordInput;
     UPROPERTY(meta=(BindWidget)) TObjectPtr<UCelestActionButtonWidget> PasswordVisibilityActionButton;
     UPROPERTY(meta=(BindWidget)) TObjectPtr<UButton> LoginButton;
-    UPROPERTY(meta=(BindWidget)) TObjectPtr<UButton> LogoutButton;
+    UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<UButton> LogoutButton;
     UPROPERTY(meta=(BindWidget)) TObjectPtr<UTextBlock> StatusText;
 
 public:
+    void RefreshSessionState();
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Appearance") TObjectPtr<UTexture2D> PasswordRevealIcon;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Appearance") TObjectPtr<UTexture2D> PasswordHideIcon;
 
@@ -34,10 +35,8 @@ protected:
     UFUNCTION(BlueprintImplementableEvent, Category="Celest|Login") void OnSessionChanged(bool bAuthenticated);
 private:
     UFUNCTION() void HandleLogin();
-    UFUNCTION() void HandleLogout();
     UFUNCTION() void TogglePasswordVisibility();
     void SetPasswordVisible(bool bVisible);
     void SetBusy(bool bBusy);
-    void Submit(ECelestFrontendOperation Operation, const FCelestFrontendInput& Input);
     bool bAttached = false;
 };

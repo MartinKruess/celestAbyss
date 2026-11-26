@@ -16,6 +16,7 @@
 #include "Engine/GameInstance.h"
 #include "CelestUiStyle.h"
 #include "CelestCharacterCreationWidget.h"
+#include "CelestLoginWidget.h"
 
 void UCelestFrontendWidget::NativeOnInitialized()
 {
@@ -32,8 +33,8 @@ void UCelestFrontendWidget::NativeOnInitialized()
     auto* Border = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("FrontendPanelBorder")); Border->SetPadding(FMargin(36)); Border->SetBrush(CelestUi::Panel()); Size->AddChild(Border);
     auto* Main = WidgetTree->ConstructWidget<UVerticalBox>(); Border->AddChild(Main);
     Pages = WidgetTree->ConstructWidget<UWidgetSwitcher>(); Main->AddChildToVerticalBox(Pages)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
-    auto* LoginClass = LoadClass<UUserWidget>(nullptr, TEXT("/Game/UI/WBP_Login.WBP_Login_C"));
-    if (LoginClass) Pages->AddChild(CreateWidget<UUserWidget>(GetOwningPlayer(), LoginClass));
+    auto* LoginClass = LoadClass<UCelestLoginWidget>(nullptr, TEXT("/Game/UI/WBP_Login.WBP_Login_C"));
+    if (LoginClass) Pages->AddChild(CreateWidget<UCelestLoginWidget>(GetOwningPlayer(), LoginClass));
     else { auto* Missing = WidgetTree->ConstructWidget<UTextBlock>(); Missing->SetText(FText::FromString(TEXT("WBP_Login fehlt."))); Pages->AddChild(Missing); }
     Selection = CreateWidget<UCelestCharacterSelectionWidget>(GetOwningPlayer()); Pages->AddChild(Selection);
     Selection->Selected.AddUObject(this, &UCelestFrontendWidget::Selected);
@@ -72,11 +73,14 @@ void UCelestFrontendWidget::Refresh()
 {
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>(); if (!Flow || !Pages) return;
     if (Flow->GetStep() == ECelestFrontendStep::Login)
-    { bCreating = false; Creation->ClearDraft(); }
+    {
+        bCreating = false; Creation->ClearDraft();
+        if (auto* Login = Cast<UCelestLoginWidget>(Pages->GetWidgetAtIndex(0)))
+            Login->RefreshSessionState();
+    }
     const bool bFullscreen = Flow->GetStep() != ECelestFrontendStep::Login;
     Pages->SetActiveWidgetIndex(Flow->GetStep() == ECelestFrontendStep::Login ? 0 : bCreating ? 2 : 1);
-    const bool bNeutralStatus = Flow->GetStatus().IsEmpty() || (bFullscreen && Flow->GetStatus() == TEXT("Charakter auswählen oder erstellen."));
-    Status->SetVisibility(bNeutralStatus ? ESlateVisibility::Collapsed : ESlateVisibility::Visible);
+    Status->SetVisibility(Flow->GetStatus().IsEmpty() ? ESlateVisibility::Collapsed : ESlateVisibility::Visible);
     if (auto* Size = Cast<USizeBox>(WidgetTree->FindWidget(TEXT("FrontendPanelSize"))))
     {
         auto* FrameSlot = Cast<UCanvasPanelSlot>(Size->Slot);

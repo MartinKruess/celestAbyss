@@ -11,6 +11,7 @@
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Engine/GameInstance.h"
+#include "Input/Events.h"
 void UCelestGameMenu::NativeOnInitialized()
 {
     SetIsFocusable(true);
@@ -42,6 +43,17 @@ void UCelestGameMenu::NativeDestruct()
 {
     if (auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>()) Flow->Changed.Remove(FlowHandle);
     Super::NativeDestruct();
+}
+FReply UCelestGameMenu::NativeOnPreviewKeyDown(const FGeometry& Geometry, const FKeyEvent& KeyEvent)
+{
+    if (KeyEvent.GetKey() == EKeys::Escape && !KeyEvent.IsControlDown() && !KeyEvent.IsAltDown() &&
+        !KeyEvent.IsShiftDown() && !KeyEvent.IsCommandDown())
+    {
+        if (!KeyEvent.IsRepeat())
+            Resume();
+        return FReply::Handled();
+    }
+    return Super::NativeOnPreviewKeyDown(Geometry, KeyEvent);
 }
 void UCelestGameMenu::RefreshStatus()
 {

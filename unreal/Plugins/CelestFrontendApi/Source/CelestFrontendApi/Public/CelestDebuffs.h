@@ -18,6 +18,7 @@ struct FCelestDebuffSpec
     UPROPERTY() double Chance=1;
     UPROPERTY() double Interval=1;
     UPROPERTY() double FirstTick=1;
+    UPROPERTY(NotReplicated) bool bThornedIceVines=false;
     bool IsValid() const;
 };
 
@@ -43,6 +44,7 @@ struct FCelestCreatureDebuff
     UPROPERTY() double AttackSlow=0;
     UPROPERTY() double MovementSlow=0;
     UPROPERTY() bool bStun=false;
+    UPROPERTY() bool bThornedIceVines=false;
     double NextTick=0;
     // Runtime identity survives array moves, but is never sent to clients.
     uint64 PeriodicId=0;

@@ -65,6 +65,25 @@ bool FCelestIceVineVisualTest::RunTest(const FString&)
             TestTrue(TEXT("Anchor stays put when target moves"), Mesh->GetComponentLocation().Equals(Anchor, .1));
             TestTrue(TEXT("Tip follows target"), !HeldTip.Equals(Mesh->GetMesh()->GetVertex(Tip), 1));
             TestEqual(TEXT("Growth and movement keep mesh topology"), Mesh->GetMesh()->TriangleCount(), Triangles);
+
+            TArray<FVector> BaseVertices;
+            for (const int32 Id : Mesh->GetMesh()->VertexIndicesItr())
+                BaseVertices.Add(Mesh->GetMesh()->GetVertex(Id));
+            auto ThornedRoot = Root;
+            ThornedRoot.bThornedIceVines = true;
+            Target->ApplyDebuffEffect(30, Attacker, nullptr, ThornedRoot);
+            Step(.05);
+            int32 Index = 0, ThornVertices = 0;
+            for (const int32 Id : Mesh->GetMesh()->VertexIndicesItr())
+                ThornVertices += !Mesh->GetMesh()->GetVertex(Id).Equals(BaseVertices[Index++], 1);
+            TestTrue(TEXT("The confirmed thorned variant adds visible geometry"), ThornVertices > 0);
+            Target->ApplyDebuffEffect(30, Attacker, nullptr, Root);
+            Step(.05);
+            Index = 0;
+            bool bBaseRestored = true;
+            for (const int32 Id : Mesh->GetMesh()->VertexIndicesItr())
+                bBaseRestored &= Mesh->GetMesh()->GetVertex(Id).Equals(BaseVertices[Index++], .01);
+            TestTrue(TEXT("A plain root restores the plain shape"), bBaseRestored);
         }
         Target->ApplyDebuffEffect(30, Attacker, nullptr, Root);
         TestTrue(TEXT("Reapplication extends the existing visual"), Target->FindComponentByClass<UCelestIceVineVisual>() == Visual);

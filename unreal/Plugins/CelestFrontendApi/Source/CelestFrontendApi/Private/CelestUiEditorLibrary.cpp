@@ -168,8 +168,7 @@ bool UCelestUiEditorLibrary::RebuildLoginTemplate(const FString& AssetPath)
     if (auto* Label = Cast<UTextBlock>(Recovery->GetChildAt(0)))
     { Label->SetFont(CelestUi::Font(11)); Label->SetColorAndOpacity(CelestUi::Muted()); }
     // Deliberate placeholders: no guessed URL, browser action or registration request.
-    AddButton(TEXT("LogoutButton"), TEXT("Abmelden"), false)->SetVisibility(ESlateVisibility::Collapsed);
-    AddText(TEXT("StatusText"), TEXT("Melde dich mit deinem Konto an."), 11, false, CelestUi::Muted(), FMargin(0, 16, 0, 0));
+    AddText(TEXT("StatusText"), TEXT(""), 11, false, CelestUi::Muted(), FMargin(0, 16, 0, 0))->SetVisibility(ESlateVisibility::Collapsed);
     TSet<FName> CurrentNames;
     Tree->ForEachWidget([Blueprint, &CurrentNames](UWidget* Widget)
     {
