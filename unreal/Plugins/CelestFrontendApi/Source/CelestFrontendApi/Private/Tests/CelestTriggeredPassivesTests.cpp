@@ -49,6 +49,7 @@ bool FCelestTriggeredPassivesTest::RunTest(const FString&)
  auto* Target=W->SpawnActor<ACelestCreature>(FVector(250,0,150),FRotator::ZeroRotator);Target->InitializeCreature(100,100000,0,0);
  C->ServerCastToolbarSkill_Implementation(1,0,Target);TestTrue(TEXT("Actual offensive release triggers passive automatically"),S->IncomingBuffDamageReduction()>.099);
  S->ActiveBuffs.Reset();S->SkillCooldowns.Reset();S->RefreshMovementBuffs();W->TimeSeconds+=2;
+ Target->SetActorLocation(C->GetActorLocation()+FVector(100,0,0));
  TestTrue(TEXT("Melee autoattack starts"),C->TryMeleeAutoAttack(Target,true));C->ReleaseMeleeAutoAttack();TestTrue(TEXT("Actual autoattack triggers passive"),S->IncomingBuffDamageReduction()>.099);
 
  if(Load(TEXT("adventurer"),114))
