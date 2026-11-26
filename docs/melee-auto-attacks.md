@@ -23,6 +23,12 @@ Seit dem 26. November 2026 darf der Autoangriff bei 130 cm (Kristallaxt),
 beginnen. Gemessen wird von der Charaktermitte bis zur Zieloberfläche. Die Trefferfenster
 sind auf die Schneidenbahnen der vorhandenen Clips abgestimmt.
 
+Im Spieltest am 26. November starteten Tankis Autoangriffe auch beim Anlaufen
+der Würfelkante zuverlässig. Für spätere Vergleiche gelten als grobe Richtwerte
+ab Körpervorderseite 110 cm mit dem Einhandschwert und 135 cm mit dem
+Zweihandschwert. Für die Zweihandaxt stehen je nach Waffenmodell 150 bis
+200 cm zur Diskussion.
+
 Einhandäxte, Dolche und beide Streitkolben verwenden die bisherige
 Kontaktprüfung. Bogen und Armbrust verwenden beide die Projektilprüfung
 entlang der Flugbahn. Der Kugelradius an der Spitze beträgt 0,6 cm plus
