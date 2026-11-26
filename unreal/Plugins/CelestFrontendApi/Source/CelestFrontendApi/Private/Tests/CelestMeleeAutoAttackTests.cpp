@@ -23,8 +23,8 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
     TestEqual(TEXT("Slow doubles cycle length"),CelestMeleeAuto::Cycle(3.5,.5),1.);
     TestEqual(TEXT("Melee autoattack approach is two metres"),CelestCombatRange::ForAutoAttack(TEXT("druid")),200.);
     TestEqual(TEXT("villian autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("villian")),80.);
-    TestEqual(TEXT("knight autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("knight")),90.);
-    TestEqual(TEXT("adventurer autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("adventurer")),120.);
+    TestEqual(TEXT("knight autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("knight")),110.);
+    TestEqual(TEXT("adventurer autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("adventurer")),135.);
     TestEqual(TEXT("butcher autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("butcher")),130.);
     TestEqual(TEXT("gladiator autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("gladiator")),200.);
     TestEqual(TEXT("Druid spells retain their magic range"),CelestCombatRange::ForClass(TEXT("druid")),1000.);

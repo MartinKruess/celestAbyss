@@ -19,8 +19,8 @@ nicht zur Trefferfläche. Der Schildstoß bleibt eine eigene Fähigkeit.
 Nur das ausgewählte Ziel kann Schaden erhalten. Der erste gültige Kontakt
 pro Schwung durchläuft die bestehende Treffer-, Block- und Kritberechnung.
 Seit dem 26. November 2026 darf der Autoangriff bei 130 cm (Kristallaxt),
-120 cm (Zweihandschwert), 90 cm (Ritterschwert) oder 80 cm (Schurkendolche)
-beginnen. Gemessen wird von der Charaktermitte bis zur Zieloberfläche. Die Trefferfenster
+135 cm (Zweihandschwert), 110 cm (Ritterschwert) oder 80 cm (Schurkendolche)
+beginnen. Beim automatischen Anlaufen beträgt der Puffer für Dolche 10 cm, für beide Schwerter und die Kristallaxt 30 cm. Gemessen wird von der Charaktermitte bis zur Zieloberfläche. Die Trefferfenster
 sind auf die Schneidenbahnen der vorhandenen Clips abgestimmt.
 
 Im Spieltest am 26. November starteten Tankis Autoangriffe auch beim Anlaufen

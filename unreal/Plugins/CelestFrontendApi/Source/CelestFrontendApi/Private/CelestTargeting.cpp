@@ -1,4 +1,5 @@
 #include "CelestTargeting.h"
+#include "CelestRoguePresentation.h"
 #include "CelestDevMap.h"
 #include "CelestPlayerController.h"
 #include "CelestCombatRange.h"
@@ -98,8 +99,8 @@ void ACelestPlayerController::TickAttackApproach()
         {CancelAttackApproach();return;}
     }
     FVector Surface;if(!CelestCombatRange::FacingSurface(Target,C->GetActorLocation(),Surface)){CancelAttackApproach();return;}
-    const bool bKnightMelee=ApproachRange<=CelestMeleeAuto::Range && S->Character.ClassKey.Equals(TEXT("knight"),ESearchCase::IgnoreCase);
-    const double ArrivalMargin=bKnightMelee ? 20. : CelestTargeting::ArrivalMargin;
+    const bool bDaggerMelee=ApproachRange<=CelestMeleeAuto::Range && CelestRogue::IsClass(S->Character.ClassKey);
+    const double ArrivalMargin=bDaggerMelee ? 10. : CelestTargeting::ArrivalMargin;
     if(FVector::DistSquared(C->GetActorLocation(),Surface)<=FMath::Square(FMath::Max(1.,ApproachRange-ArrivalMargin)))
     {
         // Let CharacterMovement simulate the same braking on the client and the Dedicated.
