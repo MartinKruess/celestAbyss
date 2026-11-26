@@ -33,7 +33,8 @@ constexpr float SlideDuration=.22f;
 constexpr float MinPanelWidth=390.f;
 constexpr float MinTileColumnWidth=128.f;
 constexpr float TilePadding=4.f;
-constexpr float TileWidthReduction=.12f;
+constexpr double CompactTileWidthScale=.88*.90;
+constexpr double MinGapForFiveTiles=7.;
 constexpr float PanelLeftPadding=16.f;
 constexpr float PanelRightPadding=8.f;
 using FIconPaths=TArray<TArray<FVector2D>>;
@@ -194,7 +195,7 @@ void UCelestGameMenu::NativeOnInitialized()
         {TEXT("Reittiere"),{{{5,21},{5,16},{9,12},{9,8},{13,3},{14,8},{19,12},{18,15},{14,15},{11,21},{5,21}},{{14,11},{15,11}}}},
         {TEXT("Erfolge"),{{{7,4},{17,4},{17,11},{14,15},{10,15},{7,11},{7,4}},{{7,6},{3,6},{4,11},{7,12}},{{17,6},{21,6},{20,11},{17,12}},{{12,15},{12,21}},{{8,21},{16,21}}}},
         {TEXT("Titel"),{{{12,3},{17,6},{17,12},{12,15},{7,12},{7,6},{12,3}},{{8,13},{6,21},{10,19},{12,21},{13,15}},{{16,13},{18,21},{14,19}}}},
-        {TEXT("Sammlungen"),{{{3,7},{10,3},{17,7},{10,11},{3,7}},{{3,7},{3,15},{10,19},{10,11}},{{10,19},{17,15},{17,7}},{{17,12},{21,14},{21,19},{16,22},{12,20}}}},
+        {TEXT("Sammeln"),{{{3,7},{10,3},{17,7},{10,11},{3,7}},{{3,7},{3,15},{10,19},{10,11}},{{10,19},{17,15},{17,7}},{{17,12},{21,14},{21,19},{16,22},{12,20}}}},
         {TEXT("Bestiarium"),{{{3,5},{8,5},{12,8},{16,5},{21,5},{21,18},{16,18},{12,21},{8,18},{3,18},{3,5}},{{12,8},{12,21}}}}
     });
     AddGroup(TEXT("Gemeinschaft"),{
@@ -301,9 +302,11 @@ void UCelestGameMenu::UpdateTileColumns(double PanelWidth)
 {
     const double CachedWidth=Sections->GetCachedGeometry().GetLocalSize().X;
     const double AvailableWidth=CachedWidth>0. ? CachedWidth : PanelWidth-PanelLeftPadding-PanelRightPadding;
-    const int32 Columns=FMath::Clamp(FMath::FloorToInt(AvailableWidth/MinTileColumnWidth),1,4);
-    const float TileWidth=FMath::Max(0.,AvailableWidth/Columns-2.*TilePadding);
-    const float SidePadding=TilePadding+TileWidth*TileWidthReduction*.5f;
+    const int32 BaseColumns=FMath::Clamp(FMath::FloorToInt(AvailableWidth/MinTileColumnWidth),1,4);
+    const double TileWidth=FMath::Max(0.,AvailableWidth/BaseColumns-2.*TilePadding)*CompactTileWidthScale;
+    const bool bFitsFive=BaseColumns==4 && (TileWidth+MinGapForFiveTiles)*5.<=AvailableWidth;
+    const int32 Columns=bFitsFive ? 5 : BaseColumns;
+    const float SidePadding=FMath::Max(0.,(AvailableWidth/Columns-TileWidth)*.5);
     const FMargin SlotPadding(SidePadding,TilePadding);
     const bool bColumnsChanged=TileColumns!=Columns;
     TileColumns=Columns;

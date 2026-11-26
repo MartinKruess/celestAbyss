@@ -60,10 +60,12 @@ bool FCelestGameMenuLayoutTest::RunTest(const FString&)
             const auto Scroll=Arranged.FindChecked(SlateScroll).GetRenderBoundingRect();
             const auto First=Arranged.FindChecked(FirstButton).GetRenderBoundingRect();
             const auto Last=Arranged.FindChecked(LastButton).GetRenderBoundingRect();
-            const double CellWidth=Arranged.FindChecked(SlateGrid).GetLocalSize().X/Menu->TileColumns;
+            const int32 ExpectedColumns=Size.X>=1920. ? 5 : 2;
+            TestEqual(Case+TEXT(" responsive column count"),Menu->TileColumns,ExpectedColumns);
+            const double PreviousCellWidth=Arranged.FindChecked(SlateGrid).GetLocalSize().X/FMath::Min(ExpectedColumns,4);
             const double TileWidth=Arranged.FindChecked(FirstTile).GetLocalSize().X;
-            TestTrue(Case+TEXT(" tiles are 12 percent narrower within their columns"),
-                FMath::IsNearlyEqual(TileWidth,(CellWidth-8.)*.88,2.));
+            TestTrue(Case+TEXT(" tiles are 10 percent narrower than the previous layout"),
+                FMath::IsNearlyEqual(TileWidth,(PreviousCellWidth-8.)*.88*.90,2.));
 
             TestTrue(Case+TEXT(" panel spans the full height"),
                 FMath::IsNearlyZero(Panel.Top,.5f) && FMath::IsNearlyEqual(Panel.Bottom,static_cast<float>(Size.Y),.5f));
