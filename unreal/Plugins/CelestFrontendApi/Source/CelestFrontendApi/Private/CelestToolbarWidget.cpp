@@ -4,6 +4,7 @@
 #include "CelestToolbarLockIcon.h"
 #include "CelestCompanionState.h"
 #include "CelestCompanionPortrait.h"
+#include "InputCoreTypes.h"
 #include "Components/Image.h"
 #include "Engine/Texture2D.h"
 #include "GameFramework/PlayerController.h"
@@ -272,7 +273,21 @@ void UCelestToolbarWidget::SendSettings()
     if (auto* PC = Cast<ACelestPlayerController>(GetOwningPlayer())) PC->ServerSetToolbarSettings(DockMode, bEditingLocked);
 }
 void UCelestToolbarWidget::NativeConstruct()
-{ Super::NativeConstruct(); if (auto* PC = GetOwningPlayer()) BindState(PC->GetPlayerState<ACelestPlayerState>()); }
+{
+    Super::NativeConstruct();
+    for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+    {
+        auto* Button=GetWidgetFromName(FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
+        Button->TakeWidget()->SetOnMouseDoubleClick(FPointerEventHandler::CreateWeakLambda(this,
+            [this,SlotIndex](const FGeometry&,const FPointerEvent& Event)
+            {
+                if (Event.GetEffectingButton()!=EKeys::LeftMouseButton) return FReply::Unhandled();
+                if (auto* PC=GetOwningPlayer<ACelestPlayerController>()) PC->OpenCompanionFormation(SlotIndex);
+                return FReply::Handled();
+            }));
+    }
+    if (auto* PC=GetOwningPlayer()) BindState(PC->GetPlayerState<ACelestPlayerState>());
+}
 void UCelestToolbarWidget::NativeDestruct()
 { if (State.IsValid()) State->StatsChanged.Remove(ChangeHandle); ChangeHandle.Reset(); Super::NativeDestruct(); }
 void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
@@ -353,14 +368,13 @@ void UCelestToolbarWidget::RefreshFormationCards()
         const FMargin CardPadding(FormationCardSidePadding,2);
         Style.SetNormalPadding(CardPadding).SetPressedPadding(CardPadding);
         const auto Brush=CelestUi::Rounded(CelestUi::Color(TEXT("152A3A")),4,Color);
-        Style.SetNormal(Brush).SetHovered(CelestUi::Rounded(CelestUi::Color(TEXT("28445B")),4,Color)).SetPressed(Brush);
+        Style.SetNormal(Brush).SetHovered(Brush).SetPressed(Brush);
         FormationButton->SetStyle(Style);
         auto* FormationLabel=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLabel%d"),SlotIndex))));
         const FText FormationName=FText::FromString(CelestCompanions::DisplayName(*Pet));
         FormationLabel->SetText(FormationName);
         auto* Level=CastChecked<UTextBlock>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationLevel%d"),SlotIndex))));
         Level->SetText(FText::AsNumber(Pet->Level));
-        FormationButton->SetToolTipText(FText::FromString(CelestCompanions::PortraitTooltip(*Pet)));
         auto* Portrait=CastChecked<UImage>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationPortrait%d"),SlotIndex))));
         FSlateBrush PetBrush;
         const bool HasPortrait=CelestItemIconBrush(CelestCompanions::PortraitSource(*Pet),PetBrush);

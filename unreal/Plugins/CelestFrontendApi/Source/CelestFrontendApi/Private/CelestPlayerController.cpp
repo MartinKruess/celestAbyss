@@ -436,6 +436,18 @@ void ACelestPlayerController::ToggleInventory()
     else InventoryWindow->AddToViewport(5);
     ApplyGameInputMode();
 }
+void ACelestPlayerController::OpenCompanionFormation(int32 Slot)
+{
+    const auto* State=GetPlayerState<ACelestPlayerState>();
+    if (Slot<0 || IsDead() || !bEnteredGame || !State || !State->bCharacterLoaded ||
+        !State->Progress.Companions.ContainsByPredicate([Slot](const auto& Pet){return Pet.FormationSlot==Slot;})) return;
+
+    if (!InventoryWindow || !InventoryWindow->IsInViewport()) ToggleInventory();
+    if (!InventoryWindow || !InventoryWindow->IsInViewport()) return;
+
+    if (Slot!=GetCompanionSelection()) SelectCompanionSlot(Slot);
+    InventoryWindow->OpenCompanionFormation();
+}
 void ACelestPlayerController::ToggleMouseControl()
 {
     if (!IsLocalController() || !bEnteredGame) return;

@@ -13,6 +13,7 @@
 #include "Engine/World.h"
 #include "WidgetBlueprint.h"
 #include "Blueprint/WidgetBlueprintGeneratedClass.h"
+#include "InputCoreTypes.h"
 #include "Kismet2/KismetEditorUtilities.h"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
@@ -42,6 +43,16 @@ bool FCelestToolbarTest::RunTest(const FString&)
         TestEqual(TEXT("Badge sits on the right"),BadgeSlot->GetHorizontalAlignment(),HAlign_Right);
         TestEqual(TEXT("Badge sits at the top"),BadgeSlot->GetVerticalAlignment(),VAlign_Top);
     }
+    auto* CompanionCard=Cast<UButton>(UI->GetWidgetFromName(TEXT("HudFormationButton0")));
+    if (!TestNotNull(TEXT("Formation card is a button"),CompanionCard)) return false;
+    const auto CardSlate=CompanionCard->TakeWidget();
+    auto DoubleClick=[&](FKey Key)
+    {
+        const FPointerEvent Event(0,FVector2D::ZeroVector,FVector2D::ZeroVector,TSet<FKey>{Key},Key,0,FModifierKeysState());
+        return CardSlate->OnMouseButtonDoubleClick(FGeometry(),Event).IsEventHandled();
+    };
+    TestTrue(TEXT("Left double click is routed to the formation action"),DoubleClick(EKeys::LeftMouseButton));
+    TestFalse(TEXT("Right double click does not open the formation"),DoubleClick(EKeys::RightMouseButton));
     auto* First = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_0")));
     auto* Second = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_1")));
     auto* Last = Cast<UProgressBar>(UI->GetWidgetFromName(TEXT("ToolbarXP_9")));

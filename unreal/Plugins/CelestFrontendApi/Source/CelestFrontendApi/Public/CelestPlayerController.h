@@ -97,6 +97,7 @@ public:
     class ACelestWorldPickup* FindNearbyPickup() const;
     bool RequestToolbarItem(const FString& Id, int32 Bar, int32 Index);
     void SelectCompanionSlot(int32 Slot);
+    void OpenCompanionFormation(int32 Slot);
     int32 GetCompanionSelection() const { return CompanionSelection; }
     int32 GetCompanionFocus() const { return CompanionFocus; }
     void SetCompanionFocus(int32 Slot);

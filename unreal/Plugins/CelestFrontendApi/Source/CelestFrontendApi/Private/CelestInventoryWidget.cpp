@@ -376,6 +376,16 @@ void UCelestInventoryWidget::ToggleCompanions()
         Panel->SetVisibility(Panel->GetVisibility()==ESlateVisibility::Collapsed
             ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
 }
+void UCelestInventoryWidget::OpenCompanionFormation()
+{
+    if (bStorageMode) return;
+    if (auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions")))
+    {
+        Panel->SetVisibility(ESlateVisibility::Visible);
+        RefreshCompanionDetails();
+    }
+}
+
 void UCelestInventoryWidget::CloseCompanions()
 {
     if (auto* Panel=GetWidgetFromName(TEXT("InventoryCompanions")))

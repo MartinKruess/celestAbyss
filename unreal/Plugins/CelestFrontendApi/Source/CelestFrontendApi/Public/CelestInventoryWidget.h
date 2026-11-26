@@ -13,6 +13,8 @@ UCLASS(Blueprintable)
 class CELESTFRONTENDAPI_API UCelestInventoryWidget : public UUserWidget
 {
     GENERATED_BODY()
+public:
+    void OpenCompanionFormation();
 protected:
     virtual void NativeOnInitialized() override;
     virtual void NativeConstruct() override;
