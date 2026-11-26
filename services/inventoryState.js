@@ -7,7 +7,7 @@ export function normalizeInventoryState(value, { upgradeLegacy = false } = {}) {
   const capacity = upgradeLegacy && value?.capacity === 20 ? 20 : INVENTORY_CAPACITY;
   const fail = () => { throw characterError('INVALID_INVENTORY_STATE', 400); };
   if (!value || typeof value !== 'object' || Array.isArray(value)
-    || Object.keys(value).filter(key => !['gold', 'storageGold', 'storageEntries', 'cooldowns'].includes(key)).sort().join(',') !== 'capacity,entries,toolbar'
+    || Object.keys(value).filter(key => !['gold', 'storageGold', 'bronzeRemainder', 'storageSilver', 'storageEntries', 'cooldowns'].includes(key)).sort().join(',') !== 'capacity,entries,toolbar'
     || value.capacity !== capacity || !Array.isArray(value.entries) || value.entries.length > capacity
     || !Array.isArray(value.toolbar) || value.toolbar.length !== 10) fail();
   const ids = new Set();
@@ -30,6 +30,10 @@ export function normalizeInventoryState(value, { upgradeLegacy = false } = {}) {
   const currency = {};
   for (const key of ['gold', 'storageGold']) if (key in value) {
     if (!Number.isSafeInteger(value[key]) || value[key] < 0) fail();
+    currency[key] = value[key];
+  }
+  for (const [key, limit] of [['bronzeRemainder', 10000], ['storageSilver', 100]]) if (key in value) {
+    if (!Number.isInteger(value[key]) || value[key] < 0 || value[key] >= limit) fail();
     currency[key] = value[key];
   }
   const cooldown = {};

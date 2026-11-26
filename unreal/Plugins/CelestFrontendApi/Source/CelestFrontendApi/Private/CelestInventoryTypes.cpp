@@ -22,7 +22,9 @@ bool FCelestInventoryState::Sell(const FString& Id,int32 Amount)
 bool FCelestInventoryState::IsValid() const
 {
     if (Entries.Num() > Capacity || StorageEntries.Num()>Capacity || Toolbar.Num() != 10
-        || Gold<0 || StorageGold<0 || Gold>9007199254740991LL || StorageGold>9007199254740991LL) return false;
+        || Gold<0 || StorageGold<0 || Gold>MaxGold || StorageGold>MaxGold
+        || BronzeRemainder<0 || BronzeRemainder>=BronzePerGold
+        || StorageSilver<0 || StorageSilver>=SilverPerGold) return false;
     TSet<FString> Ids, Bound; TSet<int32> Slots;
     for (const auto& Entry : Entries)
     {
@@ -91,12 +93,26 @@ bool FCelestInventoryState::Transfer(const FString& Id,bool bDeposit,int32 Count
     if(!Copy.IsValid()) return false;
     *this=MoveTemp(Copy);return true;
 }
-bool FCelestInventoryState::TransferGold(bool bDeposit,int64 Amount)
+bool FCelestInventoryState::TransferGold(bool bDeposit,int64 Amount,int32 Silver)
 {
-    if(!IsValid() || Amount<=0) return false;
-    int64& From=bDeposit?Gold:StorageGold;int64& To=bDeposit?StorageGold:Gold;
-    if(From<Amount || To>9007199254740991LL-Amount) return false;
-    From-=Amount;To+=Amount;return true;
+    if (Amount<0 || Amount>MaxGold || Silver<0 || Silver>=SilverPerGold
+        || (Amount==0 && Silver==0) || !IsValid()) return false;
+
+    int64& FromGold=bDeposit?Gold:StorageGold;
+    int64& ToGold=bDeposit?StorageGold:Gold;
+    int32 BagSilver=BronzeRemainder/BronzePerSilver;
+    int32& FromSilver=bDeposit?BagSilver:StorageSilver;
+    int32& ToSilver=bDeposit?StorageSilver:BagSilver;
+    const int32 Borrow=FromSilver<Silver ? 1 : 0;
+    const int32 Carry=(ToSilver+Silver)/SilverPerGold;
+    if (FromGold<Amount+Borrow || ToGold>MaxGold-Amount-Carry) return false;
+
+    FromGold-=Amount+Borrow;
+    FromSilver+=Borrow*SilverPerGold-Silver;
+    ToGold+=Amount+Carry;
+    ToSilver=(ToSilver+Silver)%SilverPerGold;
+    BronzeRemainder=BagSilver*BronzePerSilver+BronzeRemainder%BronzePerSilver;
+    return true;
 }
 bool FCelestInventoryState::Move(const FString& Id,int32 Slot,bool bStorage)
 {

@@ -13,8 +13,8 @@ void ACelestPlayerController::ServerOpenStorage_Implementation(ACelestStorageAcc
 {if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->OpenStorage(this,Access);}
 void ACelestPlayerController::ServerTransferItem_Implementation(const FString& Id,bool Deposit,int32 Amount,int32 Revision)
 {if(Id.Len()==32)if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->TransferItem(this,Id,Deposit,Amount,Revision);}
-void ACelestPlayerController::ServerTransferGold_Implementation(bool Deposit,int64 Amount,int32 Revision)
-{if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->TransferGold(this,Deposit,Amount,Revision);}
+void ACelestPlayerController::ServerTransferGold_Implementation(bool Deposit,int64 Gold,int32 Silver,int32 Revision)
+{if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->TransferGold(this,Deposit,Gold,Revision,Silver);}
 void ACelestPlayerController::ServerMoveItem_Implementation(const FString& Id,int32 Slot,int32 Revision,bool Storage)
 {if(Id.Len()==32)if(auto* Mode=GetWorld()->GetAuthGameMode<ACelestGameMode>())Mode->MoveInventoryItem(this,Id,Slot,Revision,Storage);}
 void ACelestPlayerController::RequestUseItem(const FString& Id)
@@ -41,8 +41,21 @@ void ACelestPlayerController::RequestItemTransfer(const FString& Id,bool Deposit
         QuantityWindow->AddToViewport(50);ApplyGameInputMode();QuantityWindow->FocusAmount();
     }
 }
-void ACelestPlayerController::RequestGoldTransfer(bool Deposit,int64 Amount)
-{const auto* PS=GetPlayerState<ACelestPlayerState>();if(bEnteredGame&&PS)ServerTransferGold(Deposit,Amount,PS->Progress.Inventory.Revision);}
+void ACelestPlayerController::RequestGoldTransferAmount(bool bDeposit)
+{
+    const auto* PS=GetPlayerState<ACelestPlayerState>();
+    if (!bEnteredGame || !IsStorageOpen() || !PS || !PS->bCharacterLoaded) return;
+
+    const auto& Bag=PS->Progress.Inventory;
+    const int64 Gold=bDeposit ? Bag.Gold : Bag.StorageGold;
+    const int32 Silver=bDeposit ? Bag.BronzeRemainder/FCelestInventoryState::BronzePerSilver : Bag.StorageSilver;
+    CloseQuantity();
+    QuantityWindow=CreateWidget<UCelestQuantityWidget>(this);
+    QuantityWindow->ConfigureMoney(bDeposit,Gold,Silver,Bag.Revision);
+    QuantityWindow->AddToViewport(50);
+    ApplyGameInputMode();
+    QuantityWindow->FocusAmount();
+}
 void ACelestPlayerController::RequestMoveItem(const FString& Id,int32 Slot,bool Storage)
 {const auto* PS=GetPlayerState<ACelestPlayerState>();if(bEnteredGame&&PS)ServerMoveItem(Id,Slot,PS->Progress.Inventory.Revision,Storage);}
 ACelestStorageAccess* ACelestPlayerController::FindNearbyStorage() const

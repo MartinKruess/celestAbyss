@@ -69,6 +69,12 @@ bool CelestInventoryProtocol::Parse(const TSharedPtr<FJsonObject>& Root,const TS
         if(((*O)->HasField(TEXT("gold"))&&!Int(*O,TEXT("gold"),0,9007199254740991.,Gold))
             ||((*O)->HasField(TEXT("storageGold"))&&!Int(*O,TEXT("storageGold"),0,9007199254740991.,Stored)))return false;
         Bag.Gold=static_cast<int64>(Gold);Bag.StorageGold=static_cast<int64>(Stored);
+        double Bronze=0,StoredSilver=0;
+        constexpr int32 MaxRemainder=FCelestInventoryState::BronzePerGold-1;
+        if (((*O)->HasField(TEXT("bronzeRemainder"))&&!Int(*O,TEXT("bronzeRemainder"),0,MaxRemainder,Bronze))
+            || ((*O)->HasField(TEXT("storageSilver"))&&!Int(*O,TEXT("storageSilver"),0,FCelestInventoryState::SilverPerGold-1,StoredSilver))) return false;
+        Bag.BronzeRemainder=static_cast<int32>(Bronze);
+        Bag.StorageSilver=static_cast<int32>(StoredSilver);
         if((*O)->HasField(TEXT("cooldowns")))
         {
             const TArray<TSharedPtr<FJsonValue>>* Times;TSet<FString> Seen;
@@ -88,6 +94,8 @@ TSharedPtr<FJsonObject> CelestInventoryProtocol::Serialize(const FCelestInventor
     O->SetArrayField(TEXT("entries"),WriteEntries(Bag.Entries));O->SetArrayField(TEXT("storageEntries"),WriteEntries(Bag.StorageEntries));
     TArray<TSharedPtr<FJsonValue>> Bindings;for(const auto& Id:Bag.Toolbar)Bindings.Add(MakeShared<FJsonValueString>(Id));O->SetArrayField(TEXT("toolbar"),Bindings);
     O->SetNumberField(TEXT("gold"),Bag.Gold);O->SetNumberField(TEXT("storageGold"),Bag.StorageGold);
+    if (Bag.BronzeRemainder) O->SetNumberField(TEXT("bronzeRemainder"),Bag.BronzeRemainder);
+    if (Bag.StorageSilver) O->SetNumberField(TEXT("storageSilver"),Bag.StorageSilver);
     TArray<TSharedPtr<FJsonValue>> Cooldowns;
     for(const auto& C:Bag.Cooldowns){auto V=MakeShared<FJsonObject>();V->SetStringField(TEXT("definitionId"),C.DefinitionId);V->SetNumberField(TEXT("untilUtc"),C.UntilUtc);Cooldowns.Add(MakeShared<FJsonValueObject>(V));}
     O->SetArrayField(TEXT("cooldowns"),Cooldowns);return O;

@@ -108,6 +108,26 @@ bool FCelestInventorySliceTest::RunTest(const FString&)
     FCelestInventoryState Reloaded;
     TestTrue(TEXT("Bag, storage and gold roundtrip together"),CelestInventoryProtocol::Parse(Root,Character,Reloaded));
     TestEqual(TEXT("Reloaded potion amount retained"),Reloaded.Entries[0].Amount,2);TestEqual(TEXT("Reloaded money retained"),Reloaded.StorageGold,50LL);
+    TestEqual(TEXT("Legacy saves have no fractional coins"),Reloaded.BronzeRemainder,0);
+    FCelestInventoryState Coins;
+    Coins.Gold=1;
+    Coins.BronzeRemainder=47;
+    Coins.StorageSilver=99;
+    TestTrue(TEXT("A silver deposit can make change from gold"),Coins.TransferGold(true,0,1));
+    TestEqual(TEXT("The wallet borrows a whole gold"),Coins.Gold,0LL);
+    TestEqual(TEXT("Only silver changes; 47 bronze remain in the wallet"),Coins.BronzeRemainder,9947);
+    TestEqual(TEXT("100 stored silver become one gold"),Coins.StorageGold,1LL);
+    TestEqual(TEXT("Storage keeps normalized silver"),Coins.StorageSilver,0);
+    TestTrue(TEXT("A silver withdrawal can make change in storage"),Coins.TransferGold(false,0,1));
+    TestEqual(TEXT("The wallet converts 100 silver back to gold"),Coins.Gold,1LL);
+    TestEqual(TEXT("The withdrawal also preserves the wallet's bronze"),Coins.BronzeRemainder,47);
+    TestFalse(TEXT("Zero coins cannot be transferred"),Coins.TransferGold(true,0,0));
+    TestFalse(TEXT("Negative or unnormalized silver is rejected"),Coins.TransferGold(true,0,-1)||Coins.TransferGold(true,0,100));
+    Character->SetObjectField(TEXT("inventoryState"),CelestInventoryProtocol::Serialize(Coins));
+    FCelestInventoryState RestoredCoins;
+    TestTrue(TEXT("Fractional coin balances deserialize"),CelestInventoryProtocol::Parse(Root,Character,RestoredCoins));
+    TestEqual(TEXT("Stored silver round-trips"),RestoredCoins.StorageSilver,99);
+    TestEqual(TEXT("Wallet bronze round-trips"),RestoredCoins.BronzeRemainder,47);
     auto Full=Bag;Full.Entries[0].Amount=499;
     for(int32 I=1;I<64;++I){FCelestInventoryEntry E;E.InstanceId=FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower();E.Slot=I;Full.Entries.Add(E);}
     TestFalse(TEXT("Insufficient room rejects entire pickup, including possible partial merge"),Full.AddItem(Heal.Key,2));

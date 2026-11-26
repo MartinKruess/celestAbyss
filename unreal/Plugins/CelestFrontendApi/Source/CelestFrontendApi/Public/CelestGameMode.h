@@ -46,7 +46,7 @@ public:
     void OpenMerchant(ACelestPlayerController*,class ACelestMerchant*);
     void SellItem(ACelestPlayerController*,const FString& Id,int32 Amount,int32 Revision);
     void TransferItem(ACelestPlayerController*,const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
-    void TransferGold(ACelestPlayerController*,bool bDeposit,int64 Amount,int32 Revision);
+    void TransferGold(ACelestPlayerController*,bool bDeposit,int64 Amount,int32 Revision,int32 Silver=0);
     void MoveInventoryItem(ACelestPlayerController*,const FString& Id,int32 Slot,int32 Revision,bool bStorage=false);
     void SplitStack(ACelestPlayerController*,const FString& Id,bool bStorage,int32 Amount,int32 Slot,int32 Revision);
     void CompactStorage(ACelestPlayerController*);

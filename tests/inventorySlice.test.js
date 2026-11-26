@@ -68,6 +68,8 @@ test('character storage, stack quantities and gold survive play-state normalizat
   bag.toolbar[0]=bag.entries[0].instanceId;
   const state={position:[0,0,0],level:1,experience:0,skillpoints:0,moral:0,inventoryState:bag};
   assert.deepEqual(normalizePlayState(state).inventoryState,bag);
+  const partialCoins={...bag,bronzeRemainder:9947,storageSilver:1};
+  assert.deepEqual(normalizePlayState({...state,inventoryState:partialCoins}).inventoryState,partialCoins);
 });
 test('a single instance cannot appear in inventory and personal storage or be bound from storage',()=>{
   const bag={...emptyInventoryState(),entries:[item(0)],storageEntries:[item(1)]};
@@ -78,5 +80,8 @@ test('a single instance cannot appear in inventory and personal storage or be bo
 test('negative/fractional money, unknown items and excessive stacks fail before a save',()=>{
   for (const amount of [0,-1,1.5,501,Number.NaN]) assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),entries:[item(0,amount)]}),/INVALID_INVENTORY_STATE/);
   for (const gold of [-1,.5,Number.MAX_SAFE_INTEGER+1]) assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),gold}),/INVALID_INVENTORY_STATE/);
+  for (const [key,value] of [['bronzeRemainder',10000],['bronzeRemainder',0.5],['storageSilver',100],['storageBronzeRemainder',1]]) {
+    assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),[key]:value}),/INVALID_INVENTORY_STATE/);
+  }
   assert.throws(()=>normalizeInventoryState({...emptyInventoryState(),storageEntries:[{...item(0),definitionId:'client-invented-potion'}]}),/INVALID_INVENTORY_STATE/);
 });

@@ -82,11 +82,11 @@ void ACelestGameMode::TransferItem(ACelestPlayerController* PC,const FString& Id
     if(!PS->Progress.Inventory.Transfer(Id,bDeposit,Amount)){PC->ClientInventoryNotice(TEXT("Verschieben nicht möglich: Menge oder freie Plätze prüfen."));return;}
     CompleteInventoryMutation(PC);
 }
-void ACelestGameMode::TransferGold(ACelestPlayerController* PC,bool bDeposit,int64 Amount,int32 Revision)
+void ACelestGameMode::TransferGold(ACelestPlayerController* PC,bool bDeposit,int64 Amount,int32 Revision,int32 Silver)
 {
     auto* PS=InteractionPlayer(PC);
     if(!PS||!PS->bCharacterLoaded||PS->Health.Current<=0||!CanUseStorage(PC)||Revision!=PS->Progress.Inventory.Revision)return;
-    if(!PS->Progress.Inventory.TransferGold(bDeposit,Amount)){PC->ClientInventoryNotice(TEXT("Goldtransfer nicht möglich: Betrag und Guthaben prüfen."));return;}
+    if(!PS->Progress.Inventory.TransferGold(bDeposit,Amount,Silver)){PC->ClientInventoryNotice(TEXT("Münztransfer nicht möglich: Betrag und Guthaben prüfen."));return;}
     CompleteInventoryMutation(PC);
 }
 void ACelestGameMode::MoveInventoryItem(ACelestPlayerController* PC,const FString& Id,int32 Slot,int32 Revision,bool bStorage)

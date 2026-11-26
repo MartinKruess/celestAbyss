@@ -58,7 +58,7 @@ public:
     class ACelestResourceNode* FindGatherResource() const;
     UFUNCTION(Server,Reliable) void ServerOpenStorage(class ACelestStorageAccess* Access);
     UFUNCTION(Server,Reliable) void ServerTransferItem(const FString& Id,bool bDeposit,int32 Amount,int32 Revision);
-    UFUNCTION(Server,Reliable) void ServerTransferGold(bool bDeposit,int64 Amount,int32 Revision);
+    UFUNCTION(Server,Reliable) void ServerTransferGold(bool bDeposit,int64 Gold,int32 Silver,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerMoveItem(const FString& Id,int32 Slot,int32 Revision,bool bStorage);
     UFUNCTION(Server,Reliable) void ServerSplitStack(const FString& Id,bool bStorage,int32 Amount,int32 Slot,int32 Revision);
     UFUNCTION(Server,Reliable) void ServerCompactStorage();
@@ -69,7 +69,7 @@ public:
     void RequestUseItem(const FString& Id);
     void RequestItemTransfer(const FString& Id,bool bDeposit,bool bChooseAmount=true);
     bool IsStorageOpen() const;
-    void RequestGoldTransfer(bool bDeposit,int64 Amount);
+    void RequestGoldTransferAmount(bool bDeposit);
     void RequestMoveItem(const FString& Id,int32 Slot,bool bStorage=false);
     void CloseStorage();
     class ACelestStorageAccess* FindNearbyStorage() const;

@@ -54,10 +54,16 @@ struct CELESTFRONTENDAPI_API FCelestInventoryState
     UPROPERTY(BlueprintReadOnly) TArray<FCelestItemDefinition> Definitions;
     UPROPERTY(BlueprintReadOnly) int64 Gold=0;
     UPROPERTY(BlueprintReadOnly) int64 StorageGold=0;
+    UPROPERTY(BlueprintReadOnly) int32 BronzeRemainder=0;
+    UPROPERTY(BlueprintReadOnly) int32 StorageSilver=0;
     UPROPERTY() TArray<FCelestItemCooldown> Cooldowns;
     UPROPERTY() int32 Revision=0; // Owning-client action precondition; not a second persisted truth.
     static constexpr int32 Capacity = 64;
     static constexpr int32 Columns = 8;
+    static constexpr int32 BronzePerSilver = 100;
+    static constexpr int32 SilverPerGold = 100;
+    static constexpr int32 BronzePerGold = BronzePerSilver * SilverPerGold;
+    static constexpr int64 MaxGold = 9007199254740991LL;
     FCelestInventoryState() { Toolbar.SetNum(10); }
     bool AddItemX(const FString& InstanceId);
     const FCelestItemDefinition* Definition(const FString& Key) const;
@@ -65,7 +71,7 @@ struct CELESTFRONTENDAPI_API FCelestInventoryState
     bool ConsumeOne(const FString& Id);
     bool Sell(const FString& Id,int32 Amount);
     bool Transfer(const FString& Id,bool bDeposit,int32 Amount);
-    bool TransferGold(bool bDeposit,int64 Amount);
+    bool TransferGold(bool bDeposit,int64 Amount,int32 Silver=0);
     bool Move(const FString& Id,int32 Slot,bool bStorage=false);
     bool Split(const FString& Id,bool bStorage,int32 Amount,int32 Slot);
     bool CompactStorage();

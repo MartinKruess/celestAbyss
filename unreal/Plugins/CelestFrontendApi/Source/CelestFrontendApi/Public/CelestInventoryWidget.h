@@ -6,6 +6,7 @@
 
 class ACelestPlayerState;
 class UTextBlock;
+class UVerticalBox;
 
 // Eight-by-eight bag backed by the owning Dedicated player state.
 UCLASS(Blueprintable)
@@ -21,10 +22,13 @@ protected:
     bool bStorageMode=false;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> TitleLabel;
     UPROPERTY(Transient) TObjectPtr<class UCanvasPanelSlot> AnchorSlot;
-    UPROPERTY(Transient) TObjectPtr<class UVerticalBox> BodyColumn;
+    UPROPERTY(Transient) TObjectPtr<class UHorizontalBox> GoldCurrencyGroup;
+    UPROPERTY(Transient) TObjectPtr<class UHorizontalBox> BronzeCurrencyGroup;
     UPROPERTY(Transient) TObjectPtr<class UCelestCloseButton> WindowCloseButton;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> CapacityLabel;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> CurrencyLabel;
+    UPROPERTY(Transient) TObjectPtr<UTextBlock> SilverLabel;
+    UPROPERTY(Transient) TObjectPtr<UTextBlock> BronzeLabel;
     TWeakObjectPtr<ACelestPlayerState> State;
     FDelegateHandle Changed;
     UPROPERTY(Transient) TArray<TObjectPtr<class UCelestItemSlotWidget>> ItemSlots;

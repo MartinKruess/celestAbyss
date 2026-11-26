@@ -9,8 +9,6 @@ class CELESTFRONTENDAPI_API UCelestStorageWidget : public UCelestInventoryWidget
 protected:
     virtual void NativeOnInitialized() override;
 private:
-    UPROPERTY() TObjectPtr<class UEditableTextBox> GoldAmount;
-    void Transfer(bool Deposit);
     UFUNCTION() void Deposit();
     UFUNCTION() void Withdraw();
 };

@@ -105,8 +105,8 @@ void UCelestCharacterWidget::BuildStatusPanel()
     StatLabels.Reset();
     auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
     auto* Size = WidgetTree->ConstructWidget<USizeBox>(); Size->SetWidthOverride(684);
-    auto* Anchor = Canvas->AddChildToCanvas(Size); Anchor->SetAnchors(FAnchors(.5f));
-    Anchor->SetAlignment(FVector2D(.5f)); Anchor->SetAutoSize(true);
+    auto* Anchor = Canvas->AddChildToCanvas(Size); Anchor->SetAnchors(FAnchors(.5f,CelestUi::InventoryWindowTopAnchor));
+    Anchor->SetAlignment(FVector2D(.5f,0)); Anchor->SetAutoSize(true);
     auto* Panel = WidgetTree->ConstructWidget<UBorder>(); Panel->SetBrush(CelestUi::Panel());
     Panel->SetPadding(FMargin(24,20)); Size->AddChild(Panel);
     auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);

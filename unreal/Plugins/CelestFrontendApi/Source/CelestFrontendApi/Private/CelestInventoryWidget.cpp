@@ -86,9 +86,9 @@ void UCelestInventoryWidget::NativeOnInitialized()
     WindowScale->SetStretch(EStretch::UserSpecified);
     WindowScale->SetUserSpecifiedScale(.95f);
     WindowScale->AddChild(WindowRow);
-    auto* Anchor = Canvas->AddChildToCanvas(WindowScale); AnchorSlot=Anchor; Anchor->SetAnchors(FAnchors(1,.5f));
-    Anchor->SetAlignment({1,.5f}); Anchor->SetPosition({-32,-24}); Anchor->SetAutoSize(true);
-    auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); BodyColumn=Column; Panel->AddChild(Column);
+    auto* Anchor = Canvas->AddChildToCanvas(WindowScale); AnchorSlot=Anchor; Anchor->SetAnchors(FAnchors(1,CelestUi::InventoryWindowTopAnchor));
+    Anchor->SetAlignment({1,0}); Anchor->SetPosition({-32,0}); Anchor->SetAutoSize(true);
+    auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
     auto* Header = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,12));
     auto* Title = WidgetTree->ConstructWidget<UTextBlock>(); TitleLabel=Title; Title->SetText(FText::FromString(TEXT("Inventar")));
     Title->SetFont(CelestUi::EventFont(18)); Title->SetColorAndOpacity(CelestUi::Ink());
@@ -276,14 +276,31 @@ void UCelestInventoryWidget::NativeOnInitialized()
     CapacityLabel->SetFont(CelestUi::Font()); CapacityLabel->SetColorAndOpacity(CelestUi::Muted());
     auto* CountSlot = Footer->AddChildToHorizontalBox(CapacityLabel); CountSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     CountSlot->SetVerticalAlignment(VAlign_Center);
-    auto* Currency = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InventoryCurrency"));
-    CurrencyLabel=Currency;
-    Currency->SetText(FText::FromString(TEXT("0"))); Currency->SetFont(CelestUi::Font());
-    Currency->SetColorAndOpacity(CelestUi::Color(TEXT("D8B77D"))); Currency->SetJustification(ETextJustify::Right);
-    auto* CurrencyGroup=WidgetTree->ConstructWidget<UHorizontalBox>();
-    Footer->AddChildToHorizontalBox(CurrencyGroup)->SetVerticalAlignment(VAlign_Center);
-    CurrencyGroup->AddChildToHorizontalBox(MakeCelestGoldCoin(this))->SetVerticalAlignment(VAlign_Center);
-    auto* CurrencySlot=CurrencyGroup->AddChildToHorizontalBox(Currency);CurrencySlot->SetPadding(FMargin(5,0,0,0));CurrencySlot->SetVerticalAlignment(VAlign_Center);
+    auto AddCoinGroup=[&](UWidget* Icon,FName LabelName,const TCHAR* Name,const TCHAR* Color)
+    {
+        auto* Group=WidgetTree->ConstructWidget<UHorizontalBox>();
+        Group->SetToolTipText(FText::FromString(Name));
+        auto* GroupSlot=Footer->AddChildToHorizontalBox(Group);
+        GroupSlot->SetPadding(FMargin(12,0,0,0));
+        GroupSlot->SetVerticalAlignment(VAlign_Center);
+        Group->AddChildToHorizontalBox(Icon)->SetVerticalAlignment(VAlign_Center);
+        auto* Label=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),LabelName);
+        Label->SetFont(CelestUi::Font());
+        Label->SetColorAndOpacity(CelestUi::Color(Color));
+        auto* LabelSlot=Group->AddChildToHorizontalBox(Label);
+        LabelSlot->SetPadding(FMargin(5,0,0,0));
+        LabelSlot->SetVerticalAlignment(VAlign_Center);
+        return TPair<UHorizontalBox*,UTextBlock*>(Group,Label);
+    };
+    auto Gold=AddCoinGroup(MakeCelestGoldCoin(this),TEXT("InventoryCurrency"),TEXT("Gold"),TEXT("D8B77D"));
+    GoldCurrencyGroup=Gold.Key;
+    CurrencyLabel=Gold.Value;
+    SilverLabel=AddCoinGroup(MakeCelestCoin(this,TEXT("A2AEBC"),TEXT("EDF3FA"),TEXT("CCD5DF"),TEXT("768697")),
+        TEXT("InventorySilver"),TEXT("Silber"),TEXT("CDD9E5")).Value;
+    auto Bronze=AddCoinGroup(MakeCelestCoin(this,TEXT("A86C4A"),TEXT("F9C9A0"),TEXT("CF8860"),TEXT("784931")),
+        TEXT("InventoryBronze"),TEXT("Bronze"),TEXT("E5A87D"));
+    BronzeCurrencyGroup=Bronze.Key;
+    BronzeLabel=Bronze.Value;
     RefreshFooter();
 }
 void UCelestInventoryWidget::NativeConstruct()
@@ -304,7 +321,13 @@ void UCelestInventoryWidget::RefreshFooter()
     if (!CapacityLabel) return;
     const bool Ready=State.IsValid() && State->bCharacterLoaded;
     RefreshCompanionDetails();
-    if(CurrencyLabel)CurrencyLabel->SetText(FText::FromString(FString::Printf(TEXT("%lld"),Ready?(bStorageMode?State->Progress.Inventory.StorageGold:State->Progress.Inventory.Gold):0LL)));
+    const auto* Wallet=Ready ? &State->Progress.Inventory : nullptr;
+    const int64 Gold=Wallet ? (bStorageMode ? Wallet->StorageGold : Wallet->Gold) : 0;
+    const int32 Bronze=Wallet ? Wallet->BronzeRemainder : 0;
+    const int32 Silver=bStorageMode && Wallet ? Wallet->StorageSilver : Bronze/FCelestInventoryState::BronzePerSilver;
+    CurrencyLabel->SetText(FText::FromString(FString::Printf(TEXT("%lld"),Gold)));
+    SilverLabel->SetText(FText::AsNumber(Silver));
+    BronzeLabel->SetText(FText::AsNumber(Bronze%FCelestInventoryState::BronzePerSilver));
     CapacityLabel->SetText(FText::FromString(Ready
         ? FString::Printf(TEXT("%d / %d"),(bStorageMode?State->Progress.Inventory.StorageEntries:State->Progress.Inventory.Entries).Num(),FCelestInventoryState::Capacity)
         : TEXT("— / 64")));
@@ -582,6 +605,7 @@ void UCelestInventoryWidget::SetStorageMode()
     if(TitleLabel)TitleLabel->SetText(FText::FromString(TEXT("Lager")));
     if(WindowCloseButton)WindowCloseButton->SetToolTipText(FText::FromString(TEXT("Lager schließen")));
     if(CompactButton)CompactButton->SetToolTipText(FText::FromString(TEXT("Aufräumen")));
-    if(AnchorSlot){AnchorSlot->SetAnchors(FAnchors(0,.5f));AnchorSlot->SetAlignment({0,.5f});AnchorSlot->SetPosition({32,-24});}
+    BronzeCurrencyGroup->SetVisibility(ESlateVisibility::Collapsed);
+    if(AnchorSlot){AnchorSlot->SetAnchors(FAnchors(0,CelestUi::InventoryWindowTopAnchor));AnchorSlot->SetAlignment({0,0});AnchorSlot->SetPosition({32,0});}
     RefreshFooter();
 }

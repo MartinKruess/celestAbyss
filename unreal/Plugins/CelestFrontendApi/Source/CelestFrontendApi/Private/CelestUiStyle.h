@@ -7,6 +7,7 @@
 // Shared presentation tokens. Use these for subsequent windows rather than copying colors.
 namespace CelestUi
 {
+    inline constexpr float InventoryWindowTopAnchor = .22f;
     inline FLinearColor Color(const TCHAR* Hex) { return FLinearColor(FColor::FromHex(Hex)); }
     inline FLinearColor Ink() { return Color(TEXT("EEF3F0")); }
     inline FLinearColor Muted() { return Color(TEXT("A6BBC8")); }

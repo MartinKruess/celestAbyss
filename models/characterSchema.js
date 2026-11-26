@@ -120,6 +120,8 @@ const characterSchema = mongoose.Schema({
         storageEntries: { type: [runtimeEntrySchema], default: undefined },
         gold: { type: Number, min: 0, default: undefined },
         storageGold: { type: Number, min: 0, default: undefined },
+        bronzeRemainder: { type: Number, min: 0, max: 9999, default: undefined },
+        storageSilver: { type: Number, min: 0, max: 99, default: undefined },
         cooldowns: { type: [new Schema({definitionId:{type:String,required:true},untilUtc:{type:Number,min:0,required:true}}, {_id:false})], default: undefined },
         toolbar: { type: [String], default: () => Array(10).fill('') },
     }, { _id: false }), default: () => ({}) },
