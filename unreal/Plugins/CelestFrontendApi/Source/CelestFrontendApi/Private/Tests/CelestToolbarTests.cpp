@@ -8,6 +8,7 @@
 #include "Components/SizeBox.h"
 #include "Components/Button.h"
 #include "Components/Border.h"
+#include "Components/CanvasPanelSlot.h"
 #include "Components/OverlaySlot.h"
 #include "Components/TextBlock.h"
 #include "Engine/World.h"
@@ -25,6 +26,14 @@ bool FCelestToolbarTest::RunTest(const FString&)
         BPTYPE_Normal, UWidgetBlueprint::StaticClass(), UWidgetBlueprintGeneratedClass::StaticClass()));
     BP->bCanCallInitializedWithoutPlayerContext = true; FKismetEditorUtilities::CompileBlueprint(BP);
     auto* UI = NewObject<UCelestToolbarWidget>(GetTransientPackage(), BP->GeneratedClass); UI->Initialize(); const auto Slate = UI->TakeWidget();
+    auto* EdgeToolbar=UI->GetWidgetFromName(TEXT("ToolbarRightEdge"));
+    if (!TestNotNull(TEXT("HUD has a right edge toolbar"),EdgeToolbar)) return false;
+    auto* EdgeSlot=Cast<UCanvasPanelSlot>(EdgeToolbar->Slot);
+    if (!TestNotNull(TEXT("Right toolbar is anchored to the screen"),EdgeSlot)) return false;
+    const FAnchors EdgeAnchors=EdgeSlot->GetAnchors();
+    TestEqual(TEXT("Right toolbar begins two thirds down"),EdgeAnchors.Minimum,FVector2D(1,2.f/3.f));
+    TestEqual(TEXT("Right toolbar reaches the bottom corner"),EdgeAnchors.Maximum,FVector2D(1,1));
+    TestEqual(TEXT("Right toolbar is 15 UI units wide"),EdgeSlot->GetOffsets().Right,15.f);
     auto* CompanionName=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLabel0")));
     auto* CompanionLevel=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLevel0")));
     if (!TestNotNull(TEXT("Formation card has a name"),CompanionName)

@@ -16,6 +16,7 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/SizeBox.h"
 #include "Components/ScaleBox.h"
+#include "Components/ScaleBoxSlot.h"
 #include "Components/Border.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -28,14 +29,91 @@
 #include "Components/Spacer.h"
 #include "Components/Button.h"
 #include "Components/ButtonSlot.h"
+#include "Widgets/SBoxPanel.h"
 
 namespace
 {
 constexpr float ToolbarDown = 5.f;
-constexpr float FormationCardWidth = 94.f;
+constexpr float FormationCardWidth = 97.f;
 constexpr float FormationScale = .95f;
 constexpr float FormationCardSidePadding = 5.f;
+constexpr float FormationCardGap = 4.75f;
+constexpr float ExperienceHeight = 8.f;
+constexpr float StaminaHeight = 5.f;
+constexpr float StaminaGap = 4.f;
 float SegmentFill(double Fraction, int32 Segment) { return static_cast<float>(FMath::Clamp(Fraction * 10 - Segment, 0., 1.)); }
+
+void BuildEdgeToolbar(UWidgetTree& Tree,UCanvasPanel& Canvas,ACelestPlayerController* Player)
+{
+    constexpr float RailWidth=15.f;
+    constexpr float IconSize=11.f;
+    auto* Rail=Tree.ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("ToolbarRightEdge"));
+    Rail->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0C1926")).CopyWithNewOpacity(.9f),
+        0.f,CelestUi::Color(TEXT("344D60"))));
+    Rail->SetPadding(FMargin(0));
+    Rail->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+    auto* Anchor=Canvas.AddChildToCanvas(Rail);
+    Anchor->SetAnchors(FAnchors(1.f,2.f/3.f,1.f,1.f));
+    Anchor->SetOffsets(FMargin(-RailWidth,0,RailWidth,0));
+    auto* Column=Tree.ConstructWidget<UVerticalBox>();
+    Rail->AddChild(Column);
+    Column->AddChildToVerticalBox(Tree.ConstructWidget<USpacer>())->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+
+    auto Image=[&Tree](const TCHAR* Asset)
+    {
+        auto* Icon=Tree.ConstructWidget<UImage>();
+        Icon->SetBrushFromTexture(LoadObject<UTexture2D>(nullptr,Asset,nullptr,LOAD_NoWarn));
+        return Icon;
+    };
+    auto Stroke=[&Tree](UCanvasPanel& Icon,FVector2D Position,FVector2D Size,float Radius)
+    {
+        auto* Shape=Tree.ConstructWidget<UBorder>();
+        Shape->SetBrush(CelestUi::Rounded(CelestUi::Ink(),Radius,FLinearColor::Transparent,0.f));
+        auto* Slot=Icon.AddChildToCanvas(Shape);
+        Slot->SetPosition(Position);
+        Slot->SetSize(Size);
+    };
+    auto AddShortcut=[&](FName Name,const TCHAR* Tooltip,UWidget* Icon)
+    {
+        auto* Row=Tree.ConstructWidget<USizeBox>();
+        Row->SetHeightOverride(19.f);
+        Column->AddChildToVerticalBox(Row);
+        auto* Button=Tree.ConstructWidget<UButton>(UButton::StaticClass(),Name);
+        auto Style=CelestUi::Button(false);
+        Style.SetNormal(CelestUi::Rounded(FLinearColor::Transparent,0.f,FLinearColor::Transparent,0.f));
+        Style.SetNormalPadding(FMargin(0)).SetPressedPadding(FMargin(0));
+        Button->SetStyle(Style);
+        Button->SetToolTipText(FText::FromString(Tooltip));
+        Row->AddChild(Button);
+        auto* IconFrame=Tree.ConstructWidget<USizeBox>();
+        IconFrame->SetWidthOverride(IconSize);
+        IconFrame->SetHeightOverride(IconSize);
+        IconFrame->SetVisibility(ESlateVisibility::HitTestInvisible);
+        IconFrame->AddChild(Icon);
+        auto* Content=CastChecked<UButtonSlot>(Button->AddChild(IconFrame));
+        Content->SetPadding(FMargin(0));
+        return Button;
+    };
+    auto* CharacterIcon=Tree.ConstructWidget<UCanvasPanel>();
+    Stroke(*CharacterIcon,{3.5,1},{4,4},2.f);
+    Stroke(*CharacterIcon,{1.5,6},{8,4},2.f);
+    auto* MenuIcon=Tree.ConstructWidget<UCanvasPanel>();
+    for (int32 Line=0; Line<3; ++Line) Stroke(*MenuIcon,{1,2.0+3.0*Line},{9,1},.5f);
+
+    auto* Character=AddShortcut(TEXT("ToolbarEdgeCharacter"),TEXT("Charakterwerte (C)"),CharacterIcon);
+    auto* Inventory=AddShortcut(TEXT("ToolbarEdgeInventory"),TEXT("Inventar (I)"),
+        Image(TEXT("/Game/UI/Icons/T_LucideLayers.T_LucideLayers")));
+    auto* Skills=AddShortcut(TEXT("ToolbarEdgeSkills"),TEXT("Fähigkeiten (K)"),
+        Image(TEXT("/Game/UI/Icons/T_LucideSwords.T_LucideSwords")));
+    auto* Menu=AddShortcut(TEXT("ToolbarEdgeMenu"),TEXT("Spielmenü"),MenuIcon);
+    if (Player)
+    {
+        Character->OnClicked.AddUniqueDynamic(Player,&ACelestPlayerController::ToggleCharacterStats);
+        Inventory->OnClicked.AddUniqueDynamic(Player,&ACelestPlayerController::ToggleInventory);
+        Skills->OnClicked.AddUniqueDynamic(Player,&ACelestPlayerController::ToggleSkills);
+        Menu->OnClicked.AddUniqueDynamic(Player,&ACelestPlayerController::ToggleMenu);
+    }
+}
 }
 void UCelestToolbarWidget::NativeOnInitialized()
 {
@@ -65,14 +143,14 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* FormationSpace = WidgetTree->ConstructWidget<USizeBox>();
     FormationSpace->SetWidthOverride(FormationWidth);
     auto* FormationSlot = ToolbarRow->AddChildToHorizontalBox(FormationSpace);
-    FormationSlot->SetPadding(FMargin(FormationGap, 0, 0, 0));
-    FormationSlot->SetVerticalAlignment(VAlign_Top);
+    FormationSlot->SetPadding(FMargin(FormationGap,0,0,ExperienceHeight+StaminaGap+StaminaHeight));
+    FormationSlot->SetVerticalAlignment(VAlign_Fill);
     auto* FormationSizer = WidgetTree->ConstructWidget<UScaleBox>();
     FormationSizer->SetStretch(EStretch::UserSpecified);
     FormationSizer->SetUserSpecifiedScale(FormationScale);
     FormationSpace->AddChild(FormationSizer);
-    auto* Formation = WidgetTree->ConstructWidget<UVerticalBox>();
-    FormationSizer->AddChild(Formation);
+    auto* Formation = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(),TEXT("ToolbarFormationCards"));
+    CastChecked<UScaleBoxSlot>(FormationSizer->AddChild(Formation))->SetVerticalAlignment(VAlign_Fill);
     BuildFormationCards(*Formation);
     auto* Frame = WidgetTree->ConstructWidget<UBorder>(); Frame->SetPadding(FMargin(14, 12));
     Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0C1926")).CopyWithNewOpacity(.5f), 8, CelestUi::Color(TEXT("496277"))));
@@ -161,7 +239,7 @@ void UCelestToolbarWidget::NativeOnInitialized()
     ExpLabelSlot->SetHorizontalAlignment(HAlign_Center); ExpLabelSlot->SetVerticalAlignment(VAlign_Center);
     ExperienceToggleButton->OnClicked.AddUniqueDynamic(this, &UCelestToolbarWidget::ToggleExperiencePinned);
     SetEditingLocked(bEditingLocked); RefreshDockMode();
-    auto* XPSize = WidgetTree->ConstructWidget<USizeBox>(); XPSize->SetHeightOverride(8);
+    auto* XPSize = WidgetTree->ConstructWidget<USizeBox>(); XPSize->SetHeightOverride(ExperienceHeight);
     Main->AddChildToVerticalBox(XPSize)->SetPadding(FMargin(8, 0, 8, 0));
     ExperienceHoverArea = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("ToolbarXPHoverArea"));
     ExperienceHoverArea->SetPadding(FMargin(0)); ExperienceHoverArea->SetBrushColor(FLinearColor::Transparent);
@@ -185,10 +263,11 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* ReadoutSlot = Canvas->AddChildToCanvas(ExperienceReadout); ReadoutSlot->SetAnchors(FAnchors(.5f, 1));
     ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -25 + ToolbarDown)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
     RefreshExperienceVisibility();
-    StaminaArea=WidgetTree->ConstructWidget<USizeBox>(); StaminaArea->SetHeightOverride(5);
-    Main->AddChildToVerticalBox(StaminaArea)->SetPadding(FMargin(0,4,0,0));
+    StaminaArea=WidgetTree->ConstructWidget<USizeBox>(); StaminaArea->SetHeightOverride(StaminaHeight);
+    Main->AddChildToVerticalBox(StaminaArea)->SetPadding(FMargin(0,StaminaGap,0,0));
     StaminaBar=WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(),TEXT("ToolbarStamina"));
     StaminaBar->SetWidgetStyle(XPStyle); StaminaBar->SetFillColorAndOpacity(CelestUi::Stamina()); StaminaArea->AddChild(StaminaBar);
+    BuildEdgeToolbar(*WidgetTree,*Canvas,GetOwningPlayer<ACelestPlayerController>());
     Refresh();
 }
 void UCelestToolbarWidget::BindState(ACelestPlayerState* NewState)
@@ -299,7 +378,7 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         auto* FormationCell=WidgetTree->ConstructWidget<USizeBox>();
         FormationCell->SetWidthOverride(FormationCardWidth);
         FormationCell->SetMinDesiredHeight(62.f);
-        Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,4.75f));
+        Formation.AddChildToVerticalBox(FormationCell);
         auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),
             FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex)));
         auto* CardOverlay=WidgetTree->ConstructWidget<UOverlay>();FormationCell->AddChild(CardOverlay);
@@ -310,8 +389,8 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
         ContentSlot->SetPadding(FMargin(0));
         ContentSlot->SetHorizontalAlignment(HAlign_Fill);
         auto* PortraitBox=WidgetTree->ConstructWidget<USizeBox>();
-        PortraitBox->SetWidthOverride(41.f);
-        PortraitBox->SetHeightOverride(41.f);
+        PortraitBox->SetWidthOverride(43.f);
+        PortraitBox->SetHeightOverride(43.f);
         auto* PortraitSlot=FormationContent->AddChildToVerticalBox(PortraitBox);
         PortraitSlot->SetHorizontalAlignment(HAlign_Center);
         PortraitSlot->SetPadding(FMargin(0,0,0,2.f));
@@ -354,14 +433,18 @@ void UCelestToolbarWidget::RefreshFormationCards()
 {
     const auto* PC=GetOwningPlayer<ACelestPlayerController>();
     const bool bReady=PC && State.IsValid() && State->bCharacterLoaded;
+    int32 VisibleCards=0;
     for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
     {
         const auto* Pet=bReady ? State->Progress.Companions.FindByPredicate([SlotIndex](const auto& Entry)
             {return Entry.FormationSlot==SlotIndex;}) : nullptr;
         const auto* Data=Pet ? CelestCompanions::Definition(Pet->Variant) : nullptr;
         auto* FormationButton=CastChecked<UButton>(WidgetTree->FindWidget(FName(*FString::Printf(TEXT("HudFormationButton%d"),SlotIndex))));
-        FormationButton->GetParent()->GetParent()->SetVisibility(Data ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+        auto* Card=FormationButton->GetParent()->GetParent();
+        Card->SetVisibility(Data ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
         if (!Data) continue;
+        CastChecked<UVerticalBoxSlot>(Card->Slot)->SetPadding(FMargin(0,VisibleCards>0 ? FormationCardGap : 0,0,0));
+        ++VisibleCards;
 
         const auto Color=CelestUi::Color(PC->GetCompanionSelection()==SlotIndex ? TEXT("D8B77D") : TEXT("344D60"));
         auto Style=CelestUi::Button(false);
@@ -380,6 +463,16 @@ void UCelestToolbarWidget::RefreshFormationCards()
         const bool HasPortrait=CelestItemIconBrush(CelestCompanions::PortraitSource(*Pet),PetBrush);
         Portrait->SetBrush(HasPortrait?PetBrush:FSlateBrush());
         Portrait->SetVisibility(HasPortrait?ESlateVisibility::HitTestInvisible:ESlateVisibility::Hidden);
+    }
+    auto* Column=GetWidgetFromName(TEXT("ToolbarFormationCards"));
+    if (auto Slate=StaticCastSharedPtr<SVerticalBox>(Column->GetCachedWidget()))
+    {
+        for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
+        {
+            auto& CardSlot=Slate->GetSlot(SlotIndex);
+            if (VisibleCards==CelestCompanions::FormationCapacity) CardSlot.SetFillContentHeight(1.f,0.f);
+            else CardSlot.SetAutoHeight();
+        }
     }
 }
 
