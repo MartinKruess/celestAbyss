@@ -70,15 +70,22 @@ void ACelestHealerIceVisual::StartFrostShower(AActor* Field)
     GroundPosition = Field->GetActorLocation();
     FHitResult Hit;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestFrostShowerFloor), false, Field);
+    FCollisionObjectQueryParams FloorTypes(ECC_WorldStatic);
+    FloorTypes.AddObjectTypesToQuery(ECC_WorldDynamic);
     const FVector TraceStart = GroundPosition + FVector(0,0,100);
     const FVector TraceEnd = GroundPosition - FVector(0,0,500);
     while (GetWorld()->LineTraceSingleByObjectType(Hit, TraceStart, TraceEnd,
-        FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+        FloorTypes, Query))
     {
         // Training cubes are creatures with WorldStatic collision, so they can intercept the floor probe.
         if (auto* Creature = Cast<ACelestCreature>(Hit.GetActor()))
         {
             Query.AddIgnoredActor(Creature);
+            continue;
+        }
+        if (auto* Component = Hit.GetComponent(); Component && Component->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Block)
+        {
+            Query.AddIgnoredComponent(Component);
             continue;
         }
         GroundPosition = Hit.ImpactPoint;

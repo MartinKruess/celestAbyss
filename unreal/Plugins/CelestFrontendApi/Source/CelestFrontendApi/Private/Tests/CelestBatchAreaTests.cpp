@@ -151,7 +151,7 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  auto* FloorBox=NewObject<UBoxComponent>(Floor);
  Floor->SetRootComponent(FloorBox);
  FloorBox->InitBoxExtent({700,700,10});
- FloorBox->SetCollisionProfileName(TEXT("BlockAll"));
+ FloorBox->SetCollisionProfileName(TEXT("BlockAllDynamic")); // Same object channel as the training ground.
  FloorBox->RegisterComponent();
  Floor->SetActorLocation({20100,0,-10});
  auto* SnowField=W->SpawnActor<ACelestBatchArea>();
