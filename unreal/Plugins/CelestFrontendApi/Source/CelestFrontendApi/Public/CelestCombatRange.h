@@ -10,8 +10,7 @@ namespace CelestCombatRange
     // Class defaults until inventory weapon selection drives the presentation.
     inline double ForClass(const FString& Key)
     {return Key.Equals(TEXT("hunter"),ESearchCase::IgnoreCase)?Bow:Key.Equals(TEXT("summoner"),ESearchCase::IgnoreCase)?Crossbow:Magic;}
-    inline double ForAutoAttack(const FString& Key)
-    {return CelestMeleeAuto::IsClass(Key)?CelestMeleeAuto::Range:ForClass(Key);}
+    CELESTFRONTENDAPI_API double ForAutoAttack(const FString& Key);
 
     inline bool FacingSurface(AActor* Target,const FVector& From,FVector& Surface)
     {

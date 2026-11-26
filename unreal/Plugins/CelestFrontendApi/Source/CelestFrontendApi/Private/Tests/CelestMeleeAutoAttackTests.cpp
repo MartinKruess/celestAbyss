@@ -22,6 +22,11 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
     TestEqual(TEXT("Speed cap is two cycles, hence four separate dual hits per second"),CelestMeleeAuto::Cycle(3.5),.5);
     TestEqual(TEXT("Slow doubles cycle length"),CelestMeleeAuto::Cycle(3.5,.5),1.);
     TestEqual(TEXT("Melee autoattack approach is two metres"),CelestCombatRange::ForAutoAttack(TEXT("druid")),200.);
+    TestEqual(TEXT("villian autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("villian")),80.);
+    TestEqual(TEXT("knight autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("knight")),90.);
+    TestEqual(TEXT("adventurer autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("adventurer")),120.);
+    TestEqual(TEXT("butcher autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("butcher")),130.);
+    TestEqual(TEXT("gladiator autoattack range"),CelestCombatRange::ForAutoAttack(TEXT("gladiator")),200.);
     TestEqual(TEXT("Druid spells retain their magic range"),CelestCombatRange::ForClass(TEXT("druid")),1000.);
     TestEqual(TEXT("Hunter autoattack remains twelve metres"),CelestCombatRange::ForAutoAttack(TEXT("hunter")),1200.);
     auto* W=UWorld::CreateWorld(EWorldType::Game,false);W->TimeSeconds=10;
@@ -39,7 +44,7 @@ bool FCelestMeleeAutoAttackTest::RunTest(const FString&)
     auto Reset=[&](const TCHAR* Key)
     {
         C->StopAutoAttack();C->AutoAttack={};C->CastingSkill=0;S->Character.ClassKey=Key;S->bDead=false;S->Debuffs.Reset();
-        C->GetCharacterMovement()->Velocity=FVector::ZeroVector;Target->bDead=false;Target->Health=1000;Target->Hits={};Target->SetActorLocation(FVector(200,0,150));
+        C->GetCharacterMovement()->Velocity=FVector::ZeroVector;Target->bDead=false;Target->Health=1000;Target->Hits={};Target->SetActorLocation(FVector(CelestCombatRange::ForAutoAttack(Key),0,150));
         Advance(0);
     };
     auto Start=[&](){C->ServerToggleAutoAttack_Implementation(Target);TestTrue(TEXT("Public dispatch reaches melee path"),C->TryUnarmedMagic(Target,true));Advance(0);};

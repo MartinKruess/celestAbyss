@@ -1,4 +1,4 @@
-"""Toggle the knight's 65 cm forward range marker in a running editor play session."""
+"""Toggle the knight's 90 cm forward range marker in a running editor play session."""
 import unreal
 
 
@@ -15,7 +15,7 @@ def toggle():
         raise RuntimeError("Start a play session before enabling the range marker.")
 
     # KnightSword reach in CelestButcherAutoAttackContact.cpp, in Unreal centimetres.
-    reach = 65.0
+    reach = 90.0
     green = unreal.LinearColor(0.15, 1, 0.05, 1)
     up = unreal.Vector(0, 0, 5)
     reported = False
@@ -35,7 +35,7 @@ def toggle():
         unreal.SystemLibrary.draw_debug_line(world, start, end, green, 0.0, 2.5)
         unreal.SystemLibrary.draw_debug_line(world, end - up, end + up, green, 0.0, 3.0)
         if not reported:
-            unreal.log("Knight auto-attack range marker drawn (65 cm).")
+            unreal.log("Knight auto-attack range marker drawn (90 cm).")
             reported = True
 
     unreal._celest_knight_range_callback = unreal.register_slate_post_tick_callback(draw)

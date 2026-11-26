@@ -1,6 +1,5 @@
 #include "CelestPlayerController.h"
 #include "CelestDevMap.h"
-#include "CelestButcherAutoAttackContact.h"
 #include "CelestResourceNode.h"
 #include "CelestInteraction.h"
 #include "CelestMerchantWidget.h"
@@ -194,12 +193,8 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
     if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
     double Range=CelestArrow::CanUseSkill(State->Character.ClassKey,Skill->Number)?CelestCombatRange::ForClass(State->Character.ClassKey):Rank.RangeCentimeters;
-    if (Rank.bPhysicalDirect && Range<=CelestMeleeAuto::Range && CharacterPawn->GetMesh()->GetSkeletalMeshAsset())
-    {
-        const auto Weapon=CelestMeleeWeaponContact::WeaponForClass(State->Character.ClassKey);
-        if (Weapon!=CelestMeleeWeaponContact::EWeapon::None)
-            Range=FMath::Min(Range,CelestMeleeWeaponContact::ApproachRange(Weapon));
-    }
+    if (Rank.bPhysicalDirect && Range <= CelestMeleeAuto::Range && CelestMeleeAuto::IsClass(State->Character.ClassKey))
+        Range = FMath::Min(Range, CelestCombatRange::ForAutoAttack(State->Character.ClassKey));
     if(!CelestCombatRange::VisibleWithin(GetPawn(),Target,Range)||GetPawn()->GetVelocity().SizeSquared2D()>25)
     {if(State->IsRooted()){ClientInventoryNotice(TEXT("Gefesselt: Ziel ausser Reichweite."));return;}QueueAttackApproach(Target,Range,Bar,Index,Skill->Number);return;}
     CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);

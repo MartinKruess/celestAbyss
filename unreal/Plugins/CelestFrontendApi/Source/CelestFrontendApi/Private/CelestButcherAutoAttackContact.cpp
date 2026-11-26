@@ -1,7 +1,8 @@
 #include "CelestButcherAutoAttackContact.h"
 #include "CelestButcherPresentation.h"
 #include "CelestKnightPose.h"
-#include "CelestMeleeAutoAttack.h"
+#include "CelestCombatRange.h"
+#include "CelestRoguePresentation.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/Skeleton.h"
 #include "Components/PrimitiveComponent.h"
@@ -33,12 +34,12 @@ namespace
             {TwoHandClip, FTransform(AxeDock.Rotation, AxeDock.Position + AxeDock.Rotation.RotateVector(
                 FVector(0., 0., CelestButcher::GripShiftCentimeters))),
                 FVector(0., 0., 68.951613), FVector(42.883065, 3.2, 31.572581),
-                {{0., 1.40, .89, 1.09}, {1.40, 2.05, 1.55, 1.71}, {2.05, 4.20, 2.57, 2.76}}, 110.},
+                {{0., 1.40, .89, 1.09}, {1.40, 2.05, 1.55, 1.71}, {2.05, 4.20, 2.57, 2.76}}, 130.},
             {TwoHandClip, GreatswordDock(), FVector(0., 0., 69.), FVector(4.1, 1.05, 53.),
-                {{0., 1.40, .93, 1.12}, {1.40, 2.05, 1.56, 1.72}, {2.05, 4.20, 2.56, 2.77}}, 100.},
+                {{0., 1.40, .93, 1.12}, {1.40, 2.05, 1.56, 1.72}, {2.05, 4.20, 2.56, 2.77}}, 120.},
             {TEXT("/Game/Combat/Animations/Shield/A_OneHand_ClubCombo_Quinn.A_OneHand_ClubCombo_Quinn"),
                 CelestKnightPose::Dock(3, false), FVector(0., 0., 47.), FVector(2.85, .85, 39.),
-                {{0., .93, .55, .71}, {.93, 1.85, 1.24, 1.40}, {1.85, 3.6333333, 2.12, 2.28}}, 65.}
+                {{0., .93, .55, .71}, {.93, 1.85, 1.24, 1.40}, {1.85, 3.6333333, 2.12, 2.28}}, 90.}
         };
         return Profiles[int32(Weapon) - 1];
     }
@@ -98,6 +99,15 @@ CelestMeleeWeaponContact::EWeapon CelestMeleeWeaponContact::WeaponForClass(const
     if (Key.Equals(TEXT("knight"), ESearchCase::IgnoreCase))
         return EWeapon::KnightSword;
     return EWeapon::None;
+}
+
+double CelestCombatRange::ForAutoAttack(const FString& Key)
+{
+    if (!CelestMeleeAuto::IsClass(Key))
+        return ForClass(Key);
+    if (CelestRogue::IsClass(Key))
+        return 80.;
+    return CelestMeleeWeaponContact::ApproachRange(CelestMeleeWeaponContact::WeaponForClass(Key));
 }
 
 double CelestMeleeWeaponContact::ApproachRange(EWeapon Weapon)

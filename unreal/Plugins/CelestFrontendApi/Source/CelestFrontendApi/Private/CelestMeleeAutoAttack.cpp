@@ -33,7 +33,7 @@ bool ACelestCharacter::TryMeleeAutoAttack(ACelestCreature *Target, bool bSilent)
     const bool bSpatialContact = Weapon != CelestMeleeWeaponContact::EWeapon::None && GetMesh()->GetSkeletalMeshAsset();
     if (bSpatialContact && !CelestMeleeWeaponContact::LoadCombo(Weapon))
         return false;
-    const double StartRange = bSpatialContact ? CelestMeleeWeaponContact::ApproachRange(Weapon) : CelestMeleeAuto::Range;
+    const double StartRange = CelestCombatRange::ForAutoAttack(S->Character.ClassKey);
     if (!ValidateSkillTarget(Target, StartRange))
     {
         if (!bSilent)
@@ -109,7 +109,7 @@ void ACelestCharacter::ReleaseMeleeAutoAttack()
         !CelestMeleeAuto::IsClass(S->Character.ClassKey) || S->IsStunned() || S->DebuffAttackMultiplier() <= 0 ||
         CastingSkill || GetWorldTimerManager().IsTimerActive(ArrowWaveTimer) ||
         GetWorld()->GetTimeSeconds() < AutoAttack.SkillUntil || GetCharacterMovement()->IsFalling() ||
-        GetVelocity().SizeSquared2D() > 25 || !ValidateSkillTarget(Target, CelestMeleeAuto::Range) ||
+        GetVelocity().SizeSquared2D() > 25 || !ValidateSkillTarget(Target, CelestCombatRange::ForAutoAttack(S->Character.ClassKey)) ||
         (AutoAttack.bEnabled && AutoAttackTarget.Get() != Target) ||
         (Hand == 1 && !CelestMeleeAuto::IsDual(S->Character.ClassKey)))
     {

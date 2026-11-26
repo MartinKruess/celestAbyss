@@ -18,8 +18,9 @@ nicht zur Trefferfläche. Der Schildstoß bleibt eine eigene Fähigkeit.
 
 Nur das ausgewählte Ziel kann Schaden erhalten. Der erste gültige Kontakt
 pro Schwung durchläuft die bestehende Treffer-, Block- und Kritberechnung.
-Die Annäherung endet bei 110 cm (Kristallaxt), 100 cm (Zweihandschwert)
-oder 65 cm (Ritterschwert) Distanz zur Zieloberfläche. Die Trefferfenster
+Seit dem 26. November 2026 darf der Autoangriff bei 130 cm (Kristallaxt),
+120 cm (Zweihandschwert), 90 cm (Ritterschwert) oder 80 cm (Schurkendolche)
+beginnen. Gemessen wird von der Charaktermitte bis zur Zieloberfläche. Die Trefferfenster
 sind auf die Schneidenbahnen der vorhandenen Clips abgestimmt.
 
 Einhandäxte, Dolche und beide Streitkolben verwenden die bisherige
