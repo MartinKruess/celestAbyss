@@ -53,8 +53,11 @@ bool FCelestSpecialMechanicsTest::RunTest(const FString&)
  auto* Kunai=S->Skills.FindByPredicate([](const auto& V){return V.Number==70;});auto R=Kunai->ProjectileRanks.Last();R.HitEffects.bGuaranteedHit=true;
  TestEqual(TEXT("Kunai input window transported"),R.BurstWindowSeconds,1.1);const double Start=W->TimeSeconds;
  TestTrue(TEXT("First Kunai permitted"),S->CanUseKunai(R,Start));S->CommitKunai(R,.04,Start);
+ TestEqual(TEXT("Toolbar offers two followups"),int32(S->SkillCooldowns.Last().FollowupsLeft),2);
+ TestTrue(TEXT("Toolbar unlock matches second strike"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().NextFollowupAt,Start+.4,1e-6));
  TestFalse(TEXT("Minimum interval enforced"),S->CanUseKunai(R,Start+.39));TestTrue(TEXT("Second Kunai at 400 milliseconds"),S->CanUseKunai(R,Start+.4));S->CommitKunai(R,.2,Start+.4);
  TestTrue(TEXT("Third Kunai allowed exactly at the inclusive endpoint even after target healing"),S->CanUseKunai(R,Start+1.1));S->CommitKunai(R,.04,Start+1.1);
+ TestEqual(TEXT("Toolbar cue clears after third strike"),int32(S->SkillCooldowns.Last().FollowupsLeft),0);
  TestFalse(TEXT("Fourth Kunai is forbidden"),S->CanUseKunai(R,Start+1.1));TestTrue(TEXT("Cooldown deadline is window end plus sixteen"),FMath::IsNearlyEqual(S->SkillCooldowns.Last().Until,Start+17.1,1e-8));
  TestEqual(TEXT("Regular cooldown does not run before window end"),S->SkillCooldownRemaining(70,Start+.4),0.);TestEqual(TEXT("Client permits the final input at window end"),S->SkillCooldownRemaining(70,Start+1.1),0.);
  TestTrue(TEXT("Cooldown blocks immediately after the endpoint"),S->SkillCooldownRemaining(70,Start+1.101)>0);

@@ -226,6 +226,9 @@ USTRUCT()
 struct FCelestSkillCooldown
 {
     GENERATED_BODY()
+    // Owner-only toolbar cue. Restored cooldowns never resume a Kunai chain.
+    UPROPERTY() uint8 FollowupsLeft=0;
+    UPROPERTY() double NextFollowupAt=0;
     UPROPERTY() double StartsAt=0;
     UPROPERTY() int32 Number=0;
     UPROPERTY() double Until=0;

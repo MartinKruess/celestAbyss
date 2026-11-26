@@ -18,5 +18,13 @@ void ACelestPlayerState::CommitKunai(const FCelestProjectileRank& R,double Targe
         KunaiAllowedUses=TargetHealthFraction<R.BurstThreshold?R.BurstUses:1;
         RecordSkillCooldown(70,EffectiveSkillCooldown(R.CooldownSeconds,70),Now,KunaiWindowUntil);
     }
-    ++KunaiUses;KunaiNextUseAt=Now+R.BurstIntervalSeconds;StatsChanged.Broadcast();ForceNetUpdate();
+    ++KunaiUses;
+    KunaiNextUseAt=Now+R.BurstIntervalSeconds;
+    if (auto* Cooldown=SkillCooldowns.FindByPredicate([](const auto& Entry){return Entry.Number==70;}))
+    {
+        Cooldown->FollowupsLeft=FMath::Clamp(KunaiAllowedUses-KunaiUses,0,255);
+        Cooldown->NextFollowupAt=KunaiNextUseAt;
+    }
+    StatsChanged.Broadcast();
+    ForceNetUpdate();
 }
