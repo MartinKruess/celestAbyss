@@ -215,4 +215,5 @@ void UCelestSkillsWidget::NativeTick(const FGeometry& Geometry,float Delta)
     LowerRightCanvas->SetVisibility(RightWidth>0?ESlateVisibility::Visible:ESlateVisibility::Collapsed);
     DetailSlot->SetPosition({DetailLeft,56});
     DetailSlot->SetSize({Details,FMath::Max(60.f,float((DetailLeft>=NotchRight?View.Y:TopHeight)-72))});
+    DetailTooltip->SetDetailArtworkWidth(Details*.7f);
 }

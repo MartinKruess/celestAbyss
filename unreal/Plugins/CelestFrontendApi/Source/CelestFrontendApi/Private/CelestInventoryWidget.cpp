@@ -25,6 +25,7 @@
 #include "Components/UniformGridPanel.h"
 #include "Components/UniformGridSlot.h"
 #include "Components/ScrollBox.h"
+#include "Components/ScaleBox.h"
 #include "Components/ProgressBar.h"
 #include "Components/WidgetSwitcher.h"
 
@@ -81,7 +82,11 @@ void UCelestInventoryWidget::NativeOnInitialized()
     CompanionWindowSlot->SetVerticalAlignment(VAlign_Bottom);
     CompanionWindowSlot->SetPadding(FMargin(0,0,8,0));
     WindowRow->AddChildToHorizontalBox(Panel);
-    auto* Anchor = Canvas->AddChildToCanvas(WindowRow); AnchorSlot=Anchor; Anchor->SetAnchors(FAnchors(1,.5f));
+    auto* WindowScale = WidgetTree->ConstructWidget<UScaleBox>();
+    WindowScale->SetStretch(EStretch::UserSpecified);
+    WindowScale->SetUserSpecifiedScale(.95f);
+    WindowScale->AddChild(WindowRow);
+    auto* Anchor = Canvas->AddChildToCanvas(WindowScale); AnchorSlot=Anchor; Anchor->SetAnchors(FAnchors(1,.5f));
     Anchor->SetAlignment({1,.5f}); Anchor->SetPosition({-32,-24}); Anchor->SetAutoSize(true);
     auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); BodyColumn=Column; Panel->AddChild(Column);
     auto* Header = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,12));

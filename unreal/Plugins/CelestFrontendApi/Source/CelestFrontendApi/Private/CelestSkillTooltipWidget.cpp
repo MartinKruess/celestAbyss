@@ -1,10 +1,12 @@
 #include "CelestSkillTooltipWidget.h"
+#include "CelestSkillIcons.h"
 #include "CelestUiStyle.h"
 #include "CelestPassiveMechanics.h"
 #include "CelestPlayerState.h"
 #include "GameFramework/PlayerController.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
+#include "Components/Image.h"
 #include "Components/SizeBox.h"
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
@@ -12,6 +14,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/HorizontalBox.h"
 #include "Components/HorizontalBoxSlot.h"
+#include "Engine/Texture2D.h"
 
 void UCelestSkillTooltipWidget::NativeOnInitialized()
 {
@@ -62,6 +65,14 @@ void UCelestSkillTooltipWidget::Section(const FString& Label)
 }
 void UCelestSkillTooltipWidget::Requirement(const FString& Label,bool bMet)
 { Row((bMet?TEXT("✓ "):TEXT("✗ "))+Label,bMet?TEXT("Erfüllt"):TEXT("Nicht erfüllt"),bMet?CelestUi::Accent():CelestUi::Error()); }
+void UCelestSkillTooltipWidget::SetDetailArtworkWidth(float Width)
+{
+    DetailArtworkWidth=Width;
+    if (!ArtworkSize || FMath::IsNearlyEqual(ArtworkSize->GetWidthOverride(),Width)) return;
+    ArtworkSize->SetWidthOverride(Width);
+    ArtworkSize->SetHeightOverride(Width/ArtworkAspectRatio);
+}
+
 void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32 CharacterLevel,int32 Points,const TArray<FCelestSkillSummary>& Catalog,bool bFloating)
 {
     if (!Content) TakeWidget();
@@ -103,7 +114,23 @@ void UCelestSkillTooltipWidget::Configure(const FCelestSkillSummary& Skill,int32
     if (bFloating) { Size->SetWidthOverride(400); Size->SetMaxDesiredHeight(620); }
     else { Size->ClearWidthOverride(); Size->ClearMaxDesiredHeight(); }
     Content->ClearChildren(); Rendered.Reset();
+    ArtworkSize=nullptr;
     Text(Skill.Name,18,true);
+    if (!bFloating)
+    {
+        if (auto* Texture=CelestSkillIcon(Skill.Number); Texture && Texture->GetSizeX()>0 && Texture->GetSizeY()>0)
+        {
+            ArtworkAspectRatio=float(Texture->GetSizeX())/Texture->GetSizeY();
+            ArtworkSize=WidgetTree->ConstructWidget<USizeBox>();
+            auto* Artwork=WidgetTree->ConstructWidget<UImage>();
+            Artwork->SetBrushFromTexture(Texture);
+            ArtworkSize->AddChild(Artwork);
+            auto* ArtworkSlot=Content->AddChildToVerticalBox(ArtworkSize);
+            ArtworkSlot->SetHorizontalAlignment(HAlign_Center);
+            ArtworkSlot->SetPadding(FMargin(0,0,0,12));
+            SetDetailArtworkWidth(DetailArtworkWidth);
+        }
+    }
     Row(Skill.TooltipCategory.IsEmpty()?TEXT("Fähigkeit"):Skill.TooltipCategory,FString::Printf(TEXT("Stufe %d / %d"),Skill.LearnedLevel,Skill.MaximumLevel),CelestUi::Stamina());
     Section(TEXT("Beschreibung")); Text(Skill.Description);
     Section(Skill.LearnedLevel==0?TEXT("Vorschau auf Stufe 1"):TEXT("Aktuelle Skillwerte"));

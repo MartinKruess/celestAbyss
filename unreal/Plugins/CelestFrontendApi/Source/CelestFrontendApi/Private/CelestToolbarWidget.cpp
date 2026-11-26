@@ -14,6 +14,7 @@
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/SizeBox.h"
+#include "Components/ScaleBox.h"
 #include "Components/Border.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
@@ -29,6 +30,9 @@
 
 namespace
 {
+constexpr float ToolbarDown = 5.f;
+constexpr float FormationCardWidth = 98.8f;
+constexpr float FormationScale = .95f;
 float SegmentFill(double Fraction, int32 Segment) { return static_cast<float>(FMath::Clamp(Fraction * 10 - Segment, 0., 1.)); }
 }
 void UCelestToolbarWidget::NativeOnInitialized()
@@ -46,9 +50,9 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* Anchor = Canvas->AddChildToCanvas(ToolbarRow);
     Anchor->SetAnchors(FAnchors(.5f, 1));
     Anchor->SetAlignment(FVector2D(.5f, 1));
-    Anchor->SetPosition(FVector2D(0, -5));
+    Anchor->SetPosition(FVector2D(0, -5 + ToolbarDown));
     Anchor->SetAutoSize(true);
-    constexpr float FormationWidth = 98.8f;
+    constexpr float FormationWidth = FormationCardWidth * FormationScale;
     constexpr float FormationGap = 18.f;
     // Balance the formation column so the action slots stay centered.
     auto* LeftSpace = WidgetTree->ConstructWidget<USpacer>();
@@ -61,8 +65,12 @@ void UCelestToolbarWidget::NativeOnInitialized()
     auto* FormationSlot = ToolbarRow->AddChildToHorizontalBox(FormationSpace);
     FormationSlot->SetPadding(FMargin(FormationGap, 0, 0, 0));
     FormationSlot->SetVerticalAlignment(VAlign_Bottom);
+    auto* FormationSizer = WidgetTree->ConstructWidget<UScaleBox>();
+    FormationSizer->SetStretch(EStretch::UserSpecified);
+    FormationSizer->SetUserSpecifiedScale(FormationScale);
+    FormationSpace->AddChild(FormationSizer);
     auto* Formation = WidgetTree->ConstructWidget<UVerticalBox>();
-    FormationSpace->AddChild(Formation);
+    FormationSizer->AddChild(Formation);
     BuildFormationCards(*Formation);
     auto* Frame = WidgetTree->ConstructWidget<UBorder>(); Frame->SetPadding(FMargin(14, 12));
     Frame->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0C1926")).CopyWithNewOpacity(.5f), 8, CelestUi::Color(TEXT("496277"))));
@@ -173,7 +181,7 @@ void UCelestToolbarWidget::NativeOnInitialized()
     ExperienceReadout->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("142737")).CopyWithNewOpacity(.96f), 4, CelestUi::Experience().CopyWithNewOpacity(.5f), 1));
     ExperienceReadout->AddChild(ExperienceLabel);
     auto* ReadoutSlot = Canvas->AddChildToCanvas(ExperienceReadout); ReadoutSlot->SetAnchors(FAnchors(.5f, 1));
-    ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -25)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
+    ReadoutSlot->SetAlignment(FVector2D(.5f, 1)); ReadoutSlot->SetPosition(FVector2D(0, -25 + ToolbarDown)); ReadoutSlot->SetAutoSize(true); ReadoutSlot->SetZOrder(10);
     RefreshExperienceVisibility();
     StaminaArea=WidgetTree->ConstructWidget<USizeBox>(); StaminaArea->SetHeightOverride(5);
     Main->AddChildToVerticalBox(StaminaArea)->SetPadding(FMargin(0,4,0,0));
@@ -233,7 +241,7 @@ void UCelestToolbarWidget::RefreshExperienceVisibility()
     if (auto* Position = Cast<UCanvasPanelSlot>(ExperienceReadout->Slot))
     {
         const bool ExtraSlot = ExtraCompanionSlot && ExtraCompanionSlot->GetVisibility() != ESlateVisibility::Collapsed;
-        Position->SetPosition(FVector2D(bExperiencePinned && ExtraSlot ? 26.f : 0.f, bExperiencePinned ? -161.f : -25.f));
+        Position->SetPosition(FVector2D(bExperiencePinned && ExtraSlot ? 26.f : 0.f, (bExperiencePinned ? -161.f : -25.f) + ToolbarDown));
     }
 }
 bool UCelestToolbarWidget::CanAssignToBar(ECelestToolbarBar Bar, ECelestToolbarEntryKind Entry) const
@@ -273,7 +281,7 @@ void UCelestToolbarWidget::BuildFormationCards(UVerticalBox& Formation)
     for (int32 SlotIndex=0; SlotIndex<CelestCompanions::FormationCapacity; ++SlotIndex)
     {
         auto* FormationCell=WidgetTree->ConstructWidget<USizeBox>();
-        FormationCell->SetWidthOverride(98.8f);
+        FormationCell->SetWidthOverride(FormationCardWidth);
         FormationCell->SetHeightOverride(70.3f);
         Formation.AddChildToVerticalBox(FormationCell)->SetPadding(FMargin(0,0,0,4.75f));
         auto* FormationButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),

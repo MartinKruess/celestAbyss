@@ -104,11 +104,11 @@ void UCelestCharacterWidget::BuildStatusPanel()
     HPBar = nullptr; MPBar = nullptr; XPBar = nullptr;
     StatLabels.Reset();
     auto* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>(); WidgetTree->RootWidget = Canvas;
-    auto* Size = WidgetTree->ConstructWidget<USizeBox>(); Size->SetWidthOverride(760);
+    auto* Size = WidgetTree->ConstructWidget<USizeBox>(); Size->SetWidthOverride(684);
     auto* Anchor = Canvas->AddChildToCanvas(Size); Anchor->SetAnchors(FAnchors(.5f));
     Anchor->SetAlignment(FVector2D(.5f)); Anchor->SetAutoSize(true);
     auto* Panel = WidgetTree->ConstructWidget<UBorder>(); Panel->SetBrush(CelestUi::Panel());
-    Panel->SetPadding(FMargin(26,22)); Size->AddChild(Panel);
+    Panel->SetPadding(FMargin(24,20)); Size->AddChild(Panel);
     auto* Column = WidgetTree->ConstructWidget<UVerticalBox>(); Panel->AddChild(Column);
     auto MakeText = [this](const FString& Text, const FSlateFontInfo& Font, FLinearColor Color)
     {
@@ -116,8 +116,8 @@ void UCelestCharacterWidget::BuildStatusPanel()
         Label->SetFont(Font); Label->SetColorAndOpacity(Color); return Label;
     };
     auto* Header = WidgetTree->ConstructWidget<UHorizontalBox>();
-    Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,12));
-    Title = MakeText(TEXT("Charakterwerte"),CelestUi::EventFont(18),CelestUi::Ink());
+    Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(0,0,0,10));
+    Title = MakeText(TEXT("Charakterwerte"),CelestUi::EventFont(17),CelestUi::Ink());
     auto* TitleSlot = Header->AddChildToHorizontalBox(Title); TitleSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); TitleSlot->SetVerticalAlignment(VAlign_Center);
     auto* CloseSize = WidgetTree->ConstructWidget<USizeBox>(); CloseSize->SetWidthOverride(28); CloseSize->SetHeightOverride(28);
     Header->AddChildToHorizontalBox(CloseSize)->SetVerticalAlignment(VAlign_Center);
@@ -134,22 +134,22 @@ void UCelestCharacterWidget::BuildStatusPanel()
     auto Section = [&](const TCHAR* Name)
     {
         auto* Row = WidgetTree->ConstructWidget<UHorizontalBox>();
-        Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,12,0,10));
+        Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,10,0,9));
         Line(Row);
-        auto* Label = MakeText(Name,CelestUi::Font(16),CelestUi::Color(TEXT("D8B77D")));
+        auto* Label = MakeText(Name,CelestUi::Font(15),CelestUi::Color(TEXT("D8B77D")));
         Row->AddChildToHorizontalBox(Label)->SetPadding(FMargin(16,0)); Line(Row);
     };
     auto Pair = [&](const TCHAR* LeftKey,const TCHAR* LeftName,const TCHAR* RightKey,const TCHAR* RightName)
     {
-        auto* Row = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,6));
+        auto* Row = WidgetTree->ConstructWidget<UHorizontalBox>(); Column->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,5));
         auto Cell = [&](const TCHAR* Key,const TCHAR* Name,bool Right)
         {
             auto* CellBox = WidgetTree->ConstructWidget<UHorizontalBox>(); auto* CellSlot = Row->AddChildToHorizontalBox(CellBox);
             CellSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); CellSlot->SetPadding(Right?FMargin(20,0,0,0):FMargin(0,0,20,0));
             if (!Key) return;
-            auto* Label = MakeText(Name,CelestUi::Font(14),CelestUi::Muted());
+            auto* Label = MakeText(Name,CelestUi::Font(13),CelestUi::Muted());
             auto* LabelSlot = CellBox->AddChildToHorizontalBox(Label); LabelSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); LabelSlot->SetVerticalAlignment(VAlign_Center);
-            auto* Value = MakeText(TEXT("—"),CelestUi::Font(14),CelestUi::Ink());
+            auto* Value = MakeText(TEXT("—"),CelestUi::Font(13),CelestUi::Ink());
             Value->SetJustification(ETextJustify::Right); CellBox->AddChildToHorizontalBox(Value)->SetVerticalAlignment(VAlign_Center);
             StatLabels.Add(Key,Value);
         };

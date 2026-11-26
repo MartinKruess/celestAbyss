@@ -12,6 +12,7 @@ class CELESTFRONTENDAPI_API UCelestSkillTooltipWidget : public UUserWidget
     GENERATED_BODY()
 public:
     void Configure(const FCelestSkillSummary& Skill,int32 CharacterLevel,int32 Points,const TArray<FCelestSkillSummary>& Catalog,bool bFloating=true);
+    void SetDetailArtworkWidth(float Width);
     FString PlainText() const { return Rendered; }
 protected:
     virtual void NativeOnInitialized() override;
@@ -19,6 +20,9 @@ protected:
 private:
     UPROPERTY(Transient) TObjectPtr<class UVerticalBox> Content;
     UPROPERTY(Transient) TObjectPtr<class USizeBox> Size;
+    UPROPERTY(Transient) TObjectPtr<class USizeBox> ArtworkSize;
+    float DetailArtworkWidth=0.f;
+    float ArtworkAspectRatio=1.f;
     uint32 LastHash=0;
     bool bConfigured=false;
     FString Rendered;
