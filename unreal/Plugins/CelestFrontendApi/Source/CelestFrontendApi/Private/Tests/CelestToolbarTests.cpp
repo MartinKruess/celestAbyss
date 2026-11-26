@@ -33,7 +33,9 @@ bool FCelestToolbarTest::RunTest(const FString&)
     const FAnchors EdgeAnchors=EdgeSlot->GetAnchors();
     TestEqual(TEXT("Right toolbar begins two thirds down"),EdgeAnchors.Minimum,FVector2D(1,2.f/3.f));
     TestEqual(TEXT("Right toolbar reaches the bottom corner"),EdgeAnchors.Maximum,FVector2D(1,1));
-    TestEqual(TEXT("Right toolbar is 15 UI units wide"),EdgeSlot->GetOffsets().Right,15.f);
+    const FMargin EdgeOffsets=EdgeSlot->GetOffsets();
+    TestEqual(TEXT("Right toolbar is 30 UI units wide"),EdgeOffsets.Right,30.f);
+    TestEqual(TEXT("Right toolbar ends flush with the viewport edge"),EdgeOffsets.Left+EdgeOffsets.Right,0.f);
     auto* CompanionName=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLabel0")));
     auto* CompanionLevel=Cast<UTextBlock>(UI->GetWidgetFromName(TEXT("HudFormationLevel0")));
     if (!TestNotNull(TEXT("Formation card has a name"),CompanionName)

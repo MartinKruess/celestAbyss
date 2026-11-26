@@ -45,7 +45,7 @@ float SegmentFill(double Fraction, int32 Segment) { return static_cast<float>(FM
 
 void BuildEdgeToolbar(UWidgetTree& Tree,UCanvasPanel& Canvas,ACelestPlayerController* Player)
 {
-    constexpr float RailWidth=15.f;
+    constexpr float RailWidth=30.f;
     constexpr float IconSize=11.f;
     auto* Rail=Tree.ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("ToolbarRightEdge"));
     Rail->SetBrush(CelestUi::Rounded(CelestUi::Color(TEXT("0C1926")).CopyWithNewOpacity(.9f),
