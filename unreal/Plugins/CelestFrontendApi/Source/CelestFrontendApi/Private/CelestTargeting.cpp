@@ -101,7 +101,8 @@ void ACelestPlayerController::TickAttackApproach()
     FVector Surface;if(!CelestCombatRange::FacingSurface(Target,C->GetActorLocation(),Surface)){CancelAttackApproach();return;}
     const bool bDaggerMelee=ApproachRange<=CelestMeleeAuto::Range && CelestRogue::IsClass(S->Character.ClassKey);
     const double ArrivalMargin=bDaggerMelee ? 10. : CelestTargeting::ArrivalMargin;
-    if(FVector::DistSquared(C->GetActorLocation(),Surface)<=FMath::Square(FMath::Max(1.,ApproachRange-ArrivalMargin)))
+    const double DistanceToStop=FVector::Dist(C->GetActorLocation(),Surface)-FMath::Max(1.,ApproachRange-ArrivalMargin);
+    if(DistanceToStop<=0.)
     {
         // Let CharacterMovement simulate the same braking on the client and the Dedicated.
         C->ConsumeMovementInputVector();
@@ -128,7 +129,15 @@ void ACelestPlayerController::TickAttackApproach()
     const FVector Ahead=C->GetActorLocation()+Direction*60;
     if(!GetWorld()->LineTraceSingleByChannel(Floor,Ahead,Ahead-FVector(0,0,250),ECC_Visibility,Query))
     {CancelAttackApproach();ClientInventoryNotice(TEXT("Hinlaufen abgebrochen: kein sicherer Boden."));return;}
-    C->AddMovementInput(Direction,1);
+    // Ease into dagger range using normal replicated movement. At full walking
+    // speed the final braking distance can consume most of the standing gap.
+    float InputScale=1.f;
+    if (bDaggerMelee)
+    {
+        const double DesiredSpeed=FMath::Max(12.,DistanceToStop*4.);
+        InputScale=FMath::Min(1.,DesiredSpeed/FMath::Max(1.f,C->GetCharacterMovement()->MaxWalkSpeed));
+    }
+    C->AddMovementInput(Direction,InputScale);
 }
 
 void ACelestPlayerController::EscapeCombat()
