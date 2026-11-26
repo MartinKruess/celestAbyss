@@ -105,10 +105,10 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 095 | Schildsturm | Aktive | Zuordnung offen | zugeordnet
 096 | Schmetterschlag | Aktive | Installierte Bilder | zugeordnet
 097 | Schockschuss | Aktive | Installierte Bilder | zugeordnet
-098 | Schockwelle der Regeneration | Aktive | Zuordnung offen | zugeordnet
+098 | Schockwelle der Regeneration | Aktive | Zuordnung offen | keine Klassenzuordnung
 099 | Schrei der Unterwelt | Aktive | Zuordnung offen | zugeordnet
 100 | Schwäche des Fleisches | Aktive | Zuordnung offen | zugeordnet
-101 | Schwerter des Lichtes | Aktive | Zuordnung offen | zugeordnet
+101 | Schwert des Lichts | Aktive | Zuordnung offen | zugeordnet
 102 | Schwerttraining | Passive | Installierte Bilder | zugeordnet
 103 | Seelenfessel | Aktive | Installierte Bilder | zugeordnet
 104 | Seelenqual | Aktive | Installierte Bilder | zugeordnet
@@ -247,7 +247,7 @@ NR | SKILL | KATEGORIE | STATUS | KLASSE
 245 | Breitschwert-Training | Passive | Installierte Bilder | zugeordnet
 246 | Wilde Bindung | Passive | Installierte Bilder | zugeordnet
 247 | Beharrlichkeit | Passive | Installierte Bilder | zugeordnet
-248 | Kreuzhieb | Aktive | Zuordnung offen | zugeordnet
+248 | Drehschlag | Aktive | Zuordnung offen | zugeordnet
 249 | Rudelangriff | Aktive | Installierte Bilder | zugeordnet
 250 | Lebenstransfer | Aktive | Installierte Bilder | zugeordnet
 251 | Blutender Schnitt | Aktive | Installierte Bilder | zugeordnet

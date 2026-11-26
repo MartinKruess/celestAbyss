@@ -36,7 +36,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png"
+          "SkillImages/Skills/002-uberleben/002-uberleben__bild-260.png"
         ]
       ],
       "selectionNote": ""
@@ -103,7 +103,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png"
+          "SkillImages/Skills/006-adrenalin/006-adrenalin__bild-259.png"
         ]
       ],
       "selectionNote": ""
@@ -350,7 +350,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png"
+          "SkillImages/Unzugeordnet/quelle-020-243.png"
         ]
       ],
       "selectionNote": ""
@@ -412,7 +412,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png"
+          "SkillImages/Unzugeordnet/quelle-023-245.png"
         ],
         [
           "Kandidat 244",
@@ -501,7 +501,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png"
+          "SkillImages/Skills/028-eiserner-schild/028-eiserner-schild__bild-209.png"
         ]
       ],
       "selectionNote": ""
@@ -529,8 +529,8 @@
       "name": "Eisranken",
       "category": "Aktive",
       "assigned": true,
-      "description": "Schließt den Gegner in Eisranken ein und hält ihn fest. Der erste Treffer verursacht magischen Grundschaden von 123 auf Stufe 1, plus 37 je weiterer Stufe, bis zu 456 auf Stufe 10. Die Fesselwirkung steigt gleichmäßig von 1 auf 4 Sekunden über zehn Stufen. Währenddessen verursacht ein DoT nach jeder vollen Sekunde 8 festen magischen Schaden auf Stufe 1, plus 4 je weiterer Stufe, bis zu 44 je Tick auf Stufe 10. Der DoT erhält keinen zusätzlichen M-Angriffsbeitrag pro Tick. Auf Stufe 10 ergeben sich vier Ticks mit zusammen 176 und insgesamt 632 Skill-Grundschaden einschließlich erstem Treffer, vor zusätzlichem Charakterangriff auf den ersten Treffer und gegnerischer Verteidigung. Castzeit 0,5 Sekunden, bisheriger Cooldown 22 Sekunden. Mana-Kosten 33 auf Stufe 1, Stufenwerte 33, 43, 53, 69, 80, 91, 110, 123, 135, 158, maximal 158 auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-      "shortDescription": "Schließt den Gegner in Eisranken ein und hält ihn fest. Der erste Treffer verursacht magischen Grundschaden von 123 auf Stufe 1, plus 37 je weiterer Stufe, bis zu 456 auf Stufe 10. Die Fesselwirkung steigt gleichmäßig von 1 auf 4 Sekunden über zehn Stufen.",
+      "description": "Schließt den Gegner in Eisranken ein und hält ihn fest. Der erste Treffer friert das Ziel auf allen Rängen mit 1 Prozent Chance für 1 Sekunde ein. Der erste Treffer verursacht magischen Grundschaden von 123 auf Stufe 1, plus 37 je weiterer Stufe, bis zu 456 auf Stufe 10. Die Fesselwirkung steigt gleichmäßig von 1 auf 4 Sekunden über zehn Stufen. Währenddessen verursacht ein DoT nach jeder vollen Sekunde 8 festen magischen Schaden auf Stufe 1, plus 4 je weiterer Stufe, bis zu 44 je Tick auf Stufe 10. Der DoT erhält keinen zusätzlichen M-Angriffsbeitrag pro Tick. Auf Stufe 10 ergeben sich vier Ticks mit zusammen 176 und insgesamt 632 Skill-Grundschaden einschließlich erstem Treffer, vor zusätzlichem Charakterangriff auf den ersten Treffer und gegnerischer Verteidigung. Castzeit 0,5 Sekunden, bisheriger Cooldown 22 Sekunden. Mana-Kosten 33 auf Stufe 1, Stufenwerte 33, 43, 53, 69, 80, 91, 110, 123, 135, 158, maximal 158 auf Stufe 10. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "shortDescription": "Schließt den Gegner in Eisranken ein und hält ihn fest. Der erste Treffer friert das Ziel auf allen Rängen mit 1 Prozent Chance für 1 Sekunde ein. Der erste Treffer verursacht magischen Grundschaden von 123 auf Stufe 1, plus 37 je weiterer Stufe, bis zu 456 auf Stufe 10.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
       "evidence": "selected",
@@ -591,7 +591,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png"
+          "SkillImages/Skills/033-energie-umwandler/033-energie-umwandler__bild-258.png"
         ]
       ],
       "selectionNote": ""
@@ -658,7 +658,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png"
+          "SkillImages/Unzugeordnet/quelle-037-246.png"
         ]
       ],
       "selectionNote": ""
@@ -730,7 +730,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png"
+          "SkillImages/Unzugeordnet/quelle-041-247.png"
         ]
       ],
       "selectionNote": ""
@@ -882,7 +882,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png"
+          "SkillImages/Skills/050-feuerlanze/050-feuerlanze__bild-216.png"
         ]
       ],
       "selectionNote": ""
@@ -900,7 +900,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png"
+          "SkillImages/Unzugeordnet/quelle-051-248.png"
         ]
       ],
       "selectionNote": ""
@@ -946,15 +946,15 @@
       "name": "Gefrierbrand",
       "category": "Passive",
       "assigned": true,
-      "description": "Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen ab Stufe 5 insgesamt 1 Prozent und ab Stufe 10 insgesamt 2 Prozent mehr Schaden. Auf den übrigen Stufen steigt die Chance, dass ein eigener treffender Eisangriff das Ziel für 2 Sekunden einfriert: Stufe 1/2/3/4/5/6/7/8/9/10 jeweils 1,25/2,5/3,75/5/5/6,25/7,5/8,75/10/10 Prozent. Löst dieses Einfrieren aus, erleidet das Ziel bei Sekunde 1 und 2 zusätzlich Gefrierbrand-Schaden. Grundschaden je Tick steigt gleichmäßig von 11 auf 131 über zehn Stufen, ohne Charakter- oder Waffen-M-Angriff je Tick. Auf Stufe 10 zwei Ticks zu je 131, insgesamt 262 Grundschaden. Der DoT ist an das durch diesen Skill ausgelöste Einfrieren gebunden und endet mit ihm. Keine Aktivierungskosten, Castzeit oder Cooldown festgelegt. Erneute Anwendung, Bossresistenzen, Einfrieren durch andere Skills und die Wechselwirkung des Eisbonus mit dem eigenen DoT werden später geprüft.",
-      "shortDescription": "Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen ab Stufe 5 insgesamt 1 Prozent und ab Stufe 10 insgesamt 2 Prozent mehr Schaden. Auf den übrigen Stufen steigt die Chance, dass ein eigener treffender Eisangriff das Ziel für 2 Sekunden einfriert: Stufe 1/2/3/4/5/6/7/8/9/10 jeweils 1,25/2,5/3,75/5/5/6,25/7,5/8,75/10/10 Prozent.",
+      "description": "Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen ab Stufe 5 insgesamt 1 Prozent und ab Stufe 10 insgesamt 2 Prozent mehr Schaden. Auf den übrigen Stufen steigt die Chance, dass ein eigener treffender Eisangriff das Ziel mit 1 Sekunde Grunddauer einfriert: Stufe 1/2/3/4/5/6/7/8/9/10 jeweils 1,25/2,5/3,75/5/5/6,25/7,5/8,75/10/10 Prozent. Löst dieses Einfrieren aus, erleidet das Ziel bei Sekunde 1 und bei ausreichend langer Einfrierdauer auch bei Sekunde 2 zusätzlich Gefrierbrand-Schaden. Grundschaden je Tick steigt gleichmäßig von 11 auf 131 über zehn Stufen, ohne Charakter- oder Waffen-M-Angriff je Tick. Auf Stufe 10 bis zu zwei Ticks zu je 131, insgesamt bis zu 262 Grundschaden. Der DoT ist an das erfolgreiche Einfrieren gebunden und endet mit ihm. Keine Aktivierungskosten, Castzeit oder Cooldown festgelegt. Erneute Anwendung, Bossresistenzen, Einfrieren durch andere Skills und die Wechselwirkung des Eisbonus mit dem eigenen DoT werden später geprüft.",
+      "shortDescription": "Permanenter passiver Skill ohne direkten M-Angriffsbonus. Eiszauber verursachen ab Stufe 5 insgesamt 1 Prozent und ab Stufe 10 insgesamt 2 Prozent mehr Schaden. Auf den übrigen Stufen steigt die Chance, dass ein eigener treffender Eisangriff das Ziel mit 1 Sekunde Grunddauer einfriert: Stufe 1/2/3/4/5/6/7/8/9/10 jeweils 1,25/2,5/3,75/5/5/6,25/7,5/8,75/10/10 Prozent.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
       "evidence": "selected",
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png"
+          "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-210.png"
         ],
         [
           "Vorlage / Alternative",
@@ -1066,7 +1066,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png"
+          "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png"
         ]
       ],
       "selectionNote": ""
@@ -1151,7 +1151,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png"
+          "SkillImages/Unzugeordnet/quelle-065-249.png"
         ]
       ],
       "selectionNote": ""
@@ -1182,7 +1182,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png"
+          "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png"
         ]
       ],
       "selectionNote": ""
@@ -1192,7 +1192,7 @@
       "name": "Kristallisierte Wasserspähre",
       "category": "Aktive",
       "assigned": true,
-      "description": "Schleudert eine Eiskugel auf dein Ziel, die beim Aufprall zerspringt und einmalig magischen Schaden verursacht. Der Grundschaden steigt von 137 um 27 je weiterer Stufe auf 380 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +7 je weiterer Stufe, maximal 97 auf Stufe 10. Der Cooldown 30 Sekunden auf Stufe 1 und 26 Sekunden auf Stufe 10. Castzeit 0,2 Sekunden. Die vorläufige Animation dauert 1 Sekunde; keine anhaltende Wirkungsdauer oder zusätzlicher Kontrolleffekt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "description": "Schleudert eine Eiskugel auf dein Ziel, die beim Aufprall zerspringt und einmalig magischen Schaden verursacht. Der Grundschaden steigt von 137 um 27 je weiterer Stufe auf 380 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +7 je weiterer Stufe, maximal 97 auf Stufe 10. Der Cooldown 30 Sekunden auf Stufe 1 und 26 Sekunden auf Stufe 10. Castzeit 0,5 Sekunden. Die vorläufige Animation dauert 1 Sekunde; keine anhaltende Wirkungsdauer oder zusätzlicher Kontrolleffekt. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
       "shortDescription": "Schleudert eine Eiskugel auf dein Ziel, die beim Aufprall zerspringt und einmalig magischen Schaden verursacht. Der Grundschaden steigt von 137 um 27 je weiterer Stufe auf 380 auf Stufe 10. Mana-Kosten 34 auf Stufe 1, +7 je weiterer Stufe, maximal 97 auf Stufe 10.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
@@ -1228,7 +1228,7 @@
       "name": "Kunai Todesstoß",
       "category": "Aktive",
       "assigned": true,
-      "description": "Kunai-Angriff mit fünf Skillstufen und ganzzahligem physischem Grundschaden von 17/25/34/42/50. Start- und Maximalwirkung bleiben erhalten. Außerhalb der Lebensschwelle ist eine normale Anwendung ohne Schadensmultiplikator oder Rüstungsignorierung möglich. Stufe 1 erlaubt gegen Ziele unter 5 Prozent Leben zwei Anwendungen. Ab Stufe 2 liegt die Schwelle unter 6 Prozent und nur darunter verursacht jede Anwendung 1,5-fachen Schaden. Ab Stufe 4 sind unter dieser Schwelle drei Anwendungen möglich. Auf Stufe 5 wird im PvE und PvP unter derselben 6-Prozent-Schwelle zusätzlich die gegnerische Rüstung vollständig ignoriert. Kein doppelter Schadensmultiplikator. Zwischen Anwendungen liegen 0,5 Sekunden. Nach Ablauf des Anwendungsfensters beginnt der reguläre Cooldown von 16 Sekunden, unabhängig davon, ob nur ein Stoß oder die gesamte verfügbare Folge genutzt wurde. Keine Mana-Kosten, Castzeit 0 Sekunden, vorläufige Animation 1 Sekunde. Im PvP und vorläufig auch gegen Bosse einsetzbar. Finisher- und Boss-Balancing sowie allgemeiner PvP-Schadensfaktor bleiben offen. Rüstungsignorierung ist kein garantierter Todesstoß und ignoriert nicht automatisch Schilde oder andere Schadensreduktionen. Die Restnutzung verfällt mit dem Anwendungsfenster; eine unvollständige Folge verschiebt oder verhindert den regulären Cooldown nicht. Das Anwendungsfenster dauert ab dem ersten Stoß 1 Sekunde, einschließlich des Endzeitpunkts. Jeder Stoß prüft die aktuelle Lebensschwelle neu. Oberhalb der Schwelle trifft er normal ohne Finisher-Multiplikator oder Rüstungsignorierung; die verfügbare Folge endet dadurch nicht vorzeitig.",
+      "description": "Kunai-Angriff mit fünf Skillstufen und ganzzahligem physischem Grundschaden von 17/25/34/42/50. Start- und Maximalwirkung bleiben erhalten. Außerhalb der Lebensschwelle ist eine normale Anwendung ohne Schadensmultiplikator oder Rüstungsignorierung möglich. Stufe 1 erlaubt gegen Ziele unter 5 Prozent Leben zwei Anwendungen. Ab Stufe 2 liegt die Schwelle unter 6 Prozent und nur darunter verursacht jede Anwendung 1,5-fachen Schaden. Ab Stufe 4 sind unter dieser Schwelle drei Anwendungen möglich. Auf Stufe 5 wird im PvE und PvP unter derselben 6-Prozent-Schwelle zusätzlich die gegnerische Rüstung vollständig ignoriert. Kein doppelter Schadensmultiplikator. Zwischen Anwendungen liegen mindestens 0,5 Sekunden. Nach Ablauf des Anwendungsfensters beginnt der reguläre Cooldown von 16 Sekunden, unabhängig davon, ob nur ein Stoß oder die gesamte verfügbare Folge genutzt wurde. Keine Mana-Kosten, Castzeit 0 Sekunden, vorläufige Animation 1 Sekunde. Im PvP und vorläufig auch gegen Bosse einsetzbar. Finisher- und Boss-Balancing sowie allgemeiner PvP-Schadensfaktor bleiben offen. Rüstungsignorierung ist kein garantierter Todesstoß und ignoriert nicht automatisch Schilde oder andere Schadensreduktionen. Die Restnutzung verfällt mit dem Anwendungsfenster; eine unvollständige Folge verschiebt oder verhindert den regulären Cooldown nicht. Das Anwendungsfenster dauert ab dem ersten Stoß 1,5 Sekunden, einschließlich des Endzeitpunkts. Jeder Stoß prüft die aktuelle Lebensschwelle neu. Oberhalb der Schwelle trifft er normal ohne Finisher-Multiplikator oder Rüstungsignorierung; die verfügbare Folge endet dadurch nicht vorzeitig.",
       "shortDescription": "Kunai-Angriff mit fünf Skillstufen und ganzzahligem physischem Grundschaden von 17/25/34/42/50. Start- und Maximalwirkung bleiben erhalten. Außerhalb der Lebensschwelle ist eine normale Anwendung ohne Schadensmultiplikator oder Rüstungsignorierung möglich.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
@@ -1285,7 +1285,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png"
+          "SkillImages/Skills/073-lucky-strike/073-lucky-strike__bild-226.png"
         ]
       ],
       "selectionNote": ""
@@ -1472,7 +1472,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png"
+          "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png"
         ]
       ],
       "selectionNote": ""
@@ -1725,7 +1725,7 @@
       "number": 98,
       "name": "Schockwelle der Regeneration",
       "category": "Aktive",
-      "assigned": true,
+      "assigned": false,
       "description": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10. Die Mana-Kosten 183 auf Stufe 1, plus 50 je weiterer Stufe, auf Stufe 10 insgesamt 633. Der Cooldown sinkt von 77 um 1 Sekunde je weiterer Stufe auf 68 Sekunden. Die gespeicherte Ausführungsdauer beträgt 1 Sekunde; es gibt keinen anhaltenden Schaden über Zeit. Bestätigte Trefferfläche: 5 Meter Durchmesser, entsprechend 2,5 Meter Radius um den Anwender. Ein Treffer auf jeden Gegner in der Fläche am Ende der 1 Sekunde Castzeit. Die bestehende Heilung wird aus dem tatsächlich verursachten Lebensschaden aller getroffenen Gegner berechnet. Keine Zielbegrenzung.",
       "shortDescription": "Erzeugt nach 1 Sekunde Cast Time eine Schockwelle, die Gegner im Umkreis physisch schädigt und dich um 1,5 Prozent des tatsächlich verursachten Schadens auf Level 1 heilt. Der Heilanteil steigt je weiterer Skillstufe um 0,1 Prozentpunkte auf 2,4 Prozent auf Level 10. Der physische Grundangriffswert steigt von 337 um 67 je weiterer Skillstufe auf 940 auf Level 10.",
       "status": "open",
@@ -1762,7 +1762,7 @@
     },
     {
       "number": 101,
-      "name": "Schwerter des Lichtes",
+      "name": "Schwert des Lichts",
       "category": "Aktive",
       "assigned": true,
       "description": "Ein riesiges Schwert aus Licht spießt den anvisierten Gegner auf und verursacht einmalig magischen Skill-Grundschaden von 273 auf Stufe 1, plus 84 je weiterer Stufe, bis zu 1029 auf Stufe 10. Das Schwert und ein Feld mit 15 Metern Durchmesser beziehungsweise 7,5 Metern Radius bleiben danach bestehen. Die Feldlaufzeit steigt gleichmäßig von 10 auf 30 Sekunden. Du und deine Verbündeten erhalten im Feld 13 Intelligenz auf Stufe 1, plus 0,5 je weiterer Stufe, bis zu 17,5 auf Stufe 10. Der Bonus gilt nur während des Aufenthalts im Feld. Keine wiederholten Schadensticks festgelegt. Mana-Kosten 68 auf Stufe 1, +21 je weiterer Stufe, maximal 257 auf Stufe 10. Cooldown 72 Sekunden auf Stufe 1 und 63 Sekunden auf Stufe 10. Castzeit 0,7 Sekunden. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
@@ -1954,7 +1954,7 @@
       "name": "Tödlicher Tanz",
       "category": "Aktive",
       "assigned": true,
-      "description": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel endet er auf der dem Start gegenüberliegenden Seite des Gegners. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Die bisherige Ausführung von 0,3 Sekunden bleibt vorläufig; Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Die mechanische Folge nutzt die vorläufige Ausführungsdauer von 0,3 Sekunden als nominales Tempo, gleichmäßig auf die gespeicherte Trefferzahl verteilt. Kollisionsgeprüfte Wege und Serverframes können die tatsächliche Ausführung verlängern; Wände und fehlender Boden werden nicht übersprungen. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Trefferanimationen bleiben separat. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
+      "description": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden. Bei nur einem Gegner erhält dieser alle Treffer, auch ein Boss. Drei Treffer gegen zwei Gegner verteilen sich 2 zu 1; acht Treffer gegen acht Gegner ergeben je einen Treffer. Physischer Grundschaden je Treffer steigt von 138 um 37 je weiterer Stufe auf 471. Auf Stufe 10 ergeben acht Treffer 3768 Skill-Grundschaden vor Charakterangriff und Verteidigung. Am Ende bleibt der Schurke beim letzten Ziel stehen. Bei einem einzelnen Ziel wechselt der Schurke mit seinen Treffern die Seite und endet gegenüber seiner Startposition. Mana-Kosten 104 auf Stufe 1, Stufenwerte 104, 131, 212, 249, 358, 404, 540, 596, 760, 942, maximal 942 auf Stufe 10. Cooldown 68 Sekunden, Castzeit 0,1 Sekunden. Ein Sprung mit Schnitt dauert in der aktuellen Spielfassung rund 0,27 Sekunden. Der Suchradius beträgt 3,5 Meter um den Spieler, nicht um den Gegner. Bei jedem weiteren Sprung wird neu innerhalb von 3,5 Metern um die aktuelle Spielerposition nach einem erreichbaren Ziel gesucht. Der Suchradius bewegt sich mit dem Spieler. Beim Dash kann der Schurke Kreaturen durchqueren. Wände und Boden werden geprüft. Jeder Dash endet an einem freien Standplatz. Jeder Treffer durchläuft einzeln die vorhandene Treffer- und Schadensberechnung. Kosten und Cooldown beginnen einmal beim ersten gültigen Bewegungsstart. Die Trefferfolge hat eine eigene Dash- und Schnittanimation. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
       "shortDescription": "Springt zum Gegner und flitzt zwischen ausreichend nahen Gegnern hin und her. Trefferzahl nach Skillstufe 1 bis 10: 3, 3, 4, 4, 5, 5, 6, 6, 7, 8. Jeder erreichbare Gegner wird zunächst einmal getroffen, bevor Ziele erneut getroffen werden.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
@@ -2065,7 +2065,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png"
+          "SkillImages/Skills/119-verbessertes-nachladen/119-verbessertes-nachladen__bild-222.png"
         ]
       ],
       "selectionNote": ""
@@ -2137,7 +2137,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png"
+          "SkillImages/Skills/123-wiederaufladung/123-wiederaufladung__bild-253.png"
         ]
       ],
       "selectionNote": ""
@@ -2276,7 +2276,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png"
+          "SkillImages/Skills/132-zweihaendiges-streitkolbentraining/132-zweihaendiges-streitkolbentraining__bild-257.png"
         ]
       ],
       "selectionNote": ""
@@ -2456,7 +2456,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png"
+          "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png"
         ]
       ],
       "selectionNote": ""
@@ -2514,7 +2514,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png"
+          "SkillImages/Skills/145-durchhalten/145-durchhalten__bild-256.png"
         ]
       ],
       "selectionNote": ""
@@ -2550,7 +2550,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png"
+          "SkillImages/Quellen/Erweiterung der Sinne.png"
         ]
       ],
       "selectionNote": ""
@@ -2674,7 +2674,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png"
+          "SkillImages/Skills/155-sechster-sinn/155-sechster-sinn__bild-251.png"
         ]
       ],
       "selectionNote": ""
@@ -2834,7 +2834,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png"
+          "SkillImages/Skills/165-aura-unterdrueckung/165-aura-unterdrueckung__bild-237.png"
         ]
       ],
       "selectionNote": ""
@@ -2919,7 +2919,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png"
+          "SkillImages/Skills/172-kampfinstinkt/172-kampfinstinkt__bild-242.png"
         ]
       ],
       "selectionNote": ""
@@ -2950,7 +2950,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png"
+          "SkillImages/Skills/174-blutrausch/174-blutrausch__bild-241.png"
         ]
       ],
       "selectionNote": ""
@@ -2981,7 +2981,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png"
+          "SkillImages/Skills/176-ewiger-sieger/176-ewiger-sieger__bild-255.png"
         ]
       ],
       "selectionNote": ""
@@ -2999,7 +2999,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png"
+          "SkillImages/Skills/177-ungebrochen/177-ungebrochen__bild-254.png"
         ]
       ],
       "selectionNote": ""
@@ -3017,7 +3017,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png"
+          "SkillImages/Skills/178-geist-des-feuers/178-geist-des-feuers__bild-240.png"
         ]
       ],
       "selectionNote": ""
@@ -3128,7 +3128,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png"
+          "SkillImages/Skills/186-seelensammler/186-seelensammler__bild-218.png"
         ]
       ],
       "selectionNote": ""
@@ -3200,7 +3200,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png"
+          "SkillImages/Skills/190-keine-gnade/190-keine-gnade__bild-238.png"
         ]
       ],
       "selectionNote": ""
@@ -3662,7 +3662,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png"
+          "SkillImages/Skills/223-geschwindigkeit-der-dox/223-geschwindigkeit-der-dox__bild-250.png"
         ],
         [
           "Kandidat 30",
@@ -3730,8 +3730,8 @@
       "name": "Dämonische Schockwelle",
       "category": "Aktive",
       "assigned": true,
-      "description": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3 Metern Reichweite und je 45 Grad links und rechts der Blickrichtung (90 Grad Gesamtwinkel). Keine Zielbegrenzung. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436. Beide Werte verdoppeln sich je weiterer Stufe. Mana-Kosten 70 auf Stufe 1, Stufenwerte 70, 140, 280, maximal 280 auf Stufe 3. Castzeit 0,2 Sekunden. Cooldown 125 Sekunden auf Stufe 1 und 125 Sekunden auf Stufe 3. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-      "shortDescription": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3 Metern Reichweite und je 45 Grad links und rechts der Blickrichtung (90 Grad Gesamtwinkel). Keine Zielbegrenzung. P-Grundangriff je Stufe 172 / 344 / 688; M-Grundangriff 109 / 218 / 436.",
+      "description": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3,50 Metern Reichweite und 120 Grad Gesamtwinkel. Keine Zielbegrenzung. Physischer Grundangriff 272 auf Rang 1, +147 pro Rang bis 1.595 auf Rang 10. Magischer Grundangriff ab Rang 5: 153, danach +44 pro Rang bis 373 auf Rang 10. Mana: 25 Prozent des kombinierten Grundangriffs, gerundet, von 68 bis 492. Castzeit 0,2 Sekunden. Abklingzeit 135 Sekunden auf Rang 1, −2 Sekunden pro Rang bis 117 Sekunden.",
+      "shortDescription": "Schlägt auf den Boden vor dir und trifft alle Gegner in einem nach vorne gerichteten Kegel mit 3,50 Metern Reichweite und 120 Grad Gesamtwinkel. Keine Zielbegrenzung. Physischer Grundangriff 272 auf Rang 1, +147 pro Rang bis 1.595 auf Rang 10.",
       "status": "open",
       "statusLabel": "Zuordnung offen",
       "evidence": "unresolved",
@@ -3787,7 +3787,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png"
+          "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png"
         ]
       ],
       "selectionNote": ""
@@ -3885,7 +3885,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png"
+          "SkillImages/Skills/236-teufelspakt/236-teufelspakt__bild-239.png"
         ]
       ],
       "selectionNote": ""
@@ -3935,8 +3935,8 @@
       "name": "Frostschauer",
       "category": "Aktive",
       "assigned": true,
-      "description": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Das Feld bleibt stationär; die bis zu drei Gegner werden je Tick neu zufällig ausgewählt. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
-      "shortDescription": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden.",
+      "description": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Schadenstreffer hat eine Chance von 5 Prozent, das Ziel 1 Sekunde einzufrieren. Ein erfolgreicher erneuter Wurf setzt die Dauer zurück. Jeder Tick trifft höchstens 3 Gegner. Kein zusätzlicher Initialtreffer; erster Tick nach 1,5 Sekunden, danach alle 1,5 Sekunden. Feldlaufzeit 4 Sekunden auf Stufe 1, gleichmäßig steigend bis 8 Sekunden auf Stufe 10. Magischer Skill-Grundschaden je Tick und getroffenem Gegner 32 auf Stufe 1, gleichmäßig steigend bis 271 auf Stufe 10. Auf Maximalstufe Ticks bei 1,5 / 3 / 4,5 / 6 / 7,5 Sekunden, insgesamt 1355 Skill-Grundschaden je durchgehend getroffenem Ziel. Jeder Tick addiert zum Skill-Grundschaden den aktuellen M-Angriff des Anwenders. Bewegungstempo des getroffenen Gegners sinkt um 1 Prozent auf Stufe 1, je weiterer Stufe um 1 Prozentpunkt bis 10 Prozent. Die Verlangsamung hält nach jedem Treffer 3 Sekunden; erneute Treffer frischen nur die Dauer auf. Mana-Kosten 26 auf Stufe 1, Stufenwerte 26, 47, 102, 134, 166, 264, 306, 349, 489, 542, maximal 542 auf Stufe 10. Castzeit 0,4 Sekunden. Cooldown 53 Sekunden auf Stufe 1 und 44 Sekunden auf Stufe 10. Das Feld bleibt stationär; die bis zu drei Gegner werden je Tick neu zufällig ausgewählt. Keine Sammelpunkte. Aktuelle Mana-Gruppe: finisher (40 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis). Die Gegner werden innerhalb des geltenden Trefferbereichs und Ziellimits zufällig ohne doppelte Auswahl im selben Trefferzeitpunkt ausgewählt; bei jedem Tick beziehungsweise jeder Welle neu.",
+      "shortDescription": "Erzeugt eisigen Regen um das anvisierte Ziel in 5 Metern Radius. Jeder Schadenstreffer hat eine Chance von 5 Prozent, das Ziel 1 Sekunde einzufrieren. Ein erfolgreicher erneuter Wurf setzt die Dauer zurück.",
       "status": "open",
       "statusLabel": "Zuordnung offen",
       "evidence": "unresolved",
@@ -3948,7 +3948,7 @@
       "name": "Permafrost",
       "category": "Selbstbuffs",
       "assigned": true,
-      "description": "Sofort umschaltbarer Eigenbuff mit drei Stufen und ohne feste Laufzeit. Bleibt aktiv, bis er manuell ausgeschaltet wird oder das Mana für den nächsten Verbrauchstick nicht reicht. Bei jedem Mana-Regenerationstick kostet er auf Stufe 1/2/3 jeweils 13/21/29 Mana; zusätzlich einmalige Aktivierungskosten 50/63/76 Mana auf Stufe 1/2/3. Eiszauber haben bei aktivem Buff 2/4/6 Sekunden weniger Cooldown. Zusätzlich steigt die Einfrierchance von Eisangriffen auf allen drei Stufen um einen Prozentpunkt; Gefrierbrand erreicht damit auf Maximalstufe 11 statt 10 Prozent. Keine zusätzlichen Einfrierwürfe oder eigene Einfrierdauer. Castzeit fest 0,1 Sekunden. Beim Abschalten enden die Boni und der laufende Verbrauch. Umschalt-Cooldown 0 Sekunden. Die Abklingzeit betroffener Eiszauber beträgt nach allen Verringerungen mindestens 1 Sekunde. Der Rabatt gilt nur für neu gestartete Cooldowns; bereits laufende werden durch Ein- oder Ausschalten nicht verändert. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 76 auf Stufe 3, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
+      "description": "Sofort umschaltbarer Eigenbuff mit drei Stufen und ohne feste Laufzeit. Bleibt aktiv, bis er manuell ausgeschaltet wird oder das Mana für den nächsten Verbrauchstick nicht reicht. Bei jedem Mana-Regenerationstick kostet er auf Stufe 1/2/3 jeweils 13/21/29 Mana; zusätzlich einmalige Aktivierungskosten 50/63/76 Mana auf Stufe 1/2/3. Eiszauber haben bei aktivem Buff 2/4/6 Sekunden weniger Cooldown. Zusätzlich steigt die Einfrierchance von Eisangriffen auf allen drei Stufen um einen Prozentpunkt; Gefrierbrand erreicht damit auf Maximalstufe 11 statt 10 Prozent. Der gemeinsame Einfrierwurf bleibt bestehen. Ein erfolgreicher Einfriereffekt hält auf Rang 1, 2 und 3 zusätzlich 0,5, 1 beziehungsweise 1,5 Sekunden an. Bei 1 Sekunde Grunddauer ergibt das 1,5, 2 beziehungsweise 2,5 Sekunden. Castzeit fest 0,1 Sekunden. Beim Abschalten enden die Boni und der laufende Verbrauch. Beim Aktivieren startet eine Abklingzeit von 60 Sekunden. Ausschalten ist auch während der Abklingzeit möglich. Die Abklingzeit betroffener Eiszauber beträgt nach allen Verringerungen mindestens 1 Sekunde. Der Rabatt gilt nur für neu gestartete Cooldowns; bereits laufende werden durch Ein- oder Ausschalten nicht verändert. Feste Castzeit 0,1 Sekunden auf allen Stufen, unabhängig von Angriffs- oder Castgeschwindigkeit. Animationsdauer ist davon getrennt. Aktivierungskosten: 50 Mana auf Stufe 1, +13 je weiterer Stufe, maximal 76 auf Stufe 3, vor Rabatten. Laufender Mana-Verbrauch wird weiterhin getrennt berechnet.",
       "shortDescription": "Sofort umschaltbarer Eigenbuff mit drei Stufen und ohne feste Laufzeit. Bleibt aktiv, bis er manuell ausgeschaltet wird oder das Mana für den nächsten Verbrauchstick nicht reicht. Bei jedem Mana-Regenerationstick kostet er auf Stufe 1/2/3 jeweils 13/21/29 Mana; zusätzlich einmalige Aktivierungskosten 50/63/76 Mana auf Stufe 1/2/3.",
       "status": "installed",
       "statusLabel": "Installierte Bilder",
@@ -4082,18 +4082,18 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png"
+          "SkillImages/Skills/247-beharrlichkeit/247-beharrlichkeit__bild-261.png"
         ]
       ],
       "selectionNote": ""
     },
     {
       "number": 248,
-      "name": "Kreuzhieb",
+      "name": "Drehschlag",
       "category": "Aktive",
       "assigned": true,
-      "description": "Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen.",
-      "shortDescription": "Zwei aufeinanderfolgende physische Hiebe. Erster Hieb: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612.",
+      "description": "Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612. Jeder Hieb addiert den aktuellen P-Angriff. Mana für die gesamte Anwendung: 34 +28 je weiterer Stufe bis 286 (25 % des gesamten Skill-Grundschadens, gerundet). Castzeit 0,1 Sekunden, anschließende Animation vorläufig etwa 1,2 Sekunden. Cooldown 43 Sekunden, -1 je weiterer Stufe bis 34 Sekunden. Genaue Trefferzeitpunkte noch offen.",
+      "shortDescription": "Ein Drehschlag mit zwei physischen Treffern. Erster Treffer: 27 Grundschaden, +56 je weiterer Stufe bis 531. Zweiter Hieb: 108 Grundschaden, +56 je weiterer Stufe bis 612.",
       "status": "open",
       "statusLabel": "Zuordnung offen",
       "evidence": "possibly-existing-by-user",
@@ -4207,7 +4207,7 @@
       "previews": [
         [
           "Ausgewählt",
-          "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png"
+          "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png"
         ]
       ],
       "selectionNote": ""

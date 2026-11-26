@@ -4,7 +4,7 @@
   "sourceRoots": [
     "SkillImages",
     "unreal/UI/Icons/Skills",
-    "C:/Users/Nitram-PC/Downloads/skills"
+    "E:/Celest_Images/skills"
   ],
   "skills": {
     "1": {
@@ -1358,7 +1358,7 @@
     "f765ddcc61e171b3174ce98ff8a3d65e73608ada44a4ff9b2d45d6bde6e68f2b": {
       "path": "SkillImages/Skills/011-aufgeladener-schlag/011-aufgeladener-schlag__bild-002.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Aufgeladener_Schlag.png",
+        "E:/Celest_Images/skills/linked/Aufgeladener_Schlag.png",
         "SkillImages/Quellen/Celest_Abyss_011_Aufgeladener_Schlag.png",
         "SkillImages/Skills/011-aufgeladener-schlag/011-aufgeladener-schlag__bild-002.png"
       ]
@@ -1366,7 +1366,7 @@
     "9fc9ceffae61b5fd978caf84a92dc4eca7b499cf4fc22d7d3690a0a1d9dd5370": {
       "path": "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/serverbuffs/Glücksbuff.png",
+        "E:/Celest_Images/skills/serverbuffs/Glücksbuff.png",
         "SkillImages/Quellen/Celest_Abyss_052_Glueck_des_Narrens.png",
         "SkillImages/Unzugeordnet/052-glueck-des-narrens__bild-004.png"
       ]
@@ -1374,7 +1374,7 @@
     "513a5034aa5b0423148ccc3dde156f3ca5a8503f79c2a56c03b28c12178809a2": {
       "path": "SkillImages/Skills/063-kettenschuss/063-kettenschuss__bild-005.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Kettenschuss.png",
+        "E:/Celest_Images/skills/linked/Kettenschuss.png",
         "SkillImages/Quellen/Celest_Abyss_063_Kettenschuss.png",
         "SkillImages/Skills/063-kettenschuss/063-kettenschuss__bild-005.png"
       ]
@@ -1382,7 +1382,7 @@
     "ff5637f051552957b80fb860a512508c08592ae43042625c8242ed00b1c25966": {
       "path": "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Windfesseln.png",
+        "E:/Celest_Images/skills/linked/Windfesseln.png",
         "SkillImages/Quellen/Celest_Abyss_125_Windfesseln.png",
         "SkillImages/Unzugeordnet/125-windfesseln__bild-007.png"
       ]
@@ -1390,7 +1390,7 @@
     "6a8ed8a12fd6d6c7f056816d962398f9150657140183f6bc41e4e0965afc58f4": {
       "path": "SkillImages/Skills/036-energieschlag/036-energieschlag__bild-008.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Energieschlag.png",
+        "E:/Celest_Images/skills/linked/Energieschlag.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_25-1.png",
         "SkillImages/Skills/036-energieschlag/036-energieschlag__bild-008.png"
       ]
@@ -1398,7 +1398,7 @@
     "f2f3f7e29f440ec186e89e1c34900a539a00fe56177848d12bee5cd512c5cc50": {
       "path": "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Erdbrecher.png",
+        "E:/Celest_Images/skills/linked/Erdbrecher.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_25-2.png",
         "SkillImages/Skills/039-erdbrecher/039-erdbrecher__bild-009.png"
       ]
@@ -1406,7 +1406,7 @@
     "229fa16a2a7474012f1d3877ba521d223a25d70e5a5b17c59997e504a2ccbd56": {
       "path": "SkillImages/Skills/040-erloesendes-feld/040-erloesendes-feld__bild-010.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Erlösendes Feld.png",
+        "E:/Celest_Images/skills/linked/Erlösendes Feld.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_26-3.png",
         "SkillImages/Skills/040-erloesendes-feld/040-erloesendes-feld__bild-010.png"
       ]
@@ -1414,7 +1414,7 @@
     "bcd5267834907decd8f89a1d767bdaef493cc7de6b4b1b1f90bfd0be0511f6c4": {
       "path": "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4.png",
         "SkillImages/Unzugeordnet/ChatGPT-Bild 28. Okt. 2026, 10_36_27-4__01.png"
       ]
@@ -1422,7 +1422,7 @@
     "2e606ea6c41eaf2567c59a050a5f8abfffc5b55dd37e37c1295e3f39d66f3e98": {
       "path": "SkillImages/Skills/001-erleuchtung/001-erleuchtung__bild-012.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Erleuchtung.png",
+        "E:/Celest_Images/skills/linked/Erleuchtung.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_28-5.png",
         "SkillImages/Skills/001-erleuchtung/001-erleuchtung__bild-012.png"
       ]
@@ -1430,7 +1430,7 @@
     "76ee6b0211e7ac4d61eabadc0c9af9b69c03b2ce8b25b67c4c154793918939a3": {
       "path": "SkillImages/Skills/047-explosionspfeil/047-explosionspfeil__bild-013.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Explosionspfeil.png",
+        "E:/Celest_Images/skills/linked/Explosionspfeil.png",
         "SkillImages/Quellen/ChatGPT-Bild 28. Okt. 2026, 10_36_30-6.png",
         "SkillImages/Skills/047-explosionspfeil/047-explosionspfeil__bild-013.png"
       ]
@@ -1438,7 +1438,7 @@
     "e8e3fcf051395eeceb0b05c8a09a9b3f9aeaffc65aa57ec2bbb1fa50a517fe2c": {
       "path": "SkillImages/Skills/194-herr-der-elemente/194-herr-der-elemente__bild-015.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Herr der elemente.png",
+        "E:/Celest_Images/skills/linked/Herr der elemente.png",
         "SkillImages/Quellen/Elementarmeister des vierfachen Zaubers.png",
         "SkillImages/Skills/194-herr-der-elemente/194-herr-der-elemente__bild-015.png"
       ]
@@ -1458,7 +1458,7 @@
     "8e5d0b055fc16a387a7fdd2104af0aa1d14c03a483593fdcd8f5b2b3906ced02": {
       "path": "SkillImages/Skills/014-ausweichrolle/014-ausweichrolle__bild-022.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Ausweichrolle.png",
+        "E:/Celest_Images/skills/linked/Ausweichrolle.png",
         "SkillImages/Quellen/Schattenrolle im Funkensturm.png",
         "SkillImages/Skills/014-ausweichrolle/014-ausweichrolle__bild-022.png"
       ]
@@ -1762,7 +1762,7 @@
     "bf242396b5e7a97a51748f4746fc975eb8641a06ce8b7f92528b037b3e90d85b": {
       "path": "SkillImages/Skills/024-doppelschuss/024-doppelschuss__bild-094.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/doppelschuss.png",
+        "E:/Celest_Images/skills/linked/doppelschuss.png",
         "SkillImages/Quellen/ätherregen-beben.png",
         "SkillImages/Skills/024-doppelschuss/024-doppelschuss__bild-094.png"
       ]
@@ -1770,7 +1770,7 @@
     "ea3b70aed069e26155a80596cc751b4856ba4b9d47a09e41286b4468207f00e2": {
       "path": "SkillImages/Skills/009-aetherregen/009-aetherregen__bild-095.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Ätherregen.png",
+        "E:/Celest_Images/skills/linked/Ätherregen.png",
         "SkillImages/Quellen/Aetherregen zwischen Schatten und Licht.png",
         "SkillImages/Skills/009-aetherregen/009-aetherregen__bild-095.png"
       ]
@@ -1778,7 +1778,7 @@
     "ad085d2fe3f5c9f290e2c85ad3a9868c2127bec55b1a92acf84bd006d2763b88": {
       "path": "SkillImages/Skills/029-eislanze/029-eislanze__bild-096.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Eislanze.png",
+        "E:/Celest_Images/skills/linked/Eislanze.png",
         "SkillImages/Quellen/Eislanze.png",
         "SkillImages/Skills/029-eislanze/029-eislanze__bild-096.png"
       ]
@@ -1786,7 +1786,7 @@
     "f225370f10409d99487aa20ac4b9dd20b96776fe865f151910a26ac0a0d14726": {
       "path": "SkillImages/Unzugeordnet/Krieger rotiert__01.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Rotierhieb.png",
+        "E:/Celest_Images/skills/Rotierhieb.png",
         "SkillImages/Quellen/Krieger rotiert.png",
         "SkillImages/Unzugeordnet/Krieger rotiert__01.png"
       ]
@@ -1794,7 +1794,7 @@
     "18cb1904462f04814225495bb2c032754ca05c7fc35b9982f5a09f42211bc246": {
       "path": "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Epischer Schwertstreich im Dunkeln-1.png",
+        "E:/Celest_Images/skills/Epischer Schwertstreich im Dunkeln-1.png",
         "SkillImages/Quellen/Epischer Schwertstreich im Dunkeln-1.png",
         "SkillImages/Unzugeordnet/Epischer Schwertstreich im Dunkeln-1__01.png"
       ]
@@ -1802,7 +1802,7 @@
     "e8e8c229ea4f8ae4cc93ae1e08b0a72e46023947ff7b420be8a2ccdac741944e": {
       "path": "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Legendärer Schwerthieb.png",
+        "E:/Celest_Images/skills/Legendärer Schwerthieb.png",
         "SkillImages/Quellen/Legendärer Schwerthieb.png",
         "SkillImages/Unzugeordnet/Legendärer Schwerthieb__01.png"
       ]
@@ -1828,7 +1828,7 @@
     "7f1053917e0fa52404e0732cf9378f29fb1ae5ac023056a547f11539ad2754d4": {
       "path": "SkillImages/Skills/125-windfesseln/125-windfesseln__bild-103.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/windfessel_neu.png",
+        "E:/Celest_Images/skills/windfessel_neu.png",
         "SkillImages/Quellen/windfessel_neu.png",
         "SkillImages/Skills/125-windfesseln/125-windfesseln__bild-103.png"
       ]
@@ -1836,7 +1836,7 @@
     "5d71eaa79bcf067e0feb9e90cec647c6c5c66c00f1fefa87089f8508da6867d5": {
       "path": "SkillImages/Skills/235-meteoritenschauer/235-meteoritenschauer__bild-104.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Meteoritenschauer.png",
+        "E:/Celest_Images/skills/linked/Meteoritenschauer.png",
         "SkillImages/Quellen/Meteoritensturm_neu.png",
         "SkillImages/Skills/235-meteoritenschauer/235-meteoritenschauer__bild-104.png"
       ]
@@ -1844,7 +1844,7 @@
     "07cacde11bd4f20424aa5bf9dae12faf0c12f79e11531e8f99be7a0a762cc966": {
       "path": "SkillImages/Skills/255-felszaehne/255-felszaehne__bild-105.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/felszähne.png",
+        "E:/Celest_Images/skills/linked/felszähne.png",
         "SkillImages/Quellen/felszähne.png",
         "SkillImages/Skills/255-felszaehne/255-felszaehne__bild-105.png"
       ]
@@ -1852,7 +1852,7 @@
     "c7313f3e05fa8443a1bfc63516ccfc530198a1d0bebd478fb10c6f1dceb07480": {
       "path": "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/erdbeben.png",
+        "E:/Celest_Images/skills/linked/erdbeben.png",
         "SkillImages/Quellen/erdbrecher.png",
         "SkillImages/Skills/038-erdbeben/038-erdbeben__bild-106.png"
       ]
@@ -1860,7 +1860,7 @@
     "044a22e72536fa8fdfc95e4bb115ede8e8c1220ac6c081cfebe0abc94524f6dc": {
       "path": "SkillImages/Skills/055-brecher-des-geistes/055-brecher-des-geistes__bild-107.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Brecher des geistes.png",
+        "E:/Celest_Images/skills/linked/Brecher des geistes.png",
         "SkillImages/Quellen/mentalbrecher.png",
         "SkillImages/Skills/055-brecher-des-geistes/055-brecher-des-geistes__bild-107.png"
       ]
@@ -1868,7 +1868,7 @@
     "2a650757344e204c3f107146155c2cb71d64a16df6bcd8356770ded6417a314c": {
       "path": "SkillImages/Skills/019-brecher-der-deckung/019-brecher-der-deckung__bild-108.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Brecher der Rüstung.png",
+        "E:/Celest_Images/skills/linked/Brecher der Rüstung.png",
         "SkillImages/Quellen/rüstungsbrecher.png",
         "SkillImages/Skills/019-brecher-der-deckung/019-brecher-der-deckung__bild-108.png"
       ]
@@ -1876,7 +1876,7 @@
     "4385f8c9b27526739aea36f4c4d9b5543f2f40fb02d28307a8e42a3c12fe2670": {
       "path": "SkillImages/Skills/052-glueck-des-narrens/052-glueck-des-narrens__bild-109.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Glück des Narren.png",
+        "E:/Celest_Images/skills/linked/Glück des Narren.png",
         "SkillImages/Quellen/Schicksalswürfel im goldenen Wirbel.png",
         "SkillImages/Skills/052-glueck-des-narrens/052-glueck-des-narrens__bild-109.png"
       ]
@@ -1884,7 +1884,7 @@
     "392013fe907041510fa78ba46a29c08bdbf7022c0624fb18445c873abf8334a4": {
       "path": "SkillImages/Skills/057-gezielter-blitz/057-gezielter-blitz__bild-110.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/gezielterblitz.png",
+        "E:/Celest_Images/skills/linked/gezielterblitz.png",
         "SkillImages/Quellen/gezielterblitz.png",
         "SkillImages/Skills/057-gezielter-blitz/057-gezielter-blitz__bild-110.png"
       ]
@@ -1892,7 +1892,7 @@
     "67a77a722796ce0fd6de5de220e842b7f7da7df1a3b3f05b6eb83edd9a855071": {
       "path": "SkillImages/Skills/092-schattenschlag/092-schattenschlag__bild-111.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schattenschlag.png",
+        "E:/Celest_Images/skills/linked/Schattenschlag.png",
         "SkillImages/Quellen/Schattenklinge im violetten Nebel.png",
         "SkillImages/Skills/092-schattenschlag/092-schattenschlag__bild-111.png"
       ]
@@ -1900,7 +1900,7 @@
     "5e4404504414f9b29cdca188a3b3ffb4b955b95172932111327efe040704c75c": {
       "path": "SkillImages/Skills/090-schattendolch/090-schattendolch__bild-112.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schattenstoß.png",
+        "E:/Celest_Images/skills/linked/Schattenstoß.png",
         "SkillImages/Quellen/Schattenstreich im Ruinennebel.png",
         "SkillImages/Skills/090-schattendolch/090-schattendolch__bild-112.png"
       ]
@@ -1908,7 +1908,7 @@
     "b2135acec3eb0800c7cc868d40c009dded13c294614b934b1cf58b26b241a56d": {
       "path": "SkillImages/Skills/188-dunkler-schleier/188-dunkler-schleier__bild-113.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Dunklerschleier.png",
+        "E:/Celest_Images/skills/linked/Dunklerschleier.png",
         "SkillImages/Quellen/Schattenhüter im violetten Nebel.png",
         "SkillImages/Skills/188-dunkler-schleier/188-dunkler-schleier__bild-113.png"
       ]
@@ -1916,7 +1916,7 @@
     "f4d81064f32ba95f50908d4557d844a8da320f2a542a1e45566d6d6a4fb609d8": {
       "path": "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Wolfsrudel im Schlachtensturm.png",
+        "E:/Celest_Images/skills/Wolfsrudel im Schlachtensturm.png",
         "SkillImages/Quellen/Wolfsrudel im Schlachtensturm.png",
         "SkillImages/Unzugeordnet/249-rudelangriff__bild-114.png"
       ]
@@ -1948,7 +1948,7 @@
     "c483e7448397c054485dad3830397753f8b4aebe1d3e270abdea1470b69a2c70": {
       "path": "SkillImages/Skills/251-blutender-schnitt/251-blutender-schnitt__bild-119.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/blutigerschnitt.png",
+        "E:/Celest_Images/skills/linked/blutigerschnitt.png",
         "SkillImages/Quellen/blutigerschnitt.png",
         "SkillImages/Skills/251-blutender-schnitt/251-blutender-schnitt__bild-119.png"
       ]
@@ -1980,7 +1980,7 @@
     "956f7ac2bb8a6faf7d7229bc787dd396313116919f171b07258975579e412a96": {
       "path": "SkillImages/Skills/031-elektrisches-feld/031-elektrisches-feld__bild-124.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/elektrischesfeld.png",
+        "E:/Celest_Images/skills/linked/elektrischesfeld.png",
         "SkillImages/Quellen/elektrischesfeld.png",
         "SkillImages/Skills/031-elektrisches-feld/031-elektrisches-feld__bild-124.png"
       ]
@@ -1988,7 +1988,7 @@
     "a94f42656cb31625dc0e8f8d8fbdf56e6ce39b1f7e0d698de9c138ab81f8a528": {
       "path": "SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/pfeil der urahnnen.png",
+        "E:/Celest_Images/skills/linked/pfeil der urahnnen.png",
         "SkillImages/Quellen/pfeil der urahnnen.png",
         "SkillImages/Skills/157-pfeil-der-vorfahren/157-pfeil-der-vorfahren__bild-125.png"
       ]
@@ -1996,7 +1996,7 @@
     "a0fef5fd50cf7bd9afb82366ee3cc795a281b8e6d086bb71bcc7df21ea784c1b": {
       "path": "SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/aktive deckung.png",
+        "E:/Celest_Images/skills/linked/aktive deckung.png",
         "SkillImages/Quellen/aktive deckung.png",
         "SkillImages/Skills/171-aktive-deckung/171-aktive-deckung__bild-126.png"
       ]
@@ -2004,7 +2004,7 @@
     "92e636744ea5cd99da88bb81b56de2527bed3ab3e62bc9595158234b9aaf79df": {
       "path": "SkillImages/Skills/250-lebenstransfer/250-lebenstransfer__bild-127.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Kreaturenhelung.png",
+        "E:/Celest_Images/skills/linked/Kreaturenhelung.png",
         "SkillImages/Quellen/Magische Heilung zwischen Mensch und Wolf.png",
         "SkillImages/Skills/250-lebenstransfer/250-lebenstransfer__bild-127.png"
       ]
@@ -2012,7 +2012,7 @@
     "3bef5ef536893bcfc3d28b75ec2ec0ccb9703bf001014bc1205176dae4a30d8a": {
       "path": "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Höllenbestie und dunkler Magier bei Blutmond.png",
+        "E:/Celest_Images/skills/Höllenbestie und dunkler Magier bei Blutmond.png",
         "SkillImages/Quellen/Höllenbestie und dunkler Magier bei Blutmond.png",
         "SkillImages/Unzugeordnet/Höllenbestie und dunkler Magier bei Blutmond__01.png"
       ]
@@ -2020,7 +2020,7 @@
     "e0e84b30d9e2d8010c3a8ba0e020ed668a5845fdeba9a07837be12c85cd155a7": {
       "path": "SkillImages/Skills/244-naturgeist/244-naturgeist__bild-129.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Naturgeist.png",
+        "E:/Celest_Images/skills/linked/Naturgeist.png",
         "SkillImages/Quellen/Ehrfurcht vor dem Waldgeist.png",
         "SkillImages/Skills/244-naturgeist/244-naturgeist__bild-129.png"
       ]
@@ -2028,15 +2028,15 @@
     "b0b0d12cc2ba8e0adbebe200a5925611cd4bd50f2116b4d4a2252eb5b93087a0": {
       "path": "SkillImages/Skills/226-seelenbegleiter/226-seelenbegleiter__bild-130.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenbegleiter.png",
+        "E:/Celest_Images/skills/Buffanimations/Seelenbegleiter.png",
         "SkillImages/Quellen/Mystische Verbundenheit im Zauberwald.png",
         "SkillImages/Skills/226-seelenbegleiter/226-seelenbegleiter__bild-130.png"
       ]
     },
     "110019e9e8ef533b39e451ef3f615eab7d080f96742c9bf0c6602dfb8075139a": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Beschwören.png",
+      "path": "E:/Celest_Images/skills/Beschwören.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Beschwören.png"
+        "E:/Celest_Images/skills/Beschwören.png"
       ],
       "excludedFromUnreal": true,
       "exclusionReason": "Kandidat 131 ausdrücklich gelöscht; private Downloads bleiben unangetastet."
@@ -2044,7 +2044,7 @@
     "540d9cdee966cc5729e56f66e958ac8a40057323b33cc1870efea2c50107ae1d": {
       "path": "SkillImages/Skills/203-kanalisierung/203-kanalisierung__bild-132.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Kanalisierung.png",
+        "E:/Celest_Images/skills/linked/Kanalisierung.png",
         "SkillImages/Quellen/Mystischer Magier im Energieportal.png",
         "SkillImages/Skills/203-kanalisierung/203-kanalisierung__bild-132.png"
       ]
@@ -2052,7 +2052,7 @@
     "844fdc20d75fa4bcdb314b0b318d87ff7eeddf7d1fb05329e5eb6a868f2aa733": {
       "path": "SkillImages/Skills/231-luminus/231-luminus__bild-133.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Luminous.png",
+        "E:/Celest_Images/skills/linked/Luminous.png",
         "SkillImages/Quellen/Magischer Lichtvogel im Ruinenkampf.png",
         "SkillImages/Skills/231-luminus/231-luminus__bild-133.png"
       ]
@@ -2060,7 +2060,7 @@
     "28527a3c30eddc77114def13a3e653415755fa44b2254d8e0ce995aa3f7df8f6": {
       "path": "SkillImages/Skills/072-lebenssauger/072-lebenssauger__bild-134.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Lebenssauger.png",
+        "E:/Celest_Images/skills/linked/Lebenssauger.png",
         "SkillImages/Quellen/Dunkle Magie im Ruinenkampf.png",
         "SkillImages/Skills/072-lebenssauger/072-lebenssauger__bild-134.png"
       ]
@@ -2068,7 +2068,7 @@
     "14f5caa46c77a599c6f146da9cc43ac75c91746c383277882e8fff5b9150ef7b": {
       "path": "SkillImages/Skills/058-kuss-der-aurora/058-kuss-der-aurora__bild-135.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Heilung.png",
+        "E:/Celest_Images/skills/linked/Heilung.png",
         "SkillImages/Quellen/Goldener Segen im Ruinenlicht.png",
         "SkillImages/Skills/058-kuss-der-aurora/058-kuss-der-aurora__bild-135.png"
       ]
@@ -2076,7 +2076,7 @@
     "c665b93a18c3f4848c7994ae9dcee31d58e54020d9ae30b64d69e98b7d052de4": {
       "path": "SkillImages/Skills/078-goettliche-heilung/078-goettliche-heilung__bild-136.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Göttliche heilung.png",
+        "E:/Celest_Images/skills/linked/Göttliche heilung.png",
         "SkillImages/Quellen/Goldene Heilung im Zauberwald.png",
         "SkillImages/Skills/078-goettliche-heilung/078-goettliche-heilung__bild-136.png"
       ]
@@ -2084,7 +2084,7 @@
     "8e870556e80f100e0568b13f14bc63d40601078b4c2e63c44486bcbf164e19c0": {
       "path": "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Läuterung.png",
+        "E:/Celest_Images/skills/linked/Läuterung.png",
         "SkillImages/Quellen/Sanfte Heilmagie im Ruinenlicht.png",
         "SkillImages/Skills/167-entgiftung/167-entgiftung__bild-215.png",
         "SkillImages/Skills/260-laeuterung/260-laeuterung__bild-137.png"
@@ -2093,7 +2093,7 @@
     "819cdabdc2bd85c6cfaa052f721e79eeb72dbdde66b906851a072bede837efa5": {
       "path": "SkillImages/Skills/258-erdsaeule/258-erdsaeule__bild-138.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Erdsäule.png",
+        "E:/Celest_Images/skills/linked/Erdsäule.png",
         "SkillImages/Quellen/Magier über den schwebenden Ruinen.png",
         "SkillImages/Skills/258-erdsaeule/258-erdsaeule__bild-138.png"
       ]
@@ -2101,7 +2101,7 @@
     "152d9814c75ee7c14b1323bf0527b98a8102ca9a00f58071aaae0fcc3beeba63": {
       "path": "SkillImages/Skills/256-felsensalve/256-felsensalve__bild-139.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Felssalve.png",
+        "E:/Celest_Images/skills/linked/Felssalve.png",
         "SkillImages/Quellen/Magischer Steinhagel in den Burgruinen.png",
         "SkillImages/Skills/256-felsensalve/256-felsensalve__bild-139.png"
       ]
@@ -2109,7 +2109,7 @@
     "482dfa0ab61591c64ad00c7071432c60fa147a84186abbb2d95ab73b7a6c74df": {
       "path": "SkillImages/Skills/088-salve/088-salve__bild-140.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Salve.png",
+        "E:/Celest_Images/skills/linked/Salve.png",
         "SkillImages/Quellen/Dreifacher Pfeilhagel im Burgruinengefecht.png",
         "SkillImages/Skills/088-salve/088-salve__bild-140.png"
       ]
@@ -2117,7 +2117,7 @@
     "fd3166be24aeb43f72615e60327372fc740c2482ad30c0b512d1b452d0547c4d": {
       "path": "SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/reflexe.png",
+        "E:/Celest_Images/skills/linked/reflexe.png",
         "SkillImages/Quellen/reflexe.png",
         "SkillImages/Skills/183-gute-reflexe/183-gute-reflexe__bild-141.png"
       ]
@@ -2125,7 +2125,7 @@
     "f44989593fae2642d640f2fa01556a609a8fa0abc358e5cf78eedbf14d8ec9f4": {
       "path": "SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Hinterhältiger Pfeil.png",
+        "E:/Celest_Images/skills/linked/Hinterhältiger Pfeil.png",
         "SkillImages/Quellen/Magischer Pfeil im Ruinenkampf.png",
         "SkillImages/Skills/184-hinterhaeltiger-pfeil/184-hinterhaeltiger-pfeil__bild-142.png"
       ]
@@ -2133,7 +2133,7 @@
     "19738d8209715b23a0aa6f08a82e13197e4fe48eccbccd8c749b7fb6919ced00": {
       "path": "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schockschuss.png",
+        "E:/Celest_Images/skills/linked/Schockschuss.png",
         "SkillImages/Quellen/Blitzpfeil über den Ruinen.png",
         "SkillImages/Skills/097-schockschuss/097-schockschuss__bild-143.png"
       ]
@@ -2141,7 +2141,7 @@
     "1d2be8b7d29b25e7fc209f3b64da6dc108c89742860eda71b3e5927743a5d487": {
       "path": "SkillImages/Skills/192-macht-des-felsens/192-macht-des-felsens__bild-144.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des felsens.png",
+        "E:/Celest_Images/skills/linked/macht des felsens.png",
         "SkillImages/Quellen/macht des felsens.png",
         "SkillImages/Skills/192-macht-des-felsens/192-macht-des-felsens__bild-144.png"
       ]
@@ -2149,7 +2149,7 @@
     "48fccf029675152b42e62c6a7cd0b27771c42c8112e9e4c3c10c5c6c6ffdf9f3": {
       "path": "SkillImages/Skills/225-macht-des-geistes/225-macht-des-geistes__bild-145.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des geistes.png",
+        "E:/Celest_Images/skills/linked/macht des geistes.png",
         "SkillImages/Quellen/macht des geistes.png",
         "SkillImages/Skills/225-macht-des-geistes/225-macht-des-geistes__bild-145.png"
       ]
@@ -2157,7 +2157,7 @@
     "49df00b0a7938c0b5e2248b58ec03ba296a53c7d0c47d1ed93a6a65384fc5807": {
       "path": "SkillImages/Skills/224-macht-des-feuers/224-macht-des-feuers__bild-146.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des feuers.png",
+        "E:/Celest_Images/skills/linked/macht des feuers.png",
         "SkillImages/Quellen/macht des feuers.png",
         "SkillImages/Skills/224-macht-des-feuers/224-macht-des-feuers__bild-146.png"
       ]
@@ -2165,7 +2165,7 @@
     "312ef94b1ffd14ba26b86ffa847f0051e7c6443386f84130de5e20acd118323f": {
       "path": "SkillImages/Skills/193-macht-des-wassers/193-macht-des-wassers__bild-147.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des wassers.png",
+        "E:/Celest_Images/skills/linked/macht des wassers.png",
         "SkillImages/Quellen/macht des wassers.png",
         "SkillImages/Skills/193-macht-des-wassers/193-macht-des-wassers__bild-147.png"
       ]
@@ -2173,7 +2173,7 @@
     "8fb865ae37e0363e87bea95d0ec13f7afdbee3a2411edd6ca96ee059c899ab33": {
       "path": "SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/verräter-schurke.png",
+        "E:/Celest_Images/skills/linked/verräter-schurke.png",
         "SkillImages/Quellen/verräter-schurke.png",
         "SkillImages/Skills/146-list-des-schurken/146-list-des-schurken__bild-148.png"
       ]
@@ -2181,7 +2181,7 @@
     "737439f592398ed59538008c97aa2870bd68316a00fe51167db2f015a0bfd940": {
       "path": "SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/hartes training.png",
+        "E:/Celest_Images/skills/linked/hartes training.png",
         "SkillImages/Quellen/hartes training.png",
         "SkillImages/Skills/187-hartes-training/187-hartes-training__bild-149.png"
       ]
@@ -2189,7 +2189,7 @@
     "69f3d683d6f25cb6275048041323c1393ee8330c1d8903768143a743857ed9b4": {
       "path": "SkillImages/Skills/115-ueberschallklinge/115-ueberschallklinge__bild-150.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/überschallschlag.png",
+        "E:/Celest_Images/skills/linked/überschallschlag.png",
         "SkillImages/Quellen/überschallschlag.png",
         "SkillImages/Skills/115-ueberschallklinge/115-ueberschallklinge__bild-150.png"
       ]
@@ -2197,7 +2197,7 @@
     "cf7a97d19ec4d08a453051ed2773bc6f6738dfd2992d70f03db6efd811f5ac26": {
       "path": "SkillImages/Skills/238-attentaeter/238-attentaeter__bild-151.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/attentäter.png",
+        "E:/Celest_Images/skills/linked/attentäter.png",
         "SkillImages/Quellen/attentäter.png",
         "SkillImages/Skills/238-attentaeter/238-attentaeter__bild-151.png"
       ]
@@ -2205,7 +2205,7 @@
     "e4ead230290d295f2064ed0a642e92a14f99144a643ba6b1f1d0d8176d6288c4": {
       "path": "SkillImages/Skills/241-zahl-der-opfer/241-zahl-der-opfer__bild-152.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Nekromantische Seelen im violetten Wirbel.png",
+        "E:/Celest_Images/skills/linked/Nekromantische Seelen im violetten Wirbel.png",
         "SkillImages/Quellen/Nekromantische Seelen im violetten Wirbel.png",
         "SkillImages/Skills/241-zahl-der-opfer/241-zahl-der-opfer__bild-152.png"
       ]
@@ -2213,7 +2213,7 @@
     "4ce25fcb3260bb5aaf7b0a7fbe09699a92d4ce55eca81a3523a894f8ee789c41": {
       "path": "SkillImages/Skills/114-ueberlebenswille/114-ueberlebenswille__bild-153.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Überlebenswille.png",
+        "E:/Celest_Images/skills/linked/Überlebenswille.png",
         "SkillImages/Quellen/Blutroter Krieger im letzten Gefecht.png",
         "SkillImages/Skills/114-ueberlebenswille/114-ueberlebenswille__bild-153.png"
       ]
@@ -2221,7 +2221,7 @@
     "e7c7ebf4024a1390cfb8a138eced5b543d5ef6bc8510f393026f77548f3d48e6": {
       "path": "SkillImages/Skills/079-mentale-erweiterung/079-mentale-erweiterung__bild-154.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Mentale Erweiterung.png",
+        "E:/Celest_Images/skills/linked/Mentale Erweiterung.png",
         "SkillImages/Quellen/Astrale Meditation mit leuchtendem Geist.png",
         "SkillImages/Skills/079-mentale-erweiterung/079-mentale-erweiterung__bild-154.png"
       ]
@@ -2229,7 +2229,7 @@
     "35ff4dff94e6d6fb8e6952f887cdb138ea7a93aa3b4746c2ea0cad0aa8d133cf": {
       "path": "SkillImages/Skills/080-beweglichkeit/080-beweglichkeit__bild-155.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Beweglichkeit.png",
+        "E:/Celest_Images/skills/linked/Beweglichkeit.png",
         "SkillImages/Quellen/Schattenläufer im roten Sturm.png",
         "SkillImages/Skills/080-beweglichkeit/080-beweglichkeit__bild-155.png"
       ]
@@ -2237,7 +2237,7 @@
     "ba4d38538c8b9373a50b4f458fb5f5f0996c0c87ecb37b4b9844691eec5aa960": {
       "path": "SkillImages/Skills/070-kunai-todesstoss/070-kunai-todesstoss__bild-156.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Kunai Todesstoß.png",
+        "E:/Celest_Images/skills/linked/Kunai Todesstoß.png",
         "SkillImages/Quellen/Dramatischer Kunai-Treffer im Dunkeln.png",
         "SkillImages/Skills/070-kunai-todesstoss/070-kunai-todesstoss__bild-156.png"
       ]
@@ -2245,7 +2245,7 @@
     "fb127c7e21ad57aba715f61372d18644cd3d9dfdd48476cc5cf0a26cd45ccc19": {
       "path": "SkillImages/Skills/261-dornige-rose/261-dornige-rose__bild-157.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Dornige Rosen.png",
+        "E:/Celest_Images/skills/linked/Dornige Rosen.png",
         "SkillImages/Quellen/Dornige Rosen im magischen Zwielicht.png",
         "SkillImages/Skills/261-dornige-rose/261-dornige-rose__bild-157.png"
       ]
@@ -2253,7 +2253,7 @@
     "8eb9c287f686e33c84a8f38f833589b7032058d7b721eafd5d066244a4c9a8f7": {
       "path": "SkillImages/Skills/005-adaption/005-adaption__bild-158.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Adaption.png",
+        "E:/Celest_Images/skills/linked/Adaption.png",
         "SkillImages/Quellen/Krieger der fünf Kampfstile.png",
         "SkillImages/Skills/005-adaption/005-adaption__bild-158.png"
       ]
@@ -2261,7 +2261,7 @@
     "3b64cb0b1964b7b7ed263c0a9c29b5747b5c04ac02b4556693e5a93cfc172d36": {
       "path": "SkillImages/Skills/212-himmelsbrecher/212-himmelsbrecher__bild-159.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Himmelsbrecher.png",
+        "E:/Celest_Images/skills/linked/Himmelsbrecher.png",
         "SkillImages/Quellen/ChatGPT-Bild 29. Okt. 2026, 17_28_41.png",
         "SkillImages/Skills/212-himmelsbrecher/212-himmelsbrecher__bild-159.png"
       ]
@@ -2269,7 +2269,7 @@
     "0d530a22417dcf58ca2b75b5802c94c64283401f0f60f8c56da7fcfb632338bf": {
       "path": "SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Energie der Wut.png",
+        "E:/Celest_Images/skills/linked/Energie der Wut.png",
         "SkillImages/Quellen/Berserker im roten Energiewirbel.png",
         "SkillImages/Skills/161-energie-der-wut/161-energie-der-wut__bild-160.png"
       ]
@@ -2277,7 +2277,7 @@
     "a5ccb5a6f7c9da6eb436e5170e6d634dad5a06c2eb726df655327a5bb93aeb38": {
       "path": "SkillImages/Skills/128-wutklinge/128-wutklinge__bild-161.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Wutklinge.png",
+        "E:/Celest_Images/skills/linked/Wutklinge.png",
         "SkillImages/Quellen/Blutfeuer des Berserkers.png",
         "SkillImages/Skills/128-wutklinge/128-wutklinge__bild-161.png"
       ]
@@ -2285,7 +2285,7 @@
     "9fdb700ae50f0d496aaf0818b7bb3e79cb43ce23fab0a91f2e45d16be0358335": {
       "path": "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Berserker im roten Wirbelsturm.png",
+        "E:/Celest_Images/skills/Berserker im roten Wirbelsturm.png",
         "SkillImages/Quellen/Berserker im roten Wirbelsturm.png",
         "SkillImages/Unzugeordnet/109-sturm-der-wut__bild-162.png"
       ]
@@ -2293,7 +2293,7 @@
     "2264ea7399be5f58b44cbaf9942a2a9e1bedafff21c9e640aa3f219b8f8885fa": {
       "path": "SkillImages/Skills/096-schmetterschlag/096-schmetterschlag__bild-163.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schmetterschlag.png",
+        "E:/Celest_Images/skills/linked/Schmetterschlag.png",
         "SkillImages/Quellen/Barbarischer Axehieb mit glühenden Erdspalten.png",
         "SkillImages/Skills/096-schmetterschlag/096-schmetterschlag__bild-163.png"
       ]
@@ -2301,28 +2301,28 @@
     "5ca83450ca9d1323c4c2e6a1d273ac5a298c6d1830c259ed2411e7541ed7e898": {
       "path": "SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Flinke füße.png",
+        "E:/Celest_Images/skills/linked/Flinke füße.png",
         "SkillImages/Skills/191-flinke-fuesse/191-flinke-fuesse__bild-164.png"
       ]
     },
     "4dfc177b82d35517490a99b15211d0eda7dea575414e1e16764f5af93635f223": {
       "path": "SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Lichtwaffe.png",
+        "E:/Celest_Images/skills/linked/Lichtwaffe.png",
         "SkillImages/Skills/195-lichtwaffe/195-lichtwaffe__bild-165.png"
       ]
     },
     "766a7e6379078bf2ebcf9e9f7cebe94f7c202738a32ad64762f8e207dbb4048e": {
       "path": "SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/alles im fluss.png",
+        "E:/Celest_Images/skills/linked/alles im fluss.png",
         "SkillImages/Skills/166-alles-im-fluss/166-alles-im-fluss__bild-166.png"
       ]
     },
     "0ce501cf0ec2a5133a42f9bf3003249e43367655ca640f30d25c226d9dd80e04": {
       "path": "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/strahlende rüstung.png",
+        "E:/Celest_Images/skills/linked/strahlende rüstung.png",
         "SkillImages/Skills/107-staehlerne-ruestung/107-staehlerne-ruestung__bild-193.png",
         "SkillImages/Skills/196-strahlende-ruestung/196-strahlende-ruestung__bild-167.png"
       ]
@@ -2330,49 +2330,49 @@
     "700977de9086a9fe079dcf7197f033aaf61e5cb3885eccc9503bd4190a7f9260": {
       "path": "SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/auroras segen.png",
+        "E:/Celest_Images/skills/linked/auroras segen.png",
         "SkillImages/Skills/197-aurora-segen/197-aurora-segen__bild-168.png"
       ]
     },
     "2810797a16c6500773417230a8cd280ccd4e3f0f33bb735cd05e23f7e9bd85de": {
       "path": "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/macht des Begleiters.png",
+        "E:/Celest_Images/skills/linked/macht des Begleiters.png",
         "SkillImages/Skills/150-macht-des-begleiters/150-macht-des-begleiters__bild-169.png"
       ]
     },
     "ec21e4650f5ffba620be235032d50264c43c4105f93aabddf30500ebc12fdf04": {
       "path": "SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/Verstärkung des Körpers.png",
+        "E:/Celest_Images/skills/new/Verstärkung des Körpers.png",
         "SkillImages/Skills/075-verstaerkung-des-koerpers/075-verstaerkung-des-koerpers__bild-170.png"
       ]
     },
     "a8153e29bcec4bd39e054c483c9ea294e9087e994c7d96f810b185d058c86d51": {
       "path": "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Zurückrufen.png",
+        "E:/Celest_Images/skills/linked/Zurückrufen.png",
         "SkillImages/Skills/137-zurueckrufen/137-zurueckrufen__bild-171.png"
       ]
     },
     "3c73e026364ba1b0a8c2ca855e3c1361fcd9373c34684c69e40b35000371bc51": {
       "path": "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Beschwörung.png",
+        "E:/Celest_Images/skills/linked/Beschwörung.png",
         "SkillImages/Skills/136-beschwoeren/136-beschwoeren__bild-172.png"
       ]
     },
     "b3afa29877a4551f51da10e22e162d6e638641a895ce3c440055f8b73be8437c": {
       "path": "SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Arkane Aufladung.png",
+        "E:/Celest_Images/skills/linked/Arkane Aufladung.png",
         "SkillImages/Skills/181-arkane-aufladung/181-arkane-aufladung__bild-173.png"
       ]
     },
     "8240614dc8c3b45f544b5d65b5653a5897e4fb2cf3a44070aa695080dfea5fd1": {
       "path": "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Macht des Begleiters-II.png",
+        "E:/Celest_Images/skills/linked/Macht des Begleiters-II.png",
         "SkillImages/Unzugeordnet/150-macht-des-begleiters__bild-174.png"
       ]
     },
@@ -2686,7 +2686,7 @@
     "03e7eab9191b9f4a62f47e043eda57de7229b687ae331889e0039a39cb9b647d": {
       "path": "SkillImages/Quellen/Celest_Abyss_091_Schattenfalle.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schattenfalle.png",
+        "E:/Celest_Images/skills/linked/Schattenfalle.png",
         "SkillImages/Quellen/Celest_Abyss_091_Schattenfalle.png"
       ]
     },
@@ -2699,119 +2699,119 @@
     "5c52fae664fa88309927b727b65ff0ac7e99b2e30b7141b4d6aebe69781621a3": {
       "path": "SkillImages/Quellen/Drei Elemente_ Meteore, Wind und Erdbeben.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Drei Elemente_ Meteore, Wind und Erdbeben.png",
+        "E:/Celest_Images/skills/Drei Elemente_ Meteore, Wind und Erdbeben.png",
         "SkillImages/Quellen/Drei Elemente_ Meteore, Wind und Erdbeben.png"
       ]
     },
     "f55dba2a12b5c99396fba3a8944a173d0025b59a1b523706757c0d7247785cbe": {
       "path": "SkillImages/Quellen/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
+        "E:/Celest_Images/skills/linked/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png",
         "SkillImages/Quellen/Dunkle Fantasy-Ikonen_ Rüstung, Schwert und Schild.png"
       ]
     },
     "071a20b1fae2481c593f483015842e6d49895e1fd01457cd7bfb26aa00a0d040": {
       "path": "SkillImages/Quellen/Elementare Waffen-Ikonen im Fantasy-Stil.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Waffenskills1.png",
+        "E:/Celest_Images/skills/linked/Waffenskills1.png",
         "SkillImages/Quellen/Elementare Waffen-Ikonen im Fantasy-Stil.png"
       ]
     },
     "3eefda96b94e3e52fe773a84ba0c3de0e74a73c573d3eb4bcd75ee1318f6acb2": {
       "path": "SkillImages/Quellen/ersatz.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ersatz.png",
+        "E:/Celest_Images/skills/ersatz.png",
         "SkillImages/Quellen/ersatz.png"
       ]
     },
     "2d7e34a3601cb46033e1923bec6927f7c2ebf8b2d1641df535c8594bc1fd58d1": {
       "path": "SkillImages/Quellen/Schwert- und Schildmeisterschaft.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Schwert- und Schildmeisterschaft.png",
+        "E:/Celest_Images/skills/linked/Schwert- und Schildmeisterschaft.png",
         "SkillImages/Quellen/Schwert- und Schildmeisterschaft.png"
       ]
     },
     "610469cb0d9aa03f46c495fc49555ecedc45a4b314bffd7a0b3b4d0e242bd22c": {
       "path": "SkillImages/Quellen/set1.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set1.png",
+        "E:/Celest_Images/skills/set1.png",
         "SkillImages/Quellen/set1.png"
       ]
     },
     "6f62e776084da13d3ed6be54b630f6ef09a633eae3de39abf92284a2a57a16bb": {
       "path": "SkillImages/Quellen/set10.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set10.png",
+        "E:/Celest_Images/skills/set10.png",
         "SkillImages/Quellen/set10.png"
       ]
     },
     "dbc0dbb124329ff3d1948f80e829dc9bc65bfb9f9857fbfbe1bcc5b9a3f82a76": {
       "path": "SkillImages/Quellen/set2.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set2.png",
+        "E:/Celest_Images/skills/set2.png",
         "SkillImages/Quellen/set2.png"
       ]
     },
     "6a939e19d69b9f235d5fec2ac404ec010df2308fa785c759f3a281c73e47bc3d": {
       "path": "SkillImages/Quellen/set3.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set3.png",
+        "E:/Celest_Images/skills/set3.png",
         "SkillImages/Quellen/set3.png"
       ]
     },
     "e0931c5870e55eab3e6cd81025161c57a48c4715629d5fc12502d5656b859bb4": {
       "path": "SkillImages/Quellen/set4.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set4.png",
+        "E:/Celest_Images/skills/set4.png",
         "SkillImages/Quellen/set4.png"
       ]
     },
     "db2ad3157424a42bc7e5a83fe74755aa150e3ccb29fadefde584bf9fa4da8f7a": {
       "path": "SkillImages/Quellen/set5-ersatz.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set5-ersatz.png",
+        "E:/Celest_Images/skills/set5-ersatz.png",
         "SkillImages/Quellen/set5-ersatz.png"
       ]
     },
     "f28503427f87b83365f97bf4ca0f811071cf610c34f701ce01c2d7198e8c9bc1": {
       "path": "SkillImages/Quellen/set5.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set5.png",
+        "E:/Celest_Images/skills/set5.png",
         "SkillImages/Quellen/set5.png"
       ]
     },
     "1e73d0d5f1cb4a05267b9e88f614cdb557198e22d3c7a04b9845c8148d4556ca": {
       "path": "SkillImages/Quellen/set6-ersatz.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set6-ersatz.png",
+        "E:/Celest_Images/skills/set6-ersatz.png",
         "SkillImages/Quellen/set6-ersatz.png"
       ]
     },
     "0111b5d55972052bd71e10ee68d9d1d8ce80bb5bef275261d336e41ef273bddb": {
       "path": "SkillImages/Quellen/set6.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set6.png",
+        "E:/Celest_Images/skills/set6.png",
         "SkillImages/Quellen/set6.png"
       ]
     },
     "6d2b5e3f049a5c4cd9896f436887b91e715d917ae76216651fa97cfd1f5ca43d": {
       "path": "SkillImages/Quellen/set7.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set7.png",
+        "E:/Celest_Images/skills/set7.png",
         "SkillImages/Quellen/set7.png"
       ]
     },
     "8b1f7f1366e040a748b1519406389a920a923d79701617233cde9c61204f04d3": {
       "path": "SkillImages/Quellen/set8.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set8.png",
+        "E:/Celest_Images/skills/set8.png",
         "SkillImages/Quellen/set8.png"
       ]
     },
     "9bb63e6ffa484ea7289bc323e669093eca8498b2e19e842f04732551cf5c7a1e": {
       "path": "SkillImages/Quellen/set9.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set9.png",
+        "E:/Celest_Images/skills/set9.png",
         "SkillImages/Quellen/set9.png"
       ]
     },
@@ -3002,107 +3002,107 @@
       ]
     },
     "12b1f6610c641f5202b5a72f1f51a3db1a385bbc40617ee9594e753f36345239": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Barbarens Doppelaxtsturm.png",
+      "path": "E:/Celest_Images/skills/Barbarens Doppelaxtsturm.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Barbarens Doppelaxtsturm.png"
+        "E:/Celest_Images/skills/Barbarens Doppelaxtsturm.png"
       ]
     },
     "a97fe3a936a6e8485f67424e78e4c5958c912431343022019dd1d1a691e32b57": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Blutiger Sturmangriff auf dem Schlachtfeld.png",
+      "path": "E:/Celest_Images/skills/Blutiger Sturmangriff auf dem Schlachtfeld.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Blutiger Sturmangriff auf dem Schlachtfeld.png"
+        "E:/Celest_Images/skills/Blutiger Sturmangriff auf dem Schlachtfeld.png"
       ]
     },
     "7513a074db454d65506fee0cb31f0161e688e11fc78f9772bfbccc37ccc159b4": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_dunkel_weiss.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/autoattack_dunkel_weiss.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_dunkel_weiss.png"
+        "E:/Celest_Images/skills/Buffanimations/autoattack_dunkel_weiss.png"
       ]
     },
     "d6e0a39db3049bfbca628f03d127494c1cbd1ea8edb12dd7b362c5a0c6142a71": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_eisblau_violett.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/autoattack_eisblau_violett.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_eisblau_violett.png"
+        "E:/Celest_Images/skills/Buffanimations/autoattack_eisblau_violett.png"
       ]
     },
     "a6503a720a304daf778ee59cd9053f7896c3f51758c8c42c4bd19d7eff17cd24": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_gruen_gelb.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/autoattack_gruen_gelb.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/autoattack_gruen_gelb.png"
+        "E:/Celest_Images/skills/Buffanimations/autoattack_gruen_gelb.png"
       ]
     },
     "bc9ac82c3e613e227cdde3e8450d926758c82d32b8ccb2c7399ec4350198a13a": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_12-1.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_12-1.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_12-1.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_12-1.png"
       ]
     },
     "a5cabc61f13e34446a39fe0a2c40c7002370157f87d44a8132e2170334e46457": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_13-2.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_13-2.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_13-2.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 06_58_13-2.png"
       ]
     },
     "8d05ea6de10ae66667bde7b0306ac1b325c21c0a37019da52bbce62c36d2ff23": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_51-1.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_51-1.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_51-1.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_51-1.png"
       ]
     },
     "1a9973fb16a2a5586bd4f02d1a704d9354e57baefe8a37b8c0a6776075a923be": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_52-2.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_52-2.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_52-2.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_52-2.png"
       ]
     },
     "cf70efc608d94d67d7b3ade96af02f2223d0bce0d1736a4cdb9992282797c594": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_53-3.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_53-3.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_53-3.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 29. Okt. 2026, 07_51_53-3.png"
       ]
     },
     "67e66f0162cb92fe4f700fa93a39c55c72ad94318ae78599c552ac0391deb6d7": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Professioneller Pfeil-Texturatlas mit Federn und Metall.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/Professioneller Pfeil-Texturatlas mit Federn und Metall.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Professioneller Pfeil-Texturatlas mit Federn und Metall.png"
+        "E:/Celest_Images/skills/Buffanimations/Professioneller Pfeil-Texturatlas mit Federn und Metall.png"
       ]
     },
     "3dc21534db6835a5ab90f1e503212b2e4eb3b2cfc81568ca36cf225dd818737b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png",
+      "path": "SkillImages/Unzugeordnet/quelle-023-244.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/donnerndelanze.png",
+        "E:/Celest_Images/skills/new/donnerndelanze.png",
         "SkillImages/Unzugeordnet/quelle-023-244.png"
       ]
     },
     "a431df2836e9711a5aa94bfdb90d929234434d5ec4198043f240a230df9fffd7": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png",
+      "path": "SkillImages/Skills/050-feuerlanze/050-feuerlanze__bild-216.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/Flammenspeer gegen den Felsgolem.png",
+        "E:/Celest_Images/skills/new/Flammenspeer gegen den Felsgolem.png",
         "SkillImages/Skills/050-feuerlanze/050-feuerlanze__bild-216.png"
       ]
     },
     "e9407913052aaa4077afc190c1c1540bfcc259f8942304a29b493c83355c7137": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/new/siegel der erlösung.png",
+      "path": "E:/Celest_Images/skills/new/siegel der erlösung.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/siegel der erlösung.png"
+        "E:/Celest_Images/skills/new/siegel der erlösung.png"
       ]
     },
     "603c29e40b20a4a7a32b33f55d27f06289e65aab8e0fcd7b0bedd4218b7acad3": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/serverbuffs/Lichtfalke im Sturzflug gegen den Schattenkrieger.png",
+      "path": "E:/Celest_Images/skills/serverbuffs/Lichtfalke im Sturzflug gegen den Schattenkrieger.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/serverbuffs/Lichtfalke im Sturzflug gegen den Schattenkrieger.png"
+        "E:/Celest_Images/skills/serverbuffs/Lichtfalke im Sturzflug gegen den Schattenkrieger.png"
       ]
     },
     "0575c53e9edd72c4d41a543dba65d88815f9440025f5abf25a8dcf222aff9fcc": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/set11-ersatz.png",
+      "path": "E:/Celest_Images/skills/set11-ersatz.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set11-ersatz.png"
+        "E:/Celest_Images/skills/set11-ersatz.png"
       ]
     },
     "b8c58765cebe735927c4f2599087b2b80bdfe083f923d64f081190d14977d6b0": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/set11.png",
+      "path": "E:/Celest_Images/skills/set11.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/set11.png"
+        "E:/Celest_Images/skills/set11.png"
       ]
     },
     "d78ba1c2891d32287614ef56450bf0929fc168029a65162f3c87bce9db1221ec": {
@@ -3114,275 +3114,275 @@
     "e878e671c3d01d6e3490cedb3fb6d4ad9cd324e56c88cd6538c722e3ed96bf10": {
       "path": "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Weisheit des Erdweisen.png",
+        "E:/Celest_Images/skills/linked/Weisheit des Erdweisen.png",
         "SkillImages/Skills/259-weisheit-des-erdweisen/259-weisheit-des-erdweisen__bild-194.png"
       ]
     },
     "cc68ce4e13ed44038721bf1b46dfacd1fed45d4e6517861db239736c628ad782": {
       "path": "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/standhaft.png",
+        "E:/Celest_Images/skills/linked/standhaft.png",
         "SkillImages/Skills/140-standhaft/140-standhaft__bild-195.png"
       ]
     },
     "0b14fa9a6a384bb6f2bde01720ef1f4eb6ab8911db68ef7739935877c747851e": {
       "path": "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/verloren in der Dunkelheit.png",
+        "E:/Celest_Images/skills/linked/verloren in der Dunkelheit.png",
         "SkillImages/Skills/209-verloren-in-der-dunkelheit/209-verloren-in-der-dunkelheit__bild-196.png"
       ]
     },
     "66a7c46d385cd5a4328e5f1c98114f530fcc4bcda9132be4d3a8675e33bdc863": {
       "path": "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Vergessener Zauber.png",
+        "E:/Celest_Images/skills/linked/Vergessener Zauber.png",
         "SkillImages/Skills/222-vergessener-zauber/222-vergessener-zauber__bild-197.png"
       ]
     },
     "27897ed8d68e3baa52b44c162f3bb8da4dd7c81e60d1b9044e6b74a98c7ab320": {
       "path": "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/feurige leidenschaft.png",
+        "E:/Celest_Images/skills/linked/feurige leidenschaft.png",
         "SkillImages/Skills/257-feurige-leidenschaft/257-feurige-leidenschaft__bild-198.png"
       ]
     },
     "6ad22a3b72ad00754b80e3b9713c737f5268868a1ac2f05e5fccbd53ee1d86f0": {
       "path": "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Lähmung.png",
+        "E:/Celest_Images/skills/Lähmung.png",
         "SkillImages/Skills/084-laehmung/084-laehmung__bild-199.png"
       ]
     },
     "1a2e1ebfca250743ae680d3fd418552fae94b8ad4f63c1774b84449618f40bea": {
       "path": "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/abschöpfen.png",
+        "E:/Celest_Images/skills/linked/abschöpfen.png",
         "SkillImages/Skills/004-abschoepfen/004-abschoepfen__bild-200.png"
       ]
     },
     "5a344b0895cd3bc4ccf72f2ea588f22b7035a2874cde9e9c784567443393cda9": {
       "path": "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/technische Perfektion.png",
+        "E:/Celest_Images/skills/linked/technische Perfektion.png",
         "SkillImages/Skills/243-technische-perfektion/243-technische-perfektion__bild-201.png"
       ]
     },
     "7f80eebd57b0f1045db54a4b2309aaad3c98044b4b97cc51214159672ef5412e": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
+      "path": "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/weiheit des Salamanders.png",
+        "E:/Celest_Images/skills/linked/weiheit des Salamanders.png",
         "SkillImages/Skills/254-weisheit-des-salamanders/254-weisheit-des-salamanders__bild-205.png"
       ]
     },
     "ddc68473a9e391b94ce20ef44709a6476a0d49a9b81759a5191d74a8fef2dff9": {
       "path": "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ewige verderbniss.png",
+        "E:/Celest_Images/skills/ewige verderbniss.png",
         "SkillImages/Skills/129-ewige-verderbnis/129-ewige-verderbnis__bild-202.png"
       ]
     },
     "f3a2c38b3f3559d5d9281fdac37fb7663f0de89d2a4a0edce984548712b020f6": {
       "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/imunität-stark.png",
+        "E:/Celest_Images/skills/imunität-stark.png",
         "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-203.png"
       ]
     },
     "b2583d0d263d29bb1b1df4b958f5ab607974fbcf88a17d50ffbd514dfae20fc3": {
       "path": "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/gunst der Sylphen.png",
+        "E:/Celest_Images/skills/linked/gunst der Sylphen.png",
         "SkillImages/Skills/253-gunst-der-sylphen/253-gunst-der-sylphen__bild-204.png"
       ]
     },
     "673ba5d1846be973d40e41fa0f13c21987899d2b70f251cb6bec706b03a4fdf0": {
       "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/imunität.png",
+        "E:/Celest_Images/skills/imunität.png",
         "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-207.png"
       ]
     },
     "2516852f422fe07c26b425ea1953f10d58b4109e87ec2b9dd6d9c24dcdf32b7d": {
       "path": "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/imunität-II.png",
+        "E:/Celest_Images/skills/linked/imunität-II.png",
         "SkillImages/Skills/143-immunitaet/143-immunitaet__bild-208.png"
       ]
     },
     "77f93b627d77be6dcf61a3ae27d00b3ac4692264a47759e96243512d151ff1e9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png",
+      "path": "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/new/Hoffnungsschimmer.png",
+        "E:/Celest_Images/skills/new/Hoffnungsschimmer.png",
         "SkillImages/Skills/060-hoffnungsschimmer/060-hoffnungsschimmer__bild-214.png"
       ]
     },
     "0a5fb099978e7f06c8976c2d191c2722dd702966a874a4d0dcba5324347b2c0c": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png",
+      "path": "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Körperbeherschung.png",
+        "E:/Celest_Images/skills/linked/Körperbeherschung.png",
         "SkillImages/Skills/067-koerperbeherrschung/067-koerperbeherrschung__bild-213.png"
       ]
     },
     "49460c41c9496865243f6b3c93cf6e0c343070797aa257f7e40b37c61b36644a": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+      "path": "SkillImages/Skills/028-eiserner-schild/028-eiserner-schild__bild-209.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/eiserner Schild.png",
+        "E:/Celest_Images/skills/linked/eiserner Schild.png",
         "SkillImages/Skills/028-eiserner-schild/028-eiserner-schild__bild-209.png"
       ]
     },
     "aa494f7754bdba794a6a69e85bb27d0b5b59417ef724ede2459875d15e157a36": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+      "path": "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-210.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Gefrierbrand.png",
+        "E:/Celest_Images/skills/linked/Gefrierbrand.png",
         "SkillImages/Skills/054-gefrierbrand/054-gefrierbrand__bild-210.png"
       ]
     },
     "929f4290364233fceed5f1625634411fd03eaaaa23239d7b84ac5239ace8143b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png",
+      "path": "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ausweichtraining.png",
+        "E:/Celest_Images/skills/Buffanimations/Ausweichtraining.png",
         "SkillImages/Skills/142-ausweichtraining/142-ausweichtraining__bild-211.png"
       ]
     },
     "3e558fb5a8f290459656b6e4dafb41bf5560b7c2a291045749c59c81f53747ab": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png",
+      "path": "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/Opfergabe.png",
+        "E:/Celest_Images/skills/linked/Opfergabe.png",
         "SkillImages/Skills/083-opfergabe/083-opfergabe__bild-212.png"
       ]
     },
     "821930cd60ada1cbb4184cb2c8ab4401c4af7961785436d73533fd41fd78019b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png",
+      "path": "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/linked/durchburch.png",
+        "E:/Celest_Images/skills/linked/durchburch.png",
         "SkillImages/Skills/230-blutiger-durchbruch/230-blutiger-durchbruch__bild-217.png"
       ]
     },
     "394668e97e54aa30192570c8171cbc290e48693b6b54e9d530eccb4c26c19f77": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ahnenpfeile im Nebelreich.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/Ahnenpfeile im Nebelreich.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Ahnenpfeile im Nebelreich.png"
+        "E:/Celest_Images/skills/Buffanimations/Ahnenpfeile im Nebelreich.png"
       ]
     },
     "b7a4ecee7cc5c4fd8da366ededf81c3e1cc97be7fdc33dead19c514580da8b33": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+      "path": "SkillImages/Skills/186-seelensammler/186-seelensammler__bild-218.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/Seelenernte im Mondlicht.png",
+        "E:/Celest_Images/skills/Buffanimations/Seelenernte im Mondlicht.png",
         "SkillImages/Skills/186-seelensammler/186-seelensammler__bild-218.png"
       ]
     },
     "f9430ff5c9fa2cfd30254aa1065528676720f8eb32bc654d8ea39bd787335cf6": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/seelenmarker.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/seelenmarker.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/seelenmarker.png"
+        "E:/Celest_Images/skills/Buffanimations/seelenmarker.png"
       ]
     },
     "30d8705772ac2feb0ee1a489255b4c6e6098fa0a9441c8e9aa30e97561fd54c7": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/soulenergy.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/soulenergy.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/soulenergy.png"
+        "E:/Celest_Images/skills/Buffanimations/soulenergy.png"
       ]
     },
     "90d67e128065cf874d5e313db19b9695feee4660c68f1ebc9499eaf0cbb8ea3b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
+      "path": "SkillImages/Quellen/Kniender Waldläufer im goldenen Abendlicht.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Kniender Waldläufer im goldenen Abendlicht.png",
+        "E:/Celest_Images/skills/Kniender Waldläufer im goldenen Abendlicht.png",
         "SkillImages/Quellen/Kniender Waldläufer im goldenen Abendlicht.png"
       ]
     },
     "8c49635e8232c05b730c094044b731e365ff333ac30c707e76cd195edbfcfda8": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+      "path": "SkillImages/Skills/119-verbessertes-nachladen/119-verbessertes-nachladen__bild-222.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/verbessertes Nachladen.png",
+        "E:/Celest_Images/skills/verbessertes Nachladen.png",
         "SkillImages/Skills/119-verbessertes-nachladen/119-verbessertes-nachladen__bild-222.png"
       ]
     },
     "fa08b4b4e7084c63b667441833a642d20df13afffe27d1e59cccb47e6ef23788": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png",
+      "path": "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png"
+        "E:/Celest_Images/skills/Buffanimations/ChatGPT-Bild 3. Nov. 2026, 15_47_49-2.png"
       ]
     },
     "551b5841b2f0a6f50853f98a84985af92f97394c20cfd089916733b8856fd3c6": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png",
+      "path": "E:/Celest_Images/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png"
+        "E:/Celest_Images/skills/weapon animation/Leuchtendes Runenschild aus Kristall.png"
       ]
     },
     "a4c58f5aeaba729ad68471ad22a304d120a7619485622371320b9deeb59aee1b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Zerbrochener Purpur-Magieschild.png",
+      "path": "E:/Celest_Images/skills/weapon animation/Zerbrochener Purpur-Magieschild.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/weapon animation/Zerbrochener Purpur-Magieschild.png"
+        "E:/Celest_Images/skills/weapon animation/Zerbrochener Purpur-Magieschild.png"
       ]
     },
     "7e24fc0800840cb343ac6bacaf06df6adff80a6119f0a9f91601cc6e9a340b1e": {
       "path": "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Voll durchziehen.png",
+        "E:/Celest_Images/skills/Voll durchziehen.png",
         "SkillImages/Skills/122-voll-durchziehen/122-voll-durchziehen__bild-219.png"
       ]
     },
     "192e6e1c02f633709a30585d18e160cce57f5a199f025d56dc4da6c73bf785de": {
       "path": "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Unerschöpfliche Hoffnung.png",
+        "E:/Celest_Images/skills/Unerschöpfliche Hoffnung.png",
         "SkillImages/Skills/116-unerschoepfliche-hoffnung/116-unerschoepfliche-hoffnung__bild-220.png"
       ]
     },
     "7f4548870553955f81230114fc6d998d37098f3ff9b08a7f65a229cd59545ea4": {
       "path": "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/erwachen.png",
+        "E:/Celest_Images/skills/erwachen.png",
         "SkillImages/Skills/042-erwachen/042-erwachen__bild-221.png"
       ]
     },
     "bef82d7e0713e3d3e3f31962057b3706c71952c0cbf9a3c97631ada80fe9d1da": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+      "path": "SkillImages/Skills/073-lucky-strike/073-lucky-strike__bild-226.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Lucky stike.png",
+        "E:/Celest_Images/skills/Lucky stike.png",
         "SkillImages/Skills/073-lucky-strike/073-lucky-strike__bild-226.png"
       ]
     },
     "f982316a1317dbcc5438b47c145de8e75f6122114be8886ae57fb00beafc663a": {
       "path": "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Streitkobeltraining.png",
+        "E:/Celest_Images/skills/Streitkobeltraining.png",
         "SkillImages/Skills/252-streitkolbentraining/252-streitkolbentraining__bild-223.png"
       ]
     },
     "78f8b983b9922b59d28f372e8c20b9c35199b576adbda0ba773e1e4e27de3564": {
       "path": "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Eiserner Wille.png",
+        "E:/Celest_Images/skills/Eiserner Wille.png",
         "SkillImages/Skills/141-eiserner-wille/141-eiserner-wille__bild-224.png"
       ]
     },
     "6d8f6f1a733b8ebbaeb3456a7416ba6981cd7c2c9099ed51f7bdd1a000abe1ed": {
       "path": "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Das ewige wissen.png",
+        "E:/Celest_Images/skills/Das ewige wissen.png",
         "SkillImages/Skills/208-das-ewige-wissen/208-das-ewige-wissen__bild-225.png"
       ]
     },
     "1f87c385d9752adc947325702c9414c335e1c1fdf3bda779afa72eed8ba59b99": {
       "path": "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Wilde bindung.png",
+        "E:/Celest_Images/skills/Wilde bindung.png",
         "SkillImages/Skills/246-wilde-bindung/246-wilde-bindung__bild-227.png"
       ]
     },
     "5cc811c3c4a80b53a91ded55c854ea5c596132b7719817680e60842338608aa4": {
       "path": "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ausbrennen.png",
+        "E:/Celest_Images/skills/ausbrennen.png",
         "SkillImages/Skills/214-ausbrennen/214-ausbrennen__bild-228.png"
       ]
     },
     "f4395be8872e7046b068982396a640eebb02033c3cf28d536680f94a695f7360": {
       "path": "SkillImages/Quellen/Leuchtender Arkaner Kristall-1.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Assimilation.png",
-        "C:/Users/Nitram-PC/Downloads/skills/Leuchtender Arkaner Kristall-1.png",
+        "E:/Celest_Images/skills/Assimilation.png",
+        "E:/Celest_Images/skills/Leuchtender Arkaner Kristall-1.png",
         "SkillImages/Quellen/Leuchtender Arkaner Kristall-1.png",
         "SkillImages/Skills/242-assimilation/242-assimilation__bild-229.png"
       ]
@@ -3390,239 +3390,239 @@
     "74423451ed861b5e21d177867b7f4555343da0e0534276f5e69cae4e6a83e20e": {
       "path": "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Herz des Verräters.png",
+        "E:/Celest_Images/skills/Herz des Verräters.png",
         "SkillImages/Skills/189-herz-des-verraeters/189-herz-des-verraeters__bild-230.png"
       ]
     },
     "dd1410aca37897e17f36bacf848ae3d781d1e37d07b6f2b8a32ea7b65b0ecd5c": {
       "path": "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Waldläufer.png",
+        "E:/Celest_Images/skills/Waldläufer.png",
         "SkillImages/Skills/156-waldlaeufer/156-waldlaeufer__bild-231.png"
       ]
     },
     "b8a49a7f17170f40bd19e479231a2c86c1b01dccce0ef80bba958c2265008e8d": {
       "path": "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Natürlicher Schutz.png",
+        "E:/Celest_Images/skills/Natürlicher Schutz.png",
         "SkillImages/Skills/164-natuerlicher-schutz/164-natuerlicher-schutz__bild-232.png"
       ]
     },
     "566b325be768b3d35ac0e617f79f8bb18066c66d00708ed6f7a7057f5301b585": {
       "path": "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Provokation.png",
+        "E:/Celest_Images/skills/Provokation.png",
         "SkillImages/Skills/158-provozieren/158-provozieren__bild-233.png"
       ]
     },
     "f1f4361c29f216442ce1d947803c865367d139b89c7283e94efe97d1fca8ef31": {
       "path": "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Macht der Wildnis.png",
+        "E:/Celest_Images/skills/Macht der Wildnis.png",
         "SkillImages/Skills/149-macht-der-wildnis/149-macht-der-wildnis__bild-234.png"
       ]
     },
     "c3ad6b5f51fe204e8b86e54dd8d4308928136fd196216405b87eb15c4f5bb5ba": {
       "path": "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Festung des Glaubens.png",
+        "E:/Celest_Images/skills/Festung des Glaubens.png",
         "SkillImages/Skills/074-festigung-des-glaubens/074-festigung-des-glaubens__bild-235.png"
       ]
     },
     "23576901f6d2da0ca54684c3e17ab96aab7e5d3defe018a60ffc5284e0dafb47": {
       "path": "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Giftpfeil.png",
+        "E:/Celest_Images/skills/Giftpfeil.png",
         "SkillImages/Skills/152-giftpfeil/152-giftpfeil__bild-236.png"
       ]
     },
     "40a8ce713d6125427825eb3138d34eebb7f4c58ef24ba4ac32db6d6ae990c9c7": {
       "path": "SkillImages/Quellen/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
+        "E:/Celest_Images/skills/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png",
         "SkillImages/Quellen/Dreifaches Fantasy-Fertigkeiten-Triptychon-3.png"
       ]
     },
     "280352b02a29b68462dbd735044533bce5787a5e73c6277af477279b5e67d286": {
       "path": "SkillImages/Quellen/Mystischer Magier mit blauem Kristall-2.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Mystischer Magier mit blauem Kristall-2.png",
+        "E:/Celest_Images/skills/Mystischer Magier mit blauem Kristall-2.png",
         "SkillImages/Quellen/Mystischer Magier mit blauem Kristall-2.png"
       ]
     },
     "3fb0e5f46fbdf9c5e86f77f0ea6e6af7006dd9e6f3fb29ea117cfc1634eeb663": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+      "path": "SkillImages/Skills/165-aura-unterdrueckung/165-aura-unterdrueckung__bild-237.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Aura der Unterdrückung.png",
+        "E:/Celest_Images/skills/Aura der Unterdrückung.png",
         "SkillImages/Skills/165-aura-unterdrueckung/165-aura-unterdrueckung__bild-237.png"
       ]
     },
     "9806ca3245e91c05f53bfe1f67cd470270c14d7f4be6f0caf3dcb7d942eeedf5": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+      "path": "SkillImages/Skills/174-blutrausch/174-blutrausch__bild-241.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Blutrausch.png",
+        "E:/Celest_Images/skills/Blutrausch.png",
         "SkillImages/Skills/174-blutrausch/174-blutrausch__bild-241.png"
       ]
     },
     "77c1e586a6ebf4efce581e7efb4c1626108f8287557681d3cbf3245e94252fb0": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+      "path": "SkillImages/Skills/178-geist-des-feuers/178-geist-des-feuers__bild-240.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Geist des Feuers.png",
+        "E:/Celest_Images/skills/Geist des Feuers.png",
         "SkillImages/Skills/178-geist-des-feuers/178-geist-des-feuers__bild-240.png"
       ]
     },
     "dce1512bcf84ecb0aaf61a4c6c4e5a3e72253860dd134860b62d8ea1406a72d9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+      "path": "SkillImages/Skills/172-kampfinstinkt/172-kampfinstinkt__bild-242.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Kampfinstinkt.png",
+        "E:/Celest_Images/skills/Kampfinstinkt.png",
         "SkillImages/Skills/172-kampfinstinkt/172-kampfinstinkt__bild-242.png"
       ]
     },
     "392ed6c50a6388fd14b69c2eecb432835d2c0cc1b3b747c70ad8d7f76ea5c939": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+      "path": "SkillImages/Skills/190-keine-gnade/190-keine-gnade__bild-238.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Keine Gnade.png",
+        "E:/Celest_Images/skills/Keine Gnade.png",
         "SkillImages/Skills/190-keine-gnade/190-keine-gnade__bild-238.png"
       ]
     },
     "04bf407e1c846966f8fce9e5a07611ca0ea4b49dedfbb7d2b746e43be17422f0": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+      "path": "SkillImages/Skills/236-teufelspakt/236-teufelspakt__bild-239.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Teufelspakt.png",
+        "E:/Celest_Images/skills/Teufelspakt.png",
         "SkillImages/Skills/236-teufelspakt/236-teufelspakt__bild-239.png"
       ]
     },
     "6b944b2ff22c0721b9ddf11749add35a0f841233b0716a9b42eaa9832aea3f1c": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+      "path": "SkillImages/Skills/155-sechster-sinn/155-sechster-sinn__bild-251.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Sechster Sinn.png",
+        "E:/Celest_Images/skills/Sechster Sinn.png",
         "SkillImages/Skills/155-sechster-sinn/155-sechster-sinn__bild-251.png"
       ]
     },
     "98a600d3b53f44b39a363dce39e59339bc5e6ef5823192d0534b810909738dd9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+      "path": "SkillImages/Skills/223-geschwindigkeit-der-dox/223-geschwindigkeit-der-dox__bild-250.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/geschwindigkeit der Dox.png",
+        "E:/Celest_Images/skills/geschwindigkeit der Dox.png",
         "SkillImages/Skills/223-geschwindigkeit-der-dox/223-geschwindigkeit-der-dox__bild-250.png"
       ]
     },
     "a54f4cbdb4567d5acc116b5aa592b79646138911e67dfbb5cc789a0b6430728d": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+      "path": "SkillImages/Quellen/Erweiterung der Sinne.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Erweiterung der Sinne.png",
+        "E:/Celest_Images/skills/Erweiterung der Sinne.png",
         "SkillImages/Quellen/Erweiterung der Sinne.png",
         "SkillImages/Skills/147-erweckung-der-leidenschaft/147-erweckung-der-leidenschaft__bild-252.png"
       ]
     },
     "d36ba5368df2a97fa4c92dbebd3ecffee379214d6efb7eae885da14720e5b207": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+      "path": "SkillImages/Unzugeordnet/quelle-020-243.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Brecher des Lichts.png",
+        "E:/Celest_Images/skills/Brecher des Lichts.png",
         "SkillImages/Unzugeordnet/quelle-020-243.png"
       ]
     },
     "e9ccf7bb6994198d9503d720cae709a02ee6595f12260639d069677fa172dc53": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+      "path": "SkillImages/Unzugeordnet/quelle-023-245.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Donnernde Lanze.png",
+        "E:/Celest_Images/skills/Donnernde Lanze.png",
         "SkillImages/Unzugeordnet/quelle-023-245.png"
       ]
     },
     "54db399a13ab0d5bdf8edf55cc4739d00e266b4a3e4f6a43ba1e129ebc70c12b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+      "path": "SkillImages/Unzugeordnet/quelle-037-246.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/entzugspfeil.png",
+        "E:/Celest_Images/skills/entzugspfeil.png",
         "SkillImages/Unzugeordnet/quelle-037-246.png"
       ]
     },
     "e9ff65dc2a152dfbb5b02e9e76a54463cad652217266547c2f6478b8b68463c2": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+      "path": "SkillImages/Unzugeordnet/quelle-041-247.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Erste Hilfe.png",
+        "E:/Celest_Images/skills/Erste Hilfe.png",
         "SkillImages/Unzugeordnet/quelle-041-247.png"
       ]
     },
     "bb5172de8731c36ea3a7620ae6d0ab045349675c2af4da56b33c7b8f4a00a1b9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+      "path": "SkillImages/Unzugeordnet/quelle-051-248.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Feuerpfeil.png",
+        "E:/Celest_Images/skills/Feuerpfeil.png",
         "SkillImages/Unzugeordnet/quelle-051-248.png"
       ]
     },
     "b8090ef588eac6db2d06c6c2fc8870594e0d6f6f489f1e01968b66ee55def37d": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Kleine Heilung.png",
+      "path": "SkillImages/Quellen/Kleine Heilung.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Kleine Heilung.png",
+        "E:/Celest_Images/skills/Kleine Heilung.png",
         "SkillImages/Quellen/Kleine Heilung.png"
       ]
     },
     "6e3b9733256f06cddbb0632dd0b806af28bae2c128bb1ac304857430e763df61": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+      "path": "SkillImages/Unzugeordnet/quelle-065-249.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Klingentornado.png",
+        "E:/Celest_Images/skills/Klingentornado.png",
         "SkillImages/Unzugeordnet/quelle-065-249.png"
       ]
     },
     "f7925c278af998ec5b55857de70e4a557e30b181c0a0b5eb4336fc34a1935751": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+      "path": "SkillImages/Skills/006-adrenalin/006-adrenalin__bild-259.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_37-1.png",
         "SkillImages/Skills/006-adrenalin/006-adrenalin__bild-259.png"
       ]
     },
     "ce46a551de29b235bdb7410368f298d3acb288867e5361529537736ffa9f566b": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+      "path": "SkillImages/Skills/033-energie-umwandler/033-energie-umwandler__bild-258.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_38-2.png",
         "SkillImages/Skills/033-energie-umwandler/033-energie-umwandler__bild-258.png"
       ]
     },
     "e38692fe2ef7ded473618b115ff63d09c9a34fe17671eb9919dcdfd7433b816d": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+      "path": "SkillImages/Skills/123-wiederaufladung/123-wiederaufladung__bild-253.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_39-3.png",
         "SkillImages/Skills/123-wiederaufladung/123-wiederaufladung__bild-253.png"
       ]
     },
     "873619425589b717e2edd826e8f21a3cc8de0f7a32bbe259163071607b31a13d": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+      "path": "SkillImages/Skills/132-zweihaendiges-streitkolbentraining/132-zweihaendiges-streitkolbentraining__bild-257.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_40-4.png",
         "SkillImages/Skills/132-zweihaendiges-streitkolbentraining/132-zweihaendiges-streitkolbentraining__bild-257.png"
       ]
     },
     "252e1fc8cfd18235ec951c64b24f57fbd470b4c10f20e704932bcf9b5793a9f1": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+      "path": "SkillImages/Skills/145-durchhalten/145-durchhalten__bild-256.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_41-5.png",
         "SkillImages/Skills/145-durchhalten/145-durchhalten__bild-256.png"
       ]
     },
     "1c6dc7f4ee99f2b662f785ce31633559d11d51c849f3d841e00f9b229c627913": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+      "path": "SkillImages/Skills/176-ewiger-sieger/176-ewiger-sieger__bild-255.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_42-6.png",
         "SkillImages/Skills/176-ewiger-sieger/176-ewiger-sieger__bild-255.png"
       ]
     },
     "db555d5f05f86ccdc81a9d037a12de07930c905968ae8e4ccc3dadbd439f13e2": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+      "path": "SkillImages/Skills/177-ungebrochen/177-ungebrochen__bild-254.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_43-7.png",
         "SkillImages/Skills/177-ungebrochen/177-ungebrochen__bild-254.png"
       ]
     },
     "7247248cd6476f24d01b6823bed61fa01d2d5c98dc96ceb6c2d7304c7ff49ff9": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+      "path": "SkillImages/Skills/247-beharrlichkeit/247-beharrlichkeit__bild-261.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
+        "E:/Celest_Images/skills/ChatGPT-Bild 6. Nov. 2026, 01_26_44-8.png",
         "SkillImages/Skills/247-beharrlichkeit/247-beharrlichkeit__bild-261.png"
       ]
     },
     "43188a00a6c9018bfe31d76e406d13e6883117c651627d39b0bf8c7d79572870": {
-      "path": "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+      "path": "SkillImages/Skills/002-uberleben/002-uberleben__bild-260.png",
       "locations": [
-        "C:/Users/Nitram-PC/Downloads/skills/Lebensessenz.png",
+        "E:/Celest_Images/skills/Lebensessenz.png",
         "SkillImages/Skills/002-uberleben/002-uberleben__bild-260.png"
       ]
     }

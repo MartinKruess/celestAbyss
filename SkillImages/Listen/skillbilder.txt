@@ -1,6 +1,6 @@
 SKILLBILDER IM UNREAL-SPIELPROJEKT
 
-Prüfung: 2026-11-07T21:28:52.869917+00:00
+Prüfung: 2026-11-26T11:14:09.658868+00:00
 Projekt: E:\CelestAbyss_UE\CelestAbyss
 Verbindlicher Ordner: /Game/UI/Icons/Skills/Assigned
 Katalog: 255 unterschiedliche Skills.
@@ -35,10 +35,10 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 46
 086 | Präzisionsschuss | Klasse zugeordnet
 089 | Schädelspalter | Klasse zugeordnet
 095 | Schildsturm | Klasse zugeordnet
-098 | Schockwelle der Regeneration | Klasse zugeordnet
+098 | Schockwelle der Regeneration | keine Klassenzuordnung
 099 | Schrei der Unterwelt | Klasse zugeordnet
 100 | Schwäche des Fleisches | Klasse zugeordnet
-101 | Schwerter des Lichtes | Klasse zugeordnet
+101 | Schwert des Lichts | Klasse zugeordnet
 105 | Seelenernte | Klasse zugeordnet
 106 | Sprungschlag | Klasse zugeordnet
 108 | Strahlendes Aurafeld | Klasse zugeordnet
@@ -66,7 +66,7 @@ AKTIVE INKLUSIVE HEALS UND BEWEGUNG – NICHT IM ASSIGNED-ORDNER: 46
 232 | Dunkler Impuls | Klasse zugeordnet
 233 | Kriegerischer Ansturm | Klasse zugeordnet
 239 | Frostschauer | Klasse zugeordnet
-248 | Kreuzhieb | Klasse zugeordnet
+248 | Drehschlag | Klasse zugeordnet
 262 | Durchdringender Schuss | Klasse zugeordnet
 263 | Stoßgebet | Klasse zugeordnet
 

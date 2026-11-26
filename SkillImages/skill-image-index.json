@@ -1,6 +1,6 @@
 {
   "scope": "Generated from SkillImages/registry.json; not an independent source.",
-  "checkedAt": "2026-11-07T21:28:52.869917+00:00",
+  "checkedAt": "2026-11-26T11:14:09.658868+00:00",
   "inspection": "Installed asset files, SHA256 and runtime C++ mapping verified. Native test evidence is recorded separately in unreal-installation.json; no live editor rendering in this audit.",
   "summary": {
     "totalSkills": 255,
@@ -336,7 +336,9 @@
         "Archer",
         "Abenteuer",
         "Summoner",
-        "Soulseeker"
+        "Soulseeker",
+        "Butcher",
+        "Destroyer"
       ],
       "status": "selected",
       "selectedImage": {
@@ -2046,10 +2048,7 @@
       "nr": 98,
       "name": "Schockwelle der Regeneration",
       "type": "skill",
-      "classes": [
-        "Butcher",
-        "Destroyer"
-      ],
+      "classes": [],
       "status": "missing",
       "selectedImage": null,
       "draftImages": [],
@@ -2092,7 +2091,7 @@
     },
     {
       "nr": 101,
-      "name": "Schwerter des Lichtes",
+      "name": "Schwert des Lichts",
       "type": "skill",
       "classes": [
         "Healer",
@@ -4967,7 +4966,7 @@
     },
     {
       "nr": 248,
-      "name": "Kreuzhieb",
+      "name": "Drehschlag",
       "type": "skill",
       "classes": [
         "Abenteuer"
