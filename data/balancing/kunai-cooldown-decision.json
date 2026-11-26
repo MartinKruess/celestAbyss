@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-25",
+  "date": "2026-11-26",
   "number": 70,
   "name": "Kunai Todesstoß",
   "status": "windowAndHealthRecheckConfirmedAndStored",
   "cooldownStartPolicy": "afterApplicationWindowRegardlessOfUses",
   "cooldownSeconds": 16,
-  "betweenUsesSeconds": 0.4,
+  "betweenUsesSeconds": 0.5,
   "rule": "Whether one, two or three allowed applications were used, the regular cooldown begins when the application window expires. Unused applications expire with that window.",
-  "applicationWindowSeconds": 1.1,
-  "note": "The window includes its endpoint. Three eligible strikes at 0, 0.4 and 0.8 seconds leave 0.3 seconds of input margin. Each strike rechecks current target Health.",
+  "applicationWindowSeconds": 1.5,
+  "note": "The window includes its endpoint. Three eligible strikes at 0, 0.5 and 1.0 seconds leave 0.5 seconds of input margin. Each strike rechecks current target Health.",
   "recheckHealthThresholdEachUse": true,
   "aboveThresholdPolicy": "normalHitWithoutFinisherBonusOrArmorIgnoreSequenceContinues",
   "runtimeStatus": "implementedTestedAndInstalled"

@@ -113,23 +113,16 @@ void UCelestItemSlotWidget::RefreshSkillCooldown()
             }
         }
     }
-    if (SkillNumber==70 && Cooldown && Cooldown->FollowupsLeft>0 && !State->bDead &&
-        Now<=Cooldown->StartsAt && Cooldown->NextFollowupAt<=Cooldown->StartsAt+1e-6)
+    if (SkillNumber==70 && Cooldown && Now<=Cooldown->StartsAt && !State->bDead)
     {
-        const bool bReady=Now+1e-6>=Cooldown->NextFollowupAt;
-        SkillIcon->SetRenderOpacity(1.f);
-        CooldownShade->SetVisibility(ESlateVisibility::HitTestInvisible);
-        CooldownShade->SetBrushColor(bReady ? FLinearColor(.02f,.32f,.11f,.9f) : FLinearColor(.28f,.14f,.02f,.85f));
-        const double ReadyInterval=Cooldown->StartsAt-Cooldown->NextFollowupAt;
-        CooldownProgress->SetVisibility(ESlateVisibility::HitTestInvisible);
-        CooldownProgress->SetPercent(ReadyInterval>0 ? float(FMath::Clamp((Cooldown->StartsAt-Now)/ReadyInterval,0.,1.)) : 0.f);
-        const FString Prompt=bReady ? TEXT("Jetzt") : FString::Printf(TEXT("%.1f s"),FMath::CeilToDouble((Cooldown->NextFollowupAt-Now)*10.)/10.);
-        const FText Text=FText::FromString(FString::Printf(TEXT("%d×\n%s"),int32(Cooldown->FollowupsLeft),*Prompt));
-        CooldownLabel->SetJustification(ETextJustify::Center);
-        if (!CooldownLabel->GetText().EqualTo(Text)) CooldownLabel->SetText(Text);
-        return;
+        if (!Cooldown->FollowupsLeft || Cooldown->NextFollowupAt>Cooldown->StartsAt+1e-6)
+            Remaining=Duration;
+        else if (Now<Cooldown->NextFollowupAt)
+        {
+            Duration=.5;
+            Remaining=FMath::Min(Duration,FMath::CeilToDouble((Cooldown->NextFollowupAt-Now)*10.)/10.);
+        }
     }
-    CooldownShade->SetBrushColor(FLinearColor(0,0,0,.6f));
     SkillIcon->SetRenderOpacity((Remaining>0||bManaMissing)? .35f:1.f);
     CooldownShade->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
     CooldownProgress->SetVisibility(Remaining>0?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);

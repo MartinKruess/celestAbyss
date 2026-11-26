@@ -13,7 +13,7 @@ Garantie, dass der entsprechende Ausführungspfad schon existiert.
 Kunai Todesstoß 70, Hinterhältiger Pfeil 184, Innere Unruhe 169 und Bis in den
 Tot 175 sind inzwischen nativ ausgeführt, getestet und im Spielprojekt installiert.
 
-- Kunai: 1,1 Sekunden ab erstem Stoß einschließlich Endpunkt, mindestens 0,4 Sekunden
+- Kunai: 1,5 Sekunden ab erstem Stoß einschließlich Endpunkt, mindestens 0,5 Sekunden
   zwischen Anwendungen; Schwelle bei jedem Stoß neu prüfen. Oberhalb der Schwelle
   normaler Treffer ohne Finisherbonus/Rüstungsignorierung. Regulärer Cooldown
   ab Fensterende, auch bei unvollständiger Folge. Rüstungsignorierung lässt
