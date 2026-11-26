@@ -576,10 +576,14 @@ void ACelestBatchArea::Tick(float Delta)
             Intelligence.Key = TEXT("intelligence");
             Intelligence.Amount = Execution.FieldIntelligence;
             if (State->SetStatSource(LightSwordStatSource, ECelestBonusSource::Buff, {Intelligence}))
+            {
                 LightSwordBeneficiary = State;
+                State->SetLightSwordBuffEnd(LightSwordStatSource, StartedAt + Execution.Duration);
+            }
         }
         else if (!Inside && LightSwordBeneficiary.IsValid())
         {
+            LightSwordBeneficiary->SetLightSwordBuffEnd(LightSwordStatSource, 0.);
             LightSwordBeneficiary->RemoveStatSource(LightSwordStatSource);
             LightSwordBeneficiary.Reset();
         }
@@ -782,7 +786,10 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
 void ACelestBatchArea::EndPlay(const EEndPlayReason::Type Reason)
 {
     if (auto* Beneficiary = LightSwordBeneficiary.Get())
+    {
+        Beneficiary->SetLightSwordBuffEnd(LightSwordStatSource, 0.);
         Beneficiary->RemoveStatSource(LightSwordStatSource);
+    }
     auto *C = Caster.Get();
     auto *State = C ? C->GetPlayerState<ACelestPlayerState>() : nullptr;
     if (State && !Execution.Phases.IsEmpty())

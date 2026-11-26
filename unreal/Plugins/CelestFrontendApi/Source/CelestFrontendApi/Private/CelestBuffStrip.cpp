@@ -72,6 +72,12 @@ void UCelestBuffStrip::Refresh()
     {
         for(const auto& B:State->ActiveBuffs)
             if(B.Number>0&&FMath::IsFinite(B.Until)&&B.Until>Now)Sorted.Add(B);
+        if (State->LightSwordBuffUntil > Now)
+        {
+            auto& Field = Sorted.AddDefaulted_GetRef();
+            Field.Number = 101;
+            Field.Until = State->LightSwordBuffUntil;
+        }
         for(const auto& D:State->Debuffs)if(D.Number>0&&D.Until>Now)
         {
             auto* Existing=Sorted.FindByPredicate([&](const auto& B){return B.Number==-D.Number;});
@@ -98,11 +104,12 @@ void UCelestBuffStrip::Refresh()
             const auto* S=State->Skills.FindByPredicate([&](const auto& V){return V.Number==FMath::Abs(B.Number);});
             const FString Name=S&&!S->Name.IsEmpty()?S->Name:(FString(B.Number<0?TEXT("Debuff "):TEXT("Buff "))+FString::FromInt(FMath::Abs(B.Number)));
             const bool bDebuff=B.Number<0;
-            const TCHAR* Category=bDebuff ? TEXT("Debuff") :
+            const bool bLightSwordField = B.Number == 101;
+            const TCHAR* Category=bLightSwordField ? TEXT("Feldbuff") : bDebuff ? TEXT("Debuff") :
                 S && S->TooltipCategory.StartsWith(TEXT("Gruppenbuff")) ? TEXT("Gruppenbuff") : TEXT("Selbstbuff");
-            Tooltips[B.Number]->Update(Name, Category, S && !bDebuff ? S->Description : FString(),
+            Tooltips[B.Number]->Update(Name, Category, bLightSwordField ? FString(TEXT("Deine Intelligenz ist im Lichtkreis erhöht.")) : S && !bDebuff ? S->Description : FString(),
                 B.Until == MAX_dbl ? MAX_dbl : B.Until - Now,
-                S && !bDebuff ? BuffValues(*S, B) : TArray<TPair<FString,FString>>());
+                S && !bDebuff && !bLightSwordField ? BuffValues(*S, B) : TArray<TPair<FString,FString>>());
         }
     }
     TArray<int32> Removed;

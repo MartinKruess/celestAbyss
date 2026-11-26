@@ -26,6 +26,7 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Stamina, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, Skills, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, SkillCooldowns, COND_OwnerOnly);
+    DOREPLIFETIME_CONDITION(ACelestPlayerState, LightSwordBuffUntil, COND_OwnerOnly);
     DOREPLIFETIME_CONDITION(ACelestPlayerState, ActiveBuffs, COND_OwnerOnly);
     DOREPLIFETIME(ACelestPlayerState, Debuffs);
     DOREPLIFETIME(ACelestPlayerState,StealthActiveUntil);
@@ -40,6 +41,8 @@ void ACelestPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
 void ACelestPlayerState::OnStatsChanged() { StatsChanged.Broadcast(); }
 void ACelestPlayerState::Load(const FCelestAdmission& Admission)
 {
+    LightSwordFieldEnds.Reset();
+    LightSwordBuffUntil = 0.;
     ++CombatLifeId;
     if (!HasAuthority()) return;
     GetWorldTimerManager().ClearTimer(StealthTimer);bStealthWasHidden=false;StealthActiveUntil=StealthFullAt=StealthRevealEnd=StealthWarmup=0;
@@ -79,6 +82,8 @@ void ACelestPlayerState::EndPlay(const EEndPlayReason::Type Reason)
 { GetWorldTimerManager().ClearTimer(StealthTimer);GetWorldTimerManager().ClearTimer(PassiveDrainTimer); GetWorldTimerManager().ClearTimer(DebuffTimer); GetWorldTimerManager().ClearTimer(BuffExpiryTimer); GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer); Super::EndPlay(Reason); }
 void ACelestPlayerState::Deactivate()
 {
+    LightSwordFieldEnds.Reset();
+    LightSwordBuffUntil = 0.;
     ++CombatLifeId;
     if (!HasAuthority()) return;
     GetWorldTimerManager().ClearTimer(StealthTimer);bStealthWasHidden=false;StealthActiveUntil=StealthFullAt=StealthRevealEnd=StealthWarmup=0;
@@ -153,6 +158,21 @@ FCelestPlayState ACelestPlayerState::Snapshot() const
     {auto Saved=B;if(B.Number==188){Saved.StealthDelayRemaining=FMath::Max(0.,B.StealthReadyAt-Now);Saved.StealthRevealRemaining=FMath::Min(B.Until-Now,FMath::Max(0.,B.StealthRevealUntil-Now));}Saved.RemainingSeconds=(B.Number==240||B.Number==158)?0:FMath::Min(86400.,B.Until-Now);Saved.Until=0;Result.ActiveBuffs.Add(Saved);}
     Result.CurrentHealth = Health.Current; Result.CurrentMana = Mana.Current; return Result;
 }
+void ACelestPlayerState::SetLightSwordBuffEnd(FName Source, double Until)
+{
+    if (Until > 0.) LightSwordFieldEnds.Add(Source, Until);
+    else LightSwordFieldEnds.Remove(Source);
+    double Latest = 0.;
+    for (const auto& Entry : LightSwordFieldEnds)
+        Latest = FMath::Max(Latest, Entry.Value);
+    if (LightSwordBuffUntil != Latest)
+    {
+        LightSwordBuffUntil = Latest;
+        OnStatsChanged();
+        ForceNetUpdate();
+    }
+}
+
 bool ACelestPlayerState::SetStatSource(FName ID, ECelestBonusSource Kind, const TArray<FCelestStatBonus>& Bonuses)
 {
     if (!HasAuthority() || !bCharacterLoaded || ID.IsNone() || Bonuses.Num() > 64 || (!Sources.Contains(ID) && Sources.Num() >= 256)) return false;

@@ -99,6 +99,8 @@ public:
     bool ShouldResistStatus(FName Status,double Roll) const;
     double SchoolDamageReduction(FName School) const;
     double RandomSkillDamageBonus() const;
+    UPROPERTY(ReplicatedUsing=OnStatsChanged) double LightSwordBuffUntil = 0.;
+    void SetLightSwordBuffEnd(FName Source, double Until);
     double BuffSkillDamageBonus(int32 Number,bool bPhysical) const;
     TMap<TWeakObjectPtr<AActor>,double> AreaMagicalAttackBonuses;
     double UnderworldProtectionUntil=0;
@@ -151,6 +153,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SpendMana(double Amount);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RestoreMana(double Amount);
 private:
+    TMap<FName,double> LightSwordFieldEnds;
     FCelestStatProfile Profile;
     TMap<FName, TArray<FCelestStatBonus>> Sources;
     TMap<FName, ECelestBonusSource> SourceKinds;
