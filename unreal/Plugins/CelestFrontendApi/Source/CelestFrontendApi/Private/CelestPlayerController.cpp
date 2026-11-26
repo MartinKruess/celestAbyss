@@ -359,12 +359,13 @@ void ACelestPlayerController::ToggleMenu()
     auto* Flow = GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!Flow || (Flow->GetStep() != ECelestFrontendStep::Playing && Flow->GetStep() != ECelestFrontendStep::Saving)) return;
     if (!GameMenu) GameMenu = CreateWidget<UCelestGameMenu>(this);
+    if (GameMenu->IsInViewport() && Flow->GetStep() == ECelestFrontendStep::Saving) return;
     if (CharacterWindow) CharacterWindow->RemoveFromParent();
     if (SkillsWindow) SkillsWindow->RemoveFromParent();
     CloseInventoryWindows();
-    if (GameMenu->IsInViewport() && Flow->GetStep() != ECelestFrontendStep::Saving)
+    if (GameMenu->IsInViewport())
     { GameMenu->RemoveFromParent(); }
-    else { GameMenu->AddToViewport(IsDead()?200:0); }
+    else { GameMenu->AddToViewport(IsDead()?200:20); }
     ApplyGameInputMode();
 }
 void ACelestPlayerController::OnRep_PlayerState()
@@ -443,12 +444,26 @@ void ACelestPlayerController::ToggleInventory()
 void ACelestPlayerController::OpenCompanionFormation(int32 Slot)
 {
     const auto* State=GetPlayerState<ACelestPlayerState>();
-    if (Slot<0 || IsDead() || !bEnteredGame || !State || !State->bCharacterLoaded ||
-        !State->Progress.Companions.ContainsByPredicate([Slot](const auto& Pet){return Pet.FormationSlot==Slot;})) return;
+    if (IsDead() || !bEnteredGame || !State || !State->bCharacterLoaded) return;
+    const auto& Companions=State->Progress.Companions;
+    auto HasCompanion=[&Companions](int32 Index)
+    {
+        return Index>=0 && Companions.ContainsByPredicate([Index](const auto& Pet){return Pet.FormationSlot==Index;});
+    };
+    if (Slot==INDEX_NONE)
+    {
+        Slot=GetCompanionSelection();
+        if (!HasCompanion(Slot))
+        {
+            const auto* First=Companions.FindByPredicate([](const auto& Pet){return Pet.FormationSlot>=0;});
+            Slot=First ? First->FormationSlot : INDEX_NONE;
+        }
+    }
+    else if (!HasCompanion(Slot)) return;
     const auto* Flow=GetGameInstance()->GetSubsystem<UCelestFrontendFlowSubsystem>();
     if (!Flow || Flow->GetStep()!=ECelestFrontendStep::Playing) return;
     if (!InventoryWindow) InventoryWindow=CreateWidget<UCelestInventoryWidget>(this);
-    if (Slot!=GetCompanionSelection()) SelectCompanionSlot(Slot);
+    if (Slot!=INDEX_NONE && Slot!=GetCompanionSelection()) SelectCompanionSlot(Slot);
     InventoryWindow->SetStandaloneCompanionFormation(true);
     if (!InventoryWindow->IsInViewport()) InventoryWindow->AddToViewport(5);
     ApplyGameInputMode();
