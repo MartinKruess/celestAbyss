@@ -105,7 +105,7 @@ void UCelestGameMenu::NativeOnInitialized()
     };
     auto* Header=WidgetTree->ConstructWidget<UHorizontalBox>();
     Column->AddChildToVerticalBox(Header)->SetPadding(FMargin(4,0,4,9));
-    auto* Heading=Header->AddChildToHorizontalBox(MakeText(TEXT("Spielmenü"),CelestUi::EventFont(18),CelestUi::Ink()));
+    auto* Heading=Header->AddChildToHorizontalBox(MakeText(TEXT("Spielmenü"),CelestUi::EventFont(17),CelestUi::Ink()));
     Heading->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     Heading->SetVerticalAlignment(VAlign_Center);
     auto* CloseFrame=WidgetTree->ConstructWidget<USizeBox>();
