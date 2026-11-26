@@ -7,6 +7,8 @@ class UBorder;
 class UButton;
 class UNativeWidgetHost;
 class UScrollBox;
+class UUniformGridPanel;
+class UVerticalBox;
 
 UCLASS()
 class CELESTFRONTENDAPI_API UCelestGameMenu : public UUserWidget
@@ -26,7 +28,9 @@ private:
     };
 
     void RefreshStatus();
-    UFUNCTION() void Resume();
+    void UpdateTileColumns(double ViewportWidth);
+    UFUNCTION() FEventReply OnBackdropMouseDown(FGeometry Geometry, const FPointerEvent& Event);
+    UFUNCTION() void CloseMenu();
     UFUNCTION() void Characters();
     UFUNCTION() void Logout();
     UFUNCTION() void Quit();
@@ -37,8 +41,11 @@ private:
     UPROPERTY(Transient) TObjectPtr<UBorder> Panel;
     UPROPERTY(Transient) TObjectPtr<UButton> CloseButton;
     UPROPERTY(Transient) TObjectPtr<UScrollBox> MenuScroll;
+    UPROPERTY(Transient) TObjectPtr<UVerticalBox> Sections;
+    UPROPERTY(Transient) TArray<TObjectPtr<UUniformGridPanel>> TileGroups;
     UPROPERTY(Transient) TObjectPtr<UTextBlock> Status;
     FDelegateHandle FlowHandle;
     TArray<FTileIcon> TileIcons;
+    int32 TileColumns=4;
     float SlideElapsed=0.f;
 };
