@@ -1695,3 +1695,7 @@ Die drei Korrekturen wurden danach ins Hauptspiel installiert. Die Permafrost-Mi
 Der HUD-Hover zeigt Name und, bei befristeten Buffs, den laufenden Countdown in derselben Zeile. Bei Toggles wie Permafrost oder Provozieren steht nur der Name. Darunter folgen die Wirkungswerte. Beim Spieler kommen die Werte aus den vorhandenen Tooltipspalten des aktiven Buffrangs. Aktivierungskosten, Castdauer und Cooldown erscheinen weiterhin im Skilltooltip.
 
 Begleiter-Hover verwenden die vorhandenen aktiven Support-Ränge je Begleiter und Effekt. Die zwei Ablaufzeiten gehen nur an den Besitzer. Erneutes Wirken auf demselben Rang aktualisiert den Countdown. Die native Regression prüft die Titelzeile, den aktiven Rang, die Auswahl der Wertzeilen und die Ablaufzeiten der beiden Begleiterbuffs. Ausführliche Debuff- und Bossreaktionshinweise sind nach wie vor Teil der HUD-Aufgabe.
+
+### Lunare Inkarnation (#206)
+
+Die Heiler-Übersicht spielt an Station 206 den freigegebenen Effekt mit derselben Sichel, denselben Lichtbahnen und Materialien wie das Spielasset ab. Die portable Level Sequence `/Game/Combat/VFX/HealerSkills/LS_LunareInkarnation_206` dauert 5,8 Sekunden und enthält ausschließlich den visuellen Effekt. Die liegende Figur gehört zur Vorschau.

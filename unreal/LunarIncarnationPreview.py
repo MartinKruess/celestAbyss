@@ -97,8 +97,37 @@ def moon_object(actors, origin):
     return actor, component.create_dynamic_material_instance(0)
 
 
+def moon_values(age):
+    appear=min(1.,max(0.,age/.48))
+    fade=min(1.,max(0.,(FINISH-age)/.65))
+    pulse=math.exp(-((age-3.98)/.23)**2)
+    return .001+.999*appear*fade, (.82+.85*pulse)*appear*fade
+
+
 class LunarPreview:
-    def __init__(self, actors, origin):
+    def __init__(self, actors, origin, authoring=False):
+        if authoring:
+            self.build_geometry(actors,origin)
+        else:
+            parts = []
+            for name,z in (("SM_LunarTrails",0),("SM_LunarMoon",203)):
+                actor=actors.spawn_actor_from_class(u.StaticMeshActor,origin+V(0,0,z))
+                actor.set_actor_label("Lunare Inkarnation – "+name)
+                component=actor.static_mesh_component
+                component.set_mobility(u.ComponentMobility.MOVABLE)
+                mesh=u.load_asset("/Game/Combat/VFX/HealerSkills/"+name)
+                assert mesh,name
+                component.set_static_mesh(mesh)
+                component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+                component.set_cast_shadow(False)
+                parts.append((actor,component.create_dynamic_material_instance(0)))
+            (self.actor,self.clock),(self.moon,self.moon_light)=parts
+        model=actors.spawn_actor_from_class(u.SkeletalMeshActor,origin+V(77,15,12))
+        model.set_actor_label("Lunare Inkarnation – liegendes Ziel")
+        model.skeletal_mesh_component.set_skeletal_mesh_asset(u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"))
+        model.set_actor_rotation(u.Rotator(roll=-90,yaw=-78),False)
+
+    def build_geometry(self, actors, origin):
         self.actor = actors.spawn_actor_from_class(u.DynamicMeshActor, origin)
         self.actor.set_actor_label("Lunare Inkarnation – goldene Lichtbahn")
         component = self.actor.get_dynamic_mesh_component()
@@ -174,16 +203,9 @@ class LunarPreview:
         u.GeometryScript_MeshEdits.append_buffers_to_mesh(component.get_dynamic_mesh(),buffers)
         component.set_material(0,path_material())
         self.clock=component.create_dynamic_material_instance(0)
-        model=actors.spawn_actor_from_class(u.SkeletalMeshActor,origin+V(77,15,12))
-        model.set_actor_label("Lunare Inkarnation – liegendes Ziel")
-        model.skeletal_mesh_component.set_skeletal_mesh_asset(u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"))
-        model.set_actor_rotation(u.Rotator(roll=-90,yaw=-78),False)
-
     def update(self, age):
         self.clock.set_scalar_parameter_value("Age",age)
-        appear=min(1.,max(0.,age/.48))
-        fade=min(1.,max(0.,(FINISH-age)/.65))
-        self.moon.set_is_temporarily_hidden_in_editor(appear*fade<=0.)
-        self.moon.set_actor_scale3d(V(1,1,1)*(.001+.999*appear*fade))
-        pulse=math.exp(-((age-3.98)/.23)**2)
-        self.moon_light.set_scalar_parameter_value("Radiance",(.82+.85*pulse)*appear*fade)
+        size,radiance=moon_values(age)
+        self.moon.set_is_temporarily_hidden_in_editor(size<=.001)
+        self.moon.set_actor_scale3d(V(1,1,1)*size)
+        self.moon_light.set_scalar_parameter_value("Radiance",radiance)

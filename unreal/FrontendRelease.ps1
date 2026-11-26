@@ -66,7 +66,8 @@ function Get-HealerIceAssetPaths {
     }
 }
 function Get-HealerSkillAssetPaths {
-    foreach($name in @('M_LightSwordReviewContinuousAtlas','M_LightSwordReviewRuneField','M_Taming_Ring','M_Taming_WolfLight','SM_LightSwordAtlasContinuousReview','T_LightSwordAtlas','M_FrozenSurface')){
+    foreach($name in @('M_LightSwordReviewContinuousAtlas','M_LightSwordReviewRuneField','M_Taming_Ring','M_Taming_WolfLight','SM_LightSwordAtlasContinuousReview','T_LightSwordAtlas','M_FrozenSurface',
+            'LS_LunareInkarnation_206','SM_LunarMoon','SM_LunarTrails','M_LunarMoonPearl','M_LunarRisingGold')){
         'Combat/VFX/HealerSkills/'+$name+'.uasset'
     }
 }
