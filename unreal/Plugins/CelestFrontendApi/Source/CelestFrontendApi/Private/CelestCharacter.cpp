@@ -15,6 +15,7 @@
 #include "CelestCreature.h"
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
+#include "CelestEnergyLoopVisual.h"
 #include "CelestArrowProjectile.h"
 #include "CelestArrowFacing.h"
 #include "CelestPrototypeBow.h"
@@ -599,7 +600,7 @@ void ACelestCharacter::ReleaseMagicProjectile()
         Projectile->PassiveSource = State;
         Projectile->PassiveActionId = State->BeginTargetPassiveAction(0);
         Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, ActiveMagicVariant, SurfaceNormal,
-                                 CelestMagic::CometStyleForClass(State->Character.ClassKey));
+                                 CelestEnergyLoop::ProjectileStyle);
         // Capture the projectile's original endpoint first, then let the opt-in
         // target react to the actual release. Homing then follows its new position.
         if (auto *Training = Cast<ACelestTrainingTarget>(Target))

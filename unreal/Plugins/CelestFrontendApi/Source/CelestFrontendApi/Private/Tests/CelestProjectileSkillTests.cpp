@@ -3,6 +3,7 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
+#include "CelestEnergyLoopVisual.h"
 #include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestMagicProjectile.h"
@@ -25,6 +26,9 @@
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "Engine/World.h"
+#include "NiagaraComponent.h"
+#include "NiagaraSystem.h"
+#include "Components/SplineComponent.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestProjectileSkillTest,"Celest.ProjectileSkills.Execution",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestProjectileSkillTest::RunTest(const FString&)
@@ -70,6 +74,43 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestEqual(TEXT("Moving a skill to another hotkey cannot reset its cooldown"),Pawn->CastingSkill,0);
  TestEqual(TEXT("Moving a skill never spends additional mana"),State->Mana.Current,84.);
  State->Progress.ToolbarSkills[0].Index=0;
+
+ // Exercise the actual magical release used by all four classes. Only the
+ // launch style changes, and just one presentation component follows each shot.
+ Pawn->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+ for (const TCHAR* Class : {TEXT("luminet"), TEXT("healer"), TEXT("herbalist"), TEXT("ritualist")})
+ {
+     State->Character.ClassKey = Class;
+     TestTrue(TEXT("Class uses the shared magical auto-attack"), CelestMagic::IsMagicAutoAttackClass(Class));
+     Pawn->CastTarget = Target;
+     Pawn->ReleaseMagicProjectile();
+     ACelestMagicProjectile* Basic = nullptr;
+     for (TActorIterator<ACelestMagicProjectile> It(World); It; ++It)
+         if (It->SourceSkillNumber == 0 && !It->IsActorBeingDestroyed())
+             Basic = *It;
+     if (!TestNotNull(FString::Printf(TEXT("%s releases an auto-attack"), Class), Basic))
+         continue;
+     TestEqual(TEXT("The auto-attack launch selects Energy Loop"), Basic->Flight.VisualStyle, CelestEnergyLoop::ProjectileStyle);
+     TestEqual(TEXT("Auto-attack damage remains the magical attack stat"), Basic->DamageSnapshot, 13.);
+     TestEqual(TEXT("Auto-attack speed is unchanged"), Basic->FlightSpeed(), CelestMagic::FlightSpeed);
+     auto* Energy = Basic->FindComponentByClass<UNiagaraComponent>();
+     if (TestNotNull(TEXT("The original Energy Loop is attached"), Energy))
+     {
+         TestTrue(TEXT("The effect uses the original asset path"), Energy->GetAsset() &&
+             Energy->GetAsset()->GetPathName() == CelestEnergyLoop::SystemPath);
+         TestNotNull(TEXT("The Niagara system has a moving spline source"), Cast<USplineComponent>(Energy->GetAttachParent()));
+         TestFalse(TEXT("The old head is hidden while Energy Loop is present"), Basic->Orb->IsVisible());
+         TestTrue(TEXT("The continuous flight streak is visible"), Basic->CometTail->IsVisible());
+         Basic->ApplyLaunch();
+         TArray<UNiagaraComponent*> Components;
+         Basic->GetComponents(Components);
+         TestEqual(TEXT("Reapplying the launch does not duplicate the effect"), Components.Num(), 1);
+         const FVector Moved = Basic->GetActorLocation() + FVector(72, 80, 12);
+         Basic->SetActorLocation(Moved);
+         TestTrue(TEXT("The Energy Loop head follows the authoritative position"), Energy->GetComponentLocation().Equals(Moved));
+     }
+     Basic->Destroy();
+ }
 
  // A deterministic combat result selects the Healer's impact size exactly once.
  auto CheckEnergyStrike = [&](bool bCritical, bool bImmune)

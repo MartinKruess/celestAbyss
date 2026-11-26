@@ -8,7 +8,8 @@ if($running.Count){throw 'Target project is running'}
 . (Join-Path $PSScriptRoot 'FrontendRelease.ps1')
 Assert-FrontendRelease
 $sourceRoot=[IO.Path]::GetFullPath((Join-Path $repoRoot 'unreal/Plugins/CelestFrontendApi/Source'))
-$jobs=@()
+$descriptor = 'Plugins/CelestFrontendApi/CelestFrontendApi.uplugin'
+$jobs=@(@{source=(Join-Path $PSScriptRoot $descriptor);relative=$descriptor})
 foreach($file in Get-ChildItem -LiteralPath $sourceRoot -File -Recurse){
  $relative='Plugins/CelestFrontendApi/Source/'+[IO.Path]::GetRelativePath($sourceRoot,$file.FullName)
  $jobs+=@{source=$file.FullName;relative=$relative}
@@ -40,7 +41,7 @@ foreach($path in Get-RelocatedGreatswordAnimationPaths){
 foreach($path in Get-IceLanceV2AssetPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
-foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths))){
+foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths)+(Get-MageEnergyLoopAssetPaths))){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
 $changed=@()
@@ -83,7 +84,8 @@ if(!(Test-Path (Join-Path $repoRoot ('unreal/'+$obsoleteRelative))) -and (Test-P
 $gameConfig=Join-Path $targetRoot 'Config/DefaultGame.ini'
 $gameText=if(Test-Path -LiteralPath $gameConfig){Get-Content -LiteralPath $gameConfig -Raw}else{''}
 $cookLines=@('+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/IceVines")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerIce")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerSkills")')
-if(Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy.uasset')){
+if ((Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy.uasset')) -or
+    (Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/NS/NS_Spline_EnergyLoop.uasset'))) {
  $cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/_SplineVFX")'
 }
 $missingCookLines=@($cookLines | Where-Object { !$gameText.Contains($_) })

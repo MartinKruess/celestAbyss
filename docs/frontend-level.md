@@ -1706,3 +1706,12 @@ Begleiter-Hover verwenden die vorhandenen aktiven Support-Ränge je Begleiter un
 ### Lunare Inkarnation (#206)
 
 Die Heiler-Übersicht spielt an Station 206 den freigegebenen Effekt mit derselben Sichel, denselben Lichtbahnen und Materialien wie das Spielasset ab. Die portable Level Sequence `/Game/Combat/VFX/HealerSkills/LS_LunareInkarnation_206` dauert 5,8 Sekunden und enthält ausschließlich den visuellen Effekt. Die liegende Figur gehört zur Vorschau.
+
+## Gemeinsame Flugoptik für magische Autoangriffe
+
+Luminet, Heiler, Herbalist und Ritualist verwenden für den Autoangriff den
+türkisen Energy Loop aus Free Spline VFX. Das originale Niagara-System
+emittiert am replizierten Projektil, sodass die Partikel seiner Flugbahn
+folgen. Ein schmaler Leuchtstreif hält den Schweif auch bei schnellen Schüssen
+lesbar. Die Flugbahn, Trefferberechnung und Angriffsfrequenz verwenden den
+bestehenden Dedicated-Pfad.

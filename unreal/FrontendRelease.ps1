@@ -41,6 +41,7 @@ function Get-IceLanceV2AssetPaths {
 function Get-FrontendSourceHashes {
     $root=Split-Path $PSScriptRoot
     $paths=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Plugins/CelestFrontendApi/Source') -Recurse -File | ForEach-Object FullName)
+    $paths+=Join-Path $PSScriptRoot 'Plugins/CelestFrontendApi/CelestFrontendApi.uplugin'
     $paths+=Join-Path $PSScriptRoot 'Config/CelestProjectileCollision.ini'
     foreach($name in Get-SlimePoisonAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Poison/'+$name)}
     foreach($name in Get-SlimePetAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/Creatures/Slimes/Pets/'+$name)}
@@ -52,6 +53,7 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-IceVineAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerIceAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-MageEnergyLoopAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
     $result=[ordered]@{}
@@ -75,6 +77,15 @@ function Get-IceVineAssetPaths {
     return @(
         'Combat/VFX/IceVines/M_IceVines_FrostedCrystal.uasset',
         'Combat/VFX/IceVines/T_IceVines_SurfaceMasks.uasset'
+    )
+}
+function Get-MageEnergyLoopAssetPaths {
+    return @(
+        '_SplineVFX/NS/NS_Spline_EnergyLoop.uasset',
+        '_SplineVFX/_GenericSource/Material/MI/MI_Vfx_Basic_center_03.uasset',
+        '_SplineVFX/_GenericSource/Material/M_Vfx_Basic.uasset',
+        '_SplineVFX/_GenericSource/Texture/T_Vfx_BasicDot.uasset',
+        '_SplineVFX/_GenericSource/Texture/T_Vfx_center_03.uasset'
     )
 }
 function Get-FrontendReleaseHashes {

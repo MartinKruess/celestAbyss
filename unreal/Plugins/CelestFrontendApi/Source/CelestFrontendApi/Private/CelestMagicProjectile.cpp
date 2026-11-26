@@ -4,17 +4,52 @@
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
+#include "CelestEnergyLoopVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestPlayerState.h"
 #include "GameFramework/Controller.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SplineComponent.h"
 #include "GameFramework/GameStateBase.h"
 #include "Engine/DamageEvents.h"
 #include "Materials/MaterialInterface.h"
 #include "Net/UnrealNetwork.h"
+#include "NiagaraComponent.h"
+#include "NiagaraSystem.h"
 #include "UObject/ConstructorHelpers.h"
+
+namespace
+{
+bool AttachEnergyLoop(AActor& Projectile)
+{
+    if (Projectile.FindComponentByClass<UNiagaraComponent>())
+        return true;
+    static TSoftObjectPtr<UNiagaraSystem> System{FSoftObjectPath(CelestEnergyLoop::SystemPath)};
+    auto* Asset = System.LoadSynchronous();
+    if (!Asset)
+        return false;
+
+    auto* Spline = NewObject<USplineComponent>(&Projectile);
+    Spline->SetupAttachment(Projectile.GetRootComponent());
+    const TArray<FVector> Points{FVector::ZeroVector, FVector(100., 0., 0.)};
+    Spline->SetSplinePoints(Points, ESplineCoordinateSpace::Local);
+    Spline->RegisterComponent();
+
+    auto* Effect = NewObject<UNiagaraComponent>(&Projectile);
+    Effect->SetAutoActivate(false);
+    Effect->SetupAttachment(Spline);
+    Effect->SetAsset(Asset);
+    // The original emitters sample the moving socket at spawn. Their motes
+    // retain the world-space flight history of the projectile.
+    Effect->SetVariableFloat(TEXT("User.Progress"), 0.f);
+    Effect->SetVariableBool(TEXT("User.withHead"), true);
+    Effect->RegisterComponent();
+    Effect->Activate(true);
+    return true;
+}
+}
 ACelestMagicProjectile::ACelestMagicProjectile()
 {
     bReplicates=true; SetReplicateMovement(false); SetNetUpdateFrequency(60);
@@ -91,6 +126,8 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
         Flight.VisualStyle = VisualStyle;
     if (SourceSkillNumber == CelestHealerIce::WaterSphereSkill && WaterCrystal && WaterCrystal->GetStaticMesh())
         Flight.VisualStyle = CelestMagic::WaterSphereStyle;
+    if (SourceSkillNumber == 0 && !WaterCrystal && VisualStyle == CelestEnergyLoop::ProjectileStyle)
+        Flight.VisualStyle = VisualStyle;
     ApplyCometPalette();
     Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
@@ -181,11 +218,20 @@ void ACelestMagicProjectile::ApplyCometPalette()
         if (bShowCrystal)
             CelestHealerIce::ApplyPack(WaterCrystal->CreateDynamicMaterialInstance(0), 3, 7);
     }
-    const bool bShowComet = Flight.bActive && !bShowCrystal && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
+    const bool bEnergyLoop = Flight.bActive && Flight.VisualStyle == CelestEnergyLoop::ProjectileStyle;
+    const bool bHasEnergyLoop = bEnergyLoop && AttachEnergyLoop(*this);
+    const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
+        Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
     Orb->SetVisibility(bShowComet, true);
-    CometTail->SetVisibility(bShowComet);
+    CometTail->SetVisibility(bShowComet || bHasEnergyLoop);
     for (UStaticMeshComponent* Spark : CometSparks)
         Spark->SetVisibility(bShowComet);
+    if (bHasEnergyLoop)
+    {
+        CelestMagic::TintComet(*CometTail, FLinearColor(.005f, .62f, .83f), FLinearColor(.13f, .95f, 1.2f));
+        CometTail->SetRelativeScale3D(FVector(.031, .031, .72));
+        return;
+    }
     if (!bShowComet)
         return;
     if (Flight.VisualStyle == CelestMagic::HealerEnergyStrikeStyle)
@@ -200,14 +246,21 @@ void ACelestMagicProjectile::ApplyCometPalette()
             CelestMagic::TintComet(*Spark,CelestMagic::StrikeGold,HaloHot);
         return;
     }
-    CelestMagic::ApplyCometStyle(Orb,Flight.VisualStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,Flight.VisualStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,Flight.VisualStyle,TEXT("Tail"));
-    for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,Flight.VisualStyle,TEXT("Glow"));
+    const uint8 CometStyle = bEnergyLoop ? 3 : Flight.VisualStyle;
+    CelestMagic::ApplyCometStyle(Orb,CometStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,CometStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,CometStyle,TEXT("Tail"));
+    for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,CometStyle,TEXT("Glow"));
 }
 void ACelestMagicProjectile::UpdateCometVisual()
 {
     const FVector Current=GetActorLocation(),Movement=Current-PreviousVisualLocation;
     if(Movement.SizeSquared()>.0001)VisualDirection=Movement.GetSafeNormal();
     PreviousVisualLocation=Current;
+    if (Flight.VisualStyle == CelestEnergyLoop::ProjectileStyle && !Orb->IsVisible())
+    {
+        CometTail->SetWorldLocation(Current-VisualDirection*35.);
+        CometTail->SetWorldRotation(FRotationMatrix::MakeFromZ(-VisualDirection).Rotator());
+        return;
+    }
     if (Flight.VisualStyle == CelestMagic::WaterSphereStyle && WaterCrystal)
     {
         const double Distance = FVector::Distance(Flight.Origin, Current);
