@@ -12,6 +12,8 @@
 #include "Components/HorizontalBox.h"
 #include "Components/HorizontalBoxSlot.h"
 #include "Components/NativeWidgetHost.h"
+#include "Components/ScaleBox.h"
+#include "Components/ScaleBoxSlot.h"
 #include "Components/ScrollBox.h"
 #include "Components/SizeBox.h"
 #include "Components/Spacer.h"
@@ -28,6 +30,7 @@
 namespace
 {
 constexpr float SlideDuration=.22f;
+constexpr float MinPanelWidth=390.f;
 constexpr float MinTileColumnWidth=128.f;
 constexpr float PanelLeftPadding=16.f;
 constexpr float PanelRightPadding=8.f;
@@ -85,7 +88,7 @@ void UCelestGameMenu::NativeOnInitialized()
 
     Panel=WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("GameMenuPanel"));
     Panel->SetBrush(FSlateColorBrush(CelestUi::Color(TEXT("101F30"))));
-    Panel->SetPadding(FMargin(PanelLeftPadding,8,PanelRightPadding,14));
+    Panel->SetPadding(FMargin(PanelLeftPadding,8,PanelRightPadding,6));
     auto* PanelSlot=Canvas->AddChildToCanvas(Panel);
     PanelSlot->SetAnchors(FAnchors(2.f/3.f,0,1,1));
     PanelSlot->SetOffsets(FMargin(0));
@@ -116,6 +119,7 @@ void UCelestGameMenu::NativeOnInitialized()
 
     MenuScroll=WidgetTree->ConstructWidget<UScrollBox>();
     MenuScroll->SetAllowOverscroll(false);
+    MenuScroll->SetClipping(EWidgetClipping::ClipToBoundsAlways);
     Column->AddChildToVerticalBox(MenuScroll)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     Sections=WidgetTree->ConstructWidget<UVerticalBox>();
     MenuScroll->AddChild(Sections);
@@ -202,14 +206,53 @@ void UCelestGameMenu::NativeOnInitialized()
         {TEXT("Optionen"),{{{4,6},{20,6}},{{4,12},{20,12}},{{4,18},{20,18}},{{9,4},{9,8}},{{15,10},{15,14}},{{8,16},{8,20}}}},
         {TEXT("Hilfe"),{{{8,7},{9,4},{15,4},{17,7},{16,10},{12,13},{12,16}},{{12,20},{12,21}}}}
     });
-    AddGroup(TEXT("System"),{
+    Status=MakeText(TEXT(""),CelestUi::CompactFont(13),CelestUi::Muted());
+    Status->SetAutoWrapText(true);
+    Column->AddChildToVerticalBox(Status)->SetPadding(FMargin(4,4,4,0));
+
+    auto* FooterFrame=WidgetTree->ConstructWidget<UScaleBox>();
+    FooterFrame->SetStretch(EStretch::ScaleToFit);
+    FooterFrame->SetStretchDirection(EStretchDirection::DownOnly);
+    Column->AddChildToVerticalBox(FooterFrame)->SetPadding(FMargin(4,4,4,0));
+    Footer=WidgetTree->ConstructWidget<UHorizontalBox>();
+    auto* FooterSlot=CastChecked<UScaleBoxSlot>(FooterFrame->SetContent(Footer));
+    FooterSlot->SetHorizontalAlignment(HAlign_Right);
+    FooterSlot->SetVerticalAlignment(VAlign_Bottom);
+    const TArray<FMenuTile> SystemActions{
         {TEXT("Charakterauswahl"),{{{4,8},{20,8},{17,5}},{{20,16},{4,16},{7,19}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Characters)},
         {TEXT("Abmelden"),{{{11,4},{4,4},{4,20},{11,20}},{{9,12},{21,12},{17,8}},{{21,12},{17,16}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Logout)},
         {TEXT("Beenden"),{{{12,3},{12,11}},{{8,5},{4,9},{4,15},{8,20},{16,20},{20,15},{20,9},{16,5}}},GET_FUNCTION_NAME_CHECKED(UCelestGameMenu,Quit)}
-    });
-    Status=MakeText(TEXT(""),CelestUi::CompactFont(13),CelestUi::Muted());
-    Status->SetAutoWrapText(true);
-    Column->AddChildToVerticalBox(Status)->SetPadding(FMargin(0,8,0,0));
+    };
+    for (const FMenuTile& Action : SystemActions)
+    {
+        auto* Frame=WidgetTree->ConstructWidget<USizeBox>();
+        Frame->SetHeightOverride(30);
+        Footer->AddChildToHorizontalBox(Frame)->SetPadding(FMargin(Footer->GetChildrenCount()>1 ? 6.f : 0.f,0,0,0));
+
+        auto* Button=WidgetTree->ConstructWidget<UButton>();
+        auto Style=CelestUi::Button(false);
+        Style.SetNormalPadding(FMargin(8,3)).SetPressedPadding(FMargin(8,3));
+        Button->SetStyle(Style);
+        FScriptDelegate Activate;
+        Activate.BindUFunction(this,Action.Action);
+        Button->OnClicked.Add(Activate);
+        Frame->AddChild(Button);
+
+        auto* Content=WidgetTree->ConstructWidget<UHorizontalBox>();
+        Content->SetVisibility(ESlateVisibility::HitTestInvisible);
+        Button->AddChild(Content);
+        auto* IconFrame=WidgetTree->ConstructWidget<USizeBox>();
+        IconFrame->SetWidthOverride(15);
+        IconFrame->SetHeightOverride(15);
+        auto* IconSlot=Content->AddChildToHorizontalBox(IconFrame);
+        IconSlot->SetPadding(FMargin(0,0,5,0));
+        IconSlot->SetVerticalAlignment(VAlign_Center);
+        auto* Icon=WidgetTree->ConstructWidget<UNativeWidgetHost>();
+        TileIcons.Add({Icon,Action.Paths});
+        IconFrame->AddChild(Icon);
+        Content->AddChildToHorizontalBox(MakeText(Action.Title,CelestUi::CompactFont(11,true),CelestUi::Ink()))
+            ->SetVerticalAlignment(VAlign_Center);
+    }
 }
 
 void UCelestGameMenu::NativeConstruct()
@@ -239,18 +282,23 @@ void UCelestGameMenu::NativeDestruct()
 void UCelestGameMenu::NativeTick(const FGeometry& Geometry,float DeltaTime)
 {
     Super::NativeTick(Geometry,DeltaTime);
-    UpdateTileColumns(Geometry.GetLocalSize().X);
+    const float ViewportWidth=Geometry.GetLocalSize().X;
+    const float PanelWidth=FMath::Clamp(ViewportWidth/3.f,FMath::Min(MinPanelWidth,ViewportWidth),ViewportWidth);
+    auto* PanelSlot=CastChecked<UCanvasPanelSlot>(Panel->Slot);
+    const float LeftOffset=ViewportWidth/3.f-PanelWidth;
+    if (PanelSlot->GetOffsets().Left!=LeftOffset) PanelSlot->SetOffsets(FMargin(LeftOffset,0,0,0));
+    UpdateTileColumns(PanelWidth);
     if (SlideElapsed>=SlideDuration) return;
     SlideElapsed=FMath::Min(SlideElapsed+DeltaTime,SlideDuration);
     const float Offset=FMath::InterpEaseOut(1.f,0.f,SlideElapsed/SlideDuration,3.f);
-    Panel->SetRenderTranslation({Geometry.GetLocalSize().X/3.*Offset,0});
+    Panel->SetRenderTranslation({PanelWidth*Offset,0});
     Panel->SetRenderOpacity(1.f);
 }
 
-void UCelestGameMenu::UpdateTileColumns(double ViewportWidth)
+void UCelestGameMenu::UpdateTileColumns(double PanelWidth)
 {
     const double CachedWidth=Sections->GetCachedGeometry().GetLocalSize().X;
-    const double AvailableWidth=CachedWidth>0. ? CachedWidth : ViewportWidth/3.-PanelLeftPadding-PanelRightPadding;
+    const double AvailableWidth=CachedWidth>0. ? CachedWidth : PanelWidth-PanelLeftPadding-PanelRightPadding;
     const int32 Columns=FMath::Clamp(FMath::FloorToInt(AvailableWidth/MinTileColumnWidth),1,4);
     if (TileColumns==Columns) return;
     TileColumns=Columns;
@@ -284,6 +332,7 @@ void UCelestGameMenu::RefreshStatus()
     const auto* Flow=Instance ? Instance->GetSubsystem<UCelestFrontendFlowSubsystem>() : nullptr;
     const bool bSaving=Flow && Flow->GetStep()==ECelestFrontendStep::Saving;
     MenuScroll->SetIsEnabled(!bSaving);
+    Footer->SetIsEnabled(!bSaving);
     CloseButton->SetIsEnabled(!bSaving);
     const FString Message=Flow ? Flow->GetStatus() : FString{};
     Status->SetText(FText::FromString(Message));
