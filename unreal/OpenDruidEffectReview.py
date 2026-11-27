@@ -186,7 +186,9 @@ def open_review(focus_wind=False, slow_wind=False):
     capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     if focus_wind:
-        shots = [("windschlitzer-sammeln", WIND_CAST * .8),
+        shots = [("windschlitzer-bodenkreis", WIND_CAST * .31),
+                 ("windschlitzer-knie", WIND_CAST * .49),
+                 ("windschlitzer-sammeln", WIND_CAST * .93),
                  ("windschlitzer-flug", WIND_CAST + wind.flight_seconds * .55),
                  ("windschlitzer-kontakt", wind.hit + .026), ("windschlitzer-ausklang", wind.hit + .21)]
     waiting_for_frame = False

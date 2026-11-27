@@ -123,8 +123,10 @@ auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
 und spielt den Entwurf zwischen zwei Vorschaufiguren ab. `--slow-wind` öffnet
 dieselbe Ansicht bei halber Wiedergabegeschwindigkeit. Während der 0,2 Sekunden
-Grundzauberzeit sammelt sich der Wind ruhig um den Caster und hebt Blätter an.
-Bei der Freigabe erscheint die Sichel. Der Sammelwind klingt kurz am Caster aus,
+Grundzauberzeit zieht der Wind einen fast geschlossenen Kreis um die Füße und
+hebt zwei Blätter an. Er steigt am hinteren rechten Bein zum Knie und über die
+andere Körperseite zur Schulter. Auf dem Weg kommt ein drittes Blatt dazu.
+Bei der Freigabe erscheint die Sichel auf Schulterhöhe. Der Sammelwind klingt kurz aus,
 während die Sichel bereits fliegt. Die Flugzeit ergibt sich aus der Distanz bei
 8 m/s, der Geschwindigkeit des vorhandenen Skillprojektils. Ein kurzer Schnitt
 markiert den Kontakt. Begleitwind und Blätter ziehen daran vorbei.

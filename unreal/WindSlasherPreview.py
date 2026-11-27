@@ -1,7 +1,6 @@
 """Editor preview for Windschlitzer (221). Only the crescent marks the hit."""
 
 import math
-from random import Random
 
 import unreal as u
 
@@ -12,12 +11,13 @@ CAST = .20
 FLIGHT_SPEED_CM_PER_SECOND = 800.
 CAST_WIND_LINGER = .08
 AFTER_HIT = .34
+GROUND_END = .32
 WIND_TEXTURE = "/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures/T_Wind"
 DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
 
 def wind_material(texture):
-    target, new = material("M_WindSlasher_CompactCrescent", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
+    target, new = material("M_WindSlasher_GroundToShoulder", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not new:
         return target
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -47,14 +47,11 @@ if (Mode < .5) {
     return float4(color, saturate((shape*grain*.81 + crest*.46)*tip) * Visibility);
 }
 if (Mode < 1.5) {
-    float ripple = .16*sin(p.x*4.6 - Phase*4.8) + .055*sin(p.x*9.1 + Phase*3.2);
-    float curveDistance = p.y - (-.15 + .40*p.x*p.x + ripple);
-    float spread = .21 + .055*sin(p.x*3. + Phase*3.7);
-    float softFlow = exp(-abs(curveDistance)/spread)*.64;
-    float filaments = exp(-15.*abs(curveDistance-spread*.72))*.24
-                    + exp(-19.*abs(curveDistance+spread*.9))*.12;
-    float envelope = smoothstep(0., .44, 1. - abs(p.x)) * smoothstep(0., .26, 1. - abs(p.y));
-    return float4(.53,.98,.82,(softFlow+filaments)*envelope*grain*Visibility);
+    float bend = .20*p.x*p.x + .12*sin(p.x*3. + Phase*9.);
+    float span = p.y - bend;
+    float ribbon = .56*exp(-5.*abs(span)) + .38*exp(-12.*abs(span-.12));
+    float ends = smoothstep(0.,.42,1.-abs(p.x));
+    return float4(.72,1.08,1.20,ribbon*ends*grain*Visibility);
 }
 if (Mode < 2.5) {
     float y = (p.y + .9) / 1.8;
@@ -65,6 +62,14 @@ if (Mode < 2.5) {
     float ribs = exp(-42.*abs(x)) + .28 * pow(saturate(cos(y*43. - abs(x)*13.)), 5.);
     float3 tint = lerp(float3(.06,.19,.025), float3(.41,.56,.12), saturate(.40+.42*x+.38*ribs));
     return float4(tint, contour * Visibility);
+}
+if (Mode > 4.5) {
+    float radius = length(p);
+    float currentTurn = frac((atan2(-p.y,p.x) - .76) / 6.2831853);
+    float reveal = smoothstep(0.,.045,currentTurn) * (1. - smoothstep(Phase-.065,Phase,currentTurn));
+    float track = radius - (.73 + .035*sin(currentTurn*18. - Phase*6.));
+    float stream = .52*exp(-abs(track)*18.) + .33*exp(-abs(track-.028)*43.);
+    return float4(.72,1.08,1.20,stream*reveal*Visibility*grain);
 }
 if (Mode > 3.5) {
     float front = .935 - .367*p.y*p.y;
@@ -125,7 +130,7 @@ class WindSlasherPreview:
         self.editor = editor
         self.caster = origin + u.Vector(188, 26, 0)
         self.target = origin + u.Vector(-181, 26, 0)
-        self.start = self.caster + u.Vector(-49, 0, 112)
+        self.start = self.caster + u.Vector(-49, 0, 144)
         self.end = self.target + u.Vector(14, 0, 112)
         path = self.end - self.start
         self.flight_seconds = path.length() / FLIGHT_SPEED_CM_PER_SECOND
@@ -143,12 +148,13 @@ class WindSlasherPreview:
             model.skeletal_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
         self.blade = self.card(actors, "Sichel", 0, 3)
-        self.cast_wind = [self.card(actors, "Sammelwind", 1, 0) for _ in range(5)]
+        self.ground_wind = self.card(actors, "Windkreis am Boden", 5, 0)
+        self.cast_wind = [self.card(actors, "Aufsteigender Wind", 1, 0) for _ in range(6)]
         self.wake = self.card(actors, "Windbänder an der Sichel", 4, 0)
         self.impact = self.card(actors, "Sichelkontakt", 3, 4)
-        rng = Random(221)
-        self.leaves = [(self.card(actors, "Blatt", 2, 1), rng.uniform(0., math.tau), rng.uniform(.74, 1.22))
-                       for _ in range(13)]
+        self.leaves = [self.card(actors, f"Blatt {index}", 2, 1) for index in range(1, 4)]
+        self.ascent = [self.caster + u.Vector(*point) for point in
+                       ((43, 15, 5), (44, 9, 48), (-39, -17, 86), (-51, -9, 132), (-49, 0, 144))]
 
     def card(self, actors, name, mode, order):
         actor = actors.spawn_actor_from_class(u.StaticMeshActor, self.start)
@@ -164,16 +170,62 @@ class WindSlasherPreview:
         actor.set_is_temporarily_hidden_in_editor(True)
         return actor, tint
 
-    def place(self, card, position, width, height, opacity, age, axis=None):
+    def place(self, card, position, width, height, opacity, age, axis=None, normal=None):
         actor, tint = card
         actor.set_is_temporarily_hidden_in_editor(opacity <= .005)
         if opacity <= .005:
             return
         actor.set_actor_location(position, False, False)
-        actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(self.view - position, axis or self.direction), False)
+        actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(normal or self.view - position,
+                                                               axis or self.direction), False)
         actor.set_actor_scale3d(u.Vector(width / 100., height / 100., 1.))
         tint.set_scalar_parameter_value("Phase", age)
         tint.set_scalar_parameter_value("Visibility", opacity)
+
+    def cast_position(self, progress):
+        if progress <= GROUND_END:
+            angle = .34 - math.tau * .93 * (1. - max(0., progress) / GROUND_END)
+            return self.caster + u.Vector(45 * math.cos(angle), 45 * math.sin(angle), 5)
+        phase = min(1., (progress - GROUND_END) / (1. - GROUND_END)) * (len(self.ascent) - 1)
+        segment = min(int(phase), len(self.ascent) - 2)
+        fraction = phase - segment
+        before, start, end, after = (self.ascent[index] for index in
+                                     (max(0, segment - 1), segment, segment + 1, min(segment + 2, len(self.ascent) - 1)))
+        tangent_start = (end - before) * .5 if segment else u.Vector(0, 13, 15)
+        tangent_end = (after - start) * .5
+        f2, f3 = fraction * fraction, fraction ** 3
+        return (start * (2*f3 - 3*f2 + 1) + tangent_start * (f3 - 2*f2 + fraction)
+                + end * (-2*f3 + 3*f2) + tangent_end * (f3 - f2))
+
+    def update_cast_wind(self, progress, flight_age, age):
+        sweep = min(1., progress / GROUND_END)
+        ground_alpha = min(1., sweep * 4.) * max(0., 1. - (max(0., progress - GROUND_END) / .29))
+        self.place(self.ground_wind, self.caster + u.Vector(0, 0, 4), 123, 123, ground_alpha, sweep * .93,
+                   u.Vector(1, 0, 0), u.Vector(0, 0, 1))
+        linger = max(0., 1. - max(0., flight_age) / CAST_WIND_LINGER)
+        for index, card in enumerate(self.cast_wind):
+            along = progress - index * .053
+            alpha = .88 * linger * min(1., max(0., (along - GROUND_END + .022) / .095))
+            position = self.cast_position(along)
+            axis = self.cast_position(along + .025) - self.cast_position(along - .025)
+            self.place(card, position, 40 - 2 * index, 13 - index * .6, alpha, age + index * .09, axis)
+
+    def update_leaves(self, progress, flight_age, tail, age, velocity):
+        for index, card in enumerate(self.leaves):
+            pickup = (.10, .21, .66)[index]
+            lag = min(.09, pickup * .45) * (1. - progress ** 4)
+            along = max(pickup, progress - lag)
+            turn = 10 * age + 2.1 * index
+            offset = u.Vector(5 * math.cos(turn), (index - 1) * 12, 5 + 9 * index)
+            point = self.cast_position(along) + offset * min(1., max(0., (progress - pickup) * 18))
+            opacity = min(1., max(0., (progress - pickup + .012) * 22))
+            if flight_age >= 0.:
+                drift = u.Vector(0, math.sin(turn) * 22 + (index - 1) * 24, math.cos(turn) * 24 + (index - 1) * 18)
+                flight = self.start + velocity * max(0., flight_age - .018 - index * .033) + drift
+                point += (flight - point) * min(1., flight_age / .085)
+                opacity *= tail
+            axis = u.Vector(math.cos(turn), math.sin(turn), .46 + .33 * math.sin(turn * 1.7))
+            self.place(card, point, 8 + index * .42, 14 + index * .54, opacity, age, axis)
 
     def update(self, age):
         self.view, _ = self.editor.get_level_viewport_camera_info()
@@ -182,15 +234,11 @@ class WindSlasherPreview:
         velocity = self.direction * FLIGHT_SPEED_CM_PER_SECOND
         position = self.start + velocity * max(0., min(flight_age, self.flight_seconds))
         released = max(0., min(1., flight_age / .07))
-        blade_opacity = min(1., .38 + released) if CAST <= age < self.hit else 0.
-        self.place(self.blade, position, 44, 74 * (.8 + .2 * released), blade_opacity, age)
-        cast_wind_opacity = .76 * cast * max(0., 1. - max(0., flight_age) / CAST_WIND_LINGER)
-        for index, card in enumerate(self.cast_wind):
-            angle = index * math.tau / len(self.cast_wind) + min(age, CAST + CAST_WIND_LINGER) * 3.5
-            radius = 71 - 24*cast
-            offset = u.Vector(radius*math.cos(angle), radius*math.sin(angle), 30+82*cast+index*10)
-            axis = u.Vector(-math.sin(angle), math.cos(angle), .12)
-            self.place(card, self.caster + offset, 85, 32, cast_wind_opacity, age+index, axis)
+        forming = max(0., (cast - .90) / .10)
+        blade_opacity = min(1., .38 * forming + released) if age < self.hit else 0.
+        blade_height = 74 * (.53 + .27 * forming + .20 * released)
+        self.place(self.blade, position, 44 * (.65 + .35 * forming), blade_height, blade_opacity, age)
+        self.update_cast_wind(cast, flight_age, age)
 
         tail = max(0., min((self.finish - age) / AFTER_HIT, 1.))
         wake_front = self.start + velocity * max(0., flight_age)
@@ -198,23 +246,7 @@ class WindSlasherPreview:
         self.wake[1].set_scalar_parameter_value("Wrap", max(0., 1. - max(0., age - self.hit) / .12))
         self.place(self.wake, wake_center, 146, 100, .85 * tail * released, age)
 
-        for index, (card, angle, size) in enumerate(self.leaves):
-            turn = angle + 5*age
-            drift = (index % 5 - 2) * 16
-            radius = 90 - cast*40
-            leaf = self.caster + u.Vector(math.cos(turn)*radius, math.sin(turn)*radius, 11+cast*85+index*5)
-            opacity = min(1., cast * 2.6)
-            if index % 4 == 0 and age >= CAST:
-                travel = max(0., flight_age - .03 - (index // 4) * .034)
-                flying = self.start + velocity * travel + u.Vector(
-                    0, math.sin(turn)*33+drift, math.cos(turn)*39+drift/2)
-                leaf += (flying - leaf) * released
-                opacity *= tail
-            elif age >= CAST:
-                leaf.z += (age - CAST) * 45
-                opacity *= max(0., 1. - (age - CAST) / .17)
-            axis = u.Vector(math.cos(turn), math.sin(turn), .52+math.sin(turn*2)*.35)
-            self.place(card, leaf, size*8, size*14, opacity, age, axis)
+        self.update_leaves(cast, flight_age, tail, age, velocity)
 
         contact = (age - self.hit) / .12
         self.place(self.impact, self.end, 42, 76, max(0., 1.-contact) if contact >= 0. else 0., age)
