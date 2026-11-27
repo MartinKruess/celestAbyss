@@ -108,7 +108,9 @@ class TransientActors:
         return actor
 
 
-def open_review(focus_wind=False):
+def open_review(focus_wind=False, slow_wind=False):
+    focus_wind = focus_wind or slow_wind
+    playback_rate = .5 if slow_wind else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
     levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -222,12 +224,13 @@ def open_review(focus_wind=False):
         if waiting_for_frame or elapsed < hold_until:
             return
         for update, duration, _ in previews:
-            update(elapsed % (duration + 1.))
+            update((elapsed * playback_rate) % (duration + 1.))
 
     u._celest_druid_review_actors = preview_actors.spawned
     u._celest_druid_review_tick = u.register_slate_post_tick_callback(tick)
-    u.log(f"Druid effect review ready: {len(stations)} saved stations and {len(previews)} running previews.")
+    u.log(f"Druid effect review ready: {len(stations)} saved stations and {len(previews)} running previews "
+          f"at {playback_rate:g}x playback speed.")
 
 
 if __name__ == "__main__":
-    open_review(focus_wind="--focus-wind" in sys.argv)
+    open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv)

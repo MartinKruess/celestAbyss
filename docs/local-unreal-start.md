@@ -121,7 +121,8 @@ auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 ### Windschlitzer (221)
 
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
-und spielt den Entwurf zwischen zwei Vorschaufiguren ab. Während der 0,2 Sekunden
+und spielt den Entwurf zwischen zwei Vorschaufiguren ab. `--slow-wind` öffnet
+dieselbe Ansicht bei halber Wiedergabegeschwindigkeit. Während der 0,2 Sekunden
 Grundzauberzeit sammelt sich der Wind ruhig um den Caster und hebt Blätter an.
 Bei der Freigabe erscheint die Sichel. Der Sammelwind klingt kurz am Caster aus,
 während die Sichel bereits fliegt. Die Flugzeit ergibt sich aus der Distanz bei
