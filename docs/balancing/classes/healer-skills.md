@@ -1,5 +1,13 @@
 # Heiler / Priester: Werte und Skillprüfung
 
+## Stand der visuellen Skill-Effekte am 27. November 2026
+
+Die visuellen Skill-Effekte des Heilers sind bis auf zwei Skills umgesetzt. Der aktuelle Stand ist gestalterisch nah an der gewünschten Spielfassung. Bei den vorhandenen Effekten stehen noch kleinere Überarbeitungen an.
+
+- Unter den zwei offenen Skills ist ein Buff-Thema. Erste Buff-Animationen sind bereits vorhanden. Klassenübergreifend stehen weitere Varianten für unterschiedliche Buff-Arten und Wirkstärken aus.
+- Beim Heiler fehlen noch der sichtbare Stab und die dazu passenden Angriffs- und Zauberanimationen.
+- Als Nächstes folgt die gemeinsame Sichtung der vorhandenen Effekte und offenen Skills des [Druiden](druid-skills.md).
+
 <!-- skill-learning-overview:start -->
 ## Skills nach Lernlevel
 

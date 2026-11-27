@@ -30,3 +30,17 @@ Inventory-/Taming-Test, 41 nativen Kampf-Regressionsgruppen sowie 14 nativen
 Frontend-Tests und 29 isolierten HTTP-Anfragen. Der normale Charakterbeitritt
 mit Dieter und die nebeneinanderliegenden Begleiteranzeigen wurden im Spiel
 geprüft. Für diesen Git-Merge wird kein neues Spielupdate installiert.
+
+## GitHub-Abgleich am 27. November 2026
+
+Der lokale Entwicklungsstand enthält die integrierten Heiler-Effekte. Der
+[aktuelle Heiler-Status](balancing/classes/healer-skills.md#stand-der-visuellen-skill-effekte-am-27-november-2026)
+hält die verbleibenden Effekte und Animationsarbeiten fest.
+
+Der Backend-Testlauf am lokalen Integrationsstand vor dem Dokumentations-Commit
+ergab 774 bestandene Tests von 776. Die zwei bereits bekannten Fehler bleiben
+offen:
+
+- `tests/skillTree.test.js`: Butcher-Skillbaum, Skill 14.
+- `tests/timedDamageSimulation.test.js`: gespeicherter Schadensvergleich,
+  Butcher / Schmetterschlag, Cooldown-Abstände.
