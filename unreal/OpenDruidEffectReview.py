@@ -11,26 +11,26 @@ import unreal as u
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
 
+from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
 
 
 MAP = "/Game/Combat/Previews/L_DruidEffectReview"
 STATION_TAG = "CelestDruidEffectStation"
-COLUMNS = 6
+COLUMNS = 5
 STEP_X = 590
 STEP_Y = 410
 SHARED_PREVIEWS = {29, 30, 36}
-COMPANION_SKILLS = {133, 136, 137}
 
 
 def active_skills():
     catalog = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
     return sorted(
         (skill for skill in catalog if skill["type"] != "passive"
+         and skill["nr"] not in STANDARD_COMPANION_SKILLS
          and {"Druide", "Alchemist"}.intersection(skill["charClass"])),
-        key=lambda skill: (skill["nr"] not in SHARED_PREVIEWS, skill["nr"] in COMPANION_SKILLS,
-                           skill["type"] in {"buff", "selfBuff"}, skill["nr"]),
+        key=lambda skill: (skill["nr"] not in SHARED_PREVIEWS, skill["type"] in {"buff", "selfBuff"}, skill["nr"]),
     )
 
 
@@ -88,8 +88,6 @@ def build(actors, skills, camera):
         title.set_folder_path(folder)
         if number in SHARED_PREVIEWS:
             status, color = "Gemeinsame Vorschau", (140, 228, 246)
-        elif number in COMPANION_SKILLS:
-            status, color = "Begleiter-Skill", (157, 231, 178)
         else:
             status, color = "Sichtung offen", (255, 215, 151)
         caption = label(actors, text, "Skillnummer und Stand", f"{number:03d}  ·  {status}",
@@ -124,7 +122,7 @@ def open_review():
         del u._celest_druid_review_actors
 
     skills = active_skills()
-    camera = u.Vector(0, -1550, 2630)
+    camera = u.Vector(0, -1400, 2250)
     rotation = u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 395, 40))
     if u.EditorAssetLibrary.does_asset_exist(MAP):
         if editor.get_editor_world().get_name() != MAP.rsplit("/", 1)[1]:

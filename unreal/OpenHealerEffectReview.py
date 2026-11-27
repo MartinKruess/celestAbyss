@@ -18,16 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = ROOT / "unreal/FrontendApiHost"
 sys.path.insert(0, str(ROOT / "unreal"))
 from AssimilationPreview import AssimilationPreview, FINISH as ASSIMILATION_FINISH
+from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, CRIT_START, HIT as ENERGY_HIT, FINISH as ENERGY_FINISH
 from FrostShowerFieldPreview import place_frost_field
 from FrostShowerSnowPreview import FrostShowerSnowPreview
 from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VINES_FINISH
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
-from IceVineBindingZones import WOLF_MESH
 from LunarIncarnationPreview import LunarPreview, FINISH as LUNAR_FINISH
 from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
                                HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
-from OpenTamingReview import CAST as TAMING_CAST, LOOP as TAMING_LOOP, Review as TamingReview
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
 
@@ -39,12 +38,10 @@ ICE_VINES = 30
 ENERGY_STRIKE = 36
 WATER_SPHERE = 68
 LIGHT_SWORD = 101
-TAMING = 133
 FROST_SHOWER = 239
 PERMAFROST = 240
 LUNAR = 206
 ASSIMILATION = 242
-REVIEWED_COMPANION_SKILLS = {136, 137}  # Beschwören und Zurückrufen
 ISOLATED_FOCUS = (ICE_LANCE, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, FROST_SHOWER, PERMAFROST, ASSIMILATION, LUNAR)
 COLUMNS = 4
 
@@ -53,8 +50,8 @@ def healer_skills():
     catalog = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
     rows = [skill for skill in catalog if "Healer" in skill["charClass"] or "Priest" in skill["charClass"]
             or (skill.get("isClassCore") and "Aurora" in skill.get("allowedRaces", []))]
-    active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in REVIEWED_COMPANION_SKILLS]
-    expected = {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD, TAMING,
+    active = [skill for skill in rows if skill["type"] != "passive" and skill["nr"] not in STANDARD_COMPANION_SKILLS]
+    expected = {*HEALING, ICE_LANCE, ICE_VINES, WATER_SPHERE, ENERGY_STRIKE, LIGHT_SWORD,
                 FROST_SHOWER, PERMAFROST, ASSIMILATION}
     assert expected <= {skill["nr"] for skill in active}
     order = {number: index for index, number in enumerate(HEALING)}
@@ -106,8 +103,6 @@ def make_review(focus=None):
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * 420, row * 380, 0)
         if focus is None and skill["nr"] == FROST_SHOWER:
             origin += u.Vector(-500, 0, 0)
-        if focus is None and skill["nr"] == TAMING:
-            origin = u.Vector(1130, origin.y, origin.z)
         stations[skill["nr"]] = origin
         title_height = {ICE_VINES: 169, WATER_SPHERE: 195, ENERGY_STRIKE: 190,
                         PERMAFROST: 234, ASSIMILATION: 232}.get(focus, 345) if focus else 235
@@ -166,7 +161,6 @@ def make_review(focus=None):
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
     permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST], 1.65 if focus is None else 1.)
     assimilation = AssimilationPreview(actors, stations[ASSIMILATION])
-    taming = TamingReview(actors, stations[TAMING]) if focus is None and u.EditorAssetLibrary.does_asset_exist(WOLF_MESH) else None
     previews = {ICE_LANCE: (ice.preview_at, 4.), ICE_VINES: (vines.update, VINES_FINISH),
                 WATER_SPHERE: (sphere.update, SPHERE_FINISH), ENERGY_STRIKE: (energy.update, ENERGY_FINISH),
                 PERMAFROST: (permafrost.update, PERMAFROST_FINISH), ASSIMILATION: (assimilation.update, ASSIMILATION_FINISH)}
@@ -196,7 +190,6 @@ def make_review(focus=None):
         "lightSwordPreview": {"impactSeconds": SWORD_HIT, "tiltFromVerticalDegrees": TILT_DEGREES,
                               "fieldStartSeconds": SWORD_PLANTED, "fieldRadiusMeters": FIELD_RADIUS_CM / 100.,
                               "fieldSweepSeconds": FIELD_SWEEP_SECONDS} if LIGHT_SWORD in previews else None,
-        "tamingPreview": {"castSeconds": TAMING_CAST, "progressVisible": False} if taming else None,
         "icePackMaterials": bool(sphere_material and shards_material),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     capture = "--capture" in sys.argv or "-CelestCaptureHealerReview" in u.SystemLibrary.get_command_line()
@@ -257,8 +250,6 @@ def make_review(focus=None):
                 effect.preview_at(min(healing_age, duration), view)
         if snow:
             snow.update(elapsed)
-        if taming:
-            taming.update(elapsed % TAMING_LOOP, int(elapsed / TAMING_LOOP) % 2 == 0, view)
         if capture and samples and elapsed >= 5:
             if focus in (FROST_SHOWER, PERMAFROST):
                 editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
@@ -286,8 +277,6 @@ def make_review(focus=None):
                 if focus is None:
                     permafrost.update(.33)
                     previews[LIGHT_SWORD][0](2.15)
-                if taming:
-                    taming.update(1.92, True, view)
             capture_until = elapsed + .22
 
     handle = u.register_slate_post_tick_callback(animate)

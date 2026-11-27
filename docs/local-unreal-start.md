@@ -104,10 +104,11 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 
 ## Druiden-Effektgalerie
 
-`/Game/Combat/Previews/L_DruidEffectReview` enthält je eine Station für die
-18 aktiven Skills von Druide und Alchemist, einschließlich Gruppenbuffs,
-Eigenbuff und Begleiter-Skills. `OpenDruidEffectReview.py` liest die Skillnummern
-und Namen aus `data/skills.json` und prüft sie beim Öffnen gegen die Map.
+`/Game/Combat/Previews/L_DruidEffectReview` enthält 15 Stationen für aktive
+Skills von Druide und Alchemist, einschließlich der Buffs und Naturgeist.
+`OpenDruidEffectReview.py` liest die Skillnummern und Namen aus `data/skills.json`
+und prüft sie beim Öffnen gegen die Map. Die klassenübergreifenden Standard-Skills
+Tamen (133), Beschwören (136) und Zurückrufen (137) haben eigene Begleiter-Vorschauen.
 
 Im Unreal-Editor startet `py D:/Projects/celestAbyss/unreal/OpenDruidEffectReview.py`
 die Schleifen für Eislanze (29), Eisranken (30) und Energieschlag (36). Die

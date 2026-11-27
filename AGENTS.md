@@ -40,6 +40,12 @@ fehlenden Listenvermerks erneut zur Ausarbeitung stellen. Das beauftragt keine
 
 Bei neuen Waffenfamilien, Kampffähigkeiten oder Klassenanbindungen den [Waffen-/Spielskill-Workflow](.agents/skills/weapon-skill-development/SKILL.md) lesen und anwenden. Bei zugehörigen Animationen zusätzlich den Animations-Skill verwenden. Reine Entwürfe beauftragen keine Balance-, Persistenz- oder Assetänderungen außerhalb ihres Umfangs.
 
+In klassenbezogenen Effektgalerien die gemeinsamen Standard-Begleiter-Skills
+Tamen (133), Beschwören (136) und Zurückrufen (137) auslassen. Die gemeinsame
+Ausschlussliste steht in `unreal/ClassEffectReview.py`. Gezielt benötigte
+Begleiter-Prüfungen in den eigenen Vorschauen durchführen. Klasseneigene Skills
+wie Naturgeist bleiben Teil ihrer Klassengalerie.
+
 ## Animationen
 
 Bei Arbeiten an Charakteranimationen, Posen, Bewegungsbahnen, Retargeting oder der Abstimmung von Animation und Zaubereffekt zuerst [den Animations-Skill](.agents/skills/character-animation/SKILL.md) lesen und anwenden.
