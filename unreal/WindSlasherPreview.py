@@ -17,7 +17,7 @@ DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
 
 def wind_material(texture):
-    target, new = material("M_WindSlasher_BladeAndAirRibbon", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
+    target, new = material("M_WindSlasher_CrescentWind", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not new:
         return target
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -26,7 +26,7 @@ def wind_material(texture):
         "UV": expression(target, u.MaterialExpressionTextureCoordinate, -650, 0),
         "WindTex": expression(target, u.MaterialExpressionTextureObject, -650, 105, texture=texture),
     }
-    for index, name in enumerate(("Mode", "Phase", "Visibility"), 2):
+    for index, name in enumerate(("Mode", "Phase", "Visibility", "Wrap"), 2):
         inputs[name] = expression(target, u.MaterialExpressionScalarParameter, -650, 105 * index,
                                   parameter_name=name)
     shape = expression(target, u.MaterialExpressionCustom, -225, 0,
@@ -67,26 +67,34 @@ if (Mode < 2.5) {
     return float4(tint, contour * Visibility);
 }
 if (Mode > 3.5) {
-    // The front of each ribbon meets the blade's curve. The rear can twist and spread.
-    float air = 0.;
-    float2 ribbonUV = float2(UV.x, UV.y);
-    for (int band = 0; band < 3; ++band) {
-        float attachment = -.65 + band*.52;
-        float front = .925 - .14*attachment*attachment;
-        float extent = .82 - .095*band;
-        float behind = (front - ribbonUV.x) / extent;
-        float trail = saturate(behind);
-        float ripple = sin(trail*8.5 - Phase*7.8 + band*1.9)*.19
-                     + sin(trail*16. + Phase*4.3 + band*2.3)*.065;
-        float center = attachment*(.88 + .34*trail) + ripple*sqrt(trail);
-        float width = .045 + sin(trail*3.14159)*(.21 + .04*sin(Phase*6. + band));
-        float local = (p.y - center) / width;
-        float silhouette = exp(-1.75*local*local);
-        float fold = exp(-12.*abs(local - .43*sin(trail*10. - Phase*9. + band)));
-        float taper = smoothstep(-.065,.12,behind) * (1. - smoothstep(.55,1.,behind));
-        air += (.30*silhouette + .20*fold)*taper;
+    float front = .935 - .245*p.y*p.y;
+    float surfaceDistance = (UV.x - front + .012) / .056;
+    float frontEnvelope = 1. - smoothstep(.69,.91,abs(p.y));
+    float air = .48 * exp(-surfaceDistance*surfaceDistance) * frontEnvelope * Wrap;
+    for (int band = 0; band < 2; ++band) {
+        float side = band == 0 ? -1. : 1.;
+        float distanceBack = (.825 - UV.x) / .77;
+        float trail = saturate(distanceBack);
+        float sway = sin(trail*9.8 - Phase*6. + band*1.9)*.085*trail;
+        float center = side*(.66 + .12*sin(trail*2.1)) + sway;
+        float width = lerp(.19,.032,trail);
+        float section = (p.y - center) / width;
+        float fold = exp(-9.*abs(section - .28*sin(trail*8. - Phase*5. + band)));
+        float taper = smoothstep(-.075,.065,distanceBack) * (1. - smoothstep(.69,1.,distanceBack));
+        air += (.43*exp(-1.65*section*section) + .095*fold)*taper;
+
+        // Two wider, almost straight streams fill the space inside the outer contour.
+        float innerBack = (.91 - UV.x) / (.69 - .055*band);
+        float innerTrail = saturate(innerBack);
+        float innerCenter = side*(.21 + .065*innerTrail)
+                          + .058*sin(innerTrail*6.5 - Phase*5.1 + band*2.6)*innerTrail;
+        float innerWidth = lerp(.174,.096,innerTrail);
+        float inner = (p.y - innerCenter) / innerWidth;
+        float innerTaper = smoothstep(-.075,.16,innerBack) * (1. - smoothstep(.60,1.,innerBack));
+        air += .33 * exp(-1.55*inner*inner) * innerTaper;
     }
-    return float4(.56,.90,1.04,saturate(air*(.42+.58*wind))*Visibility);
+    float boundsFade = (1. - smoothstep(.95,1.,UV.x)) * (1. - smoothstep(.88,1.,abs(p.y)));
+    return float4(.56,.90,1.04,saturate(air*(.63+.37*wind))*Visibility*boundsFade);
 }
 float diagonal = p.x - .42*p.y;
 float stroke = exp(-22.*abs(diagonal)) * pow(saturate(1.-abs(p.y)), .7);
@@ -186,6 +194,7 @@ class WindSlasherPreview:
         tail = max(0., min((self.finish - age) / AFTER_HIT, 1.))
         wake_front = self.start + velocity * max(0., flight_age)
         wake_center = wake_front - self.direction * 56.
+        self.wake[1].set_scalar_parameter_value("Wrap", max(0., 1. - max(0., age - self.hit) / .12))
         self.place(self.wake, wake_center, 146, 100, .85 * tail * released, age)
 
         for index, (card, angle, size) in enumerate(self.leaves):
