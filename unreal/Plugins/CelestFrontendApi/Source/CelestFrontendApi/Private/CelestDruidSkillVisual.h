@@ -5,6 +5,7 @@
 #include "CelestDruidSkillVisual.generated.h"
 
 class ACharacter;
+class UMaterialInterface;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
 class UStaticMeshComponent;

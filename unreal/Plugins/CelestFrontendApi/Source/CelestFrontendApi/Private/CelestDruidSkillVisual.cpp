@@ -71,6 +71,7 @@ ACelestDruidSkillVisual::ACelestDruidSkillVisual()
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Origin")));
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.bStartWithTickEnabled = false;
+    bReplicates = true;
     SetReplicateMovement(false);
 }
 
@@ -78,7 +79,14 @@ ACelestDruidSkillVisual* ACelestDruidSkillVisual::Local(UWorld& World, const FVe
 {
     if (World.GetNetMode() == NM_DedicatedServer)
         return nullptr;
-    return World.SpawnActor<ACelestDruidSkillVisual>(At, FRotator::ZeroRotator);
+    const FTransform Transform(FRotator::ZeroRotator, At);
+    auto* Visual = World.SpawnActorDeferred<ACelestDruidSkillVisual>(StaticClass(), Transform);
+    if (Visual)
+    {
+        Visual->SetReplicates(false);
+        Visual->FinishSpawning(Transform);
+    }
+    return Visual;
 }
 
 bool ACelestDruidSkillVisual::HasWindMaterial() { return WindMaterial() != nullptr; }
@@ -87,6 +95,7 @@ void ACelestDruidSkillVisual::AddPart(UStaticMesh& Mesh, UMaterialInterface& Mat
 {
     auto* Part = NewObject<UStaticMeshComponent>(this);
     Part->SetupAttachment(GetRootComponent());
+    Part->SetMobility(EComponentMobility::Movable);
     Part->SetStaticMesh(&Mesh);
     Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Part->SetCastShadow(false);
@@ -201,9 +210,9 @@ void ACelestDruidSkillVisual::WindImpact(UWorld& World, const FVector& Point, co
     if (!Visual)
         return;
     Visual->ImpactStartedAt = World.GetTimeSeconds();
-    Visual->SetReplicates(true);
     Visual->FinishSpawning(Transform);
     Visual->SetLifeSpan(.25);
+    Visual->ForceNetUpdate();
 }
 
 void ACelestDruidSkillVisual::BeginPlay()
