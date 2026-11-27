@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestCharacter.h"
+#include "CelestBodyBuffVisual.h"
 #include "CelestDruidSkillVisual.h"
 #include "CelestPlayerState.h"
 #include "CelestAttackSpeed.h"
@@ -43,6 +44,9 @@ bool FCelestBuffCatalogTest::RunTest(const FString&)
         if(!TestEqual(Label+TEXT(" produces exactly one active buff"),State->ActiveBuffs.Num(),1))continue;
         if (Skill.Number == CelestDruidVisual::WaterPower)
         {
+            TestEqual(TEXT("Water Power is applied to the caster"), State->ActiveBuffs[0].Number, Skill.Number);
+            // This fixture has no network context. Exercise the replica-side receiver explicitly.
+            Pawn->MulticastBodyBuffActivated_Implementation(uint8(ECelestBodyBuffStyle::WaterPower));
             int32 Visuals = 0;
             for (TActorIterator<ACelestDruidSkillVisual> It(World); It; ++It)
             {
@@ -50,7 +54,7 @@ bool FCelestBuffCatalogTest::RunTest(const FString&)
                 TestFalse(TEXT("The recipient visual is local to the client"), It->GetIsReplicated());
                 It->Destroy();
             }
-            TestEqual(TEXT("The confirmed Water Power cast shows one effect on its recipient"), Visuals, 1);
+            TestEqual(TEXT("The Water Power presentation creates one effect on its recipient"), Visuals, 1);
         }
         ++Executed;
         TestTrue(Label+TEXT(" does not heal when maximum HP increases"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(HP,State->Health.Maximum),1e-7));
