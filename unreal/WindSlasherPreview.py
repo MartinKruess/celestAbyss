@@ -17,7 +17,7 @@ DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
 
 def wind_material(texture):
-    target, new = material("M_WindSlasher_Preview", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
+    target, new = material("M_WindSlasher_SoftWind", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not new:
         return target
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -47,10 +47,14 @@ if (Mode < .5) {
     return float4(color, saturate((shape*grain + crest*.35)*tip) * Visibility);
 }
 if (Mode < 1.5) {
-    float curveDistance = p.y - (.13 + .38*p.x*p.x + .10*sin(p.x*5. + Phase*4.));
-    float strands = exp(-13.*abs(curveDistance))*.65 + exp(-26.*abs(curveDistance+.17))*.33;
-    float ends = pow(saturate(1. - abs(p.x)), .65);
-    return float4(.45,.97,.76,strands*ends*grain*Visibility);
+    float ripple = .16*sin(p.x*4.6 - Phase*4.8) + .055*sin(p.x*9.1 + Phase*3.2);
+    float curveDistance = p.y - (-.15 + .40*p.x*p.x + ripple);
+    float spread = .21 + .055*sin(p.x*3. + Phase*3.7);
+    float softFlow = exp(-abs(curveDistance)/spread)*.64;
+    float filaments = exp(-15.*abs(curveDistance-spread*.72))*.24
+                    + exp(-19.*abs(curveDistance+spread*.9))*.12;
+    float envelope = smoothstep(0., .44, 1. - abs(p.x)) * smoothstep(0., .26, 1. - abs(p.y));
+    return float4(.53,.98,.82,(softFlow+filaments)*envelope*grain*Visibility);
 }
 if (Mode < 2.5) {
     float y = (p.y + .9) / 1.8;
@@ -148,22 +152,25 @@ class WindSlasherPreview:
         position = self.start + velocity * max(0., min(flight_age, self.flight_seconds))
         released = max(0., min(1., flight_age / .07))
         blade_opacity = min(1., .38 + released) if CAST <= age < self.hit else 0.
-        self.place(self.blade, position, 58, 111 * (.8 + .2 * released), blade_opacity, age)
+        self.place(self.blade, position, 44, 84 * (.8 + .2 * released), blade_opacity, age)
         cast_wind_opacity = .76 * cast * max(0., 1. - max(0., flight_age) / CAST_WIND_LINGER)
         for index, card in enumerate(self.cast_wind):
             angle = index * math.tau / len(self.cast_wind) + min(age, CAST + CAST_WIND_LINGER) * 3.5
             radius = 71 - 24*cast
             offset = u.Vector(radius*math.cos(angle), radius*math.sin(angle), 30+82*cast+index*10)
             axis = u.Vector(-math.sin(angle), math.cos(angle), .12)
-            self.place(card, self.caster + offset, 85, 24, cast_wind_opacity, age+index, axis)
+            self.place(card, self.caster + offset, 85, 32, cast_wind_opacity, age+index, axis)
 
         tail = max(0., min((self.finish - age) / AFTER_HIT, 1.))
         for index, card in enumerate(self.wake):
-            along = velocity * max(0., flight_age - .06 - index * .034)
+            along = velocity * max(0., flight_age - .028 - index * .023)
             side = -1 if index % 2 else 1
-            offset = u.Vector(15*index, side*(20+index*5), side*(18+index*10))
-            self.place(card, self.start+along+offset, 102+index*6, 30,
-                       .67 * tail * released, age+index*.27)
+            sway = math.sin(flight_age * 7.5 + index * 1.6)
+            offset = u.Vector(8 * index, side * (16 + index * 6) + 6 * sway,
+                              side * (11 + index * 7) + 8 * sway)
+            axis = u.Vector(-1, 0, side * (.18 + .04 * index) + .12 * sway)
+            self.place(card, self.start + along + offset, 114 + index * 8, 62,
+                       (.45 - index * .04) * tail * released, age + index * .31, axis)
 
         for index, (card, angle, size) in enumerate(self.leaves):
             turn = angle + 5*age
@@ -184,4 +191,4 @@ class WindSlasherPreview:
             self.place(card, leaf, size*8, size*14, opacity, age, axis)
 
         contact = (age - self.hit) / .12
-        self.place(self.impact, self.end, 54, 98, max(0., 1.-contact) if contact >= 0. else 0., age)
+        self.place(self.impact, self.end, 42, 76, max(0., 1.-contact) if contact >= 0. else 0., age)
