@@ -161,3 +161,11 @@ im Unreal-Hostprojekt. Für den lokalen Build gehören `T_Wind`,
 `MF_MotionMaterial` und `T_TilingNoise` aus dem lizenzierten Magiepaket
 unter denselben Paketpfaden ins Hostprojekt. Der Plugin-Installer prüft
 die Effektdateien im selben Freigabelauf wie das Plugin.
+
+Am 27. November 2026 wurden beide Effekte mit dem geprüften Plugin ins
+Spielprojekt installiert. 50 native Kampfprüfungen und 14 native HTTP-Tests
+mit 29 Fixture-Aufrufen bestanden. Der normale Einstieg zum neu gestarteten
+Dedicated wurde mit einem Heiler-Testcharakter geprüft. Der Client zeigte
+32 Skills, 26 Werte und das HUD. Die beiden Druiden-Skills wurden in den
+nativen Prüfungen ausgeführt. Eine Live-Sichtung beim Cast eines Druiden
+steht noch aus.
