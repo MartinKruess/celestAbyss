@@ -135,6 +135,17 @@ Das Vorschaumaterial nutzt `T_Wind` aus dem vorhandenen MegaMagicVFXBundle unter
 `/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Im Spiel
 steuert die bestätigte Castzeit den Sammelwind. Die Sichel folgt dem
 Dedicated-Projektil und der Schnitt erscheint bei einem bestätigten Treffer.
+Die Sichel wird auf Schulterhöhe freigegeben und fliegt ohne vorgegebene
+Abschusskurve auf das Ziel zu. Bei Bewegung verfolgt sie das Ziel im Rahmen
+der vorhandenen Projektilreichweite.
+
+### Energieschlag (36) und Eisranken (30)
+
+Druide und Heiler verwenden für Energieschlag dieselbe warmweiße
+Projektil- und Trefferoptik aus der gemeinsamen Vorschau. Der Flug startet
+geradlinig. Die kurvigen Varianten der Stab-Auto-Attacks bleiben erhalten.
+Eisranken entstehen am Ziel bei der Freigabe und führen ihren magischen
+Ersttreffer dort aus. Die Stachelvariante setzt weiterhin Dornige Rose voraus.
 
 ### Macht des Wassers (193)
 

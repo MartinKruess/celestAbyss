@@ -26,6 +26,7 @@ public:
     static void WaterOn(ACharacter& Recipient);
     static ACelestDruidSkillVisual* WindCast(ACharacter& Caster, double Duration, const FVector& Direction);
     static ACelestDruidSkillVisual* WindFlight(AActor& Projectile, const FVector& Direction, double Age);
+    static FVector WindReleaseOrigin(const ACharacter& Caster, const FVector& Aim);
     static void WindImpact(UWorld& World, const FVector& Point, const FVector& Direction);
     static bool HasWindMaterial();
     void StopCast();
@@ -41,7 +42,6 @@ private:
     TWeakObjectPtr<AActor> Subject;
     FVector Direction = FVector::ForwardVector;
     FVector LastPosition = FVector::ZeroVector;
-    FVector ShoulderOffset = FVector::ZeroVector;
     double Clock = 0.;
     double Duration = 0.;
     double FlightTail = 0.;

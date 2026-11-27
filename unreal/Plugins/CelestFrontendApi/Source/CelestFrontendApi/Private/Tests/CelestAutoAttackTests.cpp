@@ -29,14 +29,22 @@ bool FCelestAutoAttackTimingTest::RunTest(const FString&)
     TestEqual(TEXT("Healer selects the additional blue-white style"),CelestMagic::CometStyleForClass(TEXT("healer")),uint8(3));
     TestTrue(TEXT("Healer is routed through the magical auto attack"),CelestMagic::IsMagicAutoAttackClass(TEXT("healer")));
     TestFalse(TEXT("A melee class is not silently converted to magic projectiles"),CelestMagic::IsMagicAutoAttackClass(TEXT("knight")));
-    TestEqual(TEXT("German database class Druide uses green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Druide")),uint8(0));
-    TestEqual(TEXT("Canonical druid uses green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("druid")),uint8(0));
-    TestEqual(TEXT("Alchemist keeps green Energy Strike"),CelestMagic::SkillCometStyle(36,TEXT("Alchemist")),uint8(0));
+    for (const TCHAR* Class : {TEXT("Druide"), TEXT("druid"), TEXT("Alchemist"), TEXT("Erzdruide")})
+        TestEqual(TEXT("The Druid line uses the shared Energy Strike effect"), CelestMagic::SkillCometStyle(36,Class),
+                  CelestMagic::HealerEnergyStrikeStyle);
+    TestEqual(TEXT("Other Druid skills retain the green fallback"),CelestMagic::SkillCometStyle(125,TEXT("druid")),uint8(0));
     TestEqual(TEXT("Healer Energy Strike uses its warm palette"),CelestMagic::SkillCometStyle(36,TEXT("Healer")),CelestMagic::HealerEnergyStrikeStyle);
     TestEqual(TEXT("Priest Energy Strike uses the same warm palette"),CelestMagic::SkillCometStyle(36,TEXT("Priest")),CelestMagic::HealerEnergyStrikeStyle);
     TestEqual(TEXT("Other Healer skills retain the blue palette"),CelestMagic::SkillCometStyle(68,TEXT("Healer")),uint8(3));
     TestEqual(TEXT("Luminet Energy Strike remains violet"),CelestMagic::SkillCometStyle(36,TEXT("Luminet")),uint8(2));
     TestEqual(TEXT("Dark Pulse explicitly uses dark palette"),CelestMagic::SkillCometStyle(232,TEXT("Ritualist")),uint8(1));
+    CelestMagic::FFlightPath Flight;
+    const FVector End(600., 0., 0.);
+    for (uint8 Variant : {uint8(0),uint8(1),uint8(2)})
+    {
+        Flight.Build(FVector::ZeroVector, End, FVector::ZeroVector, Variant);
+        TestTrue(TEXT("Staff auto-attack keeps its curved departure"), Flight.Length > End.Length());
+    }
     return true;
 }
 #endif

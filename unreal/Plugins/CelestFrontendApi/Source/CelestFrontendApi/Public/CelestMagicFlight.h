@@ -14,6 +14,9 @@ namespace CelestMagic
     constexpr double CometTailLengthCm=3.;
     constexpr double CometTailOffsetCm=3.5; // Head front +3, tail tip -5: total 8cm.
     constexpr double PursuitRangeMultiplier=1.5;
+    // The three animation variants belong to staff auto-attacks. Direct skill
+    // flights use the spare value in the existing replicated variant byte.
+    constexpr uint8 StraightFlightVariant=3;
     constexpr int32 EnergyStrikeSkill=36;
     constexpr uint8 HealerEnergyStrikeStyle=5;
     constexpr uint8 WaterSphereStyle=6;
@@ -30,7 +33,9 @@ namespace CelestMagic
     inline uint8 SkillCometStyle(int32 Number,const FString& ClassKey)
     {
         if(Number==232)return 1;
-        if(ClassKey.Equals(TEXT("druid"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Druide"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Alchemist"),ESearchCase::IgnoreCase))return 0;
+        if(ClassKey.Equals(TEXT("druid"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Druide"),ESearchCase::IgnoreCase)||
+           ClassKey.Equals(TEXT("Alchemist"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Erzdruide"),ESearchCase::IgnoreCase))
+            return Number==EnergyStrikeSkill ? HealerEnergyStrikeStyle : 0;
         if(ClassKey.Equals(TEXT("Healer"),ESearchCase::IgnoreCase)||ClassKey.Equals(TEXT("Priest"),ESearchCase::IgnoreCase))
             return Number==EnergyStrikeSkill ? HealerEnergyStrikeStyle : 3;
         return 2;
@@ -72,6 +77,13 @@ namespace CelestMagic
         {
             Points.Reset(); Distances.Reset(); Length=0;
             const double Distance=FVector::Distance(Origin,End);
+            if(Variant==StraightFlightVariant)
+            {
+                Points={Origin,End};
+                Distances={0.,Distance};
+                Length=Distance;
+                return;
+            }
             if(Normal.IsNearlyZero()) Normal=(Origin-End).GetSafeNormal();
             Normal.Normalize();
             const double ApproachDistance=FMath::Min(60.,Distance*.25);

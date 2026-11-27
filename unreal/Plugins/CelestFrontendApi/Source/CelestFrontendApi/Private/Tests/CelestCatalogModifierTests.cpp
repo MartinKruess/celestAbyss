@@ -54,27 +54,26 @@ bool FCelestCatalogModifierTest::RunTest(const FString&)
  if(TestNotNull(TEXT("Actual wind cast produces projectile"),WindShot)){TestTrue(TEXT("Sylph multiplies whole magical attack, not just base"),FMath::IsNearlyEqual(WindShot->DamageSnapshot,(Wind.BaseDamage+S->CombatStat(TEXT("magicalAttack")))*1.05,1e-6));WindShot->Destroy();}
  TestTrue(TEXT("Sylph reduces actual mana exactly once"),FMath::IsNearlyEqual(S->Mana.Current,BeforeWind-Wind.Mana*.95,1e-8));
  TestEqual(TEXT("Learned rose changes the actual skill name"),Skill(30)->Name,FString(TEXT("Dornige Eisranken")));
- const auto Rose=Skill(30)->ProjectileRanks.Last();TestEqual(TEXT("Rose only adds to matching magical initial damage"),S->SkillModifiers(30).FlatMagical,185.);TestEqual(TEXT("No physical component invented"),S->SkillModifiers(30).FlatPhysical,0.);
- Bind(30);C->ServerCastToolbarSkill_Implementation(1,0,WindTarget);if(C->CastingSkill)C->CompleteSkillCast();
- ACelestMagicProjectile* RoseShot=nullptr;for(TActorIterator<ACelestMagicProjectile> It(W);It;++It)if(It->SourceSkillNumber==30&&!It->IsActorBeingDestroyed())RoseShot=*It;
- if(TestNotNull(TEXT("Actual thorned ice cast produces projectile"),RoseShot))
+ TestEqual(TEXT("Rose only adds to matching magical initial damage"),S->SkillModifiers(30).FlatMagical,185.);
+ TestEqual(TEXT("No physical component invented"),S->SkillModifiers(30).FlatPhysical,0.);
+ auto CastVines=[&](ACelestCreature* Victim,bool bThorned)
  {
-  TestTrue(TEXT("Rose adds 185 once to actual initial hit"),FMath::IsNearlyEqual(RoseShot->DamageSnapshot,Rose.BaseDamage+S->CombatStat(TEXT("magicalAttack"))+185.,1e-6));
-  const auto* Dot=RoseShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("dot");});
-  const auto* Root=RoseShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("root");});
-  TestTrue(TEXT("Rose does not increase lingering damage"),Dot&&Dot->Value==44);
-  TestTrue(TEXT("The cast with learned Rose carries thorn geometry on its root"),Root&&Root->bThornedIceVines);
-  RoseShot->Destroy();
- }
+  Skill(30)->ProjectileRanks.Last().HitEffects.bGuaranteedHit=true;
+  Bind(30);C->ServerCastToolbarSkill_Implementation(1,0,Victim);if(C->CastingSkill)C->CompleteSkillCast();
+  const auto* Dot=Victim->Debuffs.FindByPredicate([](const auto& E){return E.Number==30&&E.Kind==TEXT("dot");});
+  const auto* Root=Victim->Debuffs.FindByPredicate([](const auto& E){return E.Number==30&&E.Kind==TEXT("root");});
+  TestTrue(TEXT("Vines apply the initial magical damage at cast release"),Victim->Health<100000.);
+  TestTrue(TEXT("The direct hit retains the fixed periodic damage"),Dot&&Dot->DamagePerTick==44.);
+  TestTrue(TEXT("The root uses the selected vine shape"),Root&&Root->bThornedIceVines==bThorned);
+  bool bHasOrb=false;
+  for(TActorIterator<ACelestMagicProjectile> It(W);It;++It)
+   bHasOrb|=It->SourceSkillNumber==30&&!It->IsActorBeingDestroyed();
+  TestFalse(TEXT("Vines do not launch an energy orb"),bHasOrb);
+ };
+ CastVines(WindTarget,true);
  if(!Load(TEXT("druid"),{30})){W->DestroyWorld(false);return false;}
  S->SkillCooldowns.Reset();
- Bind(30);C->ServerCastToolbarSkill_Implementation(1,0,WindTarget);if(C->CastingSkill)C->CompleteSkillCast();
- ACelestMagicProjectile* PlainShot=nullptr;for(TActorIterator<ACelestMagicProjectile> It(W);It;++It)if(It->SourceSkillNumber==30&&!It->IsActorBeingDestroyed())PlainShot=*It;
- if(TestNotNull(TEXT("The druid can cast Ice Vines before learning Rose"),PlainShot))
- {
-  const auto* Root=PlainShot->DebuffEffects.FindByPredicate([](const auto& E){return E.Kind==TEXT("root");});
-  TestTrue(TEXT("The root without learned Rose has the plain shape"),Root&&!Root->bThornedIceVines);
- }
+ CastVines(Mob(FVector(120,-680,150)),false);
  if(!Load(TEXT("butcher"),{177})){W->DestroyWorld(false);return false;}
  TestEqual(TEXT("Permanent Unbroken skill-only component now reaches physical skills"),S->SkillModifiers(11).FlatPhysical,30.);TestEqual(TEXT("Permanent skill-only bonus excludes autoattacks"),S->SkillModifiers(0).FlatPhysical,0.);
  if(!Load(TEXT("villian"),{67})){W->DestroyWorld(false);return false;}

@@ -112,7 +112,9 @@ void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 
     Flight.Origin=LaunchOrigin; Flight.End=AimPoint; Flight.SurfaceNormal=SurfaceNormal;
     Flight.HomingTarget=nullptr;Flight.MaximumTravel=0;
     SetReplicateMovement(false);
-    Flight.ServerTime=LaunchTime; Flight.Variant=Variant%3; Flight.bActive=true;
+    Flight.ServerTime=LaunchTime;
+    Flight.Variant=Variant==CelestMagic::StraightFlightVariant ? Variant : Variant%3;
+    Flight.bActive=true;
     ApplyLaunch(); SetLifeSpan(Path.Length/FlightSpeed()+.25); ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] launch variant=%d origin=%s aim=%s speed=%.2fcm/s pathLength=%.2fcm flight=%.4fs damage=%.4f"),Flight.Variant,*LaunchOrigin.ToString(),*AimPoint.ToString(),FlightSpeed(),Path.Length,Path.Length/FlightSpeed(),DamageSnapshot);
 }
@@ -120,7 +122,9 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
 {
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(AttackRange)||AttackRange<=0||AttackRange>1000000
         ||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12||AimPoint.ContainsNaN()||SurfaceNormal.ContainsNaN())return;
-    Launch(AimPoint,Damage,Variant,SurfaceNormal);
+    const bool bStraight = SourceSkillNumber==CelestDruidVisual::WindSlasher ||
+                           SourceSkillNumber==CelestMagic::EnergyStrikeSkill;
+    Launch(AimPoint,Damage,bStraight ? CelestMagic::StraightFlightVariant : Variant,SurfaceNormal);
     Flight.VisualStyle = SourceSkillNumber == CelestIceLanceV2::Skill && ACelestIceLanceV2Visual::HasFormation()
         ? CelestIceLanceV2::ProjectileStyle : FMath::Min<uint8>(VisualStyle, 3);
     if (SourceSkillNumber == CelestMagic::EnergyStrikeSkill && VisualStyle == CelestMagic::HealerEnergyStrikeStyle)

@@ -456,6 +456,7 @@ void ACelestCharacter::CompleteSkillCast()
     const double TargetHealthFraction = Target->Health / Target->MaxHealth;
     const bool LowKunai = Rank.BurstWindowSeconds > 0 && TargetHealthFraction < Rank.BurstThreshold;
     const bool Physical = Rank.bPhysicalDirect || Rank.bPhysicalProjectile;
+    const bool bIceVines = Number == 30; // The vines themselves make the magical contact at the target.
     const double Attack = State->CombatStat(Physical ? TEXT("physicalAttack") : TEXT("magicalAttack"));
     // Kreuzhieb's two approved rank curves grow equally. Their difference stays 81.
     const double FirstBase = Number == 248 ? (Rank.BaseDamage - 81.) / 2. : Rank.BaseDamage;
@@ -468,7 +469,7 @@ void ACelestCharacter::CompleteSkillCast()
         return;
     }
     auto Debuffs = Rank.Debuffs;
-    const bool bThornedIceVines = Number == 30 && State->Skills.ContainsByPredicate([](const FCelestSkillSummary& Skill)
+    const bool bThornedIceVines = bIceVines && State->Skills.ContainsByPredicate([](const FCelestSkillSummary& Skill)
     {
         return Skill.Number == 261 && Skill.bLearnedLevelKnown && Skill.LearnedLevel > 0;
     });
@@ -485,18 +486,21 @@ void ACelestCharacter::CompleteSkillCast()
         CancelSkillCast();
         return;
     }
-    const FVector Origin = GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
-                                                                      : GetActorLocation() + FVector(0, 0, 30);
     FVector Aim = Target->GetActorLocation();
+    const FVector Origin = Number == CelestDruidVisual::WindSlasher
+        ? ACelestDruidSkillVisual::WindReleaseOrigin(*this, Aim - GetActorLocation())
+        : GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
+                                                    : GetActorLocation() + FVector(0, 0, 30);
     CelestCombatRange::FacingSurface(Target, Origin, Aim);
     FActorSpawnParameters Params;
     Params.Owner = this;
     Params.Instigator = this;
     Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-    auto *Projectile =
-        Physical ? nullptr : GetWorld()->SpawnActor<ACelestSkillProjectile>(Origin, (Aim - Origin).Rotation(), Params);
+    const bool bMagicProjectile = !Physical && !bIceVines;
+    auto *Projectile = bMagicProjectile
+        ? GetWorld()->SpawnActor<ACelestSkillProjectile>(Origin, (Aim - Origin).Rotation(), Params) : nullptr;
     auto *Arrow = Rank.bPhysicalProjectile ? SpawnArrow(Target, Damage) : nullptr;
-    if ((!Physical && !Projectile) || (Rank.bPhysicalProjectile && !Arrow))
+    if ((bMagicProjectile && !Projectile) || (Rank.bPhysicalProjectile && !Arrow))
     {
         CancelSkillCast();
         return;
@@ -538,13 +542,16 @@ void ACelestCharacter::CompleteSkillCast()
         State->TriggerOwnAttackPassives();
         return;
     }
-    if (Physical)
+    if (Physical || bIceVines)
     {
         auto Event = CelestCombat::HitEvent(Raw, State->Progress.Level);
         Event.SkillNumber = Number;
         Event.Debuffs = Debuffs;
         Event.HitEffects = Rank.HitEffects;
-        Event.HitEffects.ArmorIgnoreFraction = LowKunai ? Rank.BurstArmorIgnore : 0;
+        if (bIceVines)
+            Event.HitEffects.CreatureBonusBase *= DamageMultiplier;
+        else
+            Event.HitEffects.ArmorIgnoreFraction = LowKunai ? Rank.BurstArmorIgnore : 0;
         Event.PassiveSource = State;
         Event.PassiveActionId = PassiveId;
         if (Number == 19 && Shield.bActive)
@@ -602,7 +609,8 @@ void ACelestCharacter::CompleteSkillCast()
         if (Number == CelestButcher::ChargedStrikeSkill && AppliedDamage > 0.f && CelestButcher::IsClass(State->Character.ClassKey))
             MulticastMeleeContactCut(TargetCenter, false, true);
         State->TriggerOwnAttackPassives();
-        UE_LOG(LogTemp, Display, TEXT("[CelestSkill] direct physical nr=%d damage=%.3f mana=%.3f range=%.0fcm"), Number,
+        UE_LOG(LogTemp, Display, TEXT("[CelestSkill] %s nr=%d damage=%.3f mana=%.3f range=%.0fcm"),
+               bIceVines ? TEXT("direct magic") : TEXT("direct physical"), Number,
                Damage, Rank.Mana, Rank.RangeCentimeters);
         return;
     }

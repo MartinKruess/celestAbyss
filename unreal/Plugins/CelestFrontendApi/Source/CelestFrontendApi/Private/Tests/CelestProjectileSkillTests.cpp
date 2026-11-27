@@ -114,7 +114,7 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  }
 
  // A deterministic combat result selects the Healer's impact size exactly once.
- auto CheckEnergyStrike = [&](bool bCritical, bool bImmune)
+ auto CheckEnergyStrike = [&](bool bCritical, bool bImmune, const TCHAR* Class = TEXT("Healer"))
  {
      auto* Victim = World->SpawnActor<ACelestCreature>(FVector(600,100,150), FRotator::ZeroRotator);
      Victim->InitializeCreature(1,1000,0,0);
@@ -124,10 +124,11 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
      Projectile->HitEffects.bGuaranteedHit = true;
      Projectile->HitEffects.bGuaranteedCritical = bCritical;
      Projectile->LaunchHoming(Victim->GetActorLocation(), Victim, 50.0, CelestMagic::AttackRange, 0,
-                             FVector::ZeroVector, CelestMagic::SkillCometStyle(CelestMagic::EnergyStrikeSkill,TEXT("Healer")));
+                             FVector::ZeroVector, CelestMagic::SkillCometStyle(CelestMagic::EnergyStrikeSkill,Class));
      Projectile->CombatSource.bHasRatings = true;
-     TestEqual(TEXT("The Healer launch replicates the warm comet style"), Projectile->Flight.VisualStyle,
+     TestEqual(TEXT("The shared launch replicates the warm comet style"), Projectile->Flight.VisualStyle,
                CelestMagic::HealerEnergyStrikeStyle);
+     TestEqual(TEXT("Energy Strike uses the direct flight"), Projectile->Flight.Variant, CelestMagic::StraightFlightVariant);
      FHitResult Hit;
      Hit.HitObjectHandle = FActorInstanceHandle(Victim);
      Hit.ImpactPoint = FVector(560,100,150);
@@ -153,6 +154,7 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestTrue(TEXT("A crit expands the same wave by sixty percent"),
           NormalWave > 0.0 && FMath::IsNearlyEqual(CriticalWave, NormalWave * 1.6));
  CheckEnergyStrike(true, true);
+ TestEqual(TEXT("The Druid uses the same Energy Strike contact wave"), CheckEnergyStrike(false, false, TEXT("druid")), NormalWave);
 
  TestTrue(TEXT("Approved Wind Slasher material is installed"), ACelestDruidSkillVisual::HasWindMaterial());
  Pawn->MulticastWindSlasherWindup_Implementation(Target->GetActorLocation(), .2f);
@@ -170,6 +172,12 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
                Projectile->Flight.VisualStyle, CelestDruidVisual::WindProjectileStyle);
      TestTrue(TEXT("Wind crescent is shown in place of the comet"), Projectile->WindSlasherFlight.IsValid() &&
               !Projectile->Orb->IsVisible());
+     TestEqual(TEXT("Wind Slasher uses the direct flight"), Projectile->Flight.Variant, CelestMagic::StraightFlightVariant);
+     Projectile->AdvanceHoming(.05);
+     TestTrue(TEXT("Wind Slasher advances without a sideways bend"), Projectile->GetActorLocation().Equals(FVector(90,140,150), .01));
+     Victim->SetActorLocation(FVector(600,240,150));
+     Projectile->AdvanceHoming(.10);
+     TestTrue(TEXT("Wind Slasher follows a target that moves"), Projectile->GetActorLocation().Y > 140.);
      FHitResult Hit;
      Hit.HitObjectHandle = FActorInstanceHandle(Victim);
      Hit.ImpactPoint = FVector(560, 140, 150);

@@ -91,6 +91,14 @@ ACelestDruidSkillVisual* ACelestDruidSkillVisual::Local(UWorld& World, const FVe
 
 bool ACelestDruidSkillVisual::HasWindMaterial() { return WindMaterial() != nullptr; }
 
+FVector ACelestDruidSkillVisual::WindReleaseOrigin(const ACharacter& Caster, const FVector& Aim)
+{
+    const FVector Direction = Aim.GetSafeNormal2D(UE_DOUBLE_SMALL_NUMBER, Caster.GetActorForwardVector());
+    const FVector End = CastPath(1.);
+    const double Reach = FMath::Min(-End.X, Aim.Size2D() * .5);
+    return FeetOf(Caster) + Direction * Reach + FVector::UpVector * End.Z;
+}
+
 void ACelestDruidSkillVisual::AddPart(UStaticMesh& Mesh, UMaterialInterface& Material, int32 Mode, int32 Sort)
 {
     auto* Part = NewObject<UStaticMeshComponent>(this);
@@ -191,9 +199,6 @@ ACelestDruidSkillVisual* ACelestDruidSkillVisual::WindFlight(AActor& Projectile,
     Visual->Direction = Aim.GetSafeNormal(UE_DOUBLE_SMALL_NUMBER, Projectile.GetActorForwardVector());
     Visual->Clock = Age;
     Visual->LastPosition = At;
-    if (const AActor* Caster = Projectile.GetInstigator(); Caster && Age < .11)
-        Visual->ShoulderOffset = FeetOf(*Caster) + Visual->Direction.GetSafeNormal2D() * 49. +
-                                 FVector::UpVector * 144. - At;
     Visual->AddPart(*Mesh, *Material, 0, 3);
     Visual->AddPart(*Mesh, *Material, 4);
     for (int32 Index = 0; Index != 3; ++Index)
@@ -336,7 +341,7 @@ void ACelestDruidSkillVisual::UpdateFlight(const FVector& Camera)
     const bool bInFlight = IsValid(Projectile) && !Projectile->IsActorBeingDestroyed();
     const double Tail = 1. - Unit(FlightTail / WindTail);
     const double FadeIn = Unit(Clock / .07);
-    const FVector Front = LastPosition + ShoulderOffset * (1. - Unit(Clock / .10));
+    const FVector Front = LastPosition;
     PlaceCard(0, Front, 44., 74. * (.8 + .2 * FadeIn), bInFlight ? Unit(.38 + FadeIn) : 0.,
               Clock, Direction, Camera);
     Materials[1]->SetScalarParameterValue(TEXT("Wrap"), 1. - Unit(FlightTail / .12));
