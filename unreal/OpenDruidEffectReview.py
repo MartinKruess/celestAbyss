@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
+from WindSlasherPreview import (FINISH as WIND_FINISH, HIT as WIND_HIT, WIND_TEXTURE, WindSlasherPreview)
 
 
 MAP = "/Game/Combat/Previews/L_DruidEffectReview"
@@ -107,7 +108,7 @@ class TransientActors:
         return actor
 
 
-def open_review():
+def open_review(focus_wind=False):
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
     levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -143,10 +144,14 @@ def open_review():
             stations[number] = actor.get_actor_location()
     assert stations.keys() == {skill["nr"] for skill in skills}, "Station list differs from the catalog"
 
+    if focus_wind:
+        center = stations[221] + u.Vector(0, 20, 100)
+        camera = center + u.Vector(28, -715, 220)
+        rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(67, viewport)
+    levels.set_level_viewport_fov(57 if focus_wind else 67, viewport)
     actors.clear_actor_selection_set()
     for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
         u.SystemLibrary.execute_console_command(world, command)
@@ -157,23 +162,37 @@ def open_review():
     lance.set_actor_label("Eislanze – Kristallwachstum")
     vines = IceVinesPreview(preview_actors, stations[30])
     energy = EnergyStrikePreview(preview_actors, stations[36])
-    previews = ((lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
-                (energy.update, ENERGY_FINISH, .43))
+    previews = [(lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
+                (energy.update, ENERGY_FINISH, .43)]
+    preview_numbers = set(SHARED_PREVIEWS)
+    texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
+    if texture:
+        wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
+        previews.append((wind.update, WIND_FINISH, .41))
+        preview_numbers.add(221)
+    elif focus_wind:
+        raise RuntimeError(f"Missing wind texture for the review: {WIND_TEXTURE}")
 
     report = ROOT / "tmp/druid-effect-review"
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
         {"number": skill["nr"], "name": skill["skillName_de"], "type": skill["type"],
-         "position": stations[skill["nr"]].to_tuple(), "preview": skill["nr"] in SHARED_PREVIEWS}
+         "position": stations[skill["nr"]].to_tuple(), "preview": skill["nr"] in preview_numbers}
         for skill in skills]}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     started = time.monotonic()
     capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
-    captured = False
+    shots = [("overview", None)]
+    if focus_wind:
+        shots = [("windschlitzer-sammeln", .16), ("windschlitzer-flug", .43),
+                 ("windschlitzer-kontakt", WIND_HIT + .026), ("windschlitzer-ausklang", WIND_HIT + .21)]
+    waiting_for_frame = False
+    next_shot = 4.
+    hold_until = 0.
     next_frame = 0.
 
     def tick(_delta):
-        nonlocal captured, next_frame
+        nonlocal hold_until, next_frame, next_shot, waiting_for_frame
         if editor.get_editor_world() != world:
             u.unregister_slate_post_tick_callback(u._celest_druid_review_tick)
             del u._celest_druid_review_tick
@@ -183,12 +202,23 @@ def open_review():
         if elapsed < next_frame:
             return
         next_frame = elapsed + 1 / 30
-        if capture and 4. < elapsed < 6.:
-            for update, _, sample in previews:
-                update(sample)
-            if elapsed > 4.5 and not captured:
-                u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "overview.png"))
-                captured = True
+        if capture and shots and elapsed >= next_shot:
+            name, age = shots[0]
+            if not waiting_for_frame:
+                for update, _, sample in previews:
+                    update(sample)
+                if age is not None:
+                    wind.update(age)
+                waiting_for_frame = True
+                next_shot = elapsed + .25
+            else:
+                u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / f"{name}.png"))
+                shots.pop(0)
+                waiting_for_frame = False
+                next_shot = elapsed + 1.5
+                hold_until = elapsed + .4
+            return
+        if waiting_for_frame or elapsed < hold_until:
             return
         for update, duration, _ in previews:
             update(elapsed % (duration + 1.))
@@ -199,4 +229,4 @@ def open_review():
 
 
 if __name__ == "__main__":
-    open_review()
+    open_review(focus_wind="--focus-wind" in sys.argv)

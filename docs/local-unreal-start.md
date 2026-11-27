@@ -117,3 +117,17 @@ Sichtung. Das Stationsprotokoll liegt unter `tmp/druid-effect-review/stations.js
 
 Spieltests laufen über den üblichen Login und Charakterbeitritt zum Dedicated
 auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
+
+### Windschlitzer (221)
+
+`OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
+und spielt den Entwurf zwischen zwei Vorschaufiguren ab. Der Wind sammelt sich
+während der 0,2 Sekunden Grundzauberzeit um den Caster und hebt Blätter an.
+Die Sichel entsteht vor dem Caster und fliegt auf das Ziel. Ein kurzer Schnitt
+markiert ihren einzigen Kontakt. Begleitwind und Blätter ziehen daran vorbei.
+Die Flugzeit in der Galerie richtet sich nach dem Abstand der Vorschaufiguren.
+
+Das Vorschaumaterial nutzt `T_Wind` aus dem vorhandenen MegaMagicVFXBundle unter
+`/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Die Vorschau
+ändert die Dedicated-Ausführung nicht. Der Anschluss an Freigabe und bestätigten
+Treffer im Spiel folgt nach der Sichtung.
