@@ -168,8 +168,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     energy = EnergyStrikePreview(preview_actors, stations[36])
     previews = [(lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
                 (energy.update, ENERGY_FINISH, .43)]
-    water = WaterPowerPreview(preview_actors, stations[193], editor)
-    previews.append((water.update, WATER_FINISH, WATER_CREST))
+    water = WaterPowerPreview(preview_actors, stations[193])
+    previews.append((water.update, WATER_FINISH, .87))
     preview_numbers = set(SHARED_PREVIEWS)
     preview_numbers.add(193)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
@@ -193,9 +193,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 193:
         focus_update = water.update
-        shots = [("macht-des-wassers-tropfen", .22), ("macht-des-wassers-ring", .48),
-                 ("macht-des-wassers-aufstieg", .69), ("macht-des-wassers-spritzbogen", WATER_CREST),
-                 ("macht-des-wassers-ausklang", 1.19)]
+        shots = [("macht-des-wassers-fussring", .38), ("macht-des-wassers-spiralstart", .63),
+                 ("macht-des-wassers-spiralaufstieg", .87), ("macht-des-wassers-spiralspitze", WATER_CREST),
+                 ("macht-des-wassers-spiralausklang", 1.43)]
     elif focus == 221:
         focus_update = wind.update
         shots = [("windschlitzer-bodenkreis", WIND_CAST * .31),

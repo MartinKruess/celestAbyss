@@ -141,11 +141,11 @@ Treffer im Spiel folgt nach der Sichtung.
 `OpenDruidEffectReview.py --focus-water` stellt die Kamera auf den Wasserbuff.
 `--slow-water` spielt die Vorschau bei halber Geschwindigkeit ab. Zwei Figuren
 zeigen gleichzeitig den Empfängereffekt, die Figur in der Mitte dient als
-Vergleich. Erst bilden einzelne Tropfen einen Kreis um die Füße, dann schließt
-sich der Wasserring. Ein einzelner Spritzbogen zieht knapp über Kopfhöhe und
-zerfällt in Tropfen.
+Vergleich. Eine durchgehende Wasserspur läuft zunächst fast einmal flach um
+die Füße. Dieselbe Spur steigt anschließend als schmale Spirale um den Körper
+bis knapp über Kopfhöhe auf und klingt von unten nach oben aus.
 
-Der Ring und der Bogen verwenden die animierte Wasserstruktur des
+Die Wasserspur verwendet die animierte Wasserstruktur des
 Tsunami-Spritzmaterials aus dem MegaMagicVFXBundle (`MF_MotionMaterial` und
 `T_TilingNoise` unter `MagicalExplosionsVFX/Essentials`). Ohne diese optionalen
 Assets bleibt die Vorschau mit vereinfachter Wasserstruktur verfügbar. Im
