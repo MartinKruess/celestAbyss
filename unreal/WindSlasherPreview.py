@@ -17,7 +17,7 @@ DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
 
 def wind_material(texture):
-    target, new = material("M_WindSlasher_CrescentWind", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
+    target, new = material("M_WindSlasher_CompactCrescent", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not new:
         return target
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -36,7 +36,7 @@ float wind = Texture2DSample(WindTex, WindTexSampler, frac(UV * float2(1.35,1.) 
 float grain = .48 + .52 * wind;
 if (Mode < .5) {
     float y = p.y / .89;
-    float edge = -.34 + .91 * y*y;
+    float edge = -.34 + 1.06 * y*y;
     float bevel = (.24 - .17*y*y) * saturate(1. - abs(y));
     float cut = -p.x - edge;
     float shape = (1. - smoothstep(-.055,.027,cut)) * smoothstep(-bevel-.036,-bevel,cut);
@@ -67,16 +67,17 @@ if (Mode < 2.5) {
     return float4(tint, contour * Visibility);
 }
 if (Mode > 3.5) {
-    float front = .935 - .245*p.y*p.y;
+    float front = .935 - .367*p.y*p.y;
     float surfaceDistance = (UV.x - front + .012) / .056;
-    float frontEnvelope = 1. - smoothstep(.69,.91,abs(p.y));
+    float frontEnvelope = 1. - smoothstep(.62,.82,abs(p.y));
     float air = .48 * exp(-surfaceDistance*surfaceDistance) * frontEnvelope * Wrap;
     for (int band = 0; band < 2; ++band) {
         float side = band == 0 ? -1. : 1.;
         float distanceBack = (.825 - UV.x) / .77;
         float trail = saturate(distanceBack);
         float sway = sin(trail*9.8 - Phase*6. + band*1.9)*.085*trail;
-        float center = side*(.66 + .12*sin(trail*2.1)) + sway;
+        float merge = smoothstep(.24,.88,trail);
+        float center = side*lerp(.55,.37,merge) + sway*(1. - .55*merge);
         float width = lerp(.19,.032,trail);
         float section = (p.y - center) / width;
         float fold = exp(-9.*abs(section - .28*sin(trail*8. - Phase*5. + band)));
@@ -86,8 +87,8 @@ if (Mode > 3.5) {
         // Two wider, almost straight streams fill the space inside the outer contour.
         float innerBack = (.91 - UV.x) / (.69 - .055*band);
         float innerTrail = saturate(innerBack);
-        float innerCenter = side*(.21 + .065*innerTrail)
-                          + .058*sin(innerTrail*6.5 - Phase*5.1 + band*2.6)*innerTrail;
+        float innerCenter = side*lerp(.21,.355,smoothstep(.26,.88,innerTrail))
+                          + .040*sin(innerTrail*6.5 - Phase*5.1 + band*2.6)*innerTrail;
         float innerWidth = lerp(.174,.096,innerTrail);
         float inner = (p.y - innerCenter) / innerWidth;
         float innerTaper = smoothstep(-.075,.16,innerBack) * (1. - smoothstep(.60,1.,innerBack));
@@ -182,7 +183,7 @@ class WindSlasherPreview:
         position = self.start + velocity * max(0., min(flight_age, self.flight_seconds))
         released = max(0., min(1., flight_age / .07))
         blade_opacity = min(1., .38 + released) if CAST <= age < self.hit else 0.
-        self.place(self.blade, position, 44, 84 * (.8 + .2 * released), blade_opacity, age)
+        self.place(self.blade, position, 44, 74 * (.8 + .2 * released), blade_opacity, age)
         cast_wind_opacity = .76 * cast * max(0., 1. - max(0., flight_age) / CAST_WIND_LINGER)
         for index, card in enumerate(self.cast_wind):
             angle = index * math.tau / len(self.cast_wind) + min(age, CAST + CAST_WIND_LINGER) * 3.5
