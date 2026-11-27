@@ -17,7 +17,7 @@ constexpr double WindCastReference = .2;
 constexpr double WindGroundEnd = .32;
 constexpr double FlightSpeed = 800.;
 constexpr double WaterCrest = 1.12;
-constexpr double WaterEnd = 1.60;
+constexpr float WaterEnd = 1.60f;
 constexpr double WindTail = .34;
 
 double Unit(double Value) { return FMath::Clamp(Value, 0., 1.); }
@@ -229,9 +229,9 @@ void ACelestDruidSkillVisual::BeginPlay()
     SetActorTickEnabled(true);
 }
 
-void ACelestDruidSkillVisual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Props) const
+void ACelestDruidSkillVisual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-    Super::GetLifetimeReplicatedProps(Props);
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME_CONDITION(ACelestDruidSkillVisual, ImpactStartedAt, COND_InitialOnly);
 }
 
