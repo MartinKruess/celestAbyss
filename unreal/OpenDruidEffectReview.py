@@ -193,8 +193,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 193:
         focus_update = water.update
-        shots = [("macht-des-wassers-volumen-fussring", .38), ("macht-des-wassers-volumen-aufstieg", .77),
-                 ("macht-des-wassers-volumen-spritzer", .99), ("macht-des-wassers-volumen-spitze", WATER_CREST)]
+        shots = [("macht-des-wassers-fluessig-fussring", .38), ("macht-des-wassers-fluessig-aufstieg", .77),
+                 ("macht-des-wassers-fluessig-tropfen", 1.02), ("macht-des-wassers-fluessig-spitze", WATER_CREST)]
     elif focus == 221:
         focus_update = wind.update
         shots = [("windschlitzer-bodenkreis", WIND_CAST * .31),

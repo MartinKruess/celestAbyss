@@ -1,6 +1,7 @@
 """Recipient-side preview for Macht des Wassers (193)."""
 
 import math
+import random
 
 import unreal as u
 
@@ -18,7 +19,7 @@ def water_material():
     function_path = f"{PACK}/Materials/MF_MotionMaterial"
     texture_path = f"{PACK}/Textures/T_TilingNoise"
     has_pack = all(u.EditorAssetLibrary.does_asset_exist(path) for path in (function_path, texture_path))
-    name = "M_WaterPower_TsunamiClearFlow" if has_pack else "M_WaterPower_ClearFlow"
+    name = "M_WaterPower_TsunamiLiquid" if has_pack else "M_WaterPower_Liquid"
     target, created = material(name, u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not created:
         return target
@@ -30,6 +31,8 @@ def water_material():
         "N": expression(target, u.MaterialExpressionPixelNormalWS, -600, 220),
         "Eye": expression(target, u.MaterialExpressionCameraVectorWS, -600, 330),
         "Layer": expression(target, u.MaterialExpressionVertexColor, -600, 440),
+        "DropOpacity": expression(target, u.MaterialExpressionScalarParameter, -600, 550,
+                                  parameter_name="DropOpacity", default_value=-1.),
     }
     if has_pack:
         motion = expression(target, u.MaterialExpressionMaterialFunctionCall, -570, 510)
@@ -50,24 +53,31 @@ float spray = Layer.r;
 float behind = Age - along;
 float head = smoothstep(-.01,.055,behind);
 float tail = 1. - smoothstep(lerp(.29,.045,spray),lerp(.48,.16,spray),behind);
-float life = head*tail*(1.-smoothstep(.982,1.005,along))*smoothstep(0.,.07,Age);
+float life = head*tail*smoothstep(0.,.024,along)*(1.-smoothstep(.976,1.,along));
+float drop = step(0.,DropOpacity);
+life = lerp(life,DropOpacity,drop);
 
-float phase = along*114. - Age*49.;
+// Periodic angular coordinates keep the texture continuous around the cross-section.
 float angle = UV.y * 6.2831853;
-float folds = sin(phase + 3.*sin(angle)) * .16;
-float noise = saturate(.68*PackFlow + .32*(.5+.5*sin(phase*1.83+angle*3.)));
-float3 normal = normalize(N + float3(folds,folds*.41,(noise-.5)*.35));
+float clock = along*109. - Age*42.;
+float roll = sin(4.*angle + clock*.73 + 1.2*sin(2.*angle-clock*.64));
+float ripple = sin(clock*1.56 - 6.*angle + 1.8*roll);
+float eddy = cos(clock*2.73 + 9.*angle + 1.4*ripple);
+float chop = lerp(.22,.045,drop);
+float grain = saturate((.53+.30*roll+.17*eddy)*(.83+.27*PackFlow));
+float3 normal = normalize(N + chop * float3(ripple*.65+eddy*.28,roll*.73-ripple*.26,eddy*.79));
 normal *= dot(normal,Eye) < 0. ? -1. : 1.;
 float facing = saturate(dot(normal, Eye));
-float rim = pow(1.-facing,4.8);
-float3 sky = normalize(float3(-.38,-.52,.77));
-float specular = pow(saturate(dot(reflect(-Eye,normal),sky)),24.);
-float thread = pow(saturate(.5+.5*sin(3.*angle + .49*sin(phase*1.9) + .24*sin(phase*4.5))),16.);
-float silver = saturate(specular*.88+rim*(.19+.27*noise)+thread*(.10+.38*noise));
-float3 water = lerp(float3(.029,.13,.18),float3(.12,.35,.40),noise);
-float3 color = lerp(water,float3(.92,1.08,1.12),silver);
-float opacity = lerp(.10,.82,silver)*lerp(.76,1.27,noise);
-opacity = lerp(opacity,max(opacity,.32),spray);
+float3 reflection = reflect(-Eye,normal);
+float mainLight = pow(saturate(dot(reflection,float3(-.38,-.52,.765))),23.);
+float bounce = pow(saturate(dot(reflection,float3(.72,-.39,.575))),36.);
+float fresnel = pow(1.-facing,4.);
+float reflectionMask = .30+.70*smoothstep(.24,.80,grain);
+float silver = saturate(mainLight*.94 + bounce*.63 + fresnel*.65*reflectionMask);
+float3 water = lerp(float3(.022,.12,.16),float3(.13,.37,.40),grain);
+float3 color = lerp(water,float3(.95,1.10,1.13),silver);
+float opacity = lerp(.12,.86,silver) * lerp(.79,1.16,grain);
+opacity = lerp(opacity,max(opacity,.28),max(spray,drop));
 return float4(color,saturate(opacity)*life);
 """)
     pins = []
@@ -151,7 +161,7 @@ def water_buffers():
             time = start + .055 * travel
             center, radial, _ = flow_frame(time)
             height = (13. + 4. * (index % 3)) * travel - (17. + index % 4 * 3.) * travel**2
-            drift = (15. + 5. * (index % 4)) * travel**1.5
+            drift = (11. + 4. * (index % 4)) * travel**1.5
             point = center + radial * drift + u.Vector(0, 0, height)
             size = (.09 + 1.32 * math.sin(math.pi * travel)**.85) * (1. - .40 * travel)
             spray.append((point, radial, size, size * .73, time))
@@ -164,11 +174,51 @@ def water_buffers():
     return buffers
 
 
+class WaterDroplet:
+    def __init__(self, actors, feet, sphere, surface, rng, index):
+        self.actor = actors.spawn_actor_from_class(u.StaticMeshActor, feet)
+        self.actor.set_actor_label("Macht des Wassers – schwebender Tropfen")
+        component = self.actor.static_mesh_component
+        component.set_mobility(u.ComponentMobility.MOVABLE)
+        component.set_static_mesh(sphere)
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        component.set_cast_shadow(False)
+        self.tint = component.create_dynamic_material_instance(0, surface)
+        self.start = .43 + index * .031 + rng.uniform(-.016, .014)
+        self.release = CREST * (self.start + .026)
+        self.lifetime = rng.uniform(.26, .44)
+        self.size = rng.uniform(1.0, 2.0) if index % 3 else rng.uniform(1.9, 2.8)
+        self.carry = rng.uniform(.055, .105)
+        self.drift = rng.uniform(15., 42.)
+        self.lift = rng.uniform(12., 32.)
+        self.feet = feet
+        self.actor.set_is_temporarily_hidden_in_editor(True)
+
+    def update(self, age):
+        t = (age - self.release) / self.lifetime
+        visible = 0. < t < 1.
+        self.actor.set_is_temporarily_hidden_in_editor(not visible)
+        if not visible:
+            return
+        center, radial, _ = flow_frame(min(.995, self.start + self.carry * t))
+        height = self.lift * t - (.70 * self.lift + 9.) * t * t
+        position = self.feet + center + radial * (3. + self.drift * t) + u.Vector(0, 0, height)
+        self.actor.set_actor_location(position, False, False)
+        tangent = u.Vector(-radial.y, radial.x, .45) + radial * t
+        self.actor.set_actor_rotation(u.MathLibrary.make_rot_from_z(tangent), False)
+        size = self.size * .02
+        self.actor.set_actor_scale3d(u.Vector(size, size, size * (1.45 - .38 * t)))
+        opacity = min(1., 7. * t) * min(1., (1. - t) * 4.5)
+        self.tint.set_scalar_parameter_value("DropOpacity", opacity)
+
+
 class WaterPowerPreview:
     def __init__(self, actors, origin):
         self.recipients = []
         surface = water_material()
         buffers = water_buffers()
+        rng = random.Random(193)
+        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
         mannequin = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
         for role, offset, receives_buff in (("Anwender", u.Vector(164, 74, 0), True),
                                              ("Empfänger", u.Vector(-164, 74, 0), True),
@@ -187,11 +237,14 @@ class WaterPowerPreview:
                 component.set_cast_shadow(False)
                 u.GeometryScript_MeshEdits.append_buffers_to_mesh(component.get_dynamic_mesh(), buffers)
                 component.set_material(0, surface)
-                self.recipients.append((actor, component.create_dynamic_material_instance(0)))
+                drops = [WaterDroplet(actors, feet, sphere, surface, rng, i) for i in range(16)]
+                self.recipients.append((actor, component.create_dynamic_material_instance(0), drops))
 
     def update(self, age):
         active = 0. < age < FINISH
-        for actor, tint in self.recipients:
+        for actor, tint, drops in self.recipients:
             actor.set_is_temporarily_hidden_in_editor(not active)
             if active:
                 tint.set_scalar_parameter_value("Age", age / CREST)
+            for drop in drops:
+                drop.update(age)

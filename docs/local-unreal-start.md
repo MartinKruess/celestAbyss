@@ -144,8 +144,9 @@ und Gruppenmitglied zeigen gleichzeitig den Empfängereffekt. Die Figur in der
 Mitte dient als Vergleich. Eine durchgehende Wasserspur läuft zunächst fast einmal flach um
 die Füße. Dieselbe Spur steigt anschließend als schmale Spirale um den Körper
 bis knapp über Kopfhöhe auf und klingt von unten nach oben aus. Das Wasser
-hat einen ovalen Querschnitt, helle Reflexe und dezente Lichtbrechung.
-Beim Aufstieg lösen sich kurze, feine Spritzer seitlich aus der Spur.
+hat einen ovalen Querschnitt, unregelmäßig wandernde Reflexe und dezente
+Lichtbrechung. Kleine Wassertropfen lösen sich beim Aufstieg seitlich aus der
+Spur, werden kurz mitgetragen und sinken leicht ab.
 
 Die Wasserspur verwendet die animierte Wasserstruktur des
 Tsunami-Spritzmaterials aus dem MegaMagicVFXBundle (`MF_MotionMaterial` und
