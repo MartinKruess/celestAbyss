@@ -101,3 +101,18 @@ mit Charakter, Werten und vollständigem Skillkatalog für Herby, Lumi, Heili, S
 Jürgen und Tanky erfolgreich. Vor der Installation Schurki regulär gespeichert
 (Level 64 in Charakterauswahl bestätigt). Editor nach Prüfungen geschlossen.
 Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runtime.md`.
+
+## Druiden-Effektgalerie
+
+`/Game/Combat/Previews/L_DruidEffectReview` enthält je eine Station für die
+18 aktiven Skills von Druide und Alchemist, einschließlich Gruppenbuffs,
+Eigenbuff und Begleiter-Skills. `OpenDruidEffectReview.py` liest die Skillnummern
+und Namen aus `data/skills.json` und prüft sie beim Öffnen gegen die Map.
+
+Im Unreal-Editor startet `py D:/Projects/celestAbyss/unreal/OpenDruidEffectReview.py`
+die Schleifen für Eislanze (29), Eisranken (30) und Energieschlag (36). Die
+Vorschau läuft im Editor-Viewport. Die übrigen Stationen dienen der gemeinsamen
+Sichtung. Das Stationsprotokoll liegt unter `tmp/druid-effect-review/stations.json`.
+
+Spieltests laufen über den üblichen Login und Charakterbeitritt zum Dedicated
+auf `/Game/ThirdPerson/Lvl_ThirdPerson`.

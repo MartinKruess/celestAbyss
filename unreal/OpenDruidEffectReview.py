@@ -1,0 +1,204 @@
+"""Open the saved Druid effect gallery and play the shared effect previews in the editor."""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import unreal as u
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "unreal"))
+
+from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
+from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
+
+
+MAP = "/Game/Combat/Previews/L_DruidEffectReview"
+STATION_TAG = "CelestDruidEffectStation"
+COLUMNS = 6
+STEP_X = 590
+STEP_Y = 410
+SHARED_PREVIEWS = {29, 30, 36}
+COMPANION_SKILLS = {133, 136, 137}
+
+
+def active_skills():
+    catalog = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
+    return sorted(
+        (skill for skill in catalog if skill["type"] != "passive"
+         and {"Druide", "Alchemist"}.intersection(skill["charClass"])),
+        key=lambda skill: (skill["nr"] not in SHARED_PREVIEWS, skill["nr"] in COMPANION_SKILLS,
+                           skill["type"] in {"buff", "selfBuff"}, skill["nr"]),
+    )
+
+
+def spawn(actors, actor_class, label, origin):
+    actor = actors.spawn_actor_from_class(actor_class, origin)
+    actor.set_actor_label(label)
+    return actor
+
+
+def box(actors, mesh, label, origin, scale):
+    actor = spawn(actors, u.StaticMeshActor, label, origin)
+    actor.static_mesh_component.set_static_mesh(mesh)
+    actor.set_actor_scale3d(scale)
+    return actor
+
+
+def label(actors, material, name, text, origin, facing, size, color):
+    actor = spawn(actors, u.TextRenderActor, name, origin)
+    actor.set_actor_rotation(facing, False)
+    actor.text_render.set_text(text)
+    actor.text_render.set_text_material(material)
+    actor.text_render.set_world_size(size)
+    actor.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
+    actor.text_render.set_text_render_color(u.Color(r=color[0], g=color[1], b=color[2], a=255))
+    return actor
+
+
+def build(actors, skills, camera):
+    cube = u.load_asset("/Engine/BasicShapes/Cube")
+    text = u.load_asset("/Engine/EngineMaterials/DefaultTextMaterialTranslucent")
+    rows = (len(skills) + COLUMNS - 1) // COLUMNS
+    facing = u.MathLibrary.find_look_at_rotation(u.Vector(0, (rows - 1) * STEP_Y / 2, 40), camera)
+    box(actors, cube, "Galerieboden", u.Vector(0, (rows - 1) * STEP_Y / 2, -32),
+        u.Vector(COLUMNS * STEP_X / 100 + 2, rows * STEP_Y / 100 + 3, .5))
+    for name, rotation, intensity in (("Hauptlicht", u.Rotator(pitch=-58, yaw=-25), 2.2),
+                                      ("Fülllicht", u.Rotator(pitch=-38, yaw=130), .75)):
+        light = spawn(actors, u.DirectionalLight, name, u.Vector(0, 0, 500))
+        light.set_actor_rotation(rotation, False)
+        light.light_component.set_editor_property("intensity", intensity)
+        light.light_component.set_editor_property("forward_shading_priority", int(name == "Hauptlicht"))
+        light.light_component.set_editor_property("cast_shadows", name == "Hauptlicht")
+
+    for index, skill in enumerate(skills):
+        number = skill["nr"]
+        row, column = divmod(index, COLUMNS)
+        origin = u.Vector(((COLUMNS - 1) / 2 - column) * STEP_X, row * STEP_Y, 0)
+        folder = f"Druiden-Skills/{number:03d} {skill['skillName_de']}"
+        station = spawn(actors, u.TargetPoint, f"{number:03d} {skill['skillName_de']}", origin)
+        station.set_editor_property("tags", [STATION_TAG, str(number)])
+        station.set_folder_path(folder)
+        pad = box(actors, cube, "Effektfläche", origin + u.Vector(0, 0, -4), u.Vector(5.45, 3.65, .08))
+        pad.set_folder_path(folder)
+        title = label(actors, text, "Skillname", skill["skillName_de"], origin + u.Vector(0, -166, 62),
+                      facing, 46, (247, 250, 255))
+        title.set_folder_path(folder)
+        if number in SHARED_PREVIEWS:
+            status, color = "Gemeinsame Vorschau", (140, 228, 246)
+        elif number in COMPANION_SKILLS:
+            status, color = "Begleiter-Skill", (157, 231, 178)
+        else:
+            status, color = "Sichtung offen", (255, 215, 151)
+        caption = label(actors, text, "Skillnummer und Stand", f"{number:03d}  ·  {status}",
+                        origin + u.Vector(0, -187, 34), facing, 29, color)
+        caption.set_folder_path(folder)
+
+
+class TransientActors:
+    def __init__(self, actors):
+        self.actors = actors
+        self.spawned = []
+
+    def spawn_actor_from_class(self, actor_class, origin):
+        actor = self.actors.spawn_actor_from_class(actor_class, origin, u.Rotator(), True)
+        self.spawned.append(actor)
+        actor.set_folder_path("Vorschau im Editor")
+        return actor
+
+
+def open_review():
+    editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
+    actors = u.get_editor_subsystem(u.EditorActorSubsystem)
+    levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
+    if editor.get_game_world():
+        raise RuntimeError("Stop Play in Editor before opening the Druid gallery.")
+    if hasattr(u, "_celest_druid_review_tick"):
+        u.unregister_slate_post_tick_callback(u._celest_druid_review_tick)
+        del u._celest_druid_review_tick
+        for actor in u._celest_druid_review_actors:
+            if u.SystemLibrary.is_valid(actor):
+                assert actors.destroy_actor(actor)
+        del u._celest_druid_review_actors
+
+    skills = active_skills()
+    camera = u.Vector(0, -1550, 2630)
+    rotation = u.MathLibrary.find_look_at_rotation(camera, u.Vector(0, 395, 40))
+    if u.EditorAssetLibrary.does_asset_exist(MAP):
+        if editor.get_editor_world().get_name() != MAP.rsplit("/", 1)[1]:
+            assert levels.load_level(MAP)
+    else:
+        assert levels.new_level(MAP)
+        build(actors, skills, camera)
+        editor.set_level_viewport_camera_info(camera, rotation)
+        assert levels.save_current_level()
+
+    world = editor.get_editor_world()
+    stations = {}
+    for actor in actors.get_all_level_actors():
+        tags = [str(tag) for tag in actor.get_editor_property("tags")]
+        if STATION_TAG in tags:
+            number = int(tags[1])
+            assert number not in stations, f"Duplicate station for skill {number}"
+            stations[number] = actor.get_actor_location()
+    assert stations.keys() == {skill["nr"] for skill in skills}, "Station list differs from the catalog"
+
+    editor.set_level_viewport_camera_info(camera, rotation)
+    viewport = levels.get_active_viewport_config_key()
+    levels.editor_set_game_view(True, viewport)
+    levels.set_level_viewport_fov(67, viewport)
+    actors.clear_actor_selection_set()
+    for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
+        u.SystemLibrary.execute_console_command(world, command)
+
+    preview_actors = TransientActors(actors)
+    lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
+    lance = preview_actors.spawn_actor_from_class(lance_class, stations[29])
+    lance.set_actor_label("Eislanze – Kristallwachstum")
+    vines = IceVinesPreview(preview_actors, stations[30])
+    energy = EnergyStrikePreview(preview_actors, stations[36])
+    previews = ((lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
+                (energy.update, ENERGY_FINISH, .43))
+
+    report = ROOT / "tmp/druid-effect-review"
+    report.mkdir(parents=True, exist_ok=True)
+    (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
+        {"number": skill["nr"], "name": skill["skillName_de"], "type": skill["type"],
+         "position": stations[skill["nr"]].to_tuple(), "preview": skill["nr"] in SHARED_PREVIEWS}
+        for skill in skills]}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    started = time.monotonic()
+    capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
+    captured = False
+    next_frame = 0.
+
+    def tick(_delta):
+        nonlocal captured, next_frame
+        if editor.get_editor_world() != world:
+            u.unregister_slate_post_tick_callback(u._celest_druid_review_tick)
+            del u._celest_druid_review_tick
+            del u._celest_druid_review_actors
+            return
+        elapsed = time.monotonic() - started
+        if elapsed < next_frame:
+            return
+        next_frame = elapsed + 1 / 30
+        if capture and 4. < elapsed < 6.:
+            for update, _, sample in previews:
+                update(sample)
+            if elapsed > 4.5 and not captured:
+                u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "overview.png"))
+                captured = True
+            return
+        for update, duration, _ in previews:
+            update(elapsed % (duration + 1.))
+
+    u._celest_druid_review_actors = preview_actors.spawned
+    u._celest_druid_review_tick = u.register_slate_post_tick_callback(tick)
+    u.log(f"Druid effect review ready: {len(stations)} saved stations and {len(previews)} running previews.")
+
+
+if __name__ == "__main__":
+    open_review()
