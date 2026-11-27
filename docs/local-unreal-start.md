@@ -139,15 +139,18 @@ Treffer im Spiel folgt nach der Sichtung.
 ### Macht des Wassers (193)
 
 `OpenDruidEffectReview.py --focus-water` stellt die Kamera auf den Wasserbuff.
-`--slow-water` spielt die Vorschau bei halber Geschwindigkeit ab. Zwei Figuren
-zeigen gleichzeitig den Empfängereffekt, die Figur in der Mitte dient als
-Vergleich. Eine durchgehende Wasserspur läuft zunächst fast einmal flach um
+`--slow-water` spielt die Vorschau bei halber Geschwindigkeit ab. Anwender
+und Gruppenmitglied zeigen gleichzeitig den Empfängereffekt. Die Figur in der
+Mitte dient als Vergleich. Eine durchgehende Wasserspur läuft zunächst fast einmal flach um
 die Füße. Dieselbe Spur steigt anschließend als schmale Spirale um den Körper
-bis knapp über Kopfhöhe auf und klingt von unten nach oben aus.
+bis knapp über Kopfhöhe auf und klingt von unten nach oben aus. Das Wasser
+hat einen ovalen Querschnitt, helle Reflexe und dezente Lichtbrechung.
+Beim Aufstieg lösen sich kurze, feine Spritzer seitlich aus der Spur.
 
 Die Wasserspur verwendet die animierte Wasserstruktur des
 Tsunami-Spritzmaterials aus dem MegaMagicVFXBundle (`MF_MotionMaterial` und
 `T_TilingNoise` unter `MagicalExplosionsVFX/Essentials`). Ohne diese optionalen
 Assets bleibt die Vorschau mit vereinfachter Wasserstruktur verfügbar. Im
-Spiel soll der Effekt bei jedem vom Dedicated bestätigten Buff-Empfänger im
-Gruppenradius starten. Diese Vorschau verwendet fest ausgewählte Figuren.
+Spiel soll der Effekt beim Anwender und bei jedem vom Dedicated bestätigten
+Buff-Empfänger im Gruppenradius starten. Diese Vorschau verwendet fest
+ausgewählte Figuren.

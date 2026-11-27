@@ -150,7 +150,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
 
     if focus is not None:
         center = stations[focus] + u.Vector(0, 20, 100)
-        camera = center + u.Vector(28, -715, 220)
+        camera = center + u.Vector(110 if focus_water else 28, -715, 220)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -193,9 +193,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 193:
         focus_update = water.update
-        shots = [("macht-des-wassers-fussring", .38), ("macht-des-wassers-spiralstart", .63),
-                 ("macht-des-wassers-spiralaufstieg", .87), ("macht-des-wassers-spiralspitze", WATER_CREST),
-                 ("macht-des-wassers-spiralausklang", 1.43)]
+        shots = [("macht-des-wassers-volumen-fussring", .38), ("macht-des-wassers-volumen-aufstieg", .77),
+                 ("macht-des-wassers-volumen-spritzer", .99), ("macht-des-wassers-volumen-spitze", WATER_CREST)]
     elif focus == 221:
         focus_update = wind.update
         shots = [("windschlitzer-bodenkreis", WIND_CAST * .31),
