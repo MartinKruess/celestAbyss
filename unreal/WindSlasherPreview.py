@@ -17,7 +17,7 @@ DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
 
 def wind_material(texture):
-    target, new = material("M_WindSlasher_SoftWind", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
+    target, new = material("M_WindSlasher_BladeAndAirRibbon", u.BlendMode.BLEND_TRANSLUCENT, DIRECTORY)
     if not new:
         return target
     target.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -41,10 +41,10 @@ if (Mode < .5) {
     float cut = -p.x - edge;
     float shape = (1. - smoothstep(-.055,.027,cut)) * smoothstep(-bevel-.036,-bevel,cut);
     float tip = 1. - smoothstep(.80,1.01,abs(y));
-    float crest = 1. - smoothstep(.005,.07,abs(cut));
+    float crest = 1. - smoothstep(.005,.045,abs(cut));
     float inner = exp(-48.*abs(cut+bevel*.68)) * .22;
-    float3 color = lerp(float3(.17,.61,.49), float3(.89,1.34,1.05), saturate(crest*.92+inner));
-    return float4(color, saturate((shape*grain + crest*.35)*tip) * Visibility);
+    float3 color = lerp(float3(.20,.63,.65), float3(.90,1.24,1.32), saturate(crest+inner));
+    return float4(color, saturate((shape*grain*.81 + crest*.46)*tip) * Visibility);
 }
 if (Mode < 1.5) {
     float ripple = .16*sin(p.x*4.6 - Phase*4.8) + .055*sin(p.x*9.1 + Phase*3.2);
@@ -65,6 +65,28 @@ if (Mode < 2.5) {
     float ribs = exp(-42.*abs(x)) + .28 * pow(saturate(cos(y*43. - abs(x)*13.)), 5.);
     float3 tint = lerp(float3(.06,.19,.025), float3(.41,.56,.12), saturate(.40+.42*x+.38*ribs));
     return float4(tint, contour * Visibility);
+}
+if (Mode > 3.5) {
+    // The front of each ribbon meets the blade's curve. The rear can twist and spread.
+    float air = 0.;
+    float2 ribbonUV = float2(UV.x, UV.y);
+    for (int band = 0; band < 3; ++band) {
+        float attachment = -.65 + band*.52;
+        float front = .925 - .14*attachment*attachment;
+        float extent = .82 - .095*band;
+        float behind = (front - ribbonUV.x) / extent;
+        float trail = saturate(behind);
+        float ripple = sin(trail*8.5 - Phase*7.8 + band*1.9)*.19
+                     + sin(trail*16. + Phase*4.3 + band*2.3)*.065;
+        float center = attachment*(.88 + .34*trail) + ripple*sqrt(trail);
+        float width = .045 + sin(trail*3.14159)*(.21 + .04*sin(Phase*6. + band));
+        float local = (p.y - center) / width;
+        float silhouette = exp(-1.75*local*local);
+        float fold = exp(-12.*abs(local - .43*sin(trail*10. - Phase*9. + band)));
+        float taper = smoothstep(-.065,.12,behind) * (1. - smoothstep(.55,1.,behind));
+        air += (.30*silhouette + .20*fold)*taper;
+    }
+    return float4(.56,.90,1.04,saturate(air*(.42+.58*wind))*Visibility);
 }
 float diagonal = p.x - .42*p.y;
 float stroke = exp(-22.*abs(diagonal)) * pow(saturate(1.-abs(p.y)), .7);
@@ -113,7 +135,7 @@ class WindSlasherPreview:
 
         self.blade = self.card(actors, "Sichel", 0, 3)
         self.cast_wind = [self.card(actors, "Sammelwind", 1, 0) for _ in range(5)]
-        self.wake = [self.card(actors, "Begleitwind", 1, 0) for _ in range(4)]
+        self.wake = self.card(actors, "Windbänder an der Sichel", 4, 0)
         self.impact = self.card(actors, "Sichelkontakt", 3, 4)
         rng = Random(221)
         self.leaves = [(self.card(actors, "Blatt", 2, 1), rng.uniform(0., math.tau), rng.uniform(.74, 1.22))
@@ -162,15 +184,9 @@ class WindSlasherPreview:
             self.place(card, self.caster + offset, 85, 32, cast_wind_opacity, age+index, axis)
 
         tail = max(0., min((self.finish - age) / AFTER_HIT, 1.))
-        for index, card in enumerate(self.wake):
-            along = velocity * max(0., flight_age - .028 - index * .023)
-            side = -1 if index % 2 else 1
-            sway = math.sin(flight_age * 7.5 + index * 1.6)
-            offset = u.Vector(8 * index, side * (16 + index * 6) + 6 * sway,
-                              side * (11 + index * 7) + 8 * sway)
-            axis = u.Vector(-1, 0, side * (.18 + .04 * index) + .12 * sway)
-            self.place(card, self.start + along + offset, 114 + index * 8, 62,
-                       (.45 - index * .04) * tail * released, age + index * .31, axis)
+        wake_front = self.start + velocity * max(0., flight_age)
+        wake_center = wake_front - self.direction * 56.
+        self.place(self.wake, wake_center, 146, 100, .85 * tail * released, age)
 
         for index, (card, angle, size) in enumerate(self.leaves):
             turn = angle + 5*age
@@ -178,8 +194,8 @@ class WindSlasherPreview:
             radius = 90 - cast*40
             leaf = self.caster + u.Vector(math.cos(turn)*radius, math.sin(turn)*radius, 11+cast*85+index*5)
             opacity = min(1., cast * 2.6)
-            if index % 2 == 0 and age >= CAST:
-                travel = max(0., flight_age - .03 - (index % 4) * .042)
+            if index % 4 == 0 and age >= CAST:
+                travel = max(0., flight_age - .03 - (index // 4) * .034)
                 flying = self.start + velocity * travel + u.Vector(
                     0, math.sin(turn)*33+drift, math.cos(turn)*39+drift/2)
                 leaf += (flying - leaf) * released
