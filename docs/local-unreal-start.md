@@ -135,3 +135,19 @@ Das Vorschaumaterial nutzt `T_Wind` aus dem vorhandenen MegaMagicVFXBundle unter
 `/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Die Vorschau
 ändert die Dedicated-Ausführung nicht. Der Anschluss an Freigabe und bestätigten
 Treffer im Spiel folgt nach der Sichtung.
+
+### Macht des Wassers (193)
+
+`OpenDruidEffectReview.py --focus-water` stellt die Kamera auf den Wasserbuff.
+`--slow-water` spielt die Vorschau bei halber Geschwindigkeit ab. Zwei Figuren
+zeigen gleichzeitig den Empfängereffekt, die Figur in der Mitte dient als
+Vergleich. Erst bilden einzelne Tropfen einen Kreis um die Füße, dann schließt
+sich der Wasserring. Ein einzelner Spritzbogen zieht knapp über Kopfhöhe und
+zerfällt in Tropfen.
+
+Der Ring und der Bogen verwenden die animierte Wasserstruktur des
+Tsunami-Spritzmaterials aus dem MegaMagicVFXBundle (`MF_MotionMaterial` und
+`T_TilingNoise` unter `MagicalExplosionsVFX/Essentials`). Ohne diese optionalen
+Assets bleibt die Vorschau mit vereinfachter Wasserstruktur verfügbar. Im
+Spiel soll der Effekt bei jedem vom Dedicated bestätigten Buff-Empfänger im
+Gruppenradius starten. Diese Vorschau verwendet fest ausgewählte Figuren.

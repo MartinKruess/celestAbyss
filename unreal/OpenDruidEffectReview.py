@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
+from WaterPowerPreview import CREST as WATER_CREST, FINISH as WATER_FINISH, WaterPowerPreview
 from WindSlasherPreview import CAST as WIND_CAST, WIND_TEXTURE, WindSlasherPreview
 
 
@@ -108,9 +109,10 @@ class TransientActors:
         return actor
 
 
-def open_review(focus_wind=False, slow_wind=False):
-    focus_wind = focus_wind or slow_wind
-    playback_rate = .5 if slow_wind else 1.
+def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False):
+    focus_water = focus_water or slow_water
+    focus = 193 if focus_water else 221 if focus_wind or slow_wind else None
+    playback_rate = .5 if slow_wind or slow_water else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
     levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -146,14 +148,14 @@ def open_review(focus_wind=False, slow_wind=False):
             stations[number] = actor.get_actor_location()
     assert stations.keys() == {skill["nr"] for skill in skills}, "Station list differs from the catalog"
 
-    if focus_wind:
-        center = stations[221] + u.Vector(0, 20, 100)
+    if focus is not None:
+        center = stations[focus] + u.Vector(0, 20, 100)
         camera = center + u.Vector(28, -715, 220)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(57 if focus_wind else 67, viewport)
+    levels.set_level_viewport_fov(57 if focus is not None else 67, viewport)
     actors.clear_actor_selection_set()
     for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
         u.SystemLibrary.execute_console_command(world, command)
@@ -166,13 +168,16 @@ def open_review(focus_wind=False, slow_wind=False):
     energy = EnergyStrikePreview(preview_actors, stations[36])
     previews = [(lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
                 (energy.update, ENERGY_FINISH, .43)]
+    water = WaterPowerPreview(preview_actors, stations[193], editor)
+    previews.append((water.update, WATER_FINISH, WATER_CREST))
     preview_numbers = set(SHARED_PREVIEWS)
+    preview_numbers.add(193)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
         previews.append((wind.update, wind.finish, WIND_CAST + wind.flight_seconds * .5))
         preview_numbers.add(221)
-    elif focus_wind:
+    elif focus == 221:
         raise RuntimeError(f"Missing wind texture for the review: {WIND_TEXTURE}")
 
     report = ROOT / "tmp/druid-effect-review"
@@ -185,7 +190,14 @@ def open_review(focus_wind=False, slow_wind=False):
     started = time.monotonic()
     capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
-    if focus_wind:
+    focus_update = None
+    if focus == 193:
+        focus_update = water.update
+        shots = [("macht-des-wassers-tropfen", .22), ("macht-des-wassers-ring", .48),
+                 ("macht-des-wassers-aufstieg", .69), ("macht-des-wassers-spritzbogen", WATER_CREST),
+                 ("macht-des-wassers-ausklang", 1.19)]
+    elif focus == 221:
+        focus_update = wind.update
         shots = [("windschlitzer-bodenkreis", WIND_CAST * .31),
                  ("windschlitzer-knie", WIND_CAST * .49),
                  ("windschlitzer-sammeln", WIND_CAST * .93),
@@ -213,7 +225,7 @@ def open_review(focus_wind=False, slow_wind=False):
                 for update, _, sample in previews:
                     update(sample)
                 if age is not None:
-                    wind.update(age)
+                    focus_update(age)
                 waiting_for_frame = True
                 next_shot = elapsed + .25
             else:
@@ -235,4 +247,5 @@ def open_review(focus_wind=False, slow_wind=False):
 
 
 if __name__ == "__main__":
-    open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv)
+    open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv,
+                focus_water="--focus-water" in sys.argv, slow_water="--slow-water" in sys.argv)
