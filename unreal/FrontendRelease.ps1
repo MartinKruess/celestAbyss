@@ -53,6 +53,7 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-IceVineAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerIceAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-DruidSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-MageEnergyLoopAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
@@ -72,6 +73,16 @@ function Get-HealerSkillAssetPaths {
             'LS_LunareInkarnation_206','SM_LunarMoon','SM_LunarTrails','M_LunarMoonPearl','M_LunarRisingGold')){
         'Combat/VFX/HealerSkills/'+$name+'.uasset'
     }
+}
+function Get-DruidSkillAssetPaths {
+    return @(
+        'Combat/VFX/DruidSkills/M_WindSlasher.uasset',
+        'Combat/VFX/DruidSkills/M_WaterPower.uasset',
+        'Combat/VFX/DruidSkills/SM_WaterPower.uasset',
+        'MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures/T_Wind.uasset',
+        'MegaMagicVFXBundle/VFX/MagicalExplosionsVFX/Essentials/Materials/MF_MotionMaterial.uasset',
+        'MegaMagicVFXBundle/VFX/MagicalExplosionsVFX/Essentials/Textures/T_TilingNoise.uasset'
+    )
 }
 function Get-IceVineAssetPaths {
     return @(

@@ -59,6 +59,7 @@ private:
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> Orb;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometHalo;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometTail;
+    TWeakObjectPtr<class ACelestDruidSkillVisual> WindSlasherFlight;
     UPROPERTY() TArray<TObjectPtr<class UStaticMeshComponent>> CometSparks;
     FVector PreviousVisualLocation=FVector::ZeroVector,VisualDirection=FVector::ForwardVector;
     void UpdateCometVisual();

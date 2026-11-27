@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestDevMap.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
@@ -219,6 +220,8 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
     BeginSkillAction(FirstContact + (bCrossStrike ? CrossInterval : bPackAttack ? PackApproach : 0.));
     if (Rank.bPhysicalDirect || Rank.bPhysicalProjectile)
         MulticastArrowFacing(Target->GetActorLocation());
+    else if (Skill->Number == CelestDruidVisual::WindSlasher)
+        MulticastWindSlasherWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
     else
         MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == CelestHealerIce::WaterSphereSkill);
     if (bButcherDirectStrike)
@@ -299,6 +302,15 @@ void ACelestCharacter::MulticastSkillWindup_Implementation(FVector Aim, float Ca
             nullptr, TEXT("/Game/Combat/Animations/Prototypes/A_OrbPalmDrive_Draft.A_OrbPalmDrive_Draft")))
         AttackMontage = PlayCombatMontage(Animation, .01f, .06f, .65f / FMath::Max(.01f, CastSeconds));
 }
+
+void ACelestCharacter::MulticastWindSlasherWindup_Implementation(FVector Aim, float CastSeconds)
+{
+    MulticastSkillWindup_Implementation(Aim, CastSeconds, false);
+    if (auto* Previous = WindSlasherGathering.Get())
+        Previous->StopCast();
+    WindSlasherGathering = ACelestDruidSkillVisual::WindCast(*this, CastSeconds, Aim - GetActorLocation());
+}
+
 void ACelestCharacter::CancelSkillCast()
 {
     if (bBatchEnergyActive)

@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestButcherPresentation.h"
 #include "CelestBreakerVisual.h"
@@ -382,6 +383,9 @@ void ACelestCharacter::CancelMagicWindup()
 }
 void ACelestCharacter::MulticastCancelMagicWindup_Implementation()
 {
+    if (auto* Gathering = WindSlasherGathering.Get())
+        Gathering->StopCast();
+    WindSlasherGathering.Reset();
     if (auto* Gathering = WaterSphereGathering.Get())
         Gathering->Destroy();
     WaterSphereGathering.Reset();

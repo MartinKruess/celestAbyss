@@ -1,6 +1,7 @@
 #include "CelestMagicProjectile.h"
 #include "CelestProjectileCollision.h"
 #include "CelestCometStyle.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
@@ -126,6 +127,8 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
         Flight.VisualStyle = VisualStyle;
     if (SourceSkillNumber == CelestHealerIce::WaterSphereSkill && WaterCrystal && WaterCrystal->GetStaticMesh())
         Flight.VisualStyle = CelestMagic::WaterSphereStyle;
+    if (SourceSkillNumber == CelestDruidVisual::WindSlasher)
+        Flight.VisualStyle = CelestDruidVisual::WindProjectileStyle;
     if (SourceSkillNumber == 0 && !WaterCrystal && VisualStyle == CelestEnergyLoop::ProjectileStyle)
         Flight.VisualStyle = VisualStyle;
     ApplyCometPalette();
@@ -177,7 +180,8 @@ void ACelestMagicProjectile::AdvanceHoming(double EndAge)
 void ACelestMagicProjectile::Tick(float Seconds)
 {
     Super::Tick(Seconds);
-    if(GetNetMode()!=NM_DedicatedServer && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle)
+    if(GetNetMode()!=NM_DedicatedServer && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle &&
+       !WindSlasherFlight.IsValid())
         UpdateCometVisual();
     if(!Flight.bActive || bImpacted) return;
     if(Flight.MaximumTravel>0)
@@ -220,8 +224,15 @@ void ACelestMagicProjectile::ApplyCometPalette()
     }
     const bool bEnergyLoop = Flight.bActive && Flight.VisualStyle == CelestEnergyLoop::ProjectileStyle;
     const bool bHasEnergyLoop = bEnergyLoop && AttachEnergyLoop(*this);
+    if (Flight.bActive && Flight.VisualStyle == CelestDruidVisual::WindProjectileStyle && !WindSlasherFlight.IsValid())
+    {
+        const AGameStateBase* State = GetWorld()->GetGameState();
+        const double Now = State ? State->GetServerWorldTimeSeconds() : GetWorld()->GetTimeSeconds();
+        WindSlasherFlight = ACelestDruidSkillVisual::WindFlight(*this, LastHomingDirection,
+            FMath::Max(0., Now - Flight.ServerTime));
+    }
     const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
-        Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
+        !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestIceLanceV2::ProjectileStyle;
     Orb->SetVisibility(bShowComet, true);
     CometTail->SetVisibility(bShowComet || bHasEnergyLoop);
     for (UStaticMeshComponent* Spark : CometSparks)
@@ -246,7 +257,8 @@ void ACelestMagicProjectile::ApplyCometPalette()
             CelestMagic::TintComet(*Spark,CelestMagic::StrikeGold,HaloHot);
         return;
     }
-    const uint8 CometStyle = bEnergyLoop ? 3 : Flight.VisualStyle;
+    const uint8 CometStyle = bEnergyLoop ? 3 :
+        Flight.VisualStyle == CelestDruidVisual::WindProjectileStyle ? 0 : Flight.VisualStyle;
     CelestMagic::ApplyCometStyle(Orb,CometStyle,TEXT("Core"));CelestMagic::ApplyCometStyle(CometHalo,CometStyle,TEXT("Glow"));CelestMagic::ApplyCometStyle(CometTail,CometStyle,TEXT("Tail"));
     for(const auto& Spark:CometSparks)CelestMagic::ApplyCometStyle(Spark,CometStyle,TEXT("Glow"));
 }
@@ -309,6 +321,8 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
                                                       Event.ResolvedOutcome->bCritical);
         if (Applied > 0 && Flight.VisualStyle == CelestIceLanceV2::ProjectileStyle)
             ACelestIceLanceV2Visual::AtImpact(*GetWorld(), *Target, GetInstigator(), LaunchOrigin);
+        if (Applied > 0 && Flight.VisualStyle == CelestDruidVisual::WindProjectileStyle)
+            ACelestDruidSkillVisual::WindImpact(*GetWorld(), Hit.ImpactPoint, LastHomingDirection);
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     if (Flight.VisualStyle == CelestMagic::WaterSphereStyle)

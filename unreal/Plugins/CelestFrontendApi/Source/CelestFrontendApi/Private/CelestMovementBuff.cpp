@@ -8,6 +8,7 @@
 #include "CelestHealerIceVisual.h"
 #include "CelestHealingVisual.h"
 #include "CelestBodyBuffVisual.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestAncestorVisual.h"
 #include "CelestCreature.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -150,7 +151,7 @@ void ACelestCharacter::CompleteMovementBuffCast()
     if(!S->Mana.bReady||S->Mana.Current+1e-9<R.Mana)
     {if(PC)PC->ClientInventoryNotice(TEXT("Buff abgebrochen: nicht genug Mana."));CancelSkillCast();return;}
     if(!S->SpendMana(R.Mana)){CancelSkillCast();return;}
-    S->ActivateMovementBuff(Number,CastAction.BuffLevel,R.DurationSeconds);
+    const bool bActivated = S->ActivateMovementBuff(Number,CastAction.BuffLevel,R.DurationSeconds);
     if(Number==75) BuffActiveCompanions(Number,CastAction.BuffLevel,R.DurationSeconds);
     if(R.ArrowEffects.AncestorCount>0)
     {
@@ -160,7 +161,9 @@ void ACelestCharacter::CompleteMovementBuffCast()
         AncestorVisual=GetWorld()->SpawnActor<ACelestAncestorVisual>(GetActorLocation(),GetActorRotation(),P);
         if(AncestorVisual)AncestorVisual->Start(this,R.DurationSeconds);
     }
-    if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
+    if(Number==CelestDruidVisual::WaterPower && bActivated)
+        MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::WaterPower));
+    else if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
     else if(Number==242)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Assimilation));
     else if(bMovementVisual)MulticastMovementBuffActivated();
     else if(BodyStyle!=ECelestBodyBuffStyle::None)MulticastBodyBuffActivated(uint8(BodyStyle));
@@ -184,6 +187,11 @@ void ACelestCharacter::MulticastMovementBuffActivated_Implementation()
 void ACelestCharacter::MulticastBodyBuffActivated_Implementation(uint8 Style)
 {
     if(GetNetMode()==NM_DedicatedServer)return;
+    if(Style==uint8(ECelestBodyBuffStyle::WaterPower))
+    {
+        ACelestDruidSkillVisual::WaterOn(*this);
+        return;
+    }
     if(Style==uint8(ECelestBodyBuffStyle::Assimilation))
     {
         if(auto* Visual=GetWorld()->SpawnActor<ACelestHealingVisual>())Visual->StartAssimilation(this);

@@ -132,9 +132,9 @@ während die Sichel bereits fliegt. Die Flugzeit ergibt sich aus der Distanz bei
 markiert den Kontakt. Begleitwind und Blätter ziehen daran vorbei.
 
 Das Vorschaumaterial nutzt `T_Wind` aus dem vorhandenen MegaMagicVFXBundle unter
-`/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Die Vorschau
-ändert die Dedicated-Ausführung nicht. Der Anschluss an Freigabe und bestätigten
-Treffer im Spiel folgt nach der Sichtung.
+`/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Im Spiel
+steuert die bestätigte Castzeit den Sammelwind. Die Sichel folgt dem
+Dedicated-Projektil und der Schnitt erscheint bei einem bestätigten Treffer.
 
 ### Macht des Wassers (193)
 
@@ -152,6 +152,12 @@ Die Wasserspur verwendet die animierte Wasserstruktur des
 Tsunami-Spritzmaterials aus dem MegaMagicVFXBundle (`MF_MotionMaterial` und
 `T_TilingNoise` unter `MagicalExplosionsVFX/Essentials`). Ohne diese optionalen
 Assets bleibt die Vorschau mit vereinfachter Wasserstruktur verfügbar. Im
-Spiel soll der Effekt beim Anwender und bei jedem vom Dedicated bestätigten
-Buff-Empfänger im Gruppenradius starten. Diese Vorschau verwendet fest
-ausgewählte Figuren.
+Spiel startet der Effekt nach erfolgreicher Buff-Anwendung beim Anwender.
+Für weitere Empfänger im Gruppenradius braucht der Dedicated eine
+Gruppenzuordnung und die serverseitige Verteilung dieses Buffs.
+
+`BuildDruidSkillRuntime.py` bäckt die Effektmaterialien und das Wassermesh
+im Unreal-Hostprojekt. Für den lokalen Build gehören `T_Wind`,
+`MF_MotionMaterial` und `T_TilingNoise` aus dem lizenzierten Magiepaket
+unter denselben Paketpfaden ins Hostprojekt. Der Plugin-Installer prüft
+die Effektdateien im selben Freigabelauf wie das Plugin.

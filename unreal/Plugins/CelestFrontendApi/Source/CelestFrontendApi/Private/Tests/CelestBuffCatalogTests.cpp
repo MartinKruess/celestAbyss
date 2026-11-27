@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "CelestCharacter.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestPlayerState.h"
 #include "CelestAttackSpeed.h"
 #include "Serialization/JsonSerializer.h"
@@ -9,6 +10,7 @@
 #include "Misc/Parse.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestBuffCatalogTest,"Celest.BuffCatalog.Execution",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FCelestBuffCatalogTest::RunTest(const FString&)
@@ -39,6 +41,17 @@ bool FCelestBuffCatalogTest::RunTest(const FString&)
         TestEqual(Label+TEXT(" starts from its learned hotbar slot"),Pawn->CastingSkill,Rank.CastSeconds>0?Skill.Number:0);
         Pawn->CompleteSkillCast();
         if(!TestEqual(Label+TEXT(" produces exactly one active buff"),State->ActiveBuffs.Num(),1))continue;
+        if (Skill.Number == CelestDruidVisual::WaterPower)
+        {
+            int32 Visuals = 0;
+            for (TActorIterator<ACelestDruidSkillVisual> It(World); It; ++It)
+            {
+                ++Visuals;
+                TestFalse(TEXT("The recipient visual is local to the client"), It->GetIsReplicated());
+                It->Destroy();
+            }
+            TestEqual(TEXT("The confirmed Water Power cast shows one effect on its recipient"), Visuals, 1);
+        }
         ++Executed;
         TestTrue(Label+TEXT(" does not heal when maximum HP increases"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(HP,State->Health.Maximum),1e-7));
         TestTrue(Label+TEXT(" pays cost once and does not refill mana"),FMath::IsNearlyEqual(State->Mana.Current,FMath::Min(MP-Rank.Mana,State->Mana.Maximum),1e-7));

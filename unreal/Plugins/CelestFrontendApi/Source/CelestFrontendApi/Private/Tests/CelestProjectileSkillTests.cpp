@@ -3,6 +3,7 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
+#include "CelestDruidSkillVisual.h"
 #include "CelestEnergyLoopVisual.h"
 #include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestIceLanceV2Visual.h"
@@ -152,6 +153,35 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestTrue(TEXT("A crit expands the same wave by sixty percent"),
           NormalWave > 0.0 && FMath::IsNearlyEqual(CriticalWave, NormalWave * 1.6));
  CheckEnergyStrike(true, true);
+
+ TestTrue(TEXT("Approved Wind Slasher material is installed"), ACelestDruidSkillVisual::HasWindMaterial());
+ Pawn->MulticastWindSlasherWindup_Implementation(Target->GetActorLocation(), .2f);
+ TestTrue(TEXT("Wind Slasher creates a cast effect"), Pawn->WindSlasherGathering.IsValid());
+ Pawn->MulticastCancelMagicWindup_Implementation();
+ TestFalse(TEXT("Cancel removes the Wind Slasher cast effect"), Pawn->WindSlasherGathering.IsValid());
+ {
+     auto* Victim = World->SpawnActor<ACelestCreature>(FVector(600, 140, 150), FRotator::ZeroRotator);
+     Victim->InitializeCreature(1, 1000, 0, 0);
+     auto* Projectile = World->SpawnActor<ACelestSkillProjectile>(FVector(50, 140, 150), FRotator::ZeroRotator);
+     Projectile->SourceSkillNumber = CelestDruidVisual::WindSlasher;
+     Projectile->HitEffects.bGuaranteedHit = true;
+     Projectile->LaunchHoming(Victim->GetActorLocation(), Victim, 50., CelestMagic::AttackRange);
+     TestEqual(TEXT("Wind Slasher selects its cosmetic projectile style"),
+               Projectile->Flight.VisualStyle, CelestDruidVisual::WindProjectileStyle);
+     TestTrue(TEXT("Wind crescent is shown in place of the comet"), Projectile->WindSlasherFlight.IsValid() &&
+              !Projectile->Orb->IsVisible());
+     FHitResult Hit;
+     Hit.HitObjectHandle = FActorInstanceHandle(Victim);
+     Hit.ImpactPoint = FVector(560, 140, 150);
+     Projectile->Impact(Hit);
+     Projectile->Impact(Hit);
+     int32 Impacts = 0;
+     for (TActorIterator<ACelestDruidSkillVisual> It(World); It; ++It)
+         if (It->GetIsReplicated() && It->GetActorLocation().Equals(Hit.ImpactPoint))
+             ++Impacts;
+     TestEqual(TEXT("Wind Slasher creates one effect at the confirmed hit"), Impacts, 1);
+     TestEqual(TEXT("Only the projectile contact damages the creature"), Victim->Health, 950.);
+ }
 
  // The approved crystal uses the ordinary toolbar, cancel, and contact paths.
  State->Character.ClassKey = TEXT("healer");
