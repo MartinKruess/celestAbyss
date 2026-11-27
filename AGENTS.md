@@ -54,6 +54,12 @@ Der Skill enthält die gemeinsam erarbeiteten Bewegungsregeln und den aktuellen 
 
 Eine allgemeine Diskussion über Animationen allein beauftragt keine Änderung an Assets. Bereits abgestimmte Animationen und Teilabschnitte bei neuen Entwürfen erhalten.
 
+Bei Zauberpräsentationen den Aufbau am Caster während der effektiven Cast-Zeit
+zeigen. Freigabe, Wurfbewegung und Ausklang davon getrennt abstimmen. Bei
+verfolgenden Projektilen die Darstellung an ihren tatsächlichen Flug und den
+bestätigten Kontakt binden. Der Abstand zum Ziel und dessen Bewegung bestimmen
+die Flugzeit.
+
 ## Dedicated Server und Clientreplikation
 
 Mit „serverseitiger Kampfausführung“ ist der Unreal Dedicated Server gemeint, nicht der Backend-Node-Server. Der Dedicated entscheidet verbindlich über Treffer, Schaden, Heilung, Statuswirkungen, Zielauswahl, Ressourcen und Cooldowns. Das Backend verwaltet Definitionen und Persistenz; der Client übermittelt Eingaben und stellt den bestätigten Spielzustand dar. Vorhandene Clientvorhersage darf diese Zuständigkeit nicht ersetzen.

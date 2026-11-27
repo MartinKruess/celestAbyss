@@ -121,11 +121,12 @@ auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 ### Windschlitzer (221)
 
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
-und spielt den Entwurf zwischen zwei Vorschaufiguren ab. Der Wind sammelt sich
-während der 0,2 Sekunden Grundzauberzeit um den Caster und hebt Blätter an.
-Die Sichel entsteht vor dem Caster und fliegt auf das Ziel. Ein kurzer Schnitt
-markiert ihren einzigen Kontakt. Begleitwind und Blätter ziehen daran vorbei.
-Die Flugzeit in der Galerie richtet sich nach dem Abstand der Vorschaufiguren.
+und spielt den Entwurf zwischen zwei Vorschaufiguren ab. Während der 0,2 Sekunden
+Grundzauberzeit sammelt sich der Wind ruhig um den Caster und hebt Blätter an.
+Bei der Freigabe erscheint die Sichel. Der Sammelwind klingt kurz am Caster aus,
+während die Sichel bereits fliegt. Die Flugzeit ergibt sich aus der Distanz bei
+8 m/s, der Geschwindigkeit des vorhandenen Skillprojektils. Ein kurzer Schnitt
+markiert den Kontakt. Begleitwind und Blätter ziehen daran vorbei.
 
 Das Vorschaumaterial nutzt `T_Wind` aus dem vorhandenen MegaMagicVFXBundle unter
 `/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures`. Die Vorschau

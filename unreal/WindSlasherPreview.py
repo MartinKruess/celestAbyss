@@ -9,8 +9,9 @@ from HealerIceReviewMaterials import connect, expression, material, output
 
 
 CAST = .20
-HIT = CAST + .42
-FINISH = HIT + .34
+FLIGHT_SPEED_CM_PER_SECOND = 800.
+CAST_WIND_LINGER = .08
+AFTER_HIT = .34
 WIND_TEXTURE = "/Game/MegaMagicVFXBundle/VFX/MagicShieldsVFX/Essentials/Textures/T_Wind"
 DIRECTORY = "/Game/Combat/Previews/LocalDruidMaterials"
 
@@ -91,7 +92,11 @@ class WindSlasherPreview:
         self.target = origin + u.Vector(-181, 26, 0)
         self.start = self.caster + u.Vector(-49, 0, 112)
         self.end = self.target + u.Vector(14, 0, 112)
-        self.direction = u.Vector(-1, 0, 0)
+        path = self.end - self.start
+        self.flight_seconds = path.length() / FLIGHT_SPEED_CM_PER_SECOND
+        self.hit = CAST + self.flight_seconds
+        self.finish = self.hit + AFTER_HIT
+        self.direction = path * (1. / path.length())
         self.plane = u.load_asset("/Engine/BasicShapes/Plane")
         self.surface = wind_material(texture)
         subject = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
@@ -138,23 +143,23 @@ class WindSlasherPreview:
     def update(self, age):
         self.view, _ = self.editor.get_level_viewport_camera_info()
         cast = min(age / CAST, 1.)
-        flight = (age - CAST) / (HIT - CAST)
-        progress = max(0., min(flight, 1.))
-        position = self.start + (self.end-self.start) * progress
-        formed = max(0., (cast-.57)/.43)
-        self.place(self.blade, position, 77, 148 * (.66 + .34*formed), formed if age < HIT else 0., age)
-        cast_wind_opacity = .76 * cast * max(0., min(1., (CAST + .035 - age) / .06))
+        flight_age = age - CAST
+        velocity = self.direction * FLIGHT_SPEED_CM_PER_SECOND
+        position = self.start + velocity * max(0., min(flight_age, self.flight_seconds))
+        released = max(0., min(1., flight_age / .07))
+        blade_opacity = min(1., .38 + released) if CAST <= age < self.hit else 0.
+        self.place(self.blade, position, 77, 148 * (.8 + .2 * released), blade_opacity, age)
+        cast_wind_opacity = .76 * cast * max(0., 1. - max(0., flight_age) / CAST_WIND_LINGER)
         for index, card in enumerate(self.cast_wind):
-            angle = index * math.tau/len(self.cast_wind) + cast*2.15
+            angle = index * math.tau / len(self.cast_wind) + min(age, CAST + CAST_WIND_LINGER) * 3.5
             radius = 71 - 24*cast
             offset = u.Vector(radius*math.cos(angle), radius*math.sin(angle), 30+82*cast+index*10)
             axis = u.Vector(-math.sin(angle), math.cos(angle), .12)
             self.place(card, self.caster + offset, 106, 30, cast_wind_opacity, age+index, axis)
 
-        tail = max(0., min((FINISH-age)/(FINISH-HIT), 1.))
-        released = max(0., min(1., (age - CAST) / .07))
+        tail = max(0., min((self.finish - age) / AFTER_HIT, 1.))
         for index, card in enumerate(self.wake):
-            along = (self.end-self.start) * max(0., flight-.14-index*.08)
+            along = velocity * max(0., flight_age - .06 - index * .034)
             side = -1 if index % 2 else 1
             offset = u.Vector(15*index, side*(25+index*6), side*(22+index*13))
             self.place(card, self.start+along+offset, 128+index*8, 37,
@@ -167,8 +172,8 @@ class WindSlasherPreview:
             leaf = self.caster + u.Vector(math.cos(turn)*radius, math.sin(turn)*radius, 11+cast*85+index*5)
             opacity = min(1., cast * 2.6)
             if index % 2 == 0 and age >= CAST:
-                travel = max(0., flight-.07-(index%4)*.1)
-                flying = self.start + (self.end-self.start) * travel + u.Vector(
+                travel = max(0., flight_age - .03 - (index % 4) * .042)
+                flying = self.start + velocity * travel + u.Vector(
                     0, math.sin(turn)*33+drift, math.cos(turn)*39+drift/2)
                 leaf += (flying - leaf) * released
                 opacity *= tail
@@ -178,5 +183,5 @@ class WindSlasherPreview:
             axis = u.Vector(math.cos(turn), math.sin(turn), .52+math.sin(turn*2)*.35)
             self.place(card, leaf, size*8, size*14, opacity, age, axis)
 
-        contact = (age-HIT)/.12
+        contact = (age - self.hit) / .12
         self.place(self.impact, self.end, 72, 131, max(0., 1.-contact) if contact >= 0. else 0., age)

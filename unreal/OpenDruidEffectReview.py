@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
-from WindSlasherPreview import (FINISH as WIND_FINISH, HIT as WIND_HIT, WIND_TEXTURE, WindSlasherPreview)
+from WindSlasherPreview import CAST as WIND_CAST, WIND_TEXTURE, WindSlasherPreview
 
 
 MAP = "/Game/Combat/Previews/L_DruidEffectReview"
@@ -168,7 +168,7 @@ def open_review(focus_wind=False):
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
-        previews.append((wind.update, WIND_FINISH, .41))
+        previews.append((wind.update, wind.finish, WIND_CAST + wind.flight_seconds * .5))
         preview_numbers.add(221)
     elif focus_wind:
         raise RuntimeError(f"Missing wind texture for the review: {WIND_TEXTURE}")
@@ -184,8 +184,9 @@ def open_review(focus_wind=False):
     capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     if focus_wind:
-        shots = [("windschlitzer-sammeln", .16), ("windschlitzer-flug", .43),
-                 ("windschlitzer-kontakt", WIND_HIT + .026), ("windschlitzer-ausklang", WIND_HIT + .21)]
+        shots = [("windschlitzer-sammeln", WIND_CAST * .8),
+                 ("windschlitzer-flug", WIND_CAST + wind.flight_seconds * .55),
+                 ("windschlitzer-kontakt", wind.hit + .026), ("windschlitzer-ausklang", wind.hit + .21)]
     waiting_for_frame = False
     next_shot = 4.
     hold_until = 0.
