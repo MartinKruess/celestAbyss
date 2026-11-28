@@ -15,6 +15,7 @@ from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from EtherRainPreview import EtherRainPreview
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
+from LordOfElementsPreview import LordOfElementsPreview
 from ManaExplosionPreview import ManaExplosionPreview
 from SkybreakerPreview import SkybreakerPreview
 from VacuumImpulseDomePreview import VacuumImpulseDomePreview
@@ -116,9 +117,9 @@ class TransientActors:
 
 def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
                 focus_ether_rain=False, focus_vacuum=False, capture=False, vacuum_dome=False, vacuum_classic=False,
-                focus_mana_explosion=False):
+                focus_mana_explosion=False, focus_elements=False):
     focus_water = focus_water or slow_water
-    focus = next((number for enabled, number in ((focus_mana_explosion, 219),
+    focus = next((number for enabled, number in ((focus_elements, 194), (focus_mana_explosion, 219),
                  (focus_vacuum or vacuum_dome or vacuum_classic, 118), (focus_ether_rain, 9),
                  (focus_skybreaker, 212), (focus_water, 193), (focus_wind or slow_wind, 221)) if enabled), None)
     playback_rate = .5 if slow_wind or slow_water else 1.
@@ -172,6 +173,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         elif focus == 219:
             center = stations[focus] + u.Vector(0, 0, 97)
             camera = center + u.Vector(-245, 535, 206)
+        elif focus == 194:
+            center = stations[focus] + u.Vector(0, 0, 92)
+            camera = center + u.Vector(-225, -430, 68)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -218,8 +222,13 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     preview_numbers.add(118)
     mana_skill = next(skill for skill in skills if skill["nr"] == 219)
     mana_explosion = ManaExplosionPreview(preview_actors, editor, stations[219], mana_skill)
-    previews.append((mana_explosion.update, mana_explosion.finish, mana_explosion.cast + .16))
+    mana_sample = mana_explosion.finish if focus == 194 else mana_explosion.cast + .16
+    previews.append((mana_explosion.update, mana_explosion.finish, mana_sample))
     preview_numbers.add(219)
+    elements_skill = next(skill for skill in skills if skill["nr"] == 194)
+    elements = LordOfElementsPreview(preview_actors, editor, stations[194], elements_skill)
+    previews.append((elements.update, elements.finish, elements.cast + 1.65))
+    preview_numbers.add(194)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
@@ -239,7 +248,11 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     capture = capture or "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 219:
+    if focus == 194:
+        focus_update = elements.update
+        shots = [(f"herr-der-elemente-{name}", elements.cast + index * elements.ELEMENT_INTERVAL + .22)
+                 for index, name in enumerate(("wind", "erde", "wasser", "feuer"))]
+    elif focus == 219:
         focus_update = mana_explosion.update
         shots = [("manaexplosion-manaverlust", mana_explosion.cast * .63),
                  ("manaexplosion-sammlung", mana_explosion.cast - .04),
@@ -335,4 +348,4 @@ if __name__ == "__main__":
                 focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv,
                 focus_vacuum="--focus-vacuum" in sys.argv, vacuum_dome="--vacuum-dome" in sys.argv,
                 vacuum_classic="--vacuum-classic" in sys.argv,
-                focus_mana_explosion="--focus-mana-explosion" in sys.argv)
+                focus_mana_explosion="--focus-mana-explosion" in sys.argv, focus_elements="--focus-elements" in sys.argv)
