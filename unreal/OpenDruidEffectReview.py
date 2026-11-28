@@ -172,8 +172,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
             center = stations[focus] + u.Vector(0, 0, 12)
             camera = center + u.Vector(-125, -420, 480)
         elif focus == 125:
-            center = stations[focus] + u.Vector(3, 30, 135)
-            camera = center + u.Vector(-110, -635, 188)
+            center = stations[focus] + u.Vector(-30, -24, 125)
+            camera = center + u.Vector(-25, -725, 293)
         elif focus == 219:
             center = stations[focus] + u.Vector(0, 0, 97)
             camera = center + u.Vector(-245, 535, 206)
@@ -229,7 +229,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     shackles = WindShacklesPreview(preview_actors, stations[125], shackles_skill)
     shackles_actor_end = len(preview_actors.spawned)
     if shackles.targets:
-        previews.append((shackles.update, shackles.finish, shackles.cast + 1.18))
+        previews.append((shackles.update, shackles.finish, shackles.cast + shackles.APPROACH + 1.18))
         preview_numbers.add(125)
     mana_skill = next(skill for skill in skills if skill["nr"] == 219)
     mana_explosion = ManaExplosionPreview(preview_actors, editor, stations[219], mana_skill)
@@ -251,7 +251,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     if focus == 125:
         for actor in preview_actors.spawned[:shackles_actor_start] + preview_actors.spawned[shackles_actor_end:]:
             actor.set_is_temporarily_hidden_in_editor(True)
-        previews = [(shackles.update, shackles.finish, shackles.cast + 1.18)]
+        previews = [(shackles.update, shackles.finish, shackles.cast + shackles.APPROACH + 1.18)]
 
     report = ROOT / "tmp/druid-effect-review"
     report.mkdir(parents=True, exist_ok=True)
@@ -266,9 +266,10 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 125:
         focus_update = shackles.update
-        shots = [(f"windfesseln-{name}", shackles.cast + elapsed)
-                 for name, elapsed in (("bodenwind", .26), ("zusammenziehen", .49),
-                                       ("halten", 1.13), ("absinken", 2.09))]
+        shots = [("windfesseln-boee", shackles.cast + .17)]
+        shots.extend((f"windfesseln-{name}", shackles.cast + shackles.APPROACH + elapsed)
+                     for name, elapsed in (("bodenwind", .21), ("zusammenziehen", .49),
+                                           ("halten", 1.13), ("absinken", 2.09)))
     elif focus == 194:
         focus_update = elements.update
         shots = [(f"herr-der-elemente-{name}", elements.cast + phase * elements.FLOW_SECONDS)
