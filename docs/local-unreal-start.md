@@ -106,20 +106,22 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 
 `/Game/Combat/Previews/L_LightmageEffectReview` enthält 17 Stationen für die
 aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
-`py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` die fünf
-vorhandenen Effektvorschauen. `--focus=101` zoomt zum Schwert des Lichts.
+`py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` fünf
+übernommene Effektvorschauen und den ersten Entwurf für Göttliche Nova.
+`--focus=217` zoomt zur Nova.
 Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
 den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Ätherregen (9) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Göttliche Nova (217), Licht kristallenes Gefängnis (218), Luminus (231) |
+| Erster VFX-Entwurf | Göttliche Nova (217) |
+| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
 
-Göttliche Nova ist auch beim Heiler spielbar. Ihre eigene Darstellung kann
-für beide Klassen gemeinsam entwickelt werden. Bei Ätherregen sind die
-Gruppenheilung und die Dampfzuordnung nach Körperzonen weiterhin offen.
+Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
+in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Bei Ätherregen
+sind Gruppenheilung und Dampfzuordnung nach Körperzonen weiterhin offen.
 
 ## Druiden-Effektgalerie
 
