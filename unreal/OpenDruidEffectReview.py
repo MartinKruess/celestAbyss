@@ -16,6 +16,7 @@ from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from EtherRainPreview import EtherRainPreview
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
 from SkybreakerPreview import SkybreakerPreview
+from VacuumImpulsePreview import VacuumImpulsePreview
 from WaterPowerPreview import CREST as WATER_CREST, FINISH as WATER_FINISH, WaterPowerPreview
 from WindSlasherPreview import CAST as WIND_CAST, WIND_TEXTURE, WindSlasherPreview
 
@@ -112,9 +113,10 @@ class TransientActors:
 
 
 def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
-                focus_ether_rain=False):
+                focus_ether_rain=False, focus_vacuum=False, capture=False):
     focus_water = focus_water or slow_water
-    focus = 9 if focus_ether_rain else 212 if focus_skybreaker else 193 if focus_water else 221 if focus_wind or slow_wind else None
+    focus = next((number for enabled, number in ((focus_vacuum, 118), (focus_ether_rain, 9),
+                 (focus_skybreaker, 212), (focus_water, 193), (focus_wind or slow_wind, 221)) if enabled), None)
     playback_rate = .5 if slow_wind or slow_water else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
@@ -160,6 +162,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         elif focus == 9:
             center = stations[focus] + u.Vector(0, 10, 125)
             camera = center + u.Vector(56, -930, 390)
+        elif focus == 118:
+            center = stations[focus] + u.Vector(0, 0, 12)
+            camera = center + u.Vector(-125, -420, 480)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -199,6 +204,10 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     rain = EtherRainPreview(preview_actors, editor, stations[9], rain_skill, 1. if focus == 9 else .60)
     previews.append((rain.update, rain.finish, rain.first_hit + .16))
     preview_numbers.add(9)
+    vacuum_skill = next(skill for skill in skills if skill["nr"] == 118)
+    vacuum = VacuumImpulsePreview(preview_actors, stations[118], vacuum_skill, display_scale=.40)
+    previews.append((vacuum.update, vacuum.finish, vacuum.cast + 1.7))
+    preview_numbers.add(118)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
@@ -215,10 +224,15 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         for skill in skills]}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     started = time.monotonic()
-    capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
+    capture = capture or "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 9:
+    if focus == 118:
+        focus_update = vacuum.update
+        shots = [("vakuumimpuls-vor-sog", vacuum.cast - .1),
+                 ("vakuumimpuls-nebel", vacuum.cast + 1.6),
+                 ("vakuumimpuls-nebel-spaeter", vacuum.cast + 2.25)]
+    elif focus == 9:
         focus_update = rain.update
         shots = [("aetherregen-regelregen", rain.cast + .9),
                  ("aetherregen-vorwarnung", rain.first_hit - .06),
@@ -286,4 +300,5 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
 if __name__ == "__main__":
     open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv,
                 focus_water="--focus-water" in sys.argv, slow_water="--slow-water" in sys.argv,
-                focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv)
+                focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv,
+                focus_vacuum="--focus-vacuum" in sys.argv)
