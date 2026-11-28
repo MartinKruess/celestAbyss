@@ -16,6 +16,7 @@ from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from EtherRainPreview import EtherRainPreview
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
 from SkybreakerPreview import SkybreakerPreview
+from VacuumImpulseDomePreview import VacuumImpulseDomePreview
 from VacuumImpulsePreview import VacuumImpulsePreview
 from WaterPowerPreview import CREST as WATER_CREST, FINISH as WATER_FINISH, WaterPowerPreview
 from WindSlasherPreview import CAST as WIND_CAST, WIND_TEXTURE, WindSlasherPreview
@@ -113,9 +114,9 @@ class TransientActors:
 
 
 def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
-                focus_ether_rain=False, focus_vacuum=False, capture=False):
+                focus_ether_rain=False, focus_vacuum=False, capture=False, vacuum_dome=False):
     focus_water = focus_water or slow_water
-    focus = next((number for enabled, number in ((focus_vacuum, 118), (focus_ether_rain, 9),
+    focus = next((number for enabled, number in ((focus_vacuum or vacuum_dome, 118), (focus_ether_rain, 9),
                  (focus_skybreaker, 212), (focus_water, 193), (focus_wind or slow_wind, 221)) if enabled), None)
     playback_rate = .5 if slow_wind or slow_water else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
@@ -205,7 +206,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     previews.append((rain.update, rain.finish, rain.first_hit + .16))
     preview_numbers.add(9)
     vacuum_skill = next(skill for skill in skills if skill["nr"] == 118)
-    vacuum = VacuumImpulsePreview(preview_actors, editor, stations[118], vacuum_skill, display_scale=.40)
+    vacuum_preview = VacuumImpulseDomePreview if vacuum_dome else VacuumImpulsePreview
+    vacuum = vacuum_preview(preview_actors, editor, stations[118], vacuum_skill, display_scale=.40)
     previews.append((vacuum.update, vacuum.finish, vacuum.cast + 1.7))
     preview_numbers.add(118)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
@@ -227,7 +229,13 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     capture = capture or "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 118:
+    if vacuum_dome:
+        focus_update = vacuum.update
+        shots = [("vakuumimpuls-variante-2-sog", vacuum.cast + 1.15),
+                 ("vakuumimpuls-variante-2-kompression", vacuum.field_end - 1.8),
+                 ("vakuumimpuls-variante-2-impuls", vacuum.field_end + .16),
+                 ("vakuumimpuls-variante-2-druckkuppel", vacuum.field_end + .30)]
+    elif focus == 118:
         focus_update = vacuum.update
         pressure_start = vacuum.cast + vacuum.pressure_beats[1][0]
         shots = [("vakuumimpuls-kugel-beginn", vacuum.cast + .62),
@@ -309,4 +317,4 @@ if __name__ == "__main__":
     open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv,
                 focus_water="--focus-water" in sys.argv, slow_water="--slow-water" in sys.argv,
                 focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv,
-                focus_vacuum="--focus-vacuum" in sys.argv)
+                focus_vacuum="--focus-vacuum" in sys.argv, vacuum_dome="--vacuum-dome" in sys.argv)

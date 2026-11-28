@@ -58,10 +58,7 @@ class VacuumImpulsePreview:
                 self.radius * rng.uniform(.84, .97), rng.uniform(9., 24.),
                 rng.uniform(1.65, 2.45), rng.uniform(1.15, 1.85), rng.uniform(.095, .155),
             ))
-        self.orb = [self.card(actors, "Nebel im Zentrum", self.fog) for _ in range(15)]
-        self.glow = self.card(actors, "Leuchten im Zentrum", self.fog)
-        self.orb_wind = [self.wind_arc(actors, "Kreisender Wind", arc)
-                         for arc in (.39, .46, .35)] if self.wind else []
+        self.core_parts = self.build_core(actors)
         self.wave_wind = [self.wind_arc(actors, "Wind an der Schockwelle", .49)
                           for _ in range(3)] if self.wind else []
         self.wave = []
@@ -74,6 +71,13 @@ class VacuumImpulsePreview:
             actor, material = self.card(actors, "Fortgerissener Nebel", self.fog)
             angle = math.tau * (index + rng.uniform(-.28, .28)) / 10
             self.outgoing_mist.append((actor, material, angle, rng.uniform(.59, .89), rng.uniform(.72, 1.3)))
+
+    def build_core(self, actors):
+        self.orb = [self.card(actors, "Nebel im Zentrum", self.fog) for _ in range(15)]
+        self.glow = self.card(actors, "Leuchten im Zentrum", self.fog)
+        self.orb_wind = [self.wind_arc(actors, "Kreisender Wind", arc)
+                         for arc in (.39, .46, .35)] if self.wind else []
+        return self.orb + self.orb_wind + [self.glow]
 
     def card(self, actors, name, surface):
         actor = actors.spawn_actor_from_class(u.StaticMeshActor, self.origin)
@@ -95,7 +99,7 @@ class VacuumImpulsePreview:
     def update(self, age):
         active = self.cast <= age < self.field_end
         if active != self.was_visible:
-            for actor, *_ in self.wisps + self.orb + self.orb_wind + [self.glow]:
+            for actor, *_ in self.wisps + self.core_parts:
                 actor.set_is_temporarily_hidden_in_editor(not active)
             self.was_visible = active
         if active:
