@@ -5,9 +5,12 @@ from random import Random
 
 import unreal as u
 
+from WindSlasherPreview import WIND_TEXTURE, wind_material
+
 
 class VacuumImpulsePreview:
     WAVE_SECONDS = .78
+    ORB_END_RADIUS = 24.
 
     def __init__(self, actors, editor, origin, skill, display_scale):
         self.editor = editor
@@ -24,11 +27,15 @@ class VacuumImpulsePreview:
         self.plane = u.load_asset("/Engine/BasicShapes/Plane")
         self.fog = u.load_asset("/Game/Combat/Healing/Drafts/M_HealingFog_Draft")
         assert self.plane and self.fog, "Missing preview plane or fog material for Vakuumimpuls"
+        texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
+        self.wind = wind_material(texture) if texture else None
         rng = Random(118)
         self.wisps = []
         for index in range(22):
             thread = index >= 16
-            actor, material = self.mist_card(actors, "Feiner Wind" if thread else "Bodennebel")
+            wind_ribbon = thread and self.wind is not None
+            actor, material = (self.wind_card(actors, "Wind im Sog") if wind_ribbon
+                               else self.card(actors, "Bodennebel", self.fog))
             gray = rng.uniform(.62, .80)
             material.set_vector_parameter_value("Tint", u.LinearColor(gray, gray, gray, 1.))
             self.wisps.append((
@@ -36,16 +43,19 @@ class VacuumImpulsePreview:
                 self.radius * rng.uniform(.84, .97), rng.uniform(9., 24.),
                 rng.uniform(1.5, 2.3) if thread else rng.uniform(1.65, 2.45),
                 rng.uniform(.25, .39) if thread else rng.uniform(1.15, 1.85),
-                rng.uniform(.033, .068) if thread else rng.uniform(.095, .155),
+                rng.uniform(.033, .068) if thread else rng.uniform(.095, .155), wind_ribbon,
             ))
-        self.orb = [self.mist_card(actors, "Nebel im Zentrum") for _ in range(15)]
+        self.orb = [self.card(actors, "Nebel im Zentrum", self.fog) for _ in range(15)]
+        self.glow = self.card(actors, "Leuchten im Zentrum", self.fog)
+        self.orb_wind = [self.wind_card(actors, "Wind um die Kugel") for _ in range(8)] if self.wind else []
+        self.wave_wind = [self.wind_card(actors, "Wind an der Schockwelle") for _ in range(9)] if self.wind else []
         self.wave = []
         for index in range(28):
-            actor, material = self.mist_card(actors, "Nebelwelle")
+            actor, material = self.card(actors, "Nebelwelle", self.fog)
             angle = math.tau * (index + rng.uniform(-.23, .23)) / 28
             self.wave.append((actor, material, angle, rng.uniform(-.10, .10), rng.uniform(.58, 1.)))
 
-    def mist_card(self, actors, name):
+    def card(self, actors, name, surface):
         actor = actors.spawn_actor_from_class(u.StaticMeshActor, self.origin)
         actor.set_actor_label(f"Vakuumimpuls – {name}")
         actor.set_is_temporarily_hidden_in_editor(True)
@@ -54,12 +64,17 @@ class VacuumImpulsePreview:
         component.set_static_mesh(self.plane)
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         component.set_cast_shadow(False)
-        return actor, component.create_dynamic_material_instance(0, self.fog)
+        return actor, component.create_dynamic_material_instance(0, surface)
+
+    def wind_card(self, actors, name):
+        actor, material = self.card(actors, name, self.wind)
+        material.set_scalar_parameter_value("Mode", 1.)
+        return actor, material
 
     def update(self, age):
         active = self.cast <= age < self.field_end
         if active != self.was_visible:
-            for actor, *_ in self.wisps + self.orb:
+            for actor, *_ in self.wisps + self.orb + self.orb_wind + [self.glow]:
                 actor.set_is_temporarily_hidden_in_editor(not active)
             self.was_visible = active
         if active:
@@ -68,7 +83,7 @@ class VacuumImpulsePreview:
         wave_age = age - self.field_end
         wave_active = 0. <= wave_age < self.WAVE_SECONDS
         if wave_active != self.wave_was_visible:
-            for actor, *_ in self.wave:
+            for actor, *_ in self.wave + self.wave_wind:
                 actor.set_is_temporarily_hidden_in_editor(not wave_active)
             self.wave_was_visible = wave_active
         if wave_active:
@@ -77,28 +92,33 @@ class VacuumImpulsePreview:
     def update_ground(self, age):
         elapsed = age - self.cast
         intensity = min(elapsed / .56, (self.field_end - age) / .32, 1.)
-        for actor, material, angle, offset, lifetime, start, height, length, width, opacity in self.wisps:
+        for actor, material, angle, offset, lifetime, start, height, length, width, opacity, wind_ribbon in self.wisps:
             progress = (elapsed / lifetime + offset) % 1.
             fade = min(progress / .23, (1. - progress) / .43, 1.)
             radius = start * (1. - .97 * progress)
-            heading = angle + .065 * math.sin(progress * math.pi)
+            heading = angle + (.22 if wind_ribbon else .065) * math.sin(progress * math.pi)
             position = u.Vector(radius * math.cos(heading), radius * math.sin(heading),
-                                height + 3. * math.sin(progress * math.tau))
+                                height + 3. * math.sin(progress * math.tau) + (24. * progress ** 2 if wind_ribbon else 0.))
             actor.set_actor_location(self.origin + position * self.display_scale, False, False)
-            actor.set_actor_rotation(u.Rotator(yaw=math.degrees(heading)), False)
-            scale = u.Vector(length * (1. + .22 * progress), width * (1. - .38 * progress), 1.)
+            actor.set_actor_rotation(u.Rotator(yaw=math.degrees(heading) + (180. if wind_ribbon else 0.)), False)
+            scale = u.Vector(length * (1. + .22 * progress), width * (1. - .38 * progress)
+                             * (2.2 if wind_ribbon else 1.), 1.)
             actor.set_actor_scale3d(scale * self.display_scale)
-            material.set_scalar_parameter_value("Fade", opacity * fade * intensity)
+            if wind_ribbon:
+                material.set_scalar_parameter_value("Phase", elapsed * .47 + offset)
+                material.set_scalar_parameter_value("Visibility", .42 * fade * intensity)
+            else:
+                material.set_scalar_parameter_value("Fade", opacity * fade * intensity)
 
     def update_orb(self, elapsed):
         progress = elapsed / (self.field_end - self.cast)
-        density = progress ** 1.45
-        glow = (max(0., progress - .30) / .70) ** 2.65
+        density = progress ** 1.30
+        glow = (max(0., progress - .26) / .74) ** 1.5
         reveal = min(elapsed / .75, 1.)
         camera, _ = self.editor.get_level_viewport_camera_info()
         center = self.origin + u.Vector(0, 0, 108) * self.display_scale
-        radius = 63. - 29. * density
-        spin = .83 * elapsed + 1.55 * progress ** 3
+        radius = 72. + (self.ORB_END_RADIUS - 72.) * density
+        spin = .75 * elapsed + 4.6 * progress ** 3
         for index, (actor, material) in enumerate(self.orb):
             latitude = 1. - 2. * (index + .5) / len(self.orb)
             heading = index * 2.399963 + spin + latitude * .6
@@ -109,15 +129,38 @@ class VacuumImpulsePreview:
             tangent = u.Vector(-math.sin(heading), math.cos(heading), .22)
             actor.set_actor_location(position, False, False)
             actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(camera - position, tangent), False)
-            actor.set_actor_scale3d(u.Vector(1.29 - .25 * density, .99 - .19 * density, 1.)
+            actor.set_actor_scale3d(u.Vector(1.38 - .56 * density, 1.08 - .37 * density, 1.)
                                     * self.display_scale)
             gray = .29 + .21 * density + .36 * glow
             material.set_vector_parameter_value("Tint", u.LinearColor(gray, gray, gray, 1.))
             swirl = .83 + .17 * math.sin(heading * 1.6 + elapsed * 1.8)
             material.set_scalar_parameter_value("Fade", reveal * swirl * (.16 + .12 * density + .12 * glow))
 
+        light, material = self.glow
+        normal = camera - center
+        light.set_actor_location(center, False, False)
+        light.set_actor_rotation(u.MathLibrary.make_rot_from_zx(normal, u.Vector(1, 0, 0)), False)
+        size = (.93 + .27 * glow) * self.display_scale
+        light.set_actor_scale3d(u.Vector(size, size, size))
+        material.set_vector_parameter_value("Tint", u.LinearColor(.36, .86, 1.40, 1.))
+        material.set_scalar_parameter_value("Fade", .50 * glow)
+
+        for index, (actor, material) in enumerate(self.orb_wind):
+            phase = index * math.tau / len(self.orb_wind)
+            heading = phase + spin * 1.25
+            lift = .64 * math.sin(phase * 2. + spin * .65)
+            horizontal = math.sqrt(1. - lift * lift)
+            radial = u.Vector(horizontal * math.cos(heading), horizontal * math.sin(heading), lift)
+            position = center + radial * ((radius + 10.) * self.display_scale)
+            tangent = u.Vector(-math.sin(heading), math.cos(heading), .48 * math.cos(phase + spin * .65))
+            actor.set_actor_location(position, False, False)
+            actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(camera - position, tangent), False)
+            actor.set_actor_scale3d(u.Vector(1.06 - .32 * density, .30 - .06 * density, 1.) * self.display_scale)
+            material.set_scalar_parameter_value("Phase", elapsed * .53 + index * .2)
+            material.set_scalar_parameter_value("Visibility", reveal * (.24 + .34 * glow))
+
     def update_wave(self, progress):
-        radius = 34. + (self.wave_radius - 34.) * (1. - (1. - progress) ** 1.7)
+        radius = self.ORB_END_RADIUS + (self.wave_radius - self.ORB_END_RADIUS) * (1. - (1. - progress) ** 1.7)
         height = 16. + 82. * (1. - progress) ** 5
         opacity = min(.38 + progress * 4., 1.) * (1. - progress) ** 1.18
         gray = 1.09 - .44 * progress
@@ -129,5 +172,15 @@ class VacuumImpulsePreview:
             actor.set_actor_rotation(u.Rotator(yaw=math.degrees(angle) + 90., roll=22. * (1. - progress)), False)
             width = max(.58, math.tau * radius / (100. * len(self.wave)) * (2.4 + weight * .65))
             actor.set_actor_scale3d(u.Vector(width, .63 + .65 * progress, 1.) * self.display_scale)
-            material.set_vector_parameter_value("Tint", u.LinearColor(gray, gray, gray, 1.))
-            material.set_scalar_parameter_value("Fade", .32 * opacity * weight)
+            material.set_vector_parameter_value("Tint", u.LinearColor(.72 * gray, gray, 1.34 * gray, 1.))
+            material.set_scalar_parameter_value("Fade", .37 * opacity * weight)
+
+        for index, (actor, material) in enumerate(self.wave_wind):
+            angle = math.tau * index / len(self.wave_wind) + .26 * progress
+            position = u.Vector(radius * math.cos(angle), radius * math.sin(angle), height + 12.)
+            actor.set_actor_location(self.origin + position * self.display_scale, False, False)
+            actor.set_actor_rotation(u.Rotator(yaw=math.degrees(angle) + 90., roll=28. * (1. - progress)), False)
+            span = max(.76, math.tau * radius / (100. * len(self.wave_wind)) * .92)
+            actor.set_actor_scale3d(u.Vector(span, .49 + .38 * progress, 1.) * self.display_scale)
+            material.set_scalar_parameter_value("Phase", progress * 1.5 + index * .19)
+            material.set_scalar_parameter_value("Visibility", .64 * opacity)
