@@ -15,6 +15,7 @@ from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
 from EtherRainPreview import EtherRainPreview
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
+from ManaExplosionPreview import ManaExplosionPreview
 from SkybreakerPreview import SkybreakerPreview
 from VacuumImpulseDomePreview import VacuumImpulseDomePreview
 from VacuumImpulsePreview import VacuumImpulsePreview
@@ -114,9 +115,11 @@ class TransientActors:
 
 
 def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
-                focus_ether_rain=False, focus_vacuum=False, capture=False, vacuum_dome=False, vacuum_classic=False):
+                focus_ether_rain=False, focus_vacuum=False, capture=False, vacuum_dome=False, vacuum_classic=False,
+                focus_mana_explosion=False):
     focus_water = focus_water or slow_water
-    focus = next((number for enabled, number in ((focus_vacuum or vacuum_dome or vacuum_classic, 118), (focus_ether_rain, 9),
+    focus = next((number for enabled, number in ((focus_mana_explosion, 219),
+                 (focus_vacuum or vacuum_dome or vacuum_classic, 118), (focus_ether_rain, 9),
                  (focus_skybreaker, 212), (focus_water, 193), (focus_wind or slow_wind, 221)) if enabled), None)
     playback_rate = .5 if slow_wind or slow_water else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
@@ -166,6 +169,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         elif focus == 118:
             center = stations[focus] + u.Vector(0, 0, 12)
             camera = center + u.Vector(-125, -420, 480)
+        elif focus == 219:
+            center = stations[focus] + u.Vector(0, 0, 97)
+            camera = center + u.Vector(-245, 535, 206)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -210,6 +216,10 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     vacuum = vacuum_preview(preview_actors, editor, stations[118], vacuum_skill, display_scale=.40)
     previews.append((vacuum.update, vacuum.finish, vacuum.cast + 1.7))
     preview_numbers.add(118)
+    mana_skill = next(skill for skill in skills if skill["nr"] == 219)
+    mana_explosion = ManaExplosionPreview(preview_actors, editor, stations[219], mana_skill)
+    previews.append((mana_explosion.update, mana_explosion.finish, mana_explosion.cast + .16))
+    preview_numbers.add(219)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
@@ -229,7 +239,13 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     capture = capture or "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 118 and not vacuum_classic:
+    if focus == 219:
+        focus_update = mana_explosion.update
+        shots = [("manaexplosion-manaverlust", mana_explosion.cast * .63),
+                 ("manaexplosion-sammlung", mana_explosion.cast - .04),
+                 ("manaexplosion-ausbruch", mana_explosion.cast + .11),
+                 ("manaexplosion-saturnringe", mana_explosion.cast + .24)]
+    elif focus == 118 and not vacuum_classic:
         focus_update = vacuum.update
         shots = [("vakuumimpuls-variante-2-sog", vacuum.cast + 1.15),
                  ("vakuumimpuls-variante-2-kompression", vacuum.field_end - 1.8),
@@ -318,4 +334,5 @@ if __name__ == "__main__":
                 focus_water="--focus-water" in sys.argv, slow_water="--slow-water" in sys.argv,
                 focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv,
                 focus_vacuum="--focus-vacuum" in sys.argv, vacuum_dome="--vacuum-dome" in sys.argv,
-                vacuum_classic="--vacuum-classic" in sys.argv)
+                vacuum_classic="--vacuum-classic" in sys.argv,
+                focus_mana_explosion="--focus-mana-explosion" in sys.argv)
