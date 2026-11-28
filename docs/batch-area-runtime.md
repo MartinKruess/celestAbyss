@@ -10,6 +10,8 @@ Kosten und Cooldown werden nach erfolgreichem Cast einmal bezahlt/gestartet. Tre
 
 Abgedeckt: Astralkörper, Ätherregen, Elektrisches Feld, Erlösendes Feld, Feuer der Verdammten, Geladener Nebel, Infernal Zyklon, Schrei der Unterwelt, Sprungschlag, Sturm des Feuers, Tobender Sturm, Vakuumimpuls, Göttliche Nova, Dämonische Schockwelle, Meteoritenschauer, Frostschauer, Felsensalve und Erdsäule.
 
+Vakuumimpuls zieht Kreaturen in drei konzentrischen Sogzonen. Bis 1,2 m gelten 110 % Zugtempo, bis 2,8 m 100 % und bis zum Außenradius von 4 m 90 %. Vom Boden aus folgt der Zug dem Gelände zur Mitte. In der Luft zieht er zugleich zur Mitte und nach unten. Die Höhengrenze von 4 m gilt einschließlich und wird von der Unterkante der Kreaturenkollision bis zum Gelände direkt darunter gemessen. Der Sog verwendet die vorhandene Kreaturenzielauswahl mit Bossimmunität.
+
 Für Sturm der Wut, Wutexplosion und Seelenplage werden die Schadens-/Flächenpläne ebenfalls erzeugt. Aktivierung bleibt bis zum vereinbarten Sonderressourcenanschluss gesperrt, damit fehlende Wut- oder Seelenkosten nicht zu kostenlosen Angriffen führen. Aurora Wellen bleibt zur ausdrücklich vereinbarten Sichtabstimmung vertagt.
 
 ## Vereinbarte spätere Arbeit

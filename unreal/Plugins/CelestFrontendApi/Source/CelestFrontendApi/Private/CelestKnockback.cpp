@@ -74,26 +74,58 @@ bool ACelestCreature::ApplyPullStep(FVector Center, double Distance)
     if (!HasAuthority() || bDead || bBoss || IsBeingKnockedBack() || !FMath::IsFinite(Distance) || Distance <= 0 ||
         Center.ContainsNaN())
         return false;
-    const FVector Start = GetActorLocation(), Direction = (Center - Start).GetSafeNormal2D();
-    FVector Next = Start + Direction * FMath::Min(Distance, FVector::Dist2D(Center, Start));
     const auto *Body = Cast<UPrimitiveComponent>(GetRootComponent());
     if (!Body)
         return false;
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestPullGround), false);
-    Query.AddIgnoredActor(this);
-    CelestSpatialTargets::IgnoreCombatants(GetWorld(), Next + FVector(0, 0, 100), Next - FVector(0, 0, 140), FVector(1),
-                                           Query);
-    FHitResult Ground;
-    if (!GetWorld()->LineTraceSingleByChannel(Ground, Next + FVector(0, 0, 100), Next - FVector(0, 0, 140),
-                                              ECC_WorldStatic, Query) ||
-        Ground.ImpactNormal.Z < .9)
+
+    constexpr double MaximumHeight = 400.;
+    constexpr double GroundClearance = 2.;
+    constexpr double GroundedTolerance = 5.;
+    constexpr double MaximumGroundStep = 45.;
+    const FVector Start = GetActorLocation();
+    const double FootZ = Body->Bounds.Origin.Z - Body->Bounds.BoxExtent.Z;
+    const FVector Feet(Start.X, Start.Y, FootZ);
+    const auto TraceGround = [this](const FVector& From, const FVector& To, FHitResult& Ground)
+    {
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestPullGround), false);
+        Query.AddIgnoredActor(this);
+        CelestSpatialTargets::IgnoreCombatants(GetWorld(), From, To, FVector(1), Query);
+        return GetWorld()->LineTraceSingleByChannel(Ground, From, To, ECC_WorldStatic, Query);
+    };
+
+    FHitResult LocalGround;
+    if (!TraceGround(Feet + FVector(0, 0, GroundedTolerance), Feet - FVector(0, 0, MaximumHeight + GroundedTolerance),
+                     LocalGround))
         return false;
-    const double Z = Ground.ImpactPoint.Z + Body->Bounds.BoxExtent.Z - (Body->Bounds.Origin.Z - Start.Z) + 2;
-    if (FMath::Abs(Z - Start.Z) > 45)
+    const double Height = FootZ - LocalGround.ImpactPoint.Z;
+    if (Height > MaximumHeight + UE_KINDA_SMALL_NUMBER)
         return false;
-    Next.Z = Z;
+
+    const FVector Inward(Center.X - Start.X, Center.Y - Start.Y, 0);
+    FVector Offset;
+    if (Height > GroundedTolerance)
+    {
+        const FVector PullDirection(Inward.X, Inward.Y, GroundClearance - Height);
+        Offset = PullDirection.GetClampedToMaxSize(Distance);
+    }
+    else
+    {
+        Offset = Inward.GetClampedToMaxSize(Distance);
+        if (Offset.IsNearlyZero())
+            return false;
+        const FVector NextFeet = Feet + Offset;
+        FHitResult NextGround;
+        if (!TraceGround(NextFeet + FVector(0, 0, MaximumGroundStep + 1.),
+                         NextFeet - FVector(0, 0, MaximumGroundStep + 1.), NextGround) ||
+            NextGround.ImpactNormal.Z < .9)
+            return false;
+        Offset.Z = NextGround.ImpactPoint.Z + GroundClearance - FootZ;
+        if (FMath::Abs(Offset.Z) > MaximumGroundStep)
+            return false;
+    }
+
     FHitResult Hit;
-    SetActorLocation(Next, true, &Hit);
+    SetActorLocation(Start + Offset, true, &Hit);
     ForceNetUpdate();
     return !Hit.bBlockingHit;
 }

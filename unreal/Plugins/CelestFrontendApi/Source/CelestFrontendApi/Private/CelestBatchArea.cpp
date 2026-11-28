@@ -544,9 +544,12 @@ void ACelestBatchArea::Tick(float Delta)
     if (Execution.FollowSpeed > 0 && Primary.IsValid())
         SetActorLocation(FMath::VInterpConstantTo(GetActorLocation(), Primary->GetActorLocation(), Delta,
                                                   285 * Execution.FollowSpeed));
+    // Keep the Chaos overlap within its useful precision. Eligibility is measured
+    // against terrain under each target, so the search must also cover elevation changes.
+    constexpr double PullSearchHalfHeight = 100'000.;
     if (Execution.PullRadius > 0 && Age < Execution.Duration)
         for (auto *Target :
-             CelestSpatialTargets::Gather(GetWorld(), GetActorLocation(), Execution.PullRadius, HALF_WORLD_MAX))
+             CelestSpatialTargets::Gather(GetWorld(), GetActorLocation(), Execution.PullRadius, PullSearchHalfHeight))
         {
             const double Dist = FVector::Dist2D(Target->GetActorLocation(), GetActorLocation()),
                          Radius = Execution.PullRadius;

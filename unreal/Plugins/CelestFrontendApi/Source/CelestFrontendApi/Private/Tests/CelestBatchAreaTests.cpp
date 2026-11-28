@@ -255,6 +255,54 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  PullPlan->SetArrayField(TEXT("pullSpeeds"),{MakeShared<FJsonValueNumber>(.2),MakeShared<FJsonValueNumber>(.6)});
  PullPlan->SetArrayField(TEXT("pullZones"),{MakeShared<FJsonValueNumber>(.8),MakeShared<FJsonValueNumber>(.5)});
  TestFalse(TEXT("Unordered or incomplete zones are rejected"),CelestBatchArea::Validate(PullPlan,118));
+
+ const auto AddPullTerrain = [W](FVector Position, FVector Extent)
+ {
+     auto* Terrain = W->SpawnActor<AActor>();
+     auto* Collision = NewObject<UBoxComponent>(Terrain);
+     Terrain->SetRootComponent(Collision);
+     Collision->InitBoxExtent(Extent);
+     Collision->SetCollisionProfileName(TEXT("BlockAll"));
+     Collision->RegisterComponent();
+     Terrain->SetActorLocation(Position);
+ };
+ const auto SetPullClearance = [](ACelestCreature* Target, double GroundZ, double Height)
+ {
+     const auto* Body = CastChecked<UPrimitiveComponent>(Target->GetRootComponent());
+     const double FootZ = Body->Bounds.Origin.Z - Body->Bounds.BoxExtent.Z;
+     Target->AddActorWorldOffset(FVector(0, 0, GroundZ + Height - FootZ));
+ };
+ AddPullTerrain({60000, 0, -25}, {800, 800, 25});
+ AddPullTerrain({60000, -200, 10}, {65, 65, 10});
+ auto* Inner = Spawn({60000, 110, 100});
+ auto* Middle = Spawn({60200, 0, 100});
+ auto* Outer = Spawn({59650, 0, 100});
+ auto* Outside = Spawn({60000, -410, 100});
+ auto* Jumping = Spawn({60000, -200, 600});
+ auto* Flying = Spawn({60000, 320, 600});
+ for (auto* Target : {Inner, Middle, Outer, Outside})
+     SetPullClearance(Target, 0., 2.);
+ SetPullClearance(Jumping, 20., 400.);
+ SetPullClearance(Flying, 0., 401.);
+ const FVector JumpStart = Jumping->GetActorLocation();
+ const FVector FlyingStart = Flying->GetActorLocation();
+ Pull = W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Vacuum Impulse initializes with its real three zones"),
+          Pull->Initialize(C, PullMain, 118, Skills[118].ProjectileRanks.Last(), Parse(118), 0));
+ C->SetActorLocation({61000, 0, 100});
+ PullMain->SetActorLocation({61000, 300, 100});
+ Pull->Tick(.05f);
+ const double BaseTravel = 285. * .05;
+ TestNearlyEqual(TEXT("Inner ring pulls at 110 percent"), 110. - Inner->GetActorLocation().Y, BaseTravel * 1.1, .01);
+ TestNearlyEqual(TEXT("Middle ring pulls at 100 percent"), 60200. - Middle->GetActorLocation().X, BaseTravel, .01);
+ TestNearlyEqual(TEXT("Outer ring pulls at 90 percent"), Outer->GetActorLocation().X - 59650., BaseTravel * .9, .01);
+ TestEqual(TEXT("Outside four-meter radius is unaffected"), Outside->GetActorLocation().Y, -410.);
+ const FVector JumpDelta = Jumping->GetActorLocation() - JumpStart;
+ TestTrue(FString::Printf(TEXT("At four meters above raised ground, pull moves inward and down (%s)"),
+                          *JumpDelta.ToString()), JumpDelta.Y > 0 && JumpDelta.Z < 0);
+ TestEqual(TEXT("Above four meters over local ground, flying target is unaffected"),
+           Flying->GetActorLocation(), FlyingStart);
+ Pull->Destroy();
  GEngine->DestroyWorldContext(W);W->DestroyWorld(false);return true;
 }
 #endif
