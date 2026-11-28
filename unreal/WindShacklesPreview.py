@@ -20,16 +20,29 @@ def ease(value):
     return t * t * (3. - 2. * t)
 
 
-def shell_buffers(profile):
-    """An open surface with circumferential U and bottom-to-top V."""
-    sides = 64
+def unit(vector):
+    return vector * (1. / vector.length())
+
+
+def bezier(start, control_a, control_b, end, t):
+    remaining = 1. - t
+    return (start * remaining**3 + control_a * (3. * remaining**2 * t)
+            + control_b * (3. * remaining * t**2) + end * t**3)
+
+
+def stream_buffers(points):
+    sides = 12
     vertices, triangles, uvs = [], [], []
-    for row, (radius, height) in enumerate(profile):
+    across = unit((points[1][0] - points[0][0]).cross(UP))
+    for row, (center, width, depth, progress) in enumerate(points):
+        tangent = unit(points[min(row + 1, len(points) - 1)][0] - points[max(row - 1, 0)][0])
+        binormal = unit(tangent.cross(across))
+        across = binormal.cross(tangent)
         for side in range(sides + 1):
             fraction = side / sides
             angle = math.tau * fraction
-            vertices.append(u.Vector(radius * math.cos(angle), radius * math.sin(angle), height))
-            uvs.append(u.Vector2D(fraction, row / (len(profile) - 1)))
+            vertices.append(center + across * (width * math.cos(angle)) + binormal * (depth * math.sin(angle)))
+            uvs.append(u.Vector2D(progress, fraction))
             if row and side:
                 corner = len(vertices) - 1
                 previous = corner - sides - 1
@@ -40,41 +53,23 @@ def shell_buffers(profile):
     return buffers
 
 
-def wind_surfaces():
-    approach = effect_surface("""
-        float2 p = UV*2.-1.;
-        float sweep = p.x - .28*p.y*p.y;
-        float body = exp(-8.5*sweep*sweep - 2.5*p.y*p.y);
-        float feather = 1.-smoothstep(.72,1.,max(abs(p.x),abs(p.y)));
-        float flow = .67+.33*sin(14.*p.y+6.*p.x-17.*Age+1.8*sin(p.y*8.+p.x*9.));
-        return float4(.54,.73,.81,body*feather*flow*Visibility);
+def wind_surface():
+    return effect_surface("""
+        float along = UV.x;
+        float around = UV.y*6.2831853;
+        float front = smoothstep(along-.045, along+.08, Age*1.85);
+        float feather = smoothstep(0.,.08,along)*(1.-smoothstep(.88,1.,along));
+        float flow = along*32.-Age*16.;
+        float folds = sin(flow + 1.5*sin(2.*around + .7*flow));
+        float grain = sin(4.*around - flow*1.4 + folds);
+        float density = .17+.51*smoothstep(-.6,.75,.72*folds+.28*grain);
+        float3 air = lerp(float3(.35,.54,.61), float3(.66,.82,.87), smoothstep(.0,.9,folds)*.65);
+        return float4(air,density*front*feather*Visibility);
     """)
-    binding = effect_surface("""
-        float a = UV.x*6.2831853;
-        float moving = 3.*a-10.*Age;
-        float folds = sin(moving + 1.4*sin(2.*a+16.*UV.y-4.*Age));
-        float width = .32+.065*sin(2.*a-6.*Age);
-        float body = 1.-smoothstep(.12,width,abs(UV.y-.5+.09*folds));
-        float streaks = .56+.26*sin(a*5.+UV.y*18.-12.*Age)+.18*folds;
-        float crest = pow(saturate(.5+.5*sin(moving-UV.y*12.)),3.);
-        float3 air = lerp(float3(.33,.55,.65), float3(.70,.87,.93), crest*.72);
-        return float4(air,body*(.34+.66*streaks)*Visibility);
-    """)
-    updraft = effect_surface("""
-        float angle = UV.x*6.2831853;
-        float height = UV.y;
-        float twist = angle*3. - height*5.1 - Age*8.;
-        float folds = pow(saturate(.5+.5*sin(twist+sin(height*10.-2.*Age))),2.);
-        float air = smoothstep(.10,.82,folds);
-        float feather = smoothstep(0.,.15,height)*(1.-smoothstep(.67,1.,height));
-        float grain = .65+.35*sin(6.*angle+14.*height-Age*22.);
-        return float4(.46,.66,.74,air*feather*grain*Visibility);
-    """)
-    return approach, binding, updraft
 
 
 class Target:
-    def __init__(self, actors, name, origin, mesh_path, mesh, surfaces, geometry, plane):
+    def __init__(self, actors, name, origin, mesh_path, mesh, surface):
         self.origin = origin
         slime = mesh_path == SLIME_MESH
         wolf = mesh_path == WOLF_MESH
@@ -112,16 +107,18 @@ class Target:
         self.actor.set_actor_location(self.base, False, False)
 
         self.normal = UP
-        self.side = u.Vector(1., 0., 0.)
+        self.side = u.Vector(-1., 0., 0.)
+        self.entry_angle = .17
         if wolf:
             shoulder = sum((component.get_socket_location(f"leg_front_{side}_top0")
                             for side in ("left", "right")), u.Vector()) * .5
             hip = component.get_socket_location("tail0")
             spine = shoulder - hip
             self.normal = spine * (1. / spine.length())
-            self.side = UP.cross(self.normal)
+            self.side = self.normal.cross(UP)
             self.torso = hip + spine * .65 - UP * 6.
             self.radii = (25., 25.)
+            self.entry_angle = -.54
         elif slime:
             center, extent = self.actor.get_actor_bounds(False)
             self.torso = center - UP * (extent.z * .23)
@@ -133,38 +130,53 @@ class Target:
             self.radii = (zone.radius * 1.17, zone.radius * .88)
         self.torso -= self.base
 
-        approach, binding, updraft = surfaces
-        collar, column = geometry
-        self.gust = self.visual(actors, "Bodenwind", approach, plane=plane)
-        self.collar = self.visual(actors, "Torsofessel", binding, buffers=collar)
-        self.column = self.visual(actors, "Aufwind", updraft, buffers=column)
+        self.stream = actors.spawn_actor_from_class(u.DynamicMeshActor, origin)
+        self.stream.set_actor_label(f"Windfesseln – {name} – Durchgehende Strömung")
+        self.stream.set_is_temporarily_hidden_in_editor(True)
+        part = self.stream.get_dynamic_mesh_component()
+        self.stream_mesh = part.get_dynamic_mesh()
+        part.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        part.set_cast_shadow(False)
+        part.set_material(0, surface)
+        self.stream_tint = part.create_dynamic_material_instance(0)
 
-    def visual(self, actors, label, surface, *, plane=None, buffers=None):
-        actor = actors.spawn_actor_from_class(u.StaticMeshActor if plane else u.DynamicMeshActor, self.origin)
-        actor.set_actor_label(f"{self.actor.get_actor_label()} – {label}")
-        actor.set_is_temporarily_hidden_in_editor(True)
-        if plane:
-            component = actor.static_mesh_component
-            component.set_mobility(u.ComponentMobility.MOVABLE)
-            component.set_static_mesh(plane)
-        else:
-            component = actor.get_dynamic_mesh_component()
-            u.GeometryScript_MeshEdits.append_buffers_to_mesh(component.get_dynamic_mesh(), buffers)
-        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-        component.set_cast_shadow(False)
-        component.set_material(0, surface)
-        return actor, component.create_dynamic_material_instance(0)
+    def path(self, root, elapsed, wobble):
+        gather = ease((elapsed - .10) / .30)
+        spread = 1. - ease((elapsed - .21) / .39)
+        normal = unit(UP * (1. - gather) + self.normal * gather)
+        axis_x = unit(self.side)
+        axis_y = normal.cross(axis_x)
+        center = root + self.torso - self.origin
+        center = UP * 22. + (center - UP * 22.) * gather
+        rad_x, rad_y = (radius * (1. + .025 * wobble) + 42. * spread for radius in self.radii)
+        angle = self.entry_angle
+        join = center + axis_x * (rad_x * math.cos(angle)) + axis_y * (rad_y * math.sin(angle))
+        turn = math.tau * 1.18
+        pitch = 13.
+        join_tangent = unit((-axis_x * (rad_x * math.sin(angle))
+                             + axis_y * (rad_y * math.cos(angle))) * turn + normal * pitch)
 
-    @staticmethod
-    def place(visual, position, rotation, scale, elapsed, opacity):
-        actor, tint = visual
-        actor.set_is_temporarily_hidden_in_editor(opacity <= 0.)
-        if opacity > 0.:
-            actor.set_actor_location(position, False, False)
-            actor.set_actor_rotation(rotation, False)
-            actor.set_actor_scale3d(scale)
-            tint.set_scalar_parameter_value("Age", elapsed)
-            tint.set_scalar_parameter_value("Visibility", opacity)
+        floor = u.Vector(0., -86., 4.)
+        outward = unit(u.Vector(axis_x.x, axis_x.y, 0.))
+        middle = outward * (rad_x + 31.) + u.Vector(0., -27., max(13., join.z * .43))
+        middle_handle = u.Vector(outward.x * 5., outward.y * 5., max(7., join.z * .22))
+        points = []
+        for index in range(17):
+            t = index / 16.
+            point = bezier(floor, outward * 30. + u.Vector(0., -58., 4.), middle - middle_handle, middle, t)
+            points.append((point, 12. + 5. * math.sin(math.pi * t), 1.5 + 3.5 * t, .25 * t))
+        for index in range(1, 17):
+            t = index / 16.
+            point = bezier(middle, middle + middle_handle, join - join_tangent * 29., join, t)
+            points.append((point, 12. - 4.5 * t, 5. - 1.3 * t, .25 + .31 * t))
+        for index in range(1, 41):
+            t = index / 40.
+            angle = self.entry_angle + turn * t
+            point = (center + axis_x * (rad_x * math.cos(angle)) + axis_y * (rad_y * math.sin(angle))
+                     + normal * (pitch * t))
+            taper = ease((t - .72) / .28)
+            points.append((point, 7.5 - 6. * taper, 3.7 - 2.8 * taper, .56 + .44 * t))
+        return points
 
     def update(self, elapsed):
         rise = ease((elapsed - .55) / .35)
@@ -175,29 +187,16 @@ class Target:
         self.actor.set_actor_location(root, False, False)
         self.actor.set_actor_rotation(u.Rotator(pitch=wobble * 2.4, yaw=self.yaw, roll=wobble * 1.4), False)
 
-        travel = ease(elapsed / .35)
-        approach_alpha = ease(elapsed / .08) * (1. - ease((elapsed - .23) / .25))
-        self.place(self.gust, self.origin + u.Vector(0., -122. * (1. - travel), 3.),
-                   u.Rotator(yaw=90.), u.Vector(1.9, 1.05, 1.), elapsed, approach_alpha * .95)
-
-        close = ease((elapsed - .21) / .39)
-        gather = ease((elapsed - .19) / .33)
-        center = self.origin + UP * 6. + (root + self.torso - self.origin - UP * 6.) * gather
-        normal = UP * (1. - gather) + self.normal * gather
-        basis = u.MathLibrary.make_rot_from_zx(normal, self.side)
-        # Start broad, then ease into the target's oval cross-section.
-        spread = 1. - close
-        fit = 1. + .025 * wobble
-        radius_x, radius_y = (radius * fit + spread * 75. for radius in self.radii)
-        bind_alpha = ease((elapsed - .16) / .18) * (1. - ease((elapsed - 1.77) / .30))
+        alpha = ease(elapsed / .10) * (1. - ease((elapsed - 1.79) / .39))
+        self.stream.set_is_temporarily_hidden_in_editor(alpha <= 0.)
+        if alpha <= 0.:
+            return
         catch = math.exp(-((elapsed - .58) / .10)**2)
-        self.place(self.collar, center, basis, u.Vector(radius_x / 100., radius_y / 100., .78 + spread * .40),
-                   elapsed, bind_alpha * (.49 + .26 * catch))
-
-        column_alpha = ease((elapsed - .40) / .32) * (1. - ease((elapsed - 1.78) / .34))
-        width = max(23., min(40., max(self.radii) * .86))
-        self.place(self.column, self.origin, u.Rotator(),
-                   u.Vector(width / 100., width / 100., (lift + 15.) / 100.), elapsed, column_alpha * .37)
+        buffers = stream_buffers(self.path(root, elapsed, wobble))
+        self.stream_mesh.reset()
+        u.GeometryScript_MeshEdits.append_buffers_to_mesh(self.stream_mesh, buffers)
+        self.stream_tint.set_scalar_parameter_value("Age", elapsed)
+        self.stream_tint.set_scalar_parameter_value("Visibility", alpha * (.44 + .16 * catch))
 
 
 class WindShacklesPreview:
@@ -208,10 +207,7 @@ class WindShacklesPreview:
         # A missing optional rig should never stop the rest of the Druid gallery.
         u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(
             ["/Game/RigReview/GraywolfWalkTorsoFit", "/Game/RigReview/Wolf"], True)
-        surfaces = wind_surfaces()
-        collar = shell_buffers(((.98 * 100., -13.), (100., -7.), (100., 0.), (100., 7.), (98., 13.)))
-        column = shell_buffers(((125., 0.), (103., 16.), (79., 38.), (71., 61.), (75., 84.), (86., 100.)))
-        plane = u.load_asset("/Engine/BasicShapes/Plane")
+        surface = wind_surface()
         self.targets = []
         for name, x, mesh_path in (("Grauwolf", -169., WOLF_MESH), ("Blauer Slime", 0., SLIME_MESH),
                                    ("Quinn", 163., QUINN_MESH)):
@@ -220,7 +216,7 @@ class WindShacklesPreview:
                 continue
             mesh = u.load_asset(mesh_path)
             center = origin + u.Vector(x, 42., 0.)
-            self.targets.append(Target(actors, name, center, mesh_path, mesh, surfaces, (collar, column), plane))
+            self.targets.append(Target(actors, name, center, mesh_path, mesh, surface))
 
     def update(self, age):
         for target in self.targets:
