@@ -115,7 +115,7 @@ def flow_frame(t):
     return center, radial, rise
 
 
-def water_buffers():
+def water_buffers(stream=None):
     """Build one oval water stream and a few tapered offshoots along the climb."""
     vertices, triangles, normals, uvs, layers = [], [], [], [], []
 
@@ -142,6 +142,17 @@ def water_buffers():
                     triangles.extend((u.IntVector(previous - 1, previous, corner - 1),
                                       u.IntVector(previous, corner, corner - 1)))
 
+    def finish_buffers():
+        buffers = u.GeometryScriptSimpleMeshBuffers()
+        buffers.vertices, buffers.triangles = vertices, triangles
+        buffers.normals = [n * (1. / n.length()) for n in normals]
+        buffers.uv0, buffers.vertex_colors = uvs, layers
+        return buffers
+
+    if stream is not None:
+        tube(stream, 8, 0.)
+        return finish_buffers()
+
     stream = []
     for row in range(161):
         t = row / 160.
@@ -167,11 +178,7 @@ def water_buffers():
             spray.append((point, radial, size, size * .73, time))
         tube(spray, 6, 1.)
 
-    buffers = u.GeometryScriptSimpleMeshBuffers()
-    buffers.vertices, buffers.triangles = vertices, triangles
-    buffers.normals = [n * (1. / n.length()) for n in normals]
-    buffers.uv0, buffers.vertex_colors = uvs, layers
-    return buffers
+    return finish_buffers()
 
 
 class WaterDroplet:

@@ -5,6 +5,7 @@ import math
 import unreal as u
 
 from HealerIceReviewMaterials import EDIT, connect, expression, output
+from WaterPowerPreview import water_buffers
 
 
 def element_surface():
@@ -19,6 +20,18 @@ def element_surface():
     shape = expression(material, u.MaterialExpressionCustom, -260, 0,
                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
 float2 p = UV * 2. - 1.;
+if (Element > 2.5) {
+    float along = UV.x;
+    float behind = Age - along;
+    float sweep = smoothstep(-.026,.060,behind) * (1.-smoothstep(.27,.51,behind));
+    float ends = smoothstep(0.,.12,along) * (1.-smoothstep(.89,1.,along));
+    float around = UV.y * 6.2831853;
+    float ripple = .54+.46*sin(2.*around + 23.*along - 9.*Age);
+    float highlights = pow(saturate(.5+.5*cos(3.*around - 43.*along + 11.*Age)), 5.);
+    float3 color = lerp(float3(.055,.42,.94), float3(.64,.17,1.04), smoothstep(.08,.64,along));
+    color = lerp(color, float3(1.12,.23,.09), smoothstep(.60,.99,along));
+    return float4(color*(.63+.64*highlights), sweep*ends*Visibility*(.52+.35*ripple));
+}
 if (Element > 1.5) {
     float lift = saturate(UV.y);
     float sway = .18*sin(8.*lift - Age*12.)*lift;
@@ -73,6 +86,8 @@ def stone_surface():
 
 class LordOfElementsPreview:
     ELEMENT_INTERVAL = .29
+    ARM_FLOW_START = 2 * ELEMENT_INTERVAL + .25
+    ARM_FLOW_SECONDS = .57
 
     def __init__(self, actors, editor, origin, skill):
         self.editor = editor
@@ -93,7 +108,9 @@ class LordOfElementsPreview:
         self.body.set_skeletal_mesh_asset(mannequin)
         self.body.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         self.wind = [self.card(actors, plane, "Wind am Fuß", 0.) for _ in range(2)]
+        self.wind_rise = [self.card(actors, plane, "Aufsteigender Wind", 0.) for _ in range(2)]
         self.water = self.card(actors, plane, "Wasser am Kopf", 1.)
+        self.arm_water = [self.make_arm_water(actors, side) for side in ("l", "r")]
         self.fire = [self.card(actors, plane, "Feuer an Hand und Unterarm", 2.) for _ in range(4)]
         self.stones = []
         for index in range(5):
@@ -121,6 +138,47 @@ class LordOfElementsPreview:
         material.set_scalar_parameter_value("Element", element)
         return actor, material
 
+    def make_arm_water(self, actors, side):
+        shoulder = self.body.get_socket_location(f"upperarm_{side}")
+        elbow = self.body.get_socket_location(f"lowerarm_{side}")
+        wrist = self.body.get_socket_location(f"hand_{side}")
+        opposite = self.body.get_socket_location("upperarm_r" if side == "l" else "upperarm_l")
+        lateral = shoulder - opposite
+        lateral *= 1. / lateral.length()
+        guide = lateral.cross(u.Vector(0, 0, 1.))
+        points = (
+            shoulder + u.Vector(0, 0, 8.) - lateral * 5.,
+            shoulder + lateral * 8. + u.Vector(0, 0, 1.),
+            elbow + lateral * 5. + guide * 4.,
+            wrist + lateral * 3. + guide * 2.,
+        )
+        frames = []
+        for index in range(49):
+            progress = index / 48.
+            segment = min(int(progress * 3.), 2)
+            t = progress * 3. - segment
+            before, start, end, after = (points[max(0, segment - 1)], points[segment],
+                                         points[segment + 1], points[min(3, segment + 2)])
+            start_tangent, end_tangent = (end - before) * .5, (after - start) * .5
+            weight = t * t * (3. - 2. * t)
+            position = (start * (1. - weight) + end * weight + start_tangent * (t * (1. - t) ** 2)
+                        - end_tangent * (t * t * (1. - t)))
+            position += guide * (3.4 * math.sin(progress * math.tau * 1.6))
+            width = (4.6 - 1.9 * progress) * (.9 + .1 * math.sin(progress * 28.))
+            frames.append((position - self.origin, guide, width, width * .42, progress))
+        actor = actors.spawn_actor_from_class(u.DynamicMeshActor, self.origin)
+        actor.set_actor_label("Herr der Elemente – Wasser von der Schulter zum Unterarm")
+        actor.set_is_temporarily_hidden_in_editor(True)
+        component = actor.get_dynamic_mesh_component()
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        component.set_cast_shadow(False)
+        u.GeometryScript_MeshEdits.append_buffers_to_mesh(component.get_dynamic_mesh(), water_buffers(frames))
+        component.set_material(0, self.surface)
+        tint = component.create_dynamic_material_instance(0)
+        tint.set_scalar_parameter_value("Element", 3.)
+        tint.set_scalar_parameter_value("Visibility", .87)
+        return actor, tint
+
     def update_card(self, card, at, rotation, scale, age, intensity):
         actor, material = card
         actor.set_is_temporarily_hidden_in_editor(intensity <= 0.)
@@ -135,14 +193,19 @@ class LordOfElementsPreview:
     def update(self, age):
         elapsed = age - self.cast
         tail = min(1., max(0., (self.finish - age) / .47))
-        wind, earth, water, fire = (tail * min(1., max(0., (elapsed - index * self.ELEMENT_INTERVAL) / .17))
-                                   for index in range(4))
+        wind, earth, water = (tail * min(1., max(0., (elapsed - index * self.ELEMENT_INTERVAL) / .17))
+                             for index in range(3))
         for index, side in enumerate(("l", "r")):
             at = self.body.get_socket_location(f"foot_{side}") + u.Vector(0, 0, 3.)
             self.update_card(self.wind[index], at, u.Rotator(yaw=elapsed * 80. + 110. * index),
                              u.Vector(.43, .56, 1.), elapsed + index * .31, .76 * wind)
+            rise = max(0., min((elapsed - .08 - index * .08) / .62, 1.))
+            self.update_card(self.wind_rise[index], at + u.Vector(0, 0, 46. * rise),
+                             u.Rotator(roll=18., yaw=rise * 175. + index * 65.),
+                             u.Vector(.52, .53, 1.), elapsed + index * .21, .47 * wind * math.sin(math.pi * rise))
 
         torso = self.body.get_socket_location("spine_03")
+        rise = min(1., max(0., (elapsed - self.ELEMENT_INTERVAL) / .65))
         for index, (actor, scale) in enumerate(self.stones):
             actor.set_is_temporarily_hidden_in_editor(earth <= 0.)
             if earth <= 0.:
@@ -150,21 +213,29 @@ class LordOfElementsPreview:
             angle = math.tau * index / len(self.stones) + elapsed * 2.3
             radius = 24. + 15. * earth
             at = torso + u.Vector(radius * math.cos(angle), radius * math.sin(angle),
-                                  6. + 12. * math.sin(angle + .8))
+                                  6. - 42. * (1. - rise) + 12. * math.sin(angle + .8))
             actor.set_actor_location(at, False, False)
             actor.set_actor_rotation(u.Rotator(pitch=31. * angle, yaw=52. * angle, roll=23. * index), False)
             actor.set_actor_scale3d(u.Vector(scale, scale * .84, scale * .77) * earth)
 
         head = self.body.get_socket_location("head") + u.Vector(0, 0, 11.)
+        head_fade = 1. - .42 * min(1., max(0., (elapsed - self.ARM_FLOW_START + .08) / .25))
         self.update_card(self.water, head, u.Rotator(pitch=17., yaw=elapsed * 45., roll=-13.),
-                         u.Vector(.61, .60, 1.), elapsed, .81 * water)
+                         u.Vector(.61, .60, 1.), elapsed, .81 * water * head_fade)
 
         camera, _ = self.editor.get_level_viewport_camera_info()
         for index, side in enumerate(("l", "r")):
+            arm_age = elapsed - self.ARM_FLOW_START - .04 * index
+            flow = arm_age / self.ARM_FLOW_SECONDS
+            stream, tint = self.arm_water[index]
+            stream.set_is_temporarily_hidden_in_editor(not -.026 < flow < 1.51)
+            if -.026 < flow < 1.51:
+                tint.set_scalar_parameter_value("Age", flow)
             wrist = self.body.get_socket_location(f"hand_{side}")
             elbow = self.body.get_socket_location(f"lowerarm_{side}")
             palm = self.body.get_socket_location(f"index_01_{side}")
             for layer, at in enumerate(((wrist + elbow) * .5, (wrist + palm) * .5)):
+                fire = tail * min(1., max(0., (flow - (.72 if layer == 0 else .97)) * 4.))
                 at += u.Vector(0, 0, 5.)
                 rotation = u.MathLibrary.make_rot_from_zx(camera - at, u.Vector(1, 0, .12))
                 self.update_card(self.fire[index * 2 + layer], at, rotation,
