@@ -274,6 +274,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
             return
         elapsed = time.monotonic() - started
         if elapsed < next_frame:
+            if focus == 118 and elapsed >= hold_until and (not capture or not shots):
+                vacuum.update((elapsed * playback_rate) % (vacuum.finish + 1.))
             return
         next_frame = elapsed + 1 / 30
         if capture and shots and elapsed >= next_shot:

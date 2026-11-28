@@ -14,6 +14,8 @@ class VacuumImpulsePreview:
     ORB_END_RADIUS = 12.
     ORB_FLASH_SECONDS = .32
     PRESSURE_DELAY = .20
+    WIND_START_RADIUS = 117.
+    WIND_END_RADIUS = 44.
 
     def __init__(self, actors, editor, origin, skill, display_scale):
         self.editor = editor
@@ -26,6 +28,16 @@ class VacuumImpulsePreview:
         self.field_end = self.cast + self.duration
         self.pressure_beats = ((self.duration * .20, .62), (self.duration * .49, .52),
                                (self.duration * .76, .42), (self.duration - .52, .32))
+        # Preintegrate the wind's angular speed so any editor time can be sampled directly.
+        samples = math.ceil(self.duration * 60.)
+        self.wind_sample_step = self.duration / samples
+        self.wind_turns = [0.]
+        last_speed = 1.06
+        for index in range(1, samples + 1):
+            radius = self.wind_orbit(index * self.wind_sample_step)
+            speed = 1.06 * (self.WIND_START_RADIUS / radius) ** 1.45
+            self.wind_turns.append(self.wind_turns[-1] + (last_speed + speed) * .5 * self.wind_sample_step)
+            last_speed = speed
         self.finish = self.field_end + self.WAVE_SECONDS
         self.was_visible = False
         self.wave_was_visible = False
@@ -120,13 +132,16 @@ class VacuumImpulsePreview:
         impulse = max(4. * phase * (1. - phase) for phase in phases)
         return compression, impulse
 
+    def wind_orbit(self, elapsed):
+        squeezed, _ = self.pressure(elapsed)
+        progress = .78 * (elapsed / self.duration) + .22 * squeezed
+        return self.WIND_START_RADIUS * (self.WIND_END_RADIUS / self.WIND_START_RADIUS) ** progress
+
     def update_orb(self, elapsed):
         progress = elapsed / self.duration
         compression = math.log(self.ORB_START_RADIUS / self.ORB_END_RADIUS)
         squeezed, core_pulse = self.pressure(elapsed - self.PRESSURE_DELAY)
-        wind_squeeze, wind_pulse = self.pressure(elapsed)
         radius = self.ORB_START_RADIUS * math.exp(-compression * (.67 * progress + .33 * squeezed))
-        wind_radius = self.ORB_START_RADIUS * math.exp(-compression * (.67 * progress + .33 * wind_squeeze))
         density = (self.ORB_START_RADIUS - radius) / (self.ORB_START_RADIUS - self.ORB_END_RADIUS)
         # The underlying speed rises with compression and stays smooth through the pressure beats.
         spin = .72 * self.duration * math.expm1(compression * progress) / compression
@@ -167,19 +182,27 @@ class VacuumImpulsePreview:
                                                                   1.40 + .40 * flash, 1.))
         material.set_scalar_parameter_value("Fade", .08 * glow + .12 * core_pulse + .56 * flash)
 
-        # Keep the wind outside the visible mist shell even while it tightens before the core responds.
-        clearance = 34. - 9. * density
-        orbit_radius = max(radius + clearance, wind_radius + clearance + 11. - 18. * wind_pulse)
+        self.update_orbit(elapsed, center, reveal, glow)
+
+    def update_orbit(self, elapsed, center, reveal, glow):
+        scale = self.wind_orbit(elapsed) / 36.5 * self.display_scale
+        sample = elapsed / self.wind_sample_step
+        index_before = min(int(sample), len(self.wind_turns) - 2)
+        before, after = self.wind_turns[index_before:index_before + 2]
+        turn = before + (after - before) * (sample - index_before)
+        _, wind_pulse = self.pressure(elapsed)
         for index, (actor, material) in enumerate(self.orb_wind):
-            tilt = index * 2.17 + .11 * spin
-            normal = u.Vector(.74 * math.cos(tilt), .74 * math.sin(tilt), .67)
-            heading = index * 2.31 + spin * (1. + .11 * index)
-            axis = u.Vector(math.cos(heading), math.sin(heading), 0.)
+            tilt = index * 2.17 + .085 * turn
+            tilt_x, tilt_y = math.cos(tilt), math.sin(tilt)
+            normal = u.Vector(.74 * tilt_x, .74 * tilt_y, .67)
+            right = u.Vector(-tilt_y, tilt_x, 0.)
+            up = u.Vector(-.67 * tilt_x, -.67 * tilt_y, .74)
+            heading = index * 2.31 + turn * (1. + .09 * index)
+            axis = right * math.cos(heading) + up * math.sin(heading)
             actor.set_actor_location(center, False, False)
             actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(normal, axis), False)
-            scale = orbit_radius / 36.5 * self.display_scale
             actor.set_actor_scale3d(u.Vector(scale, scale, scale))
-            material.set_scalar_parameter_value("Visibility", reveal * (.43 + .42 * wind_pulse + .19 * glow))
+            material.set_scalar_parameter_value("Visibility", reveal * (.50 + .24 * wind_pulse ** 2 + .19 * glow))
 
     def update_wave(self, progress):
         radius = self.ORB_END_RADIUS + (self.wave_radius - self.ORB_END_RADIUS) * (1. - (1. - progress) ** 1.7)
