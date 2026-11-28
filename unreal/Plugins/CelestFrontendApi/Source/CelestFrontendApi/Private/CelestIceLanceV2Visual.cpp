@@ -12,6 +12,10 @@ namespace
 {
     // Local roots in cm and growth onsets of the baked review meshes.
     constexpr double Onsets[] = {.40, .72, .83, .86, 1.04, .77, 1.08, .92};
+    constexpr double PreparationOnset = .32;
+    constexpr double EruptionSeconds = .34;
+    const FVector MainCastScale(.50, .50, .21);
+    const FVector SideCastScale(.54, .54, .36);
     const FVector Roots[] = {{4,3,1}, {20,1,1}, {-7,-5,1}, {24,-9,1},
                              {-27,9,1}, {2,-24,1}, {36,8,1}, {-43,-8,1}};
 }
@@ -171,23 +175,27 @@ void ACelestIceLanceV2Visual::UpdateGround(double Progress, bool bVisible)
 void ACelestIceLanceV2Visual::PreviewCast(double Progress)
 {
     UpdateGround(FMath::Clamp(Progress, 0., 1.), true);
-    for (const auto& Shard : Shards)
-        Shard->SetVisibility(false);
+    for (int32 I = 0; I < Shards.Num(); ++I)
+    {
+        const double Onset = PreparationOnset + (Onsets[I] - Onsets[0]) * .40;
+        const double Growth = FMath::Clamp((Progress - Onset) / (1. - Onset), 0., 1.);
+        Shards[I]->SetVisibility(Growth > .002);
+        const FVector Scale = I == 0 ? MainCastScale : SideCastScale;
+        Shards[I]->SetRelativeScale3D((Scale * Growth).ComponentMax(FVector(.001)));
+    }
 }
 
 void ACelestIceLanceV2Visual::PreviewEruption(double Age)
 {
     const bool bActive = Age >= 0. && Age < CelestIceLanceV2::Lifetime;
     UpdateGround(1., bActive);
-    const double MainGrowth = FMath::Clamp(Age / .2, 0., 1.);
-    Shards[0]->SetVisibility(bActive);
-    Shards[0]->SetRelativeScale3D(FVector(.45 + .55 * MainGrowth, .45 + .55 * MainGrowth,
-                                          .15 + .85 * (1. - FMath::Square(1. - MainGrowth))));
-    for (int32 I = 1; I < Shards.Num(); ++I)
+    for (int32 I = 0; I < Shards.Num(); ++I)
     {
-        Shards[I]->SetVisibility(bActive && Age + Onsets[0] > Onsets[I]);
-        Shards[I]->SetRelativeScale3D(CelestIceLanceV2::GrowthScale(Age + Onsets[0], Onsets[I])
-                                          .ComponentMax(FVector(.001)));
+        const FVector Scale = I == 0 ? MainCastScale : SideCastScale;
+        const double Duration = EruptionSeconds + (Onsets[I] - Onsets[0]) * .60;
+        const double Growth = FMath::Clamp(Age / Duration, 0., 1.);
+        Shards[I]->SetVisibility(bActive);
+        Shards[I]->SetRelativeScale3D(FMath::Lerp(Scale, FVector::OneVector, Growth * Growth * (3. - 2. * Growth)));
     }
 }
 

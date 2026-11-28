@@ -326,7 +326,23 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  if(TestNotNull(TEXT("Ice Lance places a frost formation before release"),Frost))
  {
      auto* Spike=MainSpike(*Frost);
-     TestTrue(TEXT("The spike is still hidden during the cast"),Spike && !Spike->IsVisible());
+     TestTrue(TEXT("The cast starts with no spike above the frost"),Spike && !Spike->IsVisible());
+     Frost->PreviewCast(.9);
+     TArray<UStaticMeshComponent*> Parts;
+     Frost->GetComponents(Parts);
+     const auto* Side = Parts.FindByPredicate([](const auto* Part){return Part->GetFName()==TEXT("Shard1");});
+     TestTrue(TEXT("Near release the spike and side crystal have both started growing"),
+              Spike && Spike->IsVisible() && Spike->GetRelativeScale3D().Z < .3 &&
+              Side && (*Side)->IsVisible() && (*Side)->GetRelativeScale3D().Z < .4);
+     if (Spike)
+     {
+         Frost->PreviewCast(1.);
+         const FVector BeforeRelease = Spike->GetRelativeScale3D();
+         Frost->PreviewEruption(0.);
+         TestEqual(TEXT("The eruption begins at the final cast scale"),Spike->GetRelativeScale3D(),BeforeRelease);
+         Frost->PreviewEruption(.34);
+         TestEqual(TEXT("The main tip reaches its full size after the eruption"),Spike->GetRelativeScale3D(),FVector::OneVector);
+     }
  }
  TestEqual(TEXT("Frost deals no damage during the cast"),Target->Health,BeforeIce);
  Pawn->CancelSkillCast();

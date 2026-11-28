@@ -143,7 +143,8 @@ der vorhandenen Projektilreichweite.
 
 Bei Eislanze markiert der Dedicated beim Castbeginn den Boden unter dem
 anvisierten Gegner. Frost breitet sich während der effektiven Castzeit auf
-dieser festen Stelle aus. Beim Castende bricht die Spitze dort aus, auch
+dieser festen Stelle aus. Darauf wachsen zunächst die kleine Hauptspitze
+und die Seitenkristalle. Beim Castende schießt die Hauptspitze hoch, auch
 wenn der Gegner ausgewichen ist. Nur das anvisierte Ziel erhält den
 einmaligen Treffer und den Rüstungseffekt, wenn es noch im Trefferbereich
 steht. Ein abgeschlossener Fehlschlag verbraucht Mana und startet den
