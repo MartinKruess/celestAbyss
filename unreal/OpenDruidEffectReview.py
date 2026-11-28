@@ -21,6 +21,7 @@ from SkybreakerPreview import SkybreakerPreview
 from VacuumImpulseDomePreview import VacuumImpulseDomePreview
 from VacuumImpulsePreview import VacuumImpulsePreview
 from WaterPowerPreview import CREST as WATER_CREST, FINISH as WATER_FINISH, WaterPowerPreview
+from WindShacklesPreview import WindShacklesPreview
 from WindSlasherPreview import CAST as WIND_CAST, WIND_TEXTURE, WindSlasherPreview
 
 
@@ -117,9 +118,9 @@ class TransientActors:
 
 def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
                 focus_ether_rain=False, focus_vacuum=False, capture=False, vacuum_dome=False, vacuum_classic=False,
-                focus_mana_explosion=False, focus_elements=False):
+                focus_mana_explosion=False, focus_elements=False, focus_shackles=False):
     focus_water = focus_water or slow_water
-    focus = next((number for enabled, number in ((focus_elements, 194), (focus_mana_explosion, 219),
+    focus = next((number for enabled, number in ((focus_shackles, 125), (focus_elements, 194), (focus_mana_explosion, 219),
                  (focus_vacuum or vacuum_dome or vacuum_classic, 118), (focus_ether_rain, 9),
                  (focus_skybreaker, 212), (focus_water, 193), (focus_wind or slow_wind, 221)) if enabled), None)
     playback_rate = .5 if slow_wind or slow_water else 1.
@@ -170,6 +171,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         elif focus == 118:
             center = stations[focus] + u.Vector(0, 0, 12)
             camera = center + u.Vector(-125, -420, 480)
+        elif focus == 125:
+            center = stations[focus] + u.Vector(3, 30, 135)
+            camera = center + u.Vector(-110, -635, 188)
         elif focus == 219:
             center = stations[focus] + u.Vector(0, 0, 97)
             camera = center + u.Vector(-245, 535, 206)
@@ -220,6 +224,13 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     vacuum = vacuum_preview(preview_actors, editor, stations[118], vacuum_skill, display_scale=.40)
     previews.append((vacuum.update, vacuum.finish, vacuum.cast + 1.7))
     preview_numbers.add(118)
+    shackles_skill = next(skill for skill in skills if skill["nr"] == 125)
+    shackles_actor_start = len(preview_actors.spawned)
+    shackles = WindShacklesPreview(preview_actors, stations[125], shackles_skill)
+    shackles_actor_end = len(preview_actors.spawned)
+    if shackles.targets:
+        previews.append((shackles.update, shackles.finish, shackles.cast + 1.18))
+        preview_numbers.add(125)
     mana_skill = next(skill for skill in skills if skill["nr"] == 219)
     mana_explosion = ManaExplosionPreview(preview_actors, editor, stations[219], mana_skill)
     mana_sample = mana_explosion.finish if focus == 194 else mana_explosion.cast + .16
@@ -237,6 +248,11 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     elif focus == 221:
         raise RuntimeError(f"Missing wind texture for the review: {WIND_TEXTURE}")
 
+    if focus == 125:
+        for actor in preview_actors.spawned[:shackles_actor_start] + preview_actors.spawned[shackles_actor_end:]:
+            actor.set_is_temporarily_hidden_in_editor(True)
+        previews = [(shackles.update, shackles.finish, shackles.cast + 1.18)]
+
     report = ROOT / "tmp/druid-effect-review"
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
@@ -248,7 +264,12 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     capture = capture or "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 194:
+    if focus == 125:
+        focus_update = shackles.update
+        shots = [(f"windfesseln-{name}", shackles.cast + elapsed)
+                 for name, elapsed in (("bodenwind", .26), ("zusammenziehen", .49),
+                                       ("halten", 1.13), ("absinken", 2.09))]
+    elif focus == 194:
         focus_update = elements.update
         shots = [(f"herr-der-elemente-{name}", elements.cast + phase * elements.FLOW_SECONDS)
                  for name, phase in (("wind", .14), ("erde", .42), ("wasser", .66),
@@ -349,4 +370,5 @@ if __name__ == "__main__":
                 focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv,
                 focus_vacuum="--focus-vacuum" in sys.argv, vacuum_dome="--vacuum-dome" in sys.argv,
                 vacuum_classic="--vacuum-classic" in sys.argv,
-                focus_mana_explosion="--focus-mana-explosion" in sys.argv, focus_elements="--focus-elements" in sys.argv)
+                focus_mana_explosion="--focus-mana-explosion" in sys.argv,
+                focus_elements="--focus-elements" in sys.argv, focus_shackles="--focus-shackles" in sys.argv)
