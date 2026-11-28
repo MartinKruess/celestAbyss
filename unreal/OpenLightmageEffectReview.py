@@ -13,14 +13,14 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from DivineNovaPreview import DivineNovaPreview
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
-from EtherRainPreview import EtherRainPreview
 from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
+from SkybreakerPreview import SkybreakerPreview
 
 
 MAP = "/Game/Combat/Previews/L_LightmageEffectReview"
 TAG = "CelestLightmageEffectStation"
-SHARED = {9: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
+SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
 OPEN = {117, 211, 215, 216, 228}
@@ -35,7 +35,8 @@ def active_skills():
     skills = [row for row in catalog if row["type"] != "passive" and row["nr"] not in STANDARD_COMPANION_SKILLS
               and names.intersection(row["charClass"])]
     assert {row["nr"] for row in skills} == SHARED.keys() | GAMEPLAY | OPEN, "Lichtmagier-Galeriebestand abgleichen"
-    return sorted(skills, key=lambda row: (0 if row["nr"] in SHARED else 1 if row["nr"] in GAMEPLAY else 2, row["nr"]))
+    return sorted(skills, key=lambda row: (0 if row["nr"] in SHARED else 1 if row["nr"] in GAMEPLAY else 2,
+                                          9 if row["nr"] == 212 else row["nr"]))
 
 
 def prepare_map(editor, actors, levels, skills):
@@ -53,21 +54,40 @@ def prepare_map(editor, actors, levels, skills):
         assert levels.load_level(MAP), MAP
 
     stations = {}
+    swapped = False
     for actor in actors.get_all_level_actors():
         tags = [str(tag) for tag in actor.get_editor_property("tags")]
         if TAG in tags:
             number = int(tags[1])
+            if number == 9:
+                old_folder = str(actor.get_folder_path())
+                for part in actors.get_all_level_actors():
+                    if str(part.get_folder_path()) != old_folder:
+                        continue
+                    part.set_folder_path("Lichtmagier-Skills/212 Himmelsbrecher")
+                    if isinstance(part, u.TextRenderActor):
+                        text = part.text_render
+                        previous = str(text.get_editor_property("text"))
+                        text.set_text(previous.replace("009", "212") if previous.startswith("009") else "Himmelsbrecher")
+                number = 212
+                actor.set_actor_label("212 Himmelsbrecher")
+                actor.set_editor_property("tags", [TAG, "212"])
+                swapped = True
             assert number not in stations, number
             stations[number] = actor.get_actor_location()
     assert stations.keys() == {row["nr"] for row in skills}, "Gespeicherte Stationen passen nicht zum Katalog"
+    if swapped:
+        assert levels.save_current_level(), MAP
     return stations, camera, center
 
 
 def make_previews(actors, editor, stations, skills, focus):
     previews = {}
-    if focus in (None, 9):
-        rain = EtherRainPreview(actors, editor, stations[9], skills[9], 1. if focus else .58)
-        previews[9] = (rain.update, rain.finish, rain.first_hit + .36)
+    if focus in (None, 212):
+        skill = skills[212]
+        sky = SkybreakerPreview(actors, stations[212], skill["castTimeSeconds"],
+                                skill["attackExecution"]["hitSequence"][1]["offsetSeconds"])
+        previews[212] = (sky.update, sky.finish, sky.first_hit + .10)
     if focus in (None, 29):
         lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
         ice = actors.spawn_actor_from_class(lance_class, stations[29])
@@ -119,6 +139,11 @@ def open_review(focus=None, *, build_only=False, capture=False):
     if previous:
         previous()
     stations, camera, center = prepare_map(editor, actors, levels, skills)
+    world = editor.get_editor_world()
+    # Interrupted previews can leave transient actors outside the editor subsystem's actor list.
+    for actor in u.GameplayStatics.get_all_actors_of_class(world, u.Actor):
+        if str(actor.get_folder_path()) == "Vorschau im Editor" or actor.get_actor_label().startswith("Ätherregen – "):
+            assert actors.destroy_actor(actor)
     report = ROOT / "tmp/lightmage-effect-review"
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
@@ -129,7 +154,6 @@ def open_review(focus=None, *, build_only=False, capture=False):
     if build_only:
         return
 
-    world = editor.get_editor_world()
     pool = TransientActors(actors)
     nova_caption = next(actor for actor in actors.get_all_level_actors()
                         if isinstance(actor, u.TextRenderActor) and str(actor.get_folder_path()).startswith("Lichtmagier-Skills/217 ")
@@ -143,8 +167,8 @@ def open_review(focus=None, *, build_only=False, capture=False):
     nova_caption.set_is_temporarily_hidden_in_editor(True)
     if focus is not None:
         origin = stations[focus]
-        camera = origin + (u.Vector(-65, -1180, 485) if focus == 101 else u.Vector(55, -775, 305))
-        center = origin + u.Vector(0, 0, 190 if focus == 101 else 85)
+        camera = origin + ({101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395)}.get(focus, u.Vector(55, -775, 305)))
+        center = origin + u.Vector(0, 0, 190 if focus in (101, 212) else 85)
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)

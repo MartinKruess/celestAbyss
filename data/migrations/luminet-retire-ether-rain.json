@@ -1,0 +1,14 @@
+{
+  "id": "luminet-retire-ether-rain",
+  "collection": "skills",
+  "filter": {
+    "nr": 9
+  },
+  "expectedHash": "ea7d23edf68ae4f1399c709c5c8e567387ff4af73d8d3a42f8b390457900225d",
+  "set": {
+    "charClass": [
+      "Druide",
+      "Alchemist"
+    ]
+  }
+}

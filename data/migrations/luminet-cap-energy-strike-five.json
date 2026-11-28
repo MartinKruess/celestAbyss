@@ -1,0 +1,118 @@
+{
+  "id": "luminet-cap-energy-strike-five",
+  "collection": "skills",
+  "filter": {
+    "nr": 36
+  },
+  "expectedHash": "04b11eeb8c69d0f38d5b5af86d767cf117236fa251c4917ae511dcf0a1150d1a",
+  "set": {
+    "learningLimits": {
+      "defaultMaxLevel": 5,
+      "classOverrides": {
+        "Healer": 5,
+        "Priest": 5,
+        "Druide": 5,
+        "Alchemist": 5,
+        "Luminet": 5,
+        "Lightmage": 5
+      },
+      "status": "defined"
+    },
+    "classCombatOverrides": {
+      "luminet": {
+        "maxSkillLv": 5,
+        "matk": 63,
+        "mana": 16,
+        "cd": 12,
+        "castTimeSeconds": 0.1,
+        "statScaling": {
+          "matk": {
+            "type": "linear",
+            "base": 63,
+            "perLevel": 24
+          }
+        },
+        "cooldownScaling": {
+          "type": "table",
+          "values": [
+            12,
+            12,
+            12,
+            12,
+            10
+          ]
+        },
+        "resourceCosts": [
+          {
+            "resource": "mana",
+            "reference": "maxMana",
+            "unit": "flat",
+            "scaling": {
+              "type": "linear",
+              "base": 16,
+              "perLevel": 7
+            }
+          }
+        ],
+        "description_de": "Luminet-Spezialisierung von Energieschlag mit fünf lernbaren Stufen. Einmaliger magischer Schaden: 63 Grundschaden auf Stufe 1 und +24 je weiterer Stufe, bis 159 auf Stufe 5, zuzüglich M-Angriff. Mana 16 bis 44. Cooldown 12 Sekunden auf Stufen 1 bis 4 und 10 Sekunden auf Stufe 5. Castzeit 0,1 Sekunden.",
+        "description_eng": "Luminet specialization of Energy Strike with five learnable levels. Deals magical damage once: 63 base damage at rank 1 plus 24 per rank, reaching 159 at rank 5, plus magical attack. Mana 16 to 44. Cooldown 12 seconds at ranks 1 to 4 and 10 seconds at rank 5. Cast time 0.1 seconds.",
+        "levelProgression": {
+          "version": 1,
+          "rules": [
+            {
+              "path": [
+                "cooldownScaling"
+              ],
+              "rule": {
+                "kind": "bounded",
+                "min": 0.1,
+                "rule": {
+                  "kind": "periodicSteps",
+                  "base": 12,
+                  "steps": [
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0
+                  ]
+                }
+              },
+              "source": "verifiedExistingLevels"
+            },
+            {
+              "path": [
+                "resourceCosts",
+                "0",
+                "scaling"
+              ],
+              "rule": {
+                "kind": "bounded",
+                "min": 0,
+                "rule": {
+                  "kind": "linear",
+                  "base": 16,
+                  "perLevel": 7
+                }
+              },
+              "source": "storedFormula"
+            },
+            {
+              "path": [
+                "statScaling",
+                "matk"
+              ],
+              "rule": {
+                "kind": "linear",
+                "base": 63,
+                "perLevel": 24
+              },
+              "source": "storedFormula"
+            }
+          ],
+          "extensionNeedsDefinition": []
+        }
+      }
+    }
+  }
+}

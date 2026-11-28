@@ -114,14 +114,23 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 
 | Stand | Stationen |
 | --- | --- |
-| Vorhandene Vorschau | Ätherregen (9) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
+| Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
 | Erster VFX-Entwurf | Göttliche Nova (217) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
 
 Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
-in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Bei Ätherregen
-sind Gruppenheilung und Dampfzuordnung nach Körperzonen weiterhin offen.
+in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Luminet und
+Lichtmagier lernen Himmelsbrecher ab Charakterstufe 60. Energieschlag
+ist für diese Linie bis Rang 5 lernbar.
+
+Für bestehende lokale Spielstände prüft `node scripts/applyLuminetSkillSwap.js --check`
+die Zuordnungen und die Rückerstattung. `--apply` übernimmt den Wechsel bei
+geschlossenen Spielsitzungen in der Entwicklungsdatenbank.
+
+Beim Luminet-Wechsel lagen zwei bekannte Fehler im vollständigen Node-Testlauf vor.
+Die Butcher-Skillbaumprüfung findet den erwarteten Skill 14 nicht und die
+Rotationsprüfung beanstandet den Cooldown von Schmetterschlag.
 
 ## Druiden-Effektgalerie
 

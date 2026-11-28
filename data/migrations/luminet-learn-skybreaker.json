@@ -1,0 +1,16 @@
+{
+  "id": "luminet-learn-skybreaker",
+  "collection": "skills",
+  "filter": {
+    "nr": 212
+  },
+  "expectedHash": "97b087175d105aac237b34fbc2021d423ffed9ea62d1a9f89ee2576a3f99301b",
+  "set": {
+    "charClass": [
+      "Druide",
+      "Alchemist",
+      "Luminet",
+      "Lightmage"
+    ]
+  }
+}

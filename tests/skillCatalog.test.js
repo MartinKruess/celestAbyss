@@ -29,7 +29,7 @@ test('Healer trades five Energy Strike levels for five Recovery levels without a
  const energy=catalog.find(s=>s.nr===36),recovery=catalog.find(s=>s.nr===124);
  assert.equal(skillForClass(energy,'healer').maxSkillLv,5);
  assert.equal(skillForClass(energy,'druid').maxSkillLv,5);
- assert.equal(skillForClass(energy,'luminet').maxSkillLv,20);assert.equal(skillForClass(energy,'shaman').maxSkillLv,5);
+ assert.equal(skillForClass(energy,'luminet').maxSkillLv,5);assert.equal(skillForClass(energy,'shaman').maxSkillLv,5);
  assert.equal(energy.maxSkillLv,20);
  assert.equal(recovery.maxSkillLv,20);
  assert.equal(recovery.statScaling.health.values.length,20);

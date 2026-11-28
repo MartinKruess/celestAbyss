@@ -162,7 +162,7 @@ FCelestSkillLayout CelestSkillTree::Arrange(const TArray<FCelestSkillSummary>& S
                 case 36: case 29: X=400; break;
                 case 60: case 215: case 216: case 217: case 213: X=700; break;
                 case 218: case 117: X=940; break;
-                case 9: X=1180; break;
+                case 212: X=1180; break;
                 case 41: case 260: case 165: X=1440; break;
                 case 116: case 228: case 101: X=1660; break;
                 case 8: case 211: X=2140; break;

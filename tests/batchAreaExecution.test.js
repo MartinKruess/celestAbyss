@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import catalog from '../data/skills.json' with {type:'json'};
 import {resolveSkillAtLevel} from '../services/skillLevel.js';
 import {areaExecution,batchAreaNumbers} from '../services/areaExecution.js';
+import {buildCharacterSkills,namesByClass} from '../services/characterSkills.js';
 const plan=(n,l)=>areaExecution(resolveSkillAtLevel(catalog.find(s=>s.nr===n),l??catalog.find(s=>s.nr===n).maxSkillLv));
 test('Every implemented area plan has ordered finite bounded phases at every learned rank',()=>{for(const n of batchAreaNumbers)for(let l=1;l<=catalog.find(s=>s.nr===n).maxSkillLv;l++){const p=plan(n,l);assert.ok(p.phases.length);let last=-1;for(const v of p.phases){assert.ok(v.at>=last&&v.at<=120);last=v.at;for(const k of ['at','base','multiplier'])assert.ok(Number.isFinite(v[k])&&v[k]>=0);}assert.equal(p.number,n);}});
 test('Field milestones and repeated random selection are preserved',()=>{assert.equal(plan(48,1).radius,150);assert.equal(plan(48,5).radius,350);assert.equal(plan(48,5).maxTargets,6);assert.equal(plan(48,5).phases.length,7);assert.equal(plan(48,5).phases[1].multiplier,.3);assert.ok(plan(239).random);assert.equal(plan(239).maxTargets,3);assert.deepEqual(plan(239).phases.map(p=>p.at),[1.5,3,4.5,6,7.5]);});
@@ -26,6 +27,21 @@ test('Skybreaker retains both channels and the dated two-hit sequence',()=>{
   {at:0,base:344,physical:true,multiplier:1,mode:'primary',attack:true},
   {at:2.5,base:344,physical:true,multiplier:.8,mode:'primary',attack:true},
  ]);
+});
+test('Luminet learns Skybreaker instead of Ether Rain and Energy Strike ends at rank five',()=>{
+ const skills=key=>buildCharacterSkills(catalog.filter(row=>row.charClass.some(name=>namesByClass[key].includes(name))),key);
+ const luminet=skills('luminet');
+ assert.equal(luminet.some(skill=>skill.number===9),false);
+ const sky=luminet.find(skill=>skill.number===212);
+ assert.equal(sky.minimumCharacterLevel,60);
+ assert.equal(sky.projectileRanks.length,20);
+ assert.equal(sky.projectileRanks[0].areaExecution.phases.length,2);
+ assert.deepEqual(sky.requirements.map(item=>item.number),[60]);
+ const energy=luminet.find(skill=>skill.number===36);
+ assert.equal(energy.maximumLevel,5);
+ assert.equal(energy.projectileRanks.length,5);
+ assert.equal(energy.projectileRanks.at(-1).baseDamage,159);
+ assert.equal(skills('druid').find(skill=>skill.number===9).projectileRanks.length,10);
 });
 test('Mana Explosion is one caster-centered pulse with a fixed base',()=>{
  const burst=plan(219,1);

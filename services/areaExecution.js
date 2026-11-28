@@ -1,7 +1,7 @@
 import {curveValue} from './skillProgression.js';
 // Dedicated execution plans. No tooltip parsing and no replication of rank plans.
 export const batchAreaNumbers=[8,9,31,40,48,56,62,99,101,106,109,110,112,118,127,180,212,217,219,227,235,239,256,258];
-export const batchAreaClasses={8:['luminet'],9:['druid','luminet'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],101:['healer','priest','luminet','lightmage'],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],118:['druid'],127:['gladiator'],180:['ritualist'],212:['druid'],217:['luminet','healer'],219:['druid'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
+export const batchAreaClasses={8:['luminet'],9:['druid'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],101:['healer','priest','luminet','lightmage'],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],118:['druid'],127:['gladiator'],180:['ritualist'],212:['druid','luminet'],217:['luminet','healer'],219:['druid'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
 export function areaExecution(s){
  if(!batchAreaNumbers.includes(s.nr))return undefined;
  const n=s.nr,level=s.effectiveSkillLevel??s.currentSkillLv??1,a={...s.attackArea},x=s.attackExecution??{};

@@ -21,7 +21,8 @@ for(const [key,catalog] of Object.entries(catalogs))test(`${key}: reviewed graph
  assert.equal(catalog.length,32);
  for(const skill of catalog){
   assert.equal(skill.prerequisitePolicyVersion,2);
-  const old=key==='summoner'&&skill.number===63?{number:63,requirements:[{number:14,level:3}]}:key==='summoner'&&skill.number===14?{number:14,requirements:[{number:139,level:5}]}:previous[key].find(s=>s.number===skill.number);assert(old,`${key} ${skill.number}`);
+  const previousNumber=key==='luminet'&&skill.number===212?9:skill.number;
+  const old=key==='summoner'&&skill.number===63?{number:63,requirements:[{number:14,level:3}]}:key==='summoner'&&skill.number===14?{number:14,requirements:[{number:139,level:5}]}:previous[key].find(s=>s.number===previousNumber);assert(old,`${key} ${skill.number}`);
   assert.deepEqual(skill.requirements.map(r=>r.number).sort((a,b)=>a-b),[...new Set(old.requirements.map(r=>r.number))].sort((a,b)=>a-b),'Keep all reviewed class-scoped connections');
   if(skill.raceCore)assert.deepEqual(skill.requirements,[]);else assert(skill.requirements.length>0);
   for(const r of skill.requirements){

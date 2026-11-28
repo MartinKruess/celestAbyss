@@ -1058,9 +1058,7 @@
     "cd": 152,
     "charClass": [
       "Druide",
-      "Alchemist",
-      "Luminet",
-      "Lightmage"
+      "Alchemist"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
@@ -5775,8 +5773,8 @@
         "Priest": 5,
         "Druide": 5,
         "Alchemist": 5,
-        "Luminet": 20,
-        "Lightmage": 20
+        "Luminet": 5,
+        "Lightmage": 5
       },
       "status": "defined"
     },
@@ -5836,7 +5834,7 @@
     },
     "classCombatOverrides": {
       "luminet": {
-        "maxSkillLv": 20,
+        "maxSkillLv": 5,
         "matk": 63,
         "mana": 16,
         "cd": 12,
@@ -5855,22 +5853,7 @@
             12,
             12,
             12,
-            10,
-            10,
-            10,
-            10,
-            10,
-            8,
-            8,
-            8,
-            8,
-            8,
-            6,
-            6,
-            6,
-            6,
-            6,
-            4
+            10
           ]
         },
         "resourceCosts": [
@@ -5885,8 +5868,8 @@
             }
           }
         ],
-        "description_de": "Luminet-Spezialisierung von Energieschlag mit 20 lernbaren Stufen. Einmaliger magischer Schaden: 63 Grundschaden auf Stufe 1 und +24 je weiterer Stufe, bis 519 auf Stufe 20, zuzüglich M-Angriff. Mana 16 auf Stufe 1 und +7 je weiterer Stufe, bis 149 auf Stufe 20. Cooldown Stufen 1–4: 12 Sekunden; 5–9: 10 Sekunden; 10–14: 8 Sekunden; 15–19: 6 Sekunden; Stufe 20: 4 Sekunden. Castzeit 0,1 Sekunden. Heiler und Druide behalten ihre eigene Variante und maximal Stufe 5.",
-        "description_eng": "Luminet specialization of Energy Strike with 20 learnable levels. Deals magical damage once: 63 base damage at level 1 plus 24 per additional level, reaching 519 at level 20, plus magical attack. Mana starts at 16 and increases by 7 per additional level to 149. Cooldown is 12 seconds at levels 1–4, 10 at levels 5–9, 8 at levels 10–14, 6 at levels 15–19 and 4 at level 20. Cast time 0.1 seconds. Healer and Druid retain their own version capped at level 5.",
+        "description_de": "Luminet-Spezialisierung von Energieschlag mit fünf lernbaren Stufen. Einmaliger magischer Schaden: 63 Grundschaden auf Stufe 1 und +24 je weiterer Stufe, bis 159 auf Stufe 5, zuzüglich M-Angriff. Mana 16 bis 44. Cooldown 12 Sekunden auf Stufen 1 bis 4 und 10 Sekunden auf Stufe 5. Castzeit 0,1 Sekunden.",
+        "description_eng": "Luminet specialization of Energy Strike with five learnable levels. Deals magical damage once: 63 base damage at rank 1 plus 24 per rank, reaching 159 at rank 5, plus magical attack. Mana 16 to 44. Cooldown 12 seconds at ranks 1 to 4 and 10 seconds at rank 5. Cast time 0.1 seconds.",
         "levelProgression": {
           "version": 1,
           "rules": [
@@ -31499,7 +31482,9 @@
     "cd": 137,
     "charClass": [
       "Druide",
-      "Alchemist"
+      "Alchemist",
+      "Luminet",
+      "Lightmage"
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
