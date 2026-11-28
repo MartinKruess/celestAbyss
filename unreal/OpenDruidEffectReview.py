@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH
+from EtherRainPreview import EtherRainPreview
 from IceVinesPreview import IceVinesPreview, FINISH as VINES_FINISH
 from SkybreakerPreview import SkybreakerPreview
 from WaterPowerPreview import CREST as WATER_CREST, FINISH as WATER_FINISH, WaterPowerPreview
@@ -110,9 +111,10 @@ class TransientActors:
         return actor
 
 
-def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False):
+def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water=False, focus_skybreaker=False,
+                focus_ether_rain=False):
     focus_water = focus_water or slow_water
-    focus = 212 if focus_skybreaker else 193 if focus_water else 221 if focus_wind or slow_wind else None
+    focus = 9 if focus_ether_rain else 212 if focus_skybreaker else 193 if focus_water else 221 if focus_wind or slow_wind else None
     playback_rate = .5 if slow_wind or slow_water else 1.
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
@@ -155,6 +157,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
         if focus == 212:
             center = stations[focus] + u.Vector(55, 0, 190)
             camera = center + u.Vector(95, -770, 205)
+        elif focus == 9:
+            center = stations[focus] + u.Vector(0, 10, 125)
+            camera = center + u.Vector(56, -930, 390)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -184,11 +189,16 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     previews.append((water.update, WATER_FINISH, .87))
     preview_numbers = set(SHARED_PREVIEWS)
     preview_numbers.add(193)
-    skybreaker_skill = next(skill for skill in skills if skill["nr"] == 212)
-    skybreaker = SkybreakerPreview(preview_actors, stations[212], skybreaker_skill["castTimeSeconds"],
-                                 skybreaker_skill["attackExecution"]["hitSequence"][1]["offsetSeconds"])
-    previews.append((skybreaker.update, skybreaker.finish, skybreaker.first_hit + .1))
+    if focus != 9:
+        skybreaker_skill = next(skill for skill in skills if skill["nr"] == 212)
+        skybreaker = SkybreakerPreview(preview_actors, stations[212], skybreaker_skill["castTimeSeconds"],
+                                     skybreaker_skill["attackExecution"]["hitSequence"][1]["offsetSeconds"])
+        previews.append((skybreaker.update, skybreaker.finish, skybreaker.first_hit + .1))
     preview_numbers.add(212)
+    rain_skill = next(skill for skill in skills if skill["nr"] == 9)
+    rain = EtherRainPreview(preview_actors, editor, stations[9], rain_skill, 1. if focus == 9 else .60)
+    previews.append((rain.update, rain.finish, rain.first_hit + .16))
+    preview_numbers.add(9)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
         wind = WindSlasherPreview(preview_actors, stations[221], editor, texture)
@@ -208,7 +218,13 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     capture = "-CelestCaptureDruidReview" in u.SystemLibrary.get_command_line()
     shots = [("overview", None)]
     focus_update = None
-    if focus == 212:
+    if focus == 9:
+        focus_update = rain.update
+        shots = [("aetherregen-regelregen", rain.cast + .9),
+                 ("aetherregen-vorwarnung", rain.first_hit - .06),
+                 ("aetherregen-schaden", rain.first_hit + .04),
+                 ("aetherregen-heilung", rain.first_hit + .44)]
+    elif focus == 212:
         focus_update = skybreaker.update
         shots = [("himmelsbrecher-cast", skybreaker.first_hit * .82),
                  ("himmelsbrecher-erster-einschlag", skybreaker.first_hit + .08),
@@ -270,4 +286,4 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
 if __name__ == "__main__":
     open_review(focus_wind="--focus-wind" in sys.argv, slow_wind="--slow-wind" in sys.argv,
                 focus_water="--focus-water" in sys.argv, slow_water="--slow-water" in sys.argv,
-                focus_skybreaker="--focus-skybreaker" in sys.argv)
+                focus_skybreaker="--focus-skybreaker" in sys.argv, focus_ether_rain="--focus-ether-rain" in sys.argv)

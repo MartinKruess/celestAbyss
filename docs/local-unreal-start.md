@@ -127,6 +127,16 @@ trifft eine goldene Lichtsäule die Zielfigur. Nach dem vorläufigen Abstand von
 Strahlen beginnen 15 Meter über dem Zielboden. Die Breite dient der
 Sichtprüfung. Die Trefferfläche im Spiel ist noch offen.
 
+### Ätherregen (9)
+
+`OpenDruidEffectReview.py --focus-ether-rain` zeigt den Regen in einem
+stationären Feld mit 3 Metern Radius. Die Vorschau verwendet die 0,6 Sekunden
+Grundcastzeit und die vier Ticks der Maximalstufe. Türkiser Regen fällt aus
+15 Metern Höhe. Violetter Dampf markiert ungefähr 0,2 Sekunden vor dem Tick
+zwei wechselnde Gegner. Nach dem Treffer erscheint der Standard-Heileffekt
+beim Anwender und beim Verbündeten im Feld. Die Figuren und ihre Treffer
+sind Teil der Vorschau.
+
 ### Windschlitzer (221)
 
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
