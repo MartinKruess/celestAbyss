@@ -6,7 +6,9 @@ from random import Random
 import unreal as u
 
 
-RAIN_HEIGHT_CM = 1500.
+MIN_RAIN_HEIGHT_CM = 350.
+ABOVE_TARGET_CM = 150.
+DROPS_PER_CM = 420. / 1500.
 WARNING_SECONDS = .20
 HEAL_VISUAL_DELAY = .12
 ENEMY_OFFSETS = ((-155, 75), (0, 122), (152, 49))
@@ -34,7 +36,22 @@ class EtherRainPreview:
         self.fog = u.load_asset("/Game/Combat/Healing/Drafts/M_HealingFog_Draft")
         assert self.sphere and self.plane and self.core and self.fog
 
-        count = round(420 * display_scale)
+        quinn = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
+        manny = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple") or quinn
+        self.enemies = []
+        for index, (x, y) in enumerate(ENEMY_OFFSETS, 1):
+            position = self.position(x, y)
+            figure = self.figure(actors, f"Gegner {index}", position, manny, -90.)
+            center, extent, _ = u.SystemLibrary.get_component_bounds(figure.skeletal_mesh_component)
+            top = u.Vector(center.x, center.y, center.z + extent.z)
+            steam = [self.mesh_part(actors, "Dampfschwade", self.plane, self.fog) for _ in range(3)]
+            contact = self.mesh_part(actors, "Schadenskontakt", self.sphere, self.core)
+            self.enemies.append((top, steam, contact))
+
+        aimed_at_top = self.enemies[1][0]
+        target_top_cm = (aimed_at_top.z - origin.z) / display_scale
+        self.rain_height = max(MIN_RAIN_HEIGHT_CM, target_top_cm + ABOVE_TARGET_CM)
+        count = max(1, round(DROPS_PER_CM * self.rain_height * display_scale))
         self.rain = self.instances(actors, "Fallender Regen", count, u.LinearColor(.09, .91, .78, 1.))
         self.edge = self.instances(actors, "Feldgrenze", 64, u.LinearColor(.025, .38, .32, 1.))
         rng = Random(9)
@@ -42,16 +59,6 @@ class EtherRainPreview:
                        rng.uniform(570., 980.), rng.uniform(24., 54.), rng.uniform(.85, 1.8))
                       for _ in range(count)]
         self.set_edge()
-
-        quinn = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
-        manny = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple") or quinn
-        self.enemies = []
-        for index, (x, y) in enumerate(ENEMY_OFFSETS, 1):
-            position = self.position(x, y)
-            self.figure(actors, f"Gegner {index}", position, manny, -90.)
-            steam = [self.mesh_part(actors, "Dampfschwade", self.plane, self.fog) for _ in range(3)]
-            contact = self.mesh_part(actors, "Schadenskontakt", self.sphere, self.core)
-            self.enemies.append((position, steam, contact))
 
         heal_class = u.load_class(None, "/Script/CelestFrontendApi.CelestHealingVisual")
         self.heals = []
@@ -125,10 +132,11 @@ class EtherRainPreview:
             return
         transforms = []
         for radius, angle, seed, speed, length, width in self.drops:
-            height = (RAIN_HEIGHT_CM * seed - age * speed) % RAIN_HEIGHT_CM
-            fade = min(height / 20., (RAIN_HEIGHT_CM - height) / 50., 1.)
+            height = (self.rain_height * seed - age * speed) % self.rain_height
+            clearance = min(height, self.rain_height - height)
+            fade = min(clearance / 20., 1.)
             position = self.position(radius * math.cos(angle), radius * math.sin(angle), height)
-            scale = u.Vector(width, width, length) * (self.display_scale * fade / 100.)
+            scale = u.Vector(width * fade, width * fade, min(length, 2. * clearance)) * (self.display_scale / 100.)
             transforms.append(u.Transform(location=position, scale=scale))
         assert layer.batch_update_instances_transforms(0, transforms, True, True, True)
 
@@ -150,7 +158,7 @@ class EtherRainPreview:
 
         index = min(range(len(self.hits)), key=lambda i: abs(age - self.hits[i]))
         delta = age - self.hits[index]
-        for enemy, (position, steam, contact) in enumerate(self.enemies):
+        for enemy, (top, steam, contact) in enumerate(self.enemies):
             selected = enemy != (index + 2) % len(self.enemies)
             for index_in_cloud, (cloud, material) in enumerate(steam):
                 smoke_age = delta + WARNING_SECONDS - index_in_cloud * .035
@@ -160,8 +168,8 @@ class EtherRainPreview:
                     continue
                 envelope = min(smoke_age / .08, 1.) * max(0., 1. - max(0., delta) / .24)
                 side = index_in_cloud - 1
-                at = position + u.Vector(side * (22. + 30. * smoke_age), -12. + side * 13.,
-                                         80. + index_in_cloud * 16. + 155. * smoke_age) * self.display_scale
+                at = top + u.Vector(side * (22. + 30. * smoke_age), -12. + side * 13.,
+                                    -37. + index_in_cloud * 14. + 125. * smoke_age) * self.display_scale
                 cloud.set_actor_location(at, False, False)
                 cloud.set_actor_rotation(u.MathLibrary.make_rot_from_zx(camera - at, u.Vector(side * .18, 0, 1)),
                                          False)
@@ -177,7 +185,7 @@ class EtherRainPreview:
             if hit:
                 fade = 1. - delta / .15
                 size = .45 * fade * self.display_scale
-                flash.set_actor_location(position + u.Vector(0, 0, 108) * self.display_scale, False, False)
+                flash.set_actor_location(top - u.Vector(0, 0, 18) * self.display_scale, False, False)
                 flash.set_actor_scale3d(u.Vector(size, size, size * .7))
                 material.set_vector_parameter_value("EnergyColor", u.LinearColor(.55, .20, .85, 1.))
                 material.set_vector_parameter_value("HotColor", u.LinearColor(.88, .45, 1.12, 1.))

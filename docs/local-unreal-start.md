@@ -131,11 +131,14 @@ Sichtprüfung. Die Trefferfläche im Spiel ist noch offen.
 
 `OpenDruidEffectReview.py --focus-ether-rain` zeigt den Regen in einem
 stationären Feld mit 3 Metern Radius. Die Vorschau verwendet die 0,6 Sekunden
-Grundcastzeit und die vier Ticks der Maximalstufe. Türkiser Regen fällt aus
-15 Metern Höhe. Violetter Dampf markiert ungefähr 0,2 Sekunden vor dem Tick
-zwei wechselnde Gegner. Nach dem Treffer erscheint der Standard-Heileffekt
-beim Anwender und beim Verbündeten im Feld. Die Figuren und ihre Treffer
-sind Teil der Vorschau.
+Grundcastzeit und die vier Ticks der Maximalstufe. Türkiser Regen fällt bis
+zum Boden. Seine Oberkante liegt 1,50 Meter über dem anvisierten Ziel,
+mindestens aber 3,50 Meter über dem Boden. Violetter Dampf steigt ungefähr
+0,2 Sekunden vor dem Tick an der von oben getroffenen Seite zweier
+wechselnder Gegner auf. Bei den aufrechten Testfiguren sind das Kopf und
+Schultern. Nach dem Treffer erscheint der Standard-Heileffekt beim
+Anwender und beim Verbündeten im Feld. Die Figuren und ihre Treffer sind
+Teil der Vorschau.
 
 ### Windschlitzer (221)
 
