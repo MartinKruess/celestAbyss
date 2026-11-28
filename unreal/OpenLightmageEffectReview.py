@@ -178,7 +178,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
     if focus is not None:
         origin = stations[focus]
         camera = origin + ({101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
-                            215: u.Vector(245, -535, 228)}.get(focus, u.Vector(55, -775, 305)))
+                            215: u.Vector(-385, -445, 228)}.get(focus, u.Vector(55, -775, 305)))
         center = origin + u.Vector(0, 0, 190 if focus in (101, 212) else 85)
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()

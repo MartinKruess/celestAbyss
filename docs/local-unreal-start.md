@@ -119,8 +119,9 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
 
-Bei Heiliges Kreuz baut sich das goldene Kreuz in 0,2 Sekunden auf, fliegt in
-der Vorschau zum Ziel und löst sich dort in Lichtblitz und Bodenring auf.
+Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
+auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
+und löst sich dort in Lichtblitz und Bodenring auf.
 Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
 
 Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
