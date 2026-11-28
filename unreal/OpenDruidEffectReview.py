@@ -226,7 +226,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     previews.append((mana_explosion.update, mana_explosion.finish, mana_sample))
     preview_numbers.add(219)
     elements_skill = next(skill for skill in skills if skill["nr"] == 194)
-    elements = LordOfElementsPreview(preview_actors, editor, stations[194], elements_skill)
+    elements = LordOfElementsPreview(preview_actors, stations[194], elements_skill)
     previews.append((elements.update, elements.finish, elements.cast + .70 * elements.FLOW_SECONDS))
     preview_numbers.add(194)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
@@ -251,8 +251,8 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     if focus == 194:
         focus_update = elements.update
         shots = [(f"herr-der-elemente-{name}", elements.cast + phase * elements.FLOW_SECONDS)
-                 for name, phase in (("wind", .19), ("erde", .42), ("wasser", .64),
-                                     ("schulterfluss", .80), ("uebergang", .99), ("feuer", 1.12))]
+                 for name, phase in (("wind", .14), ("erde", .42), ("wasser", .66),
+                                     ("wasserspritzer", .895), ("feuer", .99), ("ausklang", 1.15))]
     elif focus == 219:
         focus_update = mana_explosion.update
         shots = [("manaexplosion-manaverlust", mana_explosion.cast * .63),
