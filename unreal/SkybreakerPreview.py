@@ -5,7 +5,7 @@ import math
 import unreal as u
 
 
-BEAM_HEIGHT_CM = 3000.
+BEAM_HEIGHT_CM = 1500.
 
 
 class SkybreakerPreview:

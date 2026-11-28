@@ -124,7 +124,7 @@ auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 Das Licht sammelt sich beim Anwender. Nach der Grundcastzeit von 0,6 Sekunden
 trifft eine goldene Lichtsäule die Zielfigur. Nach dem vorläufigen Abstand von
 2,5 Sekunden folgt ein zweiter Einschlag mit breiterer Bodenwelle. Beide
-Strahlen beginnen 30 Meter über dem Zielboden. Die Breite dient der
+Strahlen beginnen 15 Meter über dem Zielboden. Die Breite dient der
 Sichtprüfung. Die Trefferfläche im Spiel ist noch offen.
 
 ### Windschlitzer (221)
