@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from DivineNovaPreview import DivineNovaPreview
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
+from FaithWingsPreview import FaithWingsPreview
 from HolyCrossPreview import HolyCrossPreview
 from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
@@ -25,7 +26,7 @@ SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
 OPEN = {117, 211, 215, 216, 228}
-DRAFTS = {215, 217}
+DRAFTS = {74, 215, 217}
 
 
 def active_skills():
@@ -119,6 +120,9 @@ def make_previews(actors, editor, stations, skills, focus):
             visual.preview_at(age, editor.get_level_viewport_camera_info()[0])
 
         previews[41] = (update_heal, 1.2, .38)
+    if focus in (None, 74):
+        faith = FaithWingsPreview(actors, stations[74], skills[74])
+        previews[74] = (faith.update, faith.finish, faith.sample)
     if focus in (None, 101):
         sword = LightSwordPreview(actors, stations[101], 1. if focus else .24)
         previews[101] = (sword.update, SWORD_FINISH, SWORD_HIT + .04)
@@ -160,12 +164,16 @@ def open_review(focus=None, *, build_only=False, capture=False):
         return
 
     pool = TransientActors(actors)
-    draft_captions = []
+    hidden_captions = []
     for actor in actors.get_all_level_actors():
         if not isinstance(actor, u.TextRenderActor):
             continue
         text = str(actor.text_render.get_editor_property("text"))
-        if not any(text.startswith(f"{number} ") for number in DRAFTS):
+        if focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 "):
+            hidden_captions.append(actor)
+            actor.set_is_temporarily_hidden_in_editor(True)
+            continue
+        if not any(text.startswith(f"{number:03d} ") for number in DRAFTS):
             continue
         caption = pool.spawn_actor_from_class(u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
         caption.text_render.set_text(f"{text[:3]}  ·  VFX-Entwurf")
@@ -174,12 +182,12 @@ def open_review(focus=None, *, build_only=False, capture=False):
         caption.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
         caption.text_render.set_text_render_color(u.Color(140, 228, 246, 255))
         actor.set_is_temporarily_hidden_in_editor(True)
-        draft_captions.append(actor)
+        hidden_captions.append(actor)
     if focus is not None:
         origin = stations[focus]
-        camera = origin + ({101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
+        camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
                             215: u.Vector(-385, -445, 228)}.get(focus, u.Vector(55, -775, 305)))
-        center = origin + u.Vector(0, 0, 190 if focus in (101, 212) else 85)
+        center = origin + u.Vector(0, 0, {74: 126, 101: 190, 212: 190}.get(focus, 85))
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
@@ -195,7 +203,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
     def cleanup():
         u.unregister_slate_post_tick_callback(handle)
         if editor.get_editor_world() == world:
-            for actor in draft_captions:
+            for actor in hidden_captions:
                 actor.set_is_temporarily_hidden_in_editor(False)
             for actor in pool.spawned:
                 if u.SystemLibrary.is_valid(actor):
@@ -216,7 +224,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
             update(sample if hold_pose else elapsed % (duration + 1.))
         if capture and captured_at is None and elapsed >= 2.:
             captured_at = elapsed
-            filename = "holy-cross.png" if focus == 215 else "overview.png"
+            filename = {74: "faith-wings.png", 215: "holy-cross.png"}.get(focus, "overview.png")
             u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
     handle = u.register_slate_post_tick_callback(tick)
