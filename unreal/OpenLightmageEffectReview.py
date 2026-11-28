@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from DivineNovaPreview import DivineNovaPreview
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
+from HolyCrossPreview import HolyCrossPreview
 from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from SkybreakerPreview import SkybreakerPreview
@@ -24,6 +25,7 @@ SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
 OPEN = {117, 211, 215, 216, 228}
+DRAFTS = {215, 217}
 
 
 def active_skills():
@@ -120,6 +122,9 @@ def make_previews(actors, editor, stations, skills, focus):
     if focus in (None, 101):
         sword = LightSwordPreview(actors, stations[101], 1. if focus else .24)
         previews[101] = (sword.update, SWORD_FINISH, SWORD_HIT + .04)
+    if focus in (None, 215):
+        cross = HolyCrossPreview(actors, stations[215], skills[215])
+        previews[215] = (cross.update, cross.finish, cross.cast + .18)
     if focus in (None, 217):
         nova = DivineNovaPreview(actors, stations[217], skills[217], 1. if focus else .72)
         previews[217] = (nova.update, nova.finish, nova.hit + .14)
@@ -148,26 +153,32 @@ def open_review(focus=None, *, build_only=False, capture=False):
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
         {"number": n, "name": rows[n]["skillName_de"], "position": at.to_tuple(),
-         "previewSource": "Erster VFX-Entwurf" if n == 217 else SHARED.get(n),
+         "previewSource": "Erster VFX-Entwurf" if n in DRAFTS else SHARED.get(n),
          "runtime": n not in OPEN} for n, at in stations.items()]}, ensure_ascii=False, indent=2), encoding="utf-8")
     u.log(f"LIGHTMAGE_GALLERY_READY stations={len(stations)} reusable={len(SHARED)}")
     if build_only:
         return
 
     pool = TransientActors(actors)
-    nova_caption = next(actor for actor in actors.get_all_level_actors()
-                        if isinstance(actor, u.TextRenderActor) and str(actor.get_folder_path()).startswith("Lichtmagier-Skills/217 ")
-                        and str(actor.text_render.get_editor_property("text")).startswith("217"))
-    caption = pool.spawn_actor_from_class(u.TextRenderActor, nova_caption.get_actor_location(), nova_caption.get_actor_rotation())
-    caption.text_render.set_text("217  ·  VFX-Entwurf")
-    caption.text_render.set_world_size(29)
-    caption.text_render.set_text_material(nova_caption.text_render.get_material(0))
-    caption.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
-    caption.text_render.set_text_render_color(u.Color(140, 228, 246, 255))
-    nova_caption.set_is_temporarily_hidden_in_editor(True)
+    draft_captions = []
+    for actor in actors.get_all_level_actors():
+        if not isinstance(actor, u.TextRenderActor):
+            continue
+        text = str(actor.text_render.get_editor_property("text"))
+        if not any(text.startswith(f"{number} ") for number in DRAFTS):
+            continue
+        caption = pool.spawn_actor_from_class(u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
+        caption.text_render.set_text(f"{text[:3]}  ·  VFX-Entwurf")
+        caption.text_render.set_world_size(29)
+        caption.text_render.set_text_material(actor.text_render.get_material(0))
+        caption.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
+        caption.text_render.set_text_render_color(u.Color(140, 228, 246, 255))
+        actor.set_is_temporarily_hidden_in_editor(True)
+        draft_captions.append(actor)
     if focus is not None:
         origin = stations[focus]
-        camera = origin + ({101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395)}.get(focus, u.Vector(55, -775, 305)))
+        camera = origin + ({101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
+                            215: u.Vector(245, -535, 228)}.get(focus, u.Vector(55, -775, 305)))
         center = origin + u.Vector(0, 0, 190 if focus in (101, 212) else 85)
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
@@ -184,7 +195,8 @@ def open_review(focus=None, *, build_only=False, capture=False):
     def cleanup():
         u.unregister_slate_post_tick_callback(handle)
         if editor.get_editor_world() == world:
-            nova_caption.set_is_temporarily_hidden_in_editor(False)
+            for actor in draft_captions:
+                actor.set_is_temporarily_hidden_in_editor(False)
             for actor in pool.spawned:
                 if u.SystemLibrary.is_valid(actor):
                     actors.destroy_actor(actor)
@@ -204,7 +216,8 @@ def open_review(focus=None, *, build_only=False, capture=False):
             update(sample if hold_pose else elapsed % (duration + 1.))
         if capture and captured_at is None and elapsed >= 2.:
             captured_at = elapsed
-            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "overview.png"))
+            filename = "holy-cross.png" if focus == 215 else "overview.png"
+            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
     handle = u.register_slate_post_tick_callback(tick)
     u._celest_lightmage_review = cleanup

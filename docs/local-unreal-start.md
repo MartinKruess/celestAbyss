@@ -107,17 +107,21 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 `/Game/Combat/Previews/L_LightmageEffectReview` enthält 17 Stationen für die
 aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
 `py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` fünf
-übernommene Effektvorschauen und den ersten Entwurf für Göttliche Nova.
-`--focus=217` zoomt zur Nova.
+übernommene Effektvorschauen sowie die Entwürfe für Heiliges Kreuz und Göttliche Nova.
+`--focus=215` zoomt zum Kreuz, `--focus=217` zur Nova.
 Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
 den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| Erster VFX-Entwurf | Göttliche Nova (217) |
+| Erster VFX-Entwurf | Heiliges Kreuz (215), Göttliche Nova (217) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
+
+Bei Heiliges Kreuz baut sich das goldene Kreuz in 0,2 Sekunden auf, fliegt in
+der Vorschau zum Ziel und löst sich dort in Lichtblitz und Bodenring auf.
+Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
 
 Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
 in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Luminet und
