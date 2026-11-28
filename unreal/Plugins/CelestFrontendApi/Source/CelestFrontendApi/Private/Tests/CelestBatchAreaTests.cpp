@@ -8,6 +8,7 @@
 #include "CelestDevMap.h"
 #include "Engine/DamageEvents.h"
 #include "CelestHealerIceVisual.h"
+#include "CelestHealingVisual.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
@@ -201,6 +202,12 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  const double Damage=FirstRainHealth-HealTarget->Health+SecondRainHealth-SecondRainTarget->Health;
  TestTrue(TEXT("Rain heals fifteen percent of combined actual tick damage"),
      FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));
+ {TGuardValue<uint64> Frame(GFrameCounter,GFrameCounter+1);W->GetTimerManager().Tick(0.f);}
+ {TGuardValue<uint64> Frame(GFrameCounter,GFrameCounter+2);W->GetTimerManager().Tick(.13f);}
+ bool bReplicatedRainHeal=false;
+ for (TActorIterator<ACelestHealingVisual> Visual(W); Visual; ++Visual)
+     bReplicatedRainHeal |= Visual->GetIsReplicated() && Visual->GetOwner()==PC && Visual->GetLifeSpan()>0.;
+ TestTrue(TEXT("Rain starts the heal effect for the caster's owning client"),bReplicatedRainHeal);
  Rain->Destroy();SecondRainTarget->Destroy();
  auto* Floor=W->SpawnActor<AActor>();
  auto* FloorBox=NewObject<UBoxComponent>(Floor);

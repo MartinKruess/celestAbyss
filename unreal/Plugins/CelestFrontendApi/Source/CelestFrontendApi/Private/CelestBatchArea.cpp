@@ -851,8 +851,15 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
             FTimerHandle VisualTimer;
             GetWorldTimerManager().SetTimer(VisualTimer, FTimerDelegate::CreateWeakLambda(C, [C]
             {
-                if (auto* Healing = C->GetWorld()->SpawnActor<ACelestHealingVisual>(C->GetActorLocation(), FRotator::ZeroRotator))
-                    Healing->Start(C, 0, .72);
+                auto* Viewer = Cast<APlayerController>(C->GetController());
+                if (!Viewer)
+                    return;
+                FActorSpawnParameters Params;
+                Params.Owner = Viewer;
+                Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+                if (auto* Healing = C->GetWorld()->SpawnActor<ACelestHealingVisual>(
+                        C->GetActorLocation(), FRotator::ZeroRotator, Params))
+                    Healing->StartForOwner(C, 0, Viewer);
             }), .12f, false);
         }
     }
