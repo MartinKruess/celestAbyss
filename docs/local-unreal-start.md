@@ -123,9 +123,9 @@ auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 `OpenDruidEffectReview.py --focus-skybreaker` zeigt den ersten Effektentwurf.
 Das Licht sammelt sich beim Anwender. Nach der Grundcastzeit von 0,6 Sekunden
 trifft eine goldene Lichtsäule die Zielfigur. Nach dem vorläufigen Abstand von
-2,5 Sekunden folgt ein zweiter Einschlag mit kürzerer Säule und breiterer
-Bodenwelle. Die Breite dient der Sichtprüfung. Die Trefferfläche im Spiel
-ist noch offen.
+2,5 Sekunden folgt ein zweiter Einschlag mit breiterer Bodenwelle. Beide
+Strahlen beginnen 30 Meter über dem Zielboden. Die Breite dient der
+Sichtprüfung. Die Trefferfläche im Spiel ist noch offen.
 
 ### Windschlitzer (221)
 

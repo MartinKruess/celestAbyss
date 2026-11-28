@@ -5,6 +5,9 @@ import math
 import unreal as u
 
 
+BEAM_HEIGHT_CM = 3000.
+
+
 class SkybreakerPreview:
     def __init__(self, actors, origin, cast_seconds, second_offset):
         self.origin = origin
@@ -66,12 +69,11 @@ class SkybreakerPreview:
         elapsed = age - contact
         pulse = max(0., 1. - elapsed / .35) if elapsed >= 0. else 0.
         remain = max(0., 1. - elapsed / .62) if elapsed >= 0. else 0.
-        height = 275. if second else 470.
         width = .45 if second else .32
         for index, part in enumerate(self.beam):
             radius = width * (.36 if index == 0 else 1.45) * (.65 + .35 * pulse)
-            self.place(part, self.origin + u.Vector(0, 0, height * .5),
-                       (radius, radius, height / 100.), pulse * pulse * (1.35 if index == 0 else .58))
+            self.place(part, self.origin + u.Vector(0, 0, BEAM_HEIGHT_CM * .5),
+                       (radius, radius, BEAM_HEIGHT_CM / 100.), pulse * pulse * (1.35 if index == 0 else .58))
 
         flash_size = .38 + .92 * remain
         self.place(self.impact, self.origin + u.Vector(0, 0, 15),
