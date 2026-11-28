@@ -5,7 +5,16 @@ import math
 import unreal as u
 
 from HealerIceReviewMaterials import EDIT, connect, expression, output
-from WaterPowerPreview import water_buffers
+from WaterPowerPreview import water_buffers, water_material
+from WindSlasherPreview import WIND_TEXTURE, wind_material
+
+
+SIDES = ("l", "r")
+FIRE_ASSETS = "/Game/Combat/Projectiles/Arrow/Fire"
+
+
+def unit(vector):
+    return vector * (1. / vector.length())
 
 
 def element_surface():
@@ -14,13 +23,11 @@ def element_surface():
     material.set_editor_property("blend_mode", u.BlendMode.BLEND_ADDITIVE)
     material.set_editor_property("two_sided", True)
     nodes = {"UV": expression(material, u.MaterialExpressionTextureCoordinate, -600, 0)}
-    for index, name in enumerate(("Element", "Age", "Visibility"), 1):
+    for index, name in enumerate(("Age", "Visibility"), 1):
         nodes[name] = expression(material, u.MaterialExpressionScalarParameter, -600, index * 100,
                                  parameter_name=name)
     shape = expression(material, u.MaterialExpressionCustom, -260, 0,
                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, code="""
-float2 p = UV * 2. - 1.;
-if (Element > .5) {
     float along = UV.x;
     float behind = Age - along;
     float sweep = smoothstep(-.024,.045,behind) * (1.-smoothstep(.16,.32,behind));
@@ -31,23 +38,8 @@ if (Element > .5) {
     float3 color = lerp(float3(.32,.39,.43), float3(.35,.26,.17), smoothstep(.18,.31,along));
     color = lerp(color, float3(.15,.29,.40), smoothstep(.43,.56,along));
     color = lerp(color, float3(.28,.23,.35), smoothstep(.68,.82,along));
-    float ignition = smoothstep(.82,.98,along);
-    float flamePhase = 81.*along - 22.*Age + 1.8*sin(2.*around - 34.*along + 7.*Age);
-    float tongues = pow(saturate(.5+.5*cos(flamePhase)), 2.5);
-    float burning = ignition * lerp(.38, 1., tongues);
-    float3 ember = lerp(float3(.43,.14,.07), float3(.91,.43,.17), tongues);
-    color = lerp(color*(.66+.38*highlights), ember, burning);
-    float density = lerp(.45+.37*ripple, .19+.72*tongues, ignition);
-    return float4(color, sweep*ends*Visibility*density);
-}
-float lift = saturate(UV.y);
-float sway = .18*sin(8.*lift - Age*12.)*lift;
-float width = max(.02, .48*(1.-lift));
-float core = exp(-2.*pow((p.x-sway)/width, 2.));
-float tongues = .57 + .43*pow(saturate(.5+.5*cos(21.*lift + 6.*p.x - Age*16.)), 2.);
-float border = smoothstep(0.,.14,lift) * (1.-smoothstep(.73,1.,lift));
-float3 hot = lerp(float3(.54,.15,.06),float3(.99,.53,.25),core*(1.-lift));
-return float4(hot,core*tongues*border*Visibility);
+    color = lerp(color, float3(.46,.24,.17), smoothstep(.85,.99,along));
+    return float4(color*(.66+.38*highlights), sweep*ends*Visibility*(.45+.37*ripple));
 """)
     pins = []
     for name in nodes:
@@ -102,10 +94,26 @@ class LordOfElementsPreview:
         self.body.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         body_frames = self.body_frames()
         branch = body_frames[-1][0] + self.origin
-        self.spirals = [self.make_spiral(actors, "Spirale vom Boden zum Kopf", body_frames)]
-        self.spirals.extend(self.make_spiral(actors, f"Spirale um Arm {side}", self.arm_frames(side, branch))
-                            for side in ("l", "r"))
-        self.fire = [self.card(actors, plane, "Feuer an Hand und Unterarm") for _ in range(4)]
+        self.spirals = [self.make_spiral(actors, "Spirale vom Boden zum Kopf", body_frames, self.surface)]
+        self.spirals.extend(self.make_spiral(actors, f"Spirale um Arm {side}", self.arm_frames(side, branch),
+                                             self.surface) for side in SIDES)
+        water = water_material()
+        self.water = self.make_spiral(actors, "Wasser am Kopf", self.head_water_frames(), water)
+        air = wind_material(u.load_asset(WIND_TEXTURE))
+        self.wind = [self.card(actors, plane, "Wind an den Füßen", air) for _ in range(6)]
+        for _, tint in self.wind:
+            tint.set_scalar_parameter_value("Mode", 1.)
+        flame, spark = (u.load_asset(f"{FIRE_ASSETS}/M_FireArrow{name}") for name in ("Flame", "Spark"))
+        assert flame and spark
+        self.fire = {}
+        for side in SIDES:
+            particles = [self.card(actors, plane, "Flammenpartikel von Unterarm bis Finger", flame)
+                         for _ in range(12)]
+            particles.extend(self.card(actors, plane, "Glut vom Unterarm", spark) for _ in range(4))
+            for index, (_, tint) in enumerate(particles):
+                tint.set_scalar_parameter_value("Seed", index * 1.71 + (side == "r") * .8)
+                tint.set_scalar_parameter_value("Heat", .55 + .12 * (index % 4))
+            self.fire[side] = particles
         self.stones = []
         for index in range(5):
             actor = self.mesh(actors, shards[index % len(shards)], "Erdstein am Torso")
@@ -126,10 +134,22 @@ class LordOfElementsPreview:
         component.set_cast_shadow(False)
         return actor
 
-    def card(self, actors, mesh, name):
+    def card(self, actors, mesh, name, surface):
         actor = self.mesh(actors, mesh, name)
-        material = actor.static_mesh_component.create_dynamic_material_instance(0, self.surface)
+        material = actor.static_mesh_component.create_dynamic_material_instance(0, surface)
         return actor, material
+
+    def head_water_frames(self):
+        frames = []
+        for index in range(97):
+            t = index / 96.
+            angle = math.tau * (1.65 * t + .2)
+            radial = u.Vector(math.cos(angle), math.sin(angle), 0.)
+            position = radial * (17. + 3. * math.sin(math.pi * t))
+            position += u.Vector(0., 0., 3. + 19. * t + 3.5 * math.sin(angle))
+            width = 2. + 2.5 * math.sin(math.pi * t)
+            frames.append((position, radial, width, width * .66, t))
+        return frames
 
     def body_frames(self):
         shoulder_axis = (self.body.get_socket_location("upperarm_l") - self.body.get_socket_location("upperarm_r"))
@@ -201,7 +221,7 @@ class LordOfElementsPreview:
             frames.append((position - self.origin, radial, width, width * .66, time))
         return frames
 
-    def make_spiral(self, actors, name, frames):
+    def make_spiral(self, actors, name, frames, surface):
         actor = actors.spawn_actor_from_class(u.DynamicMeshActor, self.origin)
         actor.set_actor_label(f"Herr der Elemente – {name}")
         actor.set_is_temporarily_hidden_in_editor(True)
@@ -209,12 +229,11 @@ class LordOfElementsPreview:
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         component.set_cast_shadow(False)
         u.GeometryScript_MeshEdits.append_buffers_to_mesh(component.get_dynamic_mesh(), water_buffers(frames))
-        component.set_material(0, self.surface)
+        component.set_material(0, surface)
         tint = component.create_dynamic_material_instance(0)
-        tint.set_scalar_parameter_value("Element", 1.)
         return actor, tint
 
-    def update_card(self, card, at, rotation, scale, age, intensity):
+    def update_card(self, card, at, rotation, scale, intensity, opacity_parameter):
         actor, material = card
         actor.set_is_temporarily_hidden_in_editor(intensity <= 0.)
         if intensity <= 0.:
@@ -222,8 +241,58 @@ class LordOfElementsPreview:
         actor.set_actor_location(at, False, False)
         actor.set_actor_rotation(rotation, False)
         actor.set_actor_scale3d(scale)
-        material.set_scalar_parameter_value("Age", age)
-        material.set_scalar_parameter_value("Visibility", intensity)
+        material.set_scalar_parameter_value(opacity_parameter, intensity)
+
+    def update_wind(self, elapsed, tail):
+        feet = [self.body.get_socket_location(f"foot_{side}") for side in SIDES]
+        for index, card in enumerate(self.wind):
+            cycle = (elapsed * 1.7 + (index // 2) / 3.) % 1.
+            angle = math.tau * (cycle + .19 * (index % 2))
+            outward = u.Vector(math.cos(angle), math.sin(angle), 0.)
+            forward = u.Vector(-outward.y, outward.x, .30)
+            center = feet[index % 2] + outward * (13. + 8. * cycle) + u.Vector(0., 0., 3. + 21. * cycle)
+            strength = tail * min(1., max(0., elapsed / .10)) * min(1., (1. - cycle) * 5., cycle * 6.)
+            rotation = u.MathLibrary.make_rot_from_xz(forward, u.Vector(0., 0., 1.))
+            card[1].set_scalar_parameter_value("Phase", cycle)
+            self.update_card(card, center, rotation, u.Vector(.44, .23, 1.), strength * .8, "Visibility")
+
+    def update_water(self, flow, age):
+        actor, tint = self.water
+        progress = (flow - .49) * 4.9
+        fade = min(1., max(0., (self.finish - age) / .44))
+        actor.set_is_temporarily_hidden_in_editor(progress <= 0. or fade <= 0.)
+        if progress > 0. and fade > 0.:
+            tint.set_scalar_parameter_value("Age", min(.91, progress) + (1. - fade) * .54)
+            actor.set_actor_location(self.body.get_socket_location("head"), False, False)
+            actor.set_actor_rotation(u.Rotator(yaw=max(0., progress - .91) * 44.), False)
+
+    def update_fire(self, flow, tail, camera):
+        for side, particles in self.fire.items():
+            elbow = self.body.get_socket_location(f"lowerarm_{side}")
+            wrist = self.body.get_socket_location(f"hand_{side}")
+            fingertip = self.body.get_socket_location(f"index_03_{side}")
+            forward = unit(wrist - elbow)
+            radial = unit(forward.cross(u.Vector(0., 0., 1.)))
+            perpendicular = forward.cross(radial)
+            for index, card in enumerate(particles):
+                along = ((index * 7) % len(particles)) / (len(particles) - 1.)
+                from_elbow = min(1., along / .76)
+                from_wrist = max(0., (along - .76) / .24)
+                center = elbow + (wrist - elbow) * from_elbow + (fingertip - wrist) * from_wrist
+                age = (flow - .83 - .17 * along) * self.FLOW_SECONDS - .08 * ((index % 5) / 4.)
+                cycle = (age * (2.2 + .13 * (index % 4))) % 1.
+                angle = math.tau * (along * 1.27 + index * .38197 + .39 * cycle)
+                outward = radial * math.cos(angle) + perpendicular * math.sin(angle)
+                tangent = forward.cross(outward)
+                is_spark = index >= 12
+                distance = cycle * (25. if is_spark else 15.)
+                at = center + outward * distance + (forward * 6. + tangent * 7.) * cycle
+                tip = outward * .65 + tangent + forward * .52
+                rotation = u.MathLibrary.make_rot_from_zx(camera - at, -tip)
+                life = min(1., cycle * 5., (1. - cycle) * 3.)
+                strength = tail * min(1., max(0., age / .11)) * life
+                size = .035 if is_spark else .15 + .019 * (index % 3)
+                self.update_card(card, at, rotation, u.Vector(size, size * .67, 1.), strength * .55, "Fade")
 
     def update(self, age):
         elapsed = age - self.cast
@@ -233,7 +302,10 @@ class LordOfElementsPreview:
             stream.set_is_temporarily_hidden_in_editor(not 0. < flow < 1.32)
             if 0. < flow < 1.32:
                 tint.set_scalar_parameter_value("Age", flow)
-                tint.set_scalar_parameter_value("Visibility", tail * .82)
+                tint.set_scalar_parameter_value("Visibility", tail * .25)
+
+        self.update_wind(elapsed, tail)
+        self.update_water(flow, age)
 
         torso = self.body.get_socket_location("spine_03")
         rise = min(1., max(0., (flow - .27) / .40))
@@ -251,17 +323,4 @@ class LordOfElementsPreview:
             actor.set_actor_scale3d(u.Vector(scale, scale * .84, scale * .77) * earth)
 
         camera, _ = self.editor.get_level_viewport_camera_info()
-        for index, side in enumerate(("l", "r")):
-            wrist = self.body.get_socket_location(f"hand_{side}")
-            elbow = self.body.get_socket_location(f"lowerarm_{side}")
-            palm = self.body.get_socket_location(f"index_01_{side}")
-            for layer, (at, ignition_point) in enumerate((((wrist + elbow) * .5, .88),
-                                                          ((wrist + palm) * .5, .98))):
-                flame_age = max(0., flow - ignition_point)
-                growth = min(1., flame_age / .17)
-                fire = tail * growth * growth * (3. - 2. * growth)
-                at += u.Vector(0, 0, 5.)
-                rotation = u.MathLibrary.make_rot_from_zx(camera - at, u.Vector(1, 0, .12))
-                self.update_card(self.fire[index * 2 + layer], at, rotation,
-                                 u.Vector(.28, (.35 if layer else .28) * (.35 + .65 * growth), 1.),
-                                 flame_age * self.FLOW_SECONDS + .27 * index + .12 * layer, .84 * fire)
+        self.update_fire(flow, tail, camera)
