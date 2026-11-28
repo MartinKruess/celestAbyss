@@ -28,11 +28,17 @@ if (Element > .5) {
     float around = UV.y * 6.2831853;
     float ripple = .54+.46*sin(2.*around + 23.*along - 9.*Age);
     float highlights = pow(saturate(.5+.5*cos(3.*around - 43.*along + 11.*Age)), 5.);
-    float3 color = lerp(float3(.42,.80,.91), float3(.57,.31,.13), smoothstep(.18,.31,along));
-    color = lerp(color, float3(.055,.48,.94), smoothstep(.43,.56,along));
-    color = lerp(color, float3(.64,.17,1.04), smoothstep(.68,.82,along));
-    color = lerp(color, float3(1.12,.23,.09), smoothstep(.85,.99,along));
-    return float4(color*(.63+.64*highlights), sweep*ends*Visibility*(.52+.35*ripple));
+    float3 color = lerp(float3(.32,.39,.43), float3(.35,.26,.17), smoothstep(.18,.31,along));
+    color = lerp(color, float3(.15,.29,.40), smoothstep(.43,.56,along));
+    color = lerp(color, float3(.28,.23,.35), smoothstep(.68,.82,along));
+    float ignition = smoothstep(.82,.98,along);
+    float flamePhase = 81.*along - 22.*Age + 1.8*sin(2.*around - 34.*along + 7.*Age);
+    float tongues = pow(saturate(.5+.5*cos(flamePhase)), 2.5);
+    float burning = ignition * lerp(.38, 1., tongues);
+    float3 ember = lerp(float3(.43,.14,.07), float3(.91,.43,.17), tongues);
+    color = lerp(color*(.66+.38*highlights), ember, burning);
+    float density = lerp(.45+.37*ripple, .19+.72*tongues, ignition);
+    return float4(color, sweep*ends*Visibility*density);
 }
 float lift = saturate(UV.y);
 float sway = .18*sin(8.*lift - Age*12.)*lift;
@@ -40,7 +46,7 @@ float width = max(.02, .48*(1.-lift));
 float core = exp(-2.*pow((p.x-sway)/width, 2.));
 float tongues = .57 + .43*pow(saturate(.5+.5*cos(21.*lift + 6.*p.x - Age*16.)), 2.);
 float border = smoothstep(0.,.14,lift) * (1.-smoothstep(.73,1.,lift));
-float3 hot = lerp(float3(.95,.12,.025),float3(1.3,.67,.19),core*(1.-lift));
+float3 hot = lerp(float3(.54,.15,.06),float3(.99,.53,.25),core*(1.-lift));
 return float4(hot,core*tongues*border*Visibility);
 """)
     pins = []
@@ -249,10 +255,13 @@ class LordOfElementsPreview:
             wrist = self.body.get_socket_location(f"hand_{side}")
             elbow = self.body.get_socket_location(f"lowerarm_{side}")
             palm = self.body.get_socket_location(f"index_01_{side}")
-            for layer, at in enumerate(((wrist + elbow) * .5, (wrist + palm) * .5)):
-                fire = tail * min(1., max(0., (flow - (.88 if layer == 0 else .98)) * 8.))
+            for layer, (at, ignition_point) in enumerate((((wrist + elbow) * .5, .88),
+                                                          ((wrist + palm) * .5, .98))):
+                flame_age = max(0., flow - ignition_point)
+                growth = min(1., flame_age / .17)
+                fire = tail * growth * growth * (3. - 2. * growth)
                 at += u.Vector(0, 0, 5.)
                 rotation = u.MathLibrary.make_rot_from_zx(camera - at, u.Vector(1, 0, .12))
                 self.update_card(self.fire[index * 2 + layer], at, rotation,
-                                 u.Vector(.28, .35 if layer else .28, 1.),
-                                 elapsed + .27 * index + .12 * layer, .84 * fire)
+                                 u.Vector(.28, (.35 if layer else .28) * (.35 + .65 * growth), 1.),
+                                 flame_age * self.FLOW_SECONDS + .27 * index + .12 * layer, .84 * fire)
