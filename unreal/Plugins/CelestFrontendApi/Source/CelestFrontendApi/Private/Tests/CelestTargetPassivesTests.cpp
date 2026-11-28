@@ -3,7 +3,6 @@
 #include "CelestCharacter.h"
 #include "CelestPlayerState.h"
 #include "CelestCreature.h"
-#include "CelestMagicProjectile.h"
 #include "CelestCombatHit.h"
 #include "CelestPlayTypes.h"
 #include "Misc/FileHelper.h"
@@ -79,10 +78,13 @@ bool FCelestTargetPassivesTest::RunTest(const FString&)
  for(TActorIterator<ACelestCreature> It(W);It;++It)It->SetActorEnableCollision(false);
  auto* C=W->SpawnActor<ACelestCharacter>(FVector(0,0,150),FRotator::ZeroRotator);C->SetPlayerState(S);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
  auto* Lance=S->Skills.FindByPredicate([](const auto& V){return V.Number==29;});Lance->LearnedLevel=Lance->MaximumLevel;
- const double ExpectedShot=(Lance->ProjectileRanks.Last().BaseDamage+S->CombatStat(TEXT("magicalAttack")))*1.02;
+ const double ExpectedLanceDamage=(Lance->ProjectileRanks.Last().BaseDamage+S->CombatStat(TEXT("magicalAttack")))*1.02;
  FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=29;S->Progress.ToolbarSkills={Binding};Other=Mob();C->ServerCastToolbarSkill_Implementation(1,0,Other);C->CompleteSkillCast();
- ACelestSkillProjectile* Shot=nullptr;for(TActorIterator<ACelestSkillProjectile> It(W);It;++It)if(!It->IsActorBeingDestroyed())Shot=*It;
- TestNotNull(TEXT("Actual ice spell creates projectile"),Shot);if(Shot){TestTrue(TEXT("Actual cast includes permanent ice bonus"),FMath::IsNearlyEqual(Shot->DamageSnapshot,ExpectedShot,1e-6));FHitResult Hit;Hit.HitObjectHandle=FActorInstanceHandle(Other);Shot->Impact(Hit);TestTrue(TEXT("Actual projectile impact carries passive context"),Other->IsStunned());}
+ TestTrue(TEXT("The eruption includes the permanent ice bonus"),
+          FMath::IsNearlyEqual(Other->MaxHealth-Other->Health,ExpectedLanceDamage,1e-3));
+ TestTrue(TEXT("The eruption carries the freezing passive context"),Other->IsStunned());
+ TestTrue(TEXT("The eruption retains the Ice Lance debuff"),
+          Other->Debuffs.ContainsByPredicate([](const auto& D){return D.Number==29;}));
  S->Deactivate();auto Late=Event(29,Ice.PassiveActionId,100);auto* LateTarget=Mob();LateTarget->TakeDamage(100,Late,nullptr,S);TestTrue(TEXT("Late hit after logout cannot grant passive effects"),LateTarget->Debuffs.IsEmpty());
  W->DestroyWorld(false);return true;
 }
