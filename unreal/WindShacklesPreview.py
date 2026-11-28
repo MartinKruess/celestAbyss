@@ -30,24 +30,25 @@ def bezier(start, control_a, control_b, end, t):
             + control_b * (3. * remaining * t**2) + end * t**3)
 
 
-def stream_buffers(points):
+def stream_buffers(paths):
     sides = 12
     vertices, triangles, uvs = [], [], []
-    across = unit((points[1][0] - points[0][0]).cross(UP))
-    for row, (center, width, depth, progress) in enumerate(points):
-        tangent = unit(points[min(row + 1, len(points) - 1)][0] - points[max(row - 1, 0)][0])
-        binormal = unit(tangent.cross(across))
-        across = binormal.cross(tangent)
-        for side in range(sides + 1):
-            fraction = side / sides
-            angle = math.tau * fraction
-            vertices.append(center + across * (width * math.cos(angle)) + binormal * (depth * math.sin(angle)))
-            uvs.append(u.Vector2D(progress, fraction))
-            if row and side:
-                corner = len(vertices) - 1
-                previous = corner - sides - 1
-                triangles.extend((u.IntVector(previous - 1, previous, corner - 1),
-                                  u.IntVector(previous, corner, corner - 1)))
+    for points in paths:
+        across = unit((points[1][0] - points[0][0]).cross(UP))
+        for row, (center, width, depth, progress) in enumerate(points):
+            tangent = unit(points[min(row + 1, len(points) - 1)][0] - points[max(row - 1, 0)][0])
+            binormal = unit(tangent.cross(across))
+            across = binormal.cross(tangent)
+            for side in range(sides + 1):
+                fraction = side / sides
+                angle = math.tau * fraction
+                vertices.append(center + across * (width * math.cos(angle)) + binormal * (depth * math.sin(angle)))
+                uvs.append(u.Vector2D(progress, fraction))
+                if row and side:
+                    corner = len(vertices) - 1
+                    previous = corner - sides - 1
+                    triangles.extend((u.IntVector(previous - 1, previous, corner - 1),
+                                      u.IntVector(previous, corner, corner - 1)))
     buffers = u.GeometryScriptSimpleMeshBuffers()
     buffers.vertices, buffers.triangles, buffers.uv0 = vertices, triangles, uvs
     return buffers
@@ -71,7 +72,7 @@ def wind_surface():
 class Target:
     def __init__(self, actors, name, origin, mesh_path, mesh, surface):
         self.origin = origin
-        slime = mesh_path == SLIME_MESH
+        slime = self.slime = mesh_path == SLIME_MESH
         wolf = mesh_path == WOLF_MESH
         self.actor = actors.spawn_actor_from_class(u.StaticMeshActor if slime else u.SkeletalMeshActor, origin)
         self.actor.set_actor_label(f"Windfesseln – {name}")
@@ -103,6 +104,8 @@ class Target:
                 material = source.get_editor_property("materials")[0].get_editor_property("material_interface")
                 component.set_material(0, material)
         center, extent = self.actor.get_actor_bounds(False)
+        self.pivot_to_bottom = center.z - extent.z - origin.z
+        self.rest_scale = self.actor.get_actor_scale3d()
         self.base = origin + (origin - center) + UP * (extent.z + 1.)
         self.actor.set_actor_location(self.base, False, False)
 
@@ -140,15 +143,17 @@ class Target:
         part.set_material(0, surface)
         self.stream_tint = part.create_dynamic_material_instance(0)
 
-    def path(self, root, elapsed, wobble):
+    def path(self, root, elapsed, wobble, squeeze):
         gather = ease((elapsed - .10) / .30)
         spread = 1. - ease((elapsed - .21) / .39)
         normal = unit(UP * (1. - gather) + self.normal * gather)
         axis_x = unit(self.side)
         axis_y = normal.cross(axis_x)
-        center = root + self.torso - self.origin
+        torso = u.Vector(self.torso.x * (1. - .14 * squeeze), self.torso.y * (1. - .14 * squeeze),
+                         self.torso.z * (1. + .22 * squeeze))
+        center = root + torso - self.origin
         center = UP * 22. + (center - UP * 22.) * gather
-        rad_x, rad_y = (radius * (1. + .025 * wobble) + 42. * spread for radius in self.radii)
+        rad_x, rad_y = (radius * (1. + .025 * wobble - .14 * squeeze) + 42. * spread for radius in self.radii)
         angle = self.entry_angle
         join = center + axis_x * (rad_x * math.cos(angle)) + axis_y * (rad_y * math.sin(angle))
         turn = math.tau * 1.18
@@ -178,11 +183,35 @@ class Target:
             points.append((point, 7.5 - 6. * taper, 3.7 - 2.8 * taper, .56 + .44 * t))
         return points
 
+    def floor_streams(self, main):
+        for x, y, join_index in ((-59., -111., 7), (32., -131., 9), (46., -63., 11)):
+            start = u.Vector(x, y, 2.8)
+            end, _, _, end_progress = main[join_index]
+            tangent = unit(main[join_index + 1][0] - main[join_index - 1][0])
+            sweep = u.Vector(start.x * .72 + end.x * .28, start.y + 14., 2.8)
+            takeoff = end - tangent * 15.
+            takeoff.z = max(4., takeoff.z)
+            points = []
+            for index in range(13):
+                t = index / 12.
+                point = bezier(start, sweep, takeoff, end, t)
+                width = .35 + 4.5 * math.sin(math.pi * t)**.85
+                points.append((point, width, .45 + 1.1 * t, end_progress * t))
+            yield points
+
     def update(self, elapsed):
         rise = ease((elapsed - .55) / .35)
         release = ease((elapsed - 1.88) / .34)
         lift = LIFT_CM * rise * (1. - release)
         wobble = rise * (1. - release) * math.sin(elapsed * 10.)
+        squeeze = 0.
+        if self.slime:
+            squeeze = ease((elapsed - .32) / .27) * (1. - ease((elapsed - 1.77) / .42))
+            side_scale = 1. - .14 * squeeze
+            vertical_scale = 1. + .22 * squeeze
+            self.actor.set_actor_scale3d(u.Vector(self.rest_scale.x * side_scale, self.rest_scale.y * side_scale,
+                                                  self.rest_scale.z * vertical_scale))
+            lift -= self.pivot_to_bottom * (vertical_scale - 1.)
         root = self.base + UP * lift
         self.actor.set_actor_location(root, False, False)
         self.actor.set_actor_rotation(u.Rotator(pitch=wobble * 2.4, yaw=self.yaw, roll=wobble * 1.4), False)
@@ -192,7 +221,8 @@ class Target:
         if alpha <= 0.:
             return
         catch = math.exp(-((elapsed - .58) / .10)**2)
-        buffers = stream_buffers(self.path(root, elapsed, wobble))
+        main = self.path(root, elapsed, wobble, squeeze)
+        buffers = stream_buffers((main, *self.floor_streams(main)))
         self.stream_mesh.reset()
         u.GeometryScript_MeshEdits.append_buffers_to_mesh(self.stream_mesh, buffers)
         self.stream_tint.set_scalar_parameter_value("Age", elapsed)
