@@ -118,6 +118,15 @@ Sichtung. Das Stationsprotokoll liegt unter `tmp/druid-effect-review/stations.js
 Spieltests laufen über den üblichen Login und Charakterbeitritt zum Dedicated
 auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 
+### Himmelsbrecher (212)
+
+`OpenDruidEffectReview.py --focus-skybreaker` zeigt den ersten Effektentwurf.
+Das Licht sammelt sich beim Anwender. Nach der Grundcastzeit von 0,6 Sekunden
+trifft eine goldene Lichtsäule die Zielfigur. Nach dem vorläufigen Abstand von
+2,5 Sekunden folgt ein zweiter Einschlag mit kürzerer Säule und breiterer
+Bodenwelle. Die Breite dient der Sichtprüfung. Die Trefferfläche im Spiel
+ist noch offen.
+
 ### Windschlitzer (221)
 
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer
