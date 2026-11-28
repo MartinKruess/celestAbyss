@@ -45,8 +45,7 @@ class EtherRainPreview:
             center, extent, _ = u.SystemLibrary.get_component_bounds(figure.skeletal_mesh_component)
             top = u.Vector(center.x, center.y, center.z + extent.z)
             steam = [self.mesh_part(actors, "Dampfschwade", self.plane, self.fog) for _ in range(3)]
-            contact = self.mesh_part(actors, "Schadenskontakt", self.sphere, self.core)
-            self.enemies.append((top, steam, contact))
+            self.enemies.append((top, steam))
 
         aimed_at_top = self.enemies[1][0]
         target_top_cm = (aimed_at_top.z - origin.z) / display_scale
@@ -158,7 +157,7 @@ class EtherRainPreview:
 
         index = min(range(len(self.hits)), key=lambda i: abs(age - self.hits[i]))
         delta = age - self.hits[index]
-        for enemy, (top, steam, contact) in enumerate(self.enemies):
+        for enemy, (top, steam) in enumerate(self.enemies):
             selected = enemy != (index + 2) % len(self.enemies)
             for index_in_cloud, (cloud, material) in enumerate(steam):
                 smoke_age = delta + WARNING_SECONDS - index_in_cloud * .035
@@ -178,17 +177,6 @@ class EtherRainPreview:
                 material.set_vector_parameter_value("Tint", u.LinearColor(.67, .25, .91, 1.))
                 material.set_scalar_parameter_value("Fade", envelope * .37)
                 material.set_scalar_parameter_value("Opacity", envelope * .37)
-
-            flash, material = contact
-            hit = selected and 0. <= delta < .15
-            flash.set_is_temporarily_hidden_in_editor(not hit)
-            if hit:
-                fade = 1. - delta / .15
-                size = .45 * fade * self.display_scale
-                flash.set_actor_location(top - u.Vector(0, 0, 18) * self.display_scale, False, False)
-                flash.set_actor_scale3d(u.Vector(size, size, size * .7))
-                material.set_vector_parameter_value("EnergyColor", u.LinearColor(.55, .20, .85, 1.))
-                material.set_vector_parameter_value("HotColor", u.LinearColor(.88, .45, 1.12, 1.))
 
         last_hit = max((hit for hit in self.hits if hit <= age), default=-10.)
         heal_age = age - last_hit - HEAL_VISUAL_DELAY
