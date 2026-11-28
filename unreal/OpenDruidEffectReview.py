@@ -229,8 +229,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 118:
         focus_update = vacuum.update
-        shots = [("vakuumimpuls-kugel-beginn", vacuum.cast + 1.05),
+        shots = [("vakuumimpuls-kugel-beginn", vacuum.cast + .62),
                  ("vakuumimpuls-kugel-verdichtet", vacuum.field_end - 1.8),
+                 ("vakuumimpuls-vor-aufleuchten", vacuum.field_end - .33),
                  ("vakuumimpuls-kritischer-punkt", vacuum.field_end - .04),
                  ("vakuumimpuls-schockwelle", vacuum.field_end + .18),
                  ("vakuumimpuls-schockwelle-ausklang", vacuum.field_end + .43)]

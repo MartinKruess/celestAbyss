@@ -10,7 +10,9 @@ from WindSlasherPreview import WIND_TEXTURE, wind_material
 
 class VacuumImpulsePreview:
     WAVE_SECONDS = .78
-    ORB_END_RADIUS = 24.
+    ORB_START_RADIUS = 72.
+    ORB_END_RADIUS = 12.
+    ORB_FLASH_SECONDS = .32
 
     def __init__(self, actors, editor, origin, skill, display_scale):
         self.editor = editor
@@ -48,6 +50,8 @@ class VacuumImpulsePreview:
         self.orb = [self.card(actors, "Nebel im Zentrum", self.fog) for _ in range(15)]
         self.glow = self.card(actors, "Leuchten im Zentrum", self.fog)
         self.orb_wind = [self.wind_card(actors, "Wind um die Kugel") for _ in range(8)] if self.wind else []
+        for actor, _ in self.orb_wind:
+            actor.static_mesh_component.set_editor_property("translucency_sort_priority", 1)
         self.wave_wind = [self.wind_card(actors, "Wind an der Schockwelle") for _ in range(9)] if self.wind else []
         self.wave = []
         for index in range(28):
@@ -111,14 +115,19 @@ class VacuumImpulsePreview:
                 material.set_scalar_parameter_value("Fade", opacity * fade * intensity)
 
     def update_orb(self, elapsed):
-        progress = elapsed / (self.field_end - self.cast)
-        density = progress ** 1.30
+        duration = self.field_end - self.cast
+        progress = elapsed / duration
+        compression = math.log(self.ORB_START_RADIUS / self.ORB_END_RADIUS)
+        radius = self.ORB_START_RADIUS * math.exp(-compression * progress)
+        density = (self.ORB_START_RADIUS - radius) / (self.ORB_START_RADIUS - self.ORB_END_RADIUS)
+        # Integrate the angular speed as it rises in inverse proportion to the radius.
+        spin = .72 * duration * math.expm1(compression * progress) / compression
         glow = (max(0., progress - .26) / .74) ** 1.5
-        reveal = min(elapsed / .75, 1.)
+        flash = max(0., 1. - (duration - elapsed) / self.ORB_FLASH_SECONDS)
+        flash = flash * flash * (3. - 2. * flash)
+        reveal = min(elapsed / .52, 1.)
         camera, _ = self.editor.get_level_viewport_camera_info()
         center = self.origin + u.Vector(0, 0, 108) * self.display_scale
-        radius = 72. + (self.ORB_END_RADIUS - 72.) * density
-        spin = .75 * elapsed + 4.6 * progress ** 3
         for index, (actor, material) in enumerate(self.orb):
             latitude = 1. - 2. * (index + .5) / len(self.orb)
             heading = index * 2.399963 + spin + latitude * .6
@@ -129,21 +138,22 @@ class VacuumImpulsePreview:
             tangent = u.Vector(-math.sin(heading), math.cos(heading), .22)
             actor.set_actor_location(position, False, False)
             actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(camera - position, tangent), False)
-            actor.set_actor_scale3d(u.Vector(1.38 - .56 * density, 1.08 - .37 * density, 1.)
+            actor.set_actor_scale3d(u.Vector(1.38 - .83 * density, 1.08 - .64 * density, 1.)
                                     * self.display_scale)
-            gray = .29 + .21 * density + .36 * glow
+            gray = .29 + .17 * density + .22 * glow
             material.set_vector_parameter_value("Tint", u.LinearColor(gray, gray, gray, 1.))
             swirl = .83 + .17 * math.sin(heading * 1.6 + elapsed * 1.8)
-            material.set_scalar_parameter_value("Fade", reveal * swirl * (.16 + .12 * density + .12 * glow))
+            material.set_scalar_parameter_value("Fade", reveal * swirl * (.16 + .11 * density + .10 * glow))
 
         light, material = self.glow
         normal = camera - center
         light.set_actor_location(center, False, False)
         light.set_actor_rotation(u.MathLibrary.make_rot_from_zx(normal, u.Vector(1, 0, 0)), False)
-        size = (.93 + .27 * glow) * self.display_scale
+        size = (1.02 - .42 * density + .25 * flash) * self.display_scale
         light.set_actor_scale3d(u.Vector(size, size, size))
-        material.set_vector_parameter_value("Tint", u.LinearColor(.36, .86, 1.40, 1.))
-        material.set_scalar_parameter_value("Fade", .50 * glow)
+        material.set_vector_parameter_value("Tint", u.LinearColor(.36 + .54 * flash, .86 + .51 * flash,
+                                                                  1.40 + .40 * flash, 1.))
+        material.set_scalar_parameter_value("Fade", .18 * glow + .56 * flash)
 
         for index, (actor, material) in enumerate(self.orb_wind):
             phase = index * math.tau / len(self.orb_wind)
@@ -151,13 +161,14 @@ class VacuumImpulsePreview:
             lift = .64 * math.sin(phase * 2. + spin * .65)
             horizontal = math.sqrt(1. - lift * lift)
             radial = u.Vector(horizontal * math.cos(heading), horizontal * math.sin(heading), lift)
-            position = center + radial * ((radius + 10.) * self.display_scale)
+            position = center + radial * (radius * (1.07 - .33 * flash) * self.display_scale)
             tangent = u.Vector(-math.sin(heading), math.cos(heading), .48 * math.cos(phase + spin * .65))
             actor.set_actor_location(position, False, False)
             actor.set_actor_rotation(u.MathLibrary.make_rot_from_zx(camera - position, tangent), False)
-            actor.set_actor_scale3d(u.Vector(1.06 - .32 * density, .30 - .06 * density, 1.) * self.display_scale)
-            material.set_scalar_parameter_value("Phase", elapsed * .53 + index * .2)
-            material.set_scalar_parameter_value("Visibility", reveal * (.24 + .34 * glow))
+            span = (1.06 - .65 * density) * (1. - .22 * flash)
+            actor.set_actor_scale3d(u.Vector(span, .30 - .14 * density, 1.) * self.display_scale)
+            material.set_scalar_parameter_value("Phase", elapsed * .53 + spin * .11 + index * .2)
+            material.set_scalar_parameter_value("Visibility", reveal * (.26 + .36 * glow + .24 * flash))
 
     def update_wave(self, progress):
         radius = self.ORB_END_RADIUS + (self.wave_radius - self.ORB_END_RADIUS) * (1. - (1. - progress) ** 1.7)
