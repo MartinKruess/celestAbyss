@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestIceLanceV2Visual.h"
 #include "CelestDruidSkillVisual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestButcherPresentation.h"
@@ -244,6 +245,8 @@ void ACelestCharacter::OnRep_PlayerState()
 
 void ACelestCharacter::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (auto* Visual = CastAction.IceLanceVisual.Get())
+        Visual->Destroy();
     if (SoulVisual)
         SoulVisual->Destroy();
     RestoreRollCamera();

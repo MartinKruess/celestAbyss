@@ -10,6 +10,7 @@
 #include "CelestCreature.h"
 #include "CelestTrainingTarget.h"
 #include "CelestMagicProjectile.h"
+#include "CelestIceLanceV2Visual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestHealerSkillVisual.h"
 #include "CelestArrowProjectile.h"
@@ -205,6 +206,12 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
     CastingSkill = Skill->Number;
     CastAction.AttackRank = Rank;
     CastAction.Target = Target;
+    if (Skill->Number == CelestIceLanceV2::Skill)
+    {
+        CastAction.IceLanceGround = CelestIceLanceV2::ResolveGround(*GetWorld(), *Target, *this);
+        CastAction.IceLanceVisual = ACelestIceLanceV2Visual::StartCast(
+            *GetWorld(), CastAction.IceLanceGround, *this, Rank.CastSeconds);
+    }
     bWantsToRun = false;
     const bool bCrossStrike = Skill->Number == 248;
     const bool bPackAttack = Skill->Number == 249;
@@ -417,13 +424,14 @@ void ACelestCharacter::CompleteSkillCast()
         }
     const int32 Number = CastingSkill;
     const auto Rank = CastAction.AttackRank;
+    const bool bIceLance = Number == CelestIceLanceV2::Skill;
     auto *Target = CastAction.Target.Get();
     auto *State = GetPlayerState<ACelestPlayerState>();
     const auto *Skill =
         State ? State->Skills.FindByPredicate([=](const auto &S) { return S.Number == Number; }) : nullptr;
     if (!Number || !State || !State->bCharacterLoaded || State->Health.Current <= 0 || !Skill ||
         Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) ||
-        !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters) ||
+        (!bIceLance && !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters)) ||
         GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
     {
         CancelSkillCast();
@@ -453,7 +461,7 @@ void ACelestCharacter::CompleteSkillCast()
         CancelSkillCast();
         return;
     }
-    const double TargetHealthFraction = Target->Health / Target->MaxHealth;
+    const double TargetHealthFraction = IsValid(Target) ? Target->Health / Target->MaxHealth : 0.;
     const bool LowKunai = Rank.BurstWindowSeconds > 0 && TargetHealthFraction < Rank.BurstThreshold;
     const bool Physical = Rank.bPhysicalDirect || Rank.bPhysicalProjectile;
     const bool bIceVines = Number == 30; // The vines themselves make the magical contact at the target.
@@ -486,17 +494,20 @@ void ACelestCharacter::CompleteSkillCast()
         CancelSkillCast();
         return;
     }
-    FVector Aim = Target->GetActorLocation();
+    const bool bIceLanceHit = bIceLance && ValidateSkillTarget(Target, Rank.RangeCentimeters) &&
+        CelestIceLanceV2::OverlapsEruption(CastAction.IceLanceGround, *Target);
+    FVector Aim = bIceLance ? CastAction.IceLanceGround : Target->GetActorLocation();
     const FVector Origin = Number == CelestDruidVisual::WindSlasher
         ? ACelestDruidSkillVisual::WindReleaseOrigin(*this, Aim - GetActorLocation())
         : GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
                                                     : GetActorLocation() + FVector(0, 0, 30);
-    CelestCombatRange::FacingSurface(Target, Origin, Aim);
+    if (!bIceLance)
+        CelestCombatRange::FacingSurface(Target, Origin, Aim);
     FActorSpawnParameters Params;
     Params.Owner = this;
     Params.Instigator = this;
     Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-    const bool bMagicProjectile = !Physical && !bIceVines;
+    const bool bMagicProjectile = !Physical && !bIceVines && !bIceLance;
     auto *Projectile = bMagicProjectile
         ? GetWorld()->SpawnActor<ACelestSkillProjectile>(Origin, (Aim - Origin).Rotation(), Params) : nullptr;
     auto *Arrow = Rank.bPhysicalProjectile ? SpawnArrow(Target, Damage) : nullptr;
@@ -514,7 +525,9 @@ void ACelestCharacter::CompleteSkillCast()
         CancelSkillCast();
         return;
     }
-    if (Rank.ActivationThreat > 0)
+    if (auto* Visual = CastAction.IceLanceVisual.Get())
+        Visual->Erupt();
+    if (Rank.ActivationThreat > 0 && (!bIceLance || bIceLanceHit))
         Target->AddThreat(GetController(), Rank.ActivationThreat, false);
     const uint64 PassiveId = State->BeginTargetPassiveAction(Number);
     const double Now = GetWorld()->GetTimeSeconds();
@@ -542,13 +555,18 @@ void ACelestCharacter::CompleteSkillCast()
         State->TriggerOwnAttackPassives();
         return;
     }
-    if (Physical || bIceVines)
+    if (bIceLance && !bIceLanceHit)
+    {
+        State->TriggerOwnAttackPassives();
+        return;
+    }
+    if (Physical || bIceVines || bIceLance)
     {
         auto Event = CelestCombat::HitEvent(Raw, State->Progress.Level);
         Event.SkillNumber = Number;
         Event.Debuffs = Debuffs;
         Event.HitEffects = Rank.HitEffects;
-        if (bIceVines)
+        if (bIceVines || bIceLance)
             Event.HitEffects.CreatureBonusBase *= DamageMultiplier;
         else
             Event.HitEffects.ArmorIgnoreFraction = LowKunai ? Rank.BurstArmorIgnore : 0;
@@ -610,7 +628,7 @@ void ACelestCharacter::CompleteSkillCast()
             MulticastMeleeContactCut(TargetCenter, false, true);
         State->TriggerOwnAttackPassives();
         UE_LOG(LogTemp, Display, TEXT("[CelestSkill] %s nr=%d damage=%.3f mana=%.3f range=%.0fcm"),
-               bIceVines ? TEXT("direct magic") : TEXT("direct physical"), Number,
+               Physical ? TEXT("direct physical") : TEXT("direct magic"), Number,
                Damage, Rank.Mana, Rank.RangeCentimeters);
         return;
     }
@@ -631,6 +649,9 @@ void ACelestCharacter::CompleteSkillCast()
 
 void ACelestCharacter::FinishSkillAction(bool bCompleted)
 {
+    if (!bCompleted)
+        if (auto* Visual = CastAction.IceLanceVisual.Get())
+            Visual->Destroy();
     auto* Target=CastAction.FollowUpTarget.Get();
     auto* State=GetPlayerState<ACelestPlayerState>();
     if (bCompleted && CastAction.Kind==ECelestCastKind::Attack && IsValid(Target) && Target->IsAlive() &&

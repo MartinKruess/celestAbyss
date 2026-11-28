@@ -28,7 +28,6 @@ ACelestIceLanceV2Visual::ACelestIceLanceV2Visual()
     SetCanBeDamaged(false);
     SetReplicateMovement(false);
     SetNetCullDistanceSquared(FMath::Square(5000.0));
-    InitialLifeSpan = CelestIceLanceV2::Lifetime;
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.bAllowTickOnDedicatedServer = false;
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("CrystalRoot")));
@@ -61,8 +60,7 @@ bool ACelestIceLanceV2Visual::HasFormation()
     return Visual->Shards.Num() == UE_ARRAY_COUNT(Roots);
 }
 
-void ACelestIceLanceV2Visual::AtImpact(UWorld& World, const AActor& Target, const AActor* Caster,
-                                    const FVector& CastOrigin)
+FVector CelestIceLanceV2::ResolveGround(UWorld& World, const AActor& Target, const AActor& Caster)
 {
     FVector Ground = Target.GetActorLocation();
     float Radius = 0.0f;
@@ -71,28 +69,65 @@ void ACelestIceLanceV2Visual::AtImpact(UWorld& World, const AActor& Target, cons
     Ground.Z -= HalfHeight;
 
     FCollisionQueryParams Query(SCENE_QUERY_STAT(IceLanceV2Ground), false, &Target);
-    if (Caster)
-        Query.AddIgnoredActor(Caster);
+    Query.AddIgnoredActor(&Caster);
     FHitResult Trace;
-    if (World.LineTraceSingleByObjectType(Trace, Ground + FVector(0, 0, 45), Ground - FVector(0, 0, 55),
+    if (World.LineTraceSingleByObjectType(Trace, Ground + FVector(0, 0, 45), Ground - FVector(0, 0, 250),
                                           FCollisionObjectQueryParams(ECC_WorldStatic), Query))
         Ground = Trace.ImpactPoint;
 
-    const FRotator Rotation(0, (Ground - CastOrigin).Rotation().Yaw, 0);
+    return Ground;
+}
+
+bool CelestIceLanceV2::OverlapsEruption(const FVector& Ground, const AActor& Target)
+{
+    constexpr double Radius = 50.;
+    constexpr double Height = 140.;
+    const FVector Offset = Target.GetActorLocation() - Ground;
+    float TargetRadius = 0.f;
+    float TargetHalfHeight = 0.f;
+    Target.GetSimpleCollisionCylinder(TargetRadius, TargetHalfHeight);
+    return Offset.SizeSquared2D() <= FMath::Square(Radius + TargetRadius) &&
+           Offset.Z + TargetHalfHeight >= -20. && Offset.Z - TargetHalfHeight <= Height;
+}
+
+ACelestIceLanceV2Visual* ACelestIceLanceV2Visual::StartCast(UWorld& World, const FVector& Ground,
+                                                         const AActor& Caster, double CastSeconds)
+{
+    if (!HasFormation())
+        return nullptr;
+    const FRotator Rotation(0, (Ground - Caster.GetActorLocation()).Rotation().Yaw, 0);
     const FTransform Transform(Rotation, Ground);
     auto* Visual = World.SpawnActorDeferred<ACelestIceLanceV2Visual>(
         StaticClass(), Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
     if (Visual)
     {
         Visual->StartedAt = World.GetTimeSeconds();
+        Visual->CastDuration = CastSeconds;
+        Visual->InitialLifeSpan = CastSeconds + CelestIceLanceV2::Lifetime;
         Visual->FinishSpawning(Transform);
+        if (Visual->GetNetMode() != NM_DedicatedServer)
+            Visual->UpdateFormation();
     }
+    return Visual;
+}
+
+void ACelestIceLanceV2Visual::Erupt()
+{
+    if (!HasAuthority() || EruptedAt >= 0.)
+        return;
+    EruptedAt = GetWorld()->GetTimeSeconds();
+    SetLifeSpan(CelestIceLanceV2::Lifetime);
+    ForceNetUpdate();
+    if (GetNetMode() != NM_DedicatedServer)
+        UpdateFormation();
 }
 
 void ACelestIceLanceV2Visual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME_CONDITION(ACelestIceLanceV2Visual, StartedAt, COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestIceLanceV2Visual, CastDuration, COND_InitialOnly);
+    DOREPLIFETIME(ACelestIceLanceV2Visual, EruptedAt);
 }
 
 void ACelestIceLanceV2Visual::BeginPlay()
@@ -114,7 +149,46 @@ void ACelestIceLanceV2Visual::UpdateFormation()
 {
     const AGameStateBase* GameState = GetWorld()->GetGameState();
     const double Now = GameState ? GameState->GetServerWorldTimeSeconds() : GetWorld()->GetTimeSeconds();
-    PreviewAt(Now - StartedAt);
+    if (EruptedAt >= 0.)
+        PreviewEruption(FMath::Max(0., Now - EruptedAt));
+    else
+        PreviewCast(CastDuration > 0. ? (Now - StartedAt) / CastDuration : 1.);
+}
+
+void ACelestIceLanceV2Visual::UpdateGround(double Progress, bool bVisible)
+{
+    if (!ShelfClock) ShelfClock = Shelf->CreateDynamicMaterialInstance(0);
+    if (!FernClock) FernClock = Ferns->CreateDynamicMaterialInstance(0);
+    Ferns->SetVisibility(bVisible);
+    Shelf->SetVisibility(bVisible && Progress > .05);
+    const double Spread = .2 + .8 * Progress;
+    Shelf->SetRelativeScale3D(FVector(Spread, Spread, .015 + .985 * FMath::Square(Progress)));
+    Ferns->SetRelativeScale3D(FVector(Spread, Spread, 1.));
+    if (ShelfClock) ShelfClock->SetScalarParameterValue(TEXT("GrowthAge"), Progress * 2.5 / 3.);
+    if (FernClock) FernClock->SetScalarParameterValue(TEXT("GrowthAge"), .4 + 2.1 * Progress);
+}
+
+void ACelestIceLanceV2Visual::PreviewCast(double Progress)
+{
+    UpdateGround(FMath::Clamp(Progress, 0., 1.), true);
+    for (const auto& Shard : Shards)
+        Shard->SetVisibility(false);
+}
+
+void ACelestIceLanceV2Visual::PreviewEruption(double Age)
+{
+    const bool bActive = Age >= 0. && Age < CelestIceLanceV2::Lifetime;
+    UpdateGround(1., bActive);
+    const double MainGrowth = FMath::Clamp(Age / .2, 0., 1.);
+    Shards[0]->SetVisibility(bActive);
+    Shards[0]->SetRelativeScale3D(FVector(.45 + .55 * MainGrowth, .45 + .55 * MainGrowth,
+                                          .15 + .85 * (1. - FMath::Square(1. - MainGrowth))));
+    for (int32 I = 1; I < Shards.Num(); ++I)
+    {
+        Shards[I]->SetVisibility(bActive && Age + Onsets[0] > Onsets[I]);
+        Shards[I]->SetRelativeScale3D(CelestIceLanceV2::GrowthScale(Age + Onsets[0], Onsets[I])
+                                          .ComponentMax(FVector(.001)));
+    }
 }
 
 void ACelestIceLanceV2Visual::PreviewAt(double Age)
@@ -123,6 +197,7 @@ void ACelestIceLanceV2Visual::PreviewAt(double Age)
     if (!FernClock) FernClock = Ferns->CreateDynamicMaterialInstance(0);
     const bool bActive = Age >= 0. && Age < CelestIceLanceV2::Lifetime;
     Ferns->SetVisibility(bActive);
+    Ferns->SetRelativeScale3D(FVector::OneVector);
     Shelf->SetVisibility(bActive && Age >= .62);
     const double T = FMath::Clamp((Age-.70)/1.1, 0., 1.);
     Shelf->SetRelativeScale3D(FVector(1., 1., .015+.985*T*T*(3.-2.*T)));

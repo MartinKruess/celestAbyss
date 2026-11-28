@@ -22,6 +22,8 @@ struct FCelestCastContext
     int32 SupportPulses=0;
     TWeakObjectPtr<class ACelestCreature> Target;
     TWeakObjectPtr<class ACelestCreature> FollowUpTarget;
+    FVector IceLanceGround = FVector::ZeroVector;
+    TWeakObjectPtr<class ACelestIceLanceV2Visual> IceLanceVisual;
     FCelestTimedStrikeState TimedStrike;
     FTimerHandle Timer;
 };

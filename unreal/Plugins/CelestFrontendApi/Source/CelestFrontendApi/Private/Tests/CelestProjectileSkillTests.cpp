@@ -295,45 +295,73 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
   if(!It->IsActorBeingDestroyed()&&FMath::IsNearlyEqual(It->DamageSnapshot,89+State->Stats.Get(TEXT("magicalAttack")),1e-8))FoundWater=true;
  TestTrue(TEXT("New skill uses generic base-plus-attack construction"),FoundWater);
 
- // The V2 presentation replaces the comet for Ice Lance alone. The server
- // still resolves the same single contact and the visual cannot hit anything.
+ // A cast locks the ground position. Only a target present on release can be hit.
  State->Skills[0].Number=CelestIceLanceV2::Skill;
  State->Progress.ToolbarSkills[0].Number=CelestIceLanceV2::Skill;
+ auto& IceRank=State->Skills[0].ProjectileRanks[0];
+ IceRank.CastSeconds=.6;
  State->Mana.Current=100;
+ const FVector TargetStart=Target->GetActorLocation();
+ const double BeforeIce=Target->Health;
+ auto ActiveLance=[&]()
+ {
+     for(TActorIterator<ACelestIceLanceV2Visual> It(World);It;++It)
+         if(!It->IsActorBeingDestroyed())
+             return *It;
+     return static_cast<ACelestIceLanceV2Visual*>(nullptr);
+ };
+ auto MainSpike=[](ACelestIceLanceV2Visual& Lance)
+ {
+     TArray<UStaticMeshComponent*> Components;
+     Lance.GetComponents(Components);
+     UStaticMeshComponent* Main=nullptr;
+     for(auto* Part : Components)
+         if(Part->GetFName()==TEXT("Shard0"))
+             Main=Part;
+     return Main;
+ };
+
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ auto* Frost=ActiveLance();
+ if(TestNotNull(TEXT("Ice Lance places a frost formation before release"),Frost))
+ {
+     auto* Spike=MainSpike(*Frost);
+     TestTrue(TEXT("The spike is still hidden during the cast"),Spike && !Spike->IsVisible());
+ }
+ TestEqual(TEXT("Frost deals no damage during the cast"),Target->Health,BeforeIce);
+ Pawn->CancelSkillCast();
+ TestNull(TEXT("Cancellation removes the frost"),ActiveLance());
+ TestEqual(TEXT("A cancelled cast consumes no mana"),State->Mana.Current,100.);
+
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ Frost=ActiveLance();
+ const FVector LockedGround=Frost ? Frost->GetActorLocation() : FVector::ZeroVector;
+ Target->SetActorLocation(TargetStart+FVector(0,350,0));
+ Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Moving off the frost avoids all Ice Lance damage"),Target->Health,BeforeIce);
+ TestEqual(TEXT("A completed miss still spends mana"),State->Mana.Current,100.-IceRank.Mana);
+ TestTrue(TEXT("A completed miss starts cooldown"),State->SkillCooldownRemaining(CelestIceLanceV2::Skill,World->GetTimeSeconds())>0.);
+ if(TestNotNull(TEXT("A miss retains the formation"),Frost))
+ {
+     TestEqual(TEXT("The formation stays at the locked ground"),Frost->GetActorLocation(),LockedGround);
+     auto* Spike=MainSpike(*Frost);
+     TestTrue(TEXT("The spike erupts on release even on a miss"),Spike && Spike->IsVisible());
+     Frost->Destroy();
+ }
+
+ State->SkillCooldowns.RemoveAll([](const auto& Entry){return Entry.Number==CelestIceLanceV2::Skill;});
+ Target->SetActorLocation(TargetStart);
  Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
  Pawn->CompleteSkillCast();
- ACelestSkillProjectile* IceShot=nullptr;
+ const double ExpectedDamage=IceRank.BaseDamage+State->Stats.Get(TEXT("magicalAttack"));
+ TestEqual(TEXT("Ice Lance hits immediately on release"),Target->Health,BeforeIce-ExpectedDamage);
+ Pawn->CompleteSkillCast();
+ TestEqual(TEXT("Ice Lance resolves damage once"),Target->Health,BeforeIce-ExpectedDamage);
+ bool bIceProjectile=false;
  for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
-     if(It->SourceSkillNumber==CelestIceLanceV2::Skill)
-         IceShot=*It;
- if(TestNotNull(TEXT("Ice Lance uses the established projectile contact"),IceShot))
- {
-     TestTrue(TEXT("The V2 formation asset is installed"),ACelestIceLanceV2Visual::HasFormation());
-     TestEqual(TEXT("Ice Lance chooses its V2 presentation"),IceShot->Flight.VisualStyle,CelestIceLanceV2::ProjectileStyle);
-     TestFalse(TEXT("The comet is hidden for V2"),IceShot->Orb->IsVisible());
-     const double BeforeIce=Target->Health;
-     FHitResult Hit;
-     Hit.HitObjectHandle=FActorInstanceHandle(Target);
-     IceShot->Impact(Hit);
-     IceShot->Impact(Hit);
-     TestEqual(TEXT("Ice Lance contact still applies damage once"),Target->Health,BeforeIce-IceShot->DamageSnapshot);
-     int32 Formations=0;
-     for(TActorIterator<ACelestIceLanceV2Visual> It(World);It;++It)
-     {
-         ++Formations;
-         TArray<UStaticMeshComponent*> Components;
-         It->GetComponents(Components);
-         TestEqual(TEXT("Eight rooted crystals, frost and bed"),Components.Num(),10);
-         for (const UStaticMeshComponent* Component : Components)
-             TestEqual(TEXT("Neither ice mesh has damage collision"),Component->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
-         TestEqual(TEXT("The formation grows without stretching"),It->GetActorScale3D(),FVector::OneVector);
-     }
-     TestEqual(TEXT("One confirmed contact produces one V2 formation"),Formations,1);
-     TestEqual(TEXT("Delayed side crystal starts at its root"),CelestIceLanceV2::GrowthScale(.7,.83),FVector::ZeroVector);
-     TestTrue(TEXT("Main crystal accelerates upwards"),CelestIceLanceV2::GrowthScale(1.5,.4).Z < .6);
-     TestEqual(TEXT("All crystals reach full size at two seconds"),CelestIceLanceV2::GrowthScale(2.,1.08),FVector::OneVector);
-     TestEqual(TEXT("Final hold retains the crystal shape"),CelestIceLanceV2::GrowthScale(3.9,.4),FVector::OneVector);
- }
+     bIceProjectile |= It->SourceSkillNumber==CelestIceLanceV2::Skill;
+ TestFalse(TEXT("Ice Lance does not spawn any projectile"),bIceProjectile);
+
  // Physical prototype: genuine short-range hit, no ranged substitute or dash.
  State->Character.ClassKey=TEXT("villian");State->Skills[0].Number=27;State->Progress.ToolbarSkills[0].Number=27;
  FCelestStatValue PhysicalAttack;PhysicalAttack.Key=TEXT("physicalAttack");PhysicalAttack.Value=80;State->Stats.Values.Add(PhysicalAttack);

@@ -156,12 +156,21 @@ def make_review(focus=None):
     lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
     ice = actors.spawn_actor_from_class(lance_class, stations[ICE_LANCE])
     ice.set_actor_label("Eislanze 29")
+    catalog = json.loads((ROOT / "data/skills.json").read_text(encoding="utf-8"))
+    lance_cast = next(skill["castTimeSeconds"] for skill in catalog if skill["nr"] == ICE_LANCE)
+
+    def update_lance(age):
+        if age < lance_cast:
+            ice.preview_cast(age / lance_cast)
+        else:
+            ice.preview_eruption(age - lance_cast)
+
     vines = IceVinesPreview(actors, stations[ICE_VINES])
     sphere = WaterSpherePreview(actors, stations[WATER_SPHERE], review_water(), sphere_material, shards_material)
     energy = EnergyStrikePreview(actors, stations[ENERGY_STRIKE])
     permafrost = PermafrostActivationPreview(actors, stations[PERMAFROST], 1.65 if focus is None else 1.)
     assimilation = AssimilationPreview(actors, stations[ASSIMILATION])
-    previews = {ICE_LANCE: (ice.preview_at, 4.), ICE_VINES: (vines.update, VINES_FINISH),
+    previews = {ICE_LANCE: (update_lance, lance_cast + 4.), ICE_VINES: (vines.update, VINES_FINISH),
                 WATER_SPHERE: (sphere.update, SPHERE_FINISH), ENERGY_STRIKE: (energy.update, ENERGY_FINISH),
                 PERMAFROST: (permafrost.update, PERMAFROST_FINISH), ASSIMILATION: (assimilation.update, ASSIMILATION_FINISH)}
     if focus in (None, LUNAR):
@@ -183,7 +192,7 @@ def make_review(focus=None):
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({
         "active": [title.get_actor_label() for title in labels],
-        "healingLoops": len(effects), "iceLoops": ["Eislanze – Kristallwachstum", "Eisranken"],
+        "healingLoops": len(effects), "iceLoops": ["Eislanze – Bodenfrost und Ausbruch", "Eisranken"],
         "projectileLoops": ["Kristallisierte Wassersphäre", "Energieschlag"], "gap": GAP_SECONDS,
         "selfBuffLoops": ["Permafrost – Aktivierung", "Assimilation"],
         "fieldPreviews": ["Frostschauer"] if snow else [],
@@ -199,7 +208,11 @@ def make_review(focus=None):
         PERMAFROST: [("permafrost-flakes-start", .13), ("permafrost-flakes-fall", .33),
                      ("permafrost-flakes-fade", .61)],
         ASSIMILATION: [("assimilation-mana-blue", .58)],
-        ICE_LANCE: [("ice-lance-frost-start", .19), ("ice-lance-frost-branches", .48), ("ice-lance-frost-sheet", 1.18), ("ice-lance-phase1", 1.), ("ice-lance-phase2", 1.5), ("ice-lance-final", 2.)],
+        ICE_LANCE: [("ice-lance-frost-start", lance_cast * .2),
+                    ("ice-lance-frost-branches", lance_cast * .55),
+                    ("ice-lance-frost-sheet", lance_cast * .9),
+                    ("ice-lance-eruption", lance_cast + .1),
+                    ("ice-lance-final", lance_cast + 1.6)],
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],

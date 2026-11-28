@@ -139,7 +139,16 @@ Die Sichel wird auf Schulterhöhe freigegeben und fliegt ohne vorgegebene
 Abschusskurve auf das Ziel zu. Bei Bewegung verfolgt sie das Ziel im Rahmen
 der vorhandenen Projektilreichweite.
 
-### Energieschlag (36) und Eisranken (30)
+### Eislanze (29), Eisranken (30) und Energieschlag (36)
+
+Bei Eislanze markiert der Dedicated beim Castbeginn den Boden unter dem
+anvisierten Gegner. Frost breitet sich während der effektiven Castzeit auf
+dieser festen Stelle aus. Beim Castende bricht die Spitze dort aus, auch
+wenn der Gegner ausgewichen ist. Nur das anvisierte Ziel erhält den
+einmaligen Treffer und den Rüstungseffekt, wenn es noch im Trefferbereich
+steht. Ein abgeschlossener Fehlschlag verbraucht Mana und startet den
+Cooldown. Ein abgebrochener Cast entfernt den Bodenfrost. Die Druiden-Galerie
+zeigt beide Phasen mit der Grundcastzeit von 0,6 Sekunden.
 
 Druide und Heiler verwenden für Energieschlag dieselbe warmweiße
 Projektil- und Trefferoptik aus der gemeinsamen Vorschau. Der Flug startet

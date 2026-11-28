@@ -163,10 +163,18 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     preview_actors = TransientActors(actors)
     lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
     lance = preview_actors.spawn_actor_from_class(lance_class, stations[29])
-    lance.set_actor_label("Eislanze – Kristallwachstum")
+    lance.set_actor_label("Eislanze – Bodenfrost und Ausbruch")
+    lance_cast = next(skill["castTimeSeconds"] for skill in skills if skill["nr"] == 29)
+
+    def update_lance(age):
+        if age < lance_cast:
+            lance.preview_cast(age / lance_cast)
+        else:
+            lance.preview_eruption(age - lance_cast)
+
     vines = IceVinesPreview(preview_actors, stations[30])
     energy = EnergyStrikePreview(preview_actors, stations[36])
-    previews = [(lance.preview_at, 4., 2.0), (vines.update, VINES_FINISH, .8),
+    previews = [(update_lance, lance_cast + 4., lance_cast + 1.6), (vines.update, VINES_FINISH, .8),
                 (energy.update, ENERGY_FINISH, .43)]
     water = WaterPowerPreview(preview_actors, stations[193])
     previews.append((water.update, WATER_FINISH, .87))
