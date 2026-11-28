@@ -65,7 +65,6 @@ class ManaExplosionPreview:
     BURST_SECONDS = .62
     HIP_HEIGHT = 92.
     DISPLAY_RADIUS = 235.
-    SPARK_COUNT = 54
 
     def __init__(self, actors, editor, origin, skill):
         self.editor = editor
@@ -100,11 +99,16 @@ class ManaExplosionPreview:
         self.sparks.set_cast_shadow(False)
         self.spark_tint = u.MaterialLibrary.create_dynamic_material_instance(self.particles, self.surface)
         self.sparks.set_material(0, self.spark_tint)
-        self.sparks.add_instances([u.Transform()] * self.SPARK_COUNT, False, True)
         rng = Random(219)
-        self.seeds = [(rng.uniform(0., .85) * self.cast, rng.uniform(0., math.tau),
-                       rng.uniform(-42., 55.), rng.uniform(60., 105.), rng.uniform(1.15, 2.65),
-                       rng.uniform(-.9, 1.2)) for _ in range(self.SPARK_COUNT)]
+        self.seeds = self.particle_seeds(rng, 54, (-42., 55.), start_radius=15., travel=.44, vertical_lag=0.)
+        self.seeds += self.particle_seeds(rng, 54, (45., 66.), start_radius=24., travel=.66, vertical_lag=.75)
+        self.seeds += self.particle_seeds(rng, 32, (-47., -23.), start_radius=22., travel=.59, vertical_lag=.65)
+        self.sparks.add_instances([u.Transform()] * len(self.seeds), False, True)
+
+    def particle_seeds(self, rng, count, height_range, start_radius, travel, vertical_lag):
+        return [(rng.uniform(0., .85) * self.cast, rng.uniform(0., math.tau),
+                 rng.uniform(*height_range), rng.uniform(60., 105.), rng.uniform(1.15, 2.65),
+                 rng.uniform(-.9, 1.2), start_radius, travel, vertical_lag) for _ in range(count)]
 
     def card(self, actors, mesh, name, mode):
         actor = actors.spawn_actor_from_class(u.StaticMeshActor, self.hips)
@@ -168,12 +172,13 @@ class ManaExplosionPreview:
     def update_particles(self, age, burst, outward):
         transforms = []
         cast_age = min(age, self.cast)
-        for delay, angle, height, outer_radius, size, lift in self.seeds:
-            progress = min(max((cast_age - delay) / min(.44, self.cast - delay), 0.), 1.)
+        for delay, angle, height, outer_radius, size, lift, start_radius, travel, vertical_lag in self.seeds:
+            progress = min(max((cast_age - delay) / min(travel, self.cast - delay), 0.), 1.)
             curve = progress * progress * (3. - 2. * progress)
-            radius = 15. + (outer_radius - 15.) * curve + (self.DISPLAY_RADIUS - outer_radius) * outward
+            radius = start_radius + (outer_radius - start_radius) * curve + (self.DISPLAY_RADIUS - outer_radius) * outward
             heading = angle + 1.6 * progress + .9 * min(max(0., cast_age - delay - .32), .6) + .27 * outward
-            z = height * (1. - curve) + lift * (7. + outward * 31.)
+            height_progress = curve * (1. - vertical_lag + vertical_lag * curve)
+            z = height * (1. - height_progress) + lift * (7. + outward * 31.)
             size = .01 * size * min(progress * 5., 1.) * (1. - burst) ** 1.2
             transforms.append(u.Transform(
                 location=self.hips + u.Vector(radius * math.cos(heading), radius * math.sin(heading), z),
