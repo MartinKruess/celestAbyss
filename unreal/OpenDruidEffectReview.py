@@ -205,7 +205,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     previews.append((rain.update, rain.finish, rain.first_hit + .16))
     preview_numbers.add(9)
     vacuum_skill = next(skill for skill in skills if skill["nr"] == 118)
-    vacuum = VacuumImpulsePreview(preview_actors, stations[118], vacuum_skill, display_scale=.40)
+    vacuum = VacuumImpulsePreview(preview_actors, editor, stations[118], vacuum_skill, display_scale=.40)
     previews.append((vacuum.update, vacuum.finish, vacuum.cast + 1.7))
     preview_numbers.add(118)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
@@ -229,9 +229,11 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 118:
         focus_update = vacuum.update
-        shots = [("vakuumimpuls-vor-sog", vacuum.cast - .1),
-                 ("vakuumimpuls-nebel", vacuum.cast + 1.6),
-                 ("vakuumimpuls-nebel-spaeter", vacuum.cast + 2.25)]
+        shots = [("vakuumimpuls-kugel-beginn", vacuum.cast + 1.05),
+                 ("vakuumimpuls-kugel-verdichtet", vacuum.field_end - 1.8),
+                 ("vakuumimpuls-kritischer-punkt", vacuum.field_end - .04),
+                 ("vakuumimpuls-schockwelle", vacuum.field_end + .18),
+                 ("vakuumimpuls-schockwelle-ausklang", vacuum.field_end + .43)]
     elif focus == 9:
         focus_update = rain.update
         shots = [("aetherregen-regelregen", rain.cast + .9),
