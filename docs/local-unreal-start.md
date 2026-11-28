@@ -140,6 +140,13 @@ Schultern. Nach dem Treffer erscheint der Standard-Heileffekt beim
 Anwender und beim Verbündeten im Feld. Die Figuren und ihre Treffer sind
 Teil der Vorschau.
 
+Für die spätere Körperzonen-Anbindung den Dampf an der von oben erreichten
+Oberfläche der tatsächlich im Feld liegenden Zonen erzeugen. Am Schwanz
+eines ausgestreckten Basilisken bleibt der Effekt beim Schwanz. Liegen bei
+einem eingerollten Basilisken Kopf, Rücken und Schwanz im Feld, kann der
+Dampf an allen drei Stellen erscheinen. Der Basilisk zählt dabei pro Tick
+als ein getroffener Gegner für Schaden und daraus berechnete Heilung.
+
 ### Windschlitzer (221)
 
 `OpenDruidEffectReview.py --focus-wind` stellt die Kamera auf den Windschlitzer

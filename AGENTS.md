@@ -46,6 +46,23 @@ Ausschlussliste steht in `unreal/ClassEffectReview.py`. Gezielt benötigte
 Begleiter-Prüfungen in den eigenen Vorschauen durchführen. Klasseneigene Skills
 wie Naturgeist bleiben Teil ihrer Klassengalerie.
 
+## Körperzonen und Trefferbilder
+
+Bei neuen oder überarbeiteten Gegnern, Angriffen und Treffereffekten die
+Körperzonen mitdenken, besonders bei großen, langen und nicht humanoiden
+Kreaturen. Zonen nach der Anatomie des Modells wählen. Welche Zone ein
+Angriff erreicht, ergibt sich aus seiner Reichweite, Richtung und Fläche
+sowie aus der aktuellen Pose des Gegners. Bei einem stehenden großen Drachen
+kann der Nahkampf etwa Beine, Füße und Schwanz erreichen, während Fernangriffe
+auch höher liegende Zonen wie die Schulter erreichen können. Knien, ein
+Zusammenbruch oder Einrollen können andere Zonen erreichbar machen.
+
+Treffereffekte an der tatsächlich erreichten Stelle zeigen. Flächeneffekte
+können mehrere überlappende Zonen derselben Kreatur sichtbar treffen.
+Körperzonen legen die Position der Darstellung fest. Schadenshöhe und
+Trefferanzahl folgen weiterhin den Regeln des Skills. Bei der Sichtprüfung
+großer Gegner auch einen Treffer abseits des Kopfes prüfen.
+
 ## Animationen
 
 Bei Arbeiten an Charakteranimationen, Posen, Bewegungsbahnen, Retargeting oder der Abstimmung von Animation und Zaubereffekt zuerst [den Animations-Skill](.agents/skills/character-animation/SKILL.md) lesen und anwenden.
