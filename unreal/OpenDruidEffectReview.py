@@ -67,7 +67,7 @@ def label(actors, material, name, text, origin, facing, size, color):
     return actor
 
 
-def build(actors, skills, camera):
+def build(actors, skills, camera, *, station_tag=STATION_TAG, folder_name="Druiden-Skills", captions=None):
     cube = u.load_asset("/Engine/BasicShapes/Cube")
     text = u.load_asset("/Engine/EngineMaterials/DefaultTextMaterialTranslucent")
     rows = (len(skills) + COLUMNS - 1) // COLUMNS
@@ -86,16 +86,20 @@ def build(actors, skills, camera):
         number = skill["nr"]
         row, column = divmod(index, COLUMNS)
         origin = u.Vector(((COLUMNS - 1) / 2 - column) * STEP_X, row * STEP_Y, 0)
-        folder = f"Druiden-Skills/{number:03d} {skill['skillName_de']}"
+        folder = f"{folder_name}/{number:03d} {skill['skillName_de']}"
         station = spawn(actors, u.TargetPoint, f"{number:03d} {skill['skillName_de']}", origin)
-        station.set_editor_property("tags", [STATION_TAG, str(number)])
+        station.set_editor_property("tags", [station_tag, str(number)])
         station.set_folder_path(folder)
         pad = box(actors, cube, "Effektfläche", origin + u.Vector(0, 0, -4), u.Vector(5.45, 3.65, .08))
         pad.set_folder_path(folder)
-        title = label(actors, text, "Skillname", skill["skillName_de"], origin + u.Vector(0, -166, 62),
-                      facing, 46, (247, 250, 255))
+        name = skill["skillName_de"]
+        size = min(46, 900 / len(name)) if captions else 46
+        title = label(actors, text, "Skillname", name, origin + u.Vector(0, -166, 62),
+                      facing, size, (247, 250, 255))
         title.set_folder_path(folder)
-        if number in SHARED_PREVIEWS:
+        if captions is not None:
+            status, color = captions[number]
+        elif number in SHARED_PREVIEWS:
             status, color = "Gemeinsame Vorschau", (140, 228, 246)
         else:
             status, color = "Sichtung offen", (255, 215, 151)
@@ -109,8 +113,8 @@ class TransientActors:
         self.actors = actors
         self.spawned = []
 
-    def spawn_actor_from_class(self, actor_class, origin):
-        actor = self.actors.spawn_actor_from_class(actor_class, origin, u.Rotator(), True)
+    def spawn_actor_from_class(self, actor_class, origin, rotation=None):
+        actor = self.actors.spawn_actor_from_class(actor_class, origin, rotation if rotation is not None else u.Rotator(), True)
         self.spawned.append(actor)
         actor.set_folder_path("Vorschau im Editor")
         return actor

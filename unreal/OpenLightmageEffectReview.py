@@ -1,0 +1,178 @@
+"""Build or open the saved Lightmage effect gallery in Unreal Editor."""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import unreal as u
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "unreal"))
+
+from ClassEffectReview import STANDARD_COMPANION_SKILLS
+from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
+from EtherRainPreview import EtherRainPreview
+from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
+from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
+
+
+MAP = "/Game/Combat/Previews/L_LightmageEffectReview"
+TAG = "CelestLightmageEffectStation"
+SHARED = {9: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
+          41: "Standardheilung", 101: "Heiler"}
+GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
+OPEN = {117, 211, 215, 216, 228}
+
+
+def active_skills():
+    data = ROOT / "data"
+    lineages = json.loads((data / "class-lineages.json").read_text(encoding="utf-8"))
+    lineage = next(item for item in lineages if item["key"] == "luminet")
+    names = set(lineage["baseAliases"]) | set(lineage["advancedAliases"])
+    catalog = json.loads((data / "skills.json").read_text(encoding="utf-8"))
+    skills = [row for row in catalog if row["type"] != "passive" and row["nr"] not in STANDARD_COMPANION_SKILLS
+              and names.intersection(row["charClass"])]
+    assert {row["nr"] for row in skills} == SHARED.keys() | GAMEPLAY | OPEN, "Lichtmagier-Galeriebestand abgleichen"
+    return sorted(skills, key=lambda row: (0 if row["nr"] in SHARED else 1 if row["nr"] in GAMEPLAY else 2, row["nr"]))
+
+
+def prepare_map(editor, actors, levels, skills):
+    center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
+    camera = u.Vector(0, -1650, 2340)
+    if not u.EditorAssetLibrary.does_asset_exist(MAP):
+        assert levels.new_level(MAP), MAP
+        captions = {number: (f"Vorhanden: {source}", (140, 228, 246)) for number, source in SHARED.items()}
+        captions.update({number: ("Im Spiel · Optik offen", (255, 217, 149)) for number in GAMEPLAY})
+        captions.update({number: ("Spielanbindung offen", (255, 180, 153)) for number in OPEN})
+        build(actors, skills, camera, station_tag=TAG, folder_name="Lichtmagier-Skills", captions=captions)
+        editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
+        assert levels.save_current_level(), MAP
+    elif editor.get_editor_world().get_name() != MAP.rsplit("/", 1)[1]:
+        assert levels.load_level(MAP), MAP
+
+    stations = {}
+    for actor in actors.get_all_level_actors():
+        tags = [str(tag) for tag in actor.get_editor_property("tags")]
+        if TAG in tags:
+            number = int(tags[1])
+            assert number not in stations, number
+            stations[number] = actor.get_actor_location()
+    assert stations.keys() == {row["nr"] for row in skills}, "Gespeicherte Stationen passen nicht zum Katalog"
+    return stations, camera, center
+
+
+def make_previews(actors, editor, stations, skills, focus):
+    previews = {}
+    if focus in (None, 9):
+        rain = EtherRainPreview(actors, editor, stations[9], skills[9], 1. if focus else .58)
+        previews[9] = (rain.update, rain.finish, rain.first_hit + .36)
+    if focus in (None, 29):
+        lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
+        ice = actors.spawn_actor_from_class(lance_class, stations[29])
+        ice.set_actor_label("Eislanze – Bodenfrost und Ausbruch")
+        cast = skills[29]["castTimeSeconds"]
+
+        def update_lance(age):
+            if age < cast:
+                ice.preview_cast(age / cast)
+            else:
+                ice.preview_eruption(age - cast)
+
+        previews[29] = (update_lance, cast + 4., cast + .28)
+    if focus in (None, 36):
+        energy = EnergyStrikePreview(actors, stations[36])
+        previews[36] = (energy.update, ENERGY_FINISH, ENERGY_HIT + .05)
+    if focus in (None, 41):
+        origin = stations[41]
+        mesh = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
+        figure = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin)
+        figure.set_actor_label("Erste Hilfe – Empfänger")
+        figure.skeletal_mesh_component.set_skeletal_mesh_asset(mesh)
+        visual = actors.spawn_actor_from_class(u.load_class(None, "/Script/CelestFrontendApi.CelestHealingVisual"), origin)
+        visual.start(figure, 0)
+
+        def update_heal(age):
+            visual.preview_at(age, editor.get_level_viewport_camera_info()[0])
+
+        previews[41] = (update_heal, 1.2, .38)
+    if focus in (None, 101):
+        sword = LightSwordPreview(actors, stations[101], 1. if focus else .24)
+        previews[101] = (sword.update, SWORD_FINISH, SWORD_HIT + .04)
+    return previews
+
+
+def open_review(focus=None, *, build_only=False, capture=False):
+    editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
+    actors = u.get_editor_subsystem(u.EditorActorSubsystem)
+    levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
+    assert not editor.get_game_world(), "Bitte den Spielmodus vor dem Kartenwechsel beenden."
+    skills = active_skills()
+    rows = {row["nr"]: row for row in skills}
+    assert focus is None or focus in rows, focus
+
+    previous = getattr(u, "_celest_lightmage_review", None)
+    if previous:
+        previous()
+    stations, camera, center = prepare_map(editor, actors, levels, skills)
+    report = ROOT / "tmp/lightmage-effect-review"
+    report.mkdir(parents=True, exist_ok=True)
+    (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
+        {"number": n, "name": rows[n]["skillName_de"], "position": at.to_tuple(), "previewSource": SHARED.get(n),
+         "runtime": n not in OPEN} for n, at in stations.items()]}, ensure_ascii=False, indent=2), encoding="utf-8")
+    u.log(f"LIGHTMAGE_GALLERY_READY stations={len(stations)} reusable={len(SHARED)}")
+    if build_only:
+        return
+
+    world = editor.get_editor_world()
+    pool = TransientActors(actors)
+    if focus is not None:
+        origin = stations[focus]
+        camera = origin + (u.Vector(-65, -1180, 485) if focus == 101 else u.Vector(55, -775, 305))
+        center = origin + u.Vector(0, 0, 190 if focus == 101 else 85)
+    editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
+    viewport = levels.get_active_viewport_config_key()
+    levels.editor_set_game_view(True, viewport)
+    levels.set_level_viewport_fov(62 if focus else 66, viewport)
+    actors.clear_actor_selection_set()
+    for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
+        u.SystemLibrary.execute_console_command(world, command)
+    previews = make_previews(pool, editor, stations, rows, focus)
+    started = time.monotonic()
+    next_frame = 0.
+    captured_at = None
+
+    def cleanup():
+        u.unregister_slate_post_tick_callback(handle)
+        if editor.get_editor_world() == world:
+            for actor in pool.spawned:
+                if u.SystemLibrary.is_valid(actor):
+                    actors.destroy_actor(actor)
+        del u._celest_lightmage_review
+
+    def tick(_delta):
+        nonlocal next_frame, captured_at
+        if editor.get_editor_world() != world:
+            cleanup()
+            return
+        elapsed = time.monotonic() - started
+        if elapsed < next_frame:
+            return
+        next_frame = elapsed + 1. / 30.
+        hold_pose = capture and (captured_at is None or elapsed < captured_at + .5)
+        for update, duration, sample in previews.values():
+            update(sample if hold_pose else elapsed % (duration + 1.))
+        if capture and captured_at is None and elapsed >= 2.:
+            captured_at = elapsed
+            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "overview.png"))
+
+    handle = u.register_slate_post_tick_callback(tick)
+    u._celest_lightmage_review = cleanup
+    u.log(f"LIGHTMAGE_PREVIEWS_READY loops={len(previews)}")
+
+
+if __name__ == "__main__":
+    command = u.SystemLibrary.get_command_line()
+    focus = next((int(arg.split("=", 1)[1]) for arg in sys.argv if arg.startswith("--focus=")), None)
+    open_review(focus, build_only="-CelestBuildLightmageReview" in command,
+                capture="-CelestCaptureLightmageReview" in command)

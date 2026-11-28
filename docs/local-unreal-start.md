@@ -102,6 +102,25 @@ Jürgen und Tanky erfolgreich. Vor der Installation Schurki regulär gespeichert
 (Level 64 in Charakterauswahl bestätigt). Editor nach Prüfungen geschlossen.
 Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runtime.md`.
 
+## Lichtmagier-Effektgalerie
+
+`/Game/Combat/Previews/L_LightmageEffectReview` enthält 17 Stationen für die
+aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
+`py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` die fünf
+vorhandenen Effektvorschauen. `--focus=101` zoomt zum Schwert des Lichts.
+Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
+den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
+
+| Stand | Stationen |
+| --- | --- |
+| Vorhandene Vorschau | Ätherregen (9) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
+| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Festigung des Glaubens (74), Aura Unterdrückung (165), Strafendes Licht (213), Göttliche Nova (217), Licht kristallenes Gefängnis (218), Luminus (231) |
+| Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
+
+Göttliche Nova ist auch beim Heiler spielbar. Ihre eigene Darstellung kann
+für beide Klassen gemeinsam entwickelt werden. Bei Ätherregen sind die
+Gruppenheilung und die Dampfzuordnung nach Körperzonen weiterhin offen.
+
 ## Druiden-Effektgalerie
 
 `/Game/Combat/Previews/L_DruidEffectReview` enthält 15 Stationen für aktive
