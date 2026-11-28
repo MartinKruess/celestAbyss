@@ -334,6 +334,7 @@ private:
     UFUNCTION() void OnRep_Sitting();
     TWeakObjectPtr<class ACelestWaterSphereVisual> WaterSphereGathering;
     TWeakObjectPtr<class ACelestDruidSkillVisual> WindSlasherGathering;
+    TWeakObjectPtr<class ACelestDruidPresentation> DruidGathering;
     void SetSitting(bool bNewSitting);
     void PlaySittingLoop();
     TWeakObjectPtr<UAnimMontage> SittingMontage;

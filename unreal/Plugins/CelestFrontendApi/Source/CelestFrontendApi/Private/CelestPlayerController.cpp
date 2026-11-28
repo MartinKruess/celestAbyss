@@ -179,7 +179,7 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
     const auto& Rank=Skill->ProjectileRanks[Skill->LearnedLevel-1];
     if (Rank.AreaRadiusCentimeters>0 || Skill->Number==230 || Skill->Number==8 || Skill->Number==40 ||
         Skill->Number==99 || Skill->Number==106 || Skill->Number==109 || Skill->Number==127 ||
-        Skill->Number==180 || Skill->Number==227 || Skill->Number==258)
+        Skill->Number==180 || Skill->Number==219 || Skill->Number==227 || Skill->Number==258)
     {
         if (auto* Selected=TrainingTarget.Get(); Selected && State->CanAffordSkillMana(Rank.Mana,Skill->Number))
             CharacterPawn->ServerOrderCompanionAttack(Selected);

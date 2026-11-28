@@ -1,6 +1,8 @@
 #include "CelestBatchArea.h"
 #include "CelestHealerIceVisual.h"
 #include "CelestHealerSkillVisual.h"
+#include "CelestDruidPresentation.h"
+#include "CelestHealingVisual.h"
 #include "CelestButcherPresentation.h"
 #include "CelestSpatialTargets.h"
 #include "CelestCharacter.h"
@@ -51,7 +53,7 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
 {
     FCelestAreaPlan Out;
     Out.Radius = N(Json, TEXT("radius"));
-    Out.MagicalBaseDamage = Number == CelestButcher::ShockwaveSkill ? N(Json, TEXT("magicalBaseDamage")) : 0.;
+    Out.MagicalBaseDamage = N(Json, TEXT("magicalBaseDamage"));
     Out.InnerRadius = N(Json, TEXT("innerRadius"));
     Out.Length = N(Json, TEXT("length"));
     Out.Width = N(Json, TEXT("width"));
@@ -118,12 +120,12 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
     }
     Out.bFollowCaster = Number == 99;
     Out.bPlatform = Number == 258;
-    Out.bSnapshotFirstPulse = Number == 48;
+    Out.bSnapshotFirstPulse = Number == 48 || Number == 212;
     return Out;
 }
 bool Known(int32 N)
 {
-    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 118, 127, 180, 217, 227, 235, 239, 256, 258})
+    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 118, 127, 180, 212, 217, 219, 227, 235, 239, 256, 258})
         if (N == V)
             return true;
     return false;
@@ -180,7 +182,7 @@ bool CelestBatchArea::Validate(const TSharedPtr<FJsonObject> &P, int32 Number)
     if (P->HasField(TEXT("magicalBaseDamage")))
     {
         double Magic;
-        if (Number != CelestButcher::ShockwaveSkill ||
+        if ((Number != CelestButcher::ShockwaveSkill && Number != 212) ||
             !P->TryGetNumberField(TEXT("magicalBaseDamage"), Magic) || !FMath::IsFinite(Magic) ||
             Magic < 0. || Magic > 1e9)
             return false;
@@ -337,7 +339,7 @@ ACelestBatchArea::ACelestBatchArea()
     PlatformMesh->SetVisibility(false);
 }
 bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32 Num, const FCelestProjectileRank &R,
-                                  const TSharedPtr<FJsonObject> &P, double Sacrificed)
+                                  const TSharedPtr<FJsonObject> &P, double Sacrificed, double ManaSpent)
 {
     if (!HasAuthority() || !IsValid(C) || !CelestBatchArea::Validate(P, Num))
         return false;
@@ -350,6 +352,7 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     Rank = R;
     Execution = CompileAreaPlan(P, Num);
     SacrificedHealth = Sacrificed;
+    SacrificedMana = ManaSpent;
     LifeId = State->CombatLifeId;
     ActionId = State->BeginTargetPassiveAction(Num);
     StartedAt = GetWorld()->GetTimeSeconds();
@@ -397,6 +400,21 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
         C->SetBase(PlatformMesh);
         ForceNetUpdate();
     }
+    if (Num == 9 && IsValid(T))
+    {
+        const FVector Ground = ACelestDruidPresentation::Ground(*T);
+        FVector Center, Extent;
+        T->GetActorBounds(false, Center, Extent);
+        const double Height = FMath::Max(350., Center.Z + Extent.Z - Ground.Z + 150.);
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Rain, Ground, Execution.Duration,
+                                      nullptr, Execution.Radius, Height);
+    }
+    else if (Num == 118 && IsValid(T))
+    {
+        DruidFloor = ACelestDruidPresentation::Ground(*T);
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Vacuum, DruidFloor,
+                                      Execution.Duration, nullptr, Execution.PullRadius);
+    }
     Tick(0);
     return true;
 }
@@ -434,6 +452,10 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     BeginSkillAction(CastSeconds);
     if (Target)
         MulticastArrowFacing(Target->GetActorLocation());
+    if (CastSeconds > 0. && (Skill.Number == 212 || Skill.Number == 219))
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(),
+            Skill.Number == 212 ? EDruidLook::SkyGather : EDruidLook::ManaGather,
+            GetActorLocation(), CastSeconds, this);
     if (bButcherShockwave)
         MulticastButcherShockwaveStart(Skill.Number, float(CastSeconds));
     if (CastSeconds <= 0)
@@ -462,7 +484,8 @@ void ACelestCharacter::CompleteBatchArea()
         return;
     }
     const double Sacrifice = State->Health.Maximum * N(P, TEXT("healthFraction"));
-    if (!State->CanPayAttackSkill(Rank.Mana, Sacrifice))
+    const double ManaCost = Num == 219 ? State->Mana.Current : Rank.Mana;
+    if (!State->CanPayAttackSkill(ManaCost, Sacrifice))
     {
         CancelSkillCast();
         return;
@@ -475,7 +498,7 @@ void ACelestCharacter::CompleteBatchArea()
         CancelSkillCast();
         return;
     }
-    if (!State->PayAttackSkill(Rank.Mana, Sacrifice))
+    if (!State->PayAttackSkill(ManaCost, Sacrifice))
     {
         Area->Destroy();
         CancelSkillCast();
@@ -493,7 +516,7 @@ void ACelestCharacter::CompleteBatchArea()
     }
     State->StatsChanged.Broadcast();
     State->ForceNetUpdate();
-    if (!Area->Initialize(this, Target, Num, Rank, P, Sacrifice))
+    if (!Area->Initialize(this, Target, Num, Rank, P, Sacrifice, Num == 219 ? ManaCost : 0.))
     {
         Area->Destroy();
         return;
@@ -592,6 +615,17 @@ void ACelestBatchArea::Tick(float Delta)
         }
     }
     const auto &Phases = Execution.Phases;
+    if (Number == 9 && Phases.IsValidIndex(PhaseIndex) && RainPreparedPhase != PhaseIndex &&
+        Age >= Phases[PhaseIndex].At - .20)
+    {
+        RainPreparedPhase = PhaseIndex;
+        RainTargets.Reset();
+        for (ACelestCreature* Target : PulseTargets(Phases[PhaseIndex]))
+        {
+            RainTargets.Add(Target);
+            ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::RainSteam, Target->GetActorLocation(), .53, Target);
+        }
+    }
     while (PhaseIndex < Phases.Num() && Phases[PhaseIndex].At <= Age + 1e-6)
     {
         const auto Phase = Phases[PhaseIndex++];
@@ -648,13 +682,12 @@ void ACelestBatchArea::Tick(float Delta)
     if (PhaseIndex >= Phases.Num() && Age >= FMath::Max(Execution.Duration, Phases.Last().At))
         Destroy();
 }
-void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
+TArray<ACelestCreature*> ACelestBatchArea::PulseTargets(const FCelestAreaPhase& Phase) const
 {
     auto *C = Caster.Get();
-    auto *State = C ? C->GetPlayerState<ACelestPlayerState>() : nullptr;
-    if (!State)
-        return;
     TArray<ACelestCreature *> Candidates;
+    if (!C)
+        return Candidates;
     const auto Mode = Phase.Mode;
     if (Mode == TEXT("primary") || Mode == TEXT("plate"))
     {
@@ -676,8 +709,37 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
         Max = CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation()) ? 1 : 0;
     if ((Max > 0 || Execution.bGroupTargets) && Candidates.Num() > Max)
         Candidates.SetNum(Max);
+    return Candidates;
+}
+
+void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
+{
+    auto *C = Caster.Get();
+    auto *State = C ? C->GetPlayerState<ACelestPlayerState>() : nullptr;
+    if (!State)
+        return;
+    TArray<ACelestCreature*> Candidates;
+    if (Number == 9 && RainPreparedPhase == PhaseIndex - 1)
+    {
+        const auto Visibility = AreaVisibilityQuery(GetWorld(), this, C);
+        if (CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation()))
+            for (const auto& Weak : RainTargets)
+                if (auto* Target = Weak.Get(); Target && !Target->bDead && !CelestDevMap::IsInTown(Target) &&
+                    CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()) &&
+                    VisibleFromArea(GetWorld(), AreaCenter(), Target, Visibility))
+                    Candidates.Add(Target);
+    }
+    else
+        Candidates = PulseTargets(Phase);
+    const auto Mode = Phase.Mode;
+    const auto Query = AreaVisibilityQuery(GetWorld(), this, C);
+    if (Number == 118 && PhaseIndex > 1)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::PressureWave,
+            DruidFloor, .72, nullptr, Execution.Radius);
+    else if (Number == 219)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::ManaBurst, C->GetActorLocation(), .62, C, Execution.Radius);
     const bool Physical = Phase.bPhysical;
-    const double Base = Phase.Base + SacrificedHealth * Execution.SacrificeMultiplier;
+    const double Base = Phase.Base + SacrificedHealth * Execution.SacrificeMultiplier + .30 * SacrificedMana;
     const double Attack = Phase.bAttack
                               ? State->CombatStat(Physical && !Execution.bAttackUsesMagic ? TEXT("physicalAttack")
                                                                                           : TEXT("magicalAttack"))
@@ -686,7 +748,7 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     double Multiplier;
     if (!CelestSkillDamage::Channel(State, Number, Base, Attack, Physical, Raw, Multiplier, Phase.Multiplier))
         return;
-    if (Number == CelestButcher::ShockwaveSkill && Execution.MagicalBaseDamage > 0.)
+    if (Execution.MagicalBaseDamage > 0.)
     {
         CelestCombat::FDamageParts Magic;
         if (!CelestSkillDamage::Channel(State, Number, Execution.MagicalBaseDamage,
@@ -719,6 +781,9 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
         Event.PassiveSource = State;
         Event.PassiveActionId = ActionId;
         const double Damage = T->TakeDamage(float(Parts.Total()), Event, C->GetController(), C);
+        if (Main && Number == 212)
+            ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::SkyImpact,
+                ACelestDruidPresentation::Ground(*T), .68, nullptr, PhaseIndex > 1 ? 1. : 0.);
         Actual += Damage;
         if (Main && Execution.Threat > 0)
             T->AddThreat(C->GetController(), Execution.Threat, false);
@@ -782,7 +847,18 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     }
     if (Execution.HealFraction > 0 &&
         CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation()))
+    {
         State->ChangeHealth(Actual * Execution.HealFraction);
+        if (Number == 9 && Actual > 0.)
+        {
+            FTimerHandle VisualTimer;
+            GetWorldTimerManager().SetTimer(VisualTimer, FTimerDelegate::CreateWeakLambda(C, [C]
+            {
+                if (auto* Healing = C->GetWorld()->SpawnActor<ACelestHealingVisual>(C->GetActorLocation(), FRotator::ZeroRotator))
+                    Healing->Start(C, 0, .72);
+            }), .12f, false);
+        }
+    }
     UE_LOG(LogTemp, Display, TEXT("[CelestBatchArea] skill=%d phase=%d targets=%d actual=%.3f"), Number, PhaseIndex,
            Candidates.Num(), Actual);
 }

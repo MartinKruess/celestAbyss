@@ -1,5 +1,6 @@
 #include "CelestCharacter.h"
 #include "CelestDruidSkillVisual.h"
+#include "CelestDruidPresentation.h"
 #include "CelestDevMap.h"
 #include "CelestRoguePresentation.h"
 #include "CelestRogueExecution.h"
@@ -497,10 +498,17 @@ void ACelestCharacter::CompleteSkillCast()
     const bool bIceLanceHit = bIceLance && ValidateSkillTarget(Target, Rank.RangeCentimeters) &&
         CelestIceLanceV2::OverlapsEruption(CastAction.IceLanceGround, *Target);
     FVector Aim = bIceLance ? CastAction.IceLanceGround : Target->GetActorLocation();
-    const FVector Origin = Number == CelestDruidVisual::WindSlasher
+    FVector Origin = Number == CelestDruidVisual::WindSlasher
         ? ACelestDruidSkillVisual::WindReleaseOrigin(*this, Aim - GetActorLocation())
         : GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
                                                     : GetActorLocation() + FVector(0, 0, 30);
+    if (Number == CelestDruidVisual::WindShackles)
+    {
+        const FVector AimOffset = Aim - GetActorLocation();
+        const FVector Start = ACelestDruidPresentation::Ground(*this) +
+            AimOffset.GetSafeNormal2D() * FMath::Min(100., AimOffset.Size2D() * .55);
+        Origin = Start + FVector(0., 0., 26.);
+    }
     if (!bIceLance)
         CelestCombatRange::FacingSurface(Target, Origin, Aim);
     FActorSpawnParameters Params;
@@ -640,6 +648,9 @@ void ACelestCharacter::CompleteSkillCast()
     Projectile->PassiveSource = State;
     Projectile->PassiveActionId = PassiveId;
     Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, 0, FVector::ZeroVector, Style);
+    if (Number == CelestDruidVisual::WindShackles)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::ShacklesGust, Origin,
+            Projectile->GetLifeSpan(), Projectile);
     State->TriggerOwnAttackPassives();
     if (auto *Training = Cast<ACelestTrainingTarget>(Target))
         Training->OnProjectileLaunchedFrom(GetActorLocation());
@@ -649,6 +660,9 @@ void ACelestCharacter::CompleteSkillCast()
 
 void ACelestCharacter::FinishSkillAction(bool bCompleted)
 {
+    if (auto* Visual = DruidGathering.Get())
+        Visual->Destroy();
+    DruidGathering.Reset();
     if (!bCompleted)
         if (auto* Visual = CastAction.IceLanceVisual.Get())
             Visual->Destroy();

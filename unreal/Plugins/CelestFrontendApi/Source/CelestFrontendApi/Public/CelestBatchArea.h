@@ -17,7 +17,8 @@ class CELESTFRONTENDAPI_API ACelestBatchArea : public AActor
  GENERATED_BODY()
 public:
  ACelestBatchArea();
- bool Initialize(class ACelestCharacter* C,class ACelestCreature* T,int32 N,const FCelestProjectileRank& R,const TSharedPtr<FJsonObject>& P,double Sacrificed);
+ bool Initialize(class ACelestCharacter* C,class ACelestCreature* T,int32 N,const FCelestProjectileRank& R,
+                 const TSharedPtr<FJsonObject>& P,double Sacrificed,double ManaSpent=0.);
  virtual void Tick(float DeltaSeconds) override;
  virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
  UPROPERTY(ReplicatedUsing=OnRep_Platform) bool bPlatform=false;
@@ -28,10 +29,12 @@ public:
  UFUNCTION() void OnRep_LightSwordVisual();
  UPROPERTY() TObjectPtr<class UStaticMeshComponent> PlatformMesh;
  FVector PlatformStart,EffectCenter;
+ FVector DruidFloor = FVector::ZeroVector;
  FVector AreaCenter() const { return bPlatform?EffectCenter:GetActorLocation(); }
  double LastRise=0;
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
  void Pulse(const FCelestAreaPhase& Phase);
+ TArray<class ACelestCreature*> PulseTargets(const FCelestAreaPhase& Phase) const;
  FCelestAreaPlan Execution;
  TWeakObjectPtr<class ACelestCharacter> Caster;
  TWeakObjectPtr<class ACelestCreature> Primary;
@@ -40,9 +43,12 @@ public:
  int32 Number=0,PhaseIndex=0;
  uint64 LifeId=0,ActionId=0;
  double StartedAt=0,SacrificedHealth=0;
+ double SacrificedMana=0;
  double SnapshotPhysical=0,SnapshotMagical=0;
  TMap<TWeakObjectPtr<class ACelestCreature>,int32> HitCounts;
  TSet<TWeakObjectPtr<class ACelestCreature>> AuraTargets;
+ TArray<TWeakObjectPtr<class ACelestCreature>> RainTargets;
+ int32 RainPreparedPhase = INDEX_NONE;
  TWeakObjectPtr<class ACelestPlayerState> LightSwordBeneficiary;
  FName LightSwordStatSource;
 };

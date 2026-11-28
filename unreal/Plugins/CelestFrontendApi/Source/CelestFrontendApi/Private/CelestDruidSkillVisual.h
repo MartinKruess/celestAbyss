@@ -15,6 +15,8 @@ namespace CelestDruidVisual
     constexpr int32 WaterPower = 193;
     constexpr int32 WindSlasher = 221;
     constexpr uint8 WindProjectileStyle = 8;
+    constexpr int32 WindShackles = 125;
+    constexpr uint8 ShacklesProjectileStyle = 9;
 }
 
 UCLASS()

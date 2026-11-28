@@ -55,7 +55,7 @@ def stream_buffers(points):
     return buffers
 
 
-def wind_surface():
+def wind_surface(target=None):
     return effect_surface("""
         float along = UV.x;
         float around = UV.y*6.2831853;
@@ -67,10 +67,10 @@ def wind_surface():
         float density = .17+.51*smoothstep(-.6,.75,.72*folds+.28*grain);
         float3 air = lerp(float3(.35,.54,.61), float3(.66,.82,.87), smoothstep(.0,.9,folds)*.65);
         return float4(air,density*front*feather*Visibility);
-    """)
+    """, target=target)
 
 
-def gust_surface():
+def gust_surface(target=None):
     return effect_surface("""
         float2 p = UV*2.-1.;
         float bow = .22-.49*p.y*p.y+.054*sin(12.*p.y-20.*Age);
@@ -79,10 +79,10 @@ def gust_surface():
         float crosswind = exp(-2.5*p.y*p.y)*(1.-smoothstep(.75,1.,max(abs(p.x),abs(p.y))));
         float folds = .57+.43*sin(11.*p.y+13.*p.x-19.*Age+1.9*sin(p.y*8.));
         return float4(.49,.61,.66,(.66*crest+.34*wake)*crosswind*folds*Visibility);
-    """)
+    """, target=target)
 
 
-def intake_surface():
+def intake_surface(target=None):
     return effect_surface("""
         float2 p = UV*2.-1.;
         float radius = length(p);
@@ -93,7 +93,7 @@ def intake_surface():
         float breath = direction*smoothstep(.22,.82,passing);
         float edges = smoothstep(.03,.16,radius)*(1.-smoothstep(.48,.99,radius));
         return float4(.40,.51,.55,breath*edges*Visibility);
-    """)
+    """, target=target)
 
 
 class GroundAir:

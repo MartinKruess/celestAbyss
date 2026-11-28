@@ -8,8 +8,8 @@ from HealerIceReviewMaterials import EDIT, connect, expression, output
 from VacuumImpulsePreview import VacuumImpulsePreview
 
 
-def shell_surface():
-    surface = u.new_object(u.Material)
+def shell_surface(target=None):
+    surface = target if target is not None else u.new_object(u.Material)
     surface.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
     surface.set_editor_property("blend_mode", u.BlendMode.BLEND_TRANSLUCENT)
     surface.set_editor_property("refraction_method", u.RefractionMode.RM_INDEX_OF_REFRACTION)

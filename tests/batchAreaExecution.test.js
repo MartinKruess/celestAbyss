@@ -19,3 +19,17 @@ test('Light Sword hits the selected enemy once and only then opens the intellige
   assert.equal(sword.duration,duration+sword.fieldStartSeconds);
  }
 });
+test('Skybreaker retains both channels and the dated two-hit sequence',()=>{
+ const sky=plan(212,1);
+ assert.equal(sky.magicalBaseDamage,592);
+ assert.deepEqual(sky.phases,[
+  {at:0,base:344,physical:true,multiplier:1,mode:'primary',attack:true},
+  {at:2.5,base:344,physical:true,multiplier:.8,mode:'primary',attack:true},
+ ]);
+});
+test('Mana Explosion is one caster-centered pulse with a fixed base',()=>{
+ const burst=plan(219,1);
+ assert.equal(burst.center,'caster');
+ assert.equal(burst.radius,235);
+ assert.deepEqual(burst.phases,[{at:0,base:383,physical:false,multiplier:1,mode:'area',attack:false}]);
+});

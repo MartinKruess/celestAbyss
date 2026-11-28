@@ -8,8 +8,8 @@ import unreal as u
 from HealerIceReviewMaterials import EDIT, connect, expression, output
 
 
-def mana_surface():
-    material = u.new_object(u.Material)
+def mana_surface(target=None):
+    material = target if target is not None else u.new_object(u.Material)
     material.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
     material.set_editor_property("blend_mode", u.BlendMode.BLEND_ADDITIVE)
     material.set_editor_property("two_sided", True)

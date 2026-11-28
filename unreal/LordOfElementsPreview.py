@@ -17,8 +17,8 @@ def unit(vector):
     return vector * (1. / vector.length())
 
 
-def effect_surface(code, texture=None):
-    material = u.new_object(u.Material)
+def effect_surface(code, texture=None, target=None):
+    material = target if target is not None else u.new_object(u.Material)
     material.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
     material.set_editor_property("blend_mode", u.BlendMode.BLEND_ADDITIVE)
     material.set_editor_property("two_sided", True)
@@ -48,7 +48,7 @@ def effect_surface(code, texture=None):
     return material
 
 
-def element_surface():
+def element_surface(target=None):
     return effect_surface("""
     float along = UV.x;
     float behind = Age - along;
@@ -65,10 +65,10 @@ def element_surface():
     float footGuide = lerp(.40,1.,smoothstep(.08,.23,along));
     float headGuide = 1.-.90*smoothstep(.46,.55,along)*(1.-smoothstep(.65,.72,along));
     return float4(color*(.66+.38*highlights), sweep*ends*Visibility*(.45+.37*ripple)*footGuide*headGuide);
-""")
+""", target=target)
 
 
-def gust_surface(texture):
+def gust_surface(texture, target=None):
     grain = ("Texture2DSample(WindTex, WindTexSampler, UV * float2(1.2, 1.) - float2(Age*.36, 0.)).r"
              if texture else ".52+.26*sin(14.*UV.x+7.*UV.y-6.*Age)")
     return effect_surface("""
@@ -79,10 +79,10 @@ def gust_surface(texture):
     float edge = 1.-smoothstep(.72,1.,max(abs(p.x),abs(p.y)));
     float grain = """ + grain + """;
     return float4(.46,.64,.71,body*edge*(.35+.65*grain)*Visibility);
-    """, texture)
+    """, texture, target)
 
 
-def fire_aura_surface():
+def fire_aura_surface(target=None):
     return effect_surface("""
     float along = UV.x;
     float around = UV.y * 6.2831853;
@@ -93,11 +93,11 @@ def fire_aura_surface():
     float edges = smoothstep(0.,.18,along) * (1.-smoothstep(.79,1.,along));
     float3 color = lerp(float3(.49,.11,.035),float3(.91,.36,.105),tongues);
     return float4(color, (.10+.68*tongues)*front*edges*Visibility);
-    """)
+    """, target=target)
 
 
-def stone_surface():
-    material = u.new_object(u.Material)
+def stone_surface(target=None):
+    material = target if target is not None else u.new_object(u.Material)
     color = expression(material, u.MaterialExpressionConstant3Vector, -300, 0,
                        constant=u.LinearColor(.24, .15, .085, 1.))
     roughness = expression(material, u.MaterialExpressionConstant, -300, 100, r=.88)

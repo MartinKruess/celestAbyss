@@ -118,6 +118,23 @@ Sichtung. Das Stationsprotokoll liegt unter `tmp/druid-effect-review/stations.js
 Spieltests laufen über den üblichen Login und Charakterbeitritt zum Dedicated
 auf `/Game/ThirdPerson/Lvl_ThirdPerson`.
 
+### Spielanbindung der Druiden-Effekte
+
+Windschlitzer (221) und Macht des Wassers (193) haben eigene Laufzeiteffekte.
+Die Spielanbindung ergänzt bei Windfesseln (125) die bodennahe Brise und den
+Griff am getroffenen Ziel. Die Spielwirkung bleibt der Schadenstreffer mit
+Angriffstempo-Senkung. Anheben und artspezifische Immunitäten sind offen.
+Bei Herr der Elemente (194) erscheinen Wind, Erde, Wasser und Feuer entlang
+des Charakters, sobald der Dedicated den Eigenbuff bestätigt.
+
+Himmelsbrecher (212) trifft das ausgewählte Ziel bei der Freigabe und nach
+2,5 Sekunden erneut. Die beiden Lichtsäulen beginnen 15 Meter über dem
+Zielboden. Manaexplosion (219) verbraucht das aktuelle Mana bei der Freigabe
+und trifft einmal im vorläufigen Radius von 2,35 Metern um den Anwender.
+Ätherregen (9) zeigt Regen, Dampf vor dem Tick und den Selbstheileffekt.
+Körperzonen und Gruppenheilung bleiben separate Anschlüsse. Vakuumimpuls (118)
+zeigt Verdichtung und Druckwelle an den bestehenden Sog- und Trefferphasen.
+
 ### Himmelsbrecher (212)
 
 `OpenDruidEffectReview.py --focus-skybreaker` zeigt den ersten Effektentwurf.

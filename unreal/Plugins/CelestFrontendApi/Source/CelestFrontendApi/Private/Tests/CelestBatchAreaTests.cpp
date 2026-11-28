@@ -28,7 +28,7 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
      if (Skill.Number==14 || Skill.Number==41 || Skill.Number==75 || Skill.Number==136 ||
          Skill.Number==137 || Skill.Number==150 || Skill.Number==250) PeacefulSkills.Add(Skill.Number,Skill);
  for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
- TestEqual(TEXT("All twenty-two defined plans cross real admission protocol"),Skills.Num(),22);
+ TestEqual(TEXT("All twenty-four defined plans cross real admission protocol"),Skills.Num(),24);
  auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
  const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
  const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestTrue(TEXT("Cone includes its widened side"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{150,200,0}));
@@ -84,6 +84,38 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  for(TActorIterator<ACelestBatchArea> Area(W);Area;++Area) Area->Destroy();
  State->ActiveBuffs.Reset();State->Mana.Current=FieldManaBefore;State->Character.ClassKey=TestClass;
  auto Spawn=[&](FVector P){auto* T=W->SpawnActor<ACelestCreature>(P,FRotator::ZeroRotator);T->InitializeCreature(1,1e7,0,0);return T;};
+ C->SetActorLocation({3000,2500,100});
+ auto* BurstTarget=Spawn({3130,2500,100});
+ auto* OutsideBurst=Spawn({3280,2500,100});
+ FCelestToolbarSkill BurstBinding;BurstBinding.Bar=1;BurstBinding.Index=0;BurstBinding.Number=219;
+ State->Progress.ToolbarSkills={BurstBinding};
+ State->Mana.Current=State->Mana.Maximum;
+ const double BeforeMana=State->Mana.Current;
+ C->ServerCastToolbarSkill_Implementation(1,0,nullptr);
+ TestEqual(TEXT("Mana Explosion begins without a selected target"),C->CastingSkill,219);
+ TestEqual(TEXT("The wind-up leaves mana available until release"),State->Mana.Current,BeforeMana);
+ C->CompleteBatchArea();
+ TestEqual(TEXT("Mana Explosion spends all actual mana once"),State->Mana.Current,0.);
+ TestTrue(TEXT("Mana Explosion hits creatures inside the burst"),BurstTarget->Health<1e7);
+ TestEqual(TEXT("Mana Explosion leaves creatures outside the radius untouched"),OutsideBurst->Health,1e7);
+ TestTrue(TEXT("Mana Explosion records its cooldown"),State->SkillCooldownRemaining(219,W->TimeSeconds)>0.);
+ BurstTarget->Destroy();OutsideBurst->Destroy();State->Mana.Current=FieldManaBefore;
+ auto* SkyTarget=Spawn({3180,2500,100});
+ auto* SkyBystander=Spawn({3150,2610,100});
+ auto* Sky=W->SpawnActor<ACelestBatchArea>();
+ const auto SkyPlan=Parse(212);
+ TestTrue(TEXT("Skybreaker initializes against its selected target"),
+     Sky->Initialize(C,SkyTarget,212,Skills[212].ProjectileRanks.Last(),SkyPlan,0.));
+ const double AfterSkyImpact=SkyTarget->Health;
+ TestTrue(TEXT("Skybreaker first impact immediately hits its target"),AfterSkyImpact<1e7);
+ W->TimeSeconds+=2.49;
+ Sky->Tick(.02f);
+ TestEqual(TEXT("Skybreaker waits until the second impact"),SkyTarget->Health,AfterSkyImpact);
+ W->TimeSeconds+=.02;
+ Sky->Tick(.02f);
+ TestTrue(TEXT("Skybreaker deals its second hit"),SkyTarget->Health<AfterSkyImpact);
+ TestEqual(TEXT("Skybreaker's hits remain on the selected creature"),SkyBystander->Health,1e7);
+ SkyTarget->Destroy();SkyBystander->Destroy();
  C->SetActorLocation({800,3000,100});
  auto* SwordTarget=Spawn({1000,3000,100});
  auto* SwordBystander=Spawn({1050,3100,100});

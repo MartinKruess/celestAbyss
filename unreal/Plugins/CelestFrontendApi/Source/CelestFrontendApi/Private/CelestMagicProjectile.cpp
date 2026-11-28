@@ -2,6 +2,7 @@
 #include "CelestProjectileCollision.h"
 #include "CelestCometStyle.h"
 #include "CelestDruidSkillVisual.h"
+#include "CelestDruidPresentation.h"
 #include "CelestCreature.h"
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
@@ -122,6 +123,7 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(AttackRange)||AttackRange<=0||AttackRange>1000000
         ||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12||AimPoint.ContainsNaN()||SurfaceNormal.ContainsNaN())return;
     const bool bStraight = SourceSkillNumber==CelestDruidVisual::WindSlasher ||
+                           SourceSkillNumber==CelestDruidVisual::WindShackles ||
                            SourceSkillNumber==CelestMagic::EnergyStrikeSkill;
     Launch(AimPoint,Damage,bStraight ? CelestMagic::StraightFlightVariant : Variant,SurfaceNormal);
     Flight.VisualStyle = FMath::Min<uint8>(VisualStyle, 3);
@@ -131,6 +133,8 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
         Flight.VisualStyle = CelestMagic::WaterSphereStyle;
     if (SourceSkillNumber == CelestDruidVisual::WindSlasher)
         Flight.VisualStyle = CelestDruidVisual::WindProjectileStyle;
+    if (SourceSkillNumber == CelestDruidVisual::WindShackles)
+        Flight.VisualStyle = CelestDruidVisual::ShacklesProjectileStyle;
     if (SourceSkillNumber == 0 && !WaterCrystal && VisualStyle == CelestEnergyLoop::ProjectileStyle)
         Flight.VisualStyle = VisualStyle;
     ApplyCometPalette();
@@ -234,7 +238,7 @@ void ACelestMagicProjectile::ApplyCometPalette()
             FMath::Max(0., Now - Flight.ServerTime));
     }
     const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
-        !WindSlasherFlight.IsValid();
+        !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestDruidVisual::ShacklesProjectileStyle;
     Orb->SetVisibility(bShowComet, true);
     CometTail->SetVisibility(bShowComet || bHasEnergyLoop);
     for (UStaticMeshComponent* Spark : CometSparks)
@@ -323,6 +327,16 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
                                                       Event.ResolvedOutcome->bCritical);
         if (Applied > 0 && Flight.VisualStyle == CelestDruidVisual::WindProjectileStyle)
             ACelestDruidSkillVisual::WindImpact(*GetWorld(), Hit.ImpactPoint, LastHomingDirection);
+        if (Applied > 0 && !Target->bDead && SourceSkillNumber == CelestDruidVisual::WindShackles)
+        {
+            const auto* Slow = DebuffEffects.FindByPredicate([](const auto& Effect)
+            {
+                return Effect.Key == TEXT("wind-shackles-attack-speed");
+            });
+            if (Slow && Slow->Seconds > 0.)
+                ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::ShacklesGrip,
+                    ACelestDruidPresentation::Ground(*Target), Slow->Seconds, Target);
+        }
     }
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     if (Flight.VisualStyle == CelestMagic::WaterSphereStyle)
