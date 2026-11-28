@@ -20,6 +20,7 @@ constexpr auto Sphere = TEXT("Sphere");
 constexpr auto Cylinder = TEXT("Cylinder");
 constexpr auto Core = TEXT("/Game/Combat/Materials/M_AutoAttackCometCore.M_AutoAttackCometCore");
 constexpr auto Glow = TEXT("/Game/Combat/Materials/M_AutoAttackCometGlow.M_AutoAttackCometGlow");
+constexpr auto Fog = TEXT("/Game/Combat/Healing/Drafts/M_HealingFog_Draft.M_HealingFog_Draft");
 constexpr auto Water = TEXT("M_WaterPower");
 constexpr auto Mana = TEXT("M_DruidManaExplosion");
 constexpr auto Vacuum = TEXT("M_DruidVacuum");
@@ -248,7 +249,7 @@ void ACelestDruidPresentation::OnRep_Start()
         AddParticles(Core, FMath::Clamp(FMath::RoundToInt(Start.Height * .28f), 85, 300));
         break;
     case EDruidLook::RainSteam:
-        for (int32 I = 0; I < 3; ++I) Add(Plane, TEXT("M_DruidShacklesGust"));
+        for (int32 I = 0; I < 3; ++I) Add(Plane, Fog);
         break;
     case EDruidLook::Vacuum:
         Add(Sphere, Vacuum); Add(Plane, Vacuum); Add(Plane, Vacuum); Add(Plane, Glow);
@@ -385,8 +386,15 @@ void ACelestDruidPresentation::RenderRain(double Age)
         for (int32 I = 0; I < 3; ++I)
         {
             const FVector At = Top + Arc(I * 2.39 + Age) * (12. + T * 20.) + Up * (3. + T * 42.);
+            const double Fade = .37 * Ease(T * 8.) * (1. - T);
             Place(I, At, FVector(.45 + .45 * T, .35 + .25 * T, 1.), FRotationMatrix::MakeFromZ(Camera - At).Rotator(),
-                  Age, .62 * Ease(T * 8.) * (1. - T));
+                  Age, Fade);
+            if (auto* Tint = Tints[I].Get())
+            {
+                Tint->SetVectorParameterValue(TEXT("Tint"), FLinearColor(.67f, .25f, .91f));
+                Tint->SetScalarParameterValue(TEXT("Fade"), Fade);
+                Tint->SetScalarParameterValue(TEXT("Opacity"), Fade);
+            }
         }
         return;
     }
