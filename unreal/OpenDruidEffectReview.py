@@ -227,7 +227,7 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     preview_numbers.add(219)
     elements_skill = next(skill for skill in skills if skill["nr"] == 194)
     elements = LordOfElementsPreview(preview_actors, editor, stations[194], elements_skill)
-    previews.append((elements.update, elements.finish, elements.cast + 1.65))
+    previews.append((elements.update, elements.finish, elements.cast + .70 * elements.FLOW_SECONDS))
     preview_numbers.add(194)
     texture = u.load_asset(WIND_TEXTURE) if u.EditorAssetLibrary.does_asset_exist(WIND_TEXTURE) else None
     if texture:
@@ -250,12 +250,9 @@ def open_review(focus_wind=False, slow_wind=False, focus_water=False, slow_water
     focus_update = None
     if focus == 194:
         focus_update = elements.update
-        shots = [(f"herr-der-elemente-{name}", elements.cast + index * elements.ELEMENT_INTERVAL + .22)
-                 for index, name in enumerate(("wind", "erde", "wasser"))]
-        arm_start = elements.cast + elements.ARM_FLOW_START
-        shots.extend((("herr-der-elemente-schulterfluss", arm_start + .62 * elements.ARM_FLOW_SECONDS),
-                      ("herr-der-elemente-uebergang", arm_start + 1.03 * elements.ARM_FLOW_SECONDS),
-                      ("herr-der-elemente-feuer", arm_start + 1.37 * elements.ARM_FLOW_SECONDS)))
+        shots = [(f"herr-der-elemente-{name}", elements.cast + phase * elements.FLOW_SECONDS)
+                 for name, phase in (("wind", .19), ("erde", .42), ("wasser", .64),
+                                     ("schulterfluss", .80), ("uebergang", .99), ("feuer", 1.12))]
     elif focus == 219:
         focus_update = mana_explosion.update
         shots = [("manaexplosion-manaverlust", mana_explosion.cast * .63),
