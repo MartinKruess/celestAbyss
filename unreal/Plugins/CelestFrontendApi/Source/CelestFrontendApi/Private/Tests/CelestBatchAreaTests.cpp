@@ -184,7 +184,24 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  PhysicalTarget->Destroy();
  State->Character.ClassKey = OriginalClass;
  C->SetActorLocation({10000,0,100});auto* Center=Spawn({10100,0,100});auto* Other=Spawn({10200,0,100});auto* Leaving=Spawn({10000,100,100});auto* Entering=Spawn({11000,0,100});auto Electric=Parse(31);auto ElectricRank=Skills[31].ProjectileRanks.Last();auto* Field=W->SpawnActor<ACelestBatchArea>();Field->Initialize(C,Center,31,ElectricRank,Electric,0);TestTrue(TEXT("Field origin captures selected target"),Field->GetActorLocation().Equals(Center->GetActorLocation(),.01));const double OtherInitial=Other->Health,LeaveInitial=Leaving->Health;Leaving->SetActorLocation({11000,100,100});Entering->SetActorLocation({10100,100,100});Center->SetActorLocation({12000,0,100});W->TimeSeconds+=2;Field->Tick(.02f);TestTrue(TEXT("Stationary field does not follow initial target"),FMath::IsNearlyEqual(Field->GetActorLocation().X,10100.,.01));TestTrue(TEXT("New entrant receives next tick"),Entering->Health<1e7);TestEqual(TEXT("Leaver receives no further tick"),Leaving->Health,LeaveInitial);TestTrue(TEXT("Remaining target receives next tick"),Other->Health<OtherInitial);Field->Destroy();
- C->SetActorLocation({20000,0,100});auto* HealTarget=Spawn({20100,0,100});auto Ether=Parse(9);auto EtherRank=Skills[9].ProjectileRanks.Last();auto* Rain=W->SpawnActor<ACelestBatchArea>();Rain->Initialize(C,HealTarget,9,EtherRank,Ether,0);State->Health.Current=State->Health.Maximum*.25;const double HP=State->Health.Current,TargetHP=HealTarget->Health;TestEqual(TEXT("No initial rain hit"),TargetHP,1e7);W->TimeSeconds+=2;Rain->Tick(.02f);const double Damage=TargetHP-HealTarget->Health;TestTrue(TEXT("Rain deals damage after two seconds"),Damage>0);TestTrue(TEXT("Rain heals fifteen percent of actual health damage"),FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));Rain->Destroy();
+ C->SetActorLocation({19600,0,100});
+ auto* HealTarget=Spawn({20100,0,100});
+ auto* SecondRainTarget=Spawn({20250,80,100});
+ auto* Rain=W->SpawnActor<ACelestBatchArea>();
+ Rain->Initialize(C,HealTarget,9,Skills[9].ProjectileRanks.Last(),Parse(9),0);
+ State->Health.Current=State->Health.Maximum*.25;
+ const double HP=State->Health.Current;
+ TestEqual(TEXT("No initial rain hit"),HealTarget->Health,1e7);
+ W->TimeSeconds+=2.;Rain->Tick(.02f);
+ const double FirstRainHealth=HealTarget->Health,SecondRainHealth=SecondRainTarget->Health;
+ TestTrue(TEXT("Rain hits multiple enemies even from outside the field"),FirstRainHealth<1e7 && SecondRainHealth<1e7);
+ TestEqual(TEXT("Caster outside the rain receives no healing"),State->Health.Current,HP);
+ C->SetActorLocation({20000,0,100});
+ W->TimeSeconds+=2.;Rain->Tick(.02f);
+ const double Damage=FirstRainHealth-HealTarget->Health+SecondRainHealth-SecondRainTarget->Health;
+ TestTrue(TEXT("Rain heals fifteen percent of combined actual tick damage"),
+     FMath::IsNearlyEqual(State->Health.Current,FMath::Min(State->Health.Maximum,HP+Damage*.15),.01));
+ Rain->Destroy();SecondRainTarget->Destroy();
  auto* Floor=W->SpawnActor<AActor>();
  auto* FloorBox=NewObject<UBoxComponent>(Floor);
  Floor->SetRootComponent(FloorBox);

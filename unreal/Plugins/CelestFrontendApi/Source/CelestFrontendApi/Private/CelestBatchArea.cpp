@@ -704,10 +704,8 @@ TArray<ACelestCreature*> ACelestBatchArea::PulseTargets(const FCelestAreaPhase& 
     Candidates.RemoveAll([&](ACelestCreature *T) { return CelestDevMap::IsInTown(T) || !VisibleFromArea(GetWorld(), AreaCenter(), T, Query); });
     if (Execution.bRandom)
         Shuffle(Candidates);
-    int32 Max = int32(Execution.MaxTargets);
-    if (Execution.bGroupTargets)
-        Max = CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation()) ? 1 : 0;
-    if ((Max > 0 || Execution.bGroupTargets) && Candidates.Num() > Max)
+    const int32 Max = int32(Execution.MaxTargets);
+    if (Max > 0 && Candidates.Num() > Max)
         Candidates.SetNum(Max);
     return Candidates;
 }
@@ -722,12 +720,11 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     if (Number == 9 && RainPreparedPhase == PhaseIndex - 1)
     {
         const auto Visibility = AreaVisibilityQuery(GetWorld(), this, C);
-        if (CelestBatchArea::Contains(Execution, AreaCenter(), Forward, C->GetActorLocation()))
-            for (const auto& Weak : RainTargets)
-                if (auto* Target = Weak.Get(); Target && !Target->bDead && !CelestDevMap::IsInTown(Target) &&
-                    CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()) &&
-                    VisibleFromArea(GetWorld(), AreaCenter(), Target, Visibility))
-                    Candidates.Add(Target);
+        for (const auto& Weak : RainTargets)
+            if (auto* Target = Weak.Get(); Target && !Target->bDead && !CelestDevMap::IsInTown(Target) &&
+                CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()) &&
+                VisibleFromArea(GetWorld(), AreaCenter(), Target, Visibility))
+                Candidates.Add(Target);
     }
     else
         Candidates = PulseTargets(Phase);
