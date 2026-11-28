@@ -3,7 +3,7 @@ import math
 
 import unreal as u
 
-from BuildFaithWingsPreviewAssets import MATERIAL
+from BuildFaithWingsPreviewAssets import MATERIAL, MESH
 from DivineNovaPreview import ease
 
 
@@ -22,16 +22,16 @@ class FaithWingsPreview:
             u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"))
         caster.skeletal_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
-        plane = u.load_asset("/Engine/BasicShapes/Plane.Plane")
+        wing_mesh = u.load_asset(MESH)
         material = u.load_asset(MATERIAL)
-        assert plane and material, "Run BuildFaithWingsPreviewAssets.py first."
+        assert wing_mesh and material, "Run BuildFaithWingsPreviewAssets.py first."
         for index, side in enumerate((-1., 1.)):
             # The visual pivot sits 30 cm behind the character at the wing root.
             pivot = self.origin + u.Vector(side * 8., 30., 100. + self.height * .33)
             actor = actors.spawn_actor_from_class(u.StaticMeshActor, pivot)
             actor.set_actor_label("Festigung des Glaubens – Lichtflügel " + ("links" if side < 0 else "rechts"))
             component = actor.static_mesh_component
-            component.set_static_mesh(plane)
+            component.set_static_mesh(wing_mesh)
             component.set_mobility(u.ComponentMobility.MOVABLE)
             component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
             component.set_cast_shadow(False)
