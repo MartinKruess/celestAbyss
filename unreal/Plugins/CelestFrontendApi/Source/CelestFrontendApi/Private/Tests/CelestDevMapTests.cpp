@@ -4,6 +4,7 @@
 #include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
+#include "CelestDevGoblin.h"
 #include "Components/StaticMeshComponent.h"
 #include "CelestSlimeMotion.inl"
 #include "CelestCharacter.h"
@@ -117,6 +118,24 @@ bool FCelestDevMapTest::RunTest(const FString&)
     TestTrue(TEXT("Magical defense uses approved 2.1 base"),FMath::IsNearlyEqual(Slime->MagicalDefense,2.1*FMath::Pow(1.04,64.),1e-6));
     TestEqual(TEXT("Attack speed does not grow with level"),Slime->BaseAttackSpeed(),.65);
     TestEqual(TEXT("Wolf kill reward uses the existing level-50 reference"),Neutral->ExperienceReward,int64(122));
+    auto* Goblin=W->SpawnActor<ACelestDevGoblin>(FVector(4450,1000,52),FRotator::ZeroRotator);
+    if (TestNotNull(TEXT("Forest goblin can spawn in the arena"),Goblin))
+    {
+        Goblin->Configure(false,4);
+        TestFalse(TEXT("Forest goblin does not tame into a wolf"),Goblin->IsTamable());
+        TestEqual(TEXT("Forest goblin uses the existing arena health"),Goblin->MaxHealth,Neutral->MaxHealth);
+        TArray<UStaticMeshComponent*> Meshes;
+        Goblin->GetComponents(Meshes);
+        auto** Body=Meshes.FindByPredicate([](const UStaticMeshComponent* Component)
+            { return Component->GetFName()==TEXT("GoblinBody"); });
+        if (TestTrue(TEXT("Forest goblin has its imported mesh"),Body && (*Body)->GetStaticMesh()))
+        {
+            TestFalse(TEXT("The old box is hidden"),Goblin->GetRootComponent()->IsVisible());
+            TestTrue(TEXT("The test creature keeps a collision surface"),Goblin->GetRootComponent()->IsQueryCollisionEnabled());
+            TestEqual(TEXT("Only the arena collider handles collision"),(*Body)->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
+            TestTrue(TEXT("The goblin mesh is grounded"),FMath::IsNearlyZero((*Body)->Bounds.GetBox().Min.Z,0.1));
+        }
+    }
     TestEqual(TEXT("Slime uses half of the level-65 reference"),Slime->ExperienceReward,int64(214));
     TestTrue(TEXT("The blue slime is tamable"),Slime->IsTamable());
     TestEqual(TEXT("The blue slime resolves its own pet species"),FString(Slime->TamingVariant()),FString(TEXT("world-blue-slime")));

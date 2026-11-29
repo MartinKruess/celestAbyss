@@ -4,6 +4,7 @@
 #include "CelestTrainingTarget.h"
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
+#include "CelestDevGoblin.h"
 #include "CelestStorageAccess.h"
 #include "CelestSkillQuestCube.h"
 #include "CelestMerchant.h"
@@ -11,6 +12,8 @@
 #include "CelestDamageTestZone.h"
 #include "CelestDamagePreviewArea.h"
 #include "Engine/World.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "CelestDevMapConfig.inl"
 
 bool CelestDevMap::IsTown(const UWorld& World, const FVector& Position)
@@ -62,13 +65,15 @@ void ACelestGameMode::SpawnDevMapFixtures()
             if(auto* Target=GetWorld()->SpawnActor<ACelestTrainingTarget>(P.GetValue(),FRotator::ZeroRotator))
             {Target->SetTargetNumber(30+I);Target->ConfigureDpsTarget();}
     }
+    const bool bWolfTamingTest = FParse::Param(FCommandLine::Get(), TEXT("CelestGrayWolfTamingFixtures"));
+    UClass* ArenaMonster = bWolfTamingTest ? ACelestDevMonster::StaticClass() : ACelestDevGoblin::StaticClass();
     for(int32 I=0;I<UE_ARRAY_COUNT(CelestDevMap::monsterPositions);++I)
     {
         if(const auto P=Ground(CelestDevMap::monsterPositions[I],52);P.IsSet())
-            if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(I==CelestDevMap::SlimeIndex?ACelestDevSlime::StaticClass():ACelestDevMonster::StaticClass(),P.GetValue(),FRotator::ZeroRotator))
+            if(auto* Monster=GetWorld()->SpawnActor<ACelestDevMonster>(I==CelestDevMap::SlimeIndex?ACelestDevSlime::StaticClass():ArenaMonster,P.GetValue(),FRotator::ZeroRotator))
             {
                 Monster->Configure(I==0,3+I);
-                if(I!=CelestDevMap::SlimeIndex)Monster->EnableGrayWolfTamingFixture();
+                if(bWolfTamingTest && I!=CelestDevMap::SlimeIndex)Monster->EnableGrayWolfTamingFixture();
                 Monster->ItemRewardDefinition=I==0?TEXT("test-small-heal-potion"):TEXT("test-small-mana-potion");
                 Monster->ItemRewardAmount=5;
             }

@@ -10,11 +10,15 @@ $folder = 'Creatures/WorldBosses/ArmoredDragon'
 $source = Join-Path $PSScriptRoot "FrontendApiHost/Content/$folder"
 $target = Join-Path $TargetRoot "Content/$folder"
 $packages = @(
-    'SM_ArmoredDragon.uasset', 'M_ArmoredDragon.uasset', 'MI_ArmoredDragon_SofterHighlights.uasset',
+    'SM_Dracolith.uasset',
+    'M_ArmoredDragon.uasset', 'MI_ArmoredDragon_SofterHighlights.uasset',
     'T_ArmoredDragon_BaseColor.uasset', 'T_ArmoredDragon_Normal.uasset',
     'T_ArmoredDragon_Metallic.uasset', 'T_ArmoredDragon_Roughness.uasset',
     'Lookdev/L_ArmoredDragonReview.umap'
 )
+if (Test-Path -LiteralPath (Join-Path $source 'SM_ArmoredDragon.uasset')) {
+    $packages += 'SM_ArmoredDragon.uasset'
+}
 
 $hashes = @{}
 foreach ($package in $packages) {

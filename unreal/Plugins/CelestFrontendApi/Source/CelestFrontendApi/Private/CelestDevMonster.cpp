@@ -260,7 +260,11 @@ void ACelestDevMonster::CompleteTaming()
 void ACelestDevMonster::RefreshCreature()
 {
     Super::RefreshCreature();if(!CreatureLabel)return;
-    const TCHAR* Name = IsGrayWolfTamingFixture() ? TEXT("Grauwolf") : TEXT("Testwolf");
-    CreatureLabel->SetText(FText::FromString(FString::Printf(TEXT("%s %s · Level %d\n%.0f / %.0f HP%s"),bAggressive?TEXT("Aggressiver"):TEXT("Neutraler"),Name,Level,Health,MaxHealth,Behavior==ECelestDevMonsterState::Returning?TEXT(" · kehrt zurueck"):bDead?TEXT(" · tot"):TEXT(""))));
+    CreatureLabel->SetText(FText::FromString(FString::Printf(TEXT("%s %s · Level %d\n%.0f / %.0f HP%s"),bAggressive?TEXT("Aggressiver"):TEXT("Neutraler"),FixtureDisplayName(),Level,Health,MaxHealth,Behavior==ECelestDevMonsterState::Returning?TEXT(" · kehrt zurueck"):bDead?TEXT(" · tot"):TEXT(""))));
     CreatureLabel->SetTextRenderColor(bAggressive?FColor(245,75,75):FColor(235,225,180));
+}
+
+const TCHAR* ACelestDevMonster::FixtureDisplayName() const
+{
+    return IsGrayWolfTamingFixture() ? TEXT("Grauwolf") : TEXT("Testwolf");
 }

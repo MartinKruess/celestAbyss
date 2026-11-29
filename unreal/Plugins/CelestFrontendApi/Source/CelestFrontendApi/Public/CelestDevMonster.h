@@ -42,6 +42,7 @@ protected:
     virtual void PerformAttack(class ACelestPlayerState* Player,class ACelestCompanionActor* Pet);
     virtual bool UpdatePendingAttack() { return false; }
     virtual void RefreshCreature() override;
+    virtual const TCHAR* FixtureDisplayName() const;
 private:
     UPROPERTY(ReplicatedUsing=RefreshCreature) bool bGrayWolfTamingFixture=false;
     uint32 TamingLife=0;

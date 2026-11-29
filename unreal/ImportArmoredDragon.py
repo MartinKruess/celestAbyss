@@ -41,7 +41,7 @@ def import_file(file, asset_type, factory, options=None):
 def import_source():
     stage = ROOT / 'tmp/armored-dragon-source'
     stage.mkdir(parents=True, exist_ok=True)
-    names = {f'{SOURCE.stem}.fbx': 'SM_ArmoredDragon.fbx'}
+    names = {f'{SOURCE.stem}.fbx': 'SM_Dracolith.fbx'}
     roles = ('BaseColor', 'Normal', 'Metallic', 'Roughness')
     prefix = 'armored-fantasy-dragon-3d-model-ihbjcmwlugz_Material_01'
     names.update({f'{prefix}_{role}.png': f'T_ArmoredDragon_{role}.png' for role in roles})
@@ -58,7 +58,7 @@ def import_source():
     options.static_mesh_import_data.combine_meshes = True
     options.static_mesh_import_data.auto_generate_collision = False
     options.static_mesh_import_data.generate_lightmap_u_vs = False
-    mesh = import_file(stage / 'SM_ArmoredDragon.fbx', u.StaticMesh, u.FbxFactory(), options)
+    mesh = import_file(stage / 'SM_Dracolith.fbx', u.StaticMesh, u.FbxFactory(), options)
 
     textures = {}
     for role in roles:
@@ -130,7 +130,7 @@ def build_review(mesh, material):
     if assets.does_asset_exist(REVIEW):
         assert levels.load_level(REVIEW)
         review_actors = {actor.get_actor_label(): actor for actor in actors.get_all_level_actors()}
-        review_actors['Armored Dragon'].static_mesh_component.set_material(0, material)
+        review_actors['Dracolith'].static_mesh_component.set_material(0, material)
         start = review_actors['Dragon Review Start']
         start.set_actor_location(eye, False, False)
         start.set_actor_rotation(facing, False)
@@ -148,7 +148,7 @@ def build_review(mesh, material):
     size = bounds.box_extent * 2.0
     # Keep the exported proportions and choose a roughly 11 m span for the review.
     scale = 1116.0 / max(size.x, size.y, size.z)
-    dragon = spawn(u.StaticMeshActor, 'Armored Dragon',
+    dragon = spawn(u.StaticMeshActor, 'Dracolith',
                    u.Vector(-bounds.origin.x, -bounds.origin.y, bounds.box_extent.z - bounds.origin.z) * scale)
     component = dragon.static_mesh_component
     assert component.set_static_mesh(mesh)
