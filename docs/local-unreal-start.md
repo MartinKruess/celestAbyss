@@ -126,13 +126,11 @@ auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
 und löst sich dort in Lichtblitz und Bodenring auf.
 Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
 
-Bei Strafendes Licht bauen sich der dünne Goldstrahl und der bodennahe Nebel
-über etwa drei Metern Durchmesser während der Castzeit von 0,3 Sekunden auf.
+Bei Strafendes Licht baut sich der dünne Goldstrahl während der Castzeit von
+0,3 Sekunden unmittelbar über dem Ziel auf.
 Nach der vorläufigen Animationszeit von einer Sekunde fällt der Strahl herab.
 Das Aufpralllicht beginnt 0,04 Sekunden vor Bodenkontakt, erreicht kurz danach
-einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus. Der Nebel ist
-Teil der Darstellung in der Galerie. Die Reichweite des Angriffs ergibt sich
-weiterhin aus seiner Spielausführung als Einzelzielskill.
+einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus.
 
 Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
 der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
