@@ -5,6 +5,7 @@
 #include "CelestDevMonster.h"
 #include "CelestDevSlime.h"
 #include "CelestDevGoblin.h"
+#include "CelestDevMap.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "CelestSlimeMotion.inl"
@@ -119,6 +120,38 @@ bool FCelestDevMapTest::RunTest(const FString&)
     TestTrue(TEXT("Magical defense uses approved 2.1 base"),FMath::IsNearlyEqual(Slime->MagicalDefense,2.1*FMath::Pow(1.04,64.),1e-6));
     TestEqual(TEXT("Attack speed does not grow with level"),Slime->BaseAttackSpeed(),.65);
     TestEqual(TEXT("Wolf kill reward uses the existing level-50 reference"),Neutral->ExperienceReward,int64(122));
+
+    const auto AddMazeSurface = [&](FVector Location, FRotator Rotation, FName CollisionProfile)
+    {
+        auto* Actor = W->SpawnActor<AActor>();
+        auto* Box = NewObject<UBoxComponent>(Actor);
+        Actor->SetRootComponent(Box);
+        Box->InitBoxExtent({600., 350., 10.});
+        Box->SetCollisionProfileName(CollisionProfile);
+        Box->RegisterComponent();
+        Actor->SetActorLocationAndRotation(Location, Rotation);
+    };
+    AddMazeSurface({-2000., 6500., -10.}, {9., 0., 0.}, TEXT("BlockAllDynamic"));
+    AddMazeSurface({-2000., 6500., 400.}, {9., 0., 0.}, TEXT("BlockAll"));
+    const auto MazeSpawn = CelestDevMap::FindMazeGoblinSpawn(*W, {-2000., 6500., 0.});
+    if (TestTrue(TEXT("The marked maze floor is found despite a blocking roof"), MazeSpawn.IsSet()))
+    {
+        TestTrue(TEXT("The Goblin spawns below the roof with clearance above the sloped floor"),
+            MazeSpawn->Z > 60. && MazeSpawn->Z < 70.);
+        auto* MazeGoblin = W->SpawnActor<ACelestDevGoblin>(MazeSpawn.GetValue(), FRotator::ZeroRotator);
+        if (TestNotNull(TEXT("Maze goblin spawns on the slope"), MazeGoblin))
+        {
+            MazeGoblin->ConfigureMazeFixture(6);
+            C->SetActorLocation({-1720., 6500., 140.}, false);
+            MazeGoblin->Engage(PC);
+            MazeGoblin->StepAi();
+            TestTrue(TEXT("The maze Goblin can take an uphill step"), MazeGoblin->GetActorLocation().X > MazeSpawn->X + 10.);
+            C->SetActorLocation({-2280., 6500., 55.}, false);
+            const FVector Uphill = MazeGoblin->GetActorLocation();
+            MazeGoblin->StepAi();
+            TestTrue(TEXT("The maze Goblin can take a downhill step"), MazeGoblin->GetActorLocation().X < Uphill.X - 10.);
+        }
+    }
     auto* Goblin=W->SpawnActor<ACelestDevGoblin>(FVector(4450,1000,52),FRotator::ZeroRotator);
     if (TestNotNull(TEXT("Forest goblin can spawn in the arena"),Goblin))
     {

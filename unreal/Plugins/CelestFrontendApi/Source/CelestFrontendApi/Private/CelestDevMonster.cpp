@@ -146,8 +146,10 @@ bool ACelestDevMonster::MoveToward(FVector Goal,double Speed)
         if(!bMazeFixture&&(Next.X<CelestDevMap::cityBoundaryX+50||Next.X>5600||FMath::Abs(Next.Y)>1700))continue;
         if(Behavior==ECelestDevMonsterState::Chasing&&FVector::Dist2D(Next,EngagementOrigin)>CelestDevMap::leashRadiusCentimeters)continue;
         FHitResult Ground;FCollisionQueryParams Q;Q.AddIgnoredActor(this);
-        if(!GetWorld()->LineTraceSingleByChannel(Ground,Next+FVector(0,0,100),Next-FVector(0,0,140),ECC_WorldStatic,Q)||Ground.ImpactNormal.Z<.9||FMath::Abs(Ground.ImpactPoint.Z+52-Here.Z)>45)continue;
-        Next.Z=Ground.ImpactPoint.Z+52;FHitResult Hit;SetActorLocation(Next,true,&Hit);
+        if(!GetWorld()->LineTraceSingleByChannel(Ground,Next+FVector(0,0,100),Next-FVector(0,0,140),ECC_WorldStatic,Q)||Ground.ImpactNormal.Z<.9)continue;
+        const double Height = bMazeFixture ? CelestDevMap::MazeGoblinGroundOffset(Ground.ImpactNormal) : 52.;
+        if(FMath::Abs(Ground.ImpactPoint.Z+Height-Here.Z)>45)continue;
+        Next.Z=Ground.ImpactPoint.Z+Height;FHitResult Hit;SetActorLocation(Next,true,&Hit);
         if(FVector::DistSquared2D(Here,GetActorLocation())>1){SetActorRotation(Direction.Rotation());return true;}
     }
     return false;

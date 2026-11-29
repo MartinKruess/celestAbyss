@@ -171,7 +171,9 @@ zehn Sekunden und hält sich bei erkennbarem Boden ungefähr einen Meter
 darüber. Für Wände prüft sie den Kurs bis zu vier Meter voraus. Sichtbare
 Kreaturen kann sie in einem kugelförmigen Umkreis von vier Metern erfassen.
 Mit gewähltem Ziel nimmt sie sofort Kurs darauf. Beim Nahkontakt darf die
-Schwalbe tiefer auf das Ziel einschwenken.
+Schwalbe tiefer auf das Ziel einschwenken. Unter einer niedrigen Decke senkt
+sie ihre Flughöhe, und auf eine ansteigende Bodenfläche reagiert sie mit
+einer Steigbewegung. Luminus lässt sich in Bodenbewegung wirken.
 
 Der separat ausgeführte alte Test `Celest.MovingTarget.Core` meldet bereits
 mit dem vorher installierten Plugin zwölf fehlgeschlagene Prüfungen der

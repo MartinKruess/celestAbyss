@@ -46,6 +46,7 @@ bool FCelestTargetingTest::RunTest(const FString&)
     LuminosRank.RangeCentimeters = 1000.;
     LuminosRank.BaseDamage = 10.;
     LuminosRank.CastSeconds = .1;
+    LuminosRank.Mana = 3.;
     Luminos.ProjectileRanks.Add(LuminosRank);
     S->Skills.Add(Luminos);
     FCelestToolbarSkill LuminosSlot;
@@ -53,10 +54,17 @@ bool FCelestTargetingTest::RunTest(const FString&)
     LuminosSlot.Bar = 1;
     LuminosSlot.Index = 1;
     S->Progress.ToolbarSkills.Add(LuminosSlot);
+    C->GetCharacterMovement()->Velocity = FVector(160., 0., 0.);
     PC->RequestActivateSkill(1, 1);
-    TestEqual(TEXT("The ordinary toolbar starts Luminos without a selected target"), C->CastingSkill, 231);
+    TestEqual(TEXT("The ordinary toolbar starts Luminos while walking without a selected target"), C->CastingSkill, 231);
     TestNull(TEXT("Free Luminos leaves the selection empty"), PC->TrainingTarget.Get());
-    C->CancelSkillCast();
+    C->Tick(.05f);
+    TestEqual(TEXT("Ordinary ground movement does not interrupt the Luminos cast"), C->CastingSkill, 231);
+    C->CompleteSkillCast();
+    TestEqual(TEXT("A walking Luminus cast reaches the usual resource payment"), S->Mana.Current, 97.);
+    C->GetCharacterMovement()->Velocity = FVector::ZeroVector;
+    S->Mana = CelestStats::ClampVital(100., 100.);
+    S->SkillCooldowns.Reset();
     S->Skills.Reset();
     S->Progress.ToolbarSkills.Reset();
     PC->SetTrainingTarget(T);

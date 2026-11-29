@@ -34,6 +34,23 @@ bool CelestDevMap::IsHostileSkill(const FCelestSkillSummary& Skill)
     return !Skill.ProjectileRanks.IsEmpty() || Skill.Number == 133;
 }
 
+double CelestDevMap::MazeGoblinGroundOffset(const FVector& SurfaceNormal)
+{
+    // The existing 1 m square collider must clear the uphill edge at every yaw.
+    return 52. + 50. * FMath::Sqrt(2.) * SurfaceNormal.Size2D() / SurfaceNormal.Z;
+}
+
+TOptional<FVector> CelestDevMap::FindMazeGoblinSpawn(const UWorld& World, const FVector& FloorPosition)
+{
+    constexpr double FloorTolerance = 85.;
+    FHitResult Hit;
+    const FVector Vertical(0., 0., FloorTolerance);
+    if (!World.LineTraceSingleByChannel(Hit, FloorPosition + Vertical, FloorPosition - Vertical, ECC_Visibility)
+        || Hit.ImpactNormal.Z < .9)
+        return {};
+    return Hit.ImpactPoint + FVector(0., 0., MazeGoblinGroundOffset(Hit.ImpactNormal));
+}
+
 void ACelestGameMode::SpawnDevMapFixtures()
 {
     auto Ground=[&](FVector P,double Height)->TOptional<FVector>
@@ -80,7 +97,7 @@ void ACelestGameMode::SpawnDevMapFixtures()
     }
     for (int32 I = 0; I < UE_ARRAY_COUNT(CelestDevMap::mazeGoblinPositions); ++I)
     {
-        if (const auto Position = Ground(CelestDevMap::mazeGoblinPositions[I], 52); Position.IsSet())
+        if (const auto Position = CelestDevMap::FindMazeGoblinSpawn(*GetWorld(), CelestDevMap::mazeGoblinPositions[I]); Position.IsSet())
         {
             if (auto* Goblin = GetWorld()->SpawnActor<ACelestDevGoblin>(Position.GetValue(), FRotator::ZeroRotator))
             {

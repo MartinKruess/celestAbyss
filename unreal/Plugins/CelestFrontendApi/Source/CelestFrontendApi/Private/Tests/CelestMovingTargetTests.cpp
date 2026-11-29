@@ -111,13 +111,13 @@ bool FCelestLuminosFlightTest::RunTest(const FString&)
     TestTrue(TEXT("The free flight eventually makes contact"),Luminos->IsActorBeingDestroyed());
     TestEqual(TEXT("The side target is contacted once"),SideEnemy->Hits.Count,1);
 
-    const auto AddScenery = [&](FVector Center, FVector Extent, FRotator Rotation)
+    const auto AddScenery = [&](FVector Center, FVector Extent, FRotator Rotation, ECollisionChannel ObjectType = ECC_WorldStatic)
     {
         auto* Actor = World->SpawnActor<AActor>();
         auto* Box = NewObject<UBoxComponent>(Actor);
         Actor->SetRootComponent(Box);
         Box->InitBoxExtent(Extent);
-        Box->SetCollisionObjectType(ECC_WorldStatic);
+        Box->SetCollisionObjectType(ObjectType);
         Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
         Box->SetCollisionResponseToAllChannels(ECR_Block);
         Box->RegisterComponent();
@@ -173,6 +173,27 @@ bool FCelestLuminosFlightTest::RunTest(const FString&)
     World->TimeSeconds += 1.6;
     HighFlyer->Tick(1.6f);
     TestEqual(TEXT("Free flight acquires a lower creature inside the four metre sphere"), LowerEnemy->Hits.Count, 1);
+
+    constexpr double LowRoofLane = 16000.;
+    AddScenery({0., LowRoofLane, -10.}, {1000., 500., 10.}, FRotator::ZeroRotator, ECC_WorldDynamic);
+    AddScenery({0., LowRoofLane, 150.}, {1000., 500., 10.}, FRotator::ZeroRotator, ECC_WorldDynamic);
+    auto* UnderRoof = World->SpawnActor<ACelestSkillProjectile>(FVector(0., LowRoofLane, 130.), FRotator::ZeroRotator);
+    UnderRoof->LaunchLuminos(FVector(1., 0., .55), nullptr, 42.);
+    World->TimeSeconds += .7;
+    UnderRoof->Tick(.7f);
+    const auto BelowRoof = UnderRoof->GetActorLocation();
+    TestTrue(TEXT("A low movable roof makes Luminos descend and continue forward"), BelowRoof.X > 180. &&
+        BelowRoof.Z < 115. && FMath::Abs(BelowRoof.Y - LowRoofLane) < 5.);
+
+    constexpr double LowSlopeLane = 19000.;
+    AddScenery({0., LowSlopeLane, -20.}, {1000., 500., 20.}, FRotator(12., 0., 0.), ECC_WorldDynamic);
+    auto* NearFloor = World->SpawnActor<ACelestSkillProjectile>(FVector(0., LowSlopeLane, 17.), FRotator::ZeroRotator);
+    NearFloor->LaunchLuminos(FVector::ForwardVector, nullptr, 42.);
+    World->TimeSeconds += .7;
+    NearFloor->Tick(.7f);
+    const auto OverSlope = NearFloor->GetActorLocation();
+    TestTrue(TEXT("A launch close to the movable uphill floor recovers without a U-turn"), OverSlope.X > 135. &&
+        OverSlope.Z > 75. && FMath::Abs(OverSlope.Y - LowSlopeLane) < 5.);
     World->DestroyWorld(false);return true;
 }
 #endif

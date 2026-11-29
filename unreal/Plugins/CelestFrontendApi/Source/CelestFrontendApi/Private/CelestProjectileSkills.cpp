@@ -154,7 +154,8 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         StartDeadlyDance(*Skill, Rank, Target);
         return;
     }
-    const bool bFreeLuminos = Skill->Number == 231 && !Target && !State->ForcedAttackTarget() &&
+    const bool bLuminos = Skill->Number == ACelestMagicProjectile::LuminosSkill;
+    const bool bFreeLuminos = bLuminos && !Target && !State->ForcedAttackTarget() &&
         !CelestDevMap::IsInTown(this);
     if (!bFreeLuminos && !ValidateSkillTarget(Target, Rank.RangeCentimeters))
     {
@@ -164,7 +165,7 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
                    : TEXT("Skill: lebendes Ziel, freie Sicht und hoechstens 10 Meter Abstand erforderlich."));
         return;
     }
-    if (GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
+    if ((!bLuminos && GetVelocity().SizeSquared2D() > 25) || GetCharacterMovement()->IsFalling())
     {
         Notice(TEXT("Zum Zaubern bitte stehen bleiben."));
         return;
@@ -215,7 +216,8 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         CastAction.IceLanceVisual = ACelestIceLanceV2Visual::StartCast(
             *GetWorld(), CastAction.IceLanceGround, *this, Rank.CastSeconds);
     }
-    bWantsToRun = false;
+    if (!bLuminos)
+        bWantsToRun = false;
     const bool bCrossStrike = Skill->Number == 248;
     const bool bPackAttack = Skill->Number == 249;
     const double PackApproach = CelestAdventurerExecution::Seconds(.85);
@@ -437,13 +439,13 @@ void ACelestCharacter::CompleteSkillCast()
     auto *State = GetPlayerState<ACelestPlayerState>();
     const auto *Skill =
         State ? State->Skills.FindByPredicate([=](const auto &S) { return S.Number == Number; }) : nullptr;
-    const bool bLuminos = Number == 231;
+    const bool bLuminos = Number == ACelestMagicProjectile::LuminosSkill;
     const bool bFreeLuminos = bLuminos && !Target && State && !State->ForcedAttackTarget() &&
         !CelestDevMap::IsInTown(this);
     if (!Number || !State || !State->bCharacterLoaded || State->Health.Current <= 0 || !Skill ||
         Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) ||
         (!bIceLance && !bFreeLuminos && !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters)) ||
-        GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
+        (!bLuminos && GetVelocity().SizeSquared2D() > 25) || GetCharacterMovement()->IsFalling())
     {
         CancelSkillCast();
         return;

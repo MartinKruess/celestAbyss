@@ -27,6 +27,7 @@ class CELESTFRONTENDAPI_API ACelestMagicProjectile : public AActor
 {
     GENERATED_BODY()
 public:
+    static constexpr int32 LuminosSkill = 231;
     int32 SourceSkillNumber=0;
     FCelestSingleHitEffects HitEffects;
     uint64 PassiveActionId=0;
@@ -82,6 +83,8 @@ private:
     double VisualScale=1;
     double NextLuminosSearch=0.;
     FVector LuminosHeading=FVector::ForwardVector;
+    double LuminosAvoidWallUntil=0.;
+    FVector LuminosWallHeading=FVector::ForwardVector;
     TWeakObjectPtr<class ACelestCreature> LuminosTarget;
     FRotator LuminosVisualRotation;
     double LuminosBank=0.;

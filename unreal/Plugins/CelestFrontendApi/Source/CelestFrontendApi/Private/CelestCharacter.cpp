@@ -768,14 +768,16 @@ void ACelestCharacter::Tick(float Seconds)
             StopAutoAttack();
         else
         {
-            if (GetCharacterMovement()->IsFalling() ||
+            const bool bFalling = GetCharacterMovement()->IsFalling();
+            if (bFalling ||
                 (!Shield.bActive && !bDashActive && GetVelocity().SizeSquared2D() > 25))
             {
                 AutoAttack.bEnabled=false;
                 AutoAttackTarget.Reset();
                 CastAction.FollowUpTarget.Reset();
                 CancelMagicWindup();
-                CancelSkillCast();
+                if (bFalling || CastingSkill != ACelestMagicProjectile::LuminosSkill)
+                    CancelSkillCast();
             }
             if (Shield.bActive)
                 TickShieldCharge();

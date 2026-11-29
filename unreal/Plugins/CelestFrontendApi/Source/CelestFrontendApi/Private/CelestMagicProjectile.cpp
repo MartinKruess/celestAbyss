@@ -4,6 +4,7 @@
 #include "CelestDruidSkillVisual.h"
 #include "CelestDruidPresentation.h"
 #include "CelestCreature.h"
+#include "CelestCompanionActor.h"
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
 #include "CelestEnergyLoopVisual.h"
@@ -12,6 +13,7 @@
 #include "CelestDevMap.h"
 #include "CelestSpatialTargets.h"
 #include "GameFramework/Controller.h"
+#include "GameFramework/Pawn.h"
 #include "Components/SphereComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -35,8 +37,8 @@ constexpr double LuminosRadius = 400.;
 constexpr double LuminosWallLookAhead = 400.;
 constexpr double LuminosGroundClearance = 100.;
 constexpr double LuminosGroundProbeAhead = 125.;
-constexpr float LuminosLightIntensity = 42.f;
-constexpr float LuminosLightRadius = 300.f;
+constexpr float LuminosLightIntensity = 180.f;
+constexpr float LuminosLightRadius = 320.f;
 
 bool AttachEnergyLoop(AActor& Projectile)
 {
@@ -166,6 +168,7 @@ void ACelestMagicProjectile::LaunchLuminos(FVector Direction, AActor* Target, do
     if (!HasAuthority() || Direction.IsNearlyZero())
         return;
     LuminosHeading = Direction.GetSafeNormal();
+    LuminosAvoidWallUntil = 0.;
     Flight.VisualStyle = LuminosStyle;
     Launch(GetActorLocation() + LuminosHeading * (LuminosSpeed * LuminosLifetime), Damage,
            CelestMagic::StraightFlightVariant);
@@ -198,6 +201,9 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
         FHitResult Cover;
         return !World->LineTraceSingleByChannel(Cover, GetActorLocation(), Target->GetActorLocation(), ECC_Visibility, Query);
     };
+    FCollisionObjectQueryParams Scenery(ECC_WorldStatic);
+    Scenery.AddObjectTypesToQuery(ECC_WorldDynamic);
+    TArray<FHitResult> SceneryHits;
     EndAge = FMath::Min(EndAge, LuminosLifetime);
     while (SimulatedAge < EndAge && !bImpacted)
     {
@@ -226,17 +232,38 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
         }
         const FVector ToTarget = Target ? Target->GetActorLocation() - Position : FVector::ZeroVector;
         FVector Horizontal = Target ? ToTarget.GetSafeNormal2D() : LuminosHeading.GetSafeNormal2D();
+        if (SimulatedAge < LuminosAvoidWallUntil)
+            Horizontal = LuminosWallHeading;
         if (Horizontal.IsNearlyZero())
             Horizontal = FRotator(0., LuminosHeading.Rotation().Yaw, 0.).Vector();
 
         FCollisionQueryParams Steering(SCENE_QUERY_STAT(LuminosSteering), false, this);
         Steering.AddIgnoredActor(Caster);
         Steering.AddIgnoredActor(Target);
-        const FCollisionObjectQueryParams Scenery(ECC_WorldStatic);
+        const auto TraceScenery = [&](FVector Start, FVector End, double Radius, FHitResult& Result)
+        {
+            SceneryHits.Reset();
+            if (Radius > 0.)
+                World->SweepMultiByObjectType(SceneryHits, Start, End, FQuat::Identity, Scenery,
+                    FCollisionShape::MakeSphere(Radius), Steering);
+            else
+                World->LineTraceMultiByObjectType(SceneryHits, Start, End, Scenery, Steering);
+            for (const auto& Hit : SceneryHits)
+            {
+                const auto* ObstacleActor = Hit.GetActor();
+                const auto* Component = Hit.GetComponent();
+                if (IsValid(ObstacleActor) && Component && Component->GetCollisionResponseToChannel(ECC_Visibility) == ECR_Block
+                    && !Cast<ACelestCreature>(ObstacleActor) && !Cast<APawn>(ObstacleActor) && !Cast<ACelestCompanionActor>(ObstacleActor))
+                {
+                    Result = Hit;
+                    return true;
+                }
+            }
+            return false;
+        };
         const auto FindGround = [&](FVector Sample, FHitResult& Ground)
         {
-            return World->LineTraceSingleByObjectType(Ground, Sample, Sample - FVector(0, 0, 350),
-                Scenery, Steering) && Ground.ImpactNormal.Z >= .65 && !Cast<ACelestCreature>(Ground.GetActor());
+            return TraceScenery(Sample, Sample - FVector(0, 0, 350), 0., Ground) && Ground.ImpactNormal.Z >= .65;
         };
         FVector Desired = Target ? ToTarget.GetSafeNormal() : Horizontal;
         FHitResult Ground;
@@ -259,10 +286,16 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
                 const double Approach = 1. - FMath::Clamp(ToTarget.Size2D() / 160., 0., 1.);
                 ClearanceGoal = FMath::Lerp(ClearanceGoal, TargetClearance, Approach);
             }
+            FHitResult Ceiling;
+            if (TraceScenery(Position, Position + FVector(0, 0, 150), 0., Ceiling) && Ceiling.ImpactNormal.Z < -.45)
+            {
+                const double RoomHeight = Ceiling.ImpactPoint.Z - Ground.ImpactPoint.Z;
+                ClearanceGoal = FMath::Min(ClearanceGoal, FMath::Max(24., RoomHeight - 45.));
+            }
             const double HeightError = Ground.ImpactPoint.Z + ClearanceGoal - Position.Z;
             Desired = (Horizontal + FVector::UpVector * FMath::Clamp(TerrainSlope + HeightError / 135., -.8, .8)).GetSafeNormal();
         }
-        const auto Clearance = [&](FVector Direction, double Distance, bool bLookAhead = false)
+        const auto Clearance = [&](FVector Direction, double Distance, bool bLookAhead = false, FHitResult* Surface = nullptr)
         {
             FVector Offset = Direction * Distance;
             if (bLookAhead && bHasGround)
@@ -272,15 +305,31 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
                 Offset.Z = VerticalSlope * Distance + (Direction.Z - VerticalSlope) * FMath::Min(Distance, 100.);
             }
             FHitResult Hit;
-            const bool Blocked = World->SweepSingleByObjectType(Hit, Position, Position + Offset,
-                FQuat::Identity, Scenery, FCollisionShape::MakeSphere(12.), Steering);
-            return Blocked ? Hit.Time * Distance : Distance;
+            const bool Blocked = TraceScenery(Position, Position + Offset, bLookAhead ? 24. : Sphere->GetScaledSphereRadius(), Hit);
+            if (Surface)
+                *Surface = Hit;
+            const bool bLeavingOverlap = !bLookAhead && Hit.bStartPenetrating && FVector::DotProduct(Direction, Hit.Normal) > .1;
+            return Blocked && !bLeavingOverlap ? Hit.Time * Distance : Distance;
         };
         const double LookAhead = Target ? FMath::Min(LuminosWallLookAhead, ToTarget.Size()) : LuminosWallLookAhead;
-        double Best = Clearance(Desired, LookAhead, true);
-        if (Best < LookAhead)
+        FHitResult Obstacle;
+        double Best = Clearance(Desired, LookAhead, true, &Obstacle);
+        bool bAdjustingHeight = false;
+        if (Best < LookAhead && FMath::Abs(Obstacle.ImpactNormal.Z) >= .45)
+        {
+            // Skim the floor or underside in the current direction. A vertical surface
+            // normal calls for a change in height before considering a U-turn.
+            const FVector Bypass = (Horizontal + FVector::UpVector * FMath::Sign(Obstacle.ImpactNormal.Z) * .72).GetSafeNormal();
+            if (Clearance(Bypass, 60.) >= 60.)
+            {
+                Desired = Bypass;
+                bAdjustingHeight = true;
+            }
+        }
+        if (Best < LookAhead && !bAdjustingHeight)
         {
             const FVector Forward = Desired;
+            bool bChoseWallHeading = false;
             for (const double Angle : {-35., 35., -65., 65., -90., 90., -135., 135., 180.})
             {
                 const FVector Candidate = Forward.RotateAngleAxis(Angle, FVector::UpVector);
@@ -289,7 +338,13 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
                 {
                     Best = Score;
                     Desired = Candidate;
+                    bChoseWallHeading = true;
                 }
+            }
+            if (bChoseWallHeading)
+            {
+                LuminosWallHeading = Desired.GetSafeNormal2D();
+                LuminosAvoidWallUntil = SimulatedAge + .35;
             }
         }
         LuminosHeading = FMath::RInterpConstantTo(LuminosHeading.Rotation(), Desired.Rotation(), Step, 215.).Vector();
