@@ -29,9 +29,14 @@ namespace
 {
 constexpr uint8 LuminosStyle = 10;
 constexpr uint8 HolyCrossStyle = 11;
-constexpr double LuminosSpeed = 490.;
-constexpr double LuminosLifetime = 15.;
-constexpr double LuminosRadius = 300.;
+constexpr double LuminosSpeed = 400.;
+constexpr double LuminosLifetime = 10.;
+constexpr double LuminosRadius = 400.;
+constexpr double LuminosWallLookAhead = 400.;
+constexpr double LuminosGroundClearance = 100.;
+constexpr double LuminosGroundProbeAhead = 125.;
+constexpr float LuminosLightIntensity = 42.f;
+constexpr float LuminosLightRadius = 300.f;
 
 bool AttachEnergyLoop(AActor& Projectile)
 {
@@ -219,26 +224,67 @@ void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
                 LuminosTarget = Target;
             }
         }
-        FVector Desired = Target ? (Target->GetActorLocation() - Position).GetSafeNormal() : LuminosHeading;
+        const FVector ToTarget = Target ? Target->GetActorLocation() - Position : FVector::ZeroVector;
+        FVector Horizontal = Target ? ToTarget.GetSafeNormal2D() : LuminosHeading.GetSafeNormal2D();
+        if (Horizontal.IsNearlyZero())
+            Horizontal = FRotator(0., LuminosHeading.Rotation().Yaw, 0.).Vector();
+
         FCollisionQueryParams Steering(SCENE_QUERY_STAT(LuminosSteering), false, this);
         Steering.AddIgnoredActor(Caster);
         Steering.AddIgnoredActor(Target);
         const FCollisionObjectQueryParams Scenery(ECC_WorldStatic);
-        const auto Clearance = [&](FVector Direction, double Distance)
+        const auto FindGround = [&](FVector Sample, FHitResult& Ground)
         {
-            FHitResult Hit;
-            const bool Blocked = World->SweepSingleByObjectType(Hit, Position, Position + Direction * Distance,
-                FQuat::Identity, Scenery, FCollisionShape::MakeSphere(8.), Steering);
-            return Blocked ? Hit.Distance : Distance;
+            return World->LineTraceSingleByObjectType(Ground, Sample, Sample - FVector(0, 0, 350),
+                Scenery, Steering) && Ground.ImpactNormal.Z >= .65 && !Cast<ACelestCreature>(Ground.GetActor());
         };
-        constexpr double LookAhead = 145.;
-        double Best = Clearance(Desired, LookAhead);
+        FVector Desired = Target ? ToTarget.GetSafeNormal() : Horizontal;
+        FHitResult Ground;
+        const bool bHasGround = FindGround(Position, Ground);
+        double TerrainSlope = 0.;
+        if (bHasGround)
+        {
+            FHitResult Ahead;
+            if (FindGround(Position + Horizontal * LuminosGroundProbeAhead, Ahead))
+            {
+                const double Rise = Ahead.ImpactPoint.Z - Ground.ImpactPoint.Z;
+                // A tall ledge is an obstacle. Anticipate only continuous terrain slopes.
+                if (FMath::Abs(Rise) < LuminosGroundProbeAhead * .75)
+                    TerrainSlope = Rise / LuminosGroundProbeAhead;
+            }
+            double ClearanceGoal = LuminosGroundClearance;
+            if (Target)
+            {
+                const double TargetClearance = FMath::Clamp(Target->GetActorLocation().Z - Ground.ImpactPoint.Z, 48., LuminosGroundClearance);
+                const double Approach = 1. - FMath::Clamp(ToTarget.Size2D() / 160., 0., 1.);
+                ClearanceGoal = FMath::Lerp(ClearanceGoal, TargetClearance, Approach);
+            }
+            const double HeightError = Ground.ImpactPoint.Z + ClearanceGoal - Position.Z;
+            Desired = (Horizontal + FVector::UpVector * FMath::Clamp(TerrainSlope + HeightError / 135., -.8, .8)).GetSafeNormal();
+        }
+        const auto Clearance = [&](FVector Direction, double Distance, bool bLookAhead = false)
+        {
+            FVector Offset = Direction * Distance;
+            if (bLookAhead && bHasGround)
+            {
+                // Follow the estimated slope without extrapolating a temporary dive for four metres.
+                const double VerticalSlope = TerrainSlope * FVector::DotProduct(Direction, Horizontal);
+                Offset.Z = VerticalSlope * Distance + (Direction.Z - VerticalSlope) * FMath::Min(Distance, 100.);
+            }
+            FHitResult Hit;
+            const bool Blocked = World->SweepSingleByObjectType(Hit, Position, Position + Offset,
+                FQuat::Identity, Scenery, FCollisionShape::MakeSphere(12.), Steering);
+            return Blocked ? Hit.Time * Distance : Distance;
+        };
+        const double LookAhead = Target ? FMath::Min(LuminosWallLookAhead, ToTarget.Size()) : LuminosWallLookAhead;
+        double Best = Clearance(Desired, LookAhead, true);
         if (Best < LookAhead)
         {
-            for (const double Angle : {-35., 35., -65., 65., -90., 90.})
+            const FVector Forward = Desired;
+            for (const double Angle : {-35., 35., -65., 65., -90., 90., -135., 135., 180.})
             {
-                const FVector Candidate = LuminosHeading.RotateAngleAxis(Angle, FVector::UpVector);
-                const double Score = Clearance(Candidate, LookAhead) - FMath::Abs(Angle) * .22;
+                const FVector Candidate = Forward.RotateAngleAxis(Angle, FVector::UpVector);
+                const double Score = Clearance(Candidate, LookAhead, true) - FMath::Abs(Angle) * .65;
                 if (Score > Best)
                 {
                     Best = Score;
@@ -274,9 +320,9 @@ void ACelestMagicProjectile::SetupLuminosVisual()
     LuminosLight->SetupAttachment(GetRootComponent());
     LuminosLight->SetMobility(EComponentMobility::Movable);
     LuminosLight->SetCastShadows(false);
-    LuminosLight->SetAttenuationRadius(260.);
+    LuminosLight->SetAttenuationRadius(LuminosLightRadius);
     LuminosLight->SetLightColor(FLinearColor(1., .67, .3));
-    LuminosLight->SetIntensity(14.);
+    LuminosLight->SetIntensity(LuminosLightIntensity);
     LuminosLight->RegisterComponent();
 }
 
@@ -308,7 +354,7 @@ void ACelestMagicProjectile::RenderLuminos(float DeltaSeconds)
         }
     }
     if (LuminosLight)
-        LuminosLight->SetIntensity(14. * Fade * Fade);
+        LuminosLight->SetIntensity(LuminosLightIntensity * Fade * Fade);
 }
 bool ACelestMagicProjectile::MoveFlight(const FVector& Destination)
 {

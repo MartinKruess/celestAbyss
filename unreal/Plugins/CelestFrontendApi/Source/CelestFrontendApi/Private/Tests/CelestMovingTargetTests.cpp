@@ -94,22 +94,85 @@ bool FCelestLuminosFlightTest::RunTest(const FString&)
 {
     auto* World=UWorld::CreateWorld(EWorldType::Game,false);
     World->TimeSeconds = 10.;
-    auto* SideEnemy=World->SpawnActor<ACelestTrainingTarget>(FVector(500, 250, 110),FRotator::ZeroRotator);
+    auto* SideEnemy=World->SpawnActor<ACelestTrainingTarget>(FVector(620, 250, 110),FRotator::ZeroRotator);
     auto* Luminos=World->SpawnActor<ACelestSkillProjectile>(FVector(0, 0, 110),FRotator::ZeroRotator);
     Luminos->LaunchLuminos(FVector::ForwardVector,nullptr,42.);
-    TestTrue(TEXT("A miss has a fifteen-second lifespan"),FMath::IsNearlyEqual(Luminos->GetLifeSpan(), 15.05f, .01f));
+    TestTrue(TEXT("A miss expires after ten seconds plus teardown time"),FMath::IsNearlyEqual(Luminos->GetLifeSpan(), 10.05f, .01f));
     World->TimeSeconds = 10.30;
     Luminos->Tick(.30f);
-    TestTrue(TEXT("An untargeted Luminos flies straight at 4.9 m/s while the side target is out of range"),
-        Luminos->GetActorLocation().Equals({147,0,110},.01));
+    TestTrue(TEXT("An untargeted Luminos flies straight at 4 m/s while the side target is out of range"),
+        Luminos->GetActorLocation().Equals({120,0,110},.01));
     World->TimeSeconds = 10.90;
     Luminos->Tick(.60f);
     TestTrue(TEXT("Luminos bends toward the in-range enemy without snapping"),Luminos->GetActorLocation().Y>0. &&
         Luminos->GetActorLocation().Y<250.);
-    World->TimeSeconds = 12.;
-    Luminos->Tick(1.1f);
+    World->TimeSeconds = 12.2;
+    Luminos->Tick(1.3f);
     TestTrue(TEXT("The free flight eventually makes contact"),Luminos->IsActorBeingDestroyed());
     TestEqual(TEXT("The side target is contacted once"),SideEnemy->Hits.Count,1);
+
+    const auto AddScenery = [&](FVector Center, FVector Extent, FRotator Rotation)
+    {
+        auto* Actor = World->SpawnActor<AActor>();
+        auto* Box = NewObject<UBoxComponent>(Actor);
+        Actor->SetRootComponent(Box);
+        Box->InitBoxExtent(Extent);
+        Box->SetCollisionObjectType(ECC_WorldStatic);
+        Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        Box->SetCollisionResponseToAllChannels(ECR_Block);
+        Box->RegisterComponent();
+        Actor->SetActorLocationAndRotation(Center, Rotation);
+    };
+    for (double Tilt : {-12., 12.})
+    {
+        const double Lane = Tilt < 0. ? 4000. : 7000.;
+        AddScenery({600., Lane, 0.}, {1250., 450., 20.}, {Tilt, 0., 0.});
+        const auto GroundHeight = [&](FVector Position)
+        {
+            FHitResult Floor;
+            const bool bHit = World->LineTraceSingleByObjectType(Floor, Position + FVector(0, 0, 500),
+                Position - FVector(0, 0, 500), FCollisionObjectQueryParams(ECC_WorldStatic));
+            TestTrue(TEXT("The slope fixture has a floor under the route"), bHit);
+            return Floor.ImpactPoint.Z;
+        };
+        const FVector Start(0., Lane, GroundHeight({0., Lane, 0.}) + 185.);
+        const double StartTime = World->TimeSeconds;
+        auto* Flyer = World->SpawnActor<ACelestSkillProjectile>(Start, FRotator::ZeroRotator);
+        Flyer->LaunchLuminos(FVector::ForwardVector, nullptr, 42.);
+        World->TimeSeconds = StartTime + .8;
+        Flyer->Tick(.8f);
+        const FVector Early = Flyer->GetActorLocation();
+        TestTrue(TEXT("The high bird lowers back toward one metre above the slope"),
+            FMath::Abs(Early.Z - GroundHeight(Early) - 100.) < 18.);
+        World->TimeSeconds = StartTime + 2.;
+        Flyer->Tick(1.2f);
+        const FVector Later = Flyer->GetActorLocation();
+        TestTrue(TEXT("The bird moves along the slope and keeps about one metre clearance"),
+            Later.X > 650. && FMath::Abs(Later.Y - Lane) < .1 &&
+            FMath::Abs(Later.Z - GroundHeight(Later) - 100.) < 12.);
+        TestTrue(TEXT("Flight follows the rise or fall of the ground"), (Later.Z - Early.Z) * Tilt > 0.);
+    }
+
+    constexpr double CoveredLane = 10000.;
+    AddScenery({0., CoveredLane, -15.}, {1300., 500., 15.}, FRotator::ZeroRotator);
+    AddScenery({0., CoveredLane, 210.}, {1300., 500., 15.}, FRotator::ZeroRotator);
+    AddScenery({350., CoveredLane, 90.}, {15., 65., 100.}, FRotator::ZeroRotator);
+    auto* BehindWall = World->SpawnActor<ACelestTrainingTarget>(FVector(385., CoveredLane, 110.), FRotator::ZeroRotator);
+    auto* WallFlyer = World->SpawnActor<ACelestSkillProjectile>(FVector(0., CoveredLane, 100.), FRotator::ZeroRotator);
+    WallFlyer->LaunchLuminos(FVector::ForwardVector, nullptr, 42.);
+    World->TimeSeconds += .2;
+    WallFlyer->Tick(.2f);
+    const FVector Turning = WallFlyer->GetActorLocation();
+    TestTrue(TEXT("A wall 3.5 m ahead triggers a turn before contact"), FMath::Abs(Turning.Y - CoveredLane) > 10.);
+    TestTrue(TEXT("The ceiling is not treated as the floor"), FMath::IsNearlyEqual(Turning.Z, 100., 1.));
+    TestEqual(TEXT("The target behind the wall does not receive a hit through cover"), BehindWall->Hits.Count, 0);
+
+    auto* LowerEnemy = World->SpawnActor<ACelestTrainingTarget>(FVector(225., 13000., 190.), FRotator::ZeroRotator);
+    auto* HighFlyer = World->SpawnActor<ACelestSkillProjectile>(FVector(0., 13000., 500.), FRotator::ZeroRotator);
+    HighFlyer->LaunchLuminos(FVector::ForwardVector, nullptr, 42.);
+    World->TimeSeconds += 1.6;
+    HighFlyer->Tick(1.6f);
+    TestEqual(TEXT("Free flight acquires a lower creature inside the four metre sphere"), LowerEnemy->Hits.Count, 1);
     World->DestroyWorld(false);return true;
 }
 #endif

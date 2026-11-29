@@ -166,10 +166,12 @@ herangekommen ist, gleitet sie in einem Bogen darauf zu. Dabei neigt sie
 sich bis zu 20 Grad nach innen und richtet sich am Kontakt wieder auf.
 Ein mitfliegendes Punktlicht hellt die unmittelbare Umgebung auf. Die
 Galerie spielt den Suchflug mit 55 Prozent Tempo ab. Im Spiel folgt die
-Schwalbe ohne Ziel zuerst der Blickrichtung und weicht Hindernissen
-anhand kurzer Kollisionsabfragen aus. Sie sucht in drei Metern nach sichtbaren
-Kreaturen. Mit gewähltem Ziel nimmt sie sofort Kurs darauf. Ohne Kontakt
-verblasst sie am Ende der 15 Sekunden.
+Schwalbe ohne Ziel zuerst der Blickrichtung. Sie fliegt mit 400 cm/s bis zu
+zehn Sekunden und hält sich bei erkennbarem Boden ungefähr einen Meter
+darüber. Für Wände prüft sie den Kurs bis zu vier Meter voraus. Sichtbare
+Kreaturen kann sie in einem kugelförmigen Umkreis von vier Metern erfassen.
+Mit gewähltem Ziel nimmt sie sofort Kurs darauf. Beim Nahkontakt darf die
+Schwalbe tiefer auf das Ziel einschwenken.
 
 Der separat ausgeführte alte Test `Celest.MovingTarget.Core` meldet bereits
 mit dem vorher installierten Plugin zwölf fehlgeschlagene Prüfungen der
