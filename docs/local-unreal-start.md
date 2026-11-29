@@ -107,8 +107,9 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 `/Game/Combat/Previews/L_LightmageEffectReview` enthält 17 Stationen für die
 aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
 `py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` fünf
-übernommene Effektvorschauen sowie die Entwürfe für Festigung des Glaubens,
-Heiliges Kreuz, Heilige Vernichtung und Göttliche Nova. `--focus=74` zoomt zu den Lichtflügeln,
+übernommene Effektvorschauen und die Entwürfe für Festigung des Glaubens,
+Strafendes Licht, Heiliges Kreuz, Heilige Vernichtung und Göttliche Nova.
+`--focus=74` zoomt zu den Lichtflügeln, `--focus=213` zu Strafendes Licht,
 `--focus=215` zum Kreuz, `--focus=216` zu den Lichtspeeren und `--focus=217` zur Nova.
 Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
 den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
@@ -116,14 +117,22 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| Erster VFX-Entwurf | Festigung des Glaubens (74), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217) |
-| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
+| Erster VFX-Entwurf | Festigung des Glaubens (74), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217) |
+| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
 
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
 und löst sich dort in Lichtblitz und Bodenring auf.
 Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
+
+Bei Strafendes Licht bauen sich der dünne Goldstrahl und der bodennahe Nebel
+über etwa drei Metern Durchmesser während der Castzeit von 0,3 Sekunden auf.
+Nach der vorläufigen Animationszeit von einer Sekunde fällt der Strahl herab.
+Das Aufpralllicht beginnt 0,04 Sekunden vor Bodenkontakt, erreicht kurz danach
+einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus. Der Nebel ist
+Teil der Darstellung in der Galerie. Die Reichweite des Angriffs ergibt sich
+weiterhin aus seiner Spielausführung als Einzelzielskill.
 
 Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
 der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
