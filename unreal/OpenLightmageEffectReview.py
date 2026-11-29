@@ -15,6 +15,7 @@ from DivineNovaPreview import DivineNovaPreview
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
 from FaithWingsPreview import FaithWingsPreview
 from HolyCrossPreview import HolyCrossPreview
+from HolyDestructionPreview import HolyDestructionPreview
 from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from SkybreakerPreview import SkybreakerPreview
@@ -26,7 +27,7 @@ SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
 OPEN = {117, 211, 215, 216, 228}
-DRAFTS = {74, 215, 217}
+DRAFTS = {74, 215, 216, 217}
 
 
 def active_skills():
@@ -129,6 +130,9 @@ def make_previews(actors, editor, stations, skills, focus):
     if focus in (None, 215):
         cross = HolyCrossPreview(actors, stations[215], skills[215])
         previews[215] = (cross.update, cross.finish, cross.cast + .18)
+    if focus in (None, 216):
+        destruction = HolyDestructionPreview(actors, stations[216], skills[216])
+        previews[216] = (destruction.update, destruction.finish, destruction.cast * .95)
     if focus in (None, 217):
         nova = DivineNovaPreview(actors, stations[217], skills[217], 1. if focus else .72)
         previews[217] = (nova.update, nova.finish, nova.hit + .14)
@@ -169,7 +173,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
         if not isinstance(actor, u.TextRenderActor):
             continue
         text = str(actor.text_render.get_editor_property("text"))
-        if focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 "):
+        if focus == 216 or (focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 ")):
             hidden_captions.append(actor)
             actor.set_is_temporarily_hidden_in_editor(True)
             continue
@@ -186,8 +190,8 @@ def open_review(focus=None, *, build_only=False, capture=False):
     if focus is not None:
         origin = stations[focus]
         camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
-                            215: u.Vector(-385, -445, 228)}.get(focus, u.Vector(55, -775, 305)))
-        center = origin + u.Vector(0, 0, {74: 126, 101: 190, 212: 190}.get(focus, 85))
+                            215: u.Vector(-385, -445, 228), 216: u.Vector(-365, 410, 254)}.get(focus, u.Vector(55, -775, 305)))
+        center = origin + u.Vector(0, 0, {74: 126, 101: 190, 212: 190, 216: 132}.get(focus, 85))
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
@@ -218,13 +222,13 @@ def open_review(focus=None, *, build_only=False, capture=False):
         elapsed = time.monotonic() - started
         if elapsed < next_frame:
             return
-        next_frame = elapsed + 1. / 30.
+        next_frame = elapsed + 1. / (60. if focus == 216 else 30.)
         hold_pose = capture and (captured_at is None or elapsed < captured_at + .5)
         for update, duration, sample in previews.values():
             update(sample if hold_pose else elapsed % (duration + 1.))
         if capture and captured_at is None and elapsed >= 2.:
             captured_at = elapsed
-            filename = {74: "faith-wings.png", 215: "holy-cross.png"}.get(focus, "overview.png")
+            filename = {74: "faith-wings.png", 215: "holy-cross.png", 216: "holy-destruction.png"}.get(focus, "overview.png")
             u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
     handle = u.register_slate_post_tick_callback(tick)

@@ -108,15 +108,15 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
 `py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` fünf
 übernommene Effektvorschauen sowie die Entwürfe für Festigung des Glaubens,
-Heiliges Kreuz und Göttliche Nova. `--focus=74` zoomt zu den Lichtflügeln,
-`--focus=215` zum Kreuz und `--focus=217` zur Nova.
+Heiliges Kreuz, Heilige Vernichtung und Göttliche Nova. `--focus=74` zoomt zu den Lichtflügeln,
+`--focus=215` zum Kreuz, `--focus=216` zu den Lichtspeeren und `--focus=217` zur Nova.
 Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
 den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| Erster VFX-Entwurf | Festigung des Glaubens (74), Heiliges Kreuz (215), Göttliche Nova (217) |
+| Erster VFX-Entwurf | Festigung des Glaubens (74), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Strafendes Licht (213), Licht kristallenes Gefängnis (218), Luminus (231) |
 | Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
 
@@ -124,6 +124,12 @@ Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekund
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
 und löst sich dort in Lichtblitz und Bodenring auf.
 Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
+
+Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
+der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
+Der mittlere Speer fliegt beim Castende los, die äußeren folgen nach 0,30 und
+0,35 Sekunden. Bei der Galeriedistanz endet der letzte Flug 0,50 Sekunden nach
+Castende. Die Vorschau zeigt die Speere kurz in Brust und Oberarmen des Ziels.
 
 Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
 in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Luminet und
