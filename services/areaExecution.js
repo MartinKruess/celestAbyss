@@ -1,8 +1,8 @@
 import {curveValue} from './skillProgression.js';
 // Dedicated execution plans. No tooltip parsing and no replication of rank plans.
-export const batchAreaNumbers=[8,9,31,40,48,56,62,99,101,106,109,110,112,117,118,127,180,212,213,216,217,219,227,235,239,256,258];
+export const batchAreaNumbers=[8,9,31,40,48,56,62,99,101,106,109,110,112,117,118,127,180,211,212,213,216,217,219,227,235,239,256,258];
 const lightmage=['luminet','lightmage'];
-export const batchAreaClasses={8:['luminet'],9:['druid'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],101:['healer','priest',...lightmage],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],117:lightmage,118:['druid'],127:['gladiator'],180:['ritualist'],212:['druid','luminet'],213:lightmage,216:lightmage,217:['luminet','healer'],219:['druid'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
+export const batchAreaClasses={8:['luminet'],9:['druid'],31:['herbalist'],40:['knight'],48:['ritualist'],56:['herbalist'],62:['shaman'],99:['ritualist'],101:['healer','priest',...lightmage],106:['gladiator','adventurer','shaman'],109:['gladiator'],110:['ritualist'],112:['herbalist'],117:lightmage,118:['druid'],127:['gladiator'],180:['ritualist'],211:lightmage,212:['druid','luminet'],213:lightmage,216:lightmage,217:['luminet','healer'],219:['druid'],227:['butcher'],235:['ritualist'],239:['healer'],256:['shaman'],258:['shaman']};
 export function areaExecution(s){
  if(!batchAreaNumbers.includes(s.nr))return undefined;
  const n=s.nr,level=s.effectiveSkillLevel??s.currentSkillLv??1,a={...s.attackArea},x=s.attackExecution??{};
@@ -25,6 +25,11 @@ export function areaExecution(s){
  else if(n===212){
   p.magicalBaseDamage=s.matk;
   for(const hit of x.hitSequence)add(hit.offsetSeconds,s.patk,true,hit.damageMultiplier,'primary');
+ }
+ else if(n===211){
+  const first=s.waveDamageProfile.visualPreludeSeconds;
+  for(let wave=0;wave<x.hitCount;wave++)add(first+wave*.75,s.matk,false,1/x.hitCount);
+  p.duration=p.phases.at(-1).at;
  }
  else if(n===117){
   p.radius=175;

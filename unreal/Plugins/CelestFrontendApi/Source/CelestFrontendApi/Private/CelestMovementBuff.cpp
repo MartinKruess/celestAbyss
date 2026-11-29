@@ -168,6 +168,11 @@ void ACelestCharacter::CompleteMovementBuffCast()
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Elements, GetActorLocation(), 2.19, this);
     else if(Number==74 && bActivated)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::FaithWings, GetActorLocation(), 1.55, this);
+    else if(Number==165 && bActivated &&
+            (S->Character.ClassKey==TEXT("luminet") || S->Character.ClassKey==TEXT("lightmage")))
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::AuraSuppression, GetActorLocation(), .86, this);
+    else if(Number==228 && bActivated)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::SanctifiedBarrier, GetActorLocation(), R.DurationSeconds, this);
     else if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
     else if(Number==242)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Assimilation));
     else if(bMovementVisual)MulticastMovementBuffActivated();

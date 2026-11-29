@@ -325,6 +325,16 @@ void ACelestDruidPresentation::OnRep_Start()
         Add(Plane, CrossAtlas);
         SetAtlasTile(2, 672, 326, 216, 228);
         break;
+    case EDruidLook::AuraSuppression: case EDruidLook::SanctifiedBarrier:
+        Add(Plane, CrossAtlas);
+        SetAtlasTile(0, 672, 326, 216, 228);
+        if (EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrier)
+            Add(Sphere, Vacuum);
+        break;
+    case EDruidLook::AuroraGather: case EDruidLook::AuroraWave:
+        for (int32 I = 0; I < 3; ++I) Add(Sphere, Glow);
+        EffectGround = GroundAt(*GetWorld(), GetActorLocation());
+        break;
     }
     SetActorTickEnabled(true);
 }
@@ -359,6 +369,8 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
     case EDruidLook::HolyCrossGather: case EDruidLook::HolyCrossFlight: case EDruidLook::HolyCrossImpact:
         RenderHolyCross(Age); break;
     case EDruidLook::NovaGather: case EDruidLook::DivineNova: RenderDivineNova(Age); break;
+    case EDruidLook::AuraSuppression: case EDruidLook::SanctifiedBarrier: RenderLightWard(Age); break;
+    case EDruidLook::AuroraGather: case EDruidLook::AuroraWave: RenderAurora(Age); break;
     }
 }
 
@@ -475,6 +487,59 @@ void ACelestDruidPresentation::RenderDivineNova(double Age)
           FRotator::ZeroRotator, Age, Ring);
     if (Tints[2])
         Tints[2]->SetScalarParameterValue(TEXT("Brightness"), Ring);
+}
+
+void ACelestDruidPresentation::RenderLightWard(double Age)
+{
+    const auto* Subject = Start.Subject.Get();
+    if (!IsValid(Subject) || Subject->IsHidden())
+    {
+        for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
+        return;
+    }
+    const bool bBarrier = EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrier;
+    const FVector Floor = Ground(*Subject);
+    const double Envelope = Ease(Age / .17) * Ease((Start.Duration - Age) / .36);
+    const double Diameter = bBarrier ? 8. : FMath::Lerp(2.35, .55, Ease(Age / Start.Duration));
+    const double Brightness = Envelope * (bBarrier ? .65 : 1.15);
+    Place(0, Floor + Up * 5., FVector(Diameter, Diameter, 1.), FRotator::ZeroRotator, Age, Brightness);
+    if (Tints[0])
+        Tints[0]->SetScalarParameterValue(TEXT("Brightness"), Brightness);
+    if (bBarrier)
+    {
+        Place(1, Floor, FVector(8., 8., 4.8), FRotator::ZeroRotator, Age, .32 * Envelope);
+        if (Tints[1])
+        {
+            Tints[1]->SetScalarParameterValue(TEXT("Burst"), 1.);
+            Tints[1]->SetScalarParameterValue(TEXT("FloorZ"), Floor.Z);
+            Tints[1]->SetScalarParameterValue(TEXT("Turn"), Age * .9);
+        }
+    }
+}
+
+void ACelestDruidPresentation::RenderAurora(double Age)
+{
+    const FRotator Heading(0., Start.Size, 0.);
+    const FVector Forward = Heading.Vector();
+    const FVector Right = FVector::CrossProduct(Up, Forward);
+    const bool bSky = EDruidLook(Start.Look) == EDruidLook::AuroraGather;
+    const double T = Unit(Age / Start.Duration);
+    const double Envelope = bSky ? Ease(T / .55) * Ease((1. - T) / .17) : FMath::Pow(1. - T, 1.4);
+    for (int32 I = 0; I < 3; ++I)
+    {
+        const double Lane = I - 1.;
+        const FVector Along = Forward * (bSky ? 300. : FMath::Lerp(28., 572., T));
+        const FVector Across = Right * Lane * (bSky ? 53. : 134.);
+        FVector Center = EffectGround + Along + Across;
+        if (!bSky)
+            Center = GroundAt(*GetWorld(), Center);
+        Center += Up * (bSky ? 720. + 35. * Lane + 30. * FMath::Sin(T * 9. + I) : 38. - 10. * FMath::Abs(Lane));
+        const FVector Scale = bSky ? FVector(2. + 4.2 * Ease(T), .60, .38) : FVector(.56, I == 1 ? 1.60 : 1.20, .48);
+        const double Brightness = Envelope * (I == 1 ? 1.70 : .80);
+        Place(I, Center, Scale, Heading, Age, Brightness);
+        if (Tints[I])
+            Tints[I]->SetVectorParameterValue(TEXT("EnergyColor"), FLinearColor(.79f, .43f, .085f));
+    }
 }
 
 void ACelestDruidPresentation::RenderPunishingLight(double Age)

@@ -127,7 +127,7 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
 }
 bool Known(int32 N)
 {
-    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 117, 118, 127, 180, 212, 213, 216, 217, 219, 227, 235, 239, 256, 258})
+    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 117, 118, 127, 180, 211, 212, 213, 216, 217, 219, 227, 235, 239, 256, 258})
         if (N == V)
             return true;
     return false;
@@ -344,7 +344,8 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
                                   const TSharedPtr<FJsonObject> &P, double Sacrificed, double ManaSpent,
                                   TOptional<FVector> LockedGround)
 {
-    if (!HasAuthority() || !IsValid(C) || !CelestBatchArea::Validate(P, Num))
+    if (!HasAuthority() || !IsValid(C) || !CelestBatchArea::Validate(P, Num) ||
+        (S(P, TEXT("center")) != TEXT("caster") && !IsValid(T)))
         return false;
     auto *State = C->GetPlayerState<ACelestPlayerState>();
     if (!State)
@@ -366,6 +367,14 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     }
     Forward = C->GetActorForwardVector().GetSafeNormal2D();
     SetActorLocation(Execution.Center == TEXT("caster") ? C->GetActorLocation() : T->GetActorLocation());
+    if (Num == 211)
+    {
+        const FVector Aim = T->GetActorLocation() - C->GetActorLocation();
+        Forward = Aim.GetSafeNormal2D(SMALL_NUMBER, Forward);
+        SetActorLocation(C->GetActorLocation());
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::AuroraGather,
+            ACelestDruidPresentation::Ground(*C), Execution.Phases[0].At, nullptr, Forward.Rotation().Yaw);
+    }
     if (Num == 101)
     {
         const FVector Offset = T->GetActorLocation() - C->GetActorLocation();
@@ -840,6 +849,9 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
         Candidates = PulseTargets(Phase);
     const auto Mode = Phase.Mode;
     const auto Query = AreaVisibilityQuery(GetWorld(), this, C);
+    if (Number == 211)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::AuroraWave, AreaCenter(),
+            .46, nullptr, Forward.Rotation().Yaw);
     if (Number == 118 && PhaseIndex > 1)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::PressureWave,
             DruidFloor, .72, nullptr, Execution.Radius);
@@ -915,9 +927,18 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
             T->ApplyDebuffEffect(Number, State, C->GetController(), Spec);
         }
     };
+    const FVector AreaRight = FVector::CrossProduct(FVector::UpVector, Forward);
+    const double CenterHalfWidth = Execution.Width * .20;
     for (auto *T : Candidates)
     {
-        Hit(T, 1, true);
+        double Zone = 1.;
+        if (Number == 211)
+        {
+            const double Lateral = FMath::Abs(FVector::DotProduct(T->GetActorLocation() - AreaCenter(), AreaRight));
+            if (Lateral > CenterHalfWidth + UE_DOUBLE_SMALL_NUMBER)
+                Zone = .5;
+        }
+        Hit(T, Zone, true);
         if (Mode == TEXT("plate"))
         {
             const FVector Origin = T->GetActorLocation();

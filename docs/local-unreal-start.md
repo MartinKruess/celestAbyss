@@ -119,8 +119,20 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
 | Erster VFX-Entwurf | Festigung des Glaubens (74), Urteil des Himmels (117), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Luminus (231) |
-| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Licht kristallenes Gefängnis (218) |
-| Spielanbindung offen | Aurora Wellen (211), Geheiligte Barriere (228) |
+| Erster Effekt in der Spielausführung, Sichtprüfung offen | Aura Unterdrückung (165), Aurora Wellen (211), Geheiligte Barriere (228) |
+| Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Licht kristallenes Gefängnis (218) |
+
+Aura Unterdrückung zeigt beim erfolgreichen Cast in der Lichtmagier-Klassenlinie
+einen kurz zusammenlaufenden goldenen Ring. Aurora Wellen richtet eine feste
+Fläche von 6 × 4 m ab dem Caster zum ausgewählten Gegner aus. Nach 1,5 s
+Himmelsauftakt folgen drei Trefferphasen bei 1,5, 2,25 und 3,0 s ab Freigabe.
+Jede Welle erhält ein Drittel des Angriffs. Die mittleren 1,6 m erhalten den
+vollen Wellenwert, die beiden Randstreifen den halben. Ausrichtung, Takt und
+Schadensaufteilung sind vorläufig für die Sichtprüfung.
+
+Die Geheiligte Barriere folgt dem Caster für 9 s und reduziert seinen
+magischen Trefferschaden um 20 %. Der sichtbare Radius beträgt 4 m. Der Schutz
+weiterer Verbündeter hängt an der Gruppenzuordnung auf dem Dedicated.
 
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel

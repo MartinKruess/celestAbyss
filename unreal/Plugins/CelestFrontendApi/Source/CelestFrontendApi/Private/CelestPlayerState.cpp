@@ -193,6 +193,10 @@ double ACelestPlayerState::ReceiveCombatHit(const CelestCombat::FDamageParts& Ra
     CelestCombat::FDamageParts Result;CelestCombat::FHitOutcome Outcome;
     auto Incoming=Raw;
     const double SchoolMultiplier=1.-SchoolDamageReduction(DamageSchool);Incoming.Physical*=SchoolMultiplier;Incoming.Magical*=SchoolMultiplier;
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (Incoming.Magical > 0. && ActiveBuffs.ContainsByPredicate([Now](const auto& Buff)
+        { return Buff.Number == 228 && Buff.Until > Now; }))
+        Incoming.Magical *= .80;
     if(DamageSchool==TEXT("light"))Incoming.Magical*=1.+CelestDebuffs::Reduction(Debuffs,TEXT("lightVulnerability"),CelestDebuffs::Now(this));
     if(!CelestCombat::ResolveAttack(Incoming,AttackerLevel,Attacker,CelestCombat::PlayerRatings(Stats),Rules,Defense,Result,Outcome,
         CelestCombat::RandomRoll(),CelestCombat::RandomRoll(),CelestCombat::RandomRoll()))return 0;

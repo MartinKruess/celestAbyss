@@ -2,14 +2,16 @@
 
 Stand: 1. November 2026. Flächenmaße sind aus dem aktuellen Katalog und den bestätigten Skizzen übernommen. Ein gespeicherter Ausführungsplan ist noch kein installierter oder persönlich getesteter Skill.
 
-## Noch nicht vollständig spielbereit (4)
+## Noch nicht vollständig spielbereit (3)
 
 | Skill | Flächenmaß | Rest beziehungsweise Status |
 | --- | --- | --- |
 | Sturm der Wut (109) | Ø 6 m · R 3 m | Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung. |
 | Wutexplosion (127) | Ø 6 m · R 3 m | Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung. |
 | Seelenplage (180) | 5 m lang × 4 m breit | Schadensplan vorhanden; bis zum vereinbarten Wut-/Seelenanschluss gesperrt. Keine neue Regelklärung. |
-| Aurora Wellen (211) | 6 m lang × 4 m breit | Drei Wellen entschieden; Platzierung und zeitliche Abstimmung ausdrücklich für Sichtprüfung im Spiel vertagt. |
+
+Aurora Wellen (211) ist im Angriffspfad angebunden. Platzierung und Takt der
+drei Wellen sind vorläufig und stehen im Spiel zur Sichtprüfung.
 
 ## Installierter Angriffspfad
 
@@ -20,6 +22,9 @@ Gruppen, Begleiter und Sonderressourcen bleiben in ihren vereinbarten späteren 
 ## Unterstützungsfelder – separater Gruppendurchgang
 
 Göttliche Heilung (78), Schwerter des Lichtes (101), Strahlendes Aurafeld (108), Katalysator Rein (204), Katalysator Unrein (205), Himmlische Aufopferung (207), Geheiligte Barriere (228).
+
+Die Geheiligte Barriere schützt ihren Anwender. Der Schutz weiterer
+Gruppenmitglieder gehört zum Gruppendurchgang.
 
 ## Weitere Kandidaten ohne bestätigte zusätzliche Schadensfläche
 

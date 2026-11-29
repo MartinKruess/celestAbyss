@@ -15,11 +15,12 @@ const keys={vita:'vitality',str:'strength',int:'intelligence',wis:'wisdom',dex:'
   patk:'physicalAttack',matk:'magicalAttack',pdef:'physicalDefense',mdef:'magicalDefense',atkSpeed:'attackSpeed',
   health:'maxHealth',maxHealth:'maxHealth',maxMana:'maxMana',healthRegen:'healthRegen',manaRegen:'manaRegen',
   accuracy:'accuracy',dodge:'dodge',critChanceRating:'critChanceRating',critDamageBonus:'criticalDamageBonus',criticalDamageBonus:'criticalDamageBonus',block:'block',additionalBlockChance:'additionalBlockChance',penetration:'penetration'};
+const usesActiveBuffRanks=s=>['buff','selfBuff'].includes(s.type)||s.nr===228;
 export function buffUnavailableReason(s) {
-  if(!['buff','selfBuff'].includes(s.type))return '';
+  if(!usesActiveBuffRanks(s))return '';
   if(s.effectKind==='movement')return 'Bewegungsfähigkeit: benötigt ihren eigenen Bewegungsablauf.';
   if(s.target==='companions')return 'Begleiterbuff: benötigt die Begleiter-Ausführung.';
-  if(s.nr===188||s.nr===34||s.nr===165)return '';
+  if([188,34,165,228].includes(s.nr))return '';
   if([240,158].includes(s.nr)&&s.activation==='toggle')return '';
   if(s.activation==='toggle')return 'Toggle mit laufendem Verbrauch: benötigt den eigenen Umschalt-/Verbrauchsablauf.';
   if(s.nr!==175&&s.attributeExchangeSettings?.sourceStat)return s.attributeExchangeSettings.currentHealthAdjustmentStatus==='defined'
@@ -41,7 +42,7 @@ export function buildMovementBuffRanks(skill,classKey) {
   if(skill.nr===247&&skill.type==='passive')return buildReactiveCritRanks(skill,classKey).map(r=>r.buff);
   if(skill.nr===32&&skill.type==='passive')return buildElementalEnergyBuffRanks(skill,classKey);
   if(attackTriggeredPassiveNumbers.includes(skill.nr)&&skill.type==='passive')return buildAttackTriggeredPassiveRanks(skill,classKey).map(r=>r.buff);
-  if(!['buff','selfBuff'].includes(skill.type)||buffUnavailableReason(skill))return [];
+  if(!usesActiveBuffRanks(skill)||buffUnavailableReason(skill))return [];
   return Array.from({length:learnableSkillLevel(skill,classKey)},(_,i)=>{
     const s=resolveSkillAtLevel(skill,i+1,{classKey}), bonuses=[];
     const add=(key,amount,fraction=false)=>{if(!key||!Number.isFinite(amount))throw Error('Invalid buff stat');if(amount!==0)bonuses.push({key,amount,fraction,sourceAttribute:''});};
@@ -72,7 +73,7 @@ export function buildMovementBuffRanks(skill,classKey) {
     return rank;
   });
 }
-const supported=new Map(catalog.filter(s=>(['buff','selfBuff'].includes(s.type)||s.type==='passive'&&(s.nr===177||s.nr===32||s.nr===247||s.nr===257||attackTriggeredPassiveNumbers.includes(s.nr)))&&!buffUnavailableReason(s)).map(s=>[s.nr,s]));
+const supported=new Map(catalog.filter(s=>(usesActiveBuffRanks(s)||s.type==='passive'&&(s.nr===177||s.nr===32||s.nr===247||s.nr===257||attackTriggeredPassiveNumbers.includes(s.nr)))&&!buffUnavailableReason(s)).map(s=>[s.nr,s]));
 export function normalizeActiveBuffs(value,learned=[]) {
   if(!Array.isArray(value)||value.length>64)throw characterError('INVALID_ACTIVE_BUFFS',400);
   const seen=new Set();

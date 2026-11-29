@@ -26,11 +26,16 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  TMap<int32, FCelestSkillSummary> PeacefulSkills;
  FCelestAdmission A;TMap<int32,FCelestSkillSummary> Skills;
+ FCelestSkillSummary Barrier;
  for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(const auto& Skill : Candidate.Skills)
      if (Skill.Number==14 || Skill.Number==41 || Skill.Number==75 || Skill.Number==136 ||
          Skill.Number==137 || Skill.Number==150 || Skill.Number==250) PeacefulSkills.Add(Skill.Number,Skill);
- for(auto Skill:Candidate.Skills)if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}}
- TestEqual(TEXT("All twenty-seven defined plans cross real admission protocol"),Skills.Num(),27);
+ for(auto Skill:Candidate.Skills)
+ {
+     if(Skill.Number==228) Barrier=Skill;
+     if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}
+ }}
+ TestEqual(TEXT("All twenty-eight defined plans cross real admission protocol"),Skills.Num(),28);
  auto Parse=[&](int32 N){TSharedPtr<FJsonObject> P;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Skills[N].ProjectileRanks.Last().AreaExecutionJson),P);return P;};
  const auto Rect=Parse(8);TestTrue(TEXT("Rectangle includes forward path"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{499,149,0}));TestFalse(TEXT("Rectangle excludes behind"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{-1,0,0}));TestFalse(TEXT("Rectangle excludes wide side"),CelestBatchArea::Contains(Rect,FVector::ZeroVector,FVector::ForwardVector,{250,151,0}));
  const auto Cone=Parse(227);TestTrue(TEXT("Cone includes front"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{200,0,0}));TestFalse(TEXT("Cone excludes rear"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{-100,0,0}));TestTrue(TEXT("Cone includes its widened side"),CelestBatchArea::Contains(Cone,FVector::ZeroVector,FVector::ForwardVector,{150,200,0}));
@@ -200,6 +205,42 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
      PreviousHealth=SpearTarget->Health;
  }
  SpearTarget->Destroy();
+ C->SetActorLocation({1000,5700,100});
+ auto* AuroraAim=Spawn({1000,6100,100});
+ auto* AuroraEdge=Spawn({1170,6100,100});
+ auto* AuroraOutside=Spawn({1210,6100,100});
+ auto* Aurora=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Aurora locks its rectangle in the target's direction from the caster"),
+     Aurora->Initialize(C,AuroraAim,211,Skills[211].ProjectileRanks.Last(),Parse(211),0.));
+ W->TimeSeconds+=1.49;Aurora->Tick(.05f);
+ TestEqual(TEXT("Aurora prelude does not attack"),AuroraAim->Health,1e7);
+ for (const double Step : {.02, .75, .75})
+ {
+     const double PreviousCenter=AuroraAim->Health, PreviousEdge=AuroraEdge->Health;
+     W->TimeSeconds+=Step;Aurora->Tick(.05f);
+     TestTrue(TEXT("Each Aurora wave hits both center and edge"),AuroraAim->Health<PreviousCenter && AuroraEdge->Health<PreviousEdge);
+     TestEqual(TEXT("Aurora excludes creatures outside the rectangle"),AuroraOutside->Health,1e7);
+ }
+ AuroraAim->Destroy();AuroraEdge->Destroy();AuroraOutside->Destroy();
+ if (TestEqual(TEXT("Barrier rank crosses the normal admission path"),Barrier.MovementBuffRanks.Num(),1))
+ {
+     Barrier.LearnedLevel=1;Barrier.bLearnedLevelKnown=true;
+     State->Skills.Add(Barrier);
+     CelestCombat::FHitRules IncomingRules;IncomingRules.bPeriodic=true;
+     const auto Incoming=[&](const CelestCombat::FDamageParts& Parts)
+     {
+         State->Health.Current=State->Health.Maximum;
+         return State->ReceiveCombatHit(Parts,State->Progress.Level,{},IncomingRules);
+     };
+     const double MagicBefore=Incoming({0.,25.}), PhysicalBefore=Incoming({25.,0.});
+     TestTrue(TEXT("Barrier activation succeeds without a creature target"),State->ActivateMovementBuff(228,1,9));
+     TestTrue(TEXT("Barrier reduces magical damage by exactly twenty percent"),
+         MagicBefore>0. && FMath::IsNearlyEqual(Incoming({0.,25.}),MagicBefore*.8,.001));
+     TestEqual(TEXT("Barrier leaves physical damage alone"),Incoming({25.,0.}),PhysicalBefore);
+     W->TimeSeconds+=9.01;
+     TestEqual(TEXT("An expired barrier no longer protects"),Incoming({0.,25.}),MagicBefore);
+     State->RefreshMovementBuffs();
+ }
  C->SetActorLocation({3000,0,100});
  auto* First=Spawn({3200,0,100});auto* Second=Spawn({3300,0,100});auto* Behind=Spawn({2900,0,100});auto Rank=Skills[8].ProjectileRanks.Last();Rank.CastSeconds=0;const double ManaBefore=State->Mana.Current;FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=8;State->Progress.ToolbarSkills={Binding};State->Skills.FindByPredicate([](const auto& X){return X.Number==8;})->ProjectileRanks.Last().CastSeconds=0;
  C->ServerCastToolbarSkill_Implementation(1,0,nullptr);TestTrue(TEXT("Real toolbar cast hits all rectangle recipients"),First->Health<1e7&&Second->Health<1e7);TestEqual(TEXT("Behind enemy is outside rectangle"),Behind->Health,1e7);TestTrue(TEXT("Activation pays mana once"),FMath::IsNearlyEqual(State->Mana.Current,ManaBefore-Rank.Mana,.01));TestTrue(TEXT("One shared cooldown starts"),State->SkillCooldownRemaining(8,W->TimeSeconds)>0);const double After=First->Health;C->CompleteBatchArea();TestEqual(TEXT("Repeated completion does not hit again"),First->Health,After);

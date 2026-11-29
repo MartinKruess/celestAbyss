@@ -267,7 +267,7 @@ bool CelestPlayProtocol::ParseAdmission(const FString& Json, FCelestAdmission& O
         {
             const TArray<TSharedPtr<FJsonValue>>* Ranks;
             const bool Automatic=Skill.Type==TEXT("passive")&&(Skill.Number==6||Skill.Number==32||Skill.Number==42||Skill.Number==114||Skill.Number==176||Skill.Number==247||Skill.Number==257||Skill.Number==177);
-            if(!(*S)->TryGetArrayField(TEXT("movementBuffRanks"),Ranks)||Ranks->Num()>1000||(Ranks->Num()!=0&&((Skill.Type!=TEXT("buff")&&Skill.Type!=TEXT("selfBuff")&&!Automatic)||Ranks->Num()!=Skill.MaximumLevel)))return false;
+            if(!(*S)->TryGetArrayField(TEXT("movementBuffRanks"),Ranks)||Ranks->Num()>1000||(Ranks->Num()!=0&&((Skill.Type!=TEXT("buff")&&Skill.Type!=TEXT("selfBuff")&&Skill.Number!=228&&!Automatic)||Ranks->Num()!=Skill.MaximumLevel)))return false;
             for(const auto& V:*Ranks)
             {
                 const TSharedPtr<FJsonObject>* R;FCelestMovementBuffRank Rank;

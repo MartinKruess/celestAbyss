@@ -13,7 +13,8 @@ enum class EDruidLook : uint8
 {
     ShacklesGust, ShacklesGrip, SkyGather, SkyImpact, ManaGather, ManaBurst,
     Rain, RainSteam, Vacuum, PressureWave, Elements, PunishingLight, HeavenJudgement, HolyDestruction,
-    FaithWings, HolyCrossGather, HolyCrossFlight, HolyCrossImpact, NovaGather, DivineNova
+    FaithWings, HolyCrossGather, HolyCrossFlight, HolyCrossImpact, NovaGather, DivineNova,
+    AuraSuppression, SanctifiedBarrier, AuroraGather, AuroraWave
 };
 
 USTRUCT()
@@ -74,5 +75,7 @@ private:
     void RenderFaithWings(double Age);
     void RenderHolyCross(double Age);
     void RenderDivineNova(double Age);
+    void RenderLightWard(double Age);
+    void RenderAurora(double Age);
     void SetAtlasTile(int32 Index, int32 X, int32 Y, int32 Width, int32 Height);
 };

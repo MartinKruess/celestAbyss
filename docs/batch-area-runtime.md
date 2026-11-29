@@ -12,7 +12,7 @@ Abgedeckt: Astralkörper, Ätherregen, Elektrisches Feld, Erlösendes Feld, Feue
 
 Vakuumimpuls zieht Kreaturen in drei konzentrischen Sogzonen. Bis 1,2 m gelten 110 % Zugtempo, bis 2,8 m 100 % und bis zum Außenradius von 4 m 90 %. Vom Boden aus folgt der Zug dem Gelände zur Mitte. In der Luft zieht er zugleich zur Mitte und nach unten. Die Höhengrenze von 4 m gilt einschließlich und wird von der Unterkante der Kreaturenkollision bis zum Gelände direkt darunter gemessen. Der Sog verwendet die vorhandene Kreaturenzielauswahl mit Bossimmunität.
 
-Für Sturm der Wut, Wutexplosion und Seelenplage werden die Schadens-/Flächenpläne ebenfalls erzeugt. Aktivierung bleibt bis zum vereinbarten Sonderressourcenanschluss gesperrt, damit fehlende Wut- oder Seelenkosten nicht zu kostenlosen Angriffen führen. Aurora Wellen bleibt zur ausdrücklich vereinbarten Sichtabstimmung vertagt.
+Für Sturm der Wut, Wutexplosion und Seelenplage werden die Schadens-/Flächenpläne ebenfalls erzeugt. Aktivierung bleibt bis zum vereinbarten Sonderressourcenanschluss gesperrt, damit fehlende Wut- oder Seelenkosten nicht zu kostenlosen Angriffen führen. Aurora Wellen nutzt seit dem 29. November denselben Ausführungspfad. Die vorläufige Abstimmung für die Sichtprüfung steht in `local-unreal-start.md`.
 
 ## Vereinbarte spätere Arbeit
 

@@ -8,7 +8,14 @@ test('Every implemented area plan has ordered finite bounded phases at every lea
 test('Field milestones and repeated random selection are preserved',()=>{assert.equal(plan(48,1).radius,150);assert.equal(plan(48,5).radius,350);assert.equal(plan(48,5).maxTargets,6);assert.equal(plan(48,5).phases.length,7);assert.equal(plan(48,5).phases[1].multiplier,.3);assert.ok(plan(239).random);assert.equal(plan(239).maxTargets,3);assert.deepEqual(plan(239).phases.map(p=>p.at),[1.5,3,4.5,6,7.5]);});
 test('Ether healing uses actual total tick damage and full value per recipient',()=>{assert.equal(plan(9).healFraction,.15);assert.deepEqual(plan(9).phases.map(p=>p.at),[2,4,6,8]);assert.equal(1700*plan(9).healFraction,255);assert.ok(plan(9).groupTargets);});
 test('Rectangle, cone and splitter dimensions use the final decisions',()=>{assert.equal(plan(8).length,500);assert.equal(plan(8).width,300);assert.equal(plan(227).angle,60);assert.equal(plan(227).radius,350);assert.equal(plan(256).phases.length,5);assert.equal(plan(256).splinters.depth,250);assert.equal(plan(256).splinters.near,200);assert.equal(plan(256).splinters.far,300);});
-test('Special resource skills cannot be cast for free before resource runtime exists',()=>{for(const n of [109,127,180])assert.ok(plan(n).resourceGate);assert.equal(areaExecution({nr:211}),undefined);});
+test('Special resource skills cannot be cast for free before resource runtime exists',()=>{for(const n of [109,127,180])assert.ok(plan(n).resourceGate);});
+test('Aurora starts after its prelude and divides one attack across three waves',()=>{
+ const aurora=plan(211);
+ assert.deepEqual([aurora.length,aurora.width,aurora.duration],[600,400,3]);
+ assert.deepEqual(aurora.phases.map(p=>p.at),[1.5,2.25,3]);
+ assert.equal(aurora.phases.reduce((sum,p)=>sum+p.multiplier,0),1);
+ assert.ok(aurora.random);
+});
 test('Cyclone has one center hit then live area ticks; meteor has six split waves',()=>{assert.equal(plan(62).phases[0].mode,'primary');assert.equal(plan(62).followSpeed,.9);assert.equal(plan(62).radius,250);assert.equal(plan(235).phases.length,6);assert.equal(plan(235).phases.reduce((s,p)=>s+p.multiplier,0),3);assert.ok(plan(235).attackUsesMagic);});
 test('Light Sword hits the selected enemy once and only then opens the intelligence field',()=>{
  for(const [level,damage,intelligence,duration] of [[1,273,13,10],[10,1029,17.5,30]]){
