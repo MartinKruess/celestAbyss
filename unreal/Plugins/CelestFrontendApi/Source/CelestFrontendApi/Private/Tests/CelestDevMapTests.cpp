@@ -6,6 +6,7 @@
 #include "CelestDevSlime.h"
 #include "CelestDevGoblin.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "CelestSlimeMotion.inl"
 #include "CelestCharacter.h"
 #include "CelestPlayerController.h"
@@ -124,17 +125,28 @@ bool FCelestDevMapTest::RunTest(const FString&)
         Goblin->Configure(false,4);
         TestFalse(TEXT("Forest goblin does not tame into a wolf"),Goblin->IsTamable());
         TestEqual(TEXT("Forest goblin uses the existing arena health"),Goblin->MaxHealth,Neutral->MaxHealth);
-        TArray<UStaticMeshComponent*> Meshes;
-        Goblin->GetComponents(Meshes);
-        auto** Body=Meshes.FindByPredicate([](const UStaticMeshComponent* Component)
-            { return Component->GetFName()==TEXT("GoblinBody"); });
-        if (TestTrue(TEXT("Forest goblin has its imported mesh"),Body && (*Body)->GetStaticMesh()))
+        auto* Body=Goblin->FindComponentByClass<USkeletalMeshComponent>();
+        if (TestTrue(TEXT("Forest goblin has its rigged mesh"),Body && Body->GetSkeletalMeshAsset()))
         {
             TestFalse(TEXT("The old box is hidden"),Goblin->GetRootComponent()->IsVisible());
             TestTrue(TEXT("The test creature keeps a collision surface"),Goblin->GetRootComponent()->IsQueryCollisionEnabled());
-            TestEqual(TEXT("Only the arena collider handles collision"),(*Body)->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
-            TestTrue(TEXT("The goblin mesh is grounded"),FMath::IsNearlyZero((*Body)->Bounds.GetBox().Min.Z,0.1));
+            TestEqual(TEXT("Only the arena collider handles collision"),Body->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
+            TestTrue(TEXT("The rig has a right hand knife mount"),Body->DoesSocketExist(TEXT("weapon_r")));
+            TestTrue(TEXT("The rig origin is on the floor"),FMath::IsNearlyZero(Body->GetComponentLocation().Z,.1));
         }
+        C->SetActorLocation(FVector(4550,1000,96),false);
+        Goblin->Engage(PC);
+        W->TimeSeconds+=.6;
+        const double BeforeKnife=S->Health.Current;
+        Goblin->StepAi();
+        TestEqual(TEXT("Starting the knife swing does not deal damage"),S->Health.Current,BeforeKnife);
+        Goblin->Accuracy=350;
+        W->TimeSeconds+=.52;
+        Goblin->StepAi();
+        const double AfterKnife=S->Health.Current;
+        TestTrue(TEXT("The dedicated resolves the knife strike at contact"),AfterKnife<BeforeKnife);
+        Goblin->StepAi();
+        TestEqual(TEXT("A knife swing hits at most once"),S->Health.Current,AfterKnife);
     }
     TestEqual(TEXT("Slime uses half of the level-65 reference"),Slime->ExperienceReward,int64(214));
     TestTrue(TEXT("The blue slime is tamable"),Slime->IsTamable());
