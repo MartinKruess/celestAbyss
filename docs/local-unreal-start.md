@@ -133,8 +133,8 @@ Das Aufpralllicht beginnt 0,04 Sekunden vor Bodenkontakt, erreicht kurz danach
 einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus.
 
 Bei Urteil des Himmels erscheint zunächst der goldene Grundzirkel mit Runen und
-vier Fassungen. Zwei gebogene Lichtklingen fallen gleichzeitig herab und
-vervollständigen beim ersten Treffer das X. Der Kreisrand leuchtet kurz auf.
+vier Pfeilformen. Zwei gebogene Lichtklingen fallen gleichzeitig herab und
+zeichnen beim ersten Treffer das kompakte X zwischen den Pfeilen. Der Kreisrand leuchtet kurz auf.
 Zwei Sekunden später pulsiert die ganze Fläche. Der Entwurf zeigt ein Siegel
 von rund 3,5 Metern Durchmesser. Trefferfläche und Sperrwirkung sind offene
 Spielentscheidungen. Das Material und die Vorlage lassen sich mit

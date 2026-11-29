@@ -4,13 +4,12 @@ from math import sin
 
 import unreal as u
 
-from BuildHeavenJudgementPreviewAssets import SURFACE
+from BuildHeavenJudgementPreviewAssets import CENTRAL_X_RADIUS_FRACTION, SURFACE
 
 
 RADIUS_CM = 175.
 BLADE_FALL_SECONDS = .29
-BLADE_HEIGHT_CM = 117.
-ANCHOR_RADIUS_FRACTION = .80
+BLADE_HEIGHT_CM = 90.
 PULSE_SECONDS = .45
 
 
@@ -57,7 +56,7 @@ class HeavenJudgementPreview:
             self.blades.append((self.card(actors, f"Lichtklinge {index}", 1), blade_rotation))
             for spark_index in range(9):
                 span = (spark_index - 4) / 4.3
-                distance = span * ANCHOR_RADIUS_FRACTION * RADIUS_CM
+                distance = span * CENTRAL_X_RADIUS_FRACTION * RADIUS_CM
                 offset = chord * distance + side * (3. * sin(spark_index * 4.8))
                 self.sparks.append((self.card(actors, f"Schnittfunke {index}", 3), offset, spark_index + index))
 
@@ -107,8 +106,8 @@ class HeavenJudgementPreview:
         descent = clamp((age - self.blade_start) / BLADE_FALL_SECONDS)
         blade_strength = ease(descent / .24) * (1. - ease(since_cut / .11))
         drop = 235. * (1. - descent ** 1.38) - 23. * ease(since_cut / .11)
-        blade_center = self.origin + u.Vector(0, 0, 28. + drop)
-        blade_size = (RADIUS_CM * 2. * ANCHOR_RADIUS_FRACTION, BLADE_HEIGHT_CM)
+        blade_center = self.origin + u.Vector(0, 0, 22. + drop)
+        blade_size = (RADIUS_CM * 2. * CENTRAL_X_RADIUS_FRACTION, BLADE_HEIGHT_CM)
         for blade, rotation in self.blades:
             self.place(blade, blade_center, rotation, blade_size, blade_strength, age)
 

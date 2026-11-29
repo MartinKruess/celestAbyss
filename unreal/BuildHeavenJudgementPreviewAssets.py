@@ -11,6 +11,7 @@ FOLDER = "/Game/Combat/VFX/LightmageSkills"
 ATLAS_NAME = "T_HeavenJudgementAtlas"
 SURFACE_NAME = "M_HeavenJudgementPreview"
 SURFACE = f"{FOLDER}/{SURFACE_NAME}"
+CENTRAL_X_RADIUS_FRACTION = .54
 
 
 def build_assets():
@@ -41,6 +42,8 @@ def build_assets():
     for index, key in enumerate(("Mode", "Strength", "Cross", "Phase")):
         inputs[key] = expression(surface, u.MaterialExpressionScalarParameter, -730, 100 + 125 * index,
                                  parameter_name=key)
+    inputs["CrossRadius"] = expression(surface, u.MaterialExpressionScalarParameter, -730, 600,
+                                       parameter_name="CrossRadius", default_value=CENTRAL_X_RADIUS_FRACTION)
     light = expression(surface, u.MaterialExpressionCustom, -320, 0,
                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT3, code="""
 float2 p = UV*2.0-1.0;
@@ -51,7 +54,7 @@ if (Mode < .5) {
     float2 atlasUV = (float2(675, 2) + UV*float2(644,644))/float2(1774,887);
     float3 ink = max(0.0, Texture2DSample(Atlas, AtlasSampler, atlasUV).rgb - .012);
     float diagonal = min(abs(p.x-p.y),abs(p.x+p.y))*.7071068;
-    float cut = (1.0-smoothstep(.077,.126,diagonal))*(1.0-smoothstep(.72,.86,r));
+    float cut = (1.0-smoothstep(.077,.126,diagonal))*(1.0-smoothstep(.86*CrossRadius,CrossRadius,r));
     float stroke = (1.0-cut)+cut*Cross;
     return ink*stroke*Strength;
 }
