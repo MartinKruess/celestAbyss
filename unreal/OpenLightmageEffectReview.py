@@ -131,7 +131,7 @@ def make_previews(actors, editor, stations, skills, focus):
         cross = HolyCrossPreview(actors, stations[215], skills[215])
         previews[215] = (cross.update, cross.finish, cross.cast + .18)
     if focus in (None, 216):
-        destruction = HolyDestructionPreview(actors, stations[216], skills[216])
+        destruction = HolyDestructionPreview(actors, editor, stations[216], skills[216])
         previews[216] = (destruction.update, destruction.finish, destruction.cast * .95)
     if focus in (None, 217):
         nova = DivineNovaPreview(actors, stations[217], skills[217], 1. if focus else .72)
