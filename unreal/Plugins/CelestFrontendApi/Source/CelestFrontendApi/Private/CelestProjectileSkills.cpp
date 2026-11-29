@@ -236,6 +236,9 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == CelestHealerIce::WaterSphereSkill);
     else if (bFreeLuminos)
         MulticastSkillWindup(GetActorLocation() + GetActorForwardVector() * 100., float(Rank.CastSeconds), false);
+    if (Skill->Number == 215 && Rank.CastSeconds > 0.)
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyCrossGather,
+            GetActorLocation(), Rank.CastSeconds, this);
     if (bButcherDirectStrike)
         MulticastButcherShockwaveStart(Skill->Number, float(FirstContact));
     if (bPackAttack)
@@ -519,6 +522,12 @@ void ACelestCharacter::CompleteSkillCast()
     }
     if (bLuminos)
         Origin = GetActorLocation() + FVector(0., 0., 32.);
+    if (Number == 215)
+    {
+        const FVector Offset = Aim - GetActorLocation();
+        Origin = GetActorLocation() + Offset.GetSafeNormal2D() * FMath::Min(78., Offset.Size2D() * .35) +
+                 FVector(0., 0., 8.);
+    }
     if (!bIceLance && Target)
         CelestCombatRange::FacingSurface(Target, Origin, Aim);
     FActorSpawnParameters Params;
@@ -659,6 +668,8 @@ void ACelestCharacter::CompleteSkillCast()
     Projectile->PassiveActionId = PassiveId;
     if (bLuminos)
         Projectile->LaunchLuminos(bFreeLuminos ? GetActorForwardVector() : Aim - Origin, Target, Damage);
+    else if (Number == 215)
+        Projectile->LaunchHolyCross(Aim, Damage);
     else
         Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, 0, FVector::ZeroVector, Style);
     if (Number == CelestDruidVisual::WindShackles)

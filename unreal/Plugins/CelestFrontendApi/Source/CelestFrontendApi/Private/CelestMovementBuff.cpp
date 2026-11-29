@@ -166,6 +166,8 @@ void ACelestCharacter::CompleteMovementBuffCast()
         MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::WaterPower));
     else if(Number==194 && bActivated)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Elements, GetActorLocation(), 2.19, this);
+    else if(Number==74 && bActivated)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::FaithWings, GetActorLocation(), 1.55, this);
     else if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
     else if(Number==242)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Assimilation));
     else if(bMovementVisual)MulticastMovementBuffActivated();

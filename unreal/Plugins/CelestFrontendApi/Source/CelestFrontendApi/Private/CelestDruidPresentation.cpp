@@ -29,6 +29,7 @@ constexpr auto Vacuum = TEXT("M_DruidVacuum");
 constexpr auto WindHeight = 1500.;
 constexpr auto Judgement = TEXT("/Game/Combat/VFX/LightmageSkills/M_HeavenJudgementPreview.M_HeavenJudgementPreview");
 constexpr auto Filament = TEXT("/Game/Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.M_ArrowFilament");
+constexpr auto CrossAtlas = TEXT("/Game/Combat/VFX/LightmageSkills/M_HolyCrossPreview.M_HolyCrossPreview");
 const FVector Up = FVector::UpVector;
 
 double Unit(double T) { return FMath::Clamp(T, 0., 1.); }
@@ -292,6 +293,38 @@ void ACelestDruidPresentation::OnRep_Start()
             Add(TEXT("Cone"), Filament);
         }
         break;
+    case EDruidLook::FaithWings:
+        for (int32 I = 0; I < 2; ++I)
+        {
+            Add(TEXT("/Game/Combat/VFX/LightmageSkills/SM_FaithWingsPreview.SM_FaithWingsPreview"),
+                TEXT("/Game/Combat/VFX/LightmageSkills/M_FaithWingsPreview.M_FaithWingsPreview"));
+            if (Tints[I])
+                Tints[I]->SetScalarParameterValue(TEXT("WingHalf"), I);
+        }
+        break;
+    case EDruidLook::HolyCrossGather: case EDruidLook::HolyCrossFlight:
+        Add(TEXT("/Game/Combat/VFX/LightmageSkills/SM_HolyCrossLightBody.SM_HolyCrossLightBody"),
+            TEXT("/Game/Combat/VFX/LightmageSkills/M_HolyCrossLightBody.M_HolyCrossLightBody"));
+        Add(Plane, CrossAtlas);
+        SetAtlasTile(1, 8, 8, 640, 720);
+        break;
+    case EDruidLook::HolyCrossImpact:
+        EffectGround = GroundAt(*GetWorld(), GetActorLocation());
+        Add(Plane, CrossAtlas);
+        SetAtlasTile(0, 672, 8, 336, 292);
+        Add(Plane, CrossAtlas);
+        SetAtlasTile(1, 672, 326, 216, 228);
+        break;
+    case EDruidLook::NovaGather:
+        Add(Sphere, Core);
+        break;
+    case EDruidLook::DivineNova:
+        EffectGround = GroundAt(*GetWorld(), GetActorLocation());
+        Add(Sphere, Glow);
+        Add(Sphere, Glow);
+        Add(Plane, CrossAtlas);
+        SetAtlasTile(2, 672, 326, 216, 228);
+        break;
     }
     SetActorTickEnabled(true);
 }
@@ -322,7 +355,126 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
     case EDruidLook::PunishingLight: RenderPunishingLight(Age); break;
     case EDruidLook::HeavenJudgement: RenderHeavenJudgement(Age); break;
     case EDruidLook::HolyDestruction: RenderHolyDestruction(Age); break;
+    case EDruidLook::FaithWings: RenderFaithWings(Age); break;
+    case EDruidLook::HolyCrossGather: case EDruidLook::HolyCrossFlight: case EDruidLook::HolyCrossImpact:
+        RenderHolyCross(Age); break;
+    case EDruidLook::NovaGather: case EDruidLook::DivineNova: RenderDivineNova(Age); break;
     }
+}
+
+void ACelestDruidPresentation::SetAtlasTile(int32 Index, int32 X, int32 Y, int32 Width, int32 Height)
+{
+    if (Tints[Index])
+        Tints[Index]->SetVectorParameterValue(TEXT("AtlasTile"),
+            FLinearColor((Width - 2) / 1024.f, (Height - 2) / 1024.f, (X + 1) / 1024.f, (Y + 1) / 1024.f));
+}
+
+void ACelestDruidPresentation::RenderFaithWings(double Age)
+{
+    const AActor* Subject = Start.Subject.Get();
+    if (!IsValid(Subject))
+    {
+        for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
+        return;
+    }
+    const FVector Forward = Subject->GetActorForwardVector().GetSafeNormal2D();
+    const FVector Right = FVector::CrossProduct(Up, Forward);
+    const double Angle = FMath::DegreesToRadians(67. - 59. * Ease((Age - .13) / .46));
+    const double Brightness = .82 * Ease(Age / .12) * (1. - Ease((Age - .76) / .79));
+    const FVector Base = Subject->GetActorLocation() - Forward * 30. + Up * 65.;
+    for (int32 I = 0; I < 2; ++I)
+    {
+        const double Side = I ? 1. : -1.;
+        const FVector Horizontal = Right * FMath::Cos(Angle) - Forward * (Side * FMath::Sin(Angle));
+        Place(I, Base + Side * (Right * 8. + Horizontal * 54.24), FVector(1.13, 1.10, 1.),
+              FRotationMatrix::MakeFromXY(Horizontal, -Up).Rotator(), Age, Brightness);
+        if (Tints[I])
+            Tints[I]->SetScalarParameterValue(TEXT("Brightness"), Brightness);
+    }
+}
+
+void ACelestDruidPresentation::RenderHolyCross(double Age)
+{
+    const auto Card = [&](int32 I, FVector At, FVector Scale, FRotator Rot, double Brightness)
+    {
+        Place(I, At, Scale, Rot, Age, Brightness);
+        if (Tints[I])
+            Tints[I]->SetScalarParameterValue(TEXT("Brightness"), Brightness);
+    };
+    if (EDruidLook(Start.Look) == EDruidLook::HolyCrossImpact)
+    {
+        const FVector At = GetActorLocation();
+        const auto* Viewer = GetWorld()->GetFirstPlayerController();
+        FVector Camera = At + FVector(100., 0., 40.);
+        FRotator View;
+        if (Viewer)
+            Viewer->GetPlayerViewPoint(Camera, View);
+        const double T = Unit(Age / Start.Duration);
+        const double Expand = 1. - FMath::Pow(1. - T, 3.);
+        Card(0, At, FVector(.65 + 1.55 * Expand, .58 + 1.36 * Expand, 1.),
+             FRotationMatrix::MakeFromZ(Camera - At).Rotator(), 2.15 * FMath::Pow(1. - T, 5.));
+        const double Diameter = .52 + 2. * Expand;
+        Card(1, EffectGround + Up * 3., FVector(Diameter, Diameter, 1.),
+             FRotator::ZeroRotator, 1.2 * FMath::Square(1. - T));
+        return;
+    }
+    const AActor* Subject = Start.Subject.Get();
+    if (!IsValid(Subject) || Subject->IsActorBeingDestroyed())
+    {
+        for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
+        return;
+    }
+    const bool bGather = EDruidLook(Start.Look) == EDruidLook::HolyCrossGather;
+    const FVector Forward = Subject->GetActorForwardVector();
+    const FVector Right = FVector::CrossProduct(Up, Forward).GetSafeNormal();
+    const FRotator Face = FRotationMatrix::MakeFromZX(-Forward, Right).Rotator();
+    const double Charge = bGather ? Unit(Age / Start.Duration) : 1.;
+    const double Width = .20 + 1.28 * Charge + (bGather ? 0. : .08 * Unit(Age / Start.Duration));
+    const double Brightness = 1.45 * FMath::Pow(Charge, .7);
+    const double Depth = .15 + .85 * Charge;
+    const FVector Center = Subject->GetActorLocation() + (bGather ? Forward * 78. + Up * 8. : FVector::ZeroVector);
+    Card(0, Center, FVector(Width, Width, Depth), Face, Brightness);
+    Card(1, Center - Forward * (6. * Depth + .1), FVector(Width, Width * 1.125, 1.), Face, Brightness);
+}
+
+void ACelestDruidPresentation::RenderDivineNova(double Age)
+{
+    const auto Light = [&](int32 I, FVector At, FVector Scale, double Intensity)
+    {
+        Place(I, At, Scale, FRotator::ZeroRotator, Age, Intensity);
+        if (Tints[I])
+        {
+            Tints[I]->SetVectorParameterValue(TEXT("EnergyColor"), FLinearColor(.79f, .43f, .085f));
+            Tints[I]->SetVectorParameterValue(TEXT("HotColor"), FLinearColor(1.f, .72f, .28f) * Intensity);
+        }
+    };
+    if (EDruidLook(Start.Look) == EDruidLook::NovaGather)
+    {
+        if (auto* Caster = Start.Subject.Get(); IsValid(Caster))
+        {
+            const double T = Ease(Age / Start.Duration);
+            const FVector At = Socket(*Caster, TEXT("hand_r"), Caster->GetActorLocation());
+            Light(0, At, FVector(.025 + .16 * T), T);
+        }
+        else
+            Pieces[0]->SetVisibility(false);
+        return;
+    }
+    const FVector Center = GetActorLocation();
+    const double Contraction = Ease((Age - Start.Size + .46) / .46);
+    const double T = Unit((Age - Start.Size) / .50);
+    const double Radius = FMath::Lerp(25., double(Start.Height), Ease(T / .82));
+    const double Diameter = Radius / 50.;
+    const bool bBurst = Age >= Start.Size;
+    Light(0, Center, FVector(FMath::Lerp(2., .50, Contraction)),
+          bBurst ? 0. : Ease(Age / .22) * (.65 + 1.45 * Contraction));
+    Light(1, Center, FVector(Diameter, Diameter, Diameter * .54),
+          bBurst ? 2.50 * FMath::Pow(1. - T, 3.) : 0.);
+    const double Ring = bBurst ? 1.7 * (1. - T) : 0.;
+    Place(2, EffectGround + Up * 3., FVector(Diameter, Diameter, 1.),
+          FRotator::ZeroRotator, Age, Ring);
+    if (Tints[2])
+        Tints[2]->SetScalarParameterValue(TEXT("Brightness"), Ring);
 }
 
 void ACelestDruidPresentation::RenderPunishingLight(double Age)

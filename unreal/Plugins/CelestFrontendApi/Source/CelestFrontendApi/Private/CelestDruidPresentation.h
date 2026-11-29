@@ -12,7 +12,8 @@ class UStaticMeshComponent;
 enum class EDruidLook : uint8
 {
     ShacklesGust, ShacklesGrip, SkyGather, SkyImpact, ManaGather, ManaBurst,
-    Rain, RainSteam, Vacuum, PressureWave, Elements, PunishingLight, HeavenJudgement, HolyDestruction
+    Rain, RainSteam, Vacuum, PressureWave, Elements, PunishingLight, HeavenJudgement, HolyDestruction,
+    FaithWings, HolyCrossGather, HolyCrossFlight, HolyCrossImpact, NovaGather, DivineNova
 };
 
 USTRUCT()
@@ -55,6 +56,7 @@ private:
     double LastStreamAge = -1.;
     FVector LastGust = FVector::ZeroVector;
     FVector GustDirection = FVector::ForwardVector;
+    FVector EffectGround = FVector::ZeroVector;
 
     void Add(const TCHAR* Mesh, const TCHAR* Material, double Mode = 0.);
     void AddStream(const TCHAR* Material);
@@ -69,4 +71,8 @@ private:
     void RenderPunishingLight(double Age);
     void RenderHeavenJudgement(double Age);
     void RenderHolyDestruction(double Age);
+    void RenderFaithWings(double Age);
+    void RenderHolyCross(double Age);
+    void RenderDivineNova(double Age);
+    void SetAtlasTile(int32 Index, int32 X, int32 Y, int32 Width, int32 Height);
 };

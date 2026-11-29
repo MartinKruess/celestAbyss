@@ -28,8 +28,8 @@ MAP = "/Game/Combat/Previews/L_LightmageEffectReview"
 TAG = "CelestLightmageEffectStation"
 SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
-GAMEPLAY = {8, 74, 117, 165, 213, 216, 217, 218, 231}
-OPEN = {211, 215, 228}
+GAMEPLAY = {8, 74, 117, 165, 213, 215, 216, 217, 218, 231}
+OPEN = {211, 228}
 DRAFTS = {74, 117, 213, 215, 216, 217, 231}
 
 

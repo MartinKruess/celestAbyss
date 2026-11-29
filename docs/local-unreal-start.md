@@ -120,12 +120,17 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
 | Erster VFX-Entwurf | Festigung des Glaubens (74), Urteil des Himmels (117), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Luminus (231) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Licht kristallenes Gefängnis (218) |
-| Spielanbindung offen | Aurora Wellen (211), Heiliges Kreuz (215), Geheiligte Barriere (228) |
+| Spielanbindung offen | Aurora Wellen (211), Geheiligte Barriere (228) |
 
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
-und löst sich dort in Lichtblitz und Bodenring auf.
-Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
+und löst sich bei Kontakt in Lichtblitz und Bodenring auf. Das Kreuz fliegt
+gerade zum beim Abwurf bestimmten Zielpunkt und verursacht beim Kontakt
+einen magischen Treffer. Der Bodenring zeigt den Einschlag.
+
+Bei Festigung des Glaubens öffnen sich nach bestätigter Buff-Aktivierung
+kurz die goldenen Flügel am Charakter. Der bestehende Selbstbuff gewährt
+weiter je Rang 3 Intelligenz und zieht 1 Willenskraft ab.
 
 Bei Strafendes Licht baut sich der dünne Goldstrahl während der Castzeit von
 0,3 Sekunden unmittelbar über dem Ziel auf.
@@ -175,7 +180,7 @@ prüft den Kontakt mit der Körperoberfläche des Dummys. Die Zielpunkte wechsel
 mit jeder Salve. Die Speere haben einen spitzen Lichtkern, einen weichen
 goldenen Saum aus leuchtenden Materialien.
 
-Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
+Göttliche Nova ist auch beim Heiler spielbar. Die Spieloptik lässt die Kugel
 in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Luminet und
 Lichtmagier lernen Himmelsbrecher ab Charakterstufe 60. Energieschlag
 ist für diese Linie bis Rang 5 lernbar.

@@ -76,6 +76,34 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestEqual(TEXT("Moving a skill never spends additional mana"),State->Mana.Current,84.);
  State->Progress.ToolbarSkills[0].Index=0;
 
+ FCelestSkillSummary Cross=Skill;
+ Cross.Number=215;
+ Cross.ProjectileRanks[0].HitEffects.bGuaranteedHit=true;
+ const auto PreviousCooldowns=State->SkillCooldowns;
+ const double PreviousTargetHealth=Target->Health;
+ State->Skills.Add(Cross);
+ State->Progress.ToolbarSkills[0].Number=215;
+ Pawn->ServerCastToolbarSkill_Implementation(1,0,Target);
+ TestEqual(TEXT("Holy Cross begins through the learned toolbar slot"),Pawn->CastingSkill,215);
+ Pawn->CompleteSkillCast();
+ ACelestSkillProjectile* CrossShot=nullptr;
+ for(TActorIterator<ACelestSkillProjectile> It(World);It;++It)
+     if(It->SourceSkillNumber==215 && !It->IsActorBeingDestroyed())CrossShot=*It;
+ if(TestNotNull(TEXT("Holy Cross releases a projectile"),CrossShot))
+ {
+     TestEqual(TEXT("The cross flies straight"),CrossShot->Flight.Variant,CelestMagic::StraightFlightVariant);
+     TestNull(TEXT("The cross stays on its release path"),CrossShot->Flight.HomingTarget.Get());
+     const double BeforeContact=Target->Health;
+     FHitResult Hit;Hit.HitObjectHandle=FActorInstanceHandle(Target);
+     CrossShot->Impact(Hit);CrossShot->Impact(Hit);
+     TestEqual(TEXT("Holy Cross damage is applied once"),Target->Health,BeforeContact-76.);
+ }
+ State->Skills.Pop();
+ State->Progress.ToolbarSkills[0].Number=36;
+ State->Mana.Current=84.;
+ State->SkillCooldowns=PreviousCooldowns;
+ Target->Health=PreviousTargetHealth;
+
  // Exercise the actual magical release used by all four classes. Only the
  // launch style changes, and just one presentation component follows each shot.
  Pawn->GetCharacterMovement()->SetMovementMode(MOVE_Walking);

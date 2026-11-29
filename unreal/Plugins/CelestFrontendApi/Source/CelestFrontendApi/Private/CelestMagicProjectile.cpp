@@ -28,6 +28,7 @@
 namespace
 {
 constexpr uint8 LuminosStyle = 10;
+constexpr uint8 HolyCrossStyle = 11;
 constexpr double LuminosSpeed = 490.;
 constexpr double LuminosLifetime = 15.;
 constexpr double LuminosRadius = 300.;
@@ -168,6 +169,14 @@ void ACelestMagicProjectile::LaunchLuminos(FVector Direction, AActor* Target, do
     SetLifeSpan(LuminosLifetime + .05);
     ForceNetUpdate();
     UE_LOG(LogTemp, Display, TEXT("[CelestLuminos] launched at %.0f cm/s, target=%s"), LuminosSpeed, *GetNameSafe(Target));
+}
+
+void ACelestMagicProjectile::LaunchHolyCross(FVector AimPoint, double Damage)
+{
+    Flight.VisualStyle = HolyCrossStyle;
+    Launch(AimPoint, Damage, CelestMagic::StraightFlightVariant);
+    ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyCrossFlight, GetActorLocation(),
+        FMath::Max(.01, Path.Length / FlightSpeed()), this);
 }
 
 void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
@@ -390,6 +399,8 @@ void ACelestMagicProjectile::Tick(float Seconds)
     }
     if(SimulatedAge>=Path.Length/FlightSpeed())
     {
+        if (Flight.VisualStyle == HolyCrossStyle)
+            ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyCrossImpact, GetActorLocation(), .60);
         UE_LOG(LogTemp,Display,TEXT("[CelestMagic] no_hit endpoint=%s traveled=%.2fcm elapsed=%.4fs"),*GetActorLocation().ToString(),Path.Length,Now-LaunchTime);
         Destroy();
     }
@@ -415,7 +426,7 @@ void ACelestMagicProjectile::ApplyCometPalette()
     }
     const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
         !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestDruidVisual::ShacklesProjectileStyle &&
-        Flight.VisualStyle != LuminosStyle;
+        Flight.VisualStyle != LuminosStyle && Flight.VisualStyle != HolyCrossStyle;
     if (Flight.bActive && Flight.VisualStyle == LuminosStyle)
         SetupLuminosVisual();
     Orb->SetVisibility(bShowComet, true);
@@ -520,6 +531,8 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] impact variant=%d actor=%s position=%s distance=%.2fcm traveled=%.2fcm elapsed=%.4fs applied=%.4f"),Flight.Variant,*GetNameSafe(Hit.GetActor()),*Hit.Location.ToString(),Distance,Travelled,Elapsed,Applied);
     if (Flight.VisualStyle == CelestMagic::WaterSphereStyle)
         ACelestWaterSphereVisual::Shatter(*GetWorld(), Hit.ImpactPoint, LastHomingDirection);
+    if (Flight.VisualStyle == HolyCrossStyle)
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyCrossImpact, Hit.ImpactPoint, .60);
     Destroy();
 }
 

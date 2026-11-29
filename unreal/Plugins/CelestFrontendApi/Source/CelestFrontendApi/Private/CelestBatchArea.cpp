@@ -422,6 +422,12 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::PunishingLight, Ground,
                                       Contact + .27, nullptr, Contact);
     }
+    else if (Num == 217 && IsValid(T))
+    {
+        const double Contact = Execution.Phases[0].At;
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::DivineNova, GetActorLocation(),
+                                      Contact + .50, nullptr, Contact, Execution.Radius);
+    }
     else if (Num == 118 && IsValid(T))
     {
         DruidFloor = ACelestDruidPresentation::Ground(*T);
@@ -509,6 +515,9 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     if (CastSeconds > 0. && (Skill.Number == 212 || Skill.Number == 219))
         DruidGathering = ACelestDruidPresentation::Show(*GetWorld(),
             Skill.Number == 212 ? EDruidLook::SkyGather : EDruidLook::ManaGather,
+            GetActorLocation(), CastSeconds, this);
+    if (Skill.Number == 217 && CastSeconds > 0.)
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::NovaGather,
             GetActorLocation(), CastSeconds, this);
     if (bButcherShockwave)
         MulticastButcherShockwaveStart(Skill.Number, float(CastSeconds));

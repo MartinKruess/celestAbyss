@@ -39,6 +39,7 @@ public:
     void Launch(const FVector& AimPoint,double Damage,uint8 Variant=0,FVector SurfaceNormal=FVector::ZeroVector);
     void LaunchHoming(const FVector& AimPoint,AActor* Target,double Damage,double AttackRange,uint8 Variant=0,FVector SurfaceNormal=FVector::ZeroVector,uint8 VisualStyle=0);
     void LaunchLuminos(FVector Direction, AActor* Target, double Damage);
+    void LaunchHolyCross(FVector AimPoint, double Damage);
     UFUNCTION() void Impact(const FHitResult& Hit);
 protected:
     virtual double FlightSpeed() const { return CelestMagic::FlightSpeed; }
