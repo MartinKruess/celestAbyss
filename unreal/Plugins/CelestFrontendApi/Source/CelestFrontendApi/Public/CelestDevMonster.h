@@ -13,6 +13,7 @@ class CELESTFRONTENDAPI_API ACelestDevMonster : public ACelestCreature
 public:
     ACelestDevMonster();
     virtual void Configure(bool Aggressive,int32 Number);
+    void ConfigureMazeFixture(int32 Number);
     virtual double BasePhysicalAttack() const;
     virtual double BaseAttackSpeed() const;
     bool IsGrayWolfTamingFixture() const { return bGrayWolfTamingFixture; }
@@ -52,6 +53,7 @@ private:
     TMap<TWeakObjectPtr<class ACelestCompanionActor>,double> CompanionThreat;
     bool SelectThreatTarget();
     bool bConfigured=false;
+    bool bMazeFixture=false;
     bool MoveToward(FVector Goal,double Speed);
     bool VisiblePlayer(class ACelestPlayerController* Player) const;
     bool CanTargetCompanion(const class ACelestCompanionActor* Pet) const;

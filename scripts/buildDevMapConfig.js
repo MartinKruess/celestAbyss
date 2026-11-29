@@ -20,7 +20,7 @@ cpp+=`    constexpr int32 SlimeIndex=${layout.slimeReplacement.index};\n    cons
 for(const key of ['maxHealth','physicalAttack','physicalDefense','magicalDefense','attackSpeed','movementSpeed'])cpp+=`    constexpr double slime_${key}=${slime.stats[key]};\n`;
 cpp+=`    constexpr const TCHAR* monsterTemplate=TEXT(${JSON.stringify(layout.monsterTemplate)});\n`;
 for(const key of ['storagePosition','skillNpcPosition','merchantPosition','damageBlockPosition'])cpp+=`    const FVector ${key}=${vector(layout[key])};\n`;
-for(const key of ['monsterPositions','areaPositions','dpsPositions'])cpp+=`    const FVector ${key}[]={${layout[key].map(vector).join(',')}};\n`;
+for(const key of ['monsterPositions','mazeGoblinPositions','areaPositions','dpsPositions'])cpp+=`    const FVector ${key}[]={${layout[key].map(vector).join(',')}};\n`;
 cpp+='}\n';
 fs.writeFileSync('unreal/Plugins/CelestFrontendApi/Source/CelestFrontendApi/Private/CelestDevMapConfig.inl',cpp);
 fs.mkdirSync('tmp',{recursive:true});fs.writeFileSync('tmp/dev-map-resolved.json',JSON.stringify({layout,wolf,slime},null,2));

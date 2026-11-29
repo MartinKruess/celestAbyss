@@ -36,6 +36,12 @@
       52
     ]
   ],
+  "mazeGoblinPositions": [
+    [-3260, 7445, -474],
+    [-1765, 7320, -454],
+    [-2450, 5250, -126],
+    [-1080, 6040, -251]
+  ],
   "monsterLevel": 50,
   "monsterTemplate": "world-gray-wolf",
   "slimeReplacement": {

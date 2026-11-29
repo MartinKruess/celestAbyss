@@ -78,6 +78,16 @@ void ACelestGameMode::SpawnDevMapFixtures()
                 Monster->ItemRewardAmount=5;
             }
     }
+    for (int32 I = 0; I < UE_ARRAY_COUNT(CelestDevMap::mazeGoblinPositions); ++I)
+    {
+        if (const auto Position = Ground(CelestDevMap::mazeGoblinPositions[I], 52); Position.IsSet())
+        {
+            if (auto* Goblin = GetWorld()->SpawnActor<ACelestDevGoblin>(Position.GetValue(), FRotator::ZeroRotator))
+            {
+                Goblin->ConfigureMazeFixture(6 + I);
+            }
+        }
+    }
     // Keep the synthetic floating-number fixtures outside the expanded arena.
     GetWorld()->SpawnActor<ACelestDamagePreviewArea>(FVector(8500,0,0),FRotator::ZeroRotator);
     if(const auto P=Ground(FVector(-800,900,0),5);P.IsSet())GetWorld()->SpawnActor<ACelestDamageTestZone>(P.GetValue(),FRotator(0,180,0));

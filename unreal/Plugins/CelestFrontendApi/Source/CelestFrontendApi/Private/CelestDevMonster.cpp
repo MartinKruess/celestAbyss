@@ -28,6 +28,14 @@ void ACelestDevMonster::Configure(bool Aggressive,int32 Number)
 }
 void ACelestDevMonster::BeginPlay()
 {Super::BeginPlay();if(HasAuthority())GetWorldTimerManager().SetTimer(AiTimer,this,&ACelestDevMonster::StepAi,.1f,true);}
+
+void ACelestDevMonster::ConfigureMazeFixture(int32 Number)
+{
+    if (!HasAuthority()) return;
+    bMazeFixture = true;
+    Configure(true, Number);
+}
+
 void ACelestDevMonster::EndPlay(EEndPlayReason::Type Reason)
 {GetWorldTimerManager().ClearTimer(AiTimer);Super::EndPlay(Reason);}
 void ACelestDevMonster::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -135,7 +143,7 @@ bool ACelestDevMonster::MoveToward(FVector Goal,double Speed)
     for(double Angle:{0.,45.,-45.,90.,-90.})
     {
         FVector Next=Here+Direction.RotateAngleAxis(Angle,FVector::UpVector)*FMath::Min(Speed*.1,FVector::Dist2D(Here,Goal));
-        if(Next.X<CelestDevMap::cityBoundaryX+50||Next.X>5600||FMath::Abs(Next.Y)>1700)continue;
+        if(!bMazeFixture&&(Next.X<CelestDevMap::cityBoundaryX+50||Next.X>5600||FMath::Abs(Next.Y)>1700))continue;
         if(Behavior==ECelestDevMonsterState::Chasing&&FVector::Dist2D(Next,EngagementOrigin)>CelestDevMap::leashRadiusCentimeters)continue;
         FHitResult Ground;FCollisionQueryParams Q;Q.AddIgnoredActor(this);
         if(!GetWorld()->LineTraceSingleByChannel(Ground,Next+FVector(0,0,100),Next-FVector(0,0,140),ECC_WorldStatic,Q)||Ground.ImpactNormal.Z<.9||FMath::Abs(Ground.ImpactPoint.Z+52-Here.Z)>45)continue;
@@ -178,6 +186,7 @@ void ACelestDevMonster::StepAi()
             if(BestPet){EngageCompanion(BestPet);return;}
             if(Best){Engage(Best);return;}
         }
+        if (bMazeFixture) return;
         if(Now>=NextWander)
         {const double Angle=FMath::FRandRange(0.,2*PI),Radius=FMath::FRandRange(80.,CelestDevMap::wanderRadiusCentimeters);WanderPoint=SpawnPoint+FVector(FMath::Cos(Angle)*Radius,FMath::Sin(Angle)*Radius,0);WanderPoint.X=FMath::Clamp(WanderPoint.X,2400.,4900.);WanderPoint.Y=FMath::Clamp(WanderPoint.Y,-1400.,1400.);NextWander=Now+FMath::FRandRange(3.,6.);}
         if(FVector::Dist2D(GetActorLocation(),WanderPoint)>30)MoveToward(WanderPoint,Speed*.5);

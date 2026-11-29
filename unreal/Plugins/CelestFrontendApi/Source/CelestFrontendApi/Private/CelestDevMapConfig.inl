@@ -30,6 +30,7 @@ namespace CelestDevMap
     const FVector merchantPosition=FVector(1100,-1400,50);
     const FVector damageBlockPosition=FVector(-1100,3700,100);
     const FVector monsterPositions[]={FVector(3400,900,52),FVector(4200,650,52),FVector(3800,-900,52)};
+    const FVector mazeGoblinPositions[]={FVector(-3260,7445,-474),FVector(-1765,7320,-454),FVector(-2450,5250,-126),FVector(-1080,6040,-251)};
     const FVector areaPositions[]={FVector(-3360,3500,50),FVector(-3430,3621.244,50),FVector(-3570,3621.244,50),FVector(-3640,3500,50),FVector(-3570,3378.756,50),FVector(-3430,3378.756,50)};
     const FVector dpsPositions[]={FVector(-3500,1300,50),FVector(-3200,1300,50),FVector(-2900,1300,50),FVector(-1100,2700,50)};
 }
