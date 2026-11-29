@@ -127,8 +127,8 @@ Flugweg, Einschlag und Ausdehnung dienen der Sichtprüfung.
 
 Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
 der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
-Der mittlere Speer fliegt beim Castende los, die äußeren folgen nach 0,30 und
-0,35 Sekunden. Bei der Galeriedistanz endet der letzte Flug 0,50 Sekunden nach
+Der mittlere Speer fliegt beim Castende los, links folgt nach 0,175 Sekunden
+und rechts nach 0,35 Sekunden. Bei der Galeriedistanz endet der letzte Flug 0,50 Sekunden nach
 Castende. Die Vorschau verteilt die Zielpunkte nach dem Muster der Pfeile und
 prüft den Kontakt mit der Körperoberfläche des Dummys. Die Zielpunkte wechseln
 mit jeder Salve. Die Speere haben einen spitzen Lichtkern, einen weichen

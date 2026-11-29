@@ -16,7 +16,7 @@ SOFT_GLOW = "/Game/Combat/Healing/Drafts/M_HealingFog_Draft"
 # Summon order and release offsets are independent. Offsets are from cast end.
 SPEARS = (
     ("Mitte", 0, 244, 1, .00),
-    ("Links", -58, 215, 0, .30),
+    ("Links", -58, 215, 0, .175),
     ("Rechts", 58, 227, 2, .35),
 )
 
