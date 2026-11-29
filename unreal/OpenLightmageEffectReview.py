@@ -14,6 +14,7 @@ from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from DivineNovaPreview import DivineNovaPreview
 from EnergyStrikePreview import EnergyStrikePreview, FINISH as ENERGY_FINISH, HIT as ENERGY_HIT
 from FaithWingsPreview import FaithWingsPreview
+from HeavenJudgementPreview import HeavenJudgementPreview
 from HolyCrossPreview import HolyCrossPreview
 from HolyDestructionPreview import HolyDestructionPreview
 from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as SWORD_HIT
@@ -28,7 +29,7 @@ SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
 OPEN = {117, 211, 215, 216, 228}
-DRAFTS = {74, 213, 215, 216, 217}
+DRAFTS = {74, 117, 213, 215, 216, 217}
 
 
 def active_skills():
@@ -128,6 +129,9 @@ def make_previews(actors, editor, stations, skills, focus):
     if focus in (None, 101):
         sword = LightSwordPreview(actors, stations[101], 1. if focus else .24)
         previews[101] = (sword.update, SWORD_FINISH, SWORD_HIT + .04)
+    if focus in (None, 117):
+        judgement = HeavenJudgementPreview(actors, editor, stations[117], skills[117])
+        previews[117] = (judgement.update, judgement.finish, judgement.second_hit + .17)
     if focus in (None, 213):
         punishing = PunishingLightPreview(actors, editor, stations[213], skills[213])
         previews[213] = (punishing.update, punishing.finish, punishing.light_peak)
@@ -177,7 +181,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
         if not isinstance(actor, u.TextRenderActor):
             continue
         text = str(actor.text_render.get_editor_property("text"))
-        if focus in (213, 216) or (focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 ")):
+        if focus in (117, 213, 216) or (focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 ")):
             hidden_captions.append(actor)
             actor.set_is_temporarily_hidden_in_editor(True)
             continue
@@ -194,10 +198,10 @@ def open_review(focus=None, *, build_only=False, capture=False):
     if focus is not None:
         origin = stations[focus]
         camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-165, -2310, 940), 212: u.Vector(95, -770, 395),
-                            213: u.Vector(-205, -695, 295), 215: u.Vector(-385, -445, 228),
+                            117: u.Vector(38, -420, 575), 213: u.Vector(-205, -695, 295), 215: u.Vector(-385, -445, 228),
                             216: u.Vector(-365, 410, 254)}.get(focus, u.Vector(55, -775, 305)))
         center = origin + ({101: u.Vector(-175, 0, 750)}.get(
-            focus, u.Vector(0, 0, {74: 126, 212: 190, 213: 205, 216: 132}.get(focus, 85))))
+            focus, u.Vector(0, 0, {74: 126, 117: 95, 212: 190, 213: 205, 216: 132}.get(focus, 85))))
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
@@ -228,13 +232,13 @@ def open_review(focus=None, *, build_only=False, capture=False):
         elapsed = time.monotonic() - started
         if elapsed < next_frame:
             return
-        next_frame = elapsed + 1. / (60. if focus in (213, 216) else 30.)
+        next_frame = elapsed + 1. / (60. if focus in (117, 213, 216) else 30.)
         hold_pose = capture and (captured_at is None or elapsed < captured_at + .5)
         for update, duration, sample in previews.values():
             update(sample if hold_pose else elapsed % (duration + 1.))
         if capture and captured_at is None and elapsed >= 2.:
             captured_at = elapsed
-            filename = {74: "faith-wings.png", 213: "punishing-light.png", 215: "holy-cross.png",
+            filename = {74: "faith-wings.png", 117: "heaven-judgement.png", 213: "punishing-light.png", 215: "holy-cross.png",
                         216: "holy-destruction.png"}.get(focus, "overview.png")
             u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
