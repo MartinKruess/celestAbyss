@@ -15,9 +15,9 @@ REVEAL = .18
 EMERGED = .70
 AIM_START = .82
 LAUNCH = 1.20
-# Preserve the old launch speed and make the old terminal speed the new mean speed.
+# Keep the flight duration while shifting more of the travel toward the end.
 FLIGHT_SECONDS = .95 / 1.42
-FLIGHT_START_SPEED_FRACTION = .58 / 1.42
+FLIGHT_START_SPEED_FRACTION = .22
 HIT = LAUNCH + FLIGHT_SECONDS
 PLANTED = HIT + .14
 FADE = PLANTED + 3.96

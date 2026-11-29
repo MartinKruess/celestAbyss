@@ -135,8 +135,8 @@ einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus.
 Bei Schwert des Lichts tritt die Klinge in 15 Metern Höhe hervor, auf derselben
 Höhe wie Himmelsbrecher. Nach einer kurzen Pause richtet sie sich auf die
 aktuelle Zielposition aus. Beim Abflug wird die Flugbahn festgelegt. Der Flug
-dauert in der Vorschau rund 0,67 Sekunden und erreicht die bisherige
-Endgeschwindigkeit nach der Hälfte der Flugzeit.
+dauert in der Vorschau rund 0,67 Sekunden. Die Klinge fliegt langsam an und
+beschleunigt sichtbar bis zum Treffer, rund 1,87 Sekunden nach Beginn des Casts.
 
 Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
 der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
