@@ -40,8 +40,6 @@ class Spear:
     core_material: u.MaterialInstanceDynamic
     halo: u.StaticMeshActor
     halo_material: u.MaterialInstanceDynamic
-    light: u.PointLight
-    lamp: u.PointLightComponent
     center: u.Vector
     summon: float
     release: float
@@ -98,14 +96,7 @@ class HolyDestructionPreview:
             glow = part.create_dynamic_material_instance(0, halo_material)
             glow.set_vector_parameter_value("Tint", u.LinearColor(2.4, .78, .12, 1.))
 
-            light = actors.spawn_actor_from_class(u.PointLight, center)
-            light.set_actor_label(f"Heilige Vernichtung – Goldlicht {label}")
-            lamp = light.get_component_by_class(u.PointLightComponent)
-            lamp.set_mobility(u.ComponentMobility.MOVABLE)
-            lamp.set_cast_shadows(False)
-            lamp.set_attenuation_radius(115.)
-            lamp.set_light_color(u.LinearColor(1., .56, .15, 1.))
-            self.spears.append(Spear(core, filament, halo, glow, light, lamp, center,
+            self.spears.append(Spear(core, filament, halo, glow, center,
                                     self.cast * summon_order / 3, self.cast + release_offset))
         self.retarget()
 
@@ -164,7 +155,6 @@ class HolyDestructionPreview:
             visible = spear.summon < age < self.finish
             spear.core.set_is_temporarily_hidden_in_editor(not visible)
             spear.halo.set_is_temporarily_hidden_in_editor(not visible)
-            spear.lamp.set_visibility(visible)
             if not visible:
                 continue
             buildup = min(1., (age - spear.summon) / (self.cast / 4))
@@ -188,5 +178,3 @@ class HolyDestructionPreview:
             spear.halo.set_actor_scale3d(u.Vector(.82 * buildup, .19 * buildup, 1.))
             intensity = buildup * fade
             spear.halo_material.set_scalar_parameter_value("Fade", .52 * intensity)
-            spear.light.set_actor_location(front - direction * 23., False, False)
-            spear.lamp.set_intensity(2.2 * intensity)

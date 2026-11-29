@@ -132,7 +132,7 @@ Der mittlere Speer fliegt beim Castende los, die äußeren folgen nach 0,30 und
 Castende. Die Vorschau verteilt die Zielpunkte nach dem Muster der Pfeile und
 prüft den Kontakt mit der Körperoberfläche des Dummys. Die Zielpunkte wechseln
 mit jeder Salve. Die Speere haben einen spitzen Lichtkern, einen weichen
-goldenen Saum und beleuchten Wirker und Ziel aus der Nähe.
+goldenen Saum aus leuchtenden Materialien.
 
 Göttliche Nova ist auch beim Heiler spielbar. Der Entwurf lässt die Kugel
 in den letzten 0,46 Sekunden vor dem Einschlag schrumpfen. Luminet und
