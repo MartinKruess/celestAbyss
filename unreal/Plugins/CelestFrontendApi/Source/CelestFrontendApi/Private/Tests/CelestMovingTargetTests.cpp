@@ -87,4 +87,29 @@ bool FCelestMovingTargetTest::RunTest(const FString&)
     TestEqual(TEXT("Escaping beyond pursuit budget does not receive damage"),Moving->Hits.Count,0);
     World->DestroyWorld(false);return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCelestLuminosFlightTest, "Celest.Skills.LuminosFlight",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FCelestLuminosFlightTest::RunTest(const FString&)
+{
+    auto* World=UWorld::CreateWorld(EWorldType::Game,false);
+    World->TimeSeconds = 10.;
+    auto* SideEnemy=World->SpawnActor<ACelestTrainingTarget>(FVector(500, 250, 110),FRotator::ZeroRotator);
+    auto* Luminos=World->SpawnActor<ACelestSkillProjectile>(FVector(0, 0, 110),FRotator::ZeroRotator);
+    Luminos->LaunchLuminos(FVector::ForwardVector,nullptr,42.);
+    TestTrue(TEXT("A miss has a fifteen-second lifespan"),FMath::IsNearlyEqual(Luminos->GetLifeSpan(), 15.05f, .01f));
+    World->TimeSeconds = 10.30;
+    Luminos->Tick(.30f);
+    TestTrue(TEXT("An untargeted Luminos flies straight at 4.9 m/s while the side target is out of range"),
+        Luminos->GetActorLocation().Equals({147,0,110},.01));
+    World->TimeSeconds = 10.90;
+    Luminos->Tick(.60f);
+    TestTrue(TEXT("Luminos bends toward the in-range enemy without snapping"),Luminos->GetActorLocation().Y>0. &&
+        Luminos->GetActorLocation().Y<250.);
+    World->TimeSeconds = 12.;
+    Luminos->Tick(1.1f);
+    TestTrue(TEXT("The free flight eventually makes contact"),Luminos->IsActorBeingDestroyed());
+    TestEqual(TEXT("The side target is contacted once"),SideEnemy->Hits.Count,1);
+    World->DestroyWorld(false);return true;
+}
 #endif

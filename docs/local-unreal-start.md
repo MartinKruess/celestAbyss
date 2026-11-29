@@ -120,7 +120,7 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
 | Erster VFX-Entwurf | Festigung des Glaubens (74), Urteil des Himmels (117), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Luminus (231) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Aura Unterdrückung (165), Licht kristallenes Gefängnis (218) |
-| Spielanbindung offen | Urteil des Himmels (117), Aurora Wellen (211), Heiliges Kreuz (215), Heilige Vernichtung (216), Geheiligte Barriere (228) |
+| Spielanbindung offen | Aurora Wellen (211), Heiliges Kreuz (215), Geheiligte Barriere (228) |
 
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
@@ -136,9 +136,9 @@ einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus.
 Bei Urteil des Himmels erscheint zunächst der goldene Grundzirkel mit Runen und
 vier Pfeilformen. Zwei gebogene Lichtklingen fallen gleichzeitig herab und
 zeichnen beim ersten Treffer das kompakte X zwischen den Pfeilen. Der Kreisrand leuchtet kurz auf.
-Zwei Sekunden später pulsiert die ganze Fläche. Der Entwurf zeigt ein Siegel
-von rund 3,5 Metern Durchmesser. Trefferfläche und Sperrwirkung sind offene
-Spielentscheidungen. Das Material und die Vorlage lassen sich mit
+Zwei Sekunden später pulsiert die ganze Fläche. Der Spielcode verwendet die
+3,5 Meter Durchmesser der Vorschau und hält Kreaturen bis zum Puls im Kreis.
+Das Material und die Vorlage lassen sich mit
 `unreal/BuildHeavenJudgementPreviewAssets.py` in Unreal erzeugen und importieren.
 
 Bei Luminus startet die goldene Lichtschwalbe mit drei Flügelschlägen und
@@ -148,8 +148,17 @@ Sobald sie bis auf drei Meter an das seitliche Vorschauziel
 herangekommen ist, gleitet sie in einem Bogen darauf zu. Dabei neigt sie
 sich bis zu 20 Grad nach innen und richtet sich am Kontakt wieder auf.
 Ein mitfliegendes Punktlicht hellt die unmittelbare Umgebung auf. Die
-Vorschau zeigt den Suchflug mit Treffer. Wegwahl, freies Zielen und die
-Lebensdauer von 15 Sekunden bleiben Teil der späteren Spielanbindung.
+Galerie spielt den Suchflug mit 55 Prozent Tempo ab. Im Spiel folgt die
+Schwalbe ohne Ziel zuerst der Blickrichtung und weicht Hindernissen
+anhand kurzer Kollisionsabfragen aus. Sie sucht in drei Metern nach sichtbaren
+Kreaturen. Mit gewähltem Ziel nimmt sie sofort Kurs darauf. Ohne Kontakt
+verblasst sie am Ende der 15 Sekunden.
+
+Der separat ausgeführte alte Test `Celest.MovingTarget.Core` meldet bereits
+mit dem vorher installierten Plugin zwölf fehlgeschlagene Prüfungen der
+Klassenpaletten von Orb, Halo und Schweif. Der Freigabelauf prüft Luminos
+über `Celest.Skills.LuminosFlight` und die vier anderen Skills über
+`Celest.Skills.BatchArea`.
 
 Bei Schwert des Lichts tritt die Klinge in 15 Metern Höhe hervor, auf derselben
 Höhe wie Himmelsbrecher. Nach einer kurzen Pause richtet sie sich auf die

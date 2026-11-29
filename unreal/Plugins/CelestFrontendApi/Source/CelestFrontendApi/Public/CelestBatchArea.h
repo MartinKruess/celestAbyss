@@ -18,7 +18,7 @@ class CELESTFRONTENDAPI_API ACelestBatchArea : public AActor
 public:
  ACelestBatchArea();
  bool Initialize(class ACelestCharacter* C,class ACelestCreature* T,int32 N,const FCelestProjectileRank& R,
-                 const TSharedPtr<FJsonObject>& P,double Sacrificed,double ManaSpent=0.);
+                 const TSharedPtr<FJsonObject>& P,double Sacrificed,double ManaSpent=0.,TOptional<FVector> LockedGround={});
  virtual void Tick(float DeltaSeconds) override;
  virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
  UPROPERTY(ReplicatedUsing=OnRep_Platform) bool bPlatform=false;
@@ -26,6 +26,9 @@ public:
  UPROPERTY(ReplicatedUsing=OnRep_FrostShowerVisual) bool bFrostShowerVisual=false;
  UFUNCTION() void OnRep_FrostShowerVisual();
  UPROPERTY(ReplicatedUsing=OnRep_LightSwordVisual) float LightSwordStartedAt = -1.f;
+ UPROPERTY(Replicated) FVector_NetQuantize LightSwordInitialImpact = FVector::ZeroVector;
+ UPROPERTY(Replicated) FVector_NetQuantizeNormal LightSwordInitialDown = FVector::DownVector;
+ UPROPERTY(Replicated) FVector_NetQuantize LightSwordImpact = FVector::ZeroVector;
  UFUNCTION() void OnRep_LightSwordVisual();
  UPROPERTY() TObjectPtr<class UStaticMeshComponent> PlatformMesh;
  FVector PlatformStart,EffectCenter;
@@ -47,8 +50,12 @@ public:
  double SnapshotPhysical=0,SnapshotMagical=0;
  TMap<TWeakObjectPtr<class ACelestCreature>,int32> HitCounts;
  TSet<TWeakObjectPtr<class ACelestCreature>> AuraTargets;
+ TSet<TWeakObjectPtr<class ACelestCreature>> JudgementTargets;
  TArray<TWeakObjectPtr<class ACelestCreature>> RainTargets;
  int32 RainPreparedPhase = INDEX_NONE;
  TWeakObjectPtr<class ACelestPlayerState> LightSwordBeneficiary;
  FName LightSwordStatSource;
+ bool bLightSwordLocked = false;
+ FVector ResolveLightSwordImpact() const;
+ void UpdateLightSwordAim(double Age);
 };

@@ -41,7 +41,7 @@ foreach($path in Get-RelocatedGreatswordAnimationPaths){
 foreach($path in Get-IceLanceV2AssetPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
-foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths)+(Get-DruidSkillAssetPaths)+(Get-MageEnergyLoopAssetPaths))){
+foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths)+(Get-DruidSkillAssetPaths)+(Get-LightmageSkillAssetPaths)+(Get-MageEnergyLoopAssetPaths))){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
 $changed=@()
@@ -85,6 +85,8 @@ $gameConfig=Join-Path $targetRoot 'Config/DefaultGame.ini'
 $gameText=if(Test-Path -LiteralPath $gameConfig){Get-Content -LiteralPath $gameConfig -Raw}else{''}
 $cookLines=@('+DirectoriesToAlwaysCook=(Path="/Game/Creatures/Summoning")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/IceVines")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerIce")', '+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/HealerSkills")')
 $cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/DruidSkills")'
+$cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/Combat/VFX/LightmageSkills")'
+$cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/Combat/Projectiles/Arrow/SkillEffects")'
 if ((Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/_GenericSource/BP/BP_SplineVFX_Holy.uasset')) -or
     (Test-Path -LiteralPath (Join-Path $targetRoot 'Content/_SplineVFX/NS/NS_Spline_EnergyLoop.uasset'))) {
  $cookLines+='+DirectoriesToAlwaysCook=(Path="/Game/_SplineVFX")'

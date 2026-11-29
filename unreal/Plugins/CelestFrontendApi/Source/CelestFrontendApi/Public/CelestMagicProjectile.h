@@ -38,6 +38,7 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     void Launch(const FVector& AimPoint,double Damage,uint8 Variant=0,FVector SurfaceNormal=FVector::ZeroVector);
     void LaunchHoming(const FVector& AimPoint,AActor* Target,double Damage,double AttackRange,uint8 Variant=0,FVector SurfaceNormal=FVector::ZeroVector,uint8 VisualStyle=0);
+    void LaunchLuminos(FVector Direction, AActor* Target, double Damage);
     UFUNCTION() void Impact(const FHitResult& Hit);
 protected:
     virtual double FlightSpeed() const { return CelestMagic::FlightSpeed; }
@@ -53,6 +54,9 @@ private:
     friend class FCelestProjectileSkillTest;
 #endif
     void AdvanceHoming(double EndAge);
+    void AdvanceLuminos(double EndAge);
+    void SetupLuminosVisual();
+    void RenderLuminos(float DeltaSeconds);
     bool MoveFlight(const FVector& Destination);
     UPROPERTY() TObjectPtr<class USphereComponent> Sphere;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> WaterCrystal;
@@ -75,6 +79,14 @@ private:
     FVector LaunchOrigin=FVector::ZeroVector;
     bool bImpacted=false;
     double VisualScale=1;
+    double NextLuminosSearch=0.;
+    FVector LuminosHeading=FVector::ForwardVector;
+    TWeakObjectPtr<class ACelestCreature> LuminosTarget;
+    FRotator LuminosVisualRotation;
+    double LuminosBank=0.;
+    double LuminosFlapWeight=1.;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> LuminosParts;
+    UPROPERTY() TObjectPtr<class UPointLightComponent> LuminosLight;
 };
 
 UCLASS()

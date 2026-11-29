@@ -9,13 +9,17 @@
 #include "CelestEnergyLoopVisual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestPlayerState.h"
+#include "CelestDevMap.h"
+#include "CelestSpatialTargets.h"
 #include "GameFramework/Controller.h"
 #include "Components/SphereComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SplineComponent.h"
 #include "GameFramework/GameStateBase.h"
 #include "Engine/DamageEvents.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Net/UnrealNetwork.h"
 #include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
@@ -23,6 +27,11 @@
 
 namespace
 {
+constexpr uint8 LuminosStyle = 10;
+constexpr double LuminosSpeed = 490.;
+constexpr double LuminosLifetime = 15.;
+constexpr double LuminosRadius = 300.;
+
 bool AttachEnergyLoop(AActor& Projectile)
 {
     if (Projectile.FindComponentByClass<UNiagaraComponent>())
@@ -102,6 +111,8 @@ void ACelestMagicProjectile::ApplyLaunch()
 {
     Path.Build(Flight.Origin,Flight.End,Flight.SurfaceNormal,Flight.Variant);SimulatedAge=0;Travelled=0;DepartureProgress=0;
     LastHomingDirection=(Flight.End-Flight.Origin).GetSafeNormal();ApplyCometPalette();
+    if (Flight.VisualStyle == LuminosStyle)
+        LuminosVisualRotation = LastHomingDirection.Rotation();
 }
 void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 Variant,FVector SurfaceNormal)
 {
@@ -116,7 +127,8 @@ void ACelestMagicProjectile::Launch(const FVector& AimPoint,double Damage,uint8 
     Flight.Variant=Variant==CelestMagic::StraightFlightVariant ? Variant : Variant%3;
     Flight.bActive=true;
     ApplyLaunch(); SetLifeSpan(Path.Length/FlightSpeed()+.25); ForceNetUpdate();
-    UE_LOG(LogTemp,Display,TEXT("[CelestMagic] launch variant=%d origin=%s aim=%s speed=%.2fcm/s pathLength=%.2fcm flight=%.4fs damage=%.4f"),Flight.Variant,*LaunchOrigin.ToString(),*AimPoint.ToString(),FlightSpeed(),Path.Length,Path.Length/FlightSpeed(),DamageSnapshot);
+    if (Flight.VisualStyle != LuminosStyle)
+        UE_LOG(LogTemp,Display,TEXT("[CelestMagic] launch variant=%d origin=%s aim=%s speed=%.2fcm/s pathLength=%.2fcm flight=%.4fs damage=%.4f"),Flight.Variant,*LaunchOrigin.ToString(),*AimPoint.ToString(),FlightSpeed(),Path.Length,Path.Length/FlightSpeed(),DamageSnapshot);
 }
 void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target,double Damage,double AttackRange,uint8 Variant,FVector SurfaceNormal,uint8 VisualStyle)
 {
@@ -142,12 +154,168 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] homing target=%s normalRange=%.2fcm maxTravel=%.2fcm"),*GetNameSafe(Target),AttackRange,Flight.MaximumTravel);
 }
+
+void ACelestMagicProjectile::LaunchLuminos(FVector Direction, AActor* Target, double Damage)
+{
+    if (!HasAuthority() || Direction.IsNearlyZero())
+        return;
+    LuminosHeading = Direction.GetSafeNormal();
+    Flight.VisualStyle = LuminosStyle;
+    Launch(GetActorLocation() + LuminosHeading * (LuminosSpeed * LuminosLifetime), Damage,
+           CelestMagic::StraightFlightVariant);
+    LuminosTarget = Cast<ACelestCreature>(Target);
+    SetReplicateMovement(true);
+    SetLifeSpan(LuminosLifetime + .05);
+    ForceNetUpdate();
+    UE_LOG(LogTemp, Display, TEXT("[CelestLuminos] launched at %.0f cm/s, target=%s"), LuminosSpeed, *GetNameSafe(Target));
+}
+
+void ACelestMagicProjectile::AdvanceLuminos(double EndAge)
+{
+    auto* World = GetWorld();
+    auto* Caster = GetInstigator();
+    const auto Accept = [&](ACelestCreature* Target)
+    {
+        if (!IsValid(Target) || !Target->IsAlive() || CelestDevMap::IsInTown(Target))
+            return false;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(LuminosSight), false, this);
+        Query.AddIgnoredActor(Caster);
+        Query.AddIgnoredActor(Target);
+        FHitResult Cover;
+        return !World->LineTraceSingleByChannel(Cover, GetActorLocation(), Target->GetActorLocation(), ECC_Visibility, Query);
+    };
+    EndAge = FMath::Min(EndAge, LuminosLifetime);
+    while (SimulatedAge < EndAge && !bImpacted)
+    {
+        const double Step = FMath::Min(EndAge - SimulatedAge, 1. / 60.);
+        SimulatedAge += Step;
+        const FVector Position = GetActorLocation();
+        auto* Target = LuminosTarget.Get();
+        if (SimulatedAge >= NextLuminosSearch)
+        {
+            NextLuminosSearch = SimulatedAge + .08;
+            if (!Accept(Target))
+            {
+                Target = nullptr;
+                double Best = FMath::Square(LuminosRadius);
+                for (auto* Candidate : CelestSpatialTargets::Gather(World, Position, LuminosRadius))
+                {
+                    const double Distance = FVector::DistSquared(Position, Candidate->GetActorLocation());
+                    if (Distance <= Best && Accept(Candidate))
+                    {
+                        Target = Candidate;
+                        Best = Distance;
+                    }
+                }
+                LuminosTarget = Target;
+            }
+        }
+        FVector Desired = Target ? (Target->GetActorLocation() - Position).GetSafeNormal() : LuminosHeading;
+        FCollisionQueryParams Steering(SCENE_QUERY_STAT(LuminosSteering), false, this);
+        Steering.AddIgnoredActor(Caster);
+        Steering.AddIgnoredActor(Target);
+        const FCollisionObjectQueryParams Scenery(ECC_WorldStatic);
+        const auto Clearance = [&](FVector Direction, double Distance)
+        {
+            FHitResult Hit;
+            const bool Blocked = World->SweepSingleByObjectType(Hit, Position, Position + Direction * Distance,
+                FQuat::Identity, Scenery, FCollisionShape::MakeSphere(8.), Steering);
+            return Blocked ? Hit.Distance : Distance;
+        };
+        constexpr double LookAhead = 145.;
+        double Best = Clearance(Desired, LookAhead);
+        if (Best < LookAhead)
+        {
+            for (const double Angle : {-35., 35., -65., 65., -90., 90.})
+            {
+                const FVector Candidate = LuminosHeading.RotateAngleAxis(Angle, FVector::UpVector);
+                const double Score = Clearance(Candidate, LookAhead) - FMath::Abs(Angle) * .22;
+                if (Score > Best)
+                {
+                    Best = Score;
+                    Desired = Candidate;
+                }
+            }
+        }
+        LuminosHeading = FMath::RInterpConstantTo(LuminosHeading.Rotation(), Desired.Rotation(), Step, 215.).Vector();
+        SetActorRotation(LuminosHeading.Rotation());
+        const double Distance = LuminosSpeed * Step;
+        if (Clearance(LuminosHeading, Distance) >= Distance && !MoveFlight(Position + LuminosHeading * Distance))
+            return;
+    }
+}
+
+void ACelestMagicProjectile::SetupLuminosVisual()
+{
+    if (!LuminosParts.IsEmpty())
+        return;
+    for (const TCHAR* Name : {TEXT("SM_LuminosBody"), TEXT("SM_LuminosLeft"), TEXT("SM_LuminosRight")})
+    {
+        auto* Piece = NewObject<UStaticMeshComponent>(this);
+        Piece->SetupAttachment(GetRootComponent());
+        Piece->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Piece->SetCastShadow(false);
+        const FString AssetPath = FString::Printf(TEXT("/Game/Combat/VFX/LightmageSkills/%s.%s"), Name, Name);
+        Piece->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *AssetPath));
+        Piece->RegisterComponent();
+        Piece->CreateDynamicMaterialInstance(0);
+        LuminosParts.Add(Piece);
+    }
+    LuminosLight = NewObject<UPointLightComponent>(this);
+    LuminosLight->SetupAttachment(GetRootComponent());
+    LuminosLight->SetMobility(EComponentMobility::Movable);
+    LuminosLight->SetCastShadows(false);
+    LuminosLight->SetAttenuationRadius(260.);
+    LuminosLight->SetLightColor(FLinearColor(1., .67, .3));
+    LuminosLight->SetIntensity(14.);
+    LuminosLight->RegisterComponent();
+}
+
+void ACelestMagicProjectile::RenderLuminos(float DeltaSeconds)
+{
+    const FRotator Heading = GetActorRotation();
+    const double Difference = FMath::FindDeltaAngleDegrees(LuminosVisualRotation.Yaw, Heading.Yaw);
+    LuminosVisualRotation = FMath::RInterpTo(LuminosVisualRotation, Heading, DeltaSeconds, 22.);
+    LuminosBank = FMath::FInterpTo(LuminosBank, FMath::Clamp(Difference * 4., -20., 20.), DeltaSeconds, 12.);
+    LuminosFlapWeight = FMath::FInterpTo(LuminosFlapWeight, FMath::Abs(LuminosBank) > 5. ? 0. : 1., DeltaSeconds, 15.);
+    const auto* State = GetWorld()->GetGameState();
+    const double Now = State ? State->GetServerWorldTimeSeconds() : GetWorld()->GetTimeSeconds();
+    const double Age = FMath::Max(0., Now - Flight.ServerTime);
+    const double Phase = FMath::Fmod(Age, 1.12);
+    const double Flap = Phase < .60 ? 31. * FMath::Sin(2. * PI * Phase * 5.) * LuminosFlapWeight : 0.;
+    const double Fade = FMath::Clamp((LuminosLifetime - Age) / .6, 0., 1.);
+    for (int32 I = 0; I < LuminosParts.Num(); ++I)
+    {
+        FRotator Pose = LuminosVisualRotation;
+        Pose.Roll = LuminosBank + (I == 1 ? Flap : I == 2 ? -Flap : 0.);
+        auto* Part = LuminosParts[I].Get();
+        Part->SetWorldRotation(Pose);
+        if (auto* Tint = Cast<UMaterialInstanceDynamic>(Part->GetMaterial(0)))
+        {
+            if (I)
+                Tint->SetScalarParameterValue(TEXT("Brightness"), .78 * Fade);
+            else
+                Tint->SetVectorParameterValue(TEXT("Tint"), FLinearColor(2.9, 1.26, .24) * Fade);
+        }
+    }
+    if (LuminosLight)
+        LuminosLight->SetIntensity(14. * Fade * Fade);
+}
 bool ACelestMagicProjectile::MoveFlight(const FVector& Destination)
 {
     const FVector Previous=GetActorLocation();FHitResult Hit;
     Sphere->MoveComponent(Destination-Previous,GetActorQuat(),true,&Hit);
     Travelled+=FVector::Distance(Previous,GetActorLocation());
-    if(Hit.bBlockingHit){Impact(Hit);return false;}return true;
+    if (!Hit.bBlockingHit)
+        return true;
+    if (Flight.VisualStyle == LuminosStyle)
+    {
+        const auto* Target = Cast<ACelestCreature>(Hit.GetActor());
+        if (!IsValid(Target) || !Target->IsAlive() || CelestDevMap::IsInTown(Target))
+            return true;
+    }
+    Impact(Hit);
+    return false;
 }
 void ACelestMagicProjectile::AdvanceHoming(double EndAge)
 {
@@ -186,6 +354,14 @@ void ACelestMagicProjectile::AdvanceHoming(double EndAge)
 void ACelestMagicProjectile::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if (Flight.bActive && Flight.VisualStyle == LuminosStyle)
+    {
+        if (HasAuthority() && !bImpacted)
+            AdvanceLuminos(GetWorld()->GetTimeSeconds() - Flight.ServerTime);
+        if (GetNetMode() != NM_DedicatedServer && !IsActorBeingDestroyed())
+            RenderLuminos(Seconds);
+        return;
+    }
     if(GetNetMode()!=NM_DedicatedServer &&
        !WindSlasherFlight.IsValid())
         UpdateCometVisual();
@@ -238,7 +414,10 @@ void ACelestMagicProjectile::ApplyCometPalette()
             FMath::Max(0., Now - Flight.ServerTime));
     }
     const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
-        !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestDruidVisual::ShacklesProjectileStyle;
+        !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestDruidVisual::ShacklesProjectileStyle &&
+        Flight.VisualStyle != LuminosStyle;
+    if (Flight.bActive && Flight.VisualStyle == LuminosStyle)
+        SetupLuminosVisual();
     Orb->SetVisibility(bShowComet, true);
     CometTail->SetVisibility(bShowComet || bHasEnergyLoop);
     for (UStaticMeshComponent* Spark : CometSparks)

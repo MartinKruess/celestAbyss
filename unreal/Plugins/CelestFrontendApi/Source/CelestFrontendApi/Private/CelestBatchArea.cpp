@@ -1,6 +1,8 @@
 #include "CelestBatchArea.h"
+#include "CelestArrowProjectile.h"
 #include "CelestHealerIceVisual.h"
 #include "CelestHealerSkillVisual.h"
+#include "CelestLightSword.h"
 #include "CelestDruidPresentation.h"
 #include "CelestHealingVisual.h"
 #include "CelestButcherPresentation.h"
@@ -125,7 +127,7 @@ FCelestAreaPlan CompileAreaPlan(const TSharedPtr<FJsonObject> &Json, int32 Numbe
 }
 bool Known(int32 N)
 {
-    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 118, 127, 180, 212, 217, 219, 227, 235, 239, 256, 258})
+    for (int32 V : {8, 9, 31, 40, 48, 56, 62, 99, 101, 106, 109, 110, 112, 117, 118, 127, 180, 212, 213, 216, 217, 219, 227, 235, 239, 256, 258})
         if (N == V)
             return true;
     return false;
@@ -339,7 +341,8 @@ ACelestBatchArea::ACelestBatchArea()
     PlatformMesh->SetVisibility(false);
 }
 bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32 Num, const FCelestProjectileRank &R,
-                                  const TSharedPtr<FJsonObject> &P, double Sacrificed, double ManaSpent)
+                                  const TSharedPtr<FJsonObject> &P, double Sacrificed, double ManaSpent,
+                                  TOptional<FVector> LockedGround)
 {
     if (!HasAuthority() || !IsValid(C) || !CelestBatchArea::Validate(P, Num))
         return false;
@@ -365,22 +368,24 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     SetActorLocation(Execution.Center == TEXT("caster") ? C->GetActorLocation() : T->GetActorLocation());
     if (Num == 101)
     {
-        FVector Ground = GetActorLocation() - FVector(0, 0, T->GetSimpleCollisionHalfHeight());
-        const FVector Direction = (Ground - C->GetActorLocation()).GetSafeNormal2D();
-        // The contact is over the target. The 20-degree drop continues forward to the ground.
-        Ground += Direction * (114. * FMath::Tan(FMath::DegreesToRadians(20.)));
-        FHitResult Floor;
-        FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestLightSwordFloor), false, T);
-        if (GetWorld()->LineTraceSingleByObjectType(Floor, Ground + FVector(0,0,60), Ground - FVector(0,0,200),
-                                                   FCollisionObjectQueryParams(ECC_WorldStatic), Query))
-            Ground = Floor.ImpactPoint;
-        SetActorLocationAndRotation(Ground, Direction.IsNearlyZero() ? C->GetActorRotation() : Direction.Rotation());
+        const FVector Offset = T->GetActorLocation() - C->GetActorLocation();
+        const FVector Direction = Offset.GetSafeNormal2D(SMALL_NUMBER, C->GetActorForwardVector().GetSafeNormal2D());
+        LightSwordInitialDown = Direction * .3420201433 - FVector::UpVector * .9396926208;
+        LightSwordInitialImpact = ResolveLightSwordImpact();
+        LightSwordImpact = LightSwordInitialImpact;
+        Execution.Phases[0].At = CelestLightSword::Contact;
+        Execution.FieldStartSeconds = CelestLightSword::Plant;
+        Execution.Duration += CelestLightSword::Plant - CelestLightSword::LegacyPlant;
         LightSwordStatSource = FName(*FString::Printf(TEXT("light-sword-%u"), GetUniqueID()));
         LightSwordStartedAt = float(StartedAt);
         SetReplicates(true);
         OnRep_LightSwordVisual();
         ForceNetUpdate();
     }
+    if (Num == 117)
+        SetActorLocation(LockedGround.Get(ACelestDruidPresentation::Ground(*T)) + FVector(0, 0, 8));
+    if (Num == 216)
+        SetActorLocation(ACelestDruidPresentation::Ground(*C));
     if (Num == 239)
     {
         bFrostShowerVisual = true;
@@ -409,6 +414,14 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Rain, Ground, Execution.Duration,
                                       nullptr, Execution.Radius, Height);
     }
+    else if (Num == 213 && IsValid(T))
+    {
+        const FVector Ground = ACelestDruidPresentation::Ground(*T);
+        SetActorLocation(Ground + FVector(0, 0, 8));
+        const double Contact = Execution.Phases[0].At;
+        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::PunishingLight, Ground,
+                                      Contact + .27, nullptr, Contact);
+    }
     else if (Num == 118 && IsValid(T))
     {
         DruidFloor = ACelestDruidPresentation::Ground(*T);
@@ -417,6 +430,38 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
     }
     Tick(0);
     return true;
+}
+
+FVector ACelestBatchArea::ResolveLightSwordImpact() const
+{
+    const auto* Target = Primary.Get();
+    const FVector Feet = Target->GetActorLocation() - FVector(0, 0, Target->GetSimpleCollisionHalfHeight());
+    FHitResult Floor;
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(CelestLightSwordFloor), false, Target);
+    const bool bGrounded = GetWorld()->LineTraceSingleByObjectType(Floor, Feet + FVector(0, 0, 60),
+        Feet - FVector(0, 0, 200), FCollisionObjectQueryParams(ECC_WorldStatic), Query);
+    return (bGrounded ? Floor.ImpactPoint : Feet) + FVector(0, 0, CelestLightSword::TipAtHit);
+}
+
+void ACelestBatchArea::UpdateLightSwordAim(double Age)
+{
+    if (bLightSwordLocked)
+        return;
+    const FVector Hover = CelestLightSword::HoverTip(LightSwordInitialImpact, LightSwordInitialDown);
+    if (const auto* Target = Primary.Get(); IsValid(Target) && !Target->bDead)
+    {
+        const FVector Aim = ResolveLightSwordImpact();
+        if (Aim.Z < Hover.Z - 100. &&
+            FVector::DistSquared(Aim, LightSwordInitialImpact) <= FMath::Square(CelestLightSword::MaxAimShift))
+            LightSwordImpact = Aim;
+    }
+    if (Age >= CelestLightSword::Launch)
+    {
+        bLightSwordLocked = true;
+        const FVector Down = (LightSwordImpact - Hover).GetSafeNormal();
+        SetActorLocation(LightSwordImpact + Down * (-CelestLightSword::TipAtHit / Down.Z));
+        ForceNetUpdate();
+    }
 }
 void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FCelestProjectileRank &Rank,
                                       ACelestCreature *Target)
@@ -452,6 +497,15 @@ void ACelestCharacter::StartBatchArea(const FCelestSkillSummary &Skill, const FC
     BeginSkillAction(CastSeconds);
     if (Target)
         MulticastArrowFacing(Target->GetActorLocation());
+    if (Target && Skill.Number == 117)
+    {
+        CastAction.JudgementGround = ACelestDruidPresentation::Ground(*Target);
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HeavenJudgement,
+            CastAction.JudgementGround, CastSeconds + 2.72, nullptr, CastSeconds, N(Plan, TEXT("radius")));
+    }
+    if (Target && Skill.Number == 216)
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyDestruction,
+            ACelestDruidPresentation::Ground(*this), CastSeconds + .74, Target, CastSeconds);
     if (CastSeconds > 0. && (Skill.Number == 212 || Skill.Number == 219))
         DruidGathering = ACelestDruidPresentation::Show(*GetWorld(),
             Skill.Number == 212 ? EDruidLook::SkyGather : EDruidLook::ManaGather,
@@ -507,6 +561,11 @@ void ACelestCharacter::CompleteBatchArea()
     const double Now = GetWorld()->GetTimeSeconds();
     State->RecordSkillCooldown(Num, State->EffectiveSkillCooldown(Rank.CooldownSeconds, Num), Now);
     bBatchEnergyActive = Num == 99;
+    TOptional<FVector> LockedGround;
+    if (Num == 117)
+        LockedGround = CastAction.JudgementGround;
+    if (Num == 117 || Num == 216)
+        DruidGathering.Reset(); // The successfully released effect outlives the cast.
     if (!bBatchEnergyActive)
         FinishSkillAction();
     else
@@ -516,7 +575,7 @@ void ACelestCharacter::CompleteBatchArea()
     }
     State->StatsChanged.Broadcast();
     State->ForceNetUpdate();
-    if (!Area->Initialize(this, Target, Num, Rank, P, Sacrifice, Num == 219 ? ManaCost : 0.))
+    if (!Area->Initialize(this, Target, Num, Rank, P, Sacrifice, Num == 219 ? ManaCost : 0., LockedGround))
     {
         Area->Destroy();
         return;
@@ -539,6 +598,33 @@ void ACelestBatchArea::Tick(float Delta)
         return;
     }
     const double Age = GetWorld()->GetTimeSeconds() - StartedAt;
+    if (Number == 101)
+        UpdateLightSwordAim(Age);
+    if (Number == 117)
+    {
+        if (Age < Execution.Duration)
+        {
+            const auto Visibility = AreaVisibilityQuery(GetWorld(), this, C);
+            for (auto* Target : CelestSpatialTargets::Gather(GetWorld(), AreaCenter(), Execution.Radius, 250.))
+                if (Target->IsAlive() && !CelestDevMap::IsInTown(Target) &&
+                    CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()) &&
+                    VisibleFromArea(GetWorld(), AreaCenter(), Target, Visibility))
+                    JudgementTargets.Add(Target);
+        }
+        for (const auto& Weak : JudgementTargets)
+        {
+            auto* Target = Weak.Get();
+            if (!IsValid(Target) || !Target->IsAlive() || CelestDevMap::IsInTown(Target))
+                continue;
+            const FVector Position = Target->GetActorLocation();
+            const FVector Offset = Position - AreaCenter();
+            if (FMath::Abs(Offset.Z) <= 250. && Offset.SizeSquared2D() > FMath::Square(Execution.Radius))
+            {
+                const FVector Clamped = AreaCenter() + Offset.GetSafeNormal2D() * (Execution.Radius - 1.);
+                Target->SetActorLocation(FVector(Clamped.X, Clamped.Y, Position.Z), true);
+            }
+        }
+    }
     if (bPlatform)
     {
         const double Rise = 125 * FMath::Clamp(Age / .85, 0., 1.);
@@ -691,7 +777,11 @@ TArray<ACelestCreature*> ACelestBatchArea::PulseTargets(const FCelestAreaPhase& 
     const auto Mode = Phase.Mode;
     if (Mode == TEXT("primary") || Mode == TEXT("plate"))
     {
-        if (Primary.IsValid() && !Primary->bDead)
+        if (Primary.IsValid() && !Primary->bDead &&
+            (Number != 101 || FVector::DistSquared2D(LightSwordImpact, Primary->GetActorLocation()) <=
+                                FMath::Square(Primary->GetSimpleCollisionRadius())) &&
+            (Number != 213 || FVector::DistSquared2D(AreaCenter(), Primary->GetActorLocation()) <=
+                                FMath::Square(Primary->GetSimpleCollisionRadius() + 4.)))
             Candidates.Add(Primary.Get());
     }
     else
@@ -701,7 +791,18 @@ TArray<ACelestCreature*> ACelestBatchArea::PulseTargets(const FCelestAreaPhase& 
                 CelestBatchArea::Contains(Execution, AreaCenter(), Forward, Target->GetActorLocation()))
                 Candidates.Add(Target);
     const auto Query = AreaVisibilityQuery(GetWorld(), this, C);
-    Candidates.RemoveAll([&](ACelestCreature *T) { return CelestDevMap::IsInTown(T) || !VisibleFromArea(GetWorld(), AreaCenter(), T, Query); });
+    Candidates.RemoveAll([&](ACelestCreature *T)
+    {
+        if (CelestDevMap::IsInTown(T))
+            return true;
+        if (Number != 216)
+            return !VisibleFromArea(GetWorld(), AreaCenter(), T, Query);
+        const int32 Spear = FMath::Clamp(PhaseIndex - 1, 0, 2);
+        const FVector From = ACelestDruidPresentation::HolySpearOrigin(AreaCenter(), T->GetActorLocation(), Spear);
+        FHitResult Cover;
+        return GetWorld()->LineTraceSingleByChannel(Cover, From,
+            ACelestArrowProjectile::ChooseAim(T, From, Spear), ECC_Visibility, Query);
+    });
     if (Execution.bRandom)
         Shuffle(Candidates);
     const int32 Max = int32(Execution.MaxTargets);
@@ -907,6 +1008,9 @@ void ACelestBatchArea::GetLifetimeReplicatedProps(TArray<FLifetimeProperty> &Out
     DOREPLIFETIME(ACelestBatchArea, bPlatform);
     DOREPLIFETIME_CONDITION(ACelestBatchArea, bFrostShowerVisual, COND_InitialOnly);
     DOREPLIFETIME_CONDITION(ACelestBatchArea, LightSwordStartedAt, COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestBatchArea, LightSwordInitialImpact, COND_InitialOnly);
+    DOREPLIFETIME_CONDITION(ACelestBatchArea, LightSwordInitialDown, COND_InitialOnly);
+    DOREPLIFETIME(ACelestBatchArea, LightSwordImpact);
 }
 void ACelestBatchArea::OnRep_LightSwordVisual()
 {

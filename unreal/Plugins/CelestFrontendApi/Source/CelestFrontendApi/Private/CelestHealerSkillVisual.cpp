@@ -1,5 +1,7 @@
 #include "CelestHealerSkillVisual.h"
+#include "CelestBatchArea.h"
 #include "CelestDebuffs.h"
+#include "CelestLightSword.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -15,12 +17,7 @@ namespace
 {
     const TCHAR* PlanePath = TEXT("/Engine/BasicShapes/Plane.Plane");
     constexpr double FieldRadius = 750.;
-    constexpr double Contact = .38;
-    constexpr double Plant = .52;
     constexpr double Sweep = .66;
-    constexpr double RevealHeight = 670.;
-    constexpr double TipAtHit = 114.;
-    constexpr double BuriedTip = -29.;
 
     double Clock(const UWorld* World)
     {
@@ -213,7 +210,7 @@ void ACelestHealerSkillVisual::StartLightSword(AActor* Field, double ServerRelea
 {
     Anchor = Field;
     StartedAt = ServerReleasedAt;
-    Center = Field->GetActorLocation();
+    const auto* Area = CastChecked<ACelestBatchArea>(Field);
     Sword->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,
         TEXT("/Game/Combat/VFX/HealerSkills/SM_LightSwordAtlasContinuousReview.SM_LightSwordAtlasContinuousReview")));
     if (auto* Material = LoadObject<UMaterialInterface>(nullptr,
@@ -226,7 +223,8 @@ void ACelestHealerSkillVisual::StartLightSword(AActor* Field, double ServerRelea
         TEXT("/Game/Combat/VFX/HealerSkills/M_LightSwordReviewRuneField.M_LightSwordReviewRuneField")))
         GroundMaterial = Ground->CreateDynamicMaterialInstance(0, Material);
     if (SwordMaterial)
-        SwordMaterial->SetScalarParameterValue(TEXT("RevealHeight"), Center.Z + RevealHeight);
+        SwordMaterial->SetScalarParameterValue(TEXT("RevealHeight"),
+            Area->LightSwordInitialImpact.Z - CelestLightSword::TipAtHit + CelestLightSword::RevealHeight);
     Sword->SetVisibility(SwordMaterial != nullptr);
     SetupParticles(FLinearColor(2.65f, 1.61f, .52f), 48);
     SetActorTickEnabled(true);
@@ -307,14 +305,40 @@ void ACelestHealerSkillVisual::Tick(float Seconds)
 
 void ACelestHealerSkillVisual::RenderLightSword(double Age)
 {
-    const FVector Forward = Anchor->GetActorForwardVector().GetSafeNormal2D();
-    const FVector Right(-Forward.Y, Forward.X, 0);
-    const FVector Down = Forward * .3420201433 - FVector::UpVector * .9396926208;
-    const FVector Across = FVector::CrossProduct(Right, Down);
-    const double Height = Age < Contact ?
-        FMath::Lerp(RevealHeight + 2., TipAtHit, FMath::Pow(Age / Contact, 1.36)) :
-        BuriedTip + (TipAtHit - BuriedTip) * FMath::Square(1. - FMath::Clamp((Age - Contact) / (Plant - Contact), 0., 1.));
-    const FVector Tip = Center + Down * (Height / Down.Z);
+    using namespace CelestLightSword;
+    const auto* Field = CastChecked<ACelestBatchArea>(Anchor.Get());
+    const FVector InitialDown = Field->LightSwordInitialDown;
+    const FVector Impact = Field->LightSwordImpact;
+    const FVector Hover = HoverTip(Field->LightSwordInitialImpact, InitialDown);
+    const FVector Aimed = (Impact - Hover).GetSafeNormal();
+    const double RevealZ = Field->LightSwordInitialImpact.Z - TipAtHit + RevealHeight;
+    const auto Ease = [](double Value)
+    {
+        const double T = FMath::Clamp(Value, 0., 1.);
+        return T * T * (3. - 2. * T);
+    };
+    FVector Down = Aimed;
+    FVector Tip;
+    if (Age < Launch)
+    {
+        Tip = FVector(Hover.X, Hover.Y, FMath::Lerp(RevealZ + 2., Hover.Z, Ease(Age / Emerged)));
+        Down = FMath::Lerp(InitialDown, Aimed, Ease((Age - AimStart) / (Launch - AimStart))).GetSafeNormal();
+    }
+    else if (Age < Contact)
+    {
+        const double T = (Age - Launch) / Flight;
+        Tip = FMath::Lerp(Hover, Impact, T * (.22 + .78 * T));
+    }
+    else
+    {
+        const double T = FMath::Clamp((Age - Contact) / (Plant - Contact), 0., 1.);
+        const double Drop = (TipAtHit - BuriedTip) * (1. - FMath::Square(1. - T));
+        Tip = Impact + Down * (-Drop / Down.Z);
+    }
+    Center = Impact + Aimed * (-TipAtHit / Aimed.Z);
+    Ground->SetWorldLocation(Center + FVector(0, 0, 1.5));
+    const FVector Right = FVector::CrossProduct(FVector::UpVector, InitialDown).GetSafeNormal();
+    const FVector Across = FVector::CrossProduct(Right, Down).GetSafeNormal();
     Sword->SetWorldLocationAndRotation(Tip - Down * 305., FRotationMatrix::MakeFromZY(Down, Right).Rotator());
     Sword->SetWorldScale3D(FVector(3.1, 2.5, 2.5));
     Ground->SetVisibility(GroundMaterial != nullptr && Age >= Plant);
@@ -375,7 +399,7 @@ void ACelestHealerSkillVisual::RenderLightSword(double Age)
         const double Angle = I * 2.39996 + Age * (1.25 + .07 * (I % 7)) + .24 * FMath::Sin(Age * 2.9 + I);
         const double Radius = 16. + 5. * (I % 7) + 4. * FMath::Sin(Age * 2.1 + I);
         const FVector Point = Tip - Down * (370. * Phase) + Radius * (Across * FMath::Cos(Angle) + Right * FMath::Sin(Angle));
-        const double Size = Point.Z > Center.Z + 8. && Point.Z <= Center.Z + RevealHeight ?
+        const double Size = Point.Z > Center.Z + 8. && Point.Z <= RevealZ ?
             (.012 + .005 * (I % 5)) * FMath::Sqrt(FMath::Sin(UE_PI * Phase)) : 0.;
         Batch.Emplace(FRotationMatrix::MakeFromZ(Camera - Point).ToQuat(), Point, FVector(Size, Size, 1.));
     }

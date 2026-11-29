@@ -12,7 +12,7 @@ class UStaticMeshComponent;
 enum class EDruidLook : uint8
 {
     ShacklesGust, ShacklesGrip, SkyGather, SkyImpact, ManaGather, ManaBurst,
-    Rain, RainSteam, Vacuum, PressureWave, Elements
+    Rain, RainSteam, Vacuum, PressureWave, Elements, PunishingLight, HeavenJudgement, HolyDestruction
 };
 
 USTRUCT()
@@ -37,6 +37,7 @@ public:
     static ACelestDruidPresentation* Show(UWorld& World, EDruidLook Look, FVector Point, double Seconds,
                                          AActor* Subject = nullptr, double Size = 0., double Height = 0.);
     static FVector Ground(const AActor& Actor);
+    static FVector HolySpearOrigin(FVector Ground, FVector Target, int32 Index);
     virtual void Tick(float DeltaSeconds) override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
 
@@ -49,6 +50,7 @@ private:
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> StreamTints;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Particles;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> ParticleTint;
+    UPROPERTY() TObjectPtr<class UPointLightComponent> ImpactLight;
     TArray<FVector4> Seeds;
     double LastStreamAge = -1.;
     FVector LastGust = FVector::ZeroVector;
@@ -64,4 +66,7 @@ private:
     void RenderVacuum(double Age);
     void RenderShackles(double Age);
     void RenderElements(double Age);
+    void RenderPunishingLight(double Age);
+    void RenderHeavenJudgement(double Age);
+    void RenderHolyDestruction(double Age);
 };

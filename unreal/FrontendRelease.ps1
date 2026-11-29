@@ -54,6 +54,7 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-HealerIceAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-HealerSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-DruidSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-LightmageSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-MageEnergyLoopAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
@@ -92,6 +93,13 @@ function Get-DruidSkillAssetPaths {
         'MegaMagicVFXBundle/VFX/MagicalExplosionsVFX/Essentials/Materials/MF_MotionMaterial.uasset',
         'MegaMagicVFXBundle/VFX/MagicalExplosionsVFX/Essentials/Textures/T_TilingNoise.uasset'
     )
+}
+function Get-LightmageSkillAssetPaths {
+    foreach($name in @('M_HeavenJudgementPreview','T_HeavenJudgementAtlas','M_FaithWingsPreview','T_FaithWings',
+                      'SM_LuminosBody','SM_LuminosLeft','SM_LuminosRight')){
+        'Combat/VFX/LightmageSkills/'+$name+'.uasset'
+    }
+    'Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.uasset'
 }
 function Get-IceVineAssetPaths {
     return @(

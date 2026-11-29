@@ -154,7 +154,9 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         StartDeadlyDance(*Skill, Rank, Target);
         return;
     }
-    if (!ValidateSkillTarget(Target, Rank.RangeCentimeters))
+    const bool bFreeLuminos = Skill->Number == 231 && !Target && !State->ForcedAttackTarget() &&
+        !CelestDevMap::IsInTown(this);
+    if (!bFreeLuminos && !ValidateSkillTarget(Target, Rank.RangeCentimeters))
     {
         Notice(Rank.bPhysicalDirect
                    ? TEXT("Nahkampfangriff: lebendes Ziel, freie Sicht und hoechstens 2 Meter bis zur Zieloberflaeche "
@@ -230,8 +232,10 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         MulticastArrowFacing(Target->GetActorLocation());
     else if (Skill->Number == CelestDruidVisual::WindSlasher)
         MulticastWindSlasherWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
-    else
+    else if (Target)
         MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == CelestHealerIce::WaterSphereSkill);
+    else if (bFreeLuminos)
+        MulticastSkillWindup(GetActorLocation() + GetActorForwardVector() * 100., float(Rank.CastSeconds), false);
     if (bButcherDirectStrike)
         MulticastButcherShockwaveStart(Skill->Number, float(FirstContact));
     if (bPackAttack)
@@ -430,9 +434,12 @@ void ACelestCharacter::CompleteSkillCast()
     auto *State = GetPlayerState<ACelestPlayerState>();
     const auto *Skill =
         State ? State->Skills.FindByPredicate([=](const auto &S) { return S.Number == Number; }) : nullptr;
+    const bool bLuminos = Number == 231;
+    const bool bFreeLuminos = bLuminos && !Target && State && !State->ForcedAttackTarget() &&
+        !CelestDevMap::IsInTown(this);
     if (!Number || !State || !State->bCharacterLoaded || State->Health.Current <= 0 || !Skill ||
         Skill->LearnedLevel < 1 || !State->CanUseSkill(*Skill) ||
-        (!bIceLance && !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters)) ||
+        (!bIceLance && !bFreeLuminos && !ValidateSkillTarget(Target, Number == 249 ? 130. : Rank.RangeCentimeters)) ||
         GetVelocity().SizeSquared2D() > 25 || GetCharacterMovement()->IsFalling())
     {
         CancelSkillCast();
@@ -497,7 +504,8 @@ void ACelestCharacter::CompleteSkillCast()
     }
     const bool bIceLanceHit = bIceLance && ValidateSkillTarget(Target, Rank.RangeCentimeters) &&
         CelestIceLanceV2::OverlapsEruption(CastAction.IceLanceGround, *Target);
-    FVector Aim = bIceLance ? CastAction.IceLanceGround : Target->GetActorLocation();
+    FVector Aim = bIceLance ? CastAction.IceLanceGround : bFreeLuminos ?
+        GetActorLocation() + GetActorForwardVector() * 300. : Target->GetActorLocation();
     FVector Origin = Number == CelestDruidVisual::WindSlasher
         ? ACelestDruidSkillVisual::WindReleaseOrigin(*this, Aim - GetActorLocation())
         : GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
@@ -509,7 +517,9 @@ void ACelestCharacter::CompleteSkillCast()
             AimOffset.GetSafeNormal2D() * FMath::Min(100., AimOffset.Size2D() * .55);
         Origin = Start + FVector(0., 0., 26.);
     }
-    if (!bIceLance)
+    if (bLuminos)
+        Origin = GetActorLocation() + FVector(0., 0., 32.);
+    if (!bIceLance && Target)
         CelestCombatRange::FacingSurface(Target, Origin, Aim);
     FActorSpawnParameters Params;
     Params.Owner = this;
@@ -535,7 +545,7 @@ void ACelestCharacter::CompleteSkillCast()
     }
     if (auto* Visual = CastAction.IceLanceVisual.Get())
         Visual->Erupt();
-    if (Rank.ActivationThreat > 0 && (!bIceLance || bIceLanceHit))
+    if (Target && Rank.ActivationThreat > 0 && (!bIceLance || bIceLanceHit))
         Target->AddThreat(GetController(), Rank.ActivationThreat, false);
     const uint64 PassiveId = State->BeginTargetPassiveAction(Number);
     const double Now = GetWorld()->GetTimeSeconds();
@@ -647,7 +657,10 @@ void ACelestCharacter::CompleteSkillCast()
     Projectile->DebuffEffects = Debuffs;
     Projectile->PassiveSource = State;
     Projectile->PassiveActionId = PassiveId;
-    Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, 0, FVector::ZeroVector, Style);
+    if (bLuminos)
+        Projectile->LaunchLuminos(bFreeLuminos ? GetActorForwardVector() : Aim - Origin, Target, Damage);
+    else
+        Projectile->LaunchHoming(Aim, Target, Damage, CelestMagic::AttackRange, 0, FVector::ZeroVector, Style);
     if (Number == CelestDruidVisual::WindShackles)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::ShacklesGust, Origin,
             Projectile->GetLifeSpan(), Projectile);

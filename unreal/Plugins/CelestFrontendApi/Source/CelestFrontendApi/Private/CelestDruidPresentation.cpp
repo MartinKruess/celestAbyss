@@ -1,7 +1,9 @@
 #include "CelestDruidPresentation.h"
+#include "CelestArrowProjectile.h"
 
 #include "Components/DynamicMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "DynamicMesh/DynamicMesh3.h"
 #include "DynamicMesh/DynamicMeshAttributeSet.h"
@@ -25,6 +27,8 @@ constexpr auto Water = TEXT("M_WaterPower");
 constexpr auto Mana = TEXT("M_DruidManaExplosion");
 constexpr auto Vacuum = TEXT("M_DruidVacuum");
 constexpr auto WindHeight = 1500.;
+constexpr auto Judgement = TEXT("/Game/Combat/VFX/LightmageSkills/M_HeavenJudgementPreview.M_HeavenJudgementPreview");
+constexpr auto Filament = TEXT("/Game/Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.M_ArrowFilament");
 const FVector Up = FVector::UpVector;
 
 double Unit(double T) { return FMath::Clamp(T, 0., 1.); }
@@ -265,6 +269,29 @@ void ACelestDruidPresentation::OnRep_Start()
         for (int32 I = 0; I < 3; ++I) AddStream(TEXT("M_DruidElementsFlow"));
         for (int32 I = 0; I < 2; ++I) AddStream(TEXT("M_DruidElementsFire"));
         break;
+    case EDruidLook::PunishingLight:
+        Add(Cylinder, Filament);
+        ImpactLight = NewObject<UPointLightComponent>(this);
+        ImpactLight->SetupAttachment(GetRootComponent());
+        ImpactLight->SetRelativeLocation(Up * 52.);
+        ImpactLight->SetMobility(EComponentMobility::Movable);
+        ImpactLight->SetCastShadows(false);
+        ImpactLight->SetAttenuationRadius(230.);
+        ImpactLight->SetLightColor(FLinearColor(1., .64, .23));
+        ImpactLight->SetIntensity(0.);
+        ImpactLight->RegisterComponent();
+        break;
+    case EDruidLook::HeavenJudgement:
+        for (const int32 Mode : {0, 1, 1, 2, 4, 3}) Add(Plane, Judgement, Mode);
+        for (int32 I = 0; I < 18; ++I) Add(Plane, Judgement, 3);
+        break;
+    case EDruidLook::HolyDestruction:
+        for (int32 I = 0; I < 3; ++I)
+        {
+            Add(TEXT("Cone"), Filament);
+            Add(TEXT("Cone"), Filament);
+        }
+        break;
     }
     SetActorTickEnabled(true);
 }
@@ -281,6 +308,7 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
         for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
         for (UDynamicMeshComponent* Stream : Streams) Stream->SetVisibility(false);
         if (Particles) Particles->SetVisibility(false);
+        if (ImpactLight) ImpactLight->SetVisibility(false);
         return;
     }
     switch (EDruidLook(Start.Look))
@@ -291,6 +319,114 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
     case EDruidLook::Rain: case EDruidLook::RainSteam: RenderRain(Age); break;
     case EDruidLook::Vacuum: case EDruidLook::PressureWave: RenderVacuum(Age); break;
     case EDruidLook::Elements: RenderElements(Age); break;
+    case EDruidLook::PunishingLight: RenderPunishingLight(Age); break;
+    case EDruidLook::HeavenJudgement: RenderHeavenJudgement(Age); break;
+    case EDruidLook::HolyDestruction: RenderHolyDestruction(Age); break;
+    }
+}
+
+void ACelestDruidPresentation::RenderPunishingLight(double Age)
+{
+    const double SinceContact = Age - Start.Size;
+    const double Fall = Ease((SinceContact + .16) / .16);
+    const double Visible = Unit((SinceContact + .16) / .045) * (1. - Ease(SinceContact / .19));
+    Place(0, GetActorLocation() + Up * (77.5 + 280. * (1. - Fall)),
+          FVector(.025, .025, 1.55), FRotator::ZeroRotator, Age, Visible);
+    if (Tints[0])
+        Tints[0]->SetVectorParameterValue(TEXT("Tint"), FLinearColor(3.8, 1.93, .52) * Visible);
+    const double Pulse = Ease((SinceContact + .04) / .08) * (1. - Ease((SinceContact - .04) / .23));
+    ImpactLight->SetIntensity(9. * Pulse);
+}
+
+void ACelestDruidPresentation::RenderHeavenJudgement(double Age)
+{
+    const FVector Ground = GetActorLocation();
+    const double Cut = Age - Start.Size;
+    const double PulseAge = Cut - 2.;
+    const double Cross = Cut >= 0. ? Ease((Cut + .018) / .065) : 0.;
+    const double Flash = PulseAge >= 0. ? FMath::Pow(1. - Unit(PulseAge / .45), .75) : 0.;
+    const double Ring = 2. * Start.Height / 100.;
+    const auto Card = [&](int32 I, const FVector& Offset, const FVector& Scale,
+                          FRotator Rotation, double Strength, double Phase = 0.)
+    {
+        Place(I, Ground + Offset, Scale, Rotation, Phase, Strength);
+        if (Tints[I])
+            Tints[I]->SetScalarParameterValue(TEXT("Strength"), Strength);
+    };
+    if (Tints[0])
+        Tints[0]->SetScalarParameterValue(TEXT("Cross"), Cross);
+    Card(0, Up * 2., FVector(Ring, Ring, 1.), FRotator(0, 180, 0),
+        Ease(Age / FMath::Max(.01f, Start.Size)) * (1. - Ease((PulseAge - .12) / .6)) *
+        (.50 + .32 * Cross + .72 * Flash));
+    const double Drop = Unit((Cut + .29) / .29);
+    const double Blade = Ease(Drop / .24) * (1. - Ease(Cut / .11));
+    const FVector BladeCenter = Up * (22. + 235. * (1. - FMath::Pow(Drop, 1.38)) - 23. * Ease(Cut / .11));
+    for (int32 I = 0; I < 2; ++I)
+    {
+        const FVector Chord(.7071068, I == 0 ? .7071068 : -.7071068, 0.);
+        const FVector Side(-Chord.Y, Chord.X, 0.);
+        Card(1 + I, BladeCenter, FVector(Ring * .54, .90, 1.),
+             FRotationMatrix::MakeFromXY(Chord, Side * -.36 - Up * .93).Rotator(), Blade, Age);
+        for (int32 J = 0; J < 9; ++J)
+        {
+            const int32 Phase = J + I + 1;
+            const double Life = Unit(Cut / (.34 + .021 * Phase));
+            const FVector Offset = Chord * ((J - 4.) / 4.3 * .54 * Start.Height) +
+                Side * (3. * FMath::Sin(J * 4.8)) + Up * (9. + (27. + 3. * Phase) * Life);
+            const double Size = (.08 + (Phase % 4) * .022);
+            const auto* Viewer = GetWorld()->GetFirstPlayerController();
+            FVector Camera = Ground + Up * 300.;
+            FRotator View;
+            if (Viewer)
+                Viewer->GetPlayerViewPoint(Camera, View);
+            Card(6 + I * 9 + J, Offset, FVector(Size, Size, 1.),
+                 FRotationMatrix::MakeFromZ(Camera - Ground - Offset).Rotator(),
+                 Cut >= 0. ? .76 * FMath::Pow(1. - Life, 1.7) : 0.);
+        }
+    }
+    Card(3, Up * 3., FVector(Ring, Ring, 1.), FRotator::ZeroRotator, .81 * Flash, Ease(PulseAge / .45));
+    Card(4, Up * 3.7, FVector(Ring, Ring, 1.), FRotator::ZeroRotator,
+         Cut >= 0. ? .72 * (1. - Ease(Cut / .36)) : 0.);
+    Card(5, Up * 5., FVector(1.25, 1.25, 1.), FRotator::ZeroRotator,
+         Cut >= 0. ? 1.7 * (1. - Ease(Cut / .26)) : 0.);
+}
+
+FVector ACelestDruidPresentation::HolySpearOrigin(FVector Ground, FVector Target, int32 Index)
+{
+    constexpr double Heights[] = {244., 215., 227.};
+    constexpr double Offsets[] = {0., -58., 58.};
+    const FVector Right = FVector::CrossProduct(Up, (Target - Ground).GetSafeNormal2D());
+    return Ground + Up * Heights[Index] + Right * Offsets[Index];
+}
+
+void ACelestDruidPresentation::RenderHolyDestruction(double Age)
+{
+    const auto* Target = Start.Subject.Get();
+    if (!IsValid(Target))
+    {
+        for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
+        return;
+    }
+    const FVector Ground = GetActorLocation();
+    const double Cast = Start.Size;
+    const double Fade = 1. - Unit((Age - Cast - .62) / .12);
+    constexpr double Summons[] = {1., 0., 2.};
+    for (int32 I = 0; I < 3; ++I)
+    {
+        const FVector From = HolySpearOrigin(Ground, Target->GetActorLocation(), I);
+        const FVector Aim = ACelestArrowProjectile::ChooseAim(Start.Subject.Get(), From, I);
+        const FVector Down = (Aim - From).GetSafeNormal();
+        const double Show = Unit((Age - Cast * Summons[I] / 3.) / FMath::Max(.01, Cast / 4.));
+        const double Flight = Unit((Age - Cast - .175 * I) / .15);
+        const FVector Tip = FMath::Lerp(From + Down * (30. * Show), Aim, Flight);
+        const FRotator Rotation = FRotationMatrix::MakeFromZ(Down).Rotator();
+        Place(I * 2, Tip - Down * (13. * Show), FVector(.033, .033, .26) * Show,
+              Rotation, Age, Show * Fade);
+        Place(I * 2 + 1, Tip - Down * (43. * Show), FVector(.033, .033, .34) * Show,
+              FRotationMatrix::MakeFromZ(-Down).Rotator(), Age, Show * Fade);
+        for (const int32 Index : {I * 2, I * 2 + 1})
+            if (Tints[Index])
+                Tints[Index]->SetVectorParameterValue(TEXT("Tint"), FLinearColor(4.2, 1.75, .36) * (Show * Fade));
     }
 }
 

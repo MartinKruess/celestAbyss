@@ -23,6 +23,7 @@ struct FCelestCastContext
     TWeakObjectPtr<class ACelestCreature> Target;
     TWeakObjectPtr<class ACelestCreature> FollowUpTarget;
     FVector IceLanceGround = FVector::ZeroVector;
+    FVector JudgementGround = FVector::ZeroVector;
     TWeakObjectPtr<class ACelestIceLanceV2Visual> IceLanceVisual;
     FCelestTimedStrikeState TimedStrike;
     FTimerHandle Timer;

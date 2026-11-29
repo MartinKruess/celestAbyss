@@ -28,8 +28,8 @@ MAP = "/Game/Combat/Previews/L_LightmageEffectReview"
 TAG = "CelestLightmageEffectStation"
 SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
-GAMEPLAY = {8, 74, 165, 213, 217, 218, 231}
-OPEN = {117, 211, 215, 216, 228}
+GAMEPLAY = {8, 74, 117, 165, 213, 216, 217, 218, 231}
+OPEN = {211, 215, 228}
 DRAFTS = {74, 117, 213, 215, 216, 217, 231}
 
 
@@ -147,7 +147,9 @@ def make_previews(actors, editor, stations, skills, focus):
         previews[217] = (nova.update, nova.finish, nova.hit + .14)
     if focus in (None, 231):
         luminos = LuminosPreview(actors, stations[231], skills[231])
-        previews[231] = (luminos.update, luminos.finish, luminos.sample)
+        # Slow only the gallery playback so the wing poses are easy to inspect.
+        rate = .55
+        previews[231] = (lambda age: luminos.update(age * rate), luminos.finish / rate, luminos.sample / rate)
     return previews
 
 

@@ -53,6 +53,55 @@ def feather_uvs(side):
         yield from section if side > 0 else section[::-1]
 
 
+def body_sections():
+    body = loft([[V(x, width, 0), V(x, 0, height), V(x, -width, 0), V(x, 0, -height)]
+                 for x, width, height in ((-13, .5, .7), (-8, 2.7, 2.2), (1, 3.7, 3.4),
+                                          (7, 2.6, 2.9), (11, 1.6, 1.7), (16, .14, .18))])
+    tail = ((0, -7, -15, .2, .55), (3, -10, -19, .1, .6),
+            (6, -14, -25, -.65, .4), (9, -28.5, -29, -1.6, .13))
+    return [body, *(loft(wing_sections(side, tail)) for side in (-1, 1))]
+
+
+def wing_geometry(side):
+    rows = ((0, 4, -8, 0, .85), (7, 9, -9, 1.2, 1.24),
+            (16, 8, -9, 2.3, 1.08), (25, 3, -8, 2.8, .69),
+            (33, -6, -12, 2.4, .39), (41, -17, -17.5, 1.4, .12))
+    return [loft(wing_sections(side, rows))], list(feather_uvs(side))
+
+
+def fill_mesh(mesh, sections, uv=None):
+    for vertices, triangles in sections:
+        buffers = u.GeometryScriptSimpleMeshBuffers()
+        buffers.set_editor_property("vertices", vertices)
+        buffers.set_editor_property("triangles", triangles)
+        if uv is not None:
+            assert len(uv) == len(vertices)
+        buffers.set_editor_property("uv0", uv if uv is not None else
+                                    [u.Vector2D((v.x + 30.) / 46., (v.y + 10.) / 20.) for v in vertices])
+        u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
+    u.GeometryScript_Normals.set_per_face_normals(mesh)
+
+
+def build_runtime_meshes():
+    folder = "/Game/Combat/VFX/LightmageSkills"
+    for name, material, sections, uv in (
+        ("SM_LuminosBody", FILAMENT, body_sections(), None),
+        ("SM_LuminosLeft", FAITH_WING_MATERIAL, *wing_geometry(-1)),
+        ("SM_LuminosRight", FAITH_WING_MATERIAL, *wing_geometry(1)),
+    ):
+        path = f"{folder}/{name}"
+        if u.EditorAssetLibrary.does_asset_exist(path):
+            continue
+        mesh = u.DynamicMesh()
+        fill_mesh(mesh, sections, uv)
+        options = u.GeometryScriptCreateNewStaticMeshAssetOptions()
+        options.enable_collision = False
+        asset, result = u.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(mesh, path, options)
+        assert asset and result == u.GeometryScriptOutcomePins.SUCCESS
+        asset.set_material(0, u.load_asset(material))
+        assert u.EditorAssetLibrary.save_loaded_asset(asset)
+
+
 class LuminosFlight:
     def __init__(self, side=-1):
         self.side = side
@@ -126,20 +175,10 @@ class LuminosPreview:
 
         material = u.load_asset(FILAMENT)
         assert material and model
-        body = loft([[V(x, width, 0), V(x, 0, height), V(x, -width, 0), V(x, 0, -height)]
-                     for x, width, height in ((-13, .5, .7), (-8, 2.7, 2.2), (1, 3.7, 3.4),
-                                              (7, 2.6, 2.9), (11, 1.6, 1.7), (16, .14, .18))])
-        tail_rows = ((0, -7, -15, .2, .55), (3, -10, -19, .1, .6),
-                     (6, -14, -25, -.65, .4), (9, -28.5, -29, -1.6, .13))
-        self.body = self.mesh(actors, "Körper und Schwalbenschwanz", material,
-                              [body, *(loft(wing_sections(side, tail_rows)) for side in (-1, 1))])
-        wing_rows = ((0, 4, -8, 0, .85), (7, 9, -9, 1.2, 1.24),
-                     (16, 8, -9, 2.3, 1.08), (25, 3, -8, 2.8, .69),
-                     (33, -6, -12, 2.4, .39), (41, -17, -17.5, 1.4, .12))
+        self.body = self.mesh(actors, "Körper und Schwalbenschwanz", material, body_sections())
         feather_material = u.load_asset(FAITH_WING_MATERIAL)
         assert feather_material, FAITH_WING_MATERIAL
-        self.wings = [self.mesh(actors, f"Flügel {label}", feather_material, [loft(wing_sections(side, wing_rows))],
-                                list(feather_uvs(side)))
+        self.wings = [self.mesh(actors, f"Flügel {label}", feather_material, *wing_geometry(side))
                       for side, label in ((-1, "links"), (1, "rechts"))]
 
     def mesh(self, actors, label, material, sections, uv=None):
@@ -148,16 +187,7 @@ class LuminosPreview:
         component = actor.get_dynamic_mesh_component()
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         component.set_cast_shadow(False)
-        mesh = component.get_dynamic_mesh()
-        for vertices, triangles in sections:
-            buffers = u.GeometryScriptSimpleMeshBuffers()
-            buffers.set_editor_property("vertices", vertices)
-            buffers.set_editor_property("triangles", triangles)
-            if uv is not None:
-                assert len(uv) == len(vertices)
-                buffers.set_editor_property("uv0", uv)
-            u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
-        u.GeometryScript_Normals.set_per_face_normals(mesh)
+        fill_mesh(component.get_dynamic_mesh(), sections, uv)
         tint = u.MaterialLibrary.create_dynamic_material_instance(actor, material)
         assert tint
         component.set_material(0, tint)
@@ -181,3 +211,7 @@ class LuminosPreview:
                 tint.set_vector_parameter_value("Tint", u.LinearColor(GOLD.r * fade, GOLD.g * fade, GOLD.b * fade, fade))
         self.light_actor.set_actor_location(at, False, True)
         self.lamp.set_intensity(14. * fade * fade)
+
+
+if __name__ == "__main__":
+    build_runtime_meshes()
