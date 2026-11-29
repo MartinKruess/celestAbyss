@@ -132,6 +132,11 @@ Nach der vorläufigen Animationszeit von einer Sekunde fällt der Strahl herab.
 Das Aufpralllicht beginnt 0,04 Sekunden vor Bodenkontakt, erreicht kurz danach
 einmalig seinen Höhepunkt und dimmt mit dem Strahl wieder aus.
 
+Bei Schwert des Lichts tritt die Klinge in 15 Metern Höhe hervor, auf derselben
+Höhe wie Himmelsbrecher. Nach einer kurzen Pause richtet sie sich auf die
+aktuelle Zielposition aus. Beim Abflug wird die Flugbahn festgelegt. Der Flug
+dauert in der Vorschau 0,95 Sekunden und beschleunigt gleichmäßig.
+
 Bei „Heilige Vernichtung“ entstehen drei 60 cm lange goldene Lichtspeere während
 der Castzeit von 0,1 Sekunden. Links erscheint zuerst, dann folgen Mitte und rechts.
 Der mittlere Speer fliegt beim Castende los, links folgt nach 0,175 Sekunden

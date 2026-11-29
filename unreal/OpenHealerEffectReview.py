@@ -26,7 +26,8 @@ from IceVinesPreview import IceVinesPreview, BREAK as VINES_BREAK, FINISH as VIN
 from HealerIceReviewMaterials import ice as review_ice, water as review_water
 from LunarIncarnationPreview import LunarPreview, FINISH as LUNAR_FINISH
 from LightSwordPreview import (FIELD_RADIUS_CM, FIELD_SWEEP_SECONDS, FINISH as SWORD_FINISH,
-                               HIT as SWORD_HIT, PLANTED as SWORD_PLANTED, LightSwordPreview, TILT_DEGREES)
+                               HIT as SWORD_HIT, LAUNCH as SWORD_LAUNCH, PLANTED as SWORD_PLANTED,
+                               LightSwordPreview, TILT_DEGREES)
 from PermafrostActivationPreview import PermafrostActivationPreview, FINISH as PERMAFROST_FINISH
 from WaterSpherePreview import WaterSpherePreview, IMPACT_TIME, FINISH as SPHERE_FINISH
 
@@ -140,8 +141,8 @@ def make_review(focus=None):
             center = origin + u.Vector(0, 5, 155)
             camera = origin + u.Vector(100, -1310, 910)
         if focus == LIGHT_SWORD:
-            center = origin + u.Vector(-40, 0, 335)
-            camera = origin + u.Vector(-65, -1100, 470)
+            center = origin + u.Vector(-175, 0, 750)
+            camera = origin + u.Vector(-165, -2310, 940)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         levels.set_level_viewport_fov(58, viewport)
     if focus in (None, FROST_SHOWER):
@@ -216,9 +217,10 @@ def make_review(focus=None):
         ICE_VINES: [("ice-vines-rise", .23), ("ice-vines-hold", .9), ("ice-vines-break", VINES_BREAK + .17)],
         ENERGY_STRIKE: [("energy-strike-flight", .36), ("energy-strike-hit", ENERGY_HIT + .050),
                         ("energy-strike-crit", CRIT_START + ENERGY_HIT + .050)],
-        LIGHT_SWORD: [("light-sword-tip", .25), ("light-sword-flight", .48), ("light-sword-impact", SWORD_HIT + .025),
-                      ("light-sword-field-wave", SWORD_PLANTED + .36), ("light-sword-field", 2.15),
-                      ("light-sword-gold-detail", 2.15), ("light-sword-guard-detail", 2.15)],
+        LIGHT_SWORD: [("light-sword-tip", .36), ("light-sword-flight", SWORD_LAUNCH + .40),
+                      ("light-sword-impact", SWORD_HIT + .025), ("light-sword-field-wave", SWORD_PLANTED + .36),
+                      ("light-sword-field", SWORD_PLANTED + 1.31), ("light-sword-gold-detail", SWORD_PLANTED + 1.31),
+                      ("light-sword-guard-detail", SWORD_PLANTED + 1.31)],
         WATER_SPHERE: [("water-sphere-gather", .18), ("water-sphere-freeze", .45), ("water-sphere-flight", .69),
                        ("water-sphere-contact", IMPACT_TIME - .015), ("water-sphere-break", IMPACT_TIME + .035),
                        ("water-sphere-impact", IMPACT_TIME + .11)],
@@ -289,7 +291,7 @@ def make_review(focus=None):
                 update(sample)
                 if focus is None:
                     permafrost.update(.33)
-                    previews[LIGHT_SWORD][0](2.15)
+                    previews[LIGHT_SWORD][0](SWORD_PLANTED + 1.31)
             capture_until = elapsed + .22
 
     handle = u.register_slate_post_tick_callback(animate)

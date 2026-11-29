@@ -193,10 +193,11 @@ def open_review(focus=None, *, build_only=False, capture=False):
         hidden_captions.append(actor)
     if focus is not None:
         origin = stations[focus]
-        camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-65, -1180, 485), 212: u.Vector(95, -770, 395),
+        camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-165, -2310, 940), 212: u.Vector(95, -770, 395),
                             213: u.Vector(-205, -695, 295), 215: u.Vector(-385, -445, 228),
                             216: u.Vector(-365, 410, 254)}.get(focus, u.Vector(55, -775, 305)))
-        center = origin + u.Vector(0, 0, {74: 126, 101: 190, 212: 190, 213: 205, 216: 132}.get(focus, 85))
+        center = origin + ({101: u.Vector(-175, 0, 750)}.get(
+            focus, u.Vector(0, 0, {74: 126, 212: 190, 213: 205, 216: 132}.get(focus, 85))))
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)

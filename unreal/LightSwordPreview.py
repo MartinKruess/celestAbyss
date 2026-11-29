@@ -8,13 +8,17 @@ import unreal as u
 from HealerIceReviewMaterials import REVIEW, connect, expression, material, output
 from IceVineBindingZones import QUINN_MESH
 from LightSwordMeshPreview import sword_mesh
+from SkybreakerPreview import BEAM_HEIGHT_CM
 
 
 REVEAL = .18
-HIT = .70
-PLANTED = .84
-FADE = 4.8
-FINISH = 5.25
+EMERGED = .70
+AIM_START = .82
+LAUNCH = 1.20
+HIT = LAUNCH + .95
+PLANTED = HIT + .14
+FADE = PLANTED + 3.96
+FINISH = FADE + .45
 TILT_DEGREES = 20.
 HIT_HEIGHT = 114.
 PLANTED_HEIGHT = -29.
@@ -148,20 +152,23 @@ class LightSwordPreview:
         center, extent = target.get_actor_bounds(False)
         target.set_actor_location(origin + u.Vector(0, 0, origin.z - (center.z - extent.z)), False, False)
 
-        self.impact_point = origin + u.Vector(0, 0, HIT_HEIGHT)
+        self.origin = origin
+        self.target = target
+        self.target_start = target.get_actor_location()
+        self.launch_impact = None
+        initial_impact = origin + u.Vector(0, 0, HIT_HEIGHT)
         angle = math.radians(TILT_DEGREES)
-        self.down = u.Vector(math.sin(angle), 0, -math.cos(angle))
-        self.cross_axis = u.Vector(math.cos(angle), 0, math.sin(angle))
-        field_center = self.impact_point + self.down * (-HIT_HEIGHT / self.down.z)
-        self.reveal_height = 670.
+        self.initial_down = u.Vector(math.sin(angle), 0, -math.cos(angle))
+        self.reveal_height = origin.z + BEAM_HEIGHT_CM
         length_scale = 2.5
         asset = sword_mesh()
         bounds = asset.get_bounds()
-        self.tip_offset = self.down * ((bounds.origin.z + bounds.box_extent.z) * length_scale)
+        self.tip_offset = (bounds.origin.z + bounds.box_extent.z) * length_scale
         self.blade_length = bounds.box_extent.z * 2. * length_scale
+        hover_height = self.reveal_height - self.blade_length - 12.
+        self.hover_tip = initial_impact + self.initial_down * ((hover_height - initial_impact.z) / self.initial_down.z)
         self.sword = actors.spawn_actor_from_class(u.StaticMeshActor, origin)
         self.sword.set_actor_label("Schwert des Lichts – Fallende Klinge")
-        self.sword.set_actor_rotation(u.MathLibrary.make_rot_from_zy(self.down, u.Vector(0, 1, 0)), False)
         self.sword.set_actor_scale3d(u.Vector(3.1, 2.5, length_scale))
         mesh = self.sword.static_mesh_component
         mesh.set_mobility(u.ComponentMobility.MOVABLE)
@@ -170,7 +177,7 @@ class LightSwordPreview:
         mesh.set_cast_shadow(False)
         self.look = u.MaterialLibrary.create_dynamic_material_instance(self.sword, sword_material())
         assert self.look
-        self.look.set_scalar_parameter_value("RevealHeight", origin.z + self.reveal_height)
+        self.look.set_scalar_parameter_value("RevealHeight", self.reveal_height)
         for slot in range(mesh.get_num_materials()):
             mesh.set_material(slot, self.look)
 
@@ -191,41 +198,67 @@ class LightSwordPreview:
         self.spell_spark.set_vector_parameter_value("Tint", u.LinearColor(2.65, 1.61, .52, 1))
         self.embers = [spawn_spark(actors, plane, self.spell_spark, "Feiner Klingenfunke", origin)
                        for _ in range(40)]
-        self.field = GoldField(actors, field_center, field_scale, plane, self.spell_spark)
+        self.field = GoldField(actors, origin, field_scale, plane, self.spell_spark)
+
+    def sword_pose(self, age, impact):
+        aimed = u.MathLibrary.get_direction_unit_vector(self.hover_tip, impact)
+        if age < LAUNCH:
+            emerge = max(0., min(1., (age - REVEAL) / (EMERGED - REVEAL)))
+            emerge = emerge * emerge * (3. - 2. * emerge)
+            amount = max(0., (age - AIM_START) / (LAUNCH - AIM_START))
+            amount = amount * amount * (3. - 2. * amount)
+            down = u.MathLibrary.normal(self.initial_down + (aimed - self.initial_down) * amount)
+            tip = u.Vector(self.hover_tip.x, self.hover_tip.y,
+                           self.reveal_height + 2. + (self.hover_tip.z - self.reveal_height - 2.) * emerge)
+            return tip, down
+        if age < HIT:
+            t = (age - LAUNCH) / (HIT - LAUNCH)
+            progress = .58 * t + .42 * t * t
+            return self.hover_tip + (impact - self.hover_tip) * progress, aimed
+        plunge = min(1., (age - HIT) / (PLANTED - HIT))
+        drop = (HIT_HEIGHT - PLANTED_HEIGHT) * (1. - (1. - plunge) ** 2)
+        return impact + aimed * (-drop / aimed.z), aimed
 
     def update(self, age):
         camera, _ = self.editor.get_level_viewport_camera_info()
+        ground = self.origin + self.target.get_actor_location() - self.target_start
+        impact = ground + u.Vector(0, 0, HIT_HEIGHT)
+        if age < LAUNCH:
+            self.launch_impact = None
+        elif self.launch_impact is None:
+            self.launch_impact = impact
+            down = u.MathLibrary.get_direction_unit_vector(self.hover_tip, impact)
+            self.field.move_to(impact + down * (-HIT_HEIGHT / down.z))
+        if self.launch_impact is not None:
+            impact = self.launch_impact
+            ground = impact - u.Vector(0, 0, HIT_HEIGHT)
         self.field.update(age, camera)
         visible = REVEAL <= age < FINISH
         self.sword.set_is_temporarily_hidden_in_editor(not visible)
         marked = age < PLANTED + .20
         self.marker.set_is_temporarily_hidden_in_editor(not marked)
         if marked:
+            self.marker.set_actor_location(ground + u.Vector(0, 0, 1.8), False, False)
             flash = max(0., 1. - (age - HIT) / .34) if age >= HIT else 0.
             size = 1.08 + .62 * (1 - flash) if age >= HIT else 1.08
             self.marker.set_actor_scale3d(u.Vector(size, size, 1))
             self.mark_look.set_scalar_parameter_value("Brightness", 2.85 * flash if age >= HIT else .55)
         if visible:
-            if age < HIT:
-                progress = (age - REVEAL) / (HIT - REVEAL)
-                start_height = self.reveal_height + 2.
-                height = start_height + (HIT_HEIGHT - start_height) * progress ** 1.36
-            else:
-                plunge = min(1., (age - HIT) / (PLANTED - HIT))
-                height = PLANTED_HEIGHT + (HIT_HEIGHT - PLANTED_HEIGHT) * (1. - plunge) ** 2
-            travel_from_hit = (height - HIT_HEIGHT) / self.down.z
-            tip = self.impact_point + self.down * travel_from_hit
-            self.sword.set_actor_location(tip - self.tip_offset, False, False)
+            tip, down = self.sword_pose(age, impact)
+            rotation = u.MathLibrary.make_rot_from_zy(down, u.Vector(0, 1, 0))
+            self.sword.set_actor_rotation(rotation, False)
+            self.sword.set_actor_location(tip - down * self.tip_offset, False, False)
             strength = 1. - max(0., (age - FADE) / (FINISH - FADE))
             self.look.set_scalar_parameter_value("Strength", strength)
-            self.update_embers(age, tip, strength, camera)
+            self.update_embers(age, tip, down, ground.z, strength, camera)
         else:
             for ember in self.embers:
                 ember.set_is_temporarily_hidden_in_editor(True)
 
-    def update_embers(self, age, tip, strength, camera):
+    def update_embers(self, age, tip, down, ground, strength, camera):
         airborne = age < PLANTED
-        ground = self.impact_point.z - HIT_HEIGHT
+        cross_axis = u.MathLibrary.normal(u.MathLibrary.cross_vector_vector(down, u.Vector(0, 1, 0)))
+        side = u.MathLibrary.cross_vector_vector(cross_axis, down)
         envelope = min(1., (age - REVEAL) / .15) * strength
         if not airborne:
             envelope *= .83
@@ -235,9 +268,9 @@ class LightSwordPreview:
             azimuth = i * 2.39996 + age * (1.25 + .07 * (i % 7)) + .24 * math.sin(age * 2.9 + i)
             radius = 16. + 5. * (i % 7) + 4. * math.sin(age * 2.1 + i)
             distance = self.blade_length * phase
-            point = tip - self.down * distance + self.cross_axis * (math.cos(azimuth) * radius)
-            point += u.Vector(0, math.sin(azimuth) * radius, 0)
-            active = ground + 8. < point.z <= ground + self.reveal_height
+            point = tip - down * distance + cross_axis * (math.cos(azimuth) * radius)
+            point += side * (math.sin(azimuth) * radius)
+            active = ground + 8. < point.z <= self.reveal_height
             ember.set_is_temporarily_hidden_in_editor(not active)
             if active:
                 size = (.012 + .005 * (i % 5)) * math.sin(math.pi * phase) ** .5
@@ -376,6 +409,12 @@ class GoldField:
             offset = u.Vector(math.cos(angle), math.sin(angle), 0) * (self.radius * fraction)
             mote = spawn_spark(actors, plane, spark, "Feiner Feldfunke", origin + offset)
             self.motes.append((mote, offset, fraction))
+
+    def move_to(self, origin):
+        self.origin = origin
+        self.floor.set_actor_location(origin + u.Vector(0, 0, 1.5), False, False)
+        if self.holy:
+            self.holy.set_actor_location(origin, False, False)
 
     def update(self, age, camera):
         visible = PLANTED <= age < FINISH
