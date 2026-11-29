@@ -5,6 +5,8 @@ from math import sin, sqrt, tau
 
 import unreal as u
 
+from BuildFaithWingsPreviewAssets import MATERIAL as FAITH_WING_MATERIAL
+
 
 SEARCH_RADIUS = 300.
 FLIGHT_SPEED = 490.  # cm/s, slightly above the unmodified 450 cm/s walk
@@ -38,6 +40,17 @@ def wing_sections(side, rows):
         section = [V(front, side * span, height), V(middle, side * span, height + thickness),
                    V(back, side * span, height), V(middle, side * span, height - thickness * .55)]
         yield section if side > 0 else section[::-1]
+
+
+def feather_uvs(side):
+    # Sample the layered flight feathers on the left half of the Faith Wings
+    # atlas. Follow the feather bend along the swallow's existing swept wing.
+    rows = ((395, 182, 333), (344, 149, 318), (280, 118, 304),
+            (211, 105, 272), (148, 92, 227), (77, 65, 150))
+    for x, front, back in rows:
+        middle = (front + back) / 2.
+        section = [u.Vector2D((x - 1.) / 510., y / 512.) for y in (front, middle, back, middle)]
+        yield from section if side > 0 else section[::-1]
 
 
 class LuminosFlight:
@@ -123,10 +136,13 @@ class LuminosPreview:
         wing_rows = ((0, 4, -8, 0, .85), (7, 9, -9, 1.2, 1.24),
                      (16, 8, -9, 2.3, 1.08), (25, 3, -8, 2.8, .69),
                      (33, -6, -12, 2.4, .39), (41, -17, -17.5, 1.4, .12))
-        self.wings = [self.mesh(actors, f"Flügel {label}", material, [loft(wing_sections(side, wing_rows))])
+        feather_material = u.load_asset(FAITH_WING_MATERIAL)
+        assert feather_material, FAITH_WING_MATERIAL
+        self.wings = [self.mesh(actors, f"Flügel {label}", feather_material, [loft(wing_sections(side, wing_rows))],
+                                list(feather_uvs(side)))
                       for side, label in ((-1, "links"), (1, "rechts"))]
 
-    def mesh(self, actors, label, material, sections):
+    def mesh(self, actors, label, material, sections, uv=None):
         actor = actors.spawn_actor_from_class(u.DynamicMeshActor, self.origin)
         actor.set_actor_label(f"Luminus – {label}")
         component = actor.get_dynamic_mesh_component()
@@ -137,6 +153,9 @@ class LuminosPreview:
             buffers = u.GeometryScriptSimpleMeshBuffers()
             buffers.set_editor_property("vertices", vertices)
             buffers.set_editor_property("triangles", triangles)
+            if uv is not None:
+                assert len(uv) == len(vertices)
+                buffers.set_editor_property("uv0", uv)
             u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
         u.GeometryScript_Normals.set_per_face_normals(mesh)
         tint = u.MaterialLibrary.create_dynamic_material_instance(actor, material)
@@ -156,6 +175,9 @@ class LuminosPreview:
             # Extending each wing from the body centre keeps both roots joined during a bank.
             actor.set_actor_location_and_rotation(at, rotation, False, True)
             actor.set_is_temporarily_hidden_in_editor(fade <= 0.)
-            tint.set_vector_parameter_value("Tint", u.LinearColor(GOLD.r * fade, GOLD.g * fade, GOLD.b * fade, fade))
+            if side:
+                tint.set_scalar_parameter_value("Brightness", .78 * fade)
+            else:
+                tint.set_vector_parameter_value("Tint", u.LinearColor(GOLD.r * fade, GOLD.g * fade, GOLD.b * fade, fade))
         self.light_actor.set_actor_location(at, False, True)
         self.lamp.set_intensity(14. * fade * fade)

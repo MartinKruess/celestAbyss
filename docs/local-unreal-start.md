@@ -142,7 +142,9 @@ Spielentscheidungen. Das Material und die Vorlage lassen sich mit
 `unreal/BuildHeavenJudgementPreviewAssets.py` in Unreal erzeugen und importieren.
 
 Bei Luminus startet die goldene Lichtschwalbe mit drei Flügelschlägen und
-490 cm/s. Sobald sie bis auf drei Meter an das seitliche Vorschauziel
+490 cm/s. Ihre Flügel verwenden die goldene Federtextur von Festigung
+des Glaubens, entlang der schmalen Schwalbenflügel abgebildet.
+Sobald sie bis auf drei Meter an das seitliche Vorschauziel
 herangekommen ist, gleitet sie in einem Bogen darauf zu. Dabei neigt sie
 sich bis zu 20 Grad nach innen und richtet sich am Kontakt wieder auf.
 Ein mitfliegendes Punktlicht hellt die unmittelbare Umgebung auf. Die
