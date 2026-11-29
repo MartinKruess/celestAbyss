@@ -15,7 +15,10 @@ REVEAL = .18
 EMERGED = .70
 AIM_START = .82
 LAUNCH = 1.20
-HIT = LAUNCH + .95
+# Preserve the old launch speed and make the old terminal speed the new mean speed.
+FLIGHT_SECONDS = .95 / 1.42
+FLIGHT_START_SPEED_FRACTION = .58 / 1.42
+HIT = LAUNCH + FLIGHT_SECONDS
 PLANTED = HIT + .14
 FADE = PLANTED + 3.96
 FINISH = FADE + .45
@@ -212,8 +215,9 @@ class LightSwordPreview:
                            self.reveal_height + 2. + (self.hover_tip.z - self.reveal_height - 2.) * emerge)
             return tip, down
         if age < HIT:
-            t = (age - LAUNCH) / (HIT - LAUNCH)
-            progress = .58 * t + .42 * t * t
+            t = (age - LAUNCH) / FLIGHT_SECONDS
+            start = FLIGHT_START_SPEED_FRACTION
+            progress = t * (start + (1. - start) * t)
             return self.hover_tip + (impact - self.hover_tip) * progress, aimed
         plunge = min(1., (age - HIT) / (PLANTED - HIT))
         drop = (HIT_HEIGHT - PLANTED_HEIGHT) * (1. - (1. - plunge) ** 2)
