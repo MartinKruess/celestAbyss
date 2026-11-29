@@ -188,6 +188,15 @@ void ACelestPlayerController::RequestActivateSkill(int32 Bar,int32 Index)
         return;
     }
     if(!State->CanAffordSkillMana(Rank.Mana,Skill->Number)){ClientInventoryNotice(TEXT("Nicht genug Mana."));return;}
+    if (Skill->Number == 231 && (!TrainingTarget.IsValid() || TrainingTarget->bDead))
+    {
+        CancelAttackApproach();
+        if (CharacterPawn->HasAuthority())
+            CharacterPawn->ServerCastToolbarSkill_Implementation(Bar, Index, nullptr);
+        else
+            CharacterPawn->ServerCastToolbarSkill(Bar, Index, nullptr);
+        return;
+    }
     auto* Target=ResolveTrainingTarget();if(!Target)return;
     if(ApproachTarget.Get()==Target&&ApproachBar==Bar&&ApproachIndex==Index&&!bApproachAuto)return;
     if(Rank.DanceHitCount>0&&GetPawn()->GetVelocity().SizeSquared2D()<=25){FVector Surface;if(CelestCombatRange::FacingSurface(Target,GetPawn()->GetActorLocation(),Surface)&&FVector::DistSquared(GetPawn()->GetActorLocation(),Surface)<=FMath::Square(Rank.RangeCentimeters)){CancelAttackApproach();CharacterPawn->ServerCastToolbarSkill(Bar,Index,Target);return;}}
