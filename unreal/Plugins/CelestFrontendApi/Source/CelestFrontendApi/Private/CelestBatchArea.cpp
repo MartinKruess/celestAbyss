@@ -849,9 +849,6 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
         Candidates = PulseTargets(Phase);
     const auto Mode = Phase.Mode;
     const auto Query = AreaVisibilityQuery(GetWorld(), this, C);
-    if (Number == 211)
-        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::AuroraWave, AreaCenter(),
-            .46, nullptr, Forward.Rotation().Yaw);
     if (Number == 118 && PhaseIndex > 1)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::PressureWave,
             DruidFloor, .72, nullptr, Execution.Radius);
@@ -867,6 +864,16 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     double Multiplier;
     if (!CelestSkillDamage::Channel(State, Number, Base, Attack, Physical, Raw, Multiplier, Phase.Multiplier))
         return;
+    if (Number == 211)
+    {
+        const FVector Origin = AreaCenter();
+        const auto* Target = Primary.Get();
+        const double BreakDistance = Target && Candidates.Contains(Primary.Get())
+            ? FVector::DotProduct(Target->GetActorLocation() - Origin, Forward)
+            : Execution.Length * .75;
+        ACelestDruidPresentation::ShowAuroraWave(*GetWorld(), Origin, Forward.Rotation().Yaw,
+            Execution.Length, Execution.Width, BreakDistance);
+    }
     if (Execution.MagicalBaseDamage > 0.)
     {
         CelestCombat::FDamageParts Magic;

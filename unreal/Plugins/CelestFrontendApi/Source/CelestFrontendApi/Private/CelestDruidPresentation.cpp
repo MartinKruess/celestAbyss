@@ -126,18 +126,38 @@ ACelestDruidPresentation::ACelestDruidPresentation()
 ACelestDruidPresentation* ACelestDruidPresentation::Show(UWorld& World, EDruidLook Look, FVector Point,
     double Seconds, AActor* Subject, double Size, double Height)
 {
+    FDruidVisualStart Visual;
+    Visual.Subject = Subject;
+    Visual.Duration = Seconds;
+    Visual.Size = Size;
+    Visual.Height = Height;
+    Visual.Look = uint8(Look);
+    return SpawnVisual(World, Point, Visual);
+}
+
+void ACelestDruidPresentation::ShowAuroraWave(UWorld& World, FVector Point, double Yaw, double Length,
+    double Width, double BreakDistance)
+{
+    if (Length <= 0. || Width <= 0.)
+        return;
+    FDruidVisualStart Visual;
+    Visual.Duration = .70f;
+    Visual.Size = Yaw;
+    Visual.AuroraGeometry = FVector_NetQuantize10(Length, Width, BreakDistance);
+    Visual.Look = uint8(EDruidLook::AuroraWave);
+    SpawnVisual(World, Point, Visual);
+}
+
+ACelestDruidPresentation* ACelestDruidPresentation::SpawnVisual(UWorld& World, FVector Point, FDruidVisualStart Visual)
+{
     FTransform Transform(FRotator::ZeroRotator, Point);
     auto* Actor = World.SpawnActorDeferred<ACelestDruidPresentation>(StaticClass(), Transform);
     if (!Actor)
         return nullptr;
-    Actor->Start.Subject = Subject;
-    Actor->Start.Started = World.GetTimeSeconds();
-    Actor->Start.Duration = Seconds;
-    Actor->Start.Size = Size;
-    Actor->Start.Height = Height;
-    Actor->Start.Look = uint8(Look);
+    Visual.Started = World.GetTimeSeconds();
+    Actor->Start = Visual;
     Actor->FinishSpawning(Transform);
-    Actor->SetLifeSpan(Seconds + .22);
+    Actor->SetLifeSpan(Visual.Duration + .22);
     Actor->OnRep_Start();
     return Actor;
 }
@@ -331,8 +351,13 @@ void ACelestDruidPresentation::OnRep_Start()
         if (EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrier)
             Add(Sphere, Vacuum);
         break;
-    case EDruidLook::AuroraGather: case EDruidLook::AuroraWave:
+    case EDruidLook::AuroraGather:
         for (int32 I = 0; I < 3; ++I) Add(Sphere, Glow);
+        EffectGround = GroundAt(*GetWorld(), GetActorLocation());
+        break;
+    case EDruidLook::AuroraWave:
+        Add(TEXT("/Game/Combat/VFX/LightmageSkills/SM_AuroraWavesPreview.SM_AuroraWavesPreview"),
+            TEXT("/Game/Combat/VFX/LightmageSkills/M_AuroraWavesPreview.M_AuroraWavesPreview"));
         EffectGround = GroundAt(*GetWorld(), GetActorLocation());
         break;
     }
@@ -370,7 +395,8 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
         RenderHolyCross(Age); break;
     case EDruidLook::NovaGather: case EDruidLook::DivineNova: RenderDivineNova(Age); break;
     case EDruidLook::AuraSuppression: case EDruidLook::SanctifiedBarrier: RenderLightWard(Age); break;
-    case EDruidLook::AuroraGather: case EDruidLook::AuroraWave: RenderAurora(Age); break;
+    case EDruidLook::AuroraGather: RenderAuroraGather(Age); break;
+    case EDruidLook::AuroraWave: RenderAuroraWave(Age); break;
     }
 }
 
@@ -517,29 +543,57 @@ void ACelestDruidPresentation::RenderLightWard(double Age)
     }
 }
 
-void ACelestDruidPresentation::RenderAurora(double Age)
+void ACelestDruidPresentation::RenderAuroraGather(double Age)
 {
     const FRotator Heading(0., Start.Size, 0.);
     const FVector Forward = Heading.Vector();
     const FVector Right = FVector::CrossProduct(Up, Forward);
-    const bool bSky = EDruidLook(Start.Look) == EDruidLook::AuroraGather;
     const double T = Unit(Age / Start.Duration);
-    const double Envelope = bSky ? Ease(T / .55) * Ease((1. - T) / .17) : FMath::Pow(1. - T, 1.4);
+    const double Envelope = Ease(T / .55) * Ease((1. - T) / .17);
     for (int32 I = 0; I < 3; ++I)
     {
         const double Lane = I - 1.;
-        const FVector Along = Forward * (bSky ? 300. : FMath::Lerp(28., 572., T));
-        const FVector Across = Right * Lane * (bSky ? 53. : 134.);
-        FVector Center = EffectGround + Along + Across;
-        if (!bSky)
-            Center = GroundAt(*GetWorld(), Center);
-        Center += Up * (bSky ? 720. + 35. * Lane + 30. * FMath::Sin(T * 9. + I) : 38. - 10. * FMath::Abs(Lane));
-        const FVector Scale = bSky ? FVector(2. + 4.2 * Ease(T), .60, .38) : FVector(.56, I == 1 ? 1.60 : 1.20, .48);
+        const FVector Center = EffectGround + Forward * 300. + Right * (Lane * 53.) +
+            Up * (720. + 35. * Lane + 30. * FMath::Sin(T * 9. + I));
+        const FVector Scale(2. + 4.2 * Ease(T), .60, .38);
         const double Brightness = Envelope * (I == 1 ? 1.70 : .80);
         Place(I, Center, Scale, Heading, Age, Brightness);
         if (Tints[I])
             Tints[I]->SetVectorParameterValue(TEXT("EnergyColor"), FLinearColor(.79f, .43f, .085f));
     }
+}
+
+void ACelestDruidPresentation::RenderAuroraWave(double Age)
+{
+    if (!Tints[0] || !Pieces[0]->GetStaticMesh())
+        return;
+
+    constexpr double MeshDepth = 58.;
+    constexpr double MeshWidth = 400.;
+    const double Length = Start.AuroraGeometry.X;
+    if (Length <= 0.)
+        return;
+    const double BreakDistance = FMath::Clamp(Start.AuroraGeometry.Z, Length * .1, Length);
+    const double BreakTime = FMath::Clamp(BreakDistance / Length, .15, .85);
+    const double T = Unit(Age / Start.Duration);
+    const double Collapse = Ease((T - BreakTime) / (1. - BreakTime));
+    const double Travel = T < BreakTime ? BreakDistance * T / BreakTime
+        : FMath::Lerp(BreakDistance, Length, (T - BreakTime) / (1. - BreakTime));
+    const double Growth = Ease(Travel / BreakDistance);
+    const double Depth = (.32 + .68 * Growth) * (1. + .24 * Collapse);
+    const double Height = (.23 + .87 * Growth) * (1. - .87 * Collapse);
+    const double Gain = 1.65 * Ease(T / .13) * (1. - Collapse);
+    const FRotator Heading(0., Start.Size, 0.);
+    const FVector Point = GroundAt(*GetWorld(), EffectGround + Heading.Vector() * Travel) + Up * 4.;
+    const FVector Scale(FMath::Min(Depth, Travel / MeshDepth), Start.AuroraGeometry.Y / MeshWidth, Height);
+    auto* Piece = Pieces[0].Get();
+    Piece->SetVisibility(Gain > .003);
+    if (!Piece->IsVisible())
+        return;
+    Piece->SetWorldTransform(FTransform(FRotator(-22. * Collapse, Start.Size, 0.), Point, Scale));
+    Tints[0]->SetScalarParameterValue(TEXT("Gain"), Gain);
+    Tints[0]->SetScalarParameterValue(TEXT("Phase"), Age * 2.);
+    Tints[0]->SetScalarParameterValue(TEXT("Collapse"), Collapse);
 }
 
 void ACelestDruidPresentation::RenderPunishingLight(double Age)

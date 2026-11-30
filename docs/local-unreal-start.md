@@ -135,8 +135,12 @@ auf die Zielfigur zu. Ihr Kamm wächst bis zum Erreichen der Zielfigur, kippt
 dann nach vorne und läuft flach aus. Der zusammenhängende Wellenkörper misst
 vor dem Brechen 58 cm in Laufrichtung. Die violette Mitte geht beidseitig
 über Blau und Grün in eine gelbe Außenkante über. Die Fokusansicht zeigt die
-volle Breite von 4 m und die Bewegung über 6 m. Die Darstellung ist für die
-Sichtprüfung im Editor verfügbar.
+volle Breite von 4 m und die Bewegung über 6 m. In der Spielausführung
+startet jede bestätigte Trefferphase eine solche Welle. Die Laufzeitdarstellung
+übernimmt Breite, Länge und Richtung der Trefferfläche. Sie bricht am
+ausgewählten Ziel dieser Phase, falls es zur Treffermenge gehört, sonst im
+hinteren Viertel der Fläche. Die bestehenden Schadenszeitpunkte, Zonen und
+Schadenswerte gelten weiterhin.
 
 Die Geheiligte Barriere folgt dem Caster für 9 s und reduziert seinen
 magischen Trefferschaden um 20 %. Der sichtbare Radius beträgt 4 m. Der Schutz

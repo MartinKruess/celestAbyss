@@ -97,7 +97,8 @@ function Get-DruidSkillAssetPaths {
 function Get-LightmageSkillAssetPaths {
     foreach($name in @('M_HeavenJudgementPreview','T_HeavenJudgementAtlas','M_FaithWingsPreview','T_FaithWings',
                       'SM_LuminosBody','SM_LuminosLeft','SM_LuminosRight','SM_FaithWingsPreview',
-                      'SM_HolyCrossLightBody','M_HolyCrossLightBody','M_HolyCrossPreview','T_HolyCrossAtlas')){
+                      'SM_HolyCrossLightBody','M_HolyCrossLightBody','M_HolyCrossPreview','T_HolyCrossAtlas',
+                      'SM_AuroraWavesPreview','M_AuroraWavesPreview')){
         'Combat/VFX/LightmageSkills/'+$name+'.uasset'
     }
     'Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.uasset'
