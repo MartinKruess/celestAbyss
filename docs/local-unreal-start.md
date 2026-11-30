@@ -130,11 +130,13 @@ Jede Welle erhält ein Drittel des Angriffs. Die mittleren 1,6 m erhalten den
 vollen Wellenwert, die beiden Randstreifen den halben. Ausrichtung, Takt und
 Schadensaufteilung sind vorläufig für die Sichtprüfung.
 
-Der Galerieentwurf für Aurora Wellen zeigt drei gewölbte, durchscheinende
-Lichtfronten, die vom Wirker auf die Zielfigur zufließen. Die violette Mitte
-geht beidseitig über Blau und Grün in eine gelbe Außenkante über. Die
-Fokusansicht stellt die volle Breite von 4 m und den Vorlauf über 6 m dar.
-Die neue Darstellung ist zunächst für die Sichtprüfung im Editor verfügbar.
+Bei jedem der drei Impulse rollt eine durchscheinende Lichtwelle vom Wirker
+auf die Zielfigur zu. Ihr Kamm wächst bis zum Erreichen der Zielfigur, kippt
+dann nach vorne und läuft flach aus. Der zusammenhängende Wellenkörper misst
+vor dem Brechen 58 cm in Laufrichtung. Die violette Mitte geht beidseitig
+über Blau und Grün in eine gelbe Außenkante über. Die Fokusansicht zeigt die
+volle Breite von 4 m und die Bewegung über 6 m. Die Darstellung ist für die
+Sichtprüfung im Editor verfügbar.
 
 Die Geheiligte Barriere folgt dem Caster für 9 s und reduziert seinen
 magischen Trefferschaden um 20 %. Der sichtbare Radius beträgt 4 m. Der Schutz
