@@ -132,66 +132,82 @@ class MistDischarge(TargetDischarge):
 
 
 class MistFilament:
-    LIFETIME = .16
+    LIFETIME = .46
+    SEGMENT_WIDTHS = (.49, .63, .56, .34)
 
-    def __init__(self, pool, origin, scale, delay, interval, seed, tint):
+    def __init__(self, pool, origin, scale, sector, delay, interval):
         self.origin = origin
         self.scale = scale
+        self.sector = sector
         self.delay = delay
         self.interval = interval
-        self.seed = seed
-        self.tint = tint
         self.cycle = None
         self.visible = False
         cylinder = u.load_asset("/Engine/BasicShapes/Cylinder")
-        self.segments = [static_mesh(pool, cylinder, origin, "Geladener Nebel – feiner Funke") for _ in range(3)]
+        self.segments = [static_mesh(pool, cylinder, origin, "Geladener Nebel – wandernder Blitz")
+                         for _ in self.SEGMENT_WIDTHS]
         self.surface = u.MaterialLibrary.create_dynamic_material_instance(self.segments[0], bolt_material())
         for segment in self.segments:
             segment.static_mesh_component.set_material(0, self.surface)
             segment.set_is_temporarily_hidden_in_editor(True)
 
-    def place(self, cycle, half):
-        rng = random.Random(self.seed + 37 * cycle)
-        angle = rng.uniform(-math.pi, math.pi)
-        radius = rng.uniform(.26, .64)
+    def prepare(self, cycle, half):
+        rng = random.Random(56 + 331 * self.sector + 37 * cycle)
+        angle = self.sector * math.tau / 7. + rng.uniform(-.42, .42)
+        radius = rng.uniform(.10, .29) if self.sector == 0 else rng.uniform(.41, .74)
         center = self.origin + u.Vector(math.cos(angle) * radius * half.x,
                                         math.sin(angle) * radius * half.y,
-                                        rng.uniform(.52, .95) * half.z)
+                                        rng.uniform(.28, 1.17) * half.z)
         heading = rng.uniform(-math.pi, math.pi)
-        toward = u.Vector(math.cos(heading), math.sin(heading), .24)
+        toward = u.Vector(math.cos(heading), math.sin(heading), rng.uniform(-.38, .42))
         across = u.Vector(-toward.y, toward.x, 0)
-        span = rng.uniform(27., 45.) * self.scale
-        points = (
-            center - toward * (.52 * span),
-            center - toward * (.19 * span) + across * (.12 * span),
-            center + toward * (.15 * span) - across * (.10 * span),
-            center + toward * (.48 * span),
+        span = rng.uniform(48., 76.) * self.scale
+        self.drift = toward * (.19 * span) + across * rng.uniform(-.18, .18) * span
+        self.tint = rng.choice(((.75, 2.0, 5.2), (1.7, .95, 4.8), (.56, 1.85, 4.5)))
+        self.points = tuple(
+            center + (toward * along + across * rng.uniform(-.16, .16)
+                      + u.Vector(0, 0, rng.uniform(-.10, .10))) * span
+            for along in (-.49, -.28, -.02, .22, .49)
         )
-        for actor, start, end, width in zip(self.segments, points, points[1:], (.23, .42, .27)):
-            direction = end - start
-            actor.set_actor_location(start + direction * .5, False, False)
-            actor.set_actor_rotation(u.MathLibrary.make_rot_from_z(direction), False)
-            thickness = width * self.scale / 50.
-            actor.set_actor_scale3d(u.Vector(thickness, thickness, direction.length() / 100.))
 
-    def set_visible(self, visible):
-        if self.visible != visible:
+    def hide(self):
+        if self.visible:
             for segment in self.segments:
-                segment.set_is_temporarily_hidden_in_editor(not visible)
-            self.visible = visible
+                segment.set_is_temporarily_hidden_in_editor(True)
+            self.visible = False
 
     def update(self, elapsed, half, openness, since_pulse):
         cycle, offset = divmod(elapsed - self.delay, self.interval)
-        visible = cycle >= 0 and offset < self.LIFETIME and since_pulse >= MistDischarge.LIFETIME and openness > .3
-        self.set_visible(visible)
-        if not visible:
+        if cycle < 0 or offset >= self.LIFETIME or openness <= .17:
+            self.hide()
             return
         if self.cycle != cycle:
             self.cycle = cycle
-            self.place(int(cycle), half)
-        gain = math.sin(math.pi * offset / self.LIFETIME) ** 2 * openness
+            self.prepare(int(cycle), half)
+        self.visible = True
+        phase = offset / self.LIFETIME
+        gain = math.sin(math.pi * phase) ** .68 * openness
+        if since_pulse < MistDischarge.LIFETIME:
+            gain *= .38
         color = u.LinearColor(*(channel * gain for channel in self.tint), 1.)
         self.surface.set_vector_parameter_value("LightningColor", color)
+        count = len(self.segments)
+        front = min(1., phase * 2.18) * count
+        back = (max(0., phase - .24) / .76) ** 1.35 * count
+        drift = self.drift * phase
+        for index, (actor, width) in enumerate(zip(self.segments, self.SEGMENT_WIDTHS)):
+            begins = max(0., back - index)
+            ends = min(1., front - index)
+            visible = ends - begins > .035 and gain > .06
+            actor.set_is_temporarily_hidden_in_editor(not visible)
+            if visible:
+                start = self.points[index]
+                span = self.points[index + 1] - start
+                direction = span * (ends - begins)
+                actor.set_actor_location(start + span * ((begins + ends) * .5) + drift, False, False)
+                actor.set_actor_rotation(u.MathLibrary.make_rot_from_z(direction), False)
+                thickness = width * self.scale / 50.
+                actor.set_actor_scale3d(u.Vector(thickness, thickness, direction.length() / 100.))
 
 
 class ChargedMistPreview:
@@ -210,10 +226,11 @@ class ChargedMistPreview:
         self.mist = static_mesh(pool, cube, origin + u.Vector(0, 0, self.half.z), "Geladener Nebel – Nebelvolumen")
         self.surface = self.mist.static_mesh_component.create_dynamic_material_instance(0, mist_material())
         self.discharges = [MistDischarge(pool, target, origin, radius, scale) for target in targets]
-        self.filaments = (
-            MistFilament(pool, origin, scale, .37, 1.12, 56, (.6, 1.6, 3.8)),
-            MistFilament(pool, origin, scale, .81, 1.47, 129, (1.35, .85, 3.8)),
-        )
+        self.filaments = [MistFilament(pool, origin, scale, sector, delay, interval)
+                          for sector, (delay, interval) in enumerate((
+                              (.19, .98), (.41, 1.16), (.68, .87), (.31, 1.31),
+                              (.56, .84), (.77, 1.04), (.48, .93),
+                          ))]
 
     def update(self, age):
         self.cast_preview.update(age)
@@ -222,7 +239,7 @@ class ChargedMistPreview:
         self.mist.set_is_temporarily_hidden_in_editor(not active)
         if not active:
             for filament in self.filaments:
-                filament.set_visible(False)
+                filament.hide()
             for discharge in self.discharges:
                 discharge.hide()
                 discharge.hit = None
