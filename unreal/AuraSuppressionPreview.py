@@ -1,6 +1,4 @@
-"""Play the descending blue aura and its lingering silhouette in the gallery."""
-from math import sin
-
+"""Play the descending blue aura and its lingering mist in the gallery."""
 import unreal as u
 
 from AuroraWavesPreview import ease
@@ -14,25 +12,31 @@ BRACE = "/Game/Combat/Animations/Prototypes/A_PhysicalBuffBrace_Draft"
 
 LIGHT = """
 float3 p = Position - Origin;
-float height = p.z / 180.0;
-float ripple = sin(p.x * .17 + p.z * .16 + Phase * 5.2);
-float drift = .5 + .5 * sin(p.y * .21 + p.z * .12 + Phase * 3.8 + ripple);
-float flicker = .92 + .08 * sin(p.y * .28 + p.z * .24 + Phase * 16.0);
-float edge = smoothstep(.63, .99, Grazing);
-float haze = smoothstep(.25, .72, Grazing) * (1.0 - smoothstep(.74, 1.0, Grazing));
-haze *= smoothstep(.15, .95, drift);
-float band = exp(-pow((height - Front) * 9.0, 2.0));
-float keep = smoothstep(height - .10, height + .075, Covered);
-float brightness = keep * lerp(.013 + .35 * edge * flicker, .24 * haze, Outer);
-brightness += Pulse * band * lerp(.24 + .42 * edge, .15 * haze, Outer);
-float contact = lerp(.30, 1.0, Depth);
-return lerp(float3(.075, .49, 1.0), float3(.035, .29, .85), Outer) * brightness * Gain * contact;
+float3 q = p * float3(.10, .09, .052);
+q.z += Phase * 1.7;
+float curl = sin(dot(q, float3(.76, 1.3, .92)));
+float cloud = sin(dot(q, float3(1.43, -.93, 1.25)) + 1.7 * curl);
+float detail = sin(dot(q, float3(-2.01, 1.79, 2.14)) + 1.4 * cloud);
+float density = smoothstep(.13, .86, .50 + .33 * cloud + .17 * detail);
+
+float height = p.z / 180.0 + .032 * curl;
+float band = exp(-pow((height - Front) * 7.0, 2.0));
+float keep = smoothstep(height - .09, height + .09, Covered);
+// Taper both shells at the silhouette to keep the mesh edges out of the mist.
+float softEdge = smoothstep(.07, .56, Grazing) * (1.0 - smoothstep(.61, .98, Grazing));
+float outerMist = smoothstep(.0, .51, Grazing) * (1.0 - smoothstep(.55, .91, Grazing));
+float trace = softEdge * (.24 + .76 * density);
+float haze = outerMist * density;
+float brightness = keep * lerp(.20 * trace, .31 * haze, Outer);
+brightness += Pulse * band * lerp(.04 + .28 * trace, .24 * haze, Outer);
+float contact = smoothstep(.04, .86, Depth);
+return lerp(float3(.18, .38, .82), float3(.19, .29, .62), Outer) * brightness * Gain * contact;
 """
 
 OFFSET = """
 float3 p = Position - Origin;
-float drift = sin(p.z * .17 + p.y * .15 + Phase * 3.8 + sin(p.x * .14));
-return Normal * (3.0 + Outer * (2.5 + .72 * drift));
+float drift = sin(p.z * .12 + p.y * .14 + Phase * 2.2 + 1.6 * sin(p.x * .14 - p.z * .10));
+return Normal * (3.0 + Outer * (2.5 + .68 * drift));
 """
 
 
@@ -59,7 +63,7 @@ def build_material(rebuild=False):
         nodes[name] = edit.create_material_expression(material, cls, -620, len(nodes) * 105)
     nodes["Grazing"].set_editor_property("exponent", 1.)
     nodes["Grazing"].set_editor_property("base_reflect_fraction", 0.)
-    nodes["Depth"].set_editor_property("fade_distance_default", 8.)
+    nodes["Depth"].set_editor_property("fade_distance_default", 12.)
     for name, default in (("Outer", 0.), ("Phase", 0.), ("Front", .68), ("Covered", 1.1),
                           ("Pulse", 0.), ("Gain", 1.)):
         node = edit.create_material_expression(material, u.MaterialExpressionScalarParameter, -620, len(nodes) * 105)
@@ -111,7 +115,7 @@ class AuraSuppressionPreview:
 
         self.layers = []
         material = build_material()
-        for outer, label in enumerate(("Blaue Kontur", "Blauer Nebelsaum")):
+        for outer, label in enumerate(("Körpernaher Dunst", "Äußerer Nebelsaum")):
             layer = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin, rotation)
             layer.set_actor_label(f"Aura Unterdrückung – {label}")
             shell = layer.skeletal_mesh_component
@@ -138,7 +142,7 @@ class AuraSuppressionPreview:
         descend = ease(released / .56)
         front = .73 - .80 * descend
         covered = .73 + .42 * ease(released / .30) if released else -1.
-        pulse = prep * (1. - descend) * (1. + .17 * sin(released * 12.))
+        pulse = prep * (1. - descend)
         gain = prep * ease((self.finish - age) / .48)
         for layer, instance in self.layers:
             layer.set_is_temporarily_hidden_in_editor(gain <= .001)
