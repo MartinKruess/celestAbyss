@@ -8,6 +8,7 @@
 class UDynamicMeshComponent;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
+class USkeletalMeshComponent;
 class UStaticMeshComponent;
 
 enum class EDruidLook : uint8
@@ -15,7 +16,8 @@ enum class EDruidLook : uint8
     ShacklesGust, ShacklesGrip, SkyGather, SkyImpact, ManaGather, ManaBurst,
     Rain, RainSteam, Vacuum, PressureWave, Elements, PunishingLight, HeavenJudgement, HolyDestruction,
     FaithWings, HolyCrossGather, HolyCrossFlight, HolyCrossImpact, NovaGather, DivineNova,
-    AuraSuppression, SanctifiedBarrier, AuroraGather, AuroraWave
+    AuraSuppression, SanctifiedBarrier, AuroraGather, AuroraWave,
+    AuraSuppressionGather, SanctifiedBarrierGather
 };
 
 USTRUCT()
@@ -59,6 +61,8 @@ private:
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Particles;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> ParticleTint;
     UPROPERTY() TObjectPtr<class UPointLightComponent> ImpactLight;
+    UPROPERTY() TArray<TObjectPtr<USkeletalMeshComponent>> AuraMeshes;
+    UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> AuraTints;
     TArray<FVector4> Seeds;
     double LastStreamAge = -1.;
     FVector LastGust = FVector::ZeroVector;
@@ -81,7 +85,8 @@ private:
     void RenderFaithWings(double Age);
     void RenderHolyCross(double Age);
     void RenderDivineNova(double Age);
-    void RenderLightWard(double Age);
+    void RenderAuraSuppression(double Age);
+    void RenderSanctifiedBarrier(double Age);
     void RenderAuroraGather(double Age);
     void RenderAuroraWave(double Age);
     void SetAtlasTile(int32 Index, int32 X, int32 Y, int32 Width, int32 Height);

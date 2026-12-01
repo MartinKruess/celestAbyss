@@ -7,6 +7,7 @@
 #include "CelestPlayerController.h"
 #include "CelestCreature.h"
 #include "CelestDevMap.h"
+#include "CelestDruidPresentation.h"
 #include "Engine/DamageEvents.h"
 #include "CelestHealerIceVisual.h"
 #include "CelestHealingVisual.h"
@@ -26,13 +27,14 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  if(!FParse::Value(FCommandLine::Get(),TEXT("CelestLearningFixtures="),Path)||!FFileHelper::LoadFileToString(Text,*Path)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Cases))return false;
  TMap<int32, FCelestSkillSummary> PeacefulSkills;
  FCelestAdmission A;TMap<int32,FCelestSkillSummary> Skills;
- FCelestSkillSummary Barrier;
+ FCelestSkillSummary Barrier, AuraBuff;
  for(const auto& V:Cases){FString J;FJsonSerializer::Serialize(V->AsObject().ToSharedRef(),TJsonWriterFactory<>::Create(&J));FCelestAdmission Candidate;if(!TestTrue(TEXT("Full admission accepts server-only area plans"),CelestPlayProtocol::ParseAdmission(J,Candidate)))return false;if(Candidate.Character.ClassKey==TEXT("druid"))A=Candidate;for(const auto& Skill : Candidate.Skills)
      if (Skill.Number==14 || Skill.Number==41 || Skill.Number==75 || Skill.Number==136 ||
          Skill.Number==137 || Skill.Number==150 || Skill.Number==250) PeacefulSkills.Add(Skill.Number,Skill);
  for(auto Skill:Candidate.Skills)
  {
      if(Skill.Number==228) Barrier=Skill;
+     if(Skill.Number==165 && Candidate.Character.ClassKey==TEXT("luminet")) AuraBuff=Skill;
      if(!Skill.ProjectileRanks.IsEmpty()&&!Skill.ProjectileRanks[0].AreaExecutionJson.IsEmpty()){Skill.LearnedLevel=Skill.ProjectileRanks.Num();Skill.bLearnedLevelKnown=true;for(auto& R:Skill.ProjectileRanks)R.HitEffects.bGuaranteedHit=true;Skills.Add(Skill.Number,Skill);}
  }}
  TestEqual(TEXT("All twenty-eight defined plans cross real admission protocol"),Skills.Num(),28);
@@ -222,6 +224,13 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
      TestEqual(TEXT("Aurora excludes creatures outside the rectangle"),AuroraOutside->Health,1e7);
  }
  AuroraAim->Destroy();AuroraEdge->Destroy();AuroraOutside->Destroy();
+ const auto WardCount = [&]()
+ {
+     int32 Count = 0;
+     for (TActorIterator<ACelestDruidPresentation> Visual(W); Visual; ++Visual)
+         if (Visual->GetOwner() == C && !Visual->IsActorBeingDestroyed()) ++Count;
+     return Count;
+ };
  if (TestEqual(TEXT("Barrier rank crosses the normal admission path"),Barrier.MovementBuffRanks.Num(),1))
  {
      Barrier.LearnedLevel=1;Barrier.bLearnedLevelKnown=true;
@@ -234,12 +243,36 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
      };
      const double MagicBefore=Incoming({0.,25.}), PhysicalBefore=Incoming({25.,0.});
      TestTrue(TEXT("Barrier activation succeeds without a creature target"),State->ActivateMovementBuff(228,1,9));
+     TestEqual(TEXT("Confirmed barrier spawns one character-owned visual"),WardCount(),1);
+     State->SyncLightmageWardVisuals();
+     TestEqual(TEXT("Refreshing a barrier does not duplicate its visual"),WardCount(),1);
      TestTrue(TEXT("Barrier reduces magical damage by exactly twenty percent"),
          MagicBefore>0. && FMath::IsNearlyEqual(Incoming({0.,25.}),MagicBefore*.8,.001));
      TestEqual(TEXT("Barrier leaves physical damage alone"),Incoming({25.,0.}),PhysicalBefore);
      W->TimeSeconds+=9.01;
      TestEqual(TEXT("An expired barrier no longer protects"),Incoming({0.,25.}),MagicBefore);
      State->RefreshMovementBuffs();
+     TestEqual(TEXT("Barrier expiry removes its visual"),WardCount(),0);
+ }
+ if (TestTrue(TEXT("Aura ranks cross the normal admission path"),!AuraBuff.MovementBuffRanks.IsEmpty()))
+ {
+     AuraBuff.LearnedLevel=1;AuraBuff.bLearnedLevelKnown=true;
+     State->Skills.Add(AuraBuff);
+     State->Character.ClassKey=TEXT("luminet");
+     State->Mana.Current=State->Mana.Maximum;
+     C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+     C->StartMovementBuffCast(AuraBuff);
+     TestEqual(TEXT("Aura begins with one gathering visual"),WardCount(),1);
+     C->CancelSkillCast();
+     TestEqual(TEXT("An interrupted cast removes its gathering visual"),WardCount(),0);
+     C->StartMovementBuffCast(AuraBuff);
+     C->CompleteMovementBuffCast();
+     TestEqual(TEXT("A confirmed cast replaces gathering with a single active aura"),WardCount(),1);
+     W->TimeSeconds+=AuraBuff.MovementBuffRanks[0].DurationSeconds+.01;
+     State->RefreshMovementBuffs();
+     TestEqual(TEXT("Aura expiry removes its visual"),WardCount(),0);
+     State->Character.ClassKey=TestClass;
+     State->Mana.Current=State->Mana.Maximum;
  }
  C->SetActorLocation({3000,0,100});
  auto* First=Spawn({3200,0,100});auto* Second=Spawn({3300,0,100});auto* Behind=Spawn({2900,0,100});auto Rank=Skills[8].ProjectileRanks.Last();Rank.CastSeconds=0;const double ManaBefore=State->Mana.Current;FCelestToolbarSkill Binding;Binding.Bar=1;Binding.Index=0;Binding.Number=8;State->Progress.ToolbarSkills={Binding};State->Skills.FindByPredicate([](const auto& X){return X.Number==8;})->ProjectileRanks.Last().CastSeconds=0;

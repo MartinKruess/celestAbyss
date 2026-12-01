@@ -137,6 +137,7 @@ public:
     UPROPERTY(ReplicatedUsing=OnStatsChanged, BlueprintReadOnly, Category="Celest|Skills") int32 SkillCatalogCount = -1;
     UFUNCTION(BlueprintPure, Category="Celest|Diagnostics") FString CharacterDataReport() const;
     void Load(const FCelestAdmission& Admission);
+    void SyncLightmageWardVisuals(int32 FreshSkill = 0);
     void Deactivate();
     FCelestPlayState Snapshot() const;
     bool GrantExperience(int64 Amount);
@@ -153,6 +154,8 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") bool SpendMana(double Amount);
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Celest|Stats") void RestoreMana(double Amount);
 private:
+    TWeakObjectPtr<class ACelestDruidPresentation> AuraSuppressionVisual;
+    TWeakObjectPtr<class ACelestDruidPresentation> SanctifiedBarrierVisual;
     TMap<FName,double> LightSwordFieldEnds;
     FCelestStatProfile Profile;
     TMap<FName, TArray<FCelestStatBonus>> Sources;

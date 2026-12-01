@@ -151,9 +151,14 @@ void ACelestDruidPresentation::ShowAuroraWave(UWorld& World, FVector Point, doub
 ACelestDruidPresentation* ACelestDruidPresentation::SpawnVisual(UWorld& World, FVector Point, FDruidVisualStart Visual)
 {
     FTransform Transform(FRotator::ZeroRotator, Point);
-    auto* Actor = World.SpawnActorDeferred<ACelestDruidPresentation>(StaticClass(), Transform);
+    const auto Look = EDruidLook(Visual.Look);
+    const bool bWard = Look == EDruidLook::AuraSuppression || Look == EDruidLook::AuraSuppressionGather ||
+                       Look == EDruidLook::SanctifiedBarrier || Look == EDruidLook::SanctifiedBarrierGather;
+    auto* Actor = World.SpawnActorDeferred<ACelestDruidPresentation>(
+        StaticClass(), Transform, bWard ? Visual.Subject.Get() : nullptr);
     if (!Actor)
         return nullptr;
+    Actor->bNetUseOwnerRelevancy = bWard;
     Visual.Started = World.GetTimeSeconds();
     Actor->Start = Visual;
     Actor->FinishSpawning(Transform);
@@ -345,11 +350,12 @@ void ACelestDruidPresentation::OnRep_Start()
         Add(Plane, CrossAtlas);
         SetAtlasTile(2, 672, 326, 216, 228);
         break;
-    case EDruidLook::AuraSuppression: case EDruidLook::SanctifiedBarrier:
-        Add(Plane, CrossAtlas);
-        SetAtlasTile(0, 672, 326, 216, 228);
-        if (EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrier)
-            Add(Sphere, Vacuum);
+    case EDruidLook::AuraSuppression: case EDruidLook::AuraSuppressionGather:
+        // The character mesh may arrive after the initial visual payload.
+        break;
+    case EDruidLook::SanctifiedBarrier: case EDruidLook::SanctifiedBarrierGather:
+        Add(TEXT("/Game/Combat/VFX/LightmageSkills/SM_SanctifiedBarrierPreview.SM_SanctifiedBarrierPreview"),
+            TEXT("/Game/Combat/VFX/LightmageSkills/M_SanctifiedBarrierPreview.M_SanctifiedBarrierPreview"));
         break;
     case EDruidLook::AuroraGather:
         for (int32 I = 0; I < 3; ++I) Add(Sphere, Glow);
@@ -375,6 +381,7 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
         SetActorTickEnabled(false);
         for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
         for (UDynamicMeshComponent* Stream : Streams) Stream->SetVisibility(false);
+        for (USkeletalMeshComponent* Mesh : AuraMeshes) Mesh->SetVisibility(false);
         if (Particles) Particles->SetVisibility(false);
         if (ImpactLight) ImpactLight->SetVisibility(false);
         return;
@@ -394,7 +401,8 @@ void ACelestDruidPresentation::Tick(float DeltaSeconds)
     case EDruidLook::HolyCrossGather: case EDruidLook::HolyCrossFlight: case EDruidLook::HolyCrossImpact:
         RenderHolyCross(Age); break;
     case EDruidLook::NovaGather: case EDruidLook::DivineNova: RenderDivineNova(Age); break;
-    case EDruidLook::AuraSuppression: case EDruidLook::SanctifiedBarrier: RenderLightWard(Age); break;
+    case EDruidLook::AuraSuppression: case EDruidLook::AuraSuppressionGather: RenderAuraSuppression(Age); break;
+    case EDruidLook::SanctifiedBarrier: case EDruidLook::SanctifiedBarrierGather: RenderSanctifiedBarrier(Age); break;
     case EDruidLook::AuroraGather: RenderAuroraGather(Age); break;
     case EDruidLook::AuroraWave: RenderAuroraWave(Age); break;
     }
@@ -515,31 +523,87 @@ void ACelestDruidPresentation::RenderDivineNova(double Age)
         Tints[2]->SetScalarParameterValue(TEXT("Brightness"), Ring);
 }
 
-void ACelestDruidPresentation::RenderLightWard(double Age)
+void ACelestDruidPresentation::RenderSanctifiedBarrier(double Age)
 {
     const auto* Subject = Start.Subject.Get();
-    if (!IsValid(Subject) || Subject->IsHidden())
+    const bool bGather = EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrierGather;
+    const double Growth = bGather ? Ease(Age / Start.Duration) : 1.;
+    const double Gain = IsValid(Subject) && !Subject->IsHidden()
+        ? Growth * (bGather ? 1. : Ease((Start.Duration - Age) / .40)) : 0.;
+    if (Gain <= .001 || !Tints[0] || !Pieces[0]->GetStaticMesh())
     {
-        for (UStaticMeshComponent* Piece : Pieces) Piece->SetVisibility(false);
+        Pieces[0]->SetVisibility(false);
         return;
     }
-    const bool bBarrier = EDruidLook(Start.Look) == EDruidLook::SanctifiedBarrier;
-    const FVector Floor = Ground(*Subject);
-    const double Envelope = Ease(Age / .17) * Ease((Start.Duration - Age) / .36);
-    const double Diameter = bBarrier ? 8. : FMath::Lerp(2.35, .55, Ease(Age / Start.Duration));
-    const double Brightness = Envelope * (bBarrier ? .65 : 1.15);
-    Place(0, Floor + Up * 5., FVector(Diameter, Diameter, 1.), FRotator::ZeroRotator, Age, Brightness);
-    if (Tints[0])
-        Tints[0]->SetScalarParameterValue(TEXT("Brightness"), Brightness);
-    if (bBarrier)
+
+    const FVector Feet = Subject->GetActorLocation() - Up * (Subject->GetSimpleCollisionHalfHeight() - 3.);
+    const double RadiusScale = .19 + .81 * Growth;
+    Pieces[0]->SetWorldTransform(FTransform(FQuat::Identity, Feet, FVector(RadiusScale, RadiusScale, 1.)));
+    Pieces[0]->SetVisibility(true);
+    Tints[0]->SetScalarParameterValue(TEXT("Phase"), Age);
+    Tints[0]->SetScalarParameterValue(TEXT("Gain"), Gain);
+    Tints[0]->SetScalarParameterValue(TEXT("Front"), .024 + 1.056 * Growth);
+}
+
+void ACelestDruidPresentation::RenderAuraSuppression(double Age)
+{
+    const auto* Subject = Start.Subject.Get();
+    auto* Body = IsValid(Subject) ? Subject->FindComponentByClass<USkeletalMeshComponent>() : nullptr;
+    if (!Body || !Body->GetSkeletalMeshAsset() || !Body->IsVisible() || Subject->IsHidden())
     {
-        Place(1, Floor, FVector(8., 8., 4.8), FRotator::ZeroRotator, Age, .32 * Envelope);
-        if (Tints[1])
+        for (USkeletalMeshComponent* Mesh : AuraMeshes) Mesh->SetVisibility(false);
+        return;
+    }
+
+    const bool bGather = EDruidLook(Start.Look) == EDruidLook::AuraSuppressionGather;
+    // Size is a presentation flag for a fresh activation. Restored buffs show only the contour.
+    const double Descend = !bGather && Start.Size > .5f ? Ease(Age / .56) : 1.;
+    const double Front = bGather ? .73 : .73 - .80 * Descend;
+    const double Covered = bGather ? -1. : Start.Size > .5f ? .73 + .42 * Ease(Age / .30) : 1.15;
+    const double Pulse = bGather ? Ease(Age / Start.Duration) : 1. - Descend;
+    const double Gain = bGather ? Pulse : Ease((Start.Duration - Age) / .48);
+    SetActorTransform(Body->GetComponentTransform());
+
+    for (int32 Index = 0; Index < 2; ++Index)
+    {
+        const bool bMist = Index == 1;
+        const bool bVisible = Gain > .001 && (!bMist || (!bGather && Pulse > .001));
+        if (!bVisible)
         {
-            Tints[1]->SetScalarParameterValue(TEXT("Burst"), 1.);
-            Tints[1]->SetScalarParameterValue(TEXT("FloorZ"), Floor.Z);
-            Tints[1]->SetScalarParameterValue(TEXT("Turn"), Age * .9);
+            if (AuraMeshes.IsValidIndex(Index)) AuraMeshes[Index]->SetVisibility(false);
+            continue;
         }
+        if (!AuraMeshes.IsValidIndex(Index))
+        {
+            auto* Surface = LoadSurface(TEXT("/Game/Combat/VFX/LightmageSkills/M_AuraSuppressionPreview.M_AuraSuppressionPreview"));
+            if (!Surface)
+                return;
+            auto* Mesh = NewObject<USkeletalMeshComponent>(this);
+            Mesh->SetupAttachment(GetRootComponent());
+            Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            Mesh->SetCastShadow(false);
+            Mesh->SetCanEverAffectNavigation(false);
+            Mesh->RegisterComponent();
+            AuraMeshes.Add(Mesh);
+            auto* Tint = UMaterialInstanceDynamic::Create(Surface, Mesh);
+            Tint->SetScalarParameterValue(TEXT("Outer"), bMist ? 1.f : 0.f);
+            AuraTints.Add(Tint);
+        }
+        auto* Mesh = AuraMeshes[Index].Get();
+        auto* Tint = AuraTints[Index].Get();
+        if (Mesh->GetSkeletalMeshAsset() != Body->GetSkeletalMeshAsset())
+        {
+            Mesh->SetSkeletalMeshAsset(Body->GetSkeletalMeshAsset());
+            for (int32 Slot = 0; Slot < Mesh->GetNumMaterials(); ++Slot)
+                Mesh->SetMaterial(Slot, Tint);
+        }
+        Mesh->SetLeaderPoseComponent(Body);
+        Mesh->SetVisibility(true);
+        Tint->SetScalarParameterValue(TEXT("Phase"), Age);
+        Tint->SetScalarParameterValue(TEXT("Front"), Front);
+        Tint->SetScalarParameterValue(TEXT("Covered"), Covered);
+        Tint->SetScalarParameterValue(TEXT("Pulse"), Pulse);
+        Tint->SetScalarParameterValue(TEXT("Gain"), Gain);
     }
 }
 

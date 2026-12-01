@@ -10,6 +10,8 @@ HEIGHT = 455.
 FOLDER = "/Game/Combat/VFX/LightmageSkills"
 MATERIAL_NAME = "M_SanctifiedBarrierPreview"
 MATERIAL_PATH = FOLDER + "/" + MATERIAL_NAME
+MESH_PATH = FOLDER + "/SM_SanctifiedBarrierPreview"
+MESH_RADIUS = 400.
 
 LIGHT = """
 float height = UV.y;
@@ -118,7 +120,7 @@ def dome_cells():
         yield site, corners
 
 
-def build_dome(mesh, radius, height):
+def build_dome(mesh):
     vertices, uv, triangles = [], [], []
     for site, corners in dome_cells():
         # A radial UV gradient puts the luminous seam at the perimeter
@@ -132,7 +134,7 @@ def build_dome(mesh, radius, height):
         points.extend(unit(site + p) for p in points[1:])
         for index, point in enumerate(points):
             profile = 1. - .10 * max(0., point.z)
-            vertices.append(u.Vector(radius * point.x * profile, radius * point.y * profile, height * point.z))
+            vertices.append(u.Vector(MESH_RADIUS * point.x * profile, MESH_RADIUS * point.y * profile, HEIGHT * point.z))
             distance = 0. if index == 0 else 1. if index <= perimeter else .5
             uv.append(u.Vector2D(distance, point.z))
         for index in range(perimeter):
@@ -148,6 +150,23 @@ def build_dome(mesh, radius, height):
     u.GeometryScript_MeshEdits.append_buffers_to_mesh(mesh, buffers)
 
 
+def build_mesh(material):
+    assets = u.EditorAssetLibrary
+    if assets.does_asset_exist(MESH_PATH):
+        return u.load_asset(MESH_PATH)
+    mesh = u.DynamicMesh()
+    build_dome(mesh)
+    options = u.GeometryScriptCreateNewStaticMeshAssetOptions()
+    options.enable_collision = False
+    asset, result = u.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(mesh, MESH_PATH, options)
+    assert asset and result == u.GeometryScriptOutcomePins.SUCCESS
+    bounds = asset.get_bounds().box_extent
+    assert abs(bounds.x - MESH_RADIUS) < 8 and abs(bounds.y - MESH_RADIUS) < 8, bounds
+    asset.set_material(0, material)
+    assert assets.save_loaded_asset(asset, False)
+    return asset
+
+
 class SanctifiedBarrierPreview:
     def __init__(self, actors, origin, skill, scale=1.):
         self.cast = skill["castTimeSeconds"]
@@ -161,14 +180,17 @@ class SanctifiedBarrierPreview:
             u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"))
         figure.skeletal_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 
-        self.dome = actors.spawn_actor_from_class(u.DynamicMeshActor, origin + u.Vector(0, 0, 3.))
+        self.dome = actors.spawn_actor_from_class(u.StaticMeshActor, origin + u.Vector(0, 0, 3.))
         self.dome.set_actor_label("Geheiligte Barriere – Goldkuppel")
-        component = self.dome.get_dynamic_mesh_component()
+        component = self.dome.static_mesh_component
+        material = build_material()
+        component.set_static_mesh(build_mesh(material))
+        component.set_mobility(u.ComponentMobility.MOVABLE)
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
         component.set_cast_shadow(False)
-        radius = skill["areaSettings"]["radiusMeters"] * 100.
-        build_dome(component.get_dynamic_mesh(), radius * scale, HEIGHT * scale)
-        self.material = component.create_dynamic_material_instance(0, build_material())
+        self.scale = scale
+        self.radius_scale = scale * skill["areaSettings"]["radiusMeters"] * 100. / MESH_RADIUS
+        self.material = component.create_dynamic_material_instance(0, material)
         assert self.material
         self.update(0.)
 
@@ -176,8 +198,8 @@ class SanctifiedBarrierPreview:
         growth = ease(age / self.cast)
         gain = growth * ease((self.finish - age) / .40)
         self.dome.set_is_temporarily_hidden_in_editor(gain <= .001)
-        size = .19 + .81 * growth
-        self.dome.set_actor_scale3d(u.Vector(size, size, 1.))
+        size = self.radius_scale * (.19 + .81 * growth)
+        self.dome.set_actor_scale3d(u.Vector(size, size, self.scale))
         self.material.set_scalar_parameter_value("Gain", gain)
         self.material.set_scalar_parameter_value("Phase", age)
         self.material.set_scalar_parameter_value("Front", .024 + 1.056 * growth)

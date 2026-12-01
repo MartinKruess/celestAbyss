@@ -88,6 +88,7 @@ void ACelestGameMode::Admit(ACelestPlayerController* Controller, const FString& 
         else Mode->RestartPlayer(PC.Get());
         if (!PC->GetPawn())
         { Mode->Disconnect(PC.Get()); PC->ClientAdmissionFailed(TEXT("Spielfigur konnte nicht erzeugt werden.")); return; }
+        State->SyncLightmageWardVisuals();
         CelestCompanions::RestoreSummoned(PC.Get());
         PC->ClientEnteredGame();
         Mode->SpawnInventoryTestItems(PC->GetPawn());

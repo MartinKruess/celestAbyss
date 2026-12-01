@@ -27,6 +27,7 @@ void ACelestPlayerState::EnterDeath()
     DeathExperienceLost=Penalty-FMath::Max<int64>(0,Remaining-Xp);
     Progress.Experience=FMath::Max<int64>(0,Xp-Remaining);Progress.Level=Level;Character.Level=Level;
     ActiveBuffs.Reset();Progress.ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;
+    SyncLightmageWardVisuals();
     GetWorldTimerManager().ClearTimer(BuffExpiryTimer);Sources.Remove(TEXT("active.buffs"));SourceKinds.Remove(TEXT("active.buffs"));
     GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);bHealthRegenerationPaused=false;
     Recalculate();Health.Current=0;

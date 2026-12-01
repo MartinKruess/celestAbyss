@@ -31,9 +31,9 @@ MAP = "/Game/Combat/Previews/L_LightmageEffectReview"
 TAG = "CelestLightmageEffectStation"
 SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
-GAMEPLAY = {8, 74, 117, 165, 211, 213, 215, 216, 217, 218, 231}
-OPEN = {228}
-DRAFTS = {74, 117, 165, 211, 213, 215, 216, 217, 228, 231}
+GAMEPLAY = {8, 74, 117, 165, 211, 213, 215, 216, 217, 218, 228, 231}
+REVIEWED_WARDS = {165, 228}
+DRAFTS = {74, 117, 211, 213, 215, 216, 217, 231}
 
 
 def active_skills():
@@ -44,8 +44,8 @@ def active_skills():
     catalog = json.loads((data / "skills.json").read_text(encoding="utf-8"))
     skills = [row for row in catalog if row["type"] != "passive" and row["nr"] not in STANDARD_COMPANION_SKILLS
               and names.intersection(row["charClass"])]
-    assert {row["nr"] for row in skills} == SHARED.keys() | GAMEPLAY | OPEN, "Lichtmagier-Galeriebestand abgleichen"
-    return sorted(skills, key=lambda row: (0 if row["nr"] in SHARED else 1 if row["nr"] in GAMEPLAY else 2,
+    assert {row["nr"] for row in skills} == SHARED.keys() | GAMEPLAY, "Lichtmagier-Galeriebestand abgleichen"
+    return sorted(skills, key=lambda row: (0 if row["nr"] in SHARED else 2 if row["nr"] == 228 else 1,
                                           9 if row["nr"] == 212 else row["nr"]))
 
 
@@ -56,7 +56,7 @@ def prepare_map(editor, actors, levels, skills):
         assert levels.new_level(MAP), MAP
         captions = {number: (f"Vorhanden: {source}", (140, 228, 246)) for number, source in SHARED.items()}
         captions.update({number: ("Im Spiel · Optik offen", (255, 217, 149)) for number in GAMEPLAY})
-        captions.update({number: ("Spielanbindung offen", (255, 180, 153)) for number in OPEN})
+        captions.update({number: ("VFX im Spiel", (140, 228, 246)) for number in REVIEWED_WARDS})
         build(actors, skills, camera, station_tag=TAG, folder_name="Lichtmagier-Skills", captions=captions)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
         assert levels.save_current_level(), MAP
@@ -187,8 +187,9 @@ def open_review(focus=None, *, build_only=False, capture=False):
     report.mkdir(parents=True, exist_ok=True)
     (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
         {"number": n, "name": rows[n]["skillName_de"], "position": at.to_tuple(),
-         "previewSource": "Erster VFX-Entwurf" if n in DRAFTS else SHARED.get(n),
-         "runtime": n not in OPEN} for n, at in stations.items()]}, ensure_ascii=False, indent=2), encoding="utf-8")
+         "previewSource": ("Spieloptik" if n in REVIEWED_WARDS else
+                           "Erster VFX-Entwurf" if n in DRAFTS else SHARED.get(n)),
+         "runtime": n in GAMEPLAY or n in SHARED} for n, at in stations.items()]}, ensure_ascii=False, indent=2), encoding="utf-8")
     u.log(f"LIGHTMAGE_GALLERY_READY stations={len(stations)} reusable={len(SHARED)}")
     if build_only:
         return
@@ -203,10 +204,15 @@ def open_review(focus=None, *, build_only=False, capture=False):
             hidden_captions.append(actor)
             actor.set_is_temporarily_hidden_in_editor(True)
             continue
-        if not any(text.startswith(f"{number:03d} ") for number in DRAFTS):
+        prefix = text[:3]
+        if not prefix.isdecimal():
+            continue
+        number = int(prefix)
+        if number not in DRAFTS | REVIEWED_WARDS or not text.startswith(prefix + " "):
             continue
         caption = pool.spawn_actor_from_class(u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
-        caption.text_render.set_text(f"{text[:3]}  ·  VFX-Entwurf")
+        status = "VFX im Spiel" if number in REVIEWED_WARDS else "VFX-Entwurf"
+        caption.text_render.set_text(f"{prefix}  ·  {status}")
         caption.text_render.set_world_size(29)
         caption.text_render.set_text_material(actor.text_render.get_material(0))
         caption.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)

@@ -19,6 +19,11 @@
 
 namespace
 {
+bool HasLightmageAura(const ACelestPlayerState& State)
+{
+    return State.Character.ClassKey == TEXT("luminet") || State.Character.ClassKey == TEXT("lightmage");
+}
+
 void AppendBuffBonuses(const FCelestActiveBuff& B,const FCelestMovementBuffRank& R,TArray<FCelestStatBonus>& Out)
 {
     Out.Append(R.Bonuses);
@@ -68,7 +73,33 @@ bool ACelestPlayerState::ActivateMovementBuff(int32 Number,int32 Level,double Du
     auto ProposedSources=Sources;ProposedSources.Add(TEXT("active.buffs"),Bonuses);
     FCelestStatsSnapshot Check;if(!CelestStats::Calculate(Profile,Progress.Level,ProposedSources,Check))return false;
     if(!bApply)return true;
-    ActiveBuffs=MoveTemp(ProposedBuffs);RefreshMovementBuffs();if(R.bStealth){GetWorldTimerManager().SetTimer(StealthTimer,this,&ACelestPlayerState::ProcessStealth,.025f,true);ProcessStealth();}return true;
+    ActiveBuffs=MoveTemp(ProposedBuffs);
+    if (!Restored && (Number == 165 || Number == 228))
+        SyncLightmageWardVisuals(Number);
+    RefreshMovementBuffs();if(R.bStealth){GetWorldTimerManager().SetTimer(StealthTimer,this,&ACelestPlayerState::ProcessStealth,.025f,true);ProcessStealth();}return true;
+}
+
+void ACelestPlayerState::SyncLightmageWardVisuals(int32 FreshSkill)
+{
+    if (!HasAuthority() || !GetWorld())
+        return;
+    auto* Pawn = bCharacterLoaded && !bDead ? GetPawn() : nullptr;
+    const double Now = GetWorld()->GetTimeSeconds();
+    const auto Sync = [&](int32 Skill, EDruidLook Look, bool bApplies, TWeakObjectPtr<ACelestDruidPresentation>& Visual)
+    {
+        const auto* Buff = Pawn && bApplies ? ActiveBuffs.FindByPredicate([=](const auto& Entry)
+            { return Entry.Number == Skill && Entry.Until > Now; }) : nullptr;
+        if (auto* Current = Visual.Get(); Current && (!Buff || Current->GetOwner() != Pawn || Skill == FreshSkill))
+        {
+            Current->Destroy();
+            Visual.Reset();
+        }
+        if (Buff && !Visual.IsValid())
+            Visual = ACelestDruidPresentation::Show(*GetWorld(), Look, Pawn->GetActorLocation(), Buff->Until - Now,
+                                                   Pawn, Skill == FreshSkill ? 1. : 0.);
+    };
+    Sync(165, EDruidLook::AuraSuppression, HasLightmageAura(*this), AuraSuppressionVisual);
+    Sync(228, EDruidLook::SanctifiedBarrier, true, SanctifiedBarrierVisual);
 }
 
 void ACelestPlayerState::RefreshMovementBuffs()
@@ -77,6 +108,7 @@ void ACelestPlayerState::RefreshMovementBuffs()
     const double Now=GetWorld()->GetTimeSeconds();double Next=86400.;MovementBuffPoints=0;MovementBuffFraction=0;
     const bool LastStandEnded=ActiveBuffs.ContainsByPredicate([=](const auto& B){return B.Number==177&&B.Until<=Now;});
     ActiveBuffs.RemoveAll([=](const auto& B){return B.Until<=Now;});
+    SyncLightmageWardVisuals();
     TArray<FCelestStatBonus> Bonuses;
     for(const auto& B:ActiveBuffs)
     {
@@ -130,6 +162,11 @@ void ACelestCharacter::StartMovementBuffCast(const FCelestSkillSummary& Skill,AC
     CastAction.HealingLevel=0;
     CastingSkill=Skill.Number;CastAction.BuffLevel=Skill.LearnedLevel;CastAction.Target.Reset();bWantsToRun=false;
     BeginSkillAction(Rank.CastSeconds);
+    if (Rank.CastSeconds > 0. && (Skill.Number == 228 || (Skill.Number == 165 && HasLightmageAura(*S))))
+    {
+        const auto Look = Skill.Number == 228 ? EDruidLook::SanctifiedBarrierGather : EDruidLook::AuraSuppressionGather;
+        DruidGathering = ACelestDruidPresentation::Show(*GetWorld(), Look, GetActorLocation(), Rank.CastSeconds, this);
+    }
     if(Rank.CastSeconds<=0)CompleteSkillCast();
     else GetWorldTimerManager().SetTimer(CastAction.Timer,this,&ACelestCharacter::CompleteSkillCast,Rank.CastSeconds,false);
 }
@@ -168,11 +205,6 @@ void ACelestCharacter::CompleteMovementBuffCast()
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::Elements, GetActorLocation(), 2.19, this);
     else if(Number==74 && bActivated)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::FaithWings, GetActorLocation(), 1.55, this);
-    else if(Number==165 && bActivated &&
-            (S->Character.ClassKey==TEXT("luminet") || S->Character.ClassKey==TEXT("lightmage")))
-        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::AuraSuppression, GetActorLocation(), .86, this);
-    else if(Number==228 && bActivated)
-        ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::SanctifiedBarrier, GetActorLocation(), R.DurationSeconds, this);
     else if(Number==240)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Permafrost));
     else if(Number==242)MulticastBodyBuffActivated(uint8(ECelestBodyBuffStyle::Assimilation));
     else if(bMovementVisual)MulticastMovementBuffActivated();

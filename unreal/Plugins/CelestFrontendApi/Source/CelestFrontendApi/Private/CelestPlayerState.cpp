@@ -58,6 +58,7 @@ void ACelestPlayerState::Load(const FCelestAdmission& Admission)
     bDead=Progress.bDead||(Progress.bHasVitals&&Progress.CurrentHealth<=0);
     Progress.bDead=bDead;DeathScreenAt=0;DeathExperienceLost=0;
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
+    SyncLightmageWardVisuals();
     GetWorldTimerManager().ClearTimer(PassiveDrainTimer);PassiveDrainRank=0;NextPassiveDrainAt=0;
     TargetPassiveActions.Reset();ElementalAttackCount=0;
     Sources.Empty(); SourceKinds.Empty(); Health = {}; Mana = {}; Stamina = {}; StaminaRecoveryDelay=0; SkillCooldowns.Reset();
@@ -92,6 +93,7 @@ void ACelestPlayerState::Deactivate()
     TargetPassiveActions.Reset();ElementalAttackCount=0;
     GetWorldTimerManager().ClearTimer(PassiveDrainTimer);PassiveDrainRank=0;NextPassiveDrainAt=0;
     ActiveBuffs.Reset();MovementBuffPoints=0;MovementBuffFraction=0;GetWorldTimerManager().ClearTimer(BuffExpiryTimer);
+    SyncLightmageWardVisuals();
     GetWorldTimerManager().ClearTimer(RegenerationTimer); GetWorldTimerManager().ClearTimer(HealthRecoveryTimer);
     ForceNetUpdate();
 }

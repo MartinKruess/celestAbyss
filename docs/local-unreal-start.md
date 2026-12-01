@@ -119,15 +119,15 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| VFX-Entwurf in der Galerie | Festigung des Glaubens (74), Urteil des Himmels (117), Aura Unterdrückung (165), Aurora Wellen (211), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Geheiligte Barriere (228), Luminus (231) |
+| Galerievorschau mit Spielanbindung | Aura Unterdrückung (165), Geheiligte Barriere (228) |
+| Weitere im Spiel angebundene Effektvorschauen | Festigung des Glaubens (74), Urteil des Himmels (117), Aurora Wellen (211), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Luminus (231) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Licht kristallenes Gefängnis (218) |
 
-Aura Unterdrückung zeigt im Spiel beim erfolgreichen Cast einen kurz
-zusammenlaufenden goldenen Ring. Der Galerieentwurf lässt einen blauen
-Lichtimpuls mit einem kurzen Nebelsaum vom Oberkörper bis zu den Füßen
-absinken. Während der Wirkung bleibt eine dezente blaue Kontur etwa 3 cm
-über dem Charakter. Die Galerie zeigt die Daueranzeige in einer kurzen
-Schleife. Die Skilldefinition gibt 180 Sekunden Wirkungsdauer vor.
+Aura Unterdrückung sammelt beim Cast blaues Licht am Oberkörper. Nach
+bestätigter Freigabe sinkt der Lichtimpuls mit kurzem Nebelsaum bis zu den
+Füßen. Während der 180 Sekunden Wirkungsdauer folgt eine dezente blaue Kontur
+etwa 3 cm über dem Charakter dem animierten Mesh. Die Galerieschleife zeigt
+die Daueranzeige verkürzt.
 
 Aurora Wellen richtet eine feste
 Fläche von 6 × 4 m ab dem Caster zum ausgewählten Gegner aus. Nach 1,5 s
@@ -151,12 +151,12 @@ Schadenswerte gelten weiterhin.
 Die Geheiligte Barriere folgt dem Caster für 9 s und reduziert seinen
 magischen Trefferschaden um 20 %. Der sichtbare Radius beträgt 4 m. Der Schutz
 weiterer Verbündeter hängt an der Gruppenzuordnung auf dem Dedicated.
-Die Galerie zeigt einen neuen Entwurf mit transparenter Goldkuppel, einem
+Galerie und Spiel zeigen eine transparente Goldkuppel mit einem
 leuchtenden Bodenrand und hellen Kanten um die fünf- und sechseckigen Felder.
-Sie wächst während der 0,3 Sekunden Castzeit von den Füßen des Wirkers nach
+Sie wächst während der Castzeit von den Füßen des Wirkers nach
 oben. Die Einzelansicht zeigt den Spielradius von 4 m. In der Galerieübersicht
-ist die Kuppel verkleinert. Die Goldkuppel wartet auf Sichtabnahme für die
-Übernahme in die Spielausführung.
+ist die Kuppel verkleinert. Die später besprochene Prüfung von Treffern,
+die die Kuppelhülle durchqueren, gehört zur offenen Schutzmechanik.
 
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
@@ -232,6 +232,8 @@ geschlossenen Spielsitzungen in der Entwicklungsdatenbank.
 Beim Luminet-Wechsel lagen zwei bekannte Fehler im vollständigen Node-Testlauf vor.
 Die Butcher-Skillbaumprüfung findet den erwarteten Skill 14 nicht und die
 Rotationsprüfung beanstandet den Cooldown von Schmetterschlag.
+Der Integrationsstand der neuen Aura- und Barriereoptik zeigt dieselben zwei
+Fehler bei 778 bestandenen Node-Tests.
 
 ## Druiden-Effektgalerie
 
