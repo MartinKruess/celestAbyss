@@ -246,11 +246,11 @@ Fehler bei 778 bestandenen Node-Tests.
 
 `/Game/Combat/Previews/L_HerbalistEffectReview` enthält 16 Stationen für
 die aktiven Skills von Kräuterkundler und Hexer. Im Unreal-Editor startet
-`py D:/Projects/celestAbyss/unreal/OpenHerbalistEffectReview.py` die neun
+`py D:/Projects/celestAbyss/unreal/OpenHerbalistEffectReview.py` die zehn
 Vorschauschleifen. Eislanze (29), Lebensessenz (71) und Windschlitzer (221)
 verwenden vorhandene Effekte. Bei Ewigem Eis (46) ist der Frost am Ziel
 als Referenz zu sehen, bei Aura Unterdrückung (165) die Fassung des
-Lichtmagiers. Die übrigen sieben Stationen sind für die Effektgestaltung offen.
+Lichtmagiers. Die übrigen sechs Stationen sind für die Effektgestaltung offen.
 
 `--focus=31` zeigt den Entwurf für Elektrisches Feld im Originaldurchmesser
 von vier Metern. Rechts steht der Wirker außerhalb des Felds. Bei der Freigabe
@@ -258,6 +258,11 @@ seiner kurzen Zauberbewegung lädt sich der Boden um das mittlere Ziel auf.
 Bei der Freigabe und den beiden Ticks auf Stufe 1 entlädt sich die Ladung kurz
 an den Füßen der Ziele im Feld. Dazwischen bleibt ein schwaches Bodenflimmern.
 `--capture` speichert Cast, Anlauf, Kontakt und die Ladung zwischen den Treffern.
+
+`--focus=56` zeigt Geladenen Nebel mit acht Metern Durchmesser. Um das
+anvisierte Ziel breitet sich blauvioletter Bodennebel aus. Beim Entstehen
+springen räumliche Entladungen zu den Gegnern im Nebel. Danach glimmt die
+Ladung im Nebel während der vier Sekunden Laufzeit auf Stufe 1.
 
 `--focus=57` zeigt den Entwurf für Gezielter Blitz. Während der 0,2 Sekunden
 Castzeit sammelt sich blauweißes Licht an der rechten Hand. Nach der Freigabe

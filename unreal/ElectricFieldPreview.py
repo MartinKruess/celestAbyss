@@ -139,12 +139,12 @@ class TargetDischarge:
         self.segments = []
         count = self.GROUND_SEGMENTS + self.CONTACT_SEGMENTS + self.FORK_SEGMENTS
         for index in range(count):
-            actor = static_mesh(pool, cylinder, center, "Elektrisches Feld – räumlicher Zielblitz")
+            actor = static_mesh(pool, cylinder, center, "Elektrischer Zauber – räumlicher Zielblitz")
             actor.static_mesh_component.set_material(0, self.core if index < count - self.FORK_SEGMENTS else self.fork)
             actor.set_is_temporarily_hidden_in_editor(True)
             self.segments.append(actor)
         self.flash = pool.spawn_actor_from_class(u.PointLight, center)
-        self.flash.set_actor_label("Elektrisches Feld – Licht am Kontakt")
+        self.flash.set_actor_label("Elektrischer Zauber – Licht am Kontakt")
         light = self.flash.light_component
         light.set_mobility(u.ComponentMobility.MOVABLE)
         light.set_editor_property("cast_shadows", False)
@@ -241,33 +241,18 @@ class TargetDischarge:
                                                  if since_hit >= self.TRAVEL else 0.)
 
 
-class ElectricFieldPreview:
-    def __init__(self, pool, origin, skill, caster, targets, scale=1.):
-        effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
-        self.cast = skill["castTimeSeconds"]
-        self.interval = effect["intervalSeconds"]
-        self.first_tick = effect["firstTickAfterSeconds"]
-        self.duration = effect["durationSeconds"]
-        self.finish = self.cast + self.duration + .25
-        self.sample = self.cast + self.first_tick + .067
+class ElectricCastPreview:
+    def __init__(self, pool, origin, caster, cast, scale):
+        self.cast = cast
         self.caster = caster.skeletal_mesh_component
         self.scale = scale
         self.clip = u.load_asset(THROW)
         self.caster.set_update_animation_in_editor(True)
         self.caster.override_animation_data(self.clip, False, False, 0., 1.)
         sphere = u.load_asset("/Engine/BasicShapes/Sphere")
-        self.charge = static_mesh(pool, sphere, origin, "Elektrisches Feld – Ladung an der Hand")
+        self.charge = static_mesh(pool, sphere, origin, "Elektrischer Zauber – Ladung an der Hand")
         self.charge_surface = u.MaterialLibrary.create_dynamic_material_instance(self.charge, bolt_material())
         self.charge.static_mesh_component.set_material(0, self.charge_surface)
-
-        plane = u.load_asset("/Engine/BasicShapes/Plane")
-        self.field = static_mesh(pool, plane, origin + u.Vector(0, 0, 2.), "Elektrisches Feld – Bodenentladungen")
-        diameter = 2. * skill["attackArea"]["radiusMeters"] * scale
-        self.field.set_actor_scale3d(u.Vector(diameter, diameter, 1.))
-        self.discharges = [TargetDischarge(pool, target, origin, diameter * 50., scale) for target in targets]
-        self.surface = u.MaterialLibrary.create_dynamic_material_instance(self.field, field_material())
-        self.surface.set_scalar_parameter_value("Duration", self.duration)
-        self.field.static_mesh_component.set_material(0, self.surface)
 
     def update(self, age):
         windup = min(1., age / self.cast)
@@ -284,6 +269,30 @@ class ElectricFieldPreview:
             self.charge.set_actor_scale3d(u.Vector(size, size, size))
             self.charge_surface.set_vector_parameter_value(
                 "LightningColor", u.LinearColor(.9 * strength, 2.9 * strength, 8. * strength, 1.))
+
+
+class ElectricFieldPreview:
+    def __init__(self, pool, origin, skill, caster, targets, scale=1.):
+        effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
+        self.cast = skill["castTimeSeconds"]
+        self.interval = effect["intervalSeconds"]
+        self.first_tick = effect["firstTickAfterSeconds"]
+        self.duration = effect["durationSeconds"]
+        self.finish = self.cast + self.duration + .25
+        self.sample = self.cast + self.first_tick + .067
+        self.cast_preview = ElectricCastPreview(pool, origin, caster, self.cast, scale)
+
+        plane = u.load_asset("/Engine/BasicShapes/Plane")
+        self.field = static_mesh(pool, plane, origin + u.Vector(0, 0, 2.), "Elektrisches Feld – Bodenentladungen")
+        diameter = 2. * skill["attackArea"]["radiusMeters"] * scale
+        self.field.set_actor_scale3d(u.Vector(diameter, diameter, 1.))
+        self.discharges = [TargetDischarge(pool, target, origin, diameter * 50., scale) for target in targets]
+        self.surface = u.MaterialLibrary.create_dynamic_material_instance(self.field, field_material())
+        self.surface.set_scalar_parameter_value("Duration", self.duration)
+        self.field.static_mesh_component.set_material(0, self.surface)
+
+    def update(self, age):
+        self.cast_preview.update(age)
         active = self.cast <= age < self.finish
         self.field.set_is_temporarily_hidden_in_editor(not active)
         if not active:

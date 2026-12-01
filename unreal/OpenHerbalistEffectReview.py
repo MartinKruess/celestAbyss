@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 
 from AuraSuppressionPreview import AuraSuppressionPreview
 from BallLightningPreview import BallLightningPreview
+from ChargedMistPreview import ChargedMistPreview
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from ElectricFieldPreview import ElectricFieldPreview
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
@@ -27,7 +28,7 @@ FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
 GAMEPLAY = {57: "Blitz aus der Hand", 69: "Fliegende Blitzkugel", 112: "Wolke und Blitze"}
-DRAFTS = {31: "Bodenentladungen mit Zielkontakt"}
+DRAFTS = {31: "Bodenentladungen mit Zielkontakt", 56: "Geladener Bodennebel"}
 
 
 def active_skills():
@@ -84,6 +85,22 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
         field_preview = (field.update, field.finish, field.sample)
         if focus == 31:
             return {31: field_preview}
+
+    if focus in (None, 56):
+        mist_origin = focus_origin(stations, 56) if focus else stations[56] + u.Vector(0, 25, 0)
+        scale = 1. if focus else .38
+        caster = preview_target(pool, mist_origin + u.Vector(-480, -66, 0) * scale, "Geladener Nebel – Wirker")
+        caster.set_actor_rotation(u.Rotator(yaw=-82.), False)
+        targets = [
+            preview_target(pool, mist_origin, "Geladener Nebel – Anvisiertes Ziel"),
+            preview_target(pool, mist_origin + u.Vector(158, -116, 0) * scale, "Geladener Nebel – Gegner im Nebel"),
+        ]
+        for figure in (caster, *targets):
+            figure.set_actor_scale3d(u.Vector(scale, scale, scale))
+        mist = ChargedMistPreview(pool, mist_origin, skills[56], caster, targets, scale)
+        mist_preview = (mist.update, mist.finish, mist.sample)
+        if focus == 56:
+            return {56: mist_preview}
 
     if focus in (None, 57):
         lightning_origin = focus_origin(stations, 57) if focus else stations[57]
@@ -151,6 +168,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
         29: (update_lance, lance_cast + 4., lance_cast + .28),
         31: field_preview,
         46: (update_freeze, 2.75, .85),
+        56: mist_preview,
         57: lightning_preview,
         69: ball_preview,
         71: (update_heal, 1.2, .38),
@@ -213,6 +231,9 @@ def open_review(*, capture=False, focus=None):
         elif focus == 31:
             center = origin + u.Vector(-31, 8, 54)
             camera = origin + u.Vector(95, -605, 420)
+        elif focus == 56:
+            center = origin + u.Vector(-37, 10, 78)
+            camera = origin + u.Vector(65, -1050, 510)
         else:
             center = origin + u.Vector(0, 0, 115)
             camera = origin + u.Vector(100, -950, 410)
@@ -296,6 +317,10 @@ def open_review(*, capture=False, focus=None):
         ("elektrisches-feld-puls.png", 0.),
         ("elektrisches-feld-anlauf.png", .04),
         ("elektrisches-feld-kriechen.png", .85),
+    ), 56: (
+        ("geladener-nebel-cast.png", .18),
+        ("geladener-nebel-entladung.png", 0.),
+        ("geladener-nebel-stand.png", -1.32),
     ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
         ("tobender-sturm-aufbau.png", 1.15),
