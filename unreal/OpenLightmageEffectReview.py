@@ -22,6 +22,7 @@ from LightSwordPreview import LightSwordPreview, FINISH as SWORD_FINISH, HIT as 
 from LuminosPreview import LuminosPreview
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from PunishingLightPreview import PunishingLightPreview
+from SanctifiedBarrierPreview import SanctifiedBarrierPreview
 from SkybreakerPreview import SkybreakerPreview
 
 
@@ -31,7 +32,7 @@ SHARED = {212: "Druide", 29: "Druide und Heiler", 36: "Druide und Heiler",
           41: "Standardheilung", 101: "Heiler"}
 GAMEPLAY = {8, 74, 117, 165, 211, 213, 215, 216, 217, 218, 231}
 OPEN = {228}
-DRAFTS = {74, 117, 211, 213, 215, 216, 217, 231}
+DRAFTS = {74, 117, 211, 213, 215, 216, 217, 228, 231}
 
 
 def active_skills():
@@ -149,6 +150,9 @@ def make_previews(actors, editor, stations, skills, focus):
     if focus in (None, 217):
         nova = DivineNovaPreview(actors, stations[217], skills[217], 1. if focus else .72)
         previews[217] = (nova.update, nova.finish, nova.hit + .14)
+    if focus in (None, 228):
+        barrier = SanctifiedBarrierPreview(actors, stations[228], skills[228], scale=.46 if focus is None else 1.)
+        previews[228] = (barrier.update, barrier.finish, barrier.sample)
     if focus in (None, 231):
         luminos = LuminosPreview(actors, stations[231], skills[231])
         # Slow only the gallery playback so the wing poses are easy to inspect.
@@ -191,7 +195,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
         if not isinstance(actor, u.TextRenderActor):
             continue
         text = str(actor.text_render.get_editor_property("text"))
-        if focus in (117, 211, 213, 216, 231) or (focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 ")):
+        if focus in (117, 211, 213, 216, 228, 231) or (focus == 74 and not str(actor.get_folder_path()).startswith("Lichtmagier-Skills/074 ")):
             hidden_captions.append(actor)
             actor.set_is_temporarily_hidden_in_editor(True)
             continue
@@ -210,13 +214,14 @@ def open_review(focus=None, *, build_only=False, capture=False):
         camera = origin + ({74: u.Vector(153, -585, 210), 101: u.Vector(-165, -2310, 940), 212: u.Vector(95, -770, 395),
                             117: u.Vector(38, -420, 575), 211: u.Vector(420, -670, 400),
                             213: u.Vector(-205, -695, 295), 215: u.Vector(-385, -445, 228),
-                            216: u.Vector(-365, 410, 254), 231: u.Vector(355, -470, 510)}.get(focus, u.Vector(55, -775, 305)))
+                            216: u.Vector(-365, 410, 254), 228: u.Vector(-510, -970, 455),
+                            231: u.Vector(355, -470, 510)}.get(focus, u.Vector(55, -775, 305)))
         center = origin + ({101: u.Vector(-175, 0, 750)}.get(
-            focus, u.Vector(0, 0, {74: 126, 117: 95, 212: 190, 213: 205, 216: 132}.get(focus, 85))))
+            focus, u.Vector(0, 0, {74: 126, 117: 95, 212: 190, 213: 205, 216: 132, 228: 155}.get(focus, 85))))
     editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(62 if focus else 66, viewport)
+    levels.set_level_viewport_fov({None: 66, 228: 69}.get(focus, 62), viewport)
     actors.clear_actor_selection_set()
     for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
         u.SystemLibrary.execute_console_command(world, command)
@@ -243,7 +248,7 @@ def open_review(focus=None, *, build_only=False, capture=False):
         elapsed = time.monotonic() - started
         if elapsed < next_frame:
             return
-        next_frame = elapsed + 1. / (60. if focus in (117, 211, 213, 216, 231) else 30.)
+        next_frame = elapsed + 1. / (60. if focus in (117, 211, 213, 216, 228, 231) else 30.)
         hold_pose = capture and (captured_at is None or elapsed < captured_at + .5)
         for update, duration, sample in previews.values():
             update(sample if hold_pose else elapsed % (duration + 1.))
@@ -251,7 +256,8 @@ def open_review(focus=None, *, build_only=False, capture=False):
             captured_at = elapsed
             filename = {74: "faith-wings.png", 117: "heaven-judgement.png", 211: "aurora-waves.png",
                         213: "punishing-light.png", 215: "holy-cross.png",
-                        216: "holy-destruction.png", 231: "luminos.png"}.get(focus, "overview.png")
+                        216: "holy-destruction.png", 228: "sanctified-barrier.png",
+                        231: "luminos.png"}.get(focus, "overview.png")
             u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
     handle = u.register_slate_post_tick_callback(tick)
