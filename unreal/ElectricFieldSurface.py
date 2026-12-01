@@ -1,11 +1,10 @@
-"""Dark stone and low ionized haze for the Electric Field review."""
+"""Fracture pattern and low ionized haze for the Electric Field review."""
 
 import unreal as u
 
 from RagingStormPreview import STORM_FIELD, custom_expression, expression, material, save_material, static_mesh, vector_parameter
 
 
-STONE_SCALE = 3.2
 FRACTURES = """
 struct FractureField
 {
@@ -42,23 +41,6 @@ struct FractureField
 };
 """
 
-STONE = STORM_FIELD + FRACTURES + """
-StormField rock;
-FractureField fracture;
-float2 p = (UV - .5) * STONE_WIDTH;
-float2 cells = fracture.cells(p);
-float sidelight = smoothstep(.008, .076, cells.x);
-float3 v = float3(p * 7.0, 1.0);
-float coarse = rock.noise(v);
-float chips = rock.noise(v * 3.0 + 2.0);
-float grit = rock.noise(v * 10.7 + 7.0);
-float mineral = rock.noise(float3(p * float2(78.0, 29.0), 5.0));
-float grain = .34 + coarse * .44 + chips * .24 + grit * .29 + mineral * .20;
-float seam = lerp(.27 + grit * .27, 1.0, sidelight);
-float3 charcoal = lerp(float3(.025,.033,.043), float3(.073,.081,.090), cells.y * .63 + coarse * .37);
-return charcoal * seam * grain;
-""".replace("STONE_WIDTH", str(STONE_SCALE * 2.))
-
 EDGE_HAZE = STORM_FIELD + """
 StormField wisps;
 float3 w = normalize(float3(SurfaceWS) - float3(EyeWS));
@@ -83,27 +65,6 @@ float opacity = 0.0;
 }
 return opacity * Openness;
 """
-
-
-def stone_material():
-    asset, created = material("M_ElectricFieldReviewStone", u.BlendMode.BLEND_OPAQUE)
-    edit = u.MaterialEditingLibrary
-    prop = u.MaterialProperty.MP_BASE_COLOR
-    if not created:
-        shader = edit.get_material_property_input_node(asset, prop)
-        if shader.get_editor_property("code") != STONE:
-            asset.modify()
-            shader.set_editor_property("code", STONE)
-            save_material(asset)
-        return asset
-    asset.set_editor_property("shading_model", u.MaterialShadingModel.MSM_DEFAULT_LIT)
-    shader = custom_expression(asset, STONE, u.CustomMaterialOutputType.CMOT_FLOAT3,
-                               (("UV", u.MaterialExpressionTextureCoordinate, {}),))
-    rough = expression(asset, u.MaterialExpressionConstant, 150, 140, r=.79)
-    assert edit.connect_material_property(shader, "", prop)
-    assert edit.connect_material_property(rough, "", u.MaterialProperty.MP_ROUGHNESS)
-    save_material(asset)
-    return asset
 
 
 def haze_material():
@@ -136,15 +97,8 @@ def haze_material():
     return asset
 
 
-class FieldSurfacePreview:
-    def __init__(self, pool, origin, radius, scale, show_stone):
-        if show_stone:
-            plane = u.load_asset("/Engine/BasicShapes/Plane")
-            stone = static_mesh(pool, plane, origin + u.Vector(0, 0, .9), "Elektrisches Feld – Steinboden")
-            size = radius * 2. * STONE_SCALE / 100.
-            stone.set_actor_scale3d(u.Vector(size, size, 1.))
-            stone.static_mesh_component.set_material(0, stone_material())
-
+class FieldEdgeHazePreview:
+    def __init__(self, pool, origin, radius, scale):
         half = u.Vector(radius * 1.13, radius * 1.13, 61. * scale)
         cube = u.load_asset("/Engine/BasicShapes/Cube")
         self.haze = static_mesh(pool, cube, origin + u.Vector(0, 0, half.z), "Elektrisches Feld – Randschwaden")

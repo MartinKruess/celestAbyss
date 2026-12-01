@@ -5,7 +5,7 @@ import random
 
 import unreal as u
 
-from ElectricFieldSurface import FRACTURES, FieldSurfacePreview
+from ElectricFieldSurface import FRACTURES, FieldEdgeHazePreview
 from RagingStormPreview import bolt_material, custom_expression, material, save_material, static_mesh
 from TargetedLightningPreview import RELEASE_POSE, THROW
 
@@ -462,7 +462,9 @@ class GroundArcPreview:
 
 
 class ElectricFieldPreview:
-    def __init__(self, pool, origin, skill, caster, targets, scale=1., show_stone=False):
+    ARC_CAPTURE_OFFSET = .85
+
+    def __init__(self, pool, origin, skill, caster, targets, scale=1.):
         effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
         self.cast = skill["castTimeSeconds"]
         self.interval = effect["intervalSeconds"]
@@ -477,7 +479,7 @@ class ElectricFieldPreview:
         diameter = 2. * skill["attackArea"]["radiusMeters"] * scale
         self.field.set_actor_scale3d(u.Vector(diameter, diameter, 1.))
         radius = diameter * 50.
-        self.ground = FieldSurfacePreview(pool, origin, radius, scale, show_stone)
+        self.haze = FieldEdgeHazePreview(pool, origin, radius, scale)
         self.discharges = [FieldTargetDischarge(pool, target, origin, radius, scale) for target in targets]
         self.arcs = (
             GroundArcPreview(pool, origin, radius, scale, -1.02, .43, .75),
@@ -489,7 +491,7 @@ class ElectricFieldPreview:
 
     def update(self, age):
         self.cast_preview.update(age)
-        self.ground.update(age - self.cast, self.duration)
+        self.haze.update(age - self.cast, self.duration)
         active = self.cast <= age < self.finish
         self.field.set_is_temporarily_hidden_in_editor(not active)
         if not active:

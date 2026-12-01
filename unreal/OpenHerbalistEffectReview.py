@@ -81,8 +81,9 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun, mist_rank):
         caster = preview_target(pool, field_origin + u.Vector(-249, 15, 0) * scale, "Elektrisches Feld – Wirker")
         caster.set_actor_scale3d(u.Vector(scale, scale, scale))
         caster.set_actor_rotation(u.Rotator(yaw=-90.), False)
-        field = ElectricFieldPreview(pool, field_origin, skills[31], caster, targets, scale, show_stone=focus == 31)
-        field_preview = (field.update, field.finish, field.sample)
+        field = ElectricFieldPreview(pool, field_origin, skills[31], caster, targets, scale)
+        sample = field.sample if focus else field.sample - field.ARC_CAPTURE_OFFSET
+        field_preview = (field.update, field.finish, sample)
         if focus == 31:
             return {31: field_preview}
 
@@ -317,7 +318,7 @@ def open_review(*, capture=False, focus=None, mist_rank=1):
         ("elektrisches-feld-cast.png", 2.17),
         ("elektrisches-feld-puls.png", 0.),
         ("elektrisches-feld-anlauf.png", .062),
-        ("elektrisches-feld-kriechen.png", .85),
+        ("elektrisches-feld-kriechen.png", ElectricFieldPreview.ARC_CAPTURE_OFFSET),
     ), 56: (
         ("geladener-nebel-vor-impuls.png", .65),
         ("geladener-nebel-entladung.png", 0.),
