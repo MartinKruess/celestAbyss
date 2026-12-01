@@ -53,6 +53,18 @@ public:
  TSet<TWeakObjectPtr<class ACelestCreature>> JudgementTargets;
  TArray<TWeakObjectPtr<class ACelestCreature>> RainTargets;
  int32 RainPreparedPhase = INDEX_NONE;
+ struct FStormBolt
+ {
+     TWeakObjectPtr<class ACelestCreature> Target;
+     TWeakObjectPtr<class ACelestHerbalistVisual> Visual;
+     FVector PreviousTarget;
+ };
+ TArray<FStormBolt> StormBolts;
+ TWeakObjectPtr<class ACelestHerbalistVisual> StormCloud;
+ int32 StormPreparedPhase = INDEX_NONE;
+ void PrepareStormWave(const FCelestAreaPhase& Phase, int32 Index);
+ void UpdateStormBolts();
+ TArray<class ACelestCreature*> ResolveStormWave();
  TWeakObjectPtr<class ACelestPlayerState> LightSwordBeneficiary;
  FName LightSwordStatSource;
  bool bLightSwordLocked = false;

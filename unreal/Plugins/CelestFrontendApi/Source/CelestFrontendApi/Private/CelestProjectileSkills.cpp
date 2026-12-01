@@ -1,4 +1,5 @@
 #include "CelestCharacter.h"
+#include "CelestHerbalistVisual.h"
 #include "CelestDruidSkillVisual.h"
 #include "CelestDruidPresentation.h"
 #include "CelestDevMap.h"
@@ -234,6 +235,8 @@ void ACelestCharacter::ServerCastToolbarSkill_Implementation(int32 Bar, int32 In
         MulticastArrowFacing(Target->GetActorLocation());
     else if (Skill->Number == CelestDruidVisual::WindSlasher)
         MulticastWindSlasherWindup(Target->GetActorLocation(), float(Rank.CastSeconds));
+    else if (Target && (Skill->Number == 57 || Skill->Number == 69))
+        MulticastHerbalistWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == 69);
     else if (Target)
         MulticastSkillWindup(Target->GetActorLocation(), float(Rank.CastSeconds), Skill->Number == CelestHealerIce::WaterSphereSkill);
     else if (bFreeLuminos)
@@ -326,6 +329,19 @@ void ACelestCharacter::MulticastWindSlasherWindup_Implementation(FVector Aim, fl
     if (auto* Previous = WindSlasherGathering.Get())
         Previous->StopCast();
     WindSlasherGathering = ACelestDruidSkillVisual::WindCast(*this, CastSeconds, Aim - GetActorLocation());
+}
+
+void ACelestCharacter::MulticastHerbalistWindup_Implementation(FVector Aim, float CastSeconds, bool bBall)
+{
+    SetActorRotation((Aim - GetActorLocation()).GetSafeNormal2D().Rotation());
+    if (auto* Animation = LoadObject<UAnimSequence>(nullptr,
+            TEXT("/Game/Combat/Animations/A_UnarmedMagicThrowLeft.A_UnarmedMagicThrowLeft")))
+        AttackMontage = PlayCombatMontage(Animation, .01f, .06f, .50f / FMath::Max(.01f, CastSeconds));
+    if (auto* Current = HerbalistGathering.Get())
+        Current->Destroy();
+    HerbalistGathering = ACelestHerbalistVisual::Show(*GetWorld(),
+        bBall ? EHerbalistLook::BallCast : EHerbalistLook::TargetedCast, GetActorLocation(), CastSeconds, this,
+        FVector::ZeroVector, false);
 }
 
 void ACelestCharacter::CancelSkillCast()
@@ -515,6 +531,8 @@ void ACelestCharacter::CompleteSkillCast()
         ? ACelestDruidSkillVisual::WindReleaseOrigin(*this, Aim - GetActorLocation())
         : GetMesh()->DoesSocketExist(TEXT("hand_r")) ? GetMesh()->GetSocketLocation(TEXT("hand_r"))
                                                     : GetActorLocation() + FVector(0, 0, 30);
+    if (Number == 57 || Number == 69)
+        Origin = CelestHerbalist::Hand(*this) + (Aim - GetActorLocation()).GetSafeNormal2D() * (Number == 69 ? 14. : 3.);
     if (Number == CelestDruidVisual::WindShackles)
     {
         const FVector AimOffset = Aim - GetActorLocation();

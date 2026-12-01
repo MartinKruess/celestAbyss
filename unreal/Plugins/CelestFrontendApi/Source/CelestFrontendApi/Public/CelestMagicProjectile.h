@@ -44,6 +44,7 @@ public:
     UFUNCTION() void Impact(const FHitResult& Hit);
 protected:
     virtual double FlightSpeed() const { return CelestMagic::FlightSpeed; }
+    double SpecializedSkillSpeed(double Fallback) const;
     // Constructor only: all dimensions must be set before components register.
     void ConfigureLargeSkillVisual();
 private:
@@ -66,6 +67,7 @@ private:
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometHalo;
     UPROPERTY() TObjectPtr<class UStaticMeshComponent> CometTail;
     TWeakObjectPtr<class ACelestDruidSkillVisual> WindSlasherFlight;
+    TWeakObjectPtr<class ACelestHerbalistVisual> HerbalistFlight;
     UPROPERTY() TArray<TObjectPtr<class UStaticMeshComponent>> CometSparks;
     FVector PreviousVisualLocation=FVector::ZeroVector,VisualDirection=FVector::ForwardVector;
     void UpdateCometVisual();
@@ -100,5 +102,5 @@ class CELESTFRONTENDAPI_API ACelestSkillProjectile : public ACelestMagicProjecti
 public:
     ACelestSkillProjectile();
 protected:
-    virtual double FlightSpeed() const override { return 800.; }
+    virtual double FlightSpeed() const override { return SpecializedSkillSpeed(800.); }
 };

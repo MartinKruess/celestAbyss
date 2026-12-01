@@ -179,6 +179,7 @@ public:
     UFUNCTION(Server,Reliable) void ServerCastToolbarSkill(int32 Bar,int32 Index,class ACelestCreature* Target);
     UFUNCTION(Server,Reliable) void ServerCastLifeTransfer(int32 Bar,int32 Index,int32 CompanionSlot);
     UFUNCTION(NetMulticast,Unreliable) void MulticastSkillWindup(FVector Aim,float CastSeconds,bool bWaterSphere);
+    UFUNCTION(NetMulticast,Unreliable) void MulticastHerbalistWindup(FVector Aim, float CastSeconds, bool bBall);
     UFUNCTION(NetMulticast,Unreliable) void MulticastWindSlasherWindup(FVector Aim,float CastSeconds);
     UFUNCTION(NetMulticast,Reliable) void MulticastShieldSkill(FVector Aim,uint8 Phase,float PlayRate);
     UFUNCTION(NetMulticast,Unreliable) void MulticastArrowFacing(FVector Aim);
@@ -335,6 +336,7 @@ private:
     UFUNCTION() void OnRep_Sitting();
     TWeakObjectPtr<class ACelestWaterSphereVisual> WaterSphereGathering;
     TWeakObjectPtr<class ACelestDruidSkillVisual> WindSlasherGathering;
+    TWeakObjectPtr<class ACelestHerbalistVisual> HerbalistGathering;
     TWeakObjectPtr<class ACelestDruidPresentation> DruidGathering;
     void SetSitting(bool bNewSitting);
     void PlaySittingLoop();

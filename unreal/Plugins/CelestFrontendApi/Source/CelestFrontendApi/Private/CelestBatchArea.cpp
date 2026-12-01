@@ -1,4 +1,5 @@
 #include "CelestBatchArea.h"
+#include "CelestHerbalistVisual.h"
 #include "CelestArrowProjectile.h"
 #include "CelestHealerIceVisual.h"
 #include "CelestHealerSkillVisual.h"
@@ -395,6 +396,11 @@ bool ACelestBatchArea::Initialize(ACelestCharacter *C, ACelestCreature *T, int32
         SetActorLocation(LockedGround.Get(ACelestDruidPresentation::Ground(*T)) + FVector(0, 0, 8));
     if (Num == 216)
         SetActorLocation(ACelestDruidPresentation::Ground(*C));
+    if (Num == 112)
+    {
+        DruidFloor = ACelestDruidPresentation::Ground(*T);
+        StormCloud = ACelestHerbalistVisual::Show(*GetWorld(), EHerbalistLook::Cloud, DruidFloor, Execution.Duration);
+    }
     if (Num == 239)
     {
         bFrostShowerVisual = true;
@@ -719,6 +725,12 @@ void ACelestBatchArea::Tick(float Delta)
         }
     }
     const auto &Phases = Execution.Phases;
+    if (Number == 112 && Phases.IsValidIndex(PhaseIndex) &&
+        Age >= Phases[PhaseIndex].At - CelestHerbalist::Descent)
+    {
+        PrepareStormWave(Phases[PhaseIndex], PhaseIndex);
+        UpdateStormBolts();
+    }
     if (Number == 9 && Phases.IsValidIndex(PhaseIndex) && RainPreparedPhase != PhaseIndex &&
         Age >= Phases[PhaseIndex].At - .20)
     {
@@ -829,6 +841,62 @@ TArray<ACelestCreature*> ACelestBatchArea::PulseTargets(const FCelestAreaPhase& 
     return Candidates;
 }
 
+void ACelestBatchArea::PrepareStormWave(const FCelestAreaPhase& Phase, int32 Index)
+{
+    if (StormPreparedPhase == Index)
+        return;
+    StormPreparedPhase = Index;
+    StormBolts.Reset();
+    for (ACelestCreature* Target : PulseTargets(Phase))
+    {
+        const FVector Position = Target->GetActorLocation();
+        const FVector Offset = (Position - DruidFloor) * FVector(1., 1., 0.);
+        const FVector Origin = DruidFloor + Offset * 1.16 + FVector(0., 0., 1185.);
+        auto* Visual = ACelestHerbalistVisual::Show(*GetWorld(), EHerbalistLook::StormBolt, Origin,
+            CelestHerbalist::Descent + .14, Target, CelestHerbalist::Torso(*Target));
+        StormBolts.Add({Target, Visual, Position});
+    }
+}
+
+void ACelestBatchArea::UpdateStormBolts()
+{
+    for (FStormBolt& Bolt : StormBolts)
+    {
+        ACelestCreature* Target = Bolt.Target.Get();
+        if (!Target && Bolt.Target.IsExplicitlyNull())
+            continue;
+        const FVector Position = Target ? Target->GetActorLocation() : Bolt.PreviousTarget;
+        const bool bTeleported = FVector::DistSquared(Position, Bolt.PreviousTarget) > FMath::Square(450.);
+        if (!Target || !Target->IsAlive() || CelestDevMap::IsInTown(Target) || bTeleported ||
+            FVector::DistSquared2D(AreaCenter(), Position) > FMath::Square(Execution.Radius * 2.))
+        {
+            if (auto* Visual = Bolt.Visual.Get())
+                Visual->Resolve(Visual->GroundMiss(DruidFloor));
+            Bolt.Target.Reset();
+        }
+        else
+            Bolt.PreviousTarget = Position;
+    }
+}
+
+TArray<ACelestCreature*> ACelestBatchArea::ResolveStormWave()
+{
+    UpdateStormBolts();
+    TArray<ACelestCreature*> Targets;
+    for (const FStormBolt& Bolt : StormBolts)
+        if (auto* Target = Bolt.Target.Get())
+        {
+            Targets.Add(Target);
+            if (auto* Visual = Bolt.Visual.Get())
+                Visual->Resolve(CelestHerbalist::Torso(*Target));
+        }
+    if (!StormBolts.IsEmpty())
+        if (auto* Cloud = StormCloud.Get())
+            Cloud->FlashCloud();
+    StormBolts.Reset();
+    return Targets;
+}
+
 void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
 {
     auto *C = Caster.Get();
@@ -836,7 +904,12 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
     if (!State)
         return;
     TArray<ACelestCreature*> Candidates;
-    if (Number == 9 && RainPreparedPhase == PhaseIndex - 1)
+    if (Number == 112)
+    {
+        PrepareStormWave(Phase, PhaseIndex - 1);
+        Candidates = ResolveStormWave();
+    }
+    else if (Number == 9 && RainPreparedPhase == PhaseIndex - 1)
     {
         const auto Visibility = AreaVisibilityQuery(GetWorld(), this, C);
         for (const auto& Weak : RainTargets)

@@ -7,6 +7,7 @@
 #include "CelestCompanionActor.h"
 #include "CelestCombatHit.h"
 #include "CelestEnergyStrikeImpactVisual.h"
+#include "CelestHerbalistVisual.h"
 #include "CelestEnergyLoopVisual.h"
 #include "CelestWaterSphereVisual.h"
 #include "CelestPlayerState.h"
@@ -117,6 +118,8 @@ void ACelestMagicProjectile::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
 { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(ACelestMagicProjectile,Flight); }
 void ACelestMagicProjectile::ApplyLaunch()
 {
+    if (Flight.VisualStyle == CelestHerbalist::BallStyle)
+        Sphere->SetSphereRadius(CelestHerbalist::BallRadius);
     Path.Build(Flight.Origin,Flight.End,Flight.SurfaceNormal,Flight.Variant);SimulatedAge=0;Travelled=0;DepartureProgress=0;
     LastHomingDirection=(Flight.End-Flight.Origin).GetSafeNormal();ApplyCometPalette();
     if (Flight.VisualStyle == LuminosStyle)
@@ -142,11 +145,16 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
 {
     if(!HasAuthority()||!IsValid(Target)||Target->GetWorld()!=GetWorld()||!FMath::IsFinite(AttackRange)||AttackRange<=0||AttackRange>1000000
         ||!FMath::IsFinite(Damage)||Damage<0||Damage>1e12||AimPoint.ContainsNaN()||SurfaceNormal.ContainsNaN())return;
+    const uint8 HerbalistStyle = SourceSkillNumber == 57 ? CelestHerbalist::TargetedStyle :
+                                SourceSkillNumber == 69 ? CelestHerbalist::BallStyle : 0;
     const bool bStraight = SourceSkillNumber==CelestDruidVisual::WindSlasher ||
                            SourceSkillNumber==CelestDruidVisual::WindShackles ||
-                           SourceSkillNumber==CelestMagic::EnergyStrikeSkill;
+                           SourceSkillNumber==CelestMagic::EnergyStrikeSkill ||
+                           HerbalistStyle == CelestHerbalist::TargetedStyle;
+    if (HerbalistStyle)
+        Flight.VisualStyle = HerbalistStyle;
     Launch(AimPoint,Damage,bStraight ? CelestMagic::StraightFlightVariant : Variant,SurfaceNormal);
-    Flight.VisualStyle = FMath::Min<uint8>(VisualStyle, 3);
+    Flight.VisualStyle = HerbalistStyle ? HerbalistStyle : FMath::Min<uint8>(VisualStyle, 3);
     if (SourceSkillNumber == CelestMagic::EnergyStrikeSkill && VisualStyle == CelestMagic::HealerEnergyStrikeStyle)
         Flight.VisualStyle = VisualStyle;
     if (SourceSkillNumber == CelestHealerIce::WaterSphereSkill && WaterCrystal && WaterCrystal->GetStaticMesh())
@@ -161,6 +169,15 @@ void ACelestMagicProjectile::LaunchHoming(const FVector& AimPoint,AActor* Target
     Flight.HomingTarget=Target;Flight.MaximumTravel=AttackRange*CelestMagic::PursuitRangeMultiplier;
     SetReplicateMovement(true);SetLifeSpan(Flight.MaximumTravel/FlightSpeed()+.25);ForceNetUpdate();
     UE_LOG(LogTemp,Display,TEXT("[CelestMagic] homing target=%s normalRange=%.2fcm maxTravel=%.2fcm"),*GetNameSafe(Target),AttackRange,Flight.MaximumTravel);
+}
+
+double ACelestMagicProjectile::SpecializedSkillSpeed(double Fallback) const
+{
+    if (Flight.VisualStyle == CelestHerbalist::TargetedStyle)
+        return 9000.;
+    if (Flight.VisualStyle == CelestHerbalist::BallStyle)
+        return 1550.;
+    return Fallback;
 }
 
 void ACelestMagicProjectile::LaunchLuminos(FVector Direction, AActor* Target, double Damage)
@@ -518,6 +535,12 @@ void ACelestMagicProjectile::ApplyCometPalette()
     }
     const bool bEnergyLoop = Flight.bActive && Flight.VisualStyle == CelestEnergyLoop::ProjectileStyle;
     const bool bHasEnergyLoop = bEnergyLoop && AttachEnergyLoop(*this);
+    const bool bHerbalist = Flight.bActive && (Flight.VisualStyle == CelestHerbalist::TargetedStyle ||
+                                             Flight.VisualStyle == CelestHerbalist::BallStyle);
+    if (bHerbalist && !HerbalistFlight.IsValid())
+        HerbalistFlight = ACelestHerbalistVisual::Show(*GetWorld(),
+            Flight.VisualStyle == CelestHerbalist::BallStyle ? EHerbalistLook::BallFlight : EHerbalistLook::TargetedBolt,
+            Flight.Origin, 3., this, Flight.End, false);
     if (Flight.bActive && Flight.VisualStyle == CelestDruidVisual::WindProjectileStyle && !WindSlasherFlight.IsValid())
     {
         const AGameStateBase* State = GetWorld()->GetGameState();
@@ -525,7 +548,7 @@ void ACelestMagicProjectile::ApplyCometPalette()
         WindSlasherFlight = ACelestDruidSkillVisual::WindFlight(*this, LastHomingDirection,
             FMath::Max(0., Now - Flight.ServerTime));
     }
-    const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop &&
+    const bool bShowComet = Flight.bActive && !bShowCrystal && !bHasEnergyLoop && !bHerbalist &&
         !WindSlasherFlight.IsValid() && Flight.VisualStyle != CelestDruidVisual::ShacklesProjectileStyle &&
         Flight.VisualStyle != LuminosStyle && Flight.VisualStyle != HolyCrossStyle;
     if (Flight.bActive && Flight.VisualStyle == LuminosStyle)
@@ -634,6 +657,13 @@ void ACelestMagicProjectile::Impact(const FHitResult& Hit)
         ACelestWaterSphereVisual::Shatter(*GetWorld(), Hit.ImpactPoint, LastHomingDirection);
     if (Flight.VisualStyle == HolyCrossStyle)
         ACelestDruidPresentation::Show(*GetWorld(), EDruidLook::HolyCrossImpact, Hit.ImpactPoint, .60);
+    if (Flight.VisualStyle == CelestHerbalist::BallStyle)
+        ACelestHerbalistVisual::Show(*GetWorld(), EHerbalistLook::BallImpact, Hit.ImpactPoint, .16);
+    if (Flight.VisualStyle == CelestHerbalist::TargetedStyle)
+    {
+        ACelestHerbalistVisual::Show(*GetWorld(), EHerbalistLook::TargetedBolt, LaunchOrigin, .145, nullptr, Hit.ImpactPoint);
+        ACelestHerbalistVisual::Show(*GetWorld(), EHerbalistLook::Spark, Hit.ImpactPoint, .18);
+    }
     Destroy();
 }
 

@@ -41,7 +41,7 @@ foreach($path in Get-RelocatedGreatswordAnimationPaths){
 foreach($path in Get-IceLanceV2AssetPaths){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
-foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths)+(Get-DruidSkillAssetPaths)+(Get-LightmageSkillAssetPaths)+(Get-MageEnergyLoopAssetPaths))){
+foreach($path in ((Get-IceVineAssetPaths)+(Get-HealerIceAssetPaths)+(Get-HealerSkillAssetPaths)+(Get-DruidSkillAssetPaths)+(Get-LightmageSkillAssetPaths)+(Get-HerbalistSkillAssetPaths)+(Get-MageEnergyLoopAssetPaths))){
  $jobs+=@{source=(Join-Path $repoRoot ('unreal/FrontendApiHost/Content/'+$path));relative=('Content/'+$path)}
 }
 $changed=@()

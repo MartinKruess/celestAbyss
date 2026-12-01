@@ -55,6 +55,7 @@ function Get-FrontendSourceHashes {
     foreach($path in Get-HealerSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-DruidSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-LightmageSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
+    foreach($path in Get-HerbalistSkillAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     foreach($path in Get-MageEnergyLoopAssetPaths){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/'+$path)}
     $paths+=Join-Path $PSScriptRoot 'UI/Icons/Items/assigned-icons.json'
     foreach($name in Get-AssignedItemAssetNames){$paths+=Join-Path $PSScriptRoot ('FrontendApiHost/Content/UI/Icons/Items/Assigned/'+$name)}
@@ -103,6 +104,12 @@ function Get-LightmageSkillAssetPaths {
         'Combat/VFX/LightmageSkills/'+$name+'.uasset'
     }
     'Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.uasset'
+}
+function Get-HerbalistSkillAssetPaths {
+    foreach($name in @('M_BallLightningPreview','M_RagingStormCloudPreview','M_RagingStormLightningPreview')){
+        'Combat/VFX/HerbalistSkills/'+$name+'.uasset'
+    }
+    'Combat/Animations/A_UnarmedMagicThrowLeft.uasset'
 }
 function Get-IceVineAssetPaths {
     return @(
