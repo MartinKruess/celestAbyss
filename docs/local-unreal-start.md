@@ -242,6 +242,20 @@ Rotationsprüfung beanstandet den Cooldown von Schmetterschlag.
 Der Integrationsstand der neuen Aura- und Barriereoptik zeigt dieselben zwei
 Fehler bei 778 bestandenen Node-Tests.
 
+## Herbalist-Effektgalerie
+
+`/Game/Combat/Previews/L_HerbalistEffectReview` enthält 16 Stationen für
+die aktiven Skills von Kräuterkundler und Hexer. Im Unreal-Editor startet
+`py D:/Projects/celestAbyss/unreal/OpenHerbalistEffectReview.py` die fünf
+Vorschauschleifen. Eislanze (29), Lebensessenz (71) und Windschlitzer (221)
+verwenden vorhandene Effekte. Bei Ewigem Eis (46) ist der Frost am Ziel
+als Referenz zu sehen, bei Aura Unterdrückung (165) die Fassung des
+Lichtmagiers. Die übrigen elf Stationen sind für die Effektgestaltung offen.
+
+Der Start gleicht die gespeicherten Stationsnummern mit dem Skillkatalog ab.
+Mit `--capture` werden die Vorschauen für eine Übersicht kurz angehalten.
+Die Übersicht und der Stationsbericht erscheinen unter `tmp/herbalist-effect-review`.
+
 ## Druiden-Effektgalerie
 
 `/Game/Combat/Previews/L_DruidEffectReview` enthält 15 Stationen für aktive
