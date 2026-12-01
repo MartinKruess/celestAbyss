@@ -158,6 +158,13 @@ oben. Die Einzelansicht zeigt den Spielradius von 4 m. In der Galerieübersicht
 ist die Kuppel verkleinert. Die später besprochene Prüfung von Treffern,
 die die Kuppelhülle durchqueren, gehört zur offenen Schutzmechanik.
 
+Lokale Prüfung am 1. Dezember 2026: 51 native Kampfgruppen und 14
+HTTP-Tests bestanden. Alle 13 Klassenkataloge lagen zwischen 35.592
+und 43.516 Byte. Lumi trat regulär dem Dedicated bei, mit geladenen
+Werten, 32 Skills und HUD. Über die Spielleiste ausgelöst und am Client
+beobachtet wurden der Aktivierungsdunst und die verbleibende Kontur
+von Aura Unterdrückung sowie die Goldkuppel bis zu ihrem Ablauf.
+
 Bei Heiliges Kreuz baut sich der goldene, 12 cm tiefe Lichtkörper in 0,2 Sekunden
 auf. Seine breite Fläche zeigt zum Wirker. In der Vorschau fliegt er zum Ziel
 und löst sich bei Kontakt in Lichtblitz und Bodenring auf. Das Kreuz fliegt
