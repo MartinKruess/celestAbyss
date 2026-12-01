@@ -293,6 +293,24 @@ Aufnahmen vor dem Zauber, beim Aufbau, mit ausgebildetem Schatten, während
 des Blitzabstiegs und beim Einschlag.
 Die Übersicht und der Stationsbericht erscheinen unter `tmp/herbalist-effect-review`.
 
+### Spielanbindung der drei Blitzskills
+
+Gezielter Blitz (57) und Kugelblitz (69) verwenden den vorhandenen
+Dedicated-Projektilpfad. Die einhändige Wurfbewegung dient als aktuelle
+Spielpose. Kugelblitz wächst während des effektiven Casts in zwei Stufen
+auf seine Wurfgröße. Die Fluggeschwindigkeiten liegen bei 90 m/s für den
+gezielten Blitz und 15,5 m/s für die Kugel. Der Dedicated bestätigt den
+Kontakt und der Client stellt den Treffer am tatsächlichen Kontaktpunkt dar.
+
+Tobender Sturm (112) wählt seine Ziele 0,16 Sekunden vor der jeweiligen
+Trefferwelle innerhalb des 8-Meter-Kreises. Ein gestarteter Blitz bleibt
+beim ausgewählten Ziel bis zum 16-Meter-Radius. Auffällige Positionssprünge,
+Stadt und Zielverlust führen zum sichtbaren Fehlschlag am Boden. Jeder
+Treffer bleibt Teil der bereits vorhandenen serverseitigen Welle. Die
+Wolkenoptik ist clientseitig. Im Spiel stellt eine Projektion auf die
+Oberflächen die örtliche Verdunklung dar. Die Galerie verwendet dafür
+eine Lichtfunktion an ihrer Vorschau-Sonne.
+
 ## Druiden-Effektgalerie
 
 `/Game/Combat/Previews/L_DruidEffectReview` enthält 15 Stationen für aktive

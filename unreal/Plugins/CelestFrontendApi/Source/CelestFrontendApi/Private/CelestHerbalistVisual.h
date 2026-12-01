@@ -41,7 +41,7 @@ public:
     ACelestHerbalistVisual();
     static ACelestHerbalistVisual* Show(UWorld& World, EHerbalistLook Look, FVector From, double Duration,
                                        AActor* Subject = nullptr, FVector End = FVector::ZeroVector, bool bNetworked = true);
-    void Resolve(FVector End);
+    void Resolve(FVector End, bool bGroundMiss = false);
     FVector GroundMiss(FVector Ground) const;
     void FlashCloud();
     virtual void Tick(float DeltaSeconds) override;
@@ -55,6 +55,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Surface;
     UPROPERTY() TObjectPtr<class UDecalComponent> GroundShade;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GroundShadeSurface;
+    UPROPERTY() TObjectPtr<class UPointLightComponent> Light;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Wires;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> WireSurface;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> VioletWires;

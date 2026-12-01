@@ -1,12 +1,14 @@
 #include "CelestHerbalistVisual.h"
 #include "Components/DecalComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/GameStateBase.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Net/UnrealNetwork.h"
+#include "TimerManager.h"
 
 namespace
 {
@@ -102,9 +104,9 @@ ACelestHerbalistVisual* ACelestHerbalistVisual::Show(UWorld& World, EHerbalistLo
     return Visual;
 }
 
-void ACelestHerbalistVisual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const
+void ACelestHerbalistVisual::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-    Super::GetLifetimeReplicatedProps(Out);
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(ACelestHerbalistVisual, Start);
     DOREPLIFETIME(ACelestHerbalistVisual, FlashAt);
 }
@@ -115,11 +117,19 @@ double ACelestHerbalistVisual::Age() const
     return FMath::Max(0., (State ? State->GetServerWorldTimeSeconds() : GetWorld()->GetTimeSeconds()) - Start.Began);
 }
 
-void ACelestHerbalistVisual::Resolve(FVector End)
+void ACelestHerbalistVisual::Resolve(FVector End, bool bGroundMiss)
 {
     Start.Subject = nullptr;
     Start.End = End;
     ForceNetUpdate();
+    if (bGroundMiss)
+    {
+        FTimerHandle Impact;
+        GetWorldTimerManager().SetTimer(Impact, FTimerDelegate::CreateWeakLambda(this, [this, End]()
+        {
+            Show(*GetWorld(), EHerbalistLook::Spark, End + FVector(0., 0., 6.), .18);
+        }), FMath::Max(.001, CelestHerbalist::Descent - Age()), false);
+    }
 }
 
 void ACelestHerbalistVisual::FlashCloud()
@@ -136,7 +146,9 @@ FVector ACelestHerbalistVisual::GroundMiss(FVector Ground) const
     if (Start.Subject)
         Query.AddIgnoredActor(Start.Subject);
     const FVector Below(Tip.X, Tip.Y, Ground.Z - 4000.);
-    if (GetWorld()->LineTraceSingleByObjectType(Hit, Tip, Below, FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+    FCollisionObjectQueryParams Terrain(ECC_WorldStatic);
+    Terrain.AddObjectTypesToQuery(ECC_WorldDynamic);
+    if (GetWorld()->LineTraceSingleByObjectType(Hit, Tip, Below, Terrain, Query))
         return Hit.ImpactPoint;
     return FVector(Tip.X, Tip.Y, Ground.Z);
 }
@@ -166,6 +178,16 @@ void ACelestHerbalistVisual::InitializeVisual()
         Configure(*Body, bCloud ? TEXT("/Engine/BasicShapes/Cube.Cube") : TEXT("/Engine/BasicShapes/Sphere.Sphere"));
         Surface = Body->CreateDynamicMaterialInstance(0,
             Material(bCloud ? TEXT("M_RagingStormCloudPreview") : TEXT("M_BallLightningPreview")));
+    }
+    if (bOrb)
+    {
+        Light = NewObject<UPointLightComponent>(this);
+        Light->SetupAttachment(RootComponent);
+        Light->SetCastShadows(false);
+        Light->SetLightColor(FLinearColor(.10f, .43f, 1.f));
+        Light->SetAttenuationRadius(Look == EHerbalistLook::TargetedCast ? 100.f : 165.f);
+        Light->SetIntensity(0.f);
+        Light->RegisterComponent();
     }
     if (bCloud)
         if (auto* Shade = Material(TEXT("M_RagingStormGroundShade")))
@@ -227,6 +249,8 @@ void ACelestHerbalistVisual::RenderOrb(double Elapsed, EHerbalistLook Look)
     }
     Body->SetWorldLocation(Center);
     Body->SetWorldScale3D(FVector(Radius / 50.));
+    Light->SetWorldLocation(Center);
+    Light->SetIntensity((Look == EHerbalistLook::Spark ? 95.f : 19.f) * Gain);
     if (Surface)
     {
         Surface->SetScalarParameterValue(TEXT("OrbRadius"), Radius);
@@ -234,6 +258,16 @@ void ACelestHerbalistVisual::RenderOrb(double Elapsed, EHerbalistLook Look)
         Surface->SetScalarParameterValue(TEXT("Gain"), Gain);
     }
     TArray<FTransform> Blue, Violet;
+    if (Gain > .005 && Look == EHerbalistLook::Spark)
+    {
+        FRandomStream Random(57);
+        for (int32 Index = 0; Index < 12; ++Index)
+        {
+            const FVector Velocity = Random.VRand() * Random.FRandRange(120.f, 320.f);
+            const FVector Head = Center + Velocity * (Elapsed + .02);
+            Blue.Add(Segment(Head - Velocity * (.02 + Gain * .02), Head, .50 + .45 * Gain));
+        }
+    }
     if (Gain > .005 && VioletWires)
     {
         FRandomStream Random(69);
@@ -260,9 +294,9 @@ void ACelestHerbalistVisual::RenderOrb(double Elapsed, EHerbalistLook Look)
     if (VioletWires)
         SetSegments(*VioletWires, Violet);
     if (WireSurface)
-        WireSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(.29, 1.68, 5.) * (.55 * Gain));
+        WireSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(.29f, 1.68f, 5.f) * (.55 * Gain));
     if (VioletSurface)
-        VioletSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(1.02, .31, 4.8) * (.55 * Gain));
+        VioletSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(1.02f, .31f, 4.8f) * (.55 * Gain));
 }
 
 void ACelestHerbalistVisual::RenderBolt(double Elapsed, EHerbalistLook Look)
@@ -309,7 +343,7 @@ void ACelestHerbalistVisual::RenderBolt(double Elapsed, EHerbalistLook Look)
     {
         const double Gain = bStorm ? (.35 + .65 * Reveal) * (1. - .67 * FMath::SmoothStep(CelestHerbalist::Descent, double(Start.Duration), Elapsed))
                                    : bProjectile ? .8 : 1. - FMath::SmoothStep(.015, double(Start.Duration), Elapsed);
-        WireSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(3.2, 6.6, 16.) * Gain);
+        WireSurface->SetVectorParameterValue(TEXT("LightningColor"), FLinearColor(3.2f, 6.6f, 16.f) * Gain);
     }
 }
 

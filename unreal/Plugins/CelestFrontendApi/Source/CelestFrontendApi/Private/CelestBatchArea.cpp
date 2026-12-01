@@ -871,7 +871,7 @@ void ACelestBatchArea::UpdateStormBolts()
             FVector::DistSquared2D(AreaCenter(), Position) > FMath::Square(Execution.Radius * 2.))
         {
             if (auto* Visual = Bolt.Visual.Get())
-                Visual->Resolve(Visual->GroundMiss(DruidFloor));
+                Visual->Resolve(Visual->GroundMiss(DruidFloor), true);
             Bolt.Target.Reset();
         }
         else
@@ -1079,6 +1079,11 @@ void ACelestBatchArea::Pulse(const FCelestAreaPhase &Phase)
 }
 void ACelestBatchArea::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (auto* Cloud = StormCloud.Get())
+        Cloud->Destroy();
+    for (const FStormBolt& Bolt : StormBolts)
+        if (auto* Visual = Bolt.Visual.Get())
+            Visual->Destroy();
     if (auto* Beneficiary = LightSwordBeneficiary.Get())
     {
         Beneficiary->SetLightSwordBuffEnd(LightSwordStatSource, 0.);
