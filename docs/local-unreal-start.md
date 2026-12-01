@@ -246,11 +246,18 @@ Fehler bei 778 bestandenen Node-Tests.
 
 `/Game/Combat/Previews/L_HerbalistEffectReview` enthält 16 Stationen für
 die aktiven Skills von Kräuterkundler und Hexer. Im Unreal-Editor startet
-`py D:/Projects/celestAbyss/unreal/OpenHerbalistEffectReview.py` die sechs
+`py D:/Projects/celestAbyss/unreal/OpenHerbalistEffectReview.py` die sieben
 Vorschauschleifen. Eislanze (29), Lebensessenz (71) und Windschlitzer (221)
 verwenden vorhandene Effekte. Bei Ewigem Eis (46) ist der Frost am Ziel
 als Referenz zu sehen, bei Aura Unterdrückung (165) die Fassung des
-Lichtmagiers. Die übrigen zehn Stationen sind für die Effektgestaltung offen.
+Lichtmagiers. Die übrigen neun Stationen sind für die Effektgestaltung offen.
+
+`--focus=57` zeigt den Entwurf für Gezielter Blitz. Während der 0,2 Sekunden
+Castzeit sammelt sich blauweißes Licht an der rechten Hand. Nach der Freigabe
+wächst ein verzweigter Blitz zum Oberkörper eines einzelnen Ziels. Ein kurzer
+Lichtimpuls und Funken markieren den Kontakt. Als Vorschaupose dient die
+vorhandene einhändige Wurfbewegung des Herbalist. Mit `--capture` werden
+Ladung, Blitz auf dem Weg zum Ziel und Treffer als Standbilder gespeichert.
 
 Mit `--focus=112` zeigt Tobender Sturm eine Gewitterwolke in Originalgröße.
 Aus mehreren dreidimensionalen Wolkenkörpern entsteht ein zusammenhängendes

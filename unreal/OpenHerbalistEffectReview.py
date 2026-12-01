@@ -14,6 +14,7 @@ from AuraSuppressionPreview import AuraSuppressionPreview
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from RagingStormPreview import RagingStormPreview
+from TargetedLightningPreview import TargetedLightningPreview
 from WindSlasherPreview import WIND_TEXTURE, WindSlasherPreview
 
 
@@ -23,7 +24,7 @@ MANNEQUIN = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
 FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
-DRAFTS = {112: "Wolke und Blitze · Entwurf"}
+DRAFTS = {57: "Blitz aus der Hand · Entwurf", 112: "Wolke und Blitze · Entwurf"}
 
 
 def active_skills():
@@ -59,7 +60,14 @@ def preview_target(pool, origin, label):
 
 
 def make_previews(pool, editor, stations, skills, focus, storm_sun):
-    origin = storm_focus_origin(stations) if focus else stations[112]
+    if focus in (None, 57):
+        lightning_origin = focus_origin(stations, 57) if focus else stations[57]
+        lightning = TargetedLightningPreview(pool, lightning_origin, skills[57], 1. if focus else .58)
+        lightning_preview = (lightning.update, lightning.finish, lightning.sample)
+        if focus == 57:
+            return {57: lightning_preview}
+
+    origin = focus_origin(stations, 112) if focus else stations[112]
     storm = RagingStormPreview(pool, origin, skills[112], 1. if focus else .29, storm_sun)
     storm_preview = (storm.update, storm.finish, storm.sample)
     if focus == 112:
@@ -110,6 +118,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
     return {
         29: (update_lance, lance_cast + 4., lance_cast + .28),
         46: (update_freeze, 2.75, .85),
+        57: lightning_preview,
         71: (update_heal, 1.2, .38),
         112: storm_preview,
         165: (aura.update, aura.finish, aura.sample),
@@ -117,8 +126,8 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
     }
 
 
-def storm_focus_origin(stations):
-    return u.Vector(0, stations[112].y, stations[112].z)
+def focus_origin(stations, number):
+    return u.Vector(0, stations[number].y, stations[number].z)
 
 
 def open_review(*, capture=False, focus=None):
@@ -129,7 +138,7 @@ def open_review(*, capture=False, focus=None):
 
     skills = active_skills()
     rows = {skill["nr"]: skill for skill in skills}
-    assert focus in (None, 112), focus
+    assert focus is None or focus in DRAFTS, focus
     expected_previews = SHARED.keys() | REFERENCES.keys() | DRAFTS.keys()
     assert expected_previews <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
     center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
@@ -162,10 +171,14 @@ def open_review(*, capture=False, focus=None):
     assert stations.keys() == rows.keys(), "Gespeicherte Stationen passen nicht zum Katalog"
     assert len({origin.to_tuple() for origin in stations.values()}) == len(stations), "Stationen überlappen sich"
 
-    if focus == 112:
-        origin = storm_focus_origin(stations)
-        center = origin + u.Vector(0, 0, 650)
-        camera = origin + u.Vector(510, -3320, 1080)
+    if focus:
+        origin = focus_origin(stations, focus)
+        if focus == 112:
+            center = origin + u.Vector(0, 0, 650)
+            camera = origin + u.Vector(510, -3320, 1080)
+        else:
+            center = origin + u.Vector(0, 0, 115)
+            camera = origin + u.Vector(100, -950, 410)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -195,7 +208,7 @@ def open_review(*, capture=False, focus=None):
             key = next(actor for actor in actors.get_all_level_actors()
                        if isinstance(actor, u.DirectionalLight) and actor.get_actor_label() == "Hauptlicht")
             gallery_light = key.light_component
-            storm_sun = pool.spawn_actor_from_class(u.DirectionalLight, storm_focus_origin(stations),
+            storm_sun = pool.spawn_actor_from_class(u.DirectionalLight, focus_origin(stations, 112),
                                                      u.Rotator(pitch=-82, yaw=-25))
             storm_sun.set_actor_label("Tobender Sturm – Vorschau-Sonne")
             storm_sun.light_component.set_mobility(u.ComponentMobility.MOVABLE)
@@ -204,6 +217,7 @@ def open_review(*, capture=False, focus=None):
             gallery_light.set_visibility(False, False)
         previews = make_previews(pool, editor, stations, rows, focus, storm_sun)
         assert previews.keys() == ({focus} if focus else expected_previews)
+        open_drafts = {f"{number:03d}  ·  Effektentwurf offen": f"{number:03d}  ·  VFX-Entwurf" for number in DRAFTS}
         for actor in actors.get_all_level_actors():
             if not isinstance(actor, u.TextRenderActor):
                 continue
@@ -211,10 +225,10 @@ def open_review(*, capture=False, focus=None):
             if focus:
                 hidden_captions.append(actor)
                 actor.set_is_temporarily_hidden_in_editor(True)
-            elif caption == "112  ·  Effektentwurf offen":
+            elif caption in open_drafts:
                 replacement = pool.spawn_actor_from_class(
                     u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
-                replacement.text_render.set_text("112  ·  VFX-Entwurf")
+                replacement.text_render.set_text(open_drafts[caption])
                 replacement.text_render.set_world_size(29)
                 replacement.text_render.set_text_material(actor.text_render.get_material(0))
                 replacement.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
@@ -235,13 +249,17 @@ def open_review(*, capture=False, focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     started = time.monotonic()
     next_frame = 0.
-    captures = (
+    captures = {112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
         ("tobender-sturm-aufbau.png", 1.15),
         ("tobender-sturm-wolke.png", .29),
         ("tobender-sturm-blitzabstieg.png", .13),
         ("tobender-sturm-blitze.png", 0.),
-    ) if focus else (("overview.png", 0.),)
+    ), 57: (
+        ("gezielter-blitz-ladung.png", .13),
+        ("gezielter-blitz-flug.png", .054),
+        ("gezielter-blitz-treffer.png", 0.),
+    )}.get(focus, (("overview.png", 0.),))
     capture_index = 0
 
     def cleanup():
