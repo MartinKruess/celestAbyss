@@ -58,9 +58,9 @@ def preview_target(pool, origin, label):
     return figure
 
 
-def make_previews(pool, editor, stations, skills, focus):
+def make_previews(pool, editor, stations, skills, focus, storm_sun):
     origin = storm_focus_origin(stations) if focus else stations[112]
-    storm = RagingStormPreview(pool, origin, skills[112], 1. if focus else .29)
+    storm = RagingStormPreview(pool, origin, skills[112], 1. if focus else .29, storm_sun)
     storm_preview = (storm.update, storm.finish, storm.sample)
     if focus == 112:
         return {112: storm_preview}
@@ -164,8 +164,8 @@ def open_review(*, capture=False, focus=None):
 
     if focus == 112:
         origin = storm_focus_origin(stations)
-        center = origin + u.Vector(0, 0, 390)
-        camera = origin + u.Vector(420, -2050, 805)
+        center = origin + u.Vector(0, 0, 650)
+        camera = origin + u.Vector(510, -3320, 1080)
         rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
@@ -177,8 +177,11 @@ def open_review(*, capture=False, focus=None):
 
     pool = TransientActors(actors)
     hidden_captions = []
+    gallery_light = None
 
     def clear_actors():
+        if gallery_light and u.SystemLibrary.is_valid(gallery_light):
+            gallery_light.set_visibility(True, False)
         for caption in hidden_captions:
             if u.SystemLibrary.is_valid(caption):
                 caption.set_is_temporarily_hidden_in_editor(False)
@@ -187,7 +190,19 @@ def open_review(*, capture=False, focus=None):
                 actors.destroy_actor(actor)
 
     try:
-        previews = make_previews(pool, editor, stations, rows, focus)
+        storm_sun = None
+        if focus == 112:
+            key = next(actor for actor in actors.get_all_level_actors()
+                       if isinstance(actor, u.DirectionalLight) and actor.get_actor_label() == "Hauptlicht")
+            gallery_light = key.light_component
+            storm_sun = pool.spawn_actor_from_class(u.DirectionalLight, storm_focus_origin(stations),
+                                                     u.Rotator(pitch=-82, yaw=-25))
+            storm_sun.set_actor_label("Tobender Sturm – Vorschau-Sonne")
+            storm_sun.light_component.set_mobility(u.ComponentMobility.MOVABLE)
+            storm_sun.light_component.set_intensity(gallery_light.get_editor_property("intensity"))
+            storm_sun.light_component.set_editor_property("forward_shading_priority", 2)
+            gallery_light.set_visibility(False, False)
+        previews = make_previews(pool, editor, stations, rows, focus, storm_sun)
         assert previews.keys() == ({focus} if focus else expected_previews)
         for actor in actors.get_all_level_actors():
             if not isinstance(actor, u.TextRenderActor):
@@ -220,7 +235,13 @@ def open_review(*, capture=False, focus=None):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     started = time.monotonic()
     next_frame = 0.
-    captures = (("tobender-sturm-wolke.png", .4), ("tobender-sturm-blitze.png", None)) if focus else (("overview.png", None),)
+    captures = (
+        ("tobender-sturm-boden-vorher.png", 1.845),
+        ("tobender-sturm-aufbau.png", 1.15),
+        ("tobender-sturm-wolke.png", .29),
+        ("tobender-sturm-blitzabstieg.png", .13),
+        ("tobender-sturm-blitze.png", 0.),
+    ) if focus else (("overview.png", 0.),)
     capture_index = 0
 
     def cleanup():
@@ -237,7 +258,7 @@ def open_review(*, capture=False, focus=None):
         elapsed = time.monotonic() - started
         if elapsed < next_frame:
             return
-        next_frame = elapsed + 1. / 30.
+        next_frame = elapsed + 1. / (60. if focus else 30.)
         hold_pose = capture and capture_index < len(captures)
         hold_offset = captures[capture_index][1] if hold_pose else None
         for update, duration, sample in previews.values():

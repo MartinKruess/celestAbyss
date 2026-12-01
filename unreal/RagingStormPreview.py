@@ -7,8 +7,12 @@ import unreal as u
 
 FOLDER = "/Game/Combat/VFX/HerbalistSkills"
 HALF_EXTENT_RATIO = (1.08, 1.08, .35)
+CLOUD_HEIGHT = 1245.
+BOLT_START_HEIGHT = 1185.
+DESCENT_SECONDS = .16
+MAIN_SEGMENTS = 18
 
-CLOUD = """
+STORM_FIELD = """
 struct StormField
 {
     float hash(float3 p)
@@ -56,7 +60,9 @@ struct StormField
         return smoothstep(-.055, .38, shape + erosion);
     }
 };
+"""
 
+CLOUD = STORM_FIELD + """
 StormField storm;
 float3 rayStart = (float3(SurfaceWS) - float3(CenterWS)) / Extents;
 float3 ray = normalize((float3(SurfaceWS) - float3(EyeWS)) / Extents);
@@ -87,6 +93,22 @@ float3 integrated = 0.;
 return float4(integrated / max(alpha, .001), alpha * Openness);
 """
 
+SHADOW = STORM_FIELD + """
+StormField storm;
+float3 receiver = float3(SurfaceWS);
+float3 center = float3(CloudCenter);
+float3 ray = -float3(SunDirection);
+float travel = (center.z - receiver.z) / ray.z;
+if (travel < 0.0) return 1.0;
+float3 p = (receiver + ray * travel - center) / Extents;
+if (abs(p.x) > 1.5 || abs(p.y) > 1.5) return 1.0;
+float3 step = ray * (Extents.z / ray.z) / Extents;
+float shape = max(storm.field(p - step * .32), storm.field(p + step * .19));
+shape = max(shape, storm.field(p + step * .55));
+shape += .095 * (storm.noise(p * 4. + float3(Age * .05, 0, 0)) - .5);
+return 1.0 - .79 * Openness * smoothstep(-.19, .40, shape);
+"""
+
 
 def material(name, blend):
     path = f"{FOLDER}/{name}"
@@ -107,6 +129,21 @@ def expression(asset, kind, x, y, **properties):
     return node
 
 
+def custom_expression(asset, code, output_type, sources):
+    edit = u.MaterialEditingLibrary
+    inputs = []
+    for name, _, _ in sources:
+        pin = u.CustomInput()
+        pin.set_editor_property("input_name", name)
+        inputs.append(pin)
+    shader = expression(asset, u.MaterialExpressionCustom, -100, 0, code=code,
+                        output_type=output_type, inputs=inputs)
+    for index, (name, kind, properties) in enumerate(sources):
+        source = expression(asset, kind, -490, index * 110, **properties)
+        assert edit.connect_material_expressions(source, "", shader, name)
+    return shader
+
+
 def save_material(asset):
     u.MaterialEditingLibrary.recompile_material(asset)
     assert u.EditorAssetLibrary.save_loaded_asset(asset, False)
@@ -123,7 +160,6 @@ def cloud_material():
             shader.set_editor_property("code", CLOUD)
             save_material(asset)
         return asset
-    inputs = []
     sources = (
         ("SurfaceWS", u.MaterialExpressionWorldPosition, {}),
         ("EyeWS", u.MaterialExpressionCameraPositionWS, {}),
@@ -134,20 +170,33 @@ def cloud_material():
         ("Openness", u.MaterialExpressionScalarParameter, {"parameter_name": "Openness", "default_value": 1.}),
         ("Flash", u.MaterialExpressionScalarParameter, {"parameter_name": "Flash"}),
     )
-    for name, _, _ in sources:
-        pin = u.CustomInput()
-        pin.set_editor_property("input_name", name)
-        inputs.append(pin)
-    shader = expression(asset, u.MaterialExpressionCustom, -100, 0, code=CLOUD,
-                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT4, inputs=inputs)
-    for index, (name, kind, properties) in enumerate(sources):
-        source = expression(asset, kind, -490, index * 110, **properties)
-        assert edit.connect_material_expressions(source, "", shader, name)
+    shader = custom_expression(asset, CLOUD, u.CustomMaterialOutputType.CMOT_FLOAT4, sources)
     for alpha, prop in ((False, u.MaterialProperty.MP_EMISSIVE_COLOR), (True, u.MaterialProperty.MP_OPACITY)):
         mask = expression(asset, u.MaterialExpressionComponentMask, 150, 150 if alpha else 0,
                           r=not alpha, g=not alpha, b=not alpha, a=alpha)
         assert edit.connect_material_expressions(shader, "", mask, "")
         assert edit.connect_material_property(mask, "", prop)
+    save_material(asset)
+    return asset
+
+
+def shadow_material():
+    asset, created = material("M_RagingStormShadowPreview", u.BlendMode.BLEND_OPAQUE)
+    if not created:
+        return asset
+    asset.set_editor_property("material_domain", u.MaterialDomain.MD_LIGHT_FUNCTION)
+    sources = (
+        ("SurfaceWS", u.MaterialExpressionWorldPosition, {}),
+        ("CloudCenter", u.MaterialExpressionVectorParameter, {"parameter_name": "CloudCenter"}),
+        ("SunDirection", u.MaterialExpressionVectorParameter, {
+            "parameter_name": "SunDirection", "default_value": u.LinearColor(.12, -.06, -.99, 0)}),
+        ("Extents", u.MaterialExpressionVectorParameter, {
+            "parameter_name": "Extents", "default_value": u.LinearColor(864, 864, 280, 0)}),
+        ("Age", u.MaterialExpressionScalarParameter, {"parameter_name": "Age"}),
+        ("Openness", u.MaterialExpressionScalarParameter, {"parameter_name": "Openness"}),
+    )
+    shader = custom_expression(asset, SHADOW, u.CustomMaterialOutputType.CMOT_FLOAT1, sources)
+    assert u.MaterialEditingLibrary.connect_material_property(shader, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
     save_material(asset)
     return asset
 
@@ -174,7 +223,7 @@ def static_mesh(pool, mesh, origin, label):
 
 
 class RagingStormPreview:
-    def __init__(self, pool, origin, skill, scale=1.):
+    def __init__(self, pool, origin, skill, scale=1., sun=None):
         self.origin = origin
         self.scale = scale
         self.radius = 100. * skill["attackArea"]["radiusMeters"]
@@ -189,11 +238,16 @@ class RagingStormPreview:
 
         cube = u.load_asset("/Engine/BasicShapes/Cube")
         cylinder = u.load_asset("/Engine/BasicShapes/Cylinder")
-        cloud_center = self.at(0., 0., 620.)
+        cloud_center = self.at(0., 0., CLOUD_HEIGHT)
         self.cloud = static_mesh(pool, cube, cloud_center, "Tobender Sturm – Gewitterwolke")
         self.cloud.set_actor_scale3d(self.half / 50.)
         self.cloud_surface = self.cloud.static_mesh_component.create_dynamic_material_instance(0, cloud_material())
-        self.cloud_surface.set_vector_parameter_value("Extents", u.LinearColor(self.half.x, self.half.y, self.half.z, 0))
+        self.shadow_surface = None
+        if sun:
+            self.shadow_surface = u.MaterialLibrary.create_dynamic_material_instance(sun, shadow_material())
+            sun.light_component.set_light_function_material(self.shadow_surface)
+            sun.light_component.set_light_function_fade_distance(15000.)
+            self.shadow_surface.set_vector_parameter_value("SunDirection", vector_parameter(sun.get_actor_forward_vector()))
 
         self.bolt_surface = u.MaterialLibrary.create_dynamic_material_instance(self.cloud, bolt_material())
         points = ((-.47, -.24), (.32, -.38), (-.18, .24), (.49, .21), (.03, .06), (-.04, -.49))
@@ -207,14 +261,15 @@ class RagingStormPreview:
         self.bolts = []
         for _ in range(skill["attackArea"]["maxTargets"]):
             bolt = []
-            for _ in range(13):
+            for _ in range(MAIN_SEGMENTS + 4):
                 segment = static_mesh(pool, cylinder, origin, "Tobender Sturm – Blitz")
                 segment.static_mesh_component.set_material(0, self.bolt_surface)
                 segment.set_is_temporarily_hidden_in_editor(True)
                 bolt.append(segment)
             self.bolts.append(bolt)
         self.wave = -1
-        self.visible = False
+        self.segments = []
+        self.last_reveal = 0.
 
     def at(self, x, y, z):
         return self.origin + u.Vector(x, y, z) * self.scale
@@ -226,52 +281,87 @@ class RagingStormPreview:
         width = radius * self.scale / 50.
         actor.set_actor_scale3d(u.Vector(width, width, direction.length() / 100.))
 
-    def strike(self, wave):
+    def prepare_strike(self, wave):
+        self.segments.clear()
         rng = random.Random(112 + wave)
         for segments, (x, y) in zip(self.bolts, rng.sample(self.points, len(self.bolts))):
             x *= self.radius
             y *= self.radius
-            path = [self.at(x + rng.uniform(-130., 130.), y + rng.uniform(-110., 110.), 525.)]
-            for index in range(1, 10):
-                progress = index / 9.
+            path = [self.at(x + rng.uniform(-130., 130.), y + rng.uniform(-110., 110.), BOLT_START_HEIGHT)]
+            for index in range(1, MAIN_SEGMENTS + 1):
+                progress = index / MAIN_SEGMENTS
                 wild = 1. - .5 * progress
-                offset_x = rng.uniform(-82., 82.) * wild if index < 9 else 0.
-                offset_y = rng.uniform(-70., 70.) * wild if index < 9 else 0.
-                path.append(self.at(x + offset_x, y + offset_y, 525. - 394. * progress))
-            main_count = len(path) - 1
+                offset_x = rng.uniform(-98., 98.) * wild if index < MAIN_SEGMENTS else 0.
+                offset_y = rng.uniform(-84., 84.) * wild if index < MAIN_SEGMENTS else 0.
+                path.append(self.at(x + offset_x, y + offset_y, BOLT_START_HEIGHT - (BOLT_START_HEIGHT - 131.) * progress))
             for index, (start, end) in enumerate(zip(path, path[1:])):
-                self.place_segment(segments[index], start, end, max(1.3, 3.2 - .18 * index))
-            for branch, path_index in enumerate((2, 5)):
+                self.segments.append((segments[index], start, end, 3.5 - .11 * index,
+                                      index / MAIN_SEGMENTS, (index + 1) / MAIN_SEGMENTS))
+            for branch, path_index in enumerate((4, 10)):
                 start = path[path_index]
-                dx = rng.choice((-1, 1)) * rng.uniform(62., 109.) * self.scale
-                dy = rng.uniform(-67., 67.) * self.scale
-                bend = start + u.Vector(dx * .47, dy * .54, -32. * self.scale)
-                end = start + u.Vector(dx, dy, -69. * self.scale)
-                self.place_segment(segments[main_count + branch * 2], start, bend, 1.55)
-                self.place_segment(segments[main_count + branch * 2 + 1], bend, end, .78)
+                dx = rng.choice((-1, 1)) * rng.uniform(87., 147.) * self.scale
+                dy = rng.uniform(-87., 87.) * self.scale
+                bend = start + u.Vector(dx * .47, dy * .54, -45. * self.scale)
+                end = start + u.Vector(dx, dy, -106. * self.scale)
+                index = MAIN_SEGMENTS + branch * 2
+                first = path_index / MAIN_SEGMENTS
+                self.segments.append((segments[index], start, bend, 1.55, first, first + .048))
+                self.segments.append((segments[index + 1], bend, end, .78, first + .048, first + .11))
+
+    def reveal_strike(self, reveal):
+        for actor, start, end, width, begins, finishes in self.segments:
+            if reveal <= begins:
+                if self.last_reveal > begins:
+                    actor.set_is_temporarily_hidden_in_editor(True)
+                continue
+            if self.last_reveal >= finishes:
+                continue
+            section = min(1., (reveal - begins) / (finishes - begins))
+            self.place_segment(actor, start, start + (end - start) * section, width)
+            if self.last_reveal <= begins:
+                actor.set_is_temporarily_hidden_in_editor(False)
+        self.last_reveal = reveal
+
+    def update_cloud(self, age, elapsed, flash):
+        growth = max(0., min(1., (age - self.cast * .43) / (self.cast * .57 + .60)))
+        growth = growth * growth * (3. - 2. * growth)
+        center = self.at(0., 0., CLOUD_HEIGHT - 105. * (1. - growth))
+        half = u.Vector(self.half.x * (.22 + .78 * growth), self.half.y * (.40 + .60 * growth),
+                        self.half.z * (.64 + .36 * growth))
+        self.cloud.set_actor_location(center, False, False)
+        self.cloud.set_actor_scale3d(half / 50.)
+
+        opening = min(1., growth * 3.) * max(0., min(1., (self.duration - elapsed) / .55))
+        self.cloud_surface.set_vector_parameter_value("Extents", vector_parameter(half))
+        self.cloud_surface.set_scalar_parameter_value("Age", age)
+        self.cloud_surface.set_scalar_parameter_value("Openness", opening)
+        self.cloud_surface.set_scalar_parameter_value("Flash", flash)
+        if self.shadow_surface:
+            self.shadow_surface.set_vector_parameter_value("Extents", vector_parameter(half))
+            self.shadow_surface.set_vector_parameter_value("CloudCenter", vector_parameter(center))
+            self.shadow_surface.set_scalar_parameter_value("Age", age)
+            self.shadow_surface.set_scalar_parameter_value("Openness", opening)
 
     def update(self, age):
         elapsed = age - self.cast
-        precharge = max(0., min(1., (age / self.cast - .38) / .62))
-        after = max(0., min(1., (self.duration - elapsed) / .55))
-        opening = precharge * precharge * after
-        self.cloud_surface.set_scalar_parameter_value("Age", age)
-        self.cloud_surface.set_scalar_parameter_value("Openness", opening)
         since_first = elapsed - self.first
-        wave = int(since_first // self.interval) if since_first >= 0. else -1
+        wave = int((since_first + DESCENT_SECONDS) // self.interval)
         phase = since_first - wave * self.interval
-        active = wave >= 0 and elapsed < self.duration and phase < .14
-        if active and (not self.visible or wave != self.wave):
-            self.strike(wave)
-        if active != self.visible:
-            for bolt in self.bolts:
-                for segment in bolt:
-                    segment.set_is_temporarily_hidden_in_editor(not active)
-        self.wave = wave
-        self.visible = active
-        flash = max(0., 1. - phase / .22) if wave >= 0 and elapsed < self.duration else 0.
-        self.cloud_surface.set_scalar_parameter_value("Flash", flash)
+        active = wave >= 0 and elapsed < self.duration and -DESCENT_SECONDS <= phase < .14
+        if active and wave != self.wave:
+            self.reveal_strike(0.)
+            self.prepare_strike(wave)
+        self.wave = wave if active else -1
+        reveal = min(1., 1. + phase / DESCENT_SECONDS) if active else 0.
+        if reveal != self.last_reveal:
+            self.reveal_strike(reveal)
+        flash = max(0., 1. - phase / .22) if wave >= 0 and 0. <= phase and elapsed < self.duration else 0.
+        self.update_cloud(age, elapsed, flash)
         if active:
-            brightness = .33 + .67 * flash
+            brightness = (.27 + .44 * reveal) if phase < 0. else (.33 + .67 * flash)
             self.bolt_surface.set_vector_parameter_value(
                 "LightningColor", u.LinearColor(4.2 * brightness, 7.8 * brightness, 18. * brightness, 1.))
+
+
+def vector_parameter(vector):
+    return u.LinearColor(vector.x, vector.y, vector.z, 0.)

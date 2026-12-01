@@ -254,14 +254,18 @@ Lichtmagiers. Die übrigen zehn Stationen sind für die Effektgestaltung offen.
 
 Mit `--focus=112` zeigt Tobender Sturm eine Gewitterwolke in Originalgröße.
 Aus mehreren dreidimensionalen Wolkenkörpern entsteht ein zusammenhängendes
-Volumen mit dunkler Unterseite. Die Schichten ziehen langsam ineinander.
-Zwei Blitzwellen zeigen den Takt von Rang 1. Pro Welle treffen bis zu fünf
-Blitze die sechs Vorschaufiguren, während die Wolke von innen kurz aufleuchtet.
+Volumen mit dunkler Unterseite. Die Wolke beginnt kompakt, wächst vor allem
+in die Länge und reicht am Ende ungefähr 15 Meter über den Zielboden.
+Eine Lichtfunktion dämpft das gerichtete Hauptlicht in der Fokusansicht dort,
+wo der Lichtweg die Wolke kreuzt. Zwei Blitzwellen zeigen den Takt von Rang 1.
+Pro Welle wachsen bis zu fünf Blitze in 0,16 Sekunden von der Wolke auf ihre
+Ziele zu. Beim Kontakt flammt das Innere der Wolke kurz blau auf.
 Die Darstellung ist ein Entwurf für den Editor.
 
 Der Start gleicht die gespeicherten Stationsnummern mit dem Skillkatalog ab.
 Mit `--capture` entstehen eine Übersicht beziehungsweise in der Fokusansicht
-zwei Aufnahmen der Wolke vor und während des Einschlags.
+Aufnahmen vor dem Zauber, beim Aufbau, mit ausgebildetem Schatten, während
+des Blitzabstiegs und beim Einschlag.
 Die Übersicht und der Stationsbericht erscheinen unter `tmp/herbalist-effect-review`.
 
 ## Druiden-Effektgalerie
