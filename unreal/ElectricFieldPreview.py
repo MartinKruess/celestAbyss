@@ -5,11 +5,12 @@ import random
 
 import unreal as u
 
+from ElectricFieldSurface import FRACTURES, FieldSurfacePreview
 from RagingStormPreview import bolt_material, custom_expression, material, save_material, static_mesh
 from TargetedLightningPreview import RELEASE_POSE, THROW
 
 
-FIELD = """
+FIELD = FRACTURES + """
 struct Discharge
 {
     float hash(float seed)
@@ -109,7 +110,13 @@ float rimWidth = clamp(fwidth(radius - contour) * 0.66, 0.0014, 0.005);
 float rim = exp(-rimDistance / rimWidth) * (0.13 + 0.62 * sweep + 0.15 * shock);
 float rimGlow = exp(-rimDistance * 37.0) * (0.027 + 0.17 * sweep);
 float3 border = float3(0.27, 0.66, 1.65) * rim + float3(0.08, 0.32, 0.96) * rimGlow;
-return ((core + branches + glow + float3(0.082, 0.27, 0.8) * ground) * edge + border) * formation * live;
+FractureField fracture;
+float seam = fracture.cells(p).x;
+float needling = smoothstep(.49, .85, groundNoise * .78 + detail * .22 + .12 * shock);
+float energizedSeam = (1.0 - smoothstep(.007, .023 + fwidth(seam) * .3, seam)) * needling;
+float fissureGlow = exp(-seam * 18.0) * needling;
+float3 cracks = float3(.04, .35, 1.15) * energizedSeam + float3(.02, .10, .45) * fissureGlow;
+return ((core + branches + glow + cracks + float3(0.082, 0.27, 0.8) * ground) * edge + border) * formation * live;
 """
 
 
@@ -349,7 +356,7 @@ class ElectricCastPreview:
 
 
 class GroundArcPreview:
-    SEGMENTS = 11
+    SEGMENTS = 19
     TRAVEL = .064
     LIFE = .25
 
@@ -400,13 +407,13 @@ class GroundArcPreview:
         for index in range(self.SEGMENTS + 1):
             t = index / self.SEGMENTS
             envelope = math.sin(math.pi * t)
-            height = envelope * (rise + self.scale * rng.uniform(-8., 10.))
-            offset = envelope * (rng.uniform(-11., 11.) * self.scale + span * .12)
+            height = envelope * (rise + self.scale * rng.uniform(-4.2, 5.2))
+            offset = envelope * (rng.uniform(-7., 7.) * self.scale + span * .12)
             points.append(center + tangent * ((t - .5) * span) + across * offset + u.Vector(0, 0, height))
-        self.path = [(start, end, .59 + .26 * math.sin(math.pi * index / self.SEGMENTS),
+        self.path = [(start, end, .45 + .22 * math.sin(math.pi * index / self.SEGMENTS),
                       index / self.SEGMENTS, (index + 1) / self.SEGMENTS)
                      for index, (start, end) in enumerate(zip(points, points[1:]))]
-        branch_start = points[7]
+        branch_start = points[13]
         branch_kink = branch_start + (tangent * 18. + across * 17. + u.Vector(0, 0, -11.)) * self.scale
         branch_tip = branch_kink + (tangent * 15. + across * 16. + u.Vector(0, 0, -20.)) * self.scale
         self.path.extend(((branch_start, branch_kink, .42, .65, .78), (branch_kink, branch_tip, .29, .78, .93)))
@@ -455,7 +462,7 @@ class GroundArcPreview:
 
 
 class ElectricFieldPreview:
-    def __init__(self, pool, origin, skill, caster, targets, scale=1.):
+    def __init__(self, pool, origin, skill, caster, targets, scale=1., show_stone=False):
         effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
         self.cast = skill["castTimeSeconds"]
         self.interval = effect["intervalSeconds"]
@@ -470,6 +477,7 @@ class ElectricFieldPreview:
         diameter = 2. * skill["attackArea"]["radiusMeters"] * scale
         self.field.set_actor_scale3d(u.Vector(diameter, diameter, 1.))
         radius = diameter * 50.
+        self.ground = FieldSurfacePreview(pool, origin, radius, scale, show_stone)
         self.discharges = [FieldTargetDischarge(pool, target, origin, radius, scale) for target in targets]
         self.arcs = (
             GroundArcPreview(pool, origin, radius, scale, -1.02, .43, .75),
@@ -481,6 +489,7 @@ class ElectricFieldPreview:
 
     def update(self, age):
         self.cast_preview.update(age)
+        self.ground.update(age - self.cast, self.duration)
         active = self.cast <= age < self.finish
         self.field.set_is_temporarily_hidden_in_editor(not active)
         if not active:

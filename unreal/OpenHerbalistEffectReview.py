@@ -81,7 +81,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun, mist_rank):
         caster = preview_target(pool, field_origin + u.Vector(-249, 15, 0) * scale, "Elektrisches Feld – Wirker")
         caster.set_actor_scale3d(u.Vector(scale, scale, scale))
         caster.set_actor_rotation(u.Rotator(yaw=-90.), False)
-        field = ElectricFieldPreview(pool, field_origin, skills[31], caster, targets, scale)
+        field = ElectricFieldPreview(pool, field_origin, skills[31], caster, targets, scale, show_stone=focus == 31)
         field_preview = (field.update, field.finish, field.sample)
         if focus == 31:
             return {31: field_preview}

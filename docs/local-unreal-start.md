@@ -255,7 +255,8 @@ Lichtmagiers. Die übrigen sechs Stationen sind für die Effektgestaltung offen.
 `--focus=31` zeigt den Entwurf für Elektrisches Feld im Originaldurchmesser
 von vier Metern. Rechts steht der Wirker außerhalb des Felds. Bei der Freigabe
 seiner kurzen Zauberbewegung lädt sich der Boden um das mittlere Ziel auf.
-Feine elektrische Adern verzweigen sich bis zum blau flimmernden Rand.
+In der Nahansicht leuchten Risse im dunklen Stein bis zum flimmernden Rand,
+an dem schmale blaue Schwaden aufsteigen.
 Zwischen Treffern wölben sich kurze Lichtbögen von einem Bodenpunkt zum
 nächsten. Ein kleiner Lichtimpuls markiert ihren Bodenkontakt.
 Bei der Freigabe und den beiden Ticks auf Stufe 1 laufen räumliche Entladungen
