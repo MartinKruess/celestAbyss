@@ -262,7 +262,8 @@ an den Füßen der Ziele im Feld. Dazwischen bleibt ein schwaches Bodenflimmern.
 `--focus=56` zeigt Geladenen Nebel mit acht Metern Durchmesser. Um das
 anvisierte Ziel breitet sich blauvioletter Bodennebel aus. Die erste Entladung
 kommt nach 1,5 Sekunden, weitere folgen alle vier Sekunden innerhalb der
-Laufzeit. `--focus=56 --mist-rank=15` zeigt alle fünf Entladungen bei
+Laufzeit. Zwischen den Impulsen blitzen vereinzelt kurze elektrische Fäden
+in den Schwaden auf. `--focus=56 --mist-rank=15` zeigt alle fünf Entladungen bei
 18 Sekunden Laufzeit. Der Schaden einer Anwendung verteilt sich auf ihre
 Impulse. `--capture` zeigt den aufgebauten Nebel vor, während und nach
 der ersten Entladung.

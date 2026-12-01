@@ -321,7 +321,7 @@ def open_review(*, capture=False, focus=None, mist_rank=1):
     ), 56: (
         ("geladener-nebel-vor-impuls.png", .65),
         ("geladener-nebel-entladung.png", 0.),
-        ("geladener-nebel-stand.png", -.85),
+        ("geladener-nebel-stand.png", -.76),
     ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
         ("tobender-sturm-aufbau.png", 1.15),

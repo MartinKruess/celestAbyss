@@ -7,7 +7,9 @@ from bisect import bisect_right
 import unreal as u
 
 from ElectricFieldPreview import ElectricCastPreview, TargetDischarge
-from RagingStormPreview import STORM_FIELD, custom_expression, expression, material, save_material, static_mesh, vector_parameter
+from RagingStormPreview import (
+    STORM_FIELD, bolt_material, custom_expression, expression, material, save_material, static_mesh, vector_parameter,
+)
 
 
 MIST = STORM_FIELD + """
@@ -129,6 +131,69 @@ class MistDischarge(TargetDischarge):
         self.path.extend(((points[3], fork, .52, .43, .58), (fork, tip, .30, .58, .69)))
 
 
+class MistFilament:
+    LIFETIME = .16
+
+    def __init__(self, pool, origin, scale, delay, interval, seed, tint):
+        self.origin = origin
+        self.scale = scale
+        self.delay = delay
+        self.interval = interval
+        self.seed = seed
+        self.tint = tint
+        self.cycle = None
+        self.visible = False
+        cylinder = u.load_asset("/Engine/BasicShapes/Cylinder")
+        self.segments = [static_mesh(pool, cylinder, origin, "Geladener Nebel – feiner Funke") for _ in range(3)]
+        self.surface = u.MaterialLibrary.create_dynamic_material_instance(self.segments[0], bolt_material())
+        for segment in self.segments:
+            segment.static_mesh_component.set_material(0, self.surface)
+            segment.set_is_temporarily_hidden_in_editor(True)
+
+    def place(self, cycle, half):
+        rng = random.Random(self.seed + 37 * cycle)
+        angle = rng.uniform(-math.pi, math.pi)
+        radius = rng.uniform(.26, .64)
+        center = self.origin + u.Vector(math.cos(angle) * radius * half.x,
+                                        math.sin(angle) * radius * half.y,
+                                        rng.uniform(.52, .95) * half.z)
+        heading = rng.uniform(-math.pi, math.pi)
+        toward = u.Vector(math.cos(heading), math.sin(heading), .24)
+        across = u.Vector(-toward.y, toward.x, 0)
+        span = rng.uniform(27., 45.) * self.scale
+        points = (
+            center - toward * (.52 * span),
+            center - toward * (.19 * span) + across * (.12 * span),
+            center + toward * (.15 * span) - across * (.10 * span),
+            center + toward * (.48 * span),
+        )
+        for actor, start, end, width in zip(self.segments, points, points[1:], (.23, .42, .27)):
+            direction = end - start
+            actor.set_actor_location(start + direction * .5, False, False)
+            actor.set_actor_rotation(u.MathLibrary.make_rot_from_z(direction), False)
+            thickness = width * self.scale / 50.
+            actor.set_actor_scale3d(u.Vector(thickness, thickness, direction.length() / 100.))
+
+    def set_visible(self, visible):
+        if self.visible != visible:
+            for segment in self.segments:
+                segment.set_is_temporarily_hidden_in_editor(not visible)
+            self.visible = visible
+
+    def update(self, elapsed, half, openness, since_pulse):
+        cycle, offset = divmod(elapsed - self.delay, self.interval)
+        visible = cycle >= 0 and offset < self.LIFETIME and since_pulse >= MistDischarge.LIFETIME and openness > .3
+        self.set_visible(visible)
+        if not visible:
+            return
+        if self.cycle != cycle:
+            self.cycle = cycle
+            self.place(int(cycle), half)
+        gain = math.sin(math.pi * offset / self.LIFETIME) ** 2 * openness
+        color = u.LinearColor(*(channel * gain for channel in self.tint), 1.)
+        self.surface.set_vector_parameter_value("LightningColor", color)
+
+
 class ChargedMistPreview:
     def __init__(self, pool, origin, skill, caster, targets, scale, rank):
         self.cast = skill["castTimeSeconds"]
@@ -145,6 +210,10 @@ class ChargedMistPreview:
         self.mist = static_mesh(pool, cube, origin + u.Vector(0, 0, self.half.z), "Geladener Nebel – Nebelvolumen")
         self.surface = self.mist.static_mesh_component.create_dynamic_material_instance(0, mist_material())
         self.discharges = [MistDischarge(pool, target, origin, radius, scale) for target in targets]
+        self.filaments = (
+            MistFilament(pool, origin, scale, .37, 1.12, 56, (.6, 1.6, 3.8)),
+            MistFilament(pool, origin, scale, .81, 1.47, 129, (1.35, .85, 3.8)),
+        )
 
     def update(self, age):
         self.cast_preview.update(age)
@@ -152,6 +221,8 @@ class ChargedMistPreview:
         active = 0. <= elapsed < self.duration
         self.mist.set_is_temporarily_hidden_in_editor(not active)
         if not active:
+            for filament in self.filaments:
+                filament.set_visible(False)
             for discharge in self.discharges:
                 discharge.hide()
                 discharge.hit = None
@@ -169,5 +240,7 @@ class ChargedMistPreview:
         pulse = bisect_right(self.pulses, elapsed) - 1
         since_pulse = elapsed - self.pulses[pulse] if pulse >= 0 else float("inf")
         self.surface.set_scalar_parameter_value("Flash", max(0., 1. - since_pulse / .24))
+        for filament in self.filaments:
+            filament.update(elapsed, half, openness, since_pulse)
         for discharge in self.discharges:
             discharge.update(pulse, since_pulse)
