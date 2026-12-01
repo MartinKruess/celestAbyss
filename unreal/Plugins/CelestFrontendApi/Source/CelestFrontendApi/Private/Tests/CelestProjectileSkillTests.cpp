@@ -190,17 +190,17 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestTrue(TEXT("Wind Slasher creates a cast effect"), Pawn->WindSlasherGathering.IsValid());
  Pawn->MulticastCancelMagicWindup_Implementation();
  TestFalse(TEXT("Cancel removes the Wind Slasher cast effect"), Pawn->WindSlasherGathering.IsValid());
- for (const int32 Skill : {57, 69})
+ for (const int32 LightningSkill : {57, 69})
  {
      const FVector Origin(50, -450, 150);
      auto* Victim=World->SpawnActor<ACelestCreature>(FVector(600,-450,150), FRotator::ZeroRotator);
      Victim->InitializeCreature(1,1000,0,0);
      auto* Projectile=World->SpawnActor<ACelestSkillProjectile>(Origin, FRotator::ZeroRotator);
-     Projectile->SourceSkillNumber=Skill;
+     Projectile->SourceSkillNumber=LightningSkill;
      Projectile->HitEffects.bGuaranteedHit=true;
      Projectile->LaunchHoming(Victim->GetActorLocation(),Victim,50.,CelestMagic::AttackRange);
      TestEqual(TEXT("Herbalist launches its assigned visual"),
-               Projectile->Flight.VisualStyle, Skill==69 ? CelestHerbalist::BallStyle : CelestHerbalist::TargetedStyle);
+               Projectile->Flight.VisualStyle, LightningSkill==69 ? CelestHerbalist::BallStyle : CelestHerbalist::TargetedStyle);
      TestTrue(TEXT("Herbalist projectile hides the generic comet"),
               Projectile->HerbalistFlight.IsValid() && !Projectile->Orb->IsVisible());
      TestEqual(TEXT("No damage before the projectile confirms contact"),Victim->Health,1000.);
