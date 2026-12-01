@@ -1,4 +1,4 @@
-"""Play the descending blue aura and its lingering mist in the gallery."""
+"""Play the descending aura and its subtle blue outline in the gallery."""
 import unreal as u
 
 from AuroraWavesPreview import ease
@@ -22,13 +22,15 @@ float density = smoothstep(.13, .86, .50 + .33 * cloud + .17 * detail);
 float height = p.z / 180.0 + .032 * curl;
 float band = exp(-pow((height - Front) * 7.0, 2.0));
 float keep = smoothstep(height - .09, height + .09, Covered);
-// Taper both shells at the silhouette to keep the mesh edges out of the mist.
+float outline = smoothstep(.71, .97, Grazing) * (1.0 - .78 * smoothstep(.97, 1.0, Grazing));
+outline *= .74 + .26 * density;
 float softEdge = smoothstep(.07, .56, Grazing) * (1.0 - smoothstep(.61, .98, Grazing));
 float outerMist = smoothstep(.0, .51, Grazing) * (1.0 - smoothstep(.55, .91, Grazing));
 float trace = softEdge * (.24 + .76 * density);
 float haze = outerMist * density;
-float brightness = keep * lerp(.20 * trace, .31 * haze, Outer);
-brightness += Pulse * band * lerp(.04 + .28 * trace, .24 * haze, Outer);
+float contour = keep * .16 * outline;
+float activation = Pulse * band * lerp(.04 + .28 * trace, .46 * haze, Outer);
+float brightness = contour * (1.0 - Outer) + activation;
 float contact = smoothstep(.04, .86, Depth);
 return lerp(float3(.18, .38, .82), float3(.19, .29, .62), Outer) * brightness * Gain * contact;
 """
@@ -115,7 +117,7 @@ class AuraSuppressionPreview:
 
         self.layers = []
         material = build_material()
-        for outer, label in enumerate(("Körpernaher Dunst", "Äußerer Nebelsaum")):
+        for outer, label in enumerate(("Blaue Kontur", "Aktivierungsdunst")):
             layer = actors.spawn_actor_from_class(u.SkeletalMeshActor, origin, rotation)
             layer.set_actor_label(f"Aura Unterdrückung – {label}")
             shell = layer.skeletal_mesh_component
@@ -144,8 +146,11 @@ class AuraSuppressionPreview:
         covered = .73 + .42 * ease(released / .30) if released else -1.
         pulse = prep * (1. - descend)
         gain = prep * ease((self.finish - age) / .48)
-        for layer, instance in self.layers:
-            layer.set_is_temporarily_hidden_in_editor(gain <= .001)
+        for outer, (layer, instance) in enumerate(self.layers):
+            visible = gain > .001 and (not outer or pulse > .001)
+            layer.set_is_temporarily_hidden_in_editor(not visible)
+            if not visible:
+                continue
             for name, value in (("Phase", age), ("Front", front), ("Covered", covered),
                                 ("Pulse", pulse), ("Gain", gain)):
                 instance.set_scalar_parameter_value(name, value)

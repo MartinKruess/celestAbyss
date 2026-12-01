@@ -124,10 +124,10 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 
 Aura Unterdrückung zeigt im Spiel beim erfolgreichen Cast einen kurz
 zusammenlaufenden goldenen Ring. Der Galerieentwurf lässt einen blauen
-Lichtimpuls vom Oberkörper bis zu den Füßen absinken. Ein weicher, stellenweise
-aufleuchtender Dunst bleibt 3 cm über dem Charakter. Der äußere Nebelsaum
-liegt weitere etwa 2–3 cm darüber. Die Galerieschleife hält die Aura sechs
-Sekunden zur Sichtprüfung.
+Lichtimpuls mit einem kurzen Nebelsaum vom Oberkörper bis zu den Füßen
+absinken. Während der Wirkung bleibt eine dezente blaue Kontur etwa 3 cm
+über dem Charakter. Die Galerie zeigt die Daueranzeige in einer kurzen
+Schleife. Die Skilldefinition gibt 180 Sekunden Wirkungsdauer vor.
 
 Aurora Wellen richtet eine feste
 Fläche von 6 × 4 m ab dem Caster zum ausgewählten Gegner aus. Nach 1,5 s
