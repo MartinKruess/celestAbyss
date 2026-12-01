@@ -6,6 +6,7 @@ import random
 import unreal as u
 
 from RagingStormPreview import bolt_material, custom_expression, material, save_material, static_mesh
+from TargetedLightningPreview import RELEASE_POSE, THROW
 
 
 FIELD = """
@@ -27,7 +28,7 @@ float2 p = (UV - 0.5) * 2.0;
 float radius = length(p);
 float edge = 1.0 - smoothstep(0.94, 1.0, radius);
 float live = 1.0 - smoothstep(0.0, 0.25, Age - Duration);
-float shock = 1.0 - smoothstep(0.035, 0.32, SinceHit);
+float shock = 1.0 - smoothstep(0.025, 0.19, SinceHit);
 float angle = atan2(p.y, p.x + 0.00001);
 float fringeRadius = 0.897 + sin(angle * 3.0 - Age * 0.9) * 0.033
     + sin(angle * 7.0 + 1.3) * 0.016;
@@ -48,7 +49,7 @@ for (int i = 0; i < 6; ++i)
     float2 side = float2(-dir.y, dir.x);
     float offset = (arc.hash(seed + 5.6) - 0.5) * 1.18;
     float start = -0.91 + arc.hash(seed + 1.3) * 1.12;
-    float span = i < 2 ? 0.94 + 0.49 * arc.hash(seed + 6.8) : 0.32 + 0.59 * arc.hash(seed + 6.8);
+    float span = 0.24 + 0.65 * arc.hash(seed + 6.8);
     float along = (dot(p, dir) - start) / span;
     float y = dot(p, side) - offset;
     float head = smoothstep(0.0, 0.69, phase);
@@ -75,15 +76,16 @@ for (int i = 0; i < 6; ++i)
     float distanceToArc = abs(y - path);
     float forkDistance = abs(y - forkPath);
     float width = clamp(fwidth(y - path) * 0.62, 0.002, 0.005);
-    float strength = crawl * life * (0.35 + 0.50 * crest + shock * (0.82 + 0.53 * crest));
+    float strength = crawl * life * (0.21 + 0.38 * crest + shock * 0.22);
     light.x += strength * (exp(-distanceToArc / width) + fork * exp(-forkDistance / width) * 0.44);
     light.y += strength * (exp(-distanceToArc * 45.0) + fork * exp(-forkDistance * 67.0) * 0.59);
 }
 
-float ground = edge * (0.032 + 0.039 * shock) * (0.72 + 0.28 * sin(p.x * 11.0 + p.y * 8.0));
+float groundNoise = sin(p.x * 11.0 + p.y * 8.0 + Age * 0.9) * sin(p.x * 6.0 - p.y * 10.0 - Age * 0.5);
+float ground = edge * (0.057 + 0.015 * shock) * (0.74 + 0.26 * groundNoise);
 float3 core = float3(1.48, 2.67, 5.1) * light.x;
 float3 glow = float3(0.08, 0.43, 1.3) * light.y;
-float3 haze = float3(0.11, 0.29, 1.0) * (ground + fringe * (0.036 + shock * 0.11));
+float3 haze = float3(0.11, 0.29, 1.0) * (ground + fringe * (0.023 + shock * 0.027));
 return (edge * (core + glow) + haze) * live;
 """
 
@@ -116,10 +118,10 @@ def field_material():
 
 
 class TargetDischarge:
-    TRAVEL = .085
-    LIFETIME = .24
-    GROUND_SEGMENTS = 8
-    CONTACT_SEGMENTS = 3
+    TRAVEL = .044
+    LIFETIME = .185
+    GROUND_SEGMENTS = 5
+    CONTACT_SEGMENTS = 4
     FORK_SEGMENTS = 2
 
     def __init__(self, pool, target, center, radius, scale):
@@ -160,15 +162,16 @@ class TargetDischarge:
             return
 
         rng = random.Random(self.seed + tick * 37)
-        angle = (math.atan2(delta.y, delta.x) + rng.uniform(-1.3, 1.3)
-                 if distance > self.radius * .3 else rng.uniform(-math.pi, math.pi))
-        source = self.center + u.Vector(math.cos(angle), math.sin(angle), 0) * (self.radius * .78)
+        angle = (math.atan2(-delta.y, -delta.x) + rng.uniform(-1.05, 1.05)
+                 if distance > self.radius * .5 else rng.uniform(-math.pi, math.pi))
+        source = base + u.Vector(math.cos(angle), math.sin(angle), 0) * (rng.uniform(43., 79.) * self.scale)
         mesh = self.target.skeletal_mesh_component
-        leg = "r" if source.y >= base.y else "l"
+        leg = min(("r", "l"), key=lambda side: (mesh.get_socket_location(f"foot_{side}") - source).length())
         ankle = mesh.get_socket_location(f"foot_{leg}")
         knee = mesh.get_socket_location(f"calf_{leg}")
-        ankle += u.Vector(0, 0, 3. * self.scale)
-        knee += u.Vector(0, 0, 6. * self.scale)
+        surface = u.Vector(math.cos(angle), math.sin(angle), 0)
+        ankle += (surface * 3. + u.Vector(0, 0, 3.)) * self.scale
+        knee += (surface * 6. + u.Vector(0, 0, 2.)) * self.scale
         self.flash.set_actor_location(knee, False, False)
 
         approach = base - source
@@ -180,22 +183,22 @@ class TargetDischarge:
             part = index / self.GROUND_SEGMENTS
             point = source + approach * part
             point += cross * rng.uniform(-bend, bend)
-            points.append(point + u.Vector(0, 0, rng.uniform(5., 25.) * self.scale))
+            points.append(point + u.Vector(0, 0, rng.uniform(3., 13.) * self.scale))
         points.append(ankle)
         for index in range(1, self.CONTACT_SEGMENTS):
             part = index / self.CONTACT_SEGMENTS
-            points.append(ankle + (knee - ankle) * part + cross * rng.uniform(-9., 9.) * self.scale)
+            points.append(ankle + (knee - ankle) * part + cross * rng.uniform(-6., 6.) * self.scale)
         points.append(knee)
 
         # Fractions place the rising leg contact at the end of the ground leader.
         count = self.GROUND_SEGMENTS + self.CONTACT_SEGMENTS
         for index, (first, last) in enumerate(zip(points, points[1:])):
-            width = .80 if index < self.GROUND_SEGMENTS else .70
+            width = .49 if index < self.GROUND_SEGMENTS else .72
             self.path.append((first, last, width, index / count, (index + 1) / count))
-        fork_start = points[3]
-        fork_kink = fork_start + cross * (22. * self.scale) + u.Vector(0, 0, 12. * self.scale)
-        fork_tip = fork_kink + approach * .16 + cross * (20. * self.scale)
-        self.path.extend(((fork_start, fork_kink, .61, .36, .51), (fork_kink, fork_tip, .39, .51, .67)))
+        fork_start = points[self.GROUND_SEGMENTS + 1]
+        fork_kink = fork_start + cross * (9. * self.scale) + u.Vector(0, 0, 12. * self.scale)
+        fork_tip = knee + cross * (12. * self.scale) + u.Vector(0, 0, 4. * self.scale)
+        self.path.extend(((fork_start, fork_kink, .42, .69, .82), (fork_kink, fork_tip, .30, .82, .97)))
 
     def hide(self):
         if self.visible:
@@ -221,31 +224,41 @@ class TargetDischarge:
         self.fork.set_vector_parameter_value("LightningColor",
                                             u.LinearColor(.75 * fade, .9 * fade, 4.3 * fade, 1.))
         for index, actor in enumerate(self.segments):
-            visible = fade > .035 and reveal > self.path[index][3]
+            first, last, width, begins, ends = self.path[index]
+            local_fade = fade * max(0., 1. - max(0., since_hit - self.TRAVEL - begins * .055) / .088)
+            visible = local_fade > .035 and reveal > begins
             actor.set_is_temporarily_hidden_in_editor(not visible)
             if not visible:
                 continue
-            first, last, width, begins, ends = self.path[index]
             fraction = min(1., (reveal - begins) / (ends - begins))
             direction = (last - first) * fraction
             actor.set_actor_location(first + direction * .5, False, False)
             actor.set_actor_rotation(u.MathLibrary.make_rot_from_z(direction), False)
-            thickness = width * self.scale * (.55 + .45 * fade) / 50.
+            thickness = width * self.scale * (.25 + .75 * local_fade) / 50.
             actor.set_actor_scale3d(u.Vector(thickness, thickness, direction.length() / 100.))
 
-        self.flash.light_component.set_intensity(12. * self.scale ** 2 * fade ** 2
+        self.flash.light_component.set_intensity(14. * self.scale ** 2 * fade ** 3
                                                  if since_hit >= self.TRAVEL else 0.)
 
 
 class ElectricFieldPreview:
-    def __init__(self, pool, origin, skill, targets, scale=1.):
+    def __init__(self, pool, origin, skill, caster, targets, scale=1.):
         effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
         self.cast = skill["castTimeSeconds"]
         self.interval = effect["intervalSeconds"]
         self.first_tick = effect["firstTickAfterSeconds"]
         self.duration = effect["durationSeconds"]
         self.finish = self.cast + self.duration + .25
-        self.sample = self.cast + self.first_tick + .10
+        self.sample = self.cast + self.first_tick + .067
+        self.caster = caster.skeletal_mesh_component
+        self.scale = scale
+        self.clip = u.load_asset(THROW)
+        self.caster.set_update_animation_in_editor(True)
+        self.caster.override_animation_data(self.clip, False, False, 0., 1.)
+        sphere = u.load_asset("/Engine/BasicShapes/Sphere")
+        self.charge = static_mesh(pool, sphere, origin, "Elektrisches Feld – Ladung an der Hand")
+        self.charge_surface = u.MaterialLibrary.create_dynamic_material_instance(self.charge, bolt_material())
+        self.charge.static_mesh_component.set_material(0, self.charge_surface)
 
         plane = u.load_asset("/Engine/BasicShapes/Plane")
         self.field = static_mesh(pool, plane, origin + u.Vector(0, 0, 2.), "Elektrisches Feld – Bodenentladungen")
@@ -257,6 +270,20 @@ class ElectricFieldPreview:
         self.field.static_mesh_component.set_material(0, self.surface)
 
     def update(self, age):
+        windup = min(1., age / self.cast)
+        recovery = max(0., min(1., (age - self.cast) / .35))
+        pose = RELEASE_POSE * windup + (self.clip.get_play_length() - RELEASE_POSE) * recovery
+        u.CelestBreathingEditorLibrary.preview_animation_pose(self.caster, self.clip, pose)
+        strength = windup * (1. - min(1., max(0., age - self.cast) / .07))
+        self.charge.set_is_temporarily_hidden_in_editor(strength < .06)
+        if strength >= .06:
+            palm = self.caster.get_socket_location("hand_r")
+            fingers = self.caster.get_socket_location("index_01_r")
+            self.charge.set_actor_location(palm + (fingers - palm) * .78, False, False)
+            size = (.018 + .032 * strength) * self.scale
+            self.charge.set_actor_scale3d(u.Vector(size, size, size))
+            self.charge_surface.set_vector_parameter_value(
+                "LightningColor", u.LinearColor(.9 * strength, 2.9 * strength, 8. * strength, 1.))
         active = self.cast <= age < self.finish
         self.field.set_is_temporarily_hidden_in_editor(not active)
         if not active:

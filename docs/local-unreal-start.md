@@ -253,12 +253,11 @@ als Referenz zu sehen, bei Aura Unterdrückung (165) die Fassung des
 Lichtmagiers. Die übrigen sieben Stationen sind für die Effektgestaltung offen.
 
 `--focus=31` zeigt den Entwurf für Elektrisches Feld im Originaldurchmesser
-von vier Metern. Blauweiße Entladungen verzweigen sich dicht am Boden.
-Beim Auslösen und bei den beiden Ticks auf Stufe 1 laufen räumliche Blitze
-zu den Zielen im Kreis und zucken bei Kontakt vom Fuß zum Unterschenkel.
-Die Nahansicht zeigt außerdem ein Ziel außerhalb des Felds. Mit `--capture`
-werden Anlauf, Zielkontakt und die Bodenentladungen zwischen den Treffern
-als Standbilder gespeichert. Die Vorschau läuft im Editor.
+von vier Metern. Rechts steht der Wirker außerhalb des Felds. Bei der Freigabe
+seiner kurzen Zauberbewegung lädt sich der Boden um das mittlere Ziel auf.
+Bei der Freigabe und den beiden Ticks auf Stufe 1 entlädt sich die Ladung kurz
+an den Füßen der Ziele im Feld. Dazwischen bleibt ein schwaches Bodenflimmern.
+`--capture` speichert Cast, Anlauf, Kontakt und die Ladung zwischen den Treffern.
 
 `--focus=57` zeigt den Entwurf für Gezielter Blitz. Während der 0,2 Sekunden
 Castzeit sammelt sich blauweißes Licht an der rechten Hand. Nach der Freigabe

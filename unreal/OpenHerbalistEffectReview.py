@@ -72,14 +72,15 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
             (u.Vector(0, 0, 0), "Ziel am Feldzentrum"),
             (u.Vector(112, 78, 0), "Ziel im Feld"),
         ]
-        if focus:
-            placements.append((u.Vector(-235, 32, 0), "Ziel außerhalb des Felds"))
         targets = []
         for offset, label in placements:
             target = preview_target(pool, field_origin + offset * scale, f"Elektrisches Feld – {label}")
             target.set_actor_scale3d(u.Vector(scale, scale, scale))
             targets.append(target)
-        field = ElectricFieldPreview(pool, field_origin, skills[31], targets, scale)
+        caster = preview_target(pool, field_origin + u.Vector(-249, 15, 0) * scale, "Elektrisches Feld – Wirker")
+        caster.set_actor_scale3d(u.Vector(scale, scale, scale))
+        caster.set_actor_rotation(u.Rotator(yaw=-90.), False)
+        field = ElectricFieldPreview(pool, field_origin, skills[31], caster, targets, scale)
         field_preview = (field.update, field.finish, field.sample)
         if focus == 31:
             return {31: field_preview}
@@ -291,8 +292,9 @@ def open_review(*, capture=False, focus=None):
     started = time.monotonic()
     next_frame = 0.
     captures = {31: (
+        ("elektrisches-feld-cast.png", 2.13),
         ("elektrisches-feld-puls.png", 0.),
-        ("elektrisches-feld-anlauf.png", .035),
+        ("elektrisches-feld-anlauf.png", .04),
         ("elektrisches-feld-kriechen.png", .85),
     ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
