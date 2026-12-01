@@ -100,7 +100,16 @@ float ground = 0.012 + (0.075 + 0.022 * shock) * smoothstep(0.25, 0.78, groundNo
 float3 core = float3(1.12, 2.48, 4.1) * light.x;
 float3 branches = float3(0.37, 0.79, 2.4) * light.y;
 float3 glow = float3(0.035, 0.24, 0.78) * light.z;
-return (core + branches + glow + float3(0.082, 0.27, 0.8) * ground) * edge * formation * live;
+float angle = atan2(p.y, p.x + 0.00001);
+float contour = 0.962 + 0.006 * sin(angle * 11.0 + 1.8 * sin(angle * 5.0))
+                      + 0.004 * sin(angle * 26.0 + Age * 2.7);
+float sweep = smoothstep(0.59, 0.92, groundNoise + 0.19 * sin(angle * 9.0 - Age * 4.7));
+float rimDistance = abs(radius - contour);
+float rimWidth = clamp(fwidth(radius - contour) * 0.66, 0.0014, 0.005);
+float rim = exp(-rimDistance / rimWidth) * (0.13 + 0.62 * sweep + 0.15 * shock);
+float rimGlow = exp(-rimDistance * 37.0) * (0.027 + 0.17 * sweep);
+float3 border = float3(0.27, 0.66, 1.65) * rim + float3(0.08, 0.32, 0.96) * rimGlow;
+return ((core + branches + glow + float3(0.082, 0.27, 0.8) * ground) * edge + border) * formation * live;
 """
 
 
@@ -339,6 +348,112 @@ class ElectricCastPreview:
                 "LightningColor", u.LinearColor(.9 * strength, 2.9 * strength, 8. * strength, 1.))
 
 
+class GroundArcPreview:
+    SEGMENTS = 11
+    TRAVEL = .064
+    LIFE = .25
+
+    def __init__(self, pool, origin, radius, scale, angle, delay, interval):
+        self.origin = origin
+        self.radius = radius
+        self.scale = scale
+        self.angle = angle
+        self.delay = delay
+        self.interval = interval
+        self.cycle = None
+        self.visible = False
+        mesh = u.load_asset("/Engine/BasicShapes/Cylinder")
+        orb = u.load_asset("/Engine/BasicShapes/Sphere")
+        surface = bolt_material()
+        self.lines = [static_mesh(pool, mesh, origin, "Elektrisches Feld – Lichtbogen")
+                      for _ in range(self.SEGMENTS + 2)]
+        self.ends = [static_mesh(pool, orb, origin, "Elektrisches Feld – Kontakt am Boden") for _ in range(2)]
+        self.contact_light = pool.spawn_actor_from_class(u.PointLight, origin)
+        self.contact_light.set_actor_label("Elektrisches Feld – Licht am Bodeneinschlag")
+        light = self.contact_light.light_component
+        light.set_mobility(u.ComponentMobility.MOVABLE)
+        light.set_editor_property("cast_shadows", False)
+        light.set_light_color(u.LinearColor(.29, .55, 1., 1.))
+        light.set_attenuation_radius(37. * scale)
+        light.set_intensity(0.)
+        self.core = u.MaterialLibrary.create_dynamic_material_instance(self.lines[0], surface)
+        self.fork = u.MaterialLibrary.create_dynamic_material_instance(self.lines[0], surface)
+        self.start_glow, self.end_glow = [
+            u.MaterialLibrary.create_dynamic_material_instance(end, surface) for end in self.ends
+        ]
+        for line, color in zip(self.lines, [self.core] * self.SEGMENTS + [self.fork] * 2):
+            line.static_mesh_component.set_material(0, color)
+        for actor, glow in zip(self.ends, (self.start_glow, self.end_glow)):
+            actor.static_mesh_component.set_material(0, glow)
+        for actor in (*self.lines, *self.ends):
+            actor.set_is_temporarily_hidden_in_editor(True)
+
+    def prepare(self, cycle):
+        rng = random.Random(31 + round(self.angle * 77) + 61 * cycle)
+        angle = self.angle + rng.uniform(-.31, .31)
+        across = u.Vector(math.cos(angle), math.sin(angle), 0)
+        tangent = u.Vector(-across.y, across.x, 0)
+        center = self.origin + across * (self.radius * rng.uniform(.47, .65)) + u.Vector(0, 0, 3.2 * self.scale)
+        span = self.radius * rng.uniform(.54, .79)
+        rise = span * rng.uniform(.34, .48)
+        points = []
+        for index in range(self.SEGMENTS + 1):
+            t = index / self.SEGMENTS
+            envelope = math.sin(math.pi * t)
+            height = envelope * (rise + self.scale * rng.uniform(-8., 10.))
+            offset = envelope * (rng.uniform(-11., 11.) * self.scale + span * .12)
+            points.append(center + tangent * ((t - .5) * span) + across * offset + u.Vector(0, 0, height))
+        self.path = [(start, end, .59 + .26 * math.sin(math.pi * index / self.SEGMENTS),
+                      index / self.SEGMENTS, (index + 1) / self.SEGMENTS)
+                     for index, (start, end) in enumerate(zip(points, points[1:]))]
+        branch_start = points[7]
+        branch_kink = branch_start + (tangent * 18. + across * 17. + u.Vector(0, 0, -11.)) * self.scale
+        branch_tip = branch_kink + (tangent * 15. + across * 16. + u.Vector(0, 0, -20.)) * self.scale
+        self.path.extend(((branch_start, branch_kink, .42, .65, .78), (branch_kink, branch_tip, .29, .78, .93)))
+        for actor, point in zip(self.ends, (points[0], points[-1])):
+            actor.set_actor_location(point, False, False)
+        self.contact_light.set_actor_location(points[-1] + u.Vector(0, 0, 5.) * self.scale, False, False)
+
+    def hide(self):
+        if self.visible:
+            for actor in (*self.lines, *self.ends):
+                actor.set_is_temporarily_hidden_in_editor(True)
+            self.contact_light.light_component.set_intensity(0.)
+            self.visible = False
+
+    def update(self, elapsed, since_hit, duration):
+        cycle, age = divmod(elapsed - self.delay, self.interval)
+        if cycle < 0 or age >= self.LIFE or elapsed >= duration:
+            self.hide()
+            return
+        if self.cycle != cycle:
+            self.cycle = cycle
+            self.prepare(int(cycle))
+        self.visible = True
+        reveal = min(1., age / self.TRAVEL)
+        gain = min(1., age / .028) * (1. - max(0., age - self.TRAVEL) / (self.LIFE - self.TRAVEL)) ** 1.25
+        gain *= .47 if since_hit < .20 else 1.
+        self.core.set_vector_parameter_value("LightningColor", u.LinearColor(1.8 * gain, 4. * gain, 9.7 * gain, 1.))
+        self.fork.set_vector_parameter_value("LightningColor", u.LinearColor(.7 * gain, 1.4 * gain, 5.7 * gain, 1.))
+        for line, (start, end, radius, begins, finish) in zip(self.lines, self.path):
+            fraction = min(1., (reveal - begins) / (finish - begins))
+            visible = fraction > .015 and gain > .035
+            line.set_is_temporarily_hidden_in_editor(not visible)
+            if visible:
+                place_stroke(line, start, (end - start) * fraction, radius * self.scale * (.53 + .47 * gain))
+        for actor, glow, contact in zip(self.ends, (self.start_glow, self.end_glow), (0., self.TRAVEL)):
+            flare = gain * max(0., 1. - max(0., age - contact - .019) / .145)
+            visible = age >= contact and flare > .045
+            actor.set_is_temporarily_hidden_in_editor(not visible)
+            if visible:
+                size = self.scale * (.011 + .016 * flare)
+                actor.set_actor_scale3d(u.Vector(size * 1.35, size * 1.35, size))
+                glow.set_vector_parameter_value("LightningColor",
+                                                u.LinearColor(5.5 * flare, 8. * flare, 15. * flare, 1.))
+        contact = max(0., 1. - (age - self.TRAVEL) / .11) if age >= self.TRAVEL else 0.
+        self.contact_light.light_component.set_intensity(2.2 * contact * gain * self.scale ** 2)
+
+
 class ElectricFieldPreview:
     def __init__(self, pool, origin, skill, caster, targets, scale=1.):
         effect = next(effect for effect in skill["effects"] if effect["type"] == "periodicDamage")
@@ -354,7 +469,12 @@ class ElectricFieldPreview:
         self.field = static_mesh(pool, plane, origin + u.Vector(0, 0, 2.), "Elektrisches Feld – Bodenentladungen")
         diameter = 2. * skill["attackArea"]["radiusMeters"] * scale
         self.field.set_actor_scale3d(u.Vector(diameter, diameter, 1.))
-        self.discharges = [FieldTargetDischarge(pool, target, origin, diameter * 50., scale) for target in targets]
+        radius = diameter * 50.
+        self.discharges = [FieldTargetDischarge(pool, target, origin, radius, scale) for target in targets]
+        self.arcs = (
+            GroundArcPreview(pool, origin, radius, scale, -1.02, .43, .75),
+            GroundArcPreview(pool, origin, radius, scale, 2.25, .29, .89),
+        )
         self.surface = u.MaterialLibrary.create_dynamic_material_instance(self.field, field_material())
         self.surface.set_scalar_parameter_value("Duration", self.duration)
         self.field.static_mesh_component.set_material(0, self.surface)
@@ -364,6 +484,8 @@ class ElectricFieldPreview:
         active = self.cast <= age < self.finish
         self.field.set_is_temporarily_hidden_in_editor(not active)
         if not active:
+            for arc in self.arcs:
+                arc.hide()
             for discharge in self.discharges:
                 discharge.hide()
                 discharge.hit = None
@@ -379,5 +501,7 @@ class ElectricFieldPreview:
         since_hit = field_age - last_tick
         self.surface.set_scalar_parameter_value("Age", field_age)
         self.surface.set_scalar_parameter_value("SinceHit", since_hit)
+        for arc in self.arcs:
+            arc.update(field_age, since_hit, self.duration)
         for discharge in self.discharges:
             discharge.update(tick, since_hit)

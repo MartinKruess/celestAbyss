@@ -255,7 +255,9 @@ Lichtmagiers. Die übrigen sechs Stationen sind für die Effektgestaltung offen.
 `--focus=31` zeigt den Entwurf für Elektrisches Feld im Originaldurchmesser
 von vier Metern. Rechts steht der Wirker außerhalb des Felds. Bei der Freigabe
 seiner kurzen Zauberbewegung lädt sich der Boden um das mittlere Ziel auf.
-Feine elektrische Adern laufen über den Boden und verzweigen sich.
+Feine elektrische Adern verzweigen sich bis zum blau flimmernden Rand.
+Zwischen Treffern wölben sich kurze Lichtbögen von einem Bodenpunkt zum
+nächsten. Ein kleiner Lichtimpuls markiert ihren Bodenkontakt.
 Bei der Freigabe und den beiden Ticks auf Stufe 1 laufen räumliche Entladungen
 zu den Füßen der Ziele. Kurze Funken markieren den Kontakt am Bein.
 `--capture` speichert Cast, Anlauf, Kontakt und die Ladung zwischen den Treffern.
