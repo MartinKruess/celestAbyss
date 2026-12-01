@@ -307,6 +307,34 @@ bool FCelestBatchAreaTest::RunTest(const FString&)
  PhysicalTarget->Destroy();
  State->Character.ClassKey = OriginalClass;
  C->SetActorLocation({10000,0,100});auto* Center=Spawn({10100,0,100});auto* Other=Spawn({10200,0,100});auto* Leaving=Spawn({10000,100,100});auto* Entering=Spawn({11000,0,100});auto Electric=Parse(31);auto ElectricRank=Skills[31].ProjectileRanks.Last();auto* Field=W->SpawnActor<ACelestBatchArea>();Field->Initialize(C,Center,31,ElectricRank,Electric,0);TestTrue(TEXT("Field origin captures selected target"),Field->GetActorLocation().Equals(Center->GetActorLocation(),.01));const double OtherInitial=Other->Health,LeaveInitial=Leaving->Health;Leaving->SetActorLocation({11000,100,100});Entering->SetActorLocation({10100,100,100});Center->SetActorLocation({12000,0,100});W->TimeSeconds+=2;Field->Tick(.02f);TestTrue(TEXT("Stationary field does not follow initial target"),FMath::IsNearlyEqual(Field->GetActorLocation().X,10100.,.01));TestTrue(TEXT("New entrant receives next tick"),Entering->Health<1e7);TestEqual(TEXT("Leaver receives no further tick"),Leaving->Health,LeaveInitial);TestTrue(TEXT("Remaining target receives next tick"),Other->Health<OtherInitial);Field->Destroy();
+ C->SetActorLocation({15300,0,100});
+ auto* StormCenter=Spawn({15000,0,100});
+ auto* StormRunner=Spawn({15760,160,100});
+ auto* StormEscaper=Spawn({15750,-180,100});
+ auto* StormLate=Spawn({16000,0,100});
+ auto* Storm=W->SpawnActor<ACelestBatchArea>();
+ TestTrue(TEXT("Storm initializes from the parsed Herbalist plan"),
+          Storm->Initialize(C,StormCenter,112,Skills[112].ProjectileRanks.Last(),Parse(112),0));
+ W->TimeSeconds+=.845; Storm->Tick(.02f);
+ TestEqual(TEXT("Storm acquires before dealing damage"),StormRunner->Health,1e7);
+ TestEqual(TEXT("Only enemies in the acquisition circle receive a bolt"),Storm->StormBolts.Num(),3);
+ StormRunner->SetActorLocation({15900,160,100});
+ StormLate->SetActorLocation({15700,0,100});
+ for (int32 Step=1; Step<=3; ++Step)
+ {
+     StormEscaper->SetActorLocation({15750.+300.*Step,-180.,100.});
+     W->TimeSeconds+=.04;
+     Storm->Tick(.04f);
+ }
+ W->TimeSeconds+=.04; Storm->Tick(.04f);
+ TestTrue(TEXT("A locked bolt can hit after its target leaves the initial circle"),StormRunner->Health<1e7);
+ TestEqual(TEXT("Crossing the extended radius cancels damage"),StormEscaper->Health,1e7);
+ TestEqual(TEXT("An enemy entering after acquisition is not substituted"),StormLate->Health,1e7);
+ const double RunnerHealth=StormRunner->Health;
+ W->TimeSeconds+=2.; Storm->Tick(.02f);
+ TestEqual(TEXT("The next wave cannot lock the runner outside eight meters"),StormRunner->Health,RunnerHealth);
+ TestTrue(TEXT("The next wave can acquire the late arrival"),StormLate->Health<1e7);
+ Storm->Destroy(); StormCenter->Destroy(); StormRunner->Destroy(); StormEscaper->Destroy(); StormLate->Destroy();
  C->SetActorLocation({19600,0,100});
  auto* HealTarget=Spawn({20100,0,100});
  auto* SecondRainTarget=Spawn({20250,80,100});

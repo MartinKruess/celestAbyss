@@ -1,4 +1,5 @@
 #include "CelestHerbalistVisual.h"
+#include "Components/DecalComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -166,6 +167,17 @@ void ACelestHerbalistVisual::InitializeVisual()
         Surface = Body->CreateDynamicMaterialInstance(0,
             Material(bCloud ? TEXT("M_RagingStormCloudPreview") : TEXT("M_BallLightningPreview")));
     }
+    if (bCloud)
+        if (auto* Shade = Material(TEXT("M_RagingStormGroundShade")))
+        {
+            GroundShade = NewObject<UDecalComponent>(this);
+            GroundShade->SetupAttachment(RootComponent);
+            GroundShade->SetRelativeRotation(FRotator(-90., 0., 0.));
+            GroundShade->DecalSize = FVector(180., 864., 864.);
+            GroundShade->SetDecalMaterial(Shade);
+            GroundShade->RegisterComponent();
+            GroundShadeSurface = GroundShade->CreateDynamicMaterialInstance();
+        }
     if (!bCloud)
     {
         const auto CreateWires = [&]()
@@ -332,10 +344,18 @@ void ACelestHerbalistVisual::Tick(float DeltaSeconds)
         Body->SetWorldScale3D(Half / 50.);
         Surface->SetVectorParameterValue(TEXT("Extents"), VectorParameter(Half));
         Surface->SetScalarParameterValue(TEXT("Age"), Elapsed);
-        Surface->SetScalarParameterValue(TEXT("Openness"), FMath::Min(1., Growth * 3.) *
-            (1. - FMath::SmoothStep(double(Start.Duration) - .55, double(Start.Duration), Elapsed)));
+        const double Openness = FMath::Min(1., Growth * 3.) *
+            (1. - FMath::SmoothStep(double(Start.Duration) - .55, double(Start.Duration), Elapsed));
+        Surface->SetScalarParameterValue(TEXT("Openness"), Openness);
         Surface->SetScalarParameterValue(TEXT("Flash"), FMath::Clamp(1. - (Elapsed - FlashAt) / .22, 0., 1.) *
             (Elapsed >= FlashAt ? 1. : 0.));
+        if (GroundShadeSurface)
+        {
+            GroundShadeSurface->SetVectorParameterValue(TEXT("Growth"),
+                FLinearColor(.22 + .78 * Growth, .40 + .60 * Growth, 0., 0.));
+            GroundShadeSurface->SetScalarParameterValue(TEXT("Age"), Elapsed);
+            GroundShadeSurface->SetScalarParameterValue(TEXT("Openness"), Openness);
+        }
     }
     else if (Body && Wires)
         RenderOrb(Elapsed, Look);

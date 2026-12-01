@@ -112,6 +112,15 @@ shape += .095 * (storm.noise(p * 4. + float3(Age * .05, 0, 0)) - .5);
 return 1.0 - .79 * Openness * smoothstep(-.19, .40, shape);
 """
 
+GROUND_SHADE = STORM_FIELD + """
+StormField storm;
+float2 p = (UV - .5) * 2. / max(.05, Growth.xy);
+float shape = max(storm.field(float3(p,-.32)), storm.field(float3(p,.19)));
+shape = max(shape, storm.field(float3(p,.55)));
+shape += .095 * (storm.noise(float3(p * 4., Age * .05)) - .5);
+return .65 * Openness * smoothstep(-.19, .40, shape);
+"""
+
 
 def material(name, blend):
     path = f"{FOLDER}/{name}"
@@ -200,6 +209,41 @@ def shadow_material():
     )
     shader = custom_expression(asset, SHADOW, u.CustomMaterialOutputType.CMOT_FLOAT1, sources)
     assert u.MaterialEditingLibrary.connect_material_property(shader, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
+    save_material(asset)
+    return asset
+
+
+def ground_shade_material():
+    asset, created = material("M_RagingStormGroundShade", u.BlendMode.BLEND_TRANSLUCENT)
+    edit = u.MaterialEditingLibrary
+    if not created:
+        shader = edit.get_material_property_input_node(asset, u.MaterialProperty.MP_OPACITY)
+        if shader.get_editor_property("code") != GROUND_SHADE:
+            asset.modify()
+            asset.set_editor_property("shading_model", u.MaterialShadingModel.MSM_DEFAULT_LIT)
+            growth = u.CustomInput()
+            growth.set_editor_property("input_name", "Growth")
+            shader.set_editor_property("inputs", list(shader.get_editor_property("inputs")) + [growth])
+            parameter = expression(asset, u.MaterialExpressionVectorParameter, -490, 340,
+                                   parameter_name="Growth", default_value=u.LinearColor(1., 1., 0., 0.))
+            assert edit.connect_material_expressions(parameter, "", shader, "Growth")
+            shader.set_editor_property("code", GROUND_SHADE)
+            save_material(asset)
+        return asset
+    asset.set_editor_property("material_domain", u.MaterialDomain.MD_DEFERRED_DECAL)
+    asset.set_editor_property("shading_model", u.MaterialShadingModel.MSM_DEFAULT_LIT)
+    sources = (
+        ("UV", u.MaterialExpressionTextureCoordinate, {}),
+        ("Age", u.MaterialExpressionScalarParameter, {"parameter_name": "Age"}),
+        ("Openness", u.MaterialExpressionScalarParameter, {"parameter_name": "Openness"}),
+        ("Growth", u.MaterialExpressionVectorParameter, {
+            "parameter_name": "Growth", "default_value": u.LinearColor(1., 1., 0., 0.)}),
+    )
+    shader = custom_expression(asset, GROUND_SHADE, u.CustomMaterialOutputType.CMOT_FLOAT1, sources)
+    tone = expression(asset, u.MaterialExpressionConstant3Vector, 100, -130,
+                      constant=u.LinearColor(.018, .023, .034, 1.))
+    assert edit.connect_material_property(shader, "", u.MaterialProperty.MP_OPACITY)
+    assert edit.connect_material_property(tone, "", u.MaterialProperty.MP_BASE_COLOR)
     save_material(asset)
     return asset
 

@@ -6,6 +6,7 @@
 #include "CelestDruidSkillVisual.h"
 #include "CelestEnergyLoopVisual.h"
 #include "CelestEnergyStrikeImpactVisual.h"
+#include "CelestHerbalistVisual.h"
 #include "CelestIceLanceV2Visual.h"
 #include "CelestMagicProjectile.h"
 #include "CelestWaterSphereVisual.h"
@@ -189,6 +190,32 @@ bool FCelestProjectileSkillTest::RunTest(const FString&)
  TestTrue(TEXT("Wind Slasher creates a cast effect"), Pawn->WindSlasherGathering.IsValid());
  Pawn->MulticastCancelMagicWindup_Implementation();
  TestFalse(TEXT("Cancel removes the Wind Slasher cast effect"), Pawn->WindSlasherGathering.IsValid());
+ for (const int32 Skill : {57, 69})
+ {
+     const FVector Origin(50, -450, 150);
+     auto* Victim=World->SpawnActor<ACelestCreature>(FVector(600,-450,150), FRotator::ZeroRotator);
+     Victim->InitializeCreature(1,1000,0,0);
+     auto* Projectile=World->SpawnActor<ACelestSkillProjectile>(Origin, FRotator::ZeroRotator);
+     Projectile->SourceSkillNumber=Skill;
+     Projectile->HitEffects.bGuaranteedHit=true;
+     Projectile->LaunchHoming(Victim->GetActorLocation(),Victim,50.,CelestMagic::AttackRange);
+     TestEqual(TEXT("Herbalist launches its assigned visual"),
+               Projectile->Flight.VisualStyle, Skill==69 ? CelestHerbalist::BallStyle : CelestHerbalist::TargetedStyle);
+     TestTrue(TEXT("Herbalist projectile hides the generic comet"),
+              Projectile->HerbalistFlight.IsValid() && !Projectile->Orb->IsVisible());
+     TestEqual(TEXT("No damage before the projectile confirms contact"),Victim->Health,1000.);
+     FHitResult Hit;
+     Hit.HitObjectHandle=FActorInstanceHandle(Victim);
+     Hit.ImpactPoint=Victim->GetActorLocation();
+     Projectile->Impact(Hit);
+     Projectile->Impact(Hit);
+     TestEqual(TEXT("Only one confirmed hit damages the enemy"),Victim->Health,950.);
+     Victim->Destroy();
+ }
+ TestTrue(TEXT("Ball Lightning has three distinct cast sizes"),
+          FMath::IsNearlyEqual(CelestHerbalist::ChargeSize(.2),.28) &&
+          FMath::IsNearlyEqual(CelestHerbalist::ChargeSize(.55),.60) &&
+          FMath::IsNearlyEqual(CelestHerbalist::ChargeSize(1.),1.));
  {
      auto* Victim = World->SpawnActor<ACelestCreature>(FVector(600, 140, 150), FRotator::ZeroRotator);
      Victim->InitializeCreature(1, 1000, 0, 0);

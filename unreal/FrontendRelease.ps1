@@ -106,7 +106,7 @@ function Get-LightmageSkillAssetPaths {
     'Combat/Projectiles/Arrow/SkillEffects/M_ArrowFilament.uasset'
 }
 function Get-HerbalistSkillAssetPaths {
-    foreach($name in @('M_BallLightningPreview','M_RagingStormCloudPreview','M_RagingStormLightningPreview')){
+    foreach($name in @('M_BallLightningPreview','M_RagingStormCloudPreview','M_RagingStormLightningPreview','M_RagingStormGroundShade')){
         'Combat/VFX/HerbalistSkills/'+$name+'.uasset'
     }
     'Combat/Animations/A_UnarmedMagicThrowLeft.uasset'

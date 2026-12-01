@@ -53,6 +53,8 @@ private:
     UFUNCTION() void InitializeVisual();
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Surface;
+    UPROPERTY() TObjectPtr<class UDecalComponent> GroundShade;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GroundShadeSurface;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Wires;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> WireSurface;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> VioletWires;
