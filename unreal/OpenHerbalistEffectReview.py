@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from AuraSuppressionPreview import AuraSuppressionPreview
 from BallLightningPreview import BallLightningPreview
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
+from ElectricFieldPreview import ElectricFieldPreview
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from RagingStormPreview import RagingStormPreview
 from TargetedLightningPreview import TargetedLightningPreview
@@ -26,6 +27,7 @@ FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
 GAMEPLAY = {57: "Blitz aus der Hand", 69: "Fliegende Blitzkugel", 112: "Wolke und Blitze"}
+DRAFTS = {31: "Kriechende Bodenentladungen"}
 
 
 def active_skills():
@@ -48,6 +50,8 @@ def skill_caption(number):
         return REFERENCES[number], (192, 191, 255)
     if number in GAMEPLAY:
         return "VFX im Spiel", (159, 210, 253)
+    if number in DRAFTS:
+        return "VFX-Entwurf", (159, 210, 253)
     return "Effektentwurf offen", (255, 217, 149)
 
 
@@ -61,6 +65,14 @@ def preview_target(pool, origin, label):
 
 
 def make_previews(pool, editor, stations, skills, focus, storm_sun):
+    if focus in (None, 31):
+        field_origin = focus_origin(stations, 31) if focus else stations[31] + u.Vector(0, 24, 0)
+        field = ElectricFieldPreview(pool, field_origin, skills[31], 1. if focus else .70)
+        preview_target(pool, field_origin, "Elektrisches Feld – Ziel am Feldzentrum")
+        field_preview = (field.update, field.finish, field.sample)
+        if focus == 31:
+            return {31: field_preview}
+
     if focus in (None, 57):
         lightning_origin = focus_origin(stations, 57) if focus else stations[57]
         lightning = TargetedLightningPreview(pool, lightning_origin, skills[57], 1. if focus else .58)
@@ -125,6 +137,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
 
     return {
         29: (update_lance, lance_cast + 4., lance_cast + .28),
+        31: field_preview,
         46: (update_freeze, 2.75, .85),
         57: lightning_preview,
         69: ball_preview,
@@ -147,8 +160,8 @@ def open_review(*, capture=False, focus=None):
 
     skills = active_skills()
     rows = {skill["nr"]: skill for skill in skills}
-    assert focus is None or focus in GAMEPLAY, focus
-    expected_previews = SHARED.keys() | REFERENCES.keys() | GAMEPLAY.keys()
+    assert focus is None or focus in (GAMEPLAY.keys() | DRAFTS.keys()), focus
+    expected_previews = SHARED.keys() | REFERENCES.keys() | GAMEPLAY.keys() | DRAFTS.keys()
     assert expected_previews <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
     center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
     camera = u.Vector(0, -1650, 2340)
@@ -185,6 +198,9 @@ def open_review(*, capture=False, focus=None):
         if focus == 112:
             center = origin + u.Vector(0, 0, 650)
             camera = origin + u.Vector(510, -3320, 1080)
+        elif focus == 31:
+            center = origin + u.Vector(0, 8, 41)
+            camera = origin + u.Vector(115, -500, 485)
         else:
             center = origin + u.Vector(0, 0, 115)
             camera = origin + u.Vector(100, -950, 410)
@@ -226,8 +242,8 @@ def open_review(*, capture=False, focus=None):
             gallery_light.set_visibility(False, False)
         previews = make_previews(pool, editor, stations, rows, focus, storm_sun)
         assert previews.keys() == ({focus} if focus else expected_previews)
-        gameplay_captions = {f"{number:03d}  ·  Effektentwurf offen": f"{number:03d}  ·  VFX im Spiel"
-                             for number in GAMEPLAY}
+        new_captions = {f"{number:03d}  ·  Effektentwurf offen": number
+                        for number in GAMEPLAY.keys() | DRAFTS.keys()}
         for actor in actors.get_all_level_actors():
             if not isinstance(actor, u.TextRenderActor):
                 continue
@@ -235,14 +251,16 @@ def open_review(*, capture=False, focus=None):
             if focus:
                 hidden_captions.append(actor)
                 actor.set_is_temporarily_hidden_in_editor(True)
-            elif caption in gameplay_captions:
+            elif caption in new_captions:
+                number = new_captions[caption]
+                status, color = skill_caption(number)
                 replacement = pool.spawn_actor_from_class(
                     u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
-                replacement.text_render.set_text(gameplay_captions[caption])
+                replacement.text_render.set_text(f"{number:03d}  ·  {status}")
                 replacement.text_render.set_world_size(29)
                 replacement.text_render.set_text_material(actor.text_render.get_material(0))
                 replacement.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
-                replacement.text_render.set_text_render_color(u.Color(159, 210, 253, 255))
+                replacement.text_render.set_text_render_color(u.Color(*color, 255))
                 hidden_captions.append(actor)
                 actor.set_is_temporarily_hidden_in_editor(True)
     except Exception:
@@ -254,13 +272,17 @@ def open_review(*, capture=False, focus=None):
     (report / "stations.json").write_text(json.dumps({
         "map": MAP,
         "stations": [{"number": number, "name": skill["skillName_de"], "position": stations[number].to_tuple(),
-                      "previewSource": SHARED.get(number) or REFERENCES.get(number) or GAMEPLAY.get(number),
+                      "previewSource": SHARED.get(number) or REFERENCES.get(number)
+                      or GAMEPLAY.get(number) or DRAFTS.get(number),
                       "gameplayVfx": number in GAMEPLAY}
                      for number, skill in rows.items()],
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     started = time.monotonic()
     next_frame = 0.
-    captures = {112: (
+    captures = {31: (
+        ("elektrisches-feld-puls.png", 0.),
+        ("elektrisches-feld-kriechen.png", .85),
+    ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
         ("tobender-sturm-aufbau.png", 1.15),
         ("tobender-sturm-wolke.png", .29),
