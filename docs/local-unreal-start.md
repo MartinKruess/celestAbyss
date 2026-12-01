@@ -255,12 +255,22 @@ Lichtmagiers. Die übrigen zehn Stationen sind für die Effektgestaltung offen.
 Mit `--focus=112` zeigt Tobender Sturm eine Gewitterwolke in Originalgröße.
 Aus mehreren dreidimensionalen Wolkenkörpern entsteht ein zusammenhängendes
 Volumen mit dunkler Unterseite. Die Wolke beginnt kompakt, wächst vor allem
-in die Länge und reicht am Ende ungefähr 15 Meter über den Zielboden.
+in die Länge und reicht am Ende ungefähr 15 Meter über den Zielboden. Seitlich
+läuft sie bei etwa 12 Metern Radius weich aus. Der Bodenschatten bleibt auf
+die engere Wirkfläche ausgerichtet. Blitze zu äußeren Zielen beginnen auf
+der jeweiligen Seite der Wolke.
 Eine Lichtfunktion dämpft das gerichtete Hauptlicht in der Fokusansicht dort,
 wo der Lichtweg die Wolke kreuzt. Zwei Blitzwellen zeigen den Takt von Rang 1.
 Pro Welle wachsen bis zu fünf Blitze in 0,16 Sekunden von der Wolke auf ihre
 Ziele zu. Beim Kontakt flammt das Innere der Wolke kurz blau auf.
 Die Darstellung ist ein Entwurf für den Editor.
+
+Für die Spielanbindung ist vereinbart, dass jede Welle ihre Ziele vor dem
+Blitzstart innerhalb von 8 Metern auswählt. Die Blitzspitze folgt dem
+festgelegten Ziel bis zu 16 Meter vom Wolkenmittelpunkt. Bei Zielverlust
+durch Verlassen dieses Radius oder Teleport endet die Verfolgung. Der
+Blitz setzt seinen Abstieg fort und schlägt ohne Schaden in den Boden ein.
+Die nächste Welle erfasst ihre Ziele erneut im 8-Meter-Kreis.
 
 Der Start gleicht die gespeicherten Stationsnummern mit dem Skillkatalog ab.
 Mit `--capture` entstehen eine Übersicht beziehungsweise in der Fokusansicht

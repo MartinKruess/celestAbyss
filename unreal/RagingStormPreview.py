@@ -6,7 +6,9 @@ import unreal as u
 
 
 FOLDER = "/Game/Combat/VFX/HerbalistSkills"
-HALF_EXTENT_RATIO = (1.08, 1.08, .35)
+CLOUD_HALF_WIDTH = 1340.
+SHADOW_HALF_WIDTH_RATIO = 1.08
+CLOUD_HALF_HEIGHT = 280.
 CLOUD_HEIGHT = 1245.
 BOLT_START_HEIGHT = 1185.
 DESCENT_SECONDS = .16
@@ -76,7 +78,8 @@ float3 integrated = 0.;
 [loop] for (int i = 0; i < steps; ++i)
 {
     float3 p = rayStart + ray * (i + .5) * stride;
-    float density = storm.density(p, Age);
+    float edgeFade = 1.0 - .78 * smoothstep(.72, .94, length(p.xy));
+    float density = storm.density(p, Age) * edgeFade;
     if (density < .005) continue;
     float shadow = storm.density(p + float3(-.14,-.12,.23), Age);
     float overhang = saturate(storm.field(p + float3(-.24,-.19,.47)) * 2.);
@@ -234,7 +237,7 @@ class RagingStormPreview:
         self.duration = effect["durationSeconds"]
         self.finish = self.cast + self.duration
         self.sample = self.cast + self.first + .045
-        self.half = u.Vector(*(fraction * self.radius * scale for fraction in HALF_EXTENT_RATIO))
+        self.half = u.Vector(CLOUD_HALF_WIDTH, CLOUD_HALF_WIDTH, CLOUD_HALF_HEIGHT) * scale
 
         cube = u.load_asset("/Engine/BasicShapes/Cube")
         cylinder = u.load_asset("/Engine/BasicShapes/Cylinder")
@@ -250,7 +253,7 @@ class RagingStormPreview:
             self.shadow_surface.set_vector_parameter_value("SunDirection", vector_parameter(sun.get_actor_forward_vector()))
 
         self.bolt_surface = u.MaterialLibrary.create_dynamic_material_instance(self.cloud, bolt_material())
-        points = ((-.47, -.24), (.32, -.38), (-.18, .24), (.49, .21), (.03, .06), (-.04, -.49))
+        points = ((-.86, -.24), (.38, -.40), (-.24, .28), (.86, .23), (.10, .12), (-.05, -.53))
         mannequin = u.load_asset("/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple")
         for index, (x, y) in enumerate(points):
             target = pool.spawn_actor_from_class(u.SkeletalMeshActor, self.at(x * self.radius, y * self.radius, 0.))
@@ -287,13 +290,17 @@ class RagingStormPreview:
         for segments, (x, y) in zip(self.bolts, rng.sample(self.points, len(self.bolts))):
             x *= self.radius
             y *= self.radius
-            path = [self.at(x + rng.uniform(-130., 130.), y + rng.uniform(-110., 110.), BOLT_START_HEIGHT)]
+            origin_x = x * 1.16 + rng.uniform(-90., 90.)
+            origin_y = y * 1.16 + rng.uniform(-75., 75.)
+            path = [self.at(origin_x, origin_y, BOLT_START_HEIGHT)]
             for index in range(1, MAIN_SEGMENTS + 1):
                 progress = index / MAIN_SEGMENTS
                 wild = 1. - .5 * progress
                 offset_x = rng.uniform(-98., 98.) * wild if index < MAIN_SEGMENTS else 0.
                 offset_y = rng.uniform(-84., 84.) * wild if index < MAIN_SEGMENTS else 0.
-                path.append(self.at(x + offset_x, y + offset_y, BOLT_START_HEIGHT - (BOLT_START_HEIGHT - 131.) * progress))
+                bend_x = origin_x + (x - origin_x) * progress + offset_x
+                bend_y = origin_y + (y - origin_y) * progress + offset_y
+                path.append(self.at(bend_x, bend_y, BOLT_START_HEIGHT - (BOLT_START_HEIGHT - 131.) * progress))
             for index, (start, end) in enumerate(zip(path, path[1:])):
                 self.segments.append((segments[index], start, end, 3.5 - .11 * index,
                                       index / MAIN_SEGMENTS, (index + 1) / MAIN_SEGMENTS))
@@ -337,7 +344,9 @@ class RagingStormPreview:
         self.cloud_surface.set_scalar_parameter_value("Openness", opening)
         self.cloud_surface.set_scalar_parameter_value("Flash", flash)
         if self.shadow_surface:
-            self.shadow_surface.set_vector_parameter_value("Extents", vector_parameter(half))
+            shadow_scale = self.radius * SHADOW_HALF_WIDTH_RATIO / CLOUD_HALF_WIDTH
+            shadow_half = u.Vector(half.x * shadow_scale, half.y * shadow_scale, half.z)
+            self.shadow_surface.set_vector_parameter_value("Extents", vector_parameter(shadow_half))
             self.shadow_surface.set_vector_parameter_value("CloudCenter", vector_parameter(center))
             self.shadow_surface.set_scalar_parameter_value("Age", age)
             self.shadow_surface.set_scalar_parameter_value("Openness", opening)
