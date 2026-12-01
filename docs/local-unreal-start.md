@@ -108,8 +108,9 @@ Nachweis: `tmp/batch-area-proof.json`; Mechaniken und Grenzen: `batch-area-runti
 aktiven Skills der Luminet-/Lichtmagier-Linie. Im Editor startet
 `py D:/Projects/celestAbyss/unreal/OpenLightmageEffectReview.py` fünf
 übernommene Effektvorschauen und die Entwürfe für Festigung des Glaubens,
-Urteil des Himmels, Aurora Wellen, Strafendes Licht, Heiliges Kreuz, Heilige Vernichtung, Göttliche Nova und Luminus.
-`--focus=74` zoomt zu den Lichtflügeln, `--focus=117` zu Urteil des Himmels, `--focus=211` zu Aurora Wellen, `--focus=213` zu Strafendes Licht,
+Urteil des Himmels, Aura Unterdrückung, Aurora Wellen, Strafendes Licht,
+Heiliges Kreuz, Heilige Vernichtung, Göttliche Nova, Geheiligte Barriere und Luminus.
+`--focus=74` zoomt zu den Lichtflügeln, `--focus=117` zu Urteil des Himmels, `--focus=165` zu Aura Unterdrückung, `--focus=211` zu Aurora Wellen, `--focus=213` zu Strafendes Licht,
 `--focus=215` zum Kreuz, `--focus=216` zu den Lichtspeeren, `--focus=217` zur Nova,
 `--focus=228` zur Geheiligten Barriere und `--focus=231` zur Lichtschwalbe.
 Der Kartenbau prüft die gespeicherten Skillnummern gegen den Katalog und legt
@@ -118,12 +119,16 @@ den Stationsbericht in `tmp/lightmage-effect-review/stations.json` ab.
 | Stand | Stationen |
 | --- | --- |
 | Vorhandene Vorschau | Himmelsbrecher (212) vom Druiden, Eislanze (29) und Energieschlag (36) von Druide und Heiler, Erste Hilfe (41) mit Standardheilung, Schwert des Lichts (101) vom Heiler |
-| VFX-Entwurf in der Galerie | Festigung des Glaubens (74), Urteil des Himmels (117), Aurora Wellen (211), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Geheiligte Barriere (228), Luminus (231) |
-| Erster Effekt in der Spielausführung, Sichtprüfung offen | Aura Unterdrückung (165) |
+| VFX-Entwurf in der Galerie | Festigung des Glaubens (74), Urteil des Himmels (117), Aura Unterdrückung (165), Aurora Wellen (211), Strafendes Licht (213), Heiliges Kreuz (215), Heilige Vernichtung (216), Göttliche Nova (217), Geheiligte Barriere (228), Luminus (231) |
 | Spielausführung vorhanden, eigene Optik offen | Astralkörper (8), Licht kristallenes Gefängnis (218) |
 
-Aura Unterdrückung zeigt beim erfolgreichen Cast in der Lichtmagier-Klassenlinie
-einen kurz zusammenlaufenden goldenen Ring. Aurora Wellen richtet eine feste
+Aura Unterdrückung zeigt im Spiel beim erfolgreichen Cast einen kurz
+zusammenlaufenden goldenen Ring. Der Galerieentwurf lässt einen blauen
+Lichtimpuls vom Oberkörper bis zu den Füßen absinken. Die verbleibende Kontur
+liegt 3 cm über dem Charakter und der weich bewegte Nebelsaum weitere etwa
+2–3 cm darüber. Die Galerieschleife hält die Aura sechs Sekunden zur Sichtprüfung.
+
+Aurora Wellen richtet eine feste
 Fläche von 6 × 4 m ab dem Caster zum ausgewählten Gegner aus. Nach 1,5 s
 Himmelsauftakt folgen drei Trefferphasen bei 1,5, 2,25 und 3,0 s ab Freigabe.
 Jede Welle erhält ein Drittel des Angriffs. Die mittleren 1,6 m erhalten den
