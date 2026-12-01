@@ -254,8 +254,10 @@ Lichtmagiers. Die übrigen sieben Stationen sind für die Effektgestaltung offen
 
 `--focus=31` zeigt den Entwurf für Elektrisches Feld im Originaldurchmesser
 von vier Metern. Blauweiße Entladungen verzweigen sich dicht am Boden.
-Beim Auslösen und bei den beiden Ticks auf Stufe 1 leuchten sie kurz stärker.
-Mit `--capture` werden ein Trefferimpuls und die laufenden Bodenentladungen
+Beim Auslösen und bei den beiden Ticks auf Stufe 1 laufen räumliche Blitze
+zu den Zielen im Kreis und zucken bei Kontakt vom Fuß zum Unterschenkel.
+Die Nahansicht zeigt außerdem ein Ziel außerhalb des Felds. Mit `--capture`
+werden Anlauf, Zielkontakt und die Bodenentladungen zwischen den Treffern
 als Standbilder gespeichert. Die Vorschau läuft im Editor.
 
 `--focus=57` zeigt den Entwurf für Gezielter Blitz. Während der 0,2 Sekunden

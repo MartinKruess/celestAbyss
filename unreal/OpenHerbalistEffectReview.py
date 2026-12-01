@@ -27,7 +27,7 @@ FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
 GAMEPLAY = {57: "Blitz aus der Hand", 69: "Fliegende Blitzkugel", 112: "Wolke und Blitze"}
-DRAFTS = {31: "Kriechende Bodenentladungen"}
+DRAFTS = {31: "Bodenentladungen mit Zielkontakt"}
 
 
 def active_skills():
@@ -67,8 +67,19 @@ def preview_target(pool, origin, label):
 def make_previews(pool, editor, stations, skills, focus, storm_sun):
     if focus in (None, 31):
         field_origin = focus_origin(stations, 31) if focus else stations[31] + u.Vector(0, 24, 0)
-        field = ElectricFieldPreview(pool, field_origin, skills[31], 1. if focus else .70)
-        preview_target(pool, field_origin, "Elektrisches Feld – Ziel am Feldzentrum")
+        scale = 1. if focus else .70
+        placements = [
+            (u.Vector(0, 0, 0), "Ziel am Feldzentrum"),
+            (u.Vector(112, 78, 0), "Ziel im Feld"),
+        ]
+        if focus:
+            placements.append((u.Vector(-235, 32, 0), "Ziel außerhalb des Felds"))
+        targets = []
+        for offset, label in placements:
+            target = preview_target(pool, field_origin + offset * scale, f"Elektrisches Feld – {label}")
+            target.set_actor_scale3d(u.Vector(scale, scale, scale))
+            targets.append(target)
+        field = ElectricFieldPreview(pool, field_origin, skills[31], targets, scale)
         field_preview = (field.update, field.finish, field.sample)
         if focus == 31:
             return {31: field_preview}
@@ -199,8 +210,8 @@ def open_review(*, capture=False, focus=None):
             center = origin + u.Vector(0, 0, 650)
             camera = origin + u.Vector(510, -3320, 1080)
         elif focus == 31:
-            center = origin + u.Vector(0, 8, 41)
-            camera = origin + u.Vector(115, -500, 485)
+            center = origin + u.Vector(-31, 8, 54)
+            camera = origin + u.Vector(95, -605, 420)
         else:
             center = origin + u.Vector(0, 0, 115)
             camera = origin + u.Vector(100, -950, 410)
@@ -281,6 +292,7 @@ def open_review(*, capture=False, focus=None):
     next_frame = 0.
     captures = {31: (
         ("elektrisches-feld-puls.png", 0.),
+        ("elektrisches-feld-anlauf.png", .035),
         ("elektrisches-feld-kriechen.png", .85),
     ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
