@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
 
 from AuraSuppressionPreview import AuraSuppressionPreview
+from BallLightningPreview import BallLightningPreview
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
 from RagingStormPreview import RagingStormPreview
@@ -24,7 +25,8 @@ MANNEQUIN = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
 FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
-DRAFTS = {57: "Blitz aus der Hand · Entwurf", 112: "Wolke und Blitze · Entwurf"}
+DRAFTS = {57: "Blitz aus der Hand · Entwurf", 69: "Fliegende Blitzkugel · Entwurf",
+          112: "Wolke und Blitze · Entwurf"}
 
 
 def active_skills():
@@ -66,6 +68,13 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
         lightning_preview = (lightning.update, lightning.finish, lightning.sample)
         if focus == 57:
             return {57: lightning_preview}
+
+    if focus in (None, 69):
+        ball_origin = focus_origin(stations, 69) if focus else stations[69]
+        ball = BallLightningPreview(pool, ball_origin, skills[69], 1. if focus else .58)
+        ball_preview = (ball.update, ball.finish, ball.sample)
+        if focus == 69:
+            return {69: ball_preview}
 
     origin = focus_origin(stations, 112) if focus else stations[112]
     storm = RagingStormPreview(pool, origin, skills[112], 1. if focus else .29, storm_sun)
@@ -119,6 +128,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
         29: (update_lance, lance_cast + 4., lance_cast + .28),
         46: (update_freeze, 2.75, .85),
         57: lightning_preview,
+        69: ball_preview,
         71: (update_heal, 1.2, .38),
         112: storm_preview,
         165: (aura.update, aura.finish, aura.sample),
@@ -259,6 +269,10 @@ def open_review(*, capture=False, focus=None):
         ("gezielter-blitz-ladung.png", .13),
         ("gezielter-blitz-flug.png", .054),
         ("gezielter-blitz-treffer.png", 0.),
+    ), 69: (
+        ("kugelblitz-ladung.png", .238),
+        ("kugelblitz-flug.png", 0.),
+        ("kugelblitz-treffer.png", -.195),
     )}.get(focus, (("overview.png", 0.),))
     capture_index = 0
 
