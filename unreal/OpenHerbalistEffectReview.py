@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "unreal"))
 from AuraSuppressionPreview import AuraSuppressionPreview
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
 from OpenDruidEffectReview import COLUMNS, STEP_Y, TransientActors, build
+from RagingStormPreview import RagingStormPreview
 from WindSlasherPreview import WIND_TEXTURE, WindSlasherPreview
 
 
@@ -22,6 +23,7 @@ MANNEQUIN = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
 FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
+DRAFTS = {112: "Wolke und Blitze · Entwurf"}
 
 
 def active_skills():
@@ -42,6 +44,8 @@ def skill_caption(number):
         return "Gemeinsame Vorschau", (140, 228, 246)
     if number in REFERENCES:
         return REFERENCES[number], (192, 191, 255)
+    if number in DRAFTS:
+        return "VFX-Entwurf", (159, 210, 253)
     return "Effektentwurf offen", (255, 217, 149)
 
 
@@ -54,7 +58,13 @@ def preview_target(pool, origin, label):
     return figure
 
 
-def make_previews(pool, editor, stations, skills):
+def make_previews(pool, editor, stations, skills, focus):
+    origin = storm_focus_origin(stations) if focus else stations[112]
+    storm = RagingStormPreview(pool, origin, skills[112], 1. if focus else .29)
+    storm_preview = (storm.update, storm.finish, storm.sample)
+    if focus == 112:
+        return {112: storm_preview}
+
     lance_class = u.load_class(None, "/Script/CelestFrontendApi.CelestIceLanceV2Visual")
     ice = pool.spawn_actor_from_class(lance_class, stations[29])
     ice.set_actor_label("Eislanze – Bodenfrost und Ausbruch")
@@ -101,12 +111,17 @@ def make_previews(pool, editor, stations, skills):
         29: (update_lance, lance_cast + 4., lance_cast + .28),
         46: (update_freeze, 2.75, .85),
         71: (update_heal, 1.2, .38),
+        112: storm_preview,
         165: (aura.update, aura.finish, aura.sample),
         221: (wind.update, wind.finish, wind.hit - wind.flight_seconds * .5),
     }
 
 
-def open_review(*, capture=False):
+def storm_focus_origin(stations):
+    return u.Vector(0, stations[112].y, stations[112].z)
+
+
+def open_review(*, capture=False, focus=None):
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
     levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -114,7 +129,9 @@ def open_review(*, capture=False):
 
     skills = active_skills()
     rows = {skill["nr"]: skill for skill in skills}
-    assert SHARED.keys() | REFERENCES.keys() <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
+    assert focus in (None, 112), focus
+    expected_previews = SHARED.keys() | REFERENCES.keys() | DRAFTS.keys()
+    assert expected_previews <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
     center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
     camera = u.Vector(0, -1650, 2340)
     rotation = u.MathLibrary.find_look_at_rotation(camera, center)
@@ -145,24 +162,50 @@ def open_review(*, capture=False):
     assert stations.keys() == rows.keys(), "Gespeicherte Stationen passen nicht zum Katalog"
     assert len({origin.to_tuple() for origin in stations.values()}) == len(stations), "Stationen überlappen sich"
 
+    if focus == 112:
+        origin = storm_focus_origin(stations)
+        center = origin + u.Vector(0, 0, 390)
+        camera = origin + u.Vector(420, -2050, 805)
+        rotation = u.MathLibrary.find_look_at_rotation(camera, center)
     editor.set_level_viewport_camera_info(camera, rotation)
     viewport = levels.get_active_viewport_config_key()
     levels.editor_set_game_view(True, viewport)
-    levels.set_level_viewport_fov(66, viewport)
+    levels.set_level_viewport_fov(62 if focus else 66, viewport)
     actors.clear_actor_selection_set()
     for command in ("r.EyeAdaptationQuality 0", "r.MotionBlurQuality 0", "ShowFlag.Grid 0"):
         u.SystemLibrary.execute_console_command(world, command)
 
     pool = TransientActors(actors)
+    hidden_captions = []
 
     def clear_actors():
+        for caption in hidden_captions:
+            if u.SystemLibrary.is_valid(caption):
+                caption.set_is_temporarily_hidden_in_editor(False)
         for actor in pool.spawned:
             if u.SystemLibrary.is_valid(actor):
                 actors.destroy_actor(actor)
 
     try:
-        previews = make_previews(pool, editor, stations, rows)
-        assert previews.keys() == SHARED.keys() | REFERENCES.keys()
+        previews = make_previews(pool, editor, stations, rows, focus)
+        assert previews.keys() == ({focus} if focus else expected_previews)
+        for actor in actors.get_all_level_actors():
+            if not isinstance(actor, u.TextRenderActor):
+                continue
+            caption = str(actor.text_render.get_editor_property("text"))
+            if focus:
+                hidden_captions.append(actor)
+                actor.set_is_temporarily_hidden_in_editor(True)
+            elif caption == "112  ·  Effektentwurf offen":
+                replacement = pool.spawn_actor_from_class(
+                    u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
+                replacement.text_render.set_text("112  ·  VFX-Entwurf")
+                replacement.text_render.set_world_size(29)
+                replacement.text_render.set_text_material(actor.text_render.get_material(0))
+                replacement.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
+                replacement.text_render.set_text_render_color(u.Color(159, 210, 253, 255))
+                hidden_captions.append(actor)
+                actor.set_is_temporarily_hidden_in_editor(True)
     except Exception:
         clear_actors()
         raise
@@ -172,12 +215,13 @@ def open_review(*, capture=False):
     (report / "stations.json").write_text(json.dumps({
         "map": MAP,
         "stations": [{"number": number, "name": skill["skillName_de"], "position": stations[number].to_tuple(),
-                      "previewSource": SHARED.get(number, REFERENCES.get(number))}
+                      "previewSource": SHARED.get(number) or REFERENCES.get(number) or DRAFTS.get(number)}
                      for number, skill in rows.items()],
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     started = time.monotonic()
     next_frame = 0.
-    captured_at = None
+    captures = (("tobender-sturm-wolke.png", .4), ("tobender-sturm-blitze.png", None)) if focus else (("overview.png", None),)
+    capture_index = 0
 
     def cleanup():
         u.unregister_slate_post_tick_callback(handle)
@@ -186,7 +230,7 @@ def open_review(*, capture=False):
         del u._celest_herbalist_review
 
     def tick(_delta):
-        nonlocal next_frame, captured_at
+        nonlocal next_frame, capture_index
         if editor.get_editor_world() != world:
             cleanup()
             return
@@ -194,12 +238,14 @@ def open_review(*, capture=False):
         if elapsed < next_frame:
             return
         next_frame = elapsed + 1. / 30.
-        hold_pose = capture and (captured_at is None or elapsed < captured_at + .5)
+        hold_pose = capture and capture_index < len(captures)
+        hold_offset = captures[capture_index][1] if hold_pose else None
         for update, duration, sample in previews.values():
-            update(sample if hold_pose else elapsed % (duration + 1.))
-        if capture and captured_at is None and elapsed >= 2.:
-            captured_at = elapsed
-            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / "overview.png"))
+            update((sample - (hold_offset or 0.)) if hold_pose else elapsed % (duration + 1.))
+        if hold_pose and elapsed >= 2. + capture_index * 1.5:
+            filename = captures[capture_index][0]
+            u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
+            capture_index += 1
 
     handle = u.register_slate_post_tick_callback(tick)
     u._celest_herbalist_review = cleanup
@@ -208,4 +254,5 @@ def open_review(*, capture=False):
 
 if __name__ == "__main__":
     capture = "--capture" in sys.argv or "-CelestCaptureHerbalistReview" in u.SystemLibrary.get_command_line()
-    open_review(capture=capture)
+    focus = next((int(arg.split("=", 1)[1]) for arg in sys.argv if arg.startswith("--focus=")), None)
+    open_review(capture=capture, focus=focus)
