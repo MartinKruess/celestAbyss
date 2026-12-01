@@ -270,7 +270,9 @@ def open_review(*, capture=False, focus=None):
         ("gezielter-blitz-flug.png", .054),
         ("gezielter-blitz-treffer.png", 0.),
     ), 69: (
-        ("kugelblitz-ladung.png", .238),
+        ("kugelblitz-ladung-klein.png", .35),
+        ("kugelblitz-ladung.png", .28),
+        ("kugelblitz-ladung-gross.png", .205),
         ("kugelblitz-flug.png", 0.),
         ("kugelblitz-treffer.png", -.195),
     )}.get(focus, (("overview.png", 0.),))

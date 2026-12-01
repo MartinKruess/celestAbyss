@@ -260,11 +260,12 @@ vorhandene einhändige Wurfbewegung des Herbalist. Mit `--capture` werden
 Ladung, Blitz auf dem Weg zum Ziel und Treffer als Standbilder gespeichert.
 
 `--focus=69` zeigt Kugelblitz nach Bildreferenz 026. Ein cyanweißer Kern,
-blaue Adern und feine violette Entladungen formen die Kugel. Sie wächst an
-der rechten Hand über die 0,2 Sekunden Castzeit, fliegt zum Ziel und
+blaue Adern und feine violette Entladungen formen die Kugel. An der rechten
+Hand wächst sie während der 0,2 Sekunden Castzeit in zwei Schüben von klein
+über mittel auf Wurfgröße. Danach fliegt sie zum Ziel und
 entlädt sich beim ersten Kontakt am Oberkörper. Die Flugzeit von 0,36
-Sekunden dient der Sichtprüfung. Mit `--capture` werden Ladung, Flug und
-Treffer als Standbilder gespeichert.
+Sekunden dient der Sichtprüfung. Mit `--capture` werden die drei Größen
+während der Ladung sowie Flug und Treffer als Standbilder gespeichert.
 
 Mit `--focus=112` zeigt Tobender Sturm eine Gewitterwolke in Originalgröße.
 Aus mehreren dreidimensionalen Wolkenkörpern entsteht ein zusammenhängendes

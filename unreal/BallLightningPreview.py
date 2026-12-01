@@ -38,6 +38,17 @@ ORB_RADIUS = 42.
 FLIGHT_SECONDS = .36
 
 
+def eased_step(start, end, progress):
+    amount = max(0., min(1., (progress - start) / (end - start)))
+    return amount * amount * (3. - 2. * amount)
+
+
+def charge_size(progress):
+    medium = eased_step(.24, .43, progress)
+    large = eased_step(.62, .88, progress)
+    return .28 + .32 * medium + .40 * large
+
+
 def orb_material():
     asset, created = material("M_BallLightningPreview", u.BlendMode.BLEND_ADDITIVE)
     if not created:
@@ -171,9 +182,10 @@ class BallLightningPreview:
         self.pose(RELEASE_POSE * charge + (self.clip.get_play_length() - RELEASE_POSE) * recovery)
         full = ORB_RADIUS * self.scale
         if age < self.cast:
-            radius = full * (.18 + .82 * charge)
+            size = charge_size(charge)
+            gain = eased_step(0., .09, charge) * (.44 + .56 * size)
             self.update_orb(self.palm() + u.Vector(-14. * self.scale * charge, 0, 0),
-                            radius, charge, age)
+                            full * size, gain, age)
         elif age < self.hit:
             progress = (age - self.cast) / FLIGHT_SECONDS
             position = self.start + (self.contact - self.start) * progress
