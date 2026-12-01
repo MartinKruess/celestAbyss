@@ -1,7 +1,8 @@
-"""Low-lying charged mist and its single opening discharge."""
+"""Low-lying charged mist and its delayed discharges."""
 
 import math
 import random
+from bisect import bisect_right
 
 import unreal as u
 
@@ -105,7 +106,7 @@ class MistDischarge(TargetDischarge):
         distance = math.hypot(offset.x, offset.y)
         if distance > self.radius:
             return
-        rng = random.Random(self.seed + 56)
+        rng = random.Random(self.seed + 56 + tick * 37)
         angle = (math.atan2(-offset.y, -offset.x) + rng.uniform(-1.3, 1.3)
                  if distance > self.radius * .55 else rng.uniform(-math.pi, math.pi))
         direction = u.Vector(math.cos(angle), math.sin(angle), 0)
@@ -129,11 +130,14 @@ class MistDischarge(TargetDischarge):
 
 
 class ChargedMistPreview:
-    def __init__(self, pool, origin, skill, caster, targets, scale):
+    def __init__(self, pool, origin, skill, caster, targets, scale, rank):
         self.cast = skill["castTimeSeconds"]
-        self.duration = skill["dur"]
+        duration_curve = skill["durationScaling"]
+        self.duration = duration_curve["base"] + (rank - 1) * duration_curve["perLevel"]
+        self.pulses = tuple(phase["offsetSeconds"] for phase in skill["attackExecution"]["hitSequence"]
+                            if phase["offsetSeconds"] < self.duration)
         self.finish = self.cast + self.duration
-        self.sample = self.cast + .09
+        self.sample = self.cast + self.pulses[0] + .09
         self.cast_preview = ElectricCastPreview(pool, origin, caster, self.cast, scale)
         radius = skill["attackArea"]["radiusMeters"] * 100. * scale
         self.half = u.Vector(radius, radius, 108. * scale)
@@ -162,6 +166,8 @@ class ChargedMistPreview:
         self.surface.set_scalar_parameter_value("Age", elapsed)
         openness = min(1., .48 + elapsed * 3.2, (self.duration - elapsed) / .56)
         self.surface.set_scalar_parameter_value("Openness", openness)
-        self.surface.set_scalar_parameter_value("Flash", max(0., 1. - elapsed / .24))
+        pulse = bisect_right(self.pulses, elapsed) - 1
+        since_pulse = elapsed - self.pulses[pulse] if pulse >= 0 else float("inf")
+        self.surface.set_scalar_parameter_value("Flash", max(0., 1. - since_pulse / .24))
         for discharge in self.discharges:
-            discharge.update(0, elapsed)
+            discharge.update(pulse, since_pulse)

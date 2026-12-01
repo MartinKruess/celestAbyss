@@ -260,9 +260,12 @@ an den Füßen der Ziele im Feld. Dazwischen bleibt ein schwaches Bodenflimmern.
 `--capture` speichert Cast, Anlauf, Kontakt und die Ladung zwischen den Treffern.
 
 `--focus=56` zeigt Geladenen Nebel mit acht Metern Durchmesser. Um das
-anvisierte Ziel breitet sich blauvioletter Bodennebel aus. Beim Entstehen
-springen räumliche Entladungen zu den Gegnern im Nebel. Danach glimmt die
-Ladung im Nebel während der vier Sekunden Laufzeit auf Stufe 1.
+anvisierte Ziel breitet sich blauvioletter Bodennebel aus. Die erste Entladung
+kommt nach 1,5 Sekunden, weitere folgen alle vier Sekunden innerhalb der
+Laufzeit. `--focus=56 --mist-rank=15` zeigt alle fünf Entladungen bei
+18 Sekunden Laufzeit. Der Schaden einer Anwendung verteilt sich auf ihre
+Impulse. `--capture` zeigt den aufgebauten Nebel vor, während und nach
+der ersten Entladung.
 
 `--focus=57` zeigt den Entwurf für Gezielter Blitz. Während der 0,2 Sekunden
 Castzeit sammelt sich blauweißes Licht an der rechten Hand. Nach der Freigabe

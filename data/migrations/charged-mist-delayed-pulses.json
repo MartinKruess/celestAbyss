@@ -1,0 +1,48 @@
+{
+  "id": "charged-mist-delayed-pulses",
+  "collection": "skills",
+  "expectedHash": "6c506f5b49d5bc2489e1faaa5ed1b081240e5d24b76a971889387d834fa06363",
+  "filter": {
+    "nr": 56
+  },
+  "set": {
+    "description_de": "Erzeugt nach 0,4 Sekunden Castzeit einen stationären geladenen Nebel um die Position des anvisierten Gegners. Der Nebel hat 8 Meter Durchmesser und hält auf Stufe 1 4 Sekunden, je weiterer Stufe eine Sekunde länger bis zu 18 Sekunden auf Stufe 15. Der erste Schadensimpuls folgt 1,5 Sekunden nach Entstehen des Nebels, weitere folgen alle 4 Sekunden während der Laufzeit. Pro Anwendung gibt es einen bis fünf Impulse. Der magische Skill-Grundschaden von 177 auf Stufe 1 bis 1059 auf Stufe 15 und der Beitrag des magischen Angriffs werden gleichmäßig auf die Impulse verteilt. Gegner im Nebel verlieren je nach Stufe 10 bis 25 Genauigkeit und erleiden 2 Prozent mehr Schaden durch Elektroangriffe, solange sie im Nebel stehen. Mana-Kosten 44 bis 268, Cooldown 62 bis 37 Sekunden.",
+    "description_eng": "After a 0.4-second cast, creates stationary charged mist at the selected target's position. The mist is 8 meters across and lasts 4 seconds at rank 1, gaining one second per rank up to 18 seconds at rank 15. The first damage pulse occurs 1.5 seconds after the mist forms, with further pulses every 4 seconds during its lifetime. Each cast produces one to five pulses. The magical skill base damage of 177 at rank 1 to 1059 at rank 15 and the magical attack contribution are split equally across the pulses. Enemies in the mist lose 10 to 25 Accuracy based on rank and take 2 percent increased damage from electric attacks while inside. Mana cost 44 to 268, cooldown 62 to 37 seconds.",
+    "attackArea": {
+      "shape": "circle",
+      "center": "selectedTarget",
+      "radiusMeters": 4,
+      "target": "enemiesInArea",
+      "geometryStatus": "defined",
+      "timingStatus": "defined",
+      "centerTracking": "selectedTargetStartPosition",
+      "evaluation": "perHit"
+    },
+    "attackExecution": {
+      "damageValueScope": "perApplication",
+      "hitTimingStatus": "defined",
+      "hitSequence": [
+        {
+          "offsetSeconds": 1.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 5.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 9.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 13.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 17.5,
+          "damageMultiplier": 1
+        }
+      ]
+    }
+  }
+}

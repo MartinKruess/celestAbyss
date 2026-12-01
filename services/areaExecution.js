@@ -51,6 +51,9 @@ export function areaExecution(s){
  }
  else if(n===256){for(const at of [0,.4,.8,1.2,2])add(at,s.patk,true,1,'plate');}
  else if(n===235){for(const w of x.meteorWaveSequence)add(w.offsetSeconds,s.patk??s.matk,true,w.damageFraction);p.attackUsesMagic=true;}
+ else if(n===56&&x.hitSequence?.length){
+  for(const pulse of x.hitSequence)add(pulse.offsetSeconds,s.matk,false,pulse.damageMultiplier);
+ }
  else if(n===258){add(0,s.patk,true);if((s.effectiveSkillLevel??s.currentSkillLv)>=6)add(.85,273,true,1,'area',false);p.platform=true;p.innerRadius=100;p.duration=5.85;}
  else{
   if(![9,112,239].includes(n))add(n===110?.5:n===217?2:0,s[physical?'patk':'matk']??0,physical,1,n===62?'primary':'area');

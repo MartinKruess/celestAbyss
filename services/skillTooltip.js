@@ -50,7 +50,7 @@ const summaries = {
   48:'Astrale Flammen umhüllen das Ziel und verletzen Gegner im Wirkungsbereich wiederholt.',
   52:'Erhöht dauerhaft dein Glück und deine kritische Trefferwertung.',
   54:'Verstärkt deine Eiszauber und lässt treffende Eisangriffe mit einer Chance Einfrieren und Gefrierbrand auslösen.',
-  56:'Geladener Nebel verursacht beim Entstehen einmal Schaden. Gegner im Nebel verlieren Genauigkeit und werden anfälliger für Elektroangriffe.',
+  56:'Geladener Nebel entlädt sich in zeitversetzten Impulsen. Gegner im Nebel verlieren Genauigkeit und werden anfälliger für Elektroangriffe.',
   57:'Ein gezielter Blitzschlag trifft einen Gegner mit magischem Schaden.',
   59:'Ein schützendes Schildabbild verringert den Schaden abgefangener Angriffe auf Verbündete hinter dir.',
   60:'Stärkt dauerhaft deine Intelligenz und Willenskraft.',
@@ -229,7 +229,7 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
     for(const [key,label]of Object.entries(statNames)) {
       if(!numeric(s[key]))continue;
       const damage=s.type==='skill'&&['patk','matk'].includes(key)&&Boolean(s.damageType);
-      const name=damage?(key==='patk'?'Physischer Grundschaden':'Magischer Grundschaden'):label;
+      const name=damage?(key==='patk'?'Physischer Grundschaden':s.nr===56?'Magischer Grundschaden gesamt':'Magischer Grundschaden'):label;
       const unit=key==='movementSpeed'&&s.nr===191?' cm/s':key==='manaRegen'?' MP/Tick':key==='healthRegen'?' HP/Tick':s.statBonusUnits?.[key]==='fraction'?' %':'';
       put('stat.'+key,name,damage?Math.floor(s[key]):s[key]*(s.statBonusUnits?.[key]==='fraction'?100:1),unit,!damage&&key!=='health');
     }
@@ -296,6 +296,11 @@ export function buildSkillTooltip(skill,classKey,skillNames=new Map()) {
     const attack=s.attackExecution??{};
     put('hits',s.nr===230?'Trefferphasen':'Treffer',at(attack.hitCountScaling,attack.hitCount,rank));
     if(attack.hitSequence?.length)put('hits','Treffer',attack.hitSequence.length);
+    if(s.nr===56&&attack.hitSequence?.length){
+      put('pulse.first','Erster Impuls nach',attack.hitSequence[0].offsetSeconds,durationUnit);
+      if(attack.hitSequence.length>1)put('pulse.interval','Impulsabstand',
+        attack.hitSequence[1].offsetSeconds-attack.hitSequence[0].offsetSeconds,durationUnit);
+    }
     if(attack.meteorWaveSequence?.length)put('waves','Trefferwellen',attack.meteorWaveSequence.length);
     if(attack.guaranteedCriticalHit)add(rank,'critical','Treffer','Garantiert kritisch');
     const multiplier=at(attack.damageMultiplierScaling,undefined,rank);

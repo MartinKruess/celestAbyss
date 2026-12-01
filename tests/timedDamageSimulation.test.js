@@ -154,6 +154,17 @@ test('repeated field attacks add character magical attack per scheduled tick',()
  assert.equal(r.skillDamage,220);
 });
 
+test('Charged Mist schedules rank-dependent impulses without multiplying the attack budget',()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL('../data/skills.json',import.meta.url)));
+ const mist=catalog.find(skill=>skill.nr===56);
+ for(const [rank,hits,damage] of [[1,1,277],[15,5,1159]]){
+  const result=run([{...mist,maxSkillLv:rank}],{duration:20},{maxMana:1000});
+  const row=result.skills.find(skill=>skill.nr===56);
+  assert.equal(row.hits,hits);
+  assert.ok(Math.abs(row.damage-damage)<1e-8);
+ }
+});
+
 test('resource-limited soul windows never exceed 25 casts and harvest follows 15 torments',()=>{
  const report=JSON.parse(fs.readFileSync(new URL('../data/balancing/all-class-timed-damage.json',import.meta.url)));
  const soul=report.results.find(r=>r.key==='summoner');

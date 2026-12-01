@@ -65,7 +65,7 @@ def preview_target(pool, origin, label):
     return figure
 
 
-def make_previews(pool, editor, stations, skills, focus, storm_sun):
+def make_previews(pool, editor, stations, skills, focus, storm_sun, mist_rank):
     if focus in (None, 31):
         field_origin = focus_origin(stations, 31) if focus else stations[31] + u.Vector(0, 24, 0)
         scale = 1. if focus else .70
@@ -97,7 +97,7 @@ def make_previews(pool, editor, stations, skills, focus, storm_sun):
         ]
         for figure in (caster, *targets):
             figure.set_actor_scale3d(u.Vector(scale, scale, scale))
-        mist = ChargedMistPreview(pool, mist_origin, skills[56], caster, targets, scale)
+        mist = ChargedMistPreview(pool, mist_origin, skills[56], caster, targets, scale, mist_rank)
         mist_preview = (mist.update, mist.finish, mist.sample)
         if focus == 56:
             return {56: mist_preview}
@@ -182,7 +182,7 @@ def focus_origin(stations, number):
     return u.Vector(0, stations[number].y, stations[number].z)
 
 
-def open_review(*, capture=False, focus=None):
+def open_review(*, capture=False, focus=None, mist_rank=1):
     editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
     actors = u.get_editor_subsystem(u.EditorActorSubsystem)
     levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -191,6 +191,7 @@ def open_review(*, capture=False, focus=None):
     skills = active_skills()
     rows = {skill["nr"]: skill for skill in skills}
     assert focus is None or focus in (GAMEPLAY.keys() | DRAFTS.keys()), focus
+    assert 1 <= mist_rank <= rows[56]["maxSkillLv"] and (mist_rank == 1 or focus == 56), mist_rank
     expected_previews = SHARED.keys() | REFERENCES.keys() | GAMEPLAY.keys() | DRAFTS.keys()
     assert expected_previews <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
     center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
@@ -273,7 +274,7 @@ def open_review(*, capture=False, focus=None):
             storm_sun.light_component.set_intensity(gallery_light.get_editor_property("intensity"))
             storm_sun.light_component.set_editor_property("forward_shading_priority", 2)
             gallery_light.set_visibility(False, False)
-        previews = make_previews(pool, editor, stations, rows, focus, storm_sun)
+        previews = make_previews(pool, editor, stations, rows, focus, storm_sun, mist_rank)
         assert previews.keys() == ({focus} if focus else expected_previews)
         new_captions = {f"{number:03d}  ·  Effektentwurf offen": number
                         for number in GAMEPLAY.keys() | DRAFTS.keys()}
@@ -318,9 +319,9 @@ def open_review(*, capture=False, focus=None):
         ("elektrisches-feld-anlauf.png", .04),
         ("elektrisches-feld-kriechen.png", .85),
     ), 56: (
-        ("geladener-nebel-cast.png", .18),
+        ("geladener-nebel-vor-impuls.png", .65),
         ("geladener-nebel-entladung.png", 0.),
-        ("geladener-nebel-stand.png", -1.32),
+        ("geladener-nebel-stand.png", -.85),
     ), 112: (
         ("tobender-sturm-boden-vorher.png", 1.845),
         ("tobender-sturm-aufbau.png", 1.15),
@@ -372,4 +373,5 @@ def open_review(*, capture=False, focus=None):
 if __name__ == "__main__":
     capture = "--capture" in sys.argv or "-CelestCaptureHerbalistReview" in u.SystemLibrary.get_command_line()
     focus = next((int(arg.split("=", 1)[1]) for arg in sys.argv if arg.startswith("--focus=")), None)
-    open_review(capture=capture, focus=focus)
+    mist_rank = next((int(arg.split("=", 1)[1]) for arg in sys.argv if arg.startswith("--mist-rank=")), 1)
+    open_review(capture=capture, focus=focus, mist_rank=mist_rank)

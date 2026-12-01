@@ -1,6 +1,6 @@
 import {classDefinitionNames} from './classIdentity.js';
 import {attachProgressionRules,curveValue,evaluateProgression,getPath,setPath,UndefinedProgressionError} from './skillProgression.js';
-import {evaluateDamageSkill} from './rotationDamage.js';
+import {chargedMistPulses,evaluateDamageSkill} from './rotationDamage.js';
 import {learnableSkillLevel} from './skillLearningLimits.js';
 import {skillClassVariant} from './skillClassVariant.js';
 
@@ -42,6 +42,7 @@ export function resolveSkillAtLevel(definition,learnedLevel,{classKey,bonusLevel
  for(const entry of entries.filter(e=>e.rule.kind==='outputCost'))setPath(out,entry.path,{type:'fixed',base:evaluateProgression(entry.rule,level,{output})});
  for(const [stat,curve]of Object.entries(out.statScaling??{}))out[stat]=curveValue(curve,level);
  for(const [field,path]of Object.entries({cd:'cooldownScaling',dur:'durationScaling',castTimeSeconds:'castTimeScaling'}))if(out[path]?.type)out[field]=curveValue(out[path],level);
+ if(out.nr===56&&out.attackExecution?.hitSequence?.length)out.attackExecution.hitSequence=chargedMistPulses(out);
  for(const e of out.effects??[]){if(e.valueScaling?.type)e.value=curveValue(e.valueScaling,level);if(e.durationScaling?.type)e.durationSeconds=curveValue(e.durationScaling,level);if(e.hitChanceScaling?.type)e.hitChance=curveValue(e.hitChanceScaling,level);}
  if(out.triggerCondition?.chancePerCheckScaling?.type)out.triggerCondition.chancePerCheck=curveValue(out.triggerCondition.chancePerCheckScaling,level);
  for(const [attribute,curve]of Object.entries(out.skillLevelGrant?.attributeCostScaling??{}))out.skillLevelGrant.attributeCost[attribute]=curveValue(curve,level);

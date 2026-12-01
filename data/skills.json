@@ -9327,8 +9327,8 @@
     ],
     "currentSkillLv": 0,
     "currentUpgradeLv": 0,
-    "description_de": "Erzeugt geladenen Nebel. Magischer Skill-Grundschaden 177 auf Stufe 1, plus 63 je weiterer Stufe, bis zu 1059 auf Stufe 15. Der Schaden erfolgt einmalig beim Erzeugen des Nebels, nicht wiederholt. Gegner im Nebel verlieren direkt 10 Genauigkeit auf Stufe 1, gleichmäßig steigend auf 25 Genauigkeit auf Stufe 15. Elektroangriffe gegen Ziele im Nebel verursachen 2 Prozent mehr Schaden. Beide Flächeneffekte gelten nur, solange der Gegner im Nebel steht. Die Nebeldauer startet bei 4 Sekunden und steigt um 1 Sekunde je weiterer Stufe auf 18 Sekunden. Mana-Kosten 44 auf Stufe 1, +16 je weiterer Stufe, maximal 268 auf Stufe 15. Castzeit 0,4 Sekunden. Cooldown vorläufig gleichmäßig von 62 auf 37 Sekunden. Der kreisförmige Nebel hat 8 Meter Durchmesser beziehungsweise 4 Meter Radius. Der Nebel entsteht um die Position des anvisierten Gegners. Aktuelle Mana-Gruppe: normal (25 % als Berechnungsgrundlage; Charakterangriff nicht in der Kostenbasis).",
-    "description_eng": "Creates charged mist. Magical skill base damage starts at 177 and increases by 63 per additional level to 1059 at level 15. Damage is applied once when the mist is created, not repeatedly. Enemies inside lose 10 direct Accuracy at level 1, increasing evenly to a reduction of 25 at level 15. Electric attacks against targets inside deal 2 percent more damage. Both area effects apply only while the target stays in the mist. Mist duration starts at 4 seconds and increases by 1 second per additional level to 18 seconds. Mana cost 44 at level 1, maximum 268 at level 15. Cast time is 0.4 seconds. Provisional cooldown decreases evenly from 62 to 37 seconds. The circular mist has an 8 metre diameter, or 4 metre radius. Exact placement remains pending.",
+    "description_de": "Erzeugt nach 0,4 Sekunden Castzeit einen stationären geladenen Nebel um die Position des anvisierten Gegners. Der Nebel hat 8 Meter Durchmesser und hält auf Stufe 1 4 Sekunden, je weiterer Stufe eine Sekunde länger bis zu 18 Sekunden auf Stufe 15. Der erste Schadensimpuls folgt 1,5 Sekunden nach Entstehen des Nebels, weitere folgen alle 4 Sekunden während der Laufzeit. Pro Anwendung gibt es einen bis fünf Impulse. Der magische Skill-Grundschaden von 177 auf Stufe 1 bis 1059 auf Stufe 15 und der Beitrag des magischen Angriffs werden gleichmäßig auf die Impulse verteilt. Gegner im Nebel verlieren je nach Stufe 10 bis 25 Genauigkeit und erleiden 2 Prozent mehr Schaden durch Elektroangriffe, solange sie im Nebel stehen. Mana-Kosten 44 bis 268, Cooldown 62 bis 37 Sekunden.",
+    "description_eng": "After a 0.4-second cast, creates stationary charged mist at the selected target's position. The mist is 8 meters across and lasts 4 seconds at rank 1, gaining one second per rank up to 18 seconds at rank 15. The first damage pulse occurs 1.5 seconds after the mist forms, with further pulses every 4 seconds during its lifetime. Each cast produces one to five pulses. The magical skill base damage of 177 at rank 1 to 1059 at rank 15 and the magical attack contribution are split equally across the pulses. Enemies in the mist lose 10 to 25 Accuracy based on rank and take 2 percent increased damage from electric attacks while inside. Mana cost 44 to 268, cooldown 62 to 37 seconds.",
     "dmgType": "spell",
     "matk": 177,
     "maxSkillLv": 15,
@@ -9411,13 +9411,35 @@
       "radiusMeters": 4,
       "target": "enemiesInArea",
       "geometryStatus": "defined",
-      "timingStatus": "pending",
-      "centerTracking": "selectedTargetStartPosition"
+      "timingStatus": "defined",
+      "centerTracking": "selectedTargetStartPosition",
+      "evaluation": "perHit"
     },
     "attackExecution": {
-      "damageValueScope": "perHit",
-      "timingStatus": "defined",
-      "hitCount": 1
+      "damageValueScope": "perApplication",
+      "hitTimingStatus": "defined",
+      "hitSequence": [
+        {
+          "offsetSeconds": 1.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 5.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 9.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 13.5,
+          "damageMultiplier": 1
+        },
+        {
+          "offsetSeconds": 17.5,
+          "damageMultiplier": 1
+        }
+      ]
     },
     "manaPricing": {
       "category": "normal",

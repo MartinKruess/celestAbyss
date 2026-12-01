@@ -1,7 +1,7 @@
 import {playerArmorReduction,monsterArmorReduction} from './combatDefense.js';
 import {attributeConversionFactor} from './attributeConversion.js';
 import {autoAttackInterval,normalizedSpeedBonus} from './attackSpeed.js';
-import {curveValue,skillValue,evaluateDamageSkill,evaluateSequenceHit,evaluateDamagePhase,casterAttackForDamage} from './rotationDamage.js';
+import {curveValue,skillValue,evaluateDamageSkill,evaluateSequenceHit,evaluateDamagePhase,casterAttackForDamage,chargedMistPulses} from './rotationDamage.js';
 import {withGroupSkillDamageBonuses,withSelfSkillDamageBonuses,withPassiveSkillDamageBonuses,scopedSkillDamageBonus} from './groupSkillDamageBonus.js';
 import {skillForClass} from './skillLearningLevel.js';
 import {targetedSkillModifiers} from './targetedSkillPassives.js';
@@ -190,7 +190,7 @@ export function* simulateClassFrames({pre,skills,model,attackNumbers,config={}})
  if([226,237,244].includes(s.nr)){const dur=s.nr===237?300:360;state.summons=state.summons.filter(p=>p.nr!==s.nr);state.summons.push({nr:s.nr,until:state.time+dur,next:state.time+1/summonRate(s.nr)});if(s.nr===237){const intelligence=s.effects?.find(e=>e.stat==='int')?.value??0;const d={maxHealth:-500};for(const [attribute,amount]of Object.entries({wisdom:5,intelligence}))for(const [stat,value]of Object.entries(conversionDelta(model,key,attribute,amount)))d[stat]=(d[stat]??0)+value;state.buffs.push({nr:237,until:state.time+dur,delta:d,attributeBonuses:{wisdom:5,intelligence},intelligenceBonus:intelligence});state.health=Math.min(state.health,stats().maxHealth);}return;}
  if(s.nr===47){state.explosive=3;if(s.attackExecution?.hitCount)damage(s.nr,s.skillName_de,'skill',skillValue(s,'patk')+casterAttackForDamage(s,skillStats(),'patk'));return;}
  const exec=s.attackExecution??{},report=evaluateDamageSkill(s,skillStats(),attackOptions(s));
- const sequence=exec.meteorWaveSequence??exec.hitSequence;
+ const sequence=s.nr===56?chargedMistPulses(s):exec.meteorWaveSequence??exec.hitSequence;
  if(exec.damagePhases?.length){
  for(const phase of exec.damagePhases){if(s.maxSkillLv<(phase.minimumSkillLevel??1))continue;const hit=()=>{const mult=attackOptions(s);const amount=evaluateDamagePhase(s,skillStats(),phase)*(phase.stat==='patk'?(mult.physicalMultiplier??1):(mult.magicalMultiplier??1))*totalMultiplier(s);const dealt=damage(s.nr,s.skillName_de,'skill',amount,phase.stat==='patk'?'physical':'magical');healFromAttack(s,dealt);};const delay=phase.offsetSeconds??(phase.timing==='afterSkillDuration'?end(s):0);if(delay)event(state.time+delay,hit);else hit();}
  }

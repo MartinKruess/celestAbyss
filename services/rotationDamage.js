@@ -1,5 +1,14 @@
 import {curveValue,evaluateProgression} from './skillProgression.js';
 export {curveValue} from './skillProgression.js';
+export function chargedMistPulses(skill){
+ const sequence=skill.attackExecution?.hitSequence;
+ if(!sequence?.length)return undefined;
+ const duration=curveValue(skill.durationScaling,skill.maxSkillLv)??skill.dur;
+ const pulses=sequence.filter(phase=>phase.offsetSeconds<duration);
+ const total=pulses.reduce((sum,phase)=>sum+phase.damageMultiplier,0);
+ if(!(total>0))throw Error('Charged Mist has no damaging pulse in its resolved duration');
+ return pulses.map(phase=>({...phase,damageMultiplier:phase.damageMultiplier/total}));
+}
 export function casterAttackForDamage(skill,stats,damageStat){
  return damageStat==='patk'?stats[skill.attackExecution?.physicalDamageAttackSource??'physicalAttack']+(stats.physicalSkillDamageBonus??0):stats.magicalAttack+(stats.magicalSkillDamageBonus??0);
 }
@@ -22,7 +31,7 @@ export function evaluateDamageSkill(skill,stats,{extraSkillBase=0,extraFlatDamag
   const single=(hasPhysical?p*baseMultiplier+casterAttackForDamage(skill,stats,'patk'):0)*physicalMultiplier+(m?m*baseMultiplier+casterAttackForDamage(skill,stats,'matk'):0)*magicalMultiplier+extraSkillBase+extraFlatDamage;
   let weight=1;
   if(execution.meteorWaveSequence?.length)weight=execution.meteorWaveSequence.reduce((a,h)=>a+h.damageFraction,0);
-  else if(execution.hitSequence?.length)weight=execution.hitSequence.reduce((a,h)=>a+h.damageMultiplier,0);
+  else if(execution.hitSequence?.length&&skill.nr!==56)weight=execution.hitSequence.reduce((a,h)=>a+h.damageMultiplier,0);
   else if(execution.projectileWavesByLevel?.[level-1]?.counts)weight=execution.projectileWavesByLevel[level-1].counts.reduce((a,b)=>a+b,0);
   else weight=execution.empoweredBasicAttacks?(execution.hitCount??0)+execution.empoweredBasicAttacks:curveValue(execution.hitCountScaling,level)??execution.hitCount??1;
   if(execution.guaranteedCriticalHit){weight*=1+stats.criticalDamageBonus;notes.push('Garantierter Crit ×1,8 eingerechnet.');}
