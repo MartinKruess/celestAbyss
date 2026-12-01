@@ -311,6 +311,18 @@ Wolkenoptik ist clientseitig. Im Spiel stellt eine Projektion auf die
 Oberflächen die örtliche Verdunklung dar. Die Galerie verwendet dafür
 eine Lichtfunktion an ihrer Vorschau-Sonne.
 
+Lokale Prüfung am 1. Dezember 2026. Der Build, 51 native Kampf-Testgruppen,
+14 HTTP-Tests und 19 gezielte Backendtests bestanden. Der Installer prüfte
+13 aktualisierte Dateien per Hash. Der reguläre Dedicated-Beitritt mit
+Lumi zeigte geladene Werte und den vollständigen Katalog mit 32 Skills.
+Die Abmeldung blieb im Client in der Speicheranzeige hängen. Beim Beenden
+des unveränderten Testclients speicherte der Dedicated den Charakter und
+schloss die Sitzung. Das verfügbare Testkonto hatte keinen Herbalist.
+Die Live-Casts dieser drei Skills bleiben zur Sichtprüfung offen.
+Die bekannte Butcher-Voraussetzungsprüfung und die Abklingzeitprüfung für
+Schmetterschlag aus `frontend-level.md` waren nicht Teil des gezielten
+Backendlaufs.
+
 ## Druiden-Effektgalerie
 
 `/Game/Combat/Previews/L_DruidEffectReview` enthält 15 Stationen für aktive

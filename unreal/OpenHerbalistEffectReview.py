@@ -25,8 +25,7 @@ MANNEQUIN = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
 FROZEN_SURFACE = "/Game/Combat/VFX/HealerSkills/M_FrozenSurface"
 SHARED = {29: "Gemeinsame Eislanze", 71: "Standardheilung", 221: "Gemeinsamer Windschlitzer"}
 REFERENCES = {46: "Frost am Ziel · Referenz", 165: "Lichtmagier · Referenz"}
-DRAFTS = {57: "Blitz aus der Hand · Entwurf", 69: "Fliegende Blitzkugel · Entwurf",
-          112: "Wolke und Blitze · Entwurf"}
+GAMEPLAY = {57: "Blitz aus der Hand", 69: "Fliegende Blitzkugel", 112: "Wolke und Blitze"}
 
 
 def active_skills():
@@ -47,8 +46,8 @@ def skill_caption(number):
         return "Gemeinsame Vorschau", (140, 228, 246)
     if number in REFERENCES:
         return REFERENCES[number], (192, 191, 255)
-    if number in DRAFTS:
-        return "VFX-Entwurf", (159, 210, 253)
+    if number in GAMEPLAY:
+        return "VFX im Spiel", (159, 210, 253)
     return "Effektentwurf offen", (255, 217, 149)
 
 
@@ -148,8 +147,8 @@ def open_review(*, capture=False, focus=None):
 
     skills = active_skills()
     rows = {skill["nr"]: skill for skill in skills}
-    assert focus is None or focus in DRAFTS, focus
-    expected_previews = SHARED.keys() | REFERENCES.keys() | DRAFTS.keys()
+    assert focus is None or focus in GAMEPLAY, focus
+    expected_previews = SHARED.keys() | REFERENCES.keys() | GAMEPLAY.keys()
     assert expected_previews <= rows.keys(), "Herbalist-Vorschauen mit dem Katalog abgleichen"
     center = u.Vector(0, ((len(skills) - 1) // COLUMNS) * STEP_Y / 2, 38)
     camera = u.Vector(0, -1650, 2340)
@@ -227,7 +226,8 @@ def open_review(*, capture=False, focus=None):
             gallery_light.set_visibility(False, False)
         previews = make_previews(pool, editor, stations, rows, focus, storm_sun)
         assert previews.keys() == ({focus} if focus else expected_previews)
-        open_drafts = {f"{number:03d}  ·  Effektentwurf offen": f"{number:03d}  ·  VFX-Entwurf" for number in DRAFTS}
+        gameplay_captions = {f"{number:03d}  ·  Effektentwurf offen": f"{number:03d}  ·  VFX im Spiel"
+                             for number in GAMEPLAY}
         for actor in actors.get_all_level_actors():
             if not isinstance(actor, u.TextRenderActor):
                 continue
@@ -235,10 +235,10 @@ def open_review(*, capture=False, focus=None):
             if focus:
                 hidden_captions.append(actor)
                 actor.set_is_temporarily_hidden_in_editor(True)
-            elif caption in open_drafts:
+            elif caption in gameplay_captions:
                 replacement = pool.spawn_actor_from_class(
                     u.TextRenderActor, actor.get_actor_location(), actor.get_actor_rotation())
-                replacement.text_render.set_text(open_drafts[caption])
+                replacement.text_render.set_text(gameplay_captions[caption])
                 replacement.text_render.set_world_size(29)
                 replacement.text_render.set_text_material(actor.text_render.get_material(0))
                 replacement.text_render.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
@@ -254,7 +254,8 @@ def open_review(*, capture=False, focus=None):
     (report / "stations.json").write_text(json.dumps({
         "map": MAP,
         "stations": [{"number": number, "name": skill["skillName_de"], "position": stations[number].to_tuple(),
-                      "previewSource": SHARED.get(number) or REFERENCES.get(number) or DRAFTS.get(number)}
+                      "previewSource": SHARED.get(number) or REFERENCES.get(number) or GAMEPLAY.get(number),
+                      "gameplayVfx": number in GAMEPLAY}
                      for number, skill in rows.items()],
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     started = time.monotonic()
