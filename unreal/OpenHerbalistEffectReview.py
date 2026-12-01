@@ -314,9 +314,9 @@ def open_review(*, capture=False, focus=None, mist_rank=1):
     started = time.monotonic()
     next_frame = 0.
     captures = {31: (
-        ("elektrisches-feld-cast.png", 2.13),
+        ("elektrisches-feld-cast.png", 2.17),
         ("elektrisches-feld-puls.png", 0.),
-        ("elektrisches-feld-anlauf.png", .04),
+        ("elektrisches-feld-anlauf.png", .062),
         ("elektrisches-feld-kriechen.png", .85),
     ), 56: (
         ("geladener-nebel-vor-impuls.png", .65),
