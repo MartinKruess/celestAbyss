@@ -13,6 +13,7 @@ FOLDER = "/Game/Combat/Previews"
 START, CONTACT, END = 12, 30, 96
 CAST_START = START - 6  # Fireball's 0.1 s cast at 60 fps.
 MID_FLIGHT = 21
+AIRFLOW_FULL = START + 6
 SIZES = (("1–6", 15), ("7–13", 21), ("14–20", 27))
 SIZE_TAG = f"CelestRitualistBurningFireball_{GRAPH_REVISION}_" + "_".join(str(diameter) for _, diameter in SIZES)
 FOLDER_LABEL = "Ritualist- und Blutmagier-Skills/049 Feuerball"
@@ -53,7 +54,9 @@ def ensure_fireball(actors, origin):
     sequence.set_display_rate(u.FrameRate(60, 1))
     sequence.set_playback_start(0)
     sequence.set_playback_end(END)
+    tick_rate = sequence.get_tick_resolution()
     flight = u.Vector(-1, 0, 0)
+
     def add_fireball(actor_label, start, scale, offset):
         middle = start + flight * 120 + offset
         actor = spawn(actors, u.StaticMeshActor, actor_label, middle)
@@ -83,6 +86,17 @@ def ensure_fireball(actors, origin):
                 channel.add_key(u.FrameNumber(frame), float(value), 0.,
                                 u.MovieSceneTimeUnit.DISPLAY_RATE, u.MovieSceneKeyInterpolation.LINEAR)
 
+        binding_component = sequence.add_possessable(component)
+        binding_component.set_parent(binding)
+        material_track = binding_component.add_track(u.MovieSceneComponentMaterialTrack)
+        material_track.set_material_index(0)
+        airflow = material_track.add_section()
+        airflow.set_range(0, END)
+        parameter = u.MaterialParameterInfo(name="Flight")
+        for frame, value in ((0, 0.), (START, 0.), (START + 3, .65), (AIRFLOW_FULL, 1.), (END - 1, 1.)):
+            tick = u.FrameNumber(round(frame * tick_rate.numerator / (60 * tick_rate.denominator)))
+            airflow.add_scalar_parameter_key(parameter, tick, value, "", "", u.MovieSceneKeyInterpolation.LINEAR)
+
     for lane, (ranks, diameter) in enumerate(SIZES):
         x = (1 - lane) * 76
         start = origin + u.Vector(120 + x, 0, 112)
@@ -109,7 +123,7 @@ def ensure_fireball(actors, origin):
     settings.set_editor_property("loop_count", loops)
     player.set_editor_property("playback_settings", settings)
     binding_count = len(sequence.get_bindings())
-    assert binding_count == len(SIZES) and assets.save_loaded_asset(sequence, False), path
+    assert binding_count == 2 * len(SIZES) and assets.save_loaded_asset(sequence, False), path
     player.set_editor_property("tags", [TAG, SIZE_TAG])
     diameters = ",".join(str(diameter) for _, diameter in SIZES)
     u.log(f"RITUALIST_FIREBALL_FLAMES_READY core_cm={diameters} cast=0.1s flight=800cm/s bindings={binding_count}")
