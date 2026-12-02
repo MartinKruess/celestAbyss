@@ -1,9 +1,10 @@
-"""Compare three Fireball sizes using the Fire Arrow flame structure."""
+"""Compare three sizes of the burning Fireball at station 049."""
 
 import math
 
 import unreal as u
 
+from BuildRitualistFireballMaterials import GRAPH_REVISION, build_fireball_materials
 from OpenDruidEffectReview import label, spawn
 
 
@@ -16,7 +17,7 @@ START, CONTACT, END = 12, 30, 96
 CAST_START = START - 6  # Fireball's 0.1 s cast at 60 fps.
 MID_FLIGHT = 21
 SIZES = (("1–6", 15), ("7–13", 21), ("14–20", 27))
-SIZE_TAG = "CelestRitualistFireballSizes_" + "_".join(str(diameter) for _, diameter in SIZES)
+SIZE_TAG = f"CelestRitualistBurningFireball_{GRAPH_REVISION}_" + "_".join(str(diameter) for _, diameter in SIZES)
 FOLDER_LABEL = "Ritualist- und Blutmagier-Skills/049 Feuerball"
 
 
@@ -24,7 +25,7 @@ def fire_materials(assets):
     edit = u.MaterialEditingLibrary
     tools = u.AssetToolsHelpers.get_asset_tools()
     materials = {}
-    for part, fade, heat in (("Flame", .33, .65), ("Spark", .38, .32)):
+    for part, fade, heat in (("Flame", .13, .65), ("Spark", .19, .32)):
         parent = u.load_asset(MATERIAL + part)
         name = f"MI_RitualistFireballReview_{part}"
         path = f"{FOLDER}/{name}"
@@ -62,6 +63,7 @@ def ensure_fireball(actors, origin):
     assets = u.get_editor_subsystem(u.EditorAssetSubsystem)
     path = f"{FOLDER}/{NAME}"
     materials = fire_materials(assets)
+    materials.update(build_fireball_materials(assets, FOLDER))
     sphere = u.load_asset("/Engine/BasicShapes/Sphere")
     plane = u.load_asset("/Engine/BasicShapes/Plane")
     text = u.load_asset("/Engine/EngineMaterials/DefaultTextMaterialTranslucent")
@@ -124,13 +126,14 @@ def ensure_fireball(actors, origin):
         x = (1 - lane) * 76
         start = origin + u.Vector(120 + x, 0, 112)
         prefix = f"Feuerball {ranks}"
-        part(f"{prefix} – Kern", start, "Spark", sphere, u.Vector(.01, .01, .01) * diameter,
+        ball_scale = u.Vector(.01, .01, .01) * diameter
+        part(f"{prefix} – Kern", start, "Core", sphere, ball_scale, u.Rotator(), lambda _frame: u.Vector())
+        part(f"{prefix} – Flammenhülle", start, "Envelope", sphere, ball_scale * 1.05,
              u.Rotator(), lambda _frame: u.Vector())
-        for layer, normal in enumerate((u.Vector(0, -1, 0), u.Vector(0, 0, 1), u.Vector(0, -1, 1))):
-            part(f"{prefix} – Flamme {layer + 1}", start, "Flame", plane,
-                 u.Vector(.28 * factor, .165 * factor, 1),
-                 u.MathLibrary.make_rot_from_xz(flight, normal),
-                 lambda _frame: u.Vector(8 * factor, 0, 0))
+        part(f"{prefix} – Flammenschweif", start, "Flame", plane,
+             u.Vector(.16 * factor, .10 * factor, 1),
+             u.MathLibrary.make_rot_from_xz(flight, u.Vector(0, -1, .6)),
+             lambda _frame: u.Vector(8.5 * factor, 0, 0), sparks=True)
         for index in range(2):
             def spark_offset(frame):
                 phase = ((frame - START) / 60 * 2.2 + index / 2) % 1
@@ -160,8 +163,9 @@ def ensure_fireball(actors, origin):
     loops.set_editor_property("value", -1)
     settings.set_editor_property("loop_count", loops)
     player.set_editor_property("playback_settings", settings)
-    assert len(sequence.get_bindings()) == 18 and assets.save_loaded_asset(sequence, False), path
+    binding_count = len(sequence.get_bindings())
+    assert binding_count == 15 and assets.save_loaded_asset(sequence, False), path
     player.set_editor_property("tags", [TAG, SIZE_TAG])
     diameters = ",".join(str(diameter) for _, diameter in SIZES)
-    u.log(f"RITUALIST_FIREBALL_FLAMES_READY core_cm={diameters} cast=0.1s flight=800cm/s bindings=18")
+    u.log(f"RITUALIST_FIREBALL_FLAMES_READY core_cm={diameters} cast=0.1s flight=800cm/s bindings={binding_count}")
     return sequence, True
