@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "unreal"))
 
 from ClassEffectReview import STANDARD_COMPANION_SKILLS
-from BuildRitualistFireballPreview import MID_FLIGHT, ensure_fireball
+from BuildRitualistFireballPreview import MID_FLIGHT, SIZES, ensure_fireball
 from OpenDruidEffectReview import COLUMNS, STEP_Y, build
 
 
@@ -64,7 +64,7 @@ def open_review(capture=False, focus_fireball=False):
             if isinstance(actor, u.TextRenderActor):
                 text = actor.text_render
                 if str(text.get_editor_property("text")).startswith("049  ·"):
-                    text.set_text("049  ·  Aktuelle Spieloptik")
+                    text.set_text("049  ·  Feuerstruktur")
                     text.set_text_render_color(u.Color(140, 228, 246, 255))
                     break
 
@@ -81,13 +81,15 @@ def open_review(capture=False, focus_fireball=False):
         sequencer.pause()
         sequencer.set_current_time(MID_FLIGHT)
         sequencer.force_update()
-        center = stations[49] + u.Vector(0, -72, 74)
-        camera = stations[49] + u.Vector(-25, -348, 340)
+        center = stations[49] + u.Vector(0, -25, 89)
+        camera = stations[49] + u.Vector(0, -255, 227)
         editor.set_level_viewport_camera_info(camera, u.MathLibrary.find_look_at_rotation(camera, center))
 
     report = ROOT / "tmp/ritualist-effect-review"
     report.mkdir(parents=True, exist_ok=True)
-    (report / "stations.json").write_text(json.dumps({"map": MAP, "stations": [
+    (report / "stations.json").write_text(json.dumps({"map": MAP, "fireballSizes": [
+        {"ranks": ranks, "diameterCm": diameter} for ranks, diameter in SIZES
+    ], "stations": [
         {"number": row["nr"], "name": row["skillName_de"], "type": row["type"],
          "position": stations[row["nr"]].to_tuple(), "preview": row["nr"] == 49} for row in skills
     ]}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -99,7 +101,7 @@ def open_review(capture=False, focus_fireball=False):
         def capture_overview(_delta):
             if time.monotonic() - started >= 4:
                 u.unregister_slate_post_tick_callback(handle)
-                filename = "fireball.png" if focus_fireball else "overview.png"
+                filename = "fireball-groessen.png" if focus_fireball else "overview.png"
                 u.AutomationLibrary.take_high_res_screenshot(1600, 1000, str(report / filename))
 
         handle = u.register_slate_post_tick_callback(capture_overview)
