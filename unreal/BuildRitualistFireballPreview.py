@@ -9,14 +9,14 @@ from OpenDruidEffectReview import label, spawn
 
 TAG = "CelestRitualistFireballPreview"
 FLAME_TAG = "CelestRitualistFireballFlames"
-COLOR_TAG = "CelestRitualistFireballWarmMaterials"
 NAME = "LS_RitualistFireballReview"
 FOLDER = "/Game/Combat/Previews"
 MATERIAL = "/Game/Combat/Projectiles/Arrow/Fire/M_FireArrow"
 START, CONTACT, END = 12, 30, 96
 CAST_START = START - 6  # Fireball's 0.1 s cast at 60 fps.
 MID_FLIGHT = 21
-SIZES = (("1–6", 20), ("7–13", 25), ("14–20", 30))
+SIZES = (("1–6", 15), ("7–13", 21), ("14–20", 27))
+SIZE_TAG = "CelestRitualistFireballSizes_" + "_".join(str(diameter) for _, diameter in SIZES)
 FOLDER_LABEL = "Ritualist- und Blutmagier-Skills/049 Feuerball"
 
 
@@ -31,15 +31,21 @@ def fire_materials(assets):
         material = (assets.load_asset(path) if assets.does_asset_exist(path) else
                     tools.create_asset(name, FOLDER, u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()))
         assert parent and material, path
+        overrides = (("Fade", fade), ("Heat", heat))
+        materials[part] = material
+        if material.get_editor_property("parent") == parent and all(
+            math.isclose(edit.get_material_instance_scalar_parameter_value(material, key), value, abs_tol=.0001)
+            for key, value in overrides
+        ):
+            continue
         edit.set_material_instance_parent(material, parent)
         edit.update_material_instance(material)
-        for key, value in (("Fade", fade), ("Heat", heat)):
+        for key, value in overrides:
             edit.set_material_instance_scalar_parameter_value(material, key, value)
             actual = edit.get_material_instance_scalar_parameter_value(material, key)
             assert math.isclose(actual, value, abs_tol=.0001), (path, key, actual)
         edit.update_material_instance(material)
         assert assets.save_loaded_asset(material, False), path
-        materials[part] = material
     return materials
 
 
@@ -49,7 +55,7 @@ def ensure_fireball(actors, origin):
                 and TAG in [str(tag) for tag in actor.get_editor_property("tags")]]
     assert len(existing) <= 1, TAG
     player = existing[0] if existing else None
-    if player and COLOR_TAG in [str(tag) for tag in player.tags]:
+    if player and SIZE_TAG in [str(tag) for tag in player.tags]:
         assert player.get_sequence(), TAG
         return player.get_sequence(), False
 
@@ -155,6 +161,7 @@ def ensure_fireball(actors, origin):
     settings.set_editor_property("loop_count", loops)
     player.set_editor_property("playback_settings", settings)
     assert len(sequence.get_bindings()) == 18 and assets.save_loaded_asset(sequence, False), path
-    player.set_editor_property("tags", [TAG, COLOR_TAG])
-    u.log("RITUALIST_FIREBALL_FLAMES_READY core_cm=20,25,30 cast=0.1s flight=800cm/s bindings=18")
+    player.set_editor_property("tags", [TAG, SIZE_TAG])
+    diameters = ",".join(str(diameter) for _, diameter in SIZES)
+    u.log(f"RITUALIST_FIREBALL_FLAMES_READY core_cm={diameters} cast=0.1s flight=800cm/s bindings=18")
     return sequence, True
