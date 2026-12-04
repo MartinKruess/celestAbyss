@@ -11,6 +11,7 @@
 #include "Engine/Engine.h"
 #include "EngineUtils.h"
 #include "Framework/Docking/TabManager.h"
+#include "Landscape.h"
 #include "LandscapeStreamingProxy.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialRenderProxy.h"
@@ -35,8 +36,8 @@ const FName TabId(TEXT("CelestWorldGrid"));
 const TCHAR* UserSection = TEXT("CelestWorldGrid");
 const TCHAR* MapName = TEXT("/Game/Combat/World/overworld");
 constexpr double DrawDistance = 65000.0;
-constexpr double MinimumWallZ = -52000.0;
-constexpr double MaximumWallZ = 52000.0;
+constexpr double WallHeight = 1200.0;
+constexpr double GroundSampleSpacing = 2500.0;
 
 struct FOptions
 {
@@ -75,7 +76,7 @@ struct FWall
 {
     FVector A;
     FVector B;
-    FIntPoint Field;
+    bool bBordersCurrentField;
 };
 
 class FGridMode final : public FEdMode
@@ -89,10 +90,12 @@ private:
     TWeakObjectPtr<UWorld> CachedWorld;
     double NextRefresh = 0.0;
     TArray<FBox> LoadedRegions;
+    TArray<TWeakObjectPtr<ALandscape>> Landscapes;
 
     bool CanDraw();
     TSet<FIntPoint> VisibleFields(const FGrid& Grid, const FVector& Camera) const;
-    TArray<FWall> VisibleWalls(const FGrid& Grid, const FVector& Camera, const TSet<FIntPoint>& Fields) const;
+    TArray<FWall> VisibleWalls(const FGrid& Grid, FIntPoint Current, const TSet<FIntPoint>& Fields) const;
+    TOptional<FVector> GroundPoint(FVector Position) const;
 };
 
 bool FGridMode::CanDraw()
@@ -110,6 +113,11 @@ bool FGridMode::CanDraw()
         CachedWorld = World;
         NextRefresh = Now + 0.5;
         LoadedRegions = World->GetWorldPartition()->GetUserLoadedEditorRegions();
+        Landscapes.Reset();
+        for (TActorIterator<ALandscape> It(World); It; ++It)
+        {
+            Landscapes.Add(*It);
+        }
         // The editor can also load individual proxies (e.g. pinned actors), without a region box.
         for (TActorIterator<ALandscapeStreamingProxy> It(World); It; ++It)
         {
@@ -120,7 +128,7 @@ bool FGridMode::CanDraw()
             }
         }
     }
-    return !LoadedRegions.IsEmpty();
+    return true;
 }
 
 TSet<FIntPoint> FGridMode::VisibleFields(const FGrid& Grid, const FVector& Camera) const
@@ -148,10 +156,9 @@ TSet<FIntPoint> FGridMode::VisibleFields(const FGrid& Grid, const FVector& Camer
     return Fields;
 }
 
-TArray<FWall> FGridMode::VisibleWalls(const FGrid& Grid, const FVector& Camera, const TSet<FIntPoint>& Fields) const
+TArray<FWall> FGridMode::VisibleWalls(const FGrid& Grid, FIntPoint Current, const TSet<FIntPoint>& Fields) const
 {
     TArray<FWall> Walls;
-    const double Bottom = FMath::Clamp(Camera.Z - 2000.0, MinimumWallZ, MaximumWallZ - 9000.0);
     for (const FIntPoint Field : Fields)
     {
         const int32 Col = Field.X;
@@ -164,67 +171,101 @@ TArray<FWall> FGridMode::VisibleWalls(const FGrid& Grid, const FVector& Camera, 
         const double X1 = Grid.X(Row + 1);
         const double Y0 = Grid.Y(Col);
         const double Y1 = Grid.Y(Col + 1);
-        Walls.Add({FVector(X0, Y0, Bottom), FVector(X0, Y1, Bottom), Camera.X >= X0 ? Field : NorthField});
-        Walls.Add({FVector(X0, Y0, Bottom), FVector(X1, Y0, Bottom), Camera.Y <= Y0 ? Field : WestField});
+        Walls.Add({FVector(X0, Y0, 0), FVector(X0, Y1, 0), Current == Field || Current == NorthField});
+        Walls.Add({FVector(X0, Y0, 0), FVector(X1, Y0, 0), Current == Field || Current == WestField});
         if (!Fields.Contains(SouthField))
         {
-            Walls.Add({FVector(X1, Y0, Bottom), FVector(X1, Y1, Bottom), Camera.X < X1 ? Field : SouthField});
+            Walls.Add({FVector(X1, Y0, 0), FVector(X1, Y1, 0), Current == Field || Current == SouthField});
         }
         if (!Fields.Contains(EastField))
         {
-            Walls.Add({FVector(X0, Y1, Bottom), FVector(X1, Y1, Bottom), Camera.Y > Y1 ? Field : EastField});
+            Walls.Add({FVector(X0, Y1, 0), FVector(X1, Y1, 0), Current == Field || Current == EastField});
         }
     }
     return Walls;
 }
 
+TOptional<FVector> FGridMode::GroundPoint(FVector Position) const
+{
+    // At the outer edge, sample just inside the landscape and keep the original wall XY.
+    const FVector Sample(FMath::Clamp(Position.X, North + 1.0, South - 1.0),
+        FMath::Clamp(Position.Y, East + 1.0, West - 1.0), 0);
+    TOptional<float> Height;
+    for (const TWeakObjectPtr<ALandscape>& Landscape : Landscapes)
+    {
+        if (const ALandscape* Actor = Landscape.Get())
+        {
+            const TOptional<float> Candidate = Actor->GetHeightAtLocation(Sample);
+            if (Candidate.IsSet() && (!Height.IsSet() || Candidate.GetValue() > Height.GetValue()))
+            {
+                Height = Candidate;
+            }
+        }
+    }
+    if (!Height.IsSet())
+    {
+        return {};
+    }
+    Position.Z = Height.GetValue() + 10.0;
+    return Position;
+}
+
 void FGridMode::Render(const FSceneView* View, FViewport* Viewport, FPrimitiveDrawInterface* PDI)
 {
-    if (PDI->IsHitTesting() || !CanDraw())
+    if (PDI->IsHitTesting() || !CanDraw() || LoadedRegions.IsEmpty())
     {
         return;
     }
 
     const FGrid Grid(Options.Meters);
     const FVector Camera = View->ViewLocation;
-    const TSet<FIntPoint> Fields = VisibleFields(Grid, Camera);
-    const TArray<FWall> Walls = VisibleWalls(Grid, Camera, Fields);
-    if (Walls.IsEmpty())
-    {
-        return;
-    }
+    const FIntPoint Current = Grid.ContainsPosition(Camera) ? Grid.FieldAt(Camera) : FIntPoint(-1, -1);
+    const TArray<FWall> Walls = VisibleWalls(Grid, Current, VisibleFields(Grid, Camera));
 
     FDynamicMeshBuilder Mesh(View->GetFeatureLevel());
-    const bool bDrawFaces = View->IsPerspectiveProjection() && Options.Opacity > 0.0f && GEngine->GeomMaterial;
-    const FVector Height(0, 0, 9000);
-    const FLinearColor LineColor(0.58f, 0.63f, 0.70f, 0.8f);
+    const bool bPerspective = View->IsPerspectiveProjection();
+    const bool bDrawFaces = bPerspective && Options.Opacity > 0.0f && GEngine->GeomMaterial;
+    bool bHasFaces = false;
+    const FVector Height(0, 0, WallHeight);
     for (const FWall& Wall : Walls)
     {
-        const FVector TopA = Wall.A + Height;
-        const FVector TopB = Wall.B + Height;
-        PDI->DrawLine(TopA, TopB, LineColor, SDPG_World, 1.5f);
-        if (!View->IsPerspectiveProjection())
-        {
-            continue;
-        }
-        PDI->DrawLine(Wall.A, TopA, LineColor, SDPG_World, 1.5f);
-        PDI->DrawLine(Wall.B, TopB, LineColor, SDPG_World, 1.5f);
-        if (!bDrawFaces)
-        {
-            continue;
-        }
-
+        const FLinearColor LineColor = Wall.bBordersCurrentField
+            ? FLinearColor(0.35f, 0.83f, 1.0f, 1.0f)
+            : FLinearColor(0.58f, 0.63f, 0.70f, 0.55f);
+        const float Thickness = Wall.bBordersCurrentField ? 2.0f : 1.0f;
+        const int32 Segments = FMath::CeilToInt32(FVector::DistXY(Wall.A, Wall.B) / GroundSampleSpacing);
+        TOptional<FVector> Previous = GroundPoint(Wall.A);
         const FVector3f Tangent((Wall.B - Wall.A).GetSafeNormal());
         const FVector3f Up(0, 0, 1);
         const FVector3f Normal = FVector3f::CrossProduct(Tangent, Up);
-        const int32 First = Mesh.AddVertex(FVector3f(Wall.A), {0, 0}, Tangent, Up, Normal, FColor::White);
-        Mesh.AddVertex(FVector3f(Wall.B), {1, 0}, Tangent, Up, Normal, FColor::White);
-        Mesh.AddVertex(FVector3f(TopB), {1, 1}, Tangent, Up, Normal, FColor::White);
-        Mesh.AddVertex(FVector3f(TopA), {0, 1}, Tangent, Up, Normal, FColor::White);
-        Mesh.AddTriangle(First, First + 1, First + 2);
-        Mesh.AddTriangle(First, First + 2, First + 3);
+        for (int32 Segment = 1; Segment <= Segments; ++Segment)
+        {
+            const FVector XY = FMath::Lerp(Wall.A, Wall.B, static_cast<double>(Segment) / Segments);
+            const TOptional<FVector> Next = GroundPoint(XY);
+            if (Previous.IsSet() && Next.IsSet())
+            {
+                const FVector A = Previous.GetValue();
+                const FVector B = Next.GetValue();
+                PDI->DrawLine(A, B, LineColor, SDPG_World, Thickness);
+                if (bPerspective && Wall.bBordersCurrentField)
+                {
+                    PDI->DrawLine(A + Height, B + Height, LineColor, SDPG_World, Thickness);
+                    if (bDrawFaces)
+                    {
+                        const int32 First = Mesh.AddVertex(FVector3f(A), {0, 0}, Tangent, Up, Normal, FColor::White);
+                        Mesh.AddVertex(FVector3f(B), {1, 0}, Tangent, Up, Normal, FColor::White);
+                        Mesh.AddVertex(FVector3f(B + Height), {1, 1}, Tangent, Up, Normal, FColor::White);
+                        Mesh.AddVertex(FVector3f(A + Height), {0, 1}, Tangent, Up, Normal, FColor::White);
+                        Mesh.AddTriangle(First, First + 1, First + 2);
+                        Mesh.AddTriangle(First, First + 2, First + 3);
+                        bHasFaces = true;
+                    }
+                }
+            }
+            Previous = Next;
+        }
     }
-    if (bDrawFaces)
+    if (bHasFaces)
     {
         const FColor Color(148, 157, 171, FMath::RoundToInt(Options.Opacity * 255.0f));
         auto* Proxy = new FDynamicColoredMaterialRenderProxy(GEngine->GeomMaterial->GetRenderProxy(), Color);
@@ -235,71 +276,23 @@ void FGridMode::Render(const FSceneView* View, FViewport* Viewport, FPrimitiveDr
 
 void FGridMode::DrawHUD(FEditorViewportClient* ViewportClient, FViewport* Viewport, const FSceneView* View, FCanvas* Canvas)
 {
-    if (!CanDraw())
+    if (!View->IsPerspectiveProjection() || !CanDraw())
     {
         return;
     }
 
     const FGrid Grid(Options.Meters);
     const FVector Camera = View->ViewLocation;
-    const TSet<FIntPoint> Fields = VisibleFields(Grid, Camera);
-    TArray<FBox2D> DrawnLabels;
-    const auto DrawLabel = [Canvas, View, &DrawnLabels](const FVector& World, const FString& Label)
-    {
-        FVector2D Pixel;
-        if (Label.IsEmpty() || !View->WorldToPixel(World, Pixel) ||
-            !View->UnscaledViewRect.Contains(FIntPoint(FMath::FloorToInt32(Pixel.X), FMath::FloorToInt32(Pixel.Y))))
-        {
-            return;
-        }
-        const FVector2D HalfSize(7.0 + Label.Len() * 4.5, 12.0);
-        const FBox2D LabelBounds(Pixel - HalfSize, Pixel + HalfSize);
-        if (DrawnLabels.ContainsByPredicate([&LabelBounds](const FBox2D& Other) { return Other.Intersect(LabelBounds); }))
-        {
-            return;
-        }
-        DrawnLabels.Add(LabelBounds);
-        FCanvasTextItem Item(Pixel, FText::FromString(Label), GEngine->GetLargeFont(), FLinearColor::White);
-        Item.bCentreX = true;
-        Item.bCentreY = true;
-        Item.EnableShadow(FLinearColor::Black, {2, 2});
-        Canvas->DrawItem(Item);
-    };
+    const FString Address = Grid.ContainsPosition(Camera) ? Grid.Address(Grid.FieldAt(Camera)) : FString();
+    const FText Readout = Address.IsEmpty()
+        ? LOCTEXT("OutsideGrid", "Außerhalb des Arbeitsrasters")
+        : FText::Format(LOCTEXT("CurrentField", "Aktuelles Feld  {0}  ·  {1} m"),
+            FText::FromString(Address), FText::AsNumber(Grid.Meters));
 
-    if (View->IsPerspectiveProjection())
-    {
-        TArray<FWall> Walls = VisibleWalls(Grid, Camera, Fields);
-        Walls.Sort([&Camera](const FWall& Left, const FWall& Right)
-        {
-            return FVector::DistSquaredXY(Camera, (Left.A + Left.B) * 0.5) <
-                FVector::DistSquaredXY(Camera, (Right.A + Right.B) * 0.5);
-        });
-        for (const FWall& Wall : Walls)
-        {
-            FVector Center = (Wall.A + Wall.B) * 0.5;
-            Center.Z = FMath::Clamp(Camera.Z + 210.0, Wall.A.Z + 100.0, Wall.A.Z + 8800.0);
-            const FVector Normal = FVector::CrossProduct(Wall.B - Wall.A, FVector::UpVector).GetSafeNormal();
-            const FVector Direction = (Camera - Center).GetSafeNormal();
-            if (FVector::DistSquaredXY(Camera, Center) <= FMath::Square(DrawDistance) &&
-                FMath::Abs(FVector::DotProduct(Normal, Direction)) > 0.20)
-            {
-                const FString Address = Grid.Address(Wall.Field);
-                if (!Address.IsEmpty())
-                {
-                    DrawLabel(Center, FString::Printf(TEXT("%d m | %s"), Grid.Meters, *Address));
-                }
-            }
-        }
-    }
-    else
-    {
-        for (const FIntPoint Field : Fields)
-        {
-            const FVector Center((Grid.X(Field.Y) + Grid.X(Field.Y + 1)) * 0.5,
-                (Grid.Y(Field.X) + Grid.Y(Field.X + 1)) * 0.5, 0);
-            DrawLabel(Center, FString::Printf(TEXT("%d m | %s"), Grid.Meters, *Grid.Address(Field)));
-        }
-    }
+    const FVector2D Position(105.0, View->UnscaledViewRect.Height() - 52.0);
+    FCanvasTextItem Item(Position, Readout, GEngine->GetLargeFont(), FLinearColor::White);
+    Item.EnableShadow(FLinearColor::Black, {2, 2});
+    Canvas->DrawItem(Item);
 }
 
 class FModule final : public IModuleInterface
@@ -394,7 +387,7 @@ class FModule final : public IModuleInterface
             + SVerticalBox::Slot().AutoHeight().Padding(12)
             [
                 SNew(STextBlock).AutoWrapText(true)
-                .Text(LOCTEXT("Scope", "Zeigt geladene Bereiche der Overworld in Kameranähe. Feldadressen ohne Größenangabe beziehen sich auf das 200-m-Raster."))
+                .Text(LOCTEXT("Scope", "Zeigt das aktuelle Feld unten im Perspektivfenster. Feldadressen ohne Größenangabe beziehen sich auf das 200-m-Raster."))
             ]
         ];
     }
