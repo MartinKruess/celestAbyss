@@ -8,7 +8,7 @@ public class CelestWorldGrid : ModuleRules
         PrivateDependencyModuleNames.AddRange(new[]
         {
             "Core", "CoreUObject", "EditorFramework", "Engine", "InputCore", "Landscape", "UnrealEd", "LevelEditor",
-            "Slate", "SlateCore", "ToolMenus", "RenderCore", "RHI"
+            "Slate", "SlateCore", "ToolMenus", "GeometryCore", "GeometryFramework"
         });
     }
 }
