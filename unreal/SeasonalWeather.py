@@ -13,6 +13,24 @@ class Season(str, Enum):
     WINTER = "winter"
 
 
+class Sky(str, Enum):
+    CLEAR = "clear"
+    PARTLY_CLOUDY = "partly_cloudy"
+    OVERCAST = "overcast"
+
+
+class Wind(str, Enum):
+    BREEZE = "breeze"
+    LIGHT = "light"
+    STRONGER = "stronger"
+
+
+class PrecipitationLimit(str, Enum):
+    DRY = "dry"
+    LIGHT = "light"
+    UNRESTRICTED = "unrestricted"
+
+
 class Precipitation(str, Enum):
     NONE = "none"
     RAIN = "rain"
@@ -22,6 +40,28 @@ class Precipitation(str, Enum):
 SEASONAL_AMPLITUDE = 19.0
 SNOW_THRESHOLD = 2.0
 MAX_SNOW_LAYERS = 2
+
+
+@dataclass(frozen=True)
+class SkyProfile:
+    temperature_offset: int
+    wind: Wind
+    precipitation_limit: PrecipitationLimit
+
+
+SKY_PROFILES = {
+    Sky.CLEAR: SkyProfile(-1, Wind.BREEZE, PrecipitationLimit.DRY),
+    Sky.PARTLY_CLOUDY: SkyProfile(0, Wind.LIGHT, PrecipitationLimit.LIGHT),
+    Sky.OVERCAST: SkyProfile(1, Wind.STRONGER, PrecipitationLimit.UNRESTRICTED),
+}
+
+# Starting weights in order of increasing cloud coverage.
+SKY_WEIGHTS = {
+    Season.SPRING: (40, 35, 25),
+    Season.SUMMER: (40, 35, 25),
+    Season.AUTUMN: (30, 35, 35),
+    Season.WINTER: (35, 35, 30),
+}
 
 
 @dataclass(frozen=True)
@@ -71,9 +111,12 @@ CLIMATES = {
 
 @dataclass(frozen=True)
 class WeatherState:
+    sky: Sky
+    wind: Wind
     air_temperature: float
     surface_temperature: float
     precipitation: Precipitation
+    precipitation_limit: PrecipitationLimit
     snow_layers: int
 
 
@@ -110,22 +153,32 @@ def preview_date(seconds: float, year: int, seconds_per_season: float = 60) -> d
     return boundaries[index] + timedelta(days=min(floor(progress * season_length), season_length - 1))
 
 
+def initial_sky(season: Season, roll: int) -> Sky:
+    """Choose a starting sky from a uniform roll in 0..99."""
+    if type(roll) is not int or not 0 <= roll < 100:
+        raise ValueError("The initial weather roll must be between 0 and 99.")
+    for sky, weight in zip(Sky, SKY_WEIGHTS[season]):
+        if roll < weight:
+            return sky
+        roll -= weight
+    raise ValueError(f"Incomplete starting sky weights for {season.value}.")
+
+
 def advance_weather(
     climate: Climate,
     calendar: CalendarState,
-    temperature_variation: float,
+    sky: Sky,
     has_precipitation: bool,
     previous_snow_layers: int,
     *,
     precipitation_air_temperature: float | None = None,
 ) -> WeatherState:
     """Apply one weather step. A shared precipitation source can cross warm ground."""
-    if not -1 <= temperature_variation <= 1:
-        raise ValueError("The daily variation must stay within ±1 °C.")
     if type(previous_snow_layers) is not int or not 0 <= previous_snow_layers <= MAX_SNOW_LAYERS:
         raise ValueError("The previous snow cover must be between zero and two layers.")
 
-    air = climate.base_temperature + calendar.temperature_offset + temperature_variation
+    profile = SKY_PROFILES[sky]
+    air = climate.base_temperature + calendar.temperature_offset + profile.temperature_offset
     if climate.minimum_air_temperature is not None:
         air = max(air, climate.minimum_air_temperature)
     surface = air
@@ -133,7 +186,7 @@ def advance_weather(
         surface = max(surface, climate.minimum_surface_temperature)
 
     falling = Precipitation.NONE
-    if has_precipitation:
+    if has_precipitation and profile.precipitation_limit is not PrecipitationLimit.DRY:
         source_air = air if precipitation_air_temperature is None else precipitation_air_temperature
         falling = Precipitation.SNOW if source_air < SNOW_THRESHOLD else Precipitation.RAIN
 
@@ -142,4 +195,4 @@ def advance_weather(
         layers = max(0, layers - 1)
     elif falling is Precipitation.SNOW:
         layers = min(MAX_SNOW_LAYERS, layers + 1)
-    return WeatherState(air, surface, falling, layers)
+    return WeatherState(sky, profile.wind, air, surface, falling, profile.precipitation_limit, layers)

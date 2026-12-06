@@ -10,16 +10,15 @@ import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PreviewHornbeamSeasons import configure_capture, spawn
-from SeasonalWeather import CLIMATES, advance_weather, calendar_state
+from SeasonalWeather import CLIMATES, SNOW_THRESHOLD, Sky, advance_weather, calendar_state, initial_sky
 
 
 ZONES = ("desert", "volcanic_foothill", "volcanic_crater")
 TEST_EVENTS = (
-    (0, False),
-    (0, True),
-    (0, True),
-    (1, True),
-    (1, False),
+    (Sky.PARTLY_CLOUDY, True),
+    (Sky.PARTLY_CLOUDY, True),
+    (Sky.OVERCAST, True),
+    (Sky.OVERCAST, False),
 )
 
 
@@ -87,19 +86,21 @@ def main():
 
     layers = dict.fromkeys(ZONES, 0)
     results = []
-    for index, (variation, wet) in enumerate(TEST_EVENTS):
-        day = date(2026, 1, 15) + timedelta(days=index)
+    start = date(2026, 1, 15)
+    events = ((initial_sky(calendar_state(start).season, roll=0), False), *TEST_EVENTS)
+    for index, (sky, wet) in enumerate(events):
+        day = start + timedelta(days=index)
         climate_date = calendar_state(day)
         states = {}
         for zone, (body, first, second) in blocks.items():
             source_air = states["volcanic_foothill"].air_temperature if zone == "volcanic_crater" else None
             state = advance_weather(
-                CLIMATES[zone], climate_date, variation, wet, layers[zone],
+                CLIMATES[zone], climate_date, sky, wet, layers[zone],
                 precipitation_air_temperature=source_air,
             )
             states[zone] = state
             layers[zone] = state.snow_layers
-            color = unreal.LinearColor(0.08, 0.32, 0.55, 1) if state.air_temperature < 2 else (
+            color = unreal.LinearColor(0.08, 0.32, 0.55, 1) if state.air_temperature < SNOW_THRESHOLD else (
                 unreal.LinearColor(0.67, 0.24, 0.07, 1)
             )
             body.set_vector_parameter_value("RuleColor", color)
