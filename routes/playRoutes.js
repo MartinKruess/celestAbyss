@@ -6,6 +6,7 @@ import { playControl } from '../services/playControl.js';
 import { dedicatedRuntime } from '../services/dedicatedRuntime.js';
 import { trackAsync } from '../services/pendingWork.js';
 import { listBiomes } from '../services/biomeCatalog.js';
+import { getWorldClock } from '../services/worldClock.js';
 
 export function createPlayRouters({ service = playService, control = playControl, runtime = dedicatedRuntime,
   playerAuth = authenticate, serverAuth = dedicatedAuthentication(), biomeCatalog = listBiomes } = {}) {
@@ -31,6 +32,10 @@ export function createPlayRouters({ service = playService, control = playControl
     catch (error) { res.status(error.status || 503).json({ error: error.status ? error.message : 'SERVER_NOT_READY' }); }
   }));
   dedicated.get('/world/biomes', route(() => biomeCatalog()));
+  dedicated.get('/world/clock', (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  }, route(() => getWorldClock()));
   dedicated.post('/admit', route(req => service.admit({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/admit/abort', route(req => service.abortAdmission({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/sessions/check', route(req => control.check({ serverID: req.dedicated.serverID, leases: req.body?.leases })));
