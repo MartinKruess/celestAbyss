@@ -63,7 +63,7 @@ STEPS = (
     ("Winter – erster Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
     ("Winter – zweiter Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
     ("Regen und Tauwetter", WINTER, Sky.OVERCAST, True),
-    ("Tauwetter ohne Schauer", WINTER, Sky.OVERCAST, False),
+    ("Erste Schneeschmelze im Wald", date(2027, 3, 14), Sky.OVERCAST, False),
     ("Frischer Austrieb", date(2027, 3, 26), Sky.OVERCAST, False),
 )
 SEASON_LABELS = {
