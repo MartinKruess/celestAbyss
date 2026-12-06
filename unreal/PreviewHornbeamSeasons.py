@@ -60,10 +60,10 @@ def configure_capture(capture, world, component):
     return camera, target
 
 
-def review_material(source):
+def review_material(source, bark):
     editor = unreal.MaterialEditingLibrary
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
-    name = "M_Hornbeam_LeafTransitionReview"
+    name = "M_Hornbeam_LeafTransitionReview_Bark"
     path = f"{REVIEW_MATERIALS}/{name}"
     if assets.does_asset_exist(path):
         return assets.load_asset(path)
@@ -81,6 +81,10 @@ def review_material(source):
         assert editor.connect_material_expressions(start, output, end, input_name), input_name
 
     albedo = node("TextureSample", -1000, -300)
+    twig_albedo = node("TextureSample", -1000, -560)
+    bark_texture = editor.get_material_instance_texture_parameter_value(bark, "Albedo")
+    assert bark_texture, "The Hainbuche bark albedo could not be loaded."
+    twig_albedo.set_editor_property("texture", bark_texture)
     summer_mask = node("TextureSample", -1000, 100)
     winter_mask = node("TextureSample", -1000, 450)
     for expression, name in ((albedo, "Albedo"), (summer_mask, "Mask"), (winter_mask, "Mask Winter")):
@@ -90,8 +94,7 @@ def review_material(source):
         if expression != albedo:
             expression.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
 
-    # The red mask channel retains the twig silhouettes on the winter atlas.
-    # It also keeps the autumn tint off those twigs.
+    # The red channel identifies twigs independently of their seasonal leaf cover.
     leaf_only = node("OneMinus", -730, 460)
     connect(winter_mask, "R", leaf_only, "")
     tint_amount = node("ScalarParameter", -730, 620)
@@ -107,37 +110,53 @@ def review_material(source):
     tinted_color = node("Multiply", -420, -90)
     connect(luminance, "", tinted_color, "A")
     connect(tint, "", tinted_color, "B")
-    color = node("LinearInterpolate", -180, -300)
-    connect(albedo, "", color, "A")
-    connect(tinted_color, "", color, "B")
-    connect(tint_weight, "", color, "Alpha")
+    leaf_color = node("LinearInterpolate", -180, -180)
+    connect(albedo, "", leaf_color, "A")
+    connect(tinted_color, "", leaf_color, "B")
+    connect(tint_weight, "", leaf_color, "Alpha")
+    # The summer leaf atlas is pale where the twig silhouette extends beyond it.
+    twig_only = node("ScalarParameter", -460, 800)
+    twig_only.set_editor_property("parameter_name", "TwigOnly")
+    twig_color_weight = node("Max", -150, -450)
+    connect(winter_mask, "R", twig_color_weight, "A")
+    connect(twig_only, "", twig_color_weight, "B")
+    color = node("LinearInterpolate", 65, -320)
+    twig_tint = node("Constant3Vector", -1000, -760)
+    twig_tint.set_editor_property("constant", unreal.LinearColor(0.42, 0.28, 0.16, 1.0))
+    wood = node("Multiply", -640, -560)
+    connect(twig_albedo, "", wood, "A")
+    connect(twig_tint, "", wood, "B")
+    connect(leaf_color, "", color, "A")
+    connect(wood, "", color, "B")
+    connect(twig_color_weight, "", color, "Alpha")
     assert editor.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
-    use_winter = node("ScalarParameter", -470, 800)
-    use_winter.set_editor_property("parameter_name", "WinterOpacity")
     opacity = node("LinearInterpolate", -160, 340)
     connect(summer_mask, "R", opacity, "A")
     connect(winter_mask, "R", opacity, "B")
-    connect(use_winter, "", opacity, "Alpha")
+    connect(twig_only, "", opacity, "Alpha")
     assert editor.connect_material_property(opacity, "", unreal.MaterialProperty.MP_OPACITY_MASK)
     roughness = node("Constant", -150, 100)
-    roughness.set_editor_property("r", 0.72)
+    roughness.set_editor_property("r", 0.85)
     assert editor.connect_material_property(roughness, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    specular = node("Constant", -150, 210)
+    specular.set_editor_property("r", 0.10)
+    assert editor.connect_material_property(specular, "", unreal.MaterialProperty.MP_SPECULAR)
     assert not editor.recompile_material(material), "Leaf review material failed to compile."
     return material
 
 
 def seasonal_materials(component, summer, bark):
-    parent = review_material(summer)
+    parent = review_material(summer, bark)
     materials = [parent, bark]
     for tint in (*AUTUMN_TINTS, SPRING_TINT):
         instance = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
         instance.set_scalar_parameter_value("AutumnTintAmount", 1.0)
         instance.set_vector_parameter_value("AutumnTint", unreal.LinearColor(*tint, 1.0))
         materials.append(instance)
-    winter = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
-    winter.set_scalar_parameter_value("WinterOpacity", 1.0)
-    materials.insert(MATERIAL_BY_PHASE["bare"], winter)
+    bare = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
+    bare.set_scalar_parameter_value("TwigOnly", 1.0)
+    materials.insert(MATERIAL_BY_PHASE["bare"], bare)
     return materials
 
 

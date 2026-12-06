@@ -188,7 +188,7 @@ class WeatherMapReview:
         light.set_mobility(u.ComponentMobility.MOVABLE)
         light.set_cast_shadows(False)
         light.set_intensity_units(u.LightUnits.LUMENS)
-        light.set_intensity(18000)
+        light.set_intensity(6500)
         light.set_attenuation_radius(1100)
 
     def build(self):
@@ -274,7 +274,10 @@ class WeatherMapReview:
             u.unregister_slate_post_tick_callback(self.callback)
             self.callback = None
         if destroy and self.spawned:
-            self.actors.destroy_actors(self.spawned)
+            level_actor_ids = {id(actor) for actor in self.actors.get_all_level_actors()}
+            remaining = [actor for actor in self.spawned if id(actor) in level_actor_ids]
+            if remaining:
+                self.actors.destroy_actors(remaining)
         self.spawned.clear()
 
     def capture(self, output):
