@@ -61,10 +61,49 @@ def configure_capture(capture, world, component):
     return camera, target
 
 
+def bark_review_material(bark):
+    editor = unreal.MaterialEditingLibrary
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    name = "M_Hornbeam_BranchSnowReview"
+    path = f"{REVIEW_MATERIALS}/{name}"
+    if assets.does_asset_exist(path):
+        return assets.load_asset(path)
+    material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        name, REVIEW_MATERIALS, unreal.Material, unreal.MaterialFactoryNew()
+    )
+    albedo = editor.create_material_expression(material, unreal.MaterialExpressionTextureSample, -580, -150)
+    albedo.set_editor_property("texture", editor.get_material_instance_texture_parameter_value(bark, "Albedo"))
+    normal = editor.create_material_expression(material, unreal.MaterialExpressionTextureSample, -580, 130)
+    normal.set_editor_property("texture", editor.get_material_instance_texture_parameter_value(bark, "Normal"))
+    normal.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    assert editor.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
+
+    # Snow gathers on the upward-facing side of the solid branches.
+    direction = editor.create_material_expression(material, unreal.MaterialExpressionVertexNormalWS, -580, 400)
+    up = editor.create_material_expression(material, unreal.MaterialExpressionComponentMask, -350, 400)
+    for channel in ("r", "g", "a"):
+        up.set_editor_property(channel, False)
+    up.set_editor_property("b", True)
+    coverage = editor.create_material_expression(material, unreal.MaterialExpressionSaturate, -150, 400)
+    amount = editor.create_material_expression(material, unreal.MaterialExpressionScalarParameter, -150, 220)
+    amount.set_editor_property("parameter_name", "SnowAmount")
+    weight = editor.create_material_expression(material, unreal.MaterialExpressionMultiply, 50, 250)
+    color = editor.create_material_expression(material, unreal.MaterialExpressionLinearInterpolate, 260, -150)
+    snow_color = editor.create_material_expression(material, unreal.MaterialExpressionConstant3Vector, 50, 30)
+    snow_color.set_editor_property("constant", unreal.LinearColor(0.82, 0.89, 0.94, 1.0))
+    for source, target, name in ((direction, up, ""), (up, coverage, ""), (coverage, weight, "A"),
+                                 (amount, weight, "B"), (weight, color, "Alpha"), (albedo, color, "A"),
+                                 (snow_color, color, "B")):
+        assert editor.connect_material_expressions(source, "", target, name), name
+    assert editor.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    assert not editor.recompile_material(material), "Snow bark review material failed to compile."
+    return material
+
+
 def review_material(source, bark):
     editor = unreal.MaterialEditingLibrary
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
-    name = "M_Hornbeam_LeafTransitionReview_Bark"
+    name = "M_Hornbeam_LeafTransitionReview_BarkSnow"
     path = f"{REVIEW_MATERIALS}/{name}"
     if assets.does_asset_exist(path):
         return assets.load_asset(path)
@@ -130,7 +169,15 @@ def review_material(source, bark):
     connect(leaf_color, "", color, "A")
     connect(wood, "", color, "B")
     connect(twig_color_weight, "", color, "Alpha")
-    assert editor.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    snow_amount = node("ScalarParameter", -155, -650)
+    snow_amount.set_editor_property("parameter_name", "SnowAmount")
+    snow_color = node("Constant3Vector", -155, -800)
+    snow_color.set_editor_property("constant", unreal.LinearColor(0.82, 0.89, 0.94, 1.0))
+    snow = node("LinearInterpolate", 300, -320)
+    connect(color, "", snow, "A")
+    connect(snow_color, "", snow, "B")
+    connect(snow_amount, "", snow, "Alpha")
+    assert editor.connect_material_property(snow, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
     opacity = node("LinearInterpolate", -160, 340)
     connect(summer_mask, "R", opacity, "A")
@@ -149,7 +196,9 @@ def review_material(source, bark):
 
 def seasonal_materials(component, summer, bark):
     parent = review_material(summer, bark)
-    materials = [parent, bark]
+    green = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
+    wood = unreal.MaterialLibrary.create_dynamic_material_instance(component, bark_review_material(bark))
+    materials = [green, wood]
     for tint in (*AUTUMN_TINTS, SPRING_TINT):
         instance = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
         instance.set_scalar_parameter_value("AutumnTintAmount", 1.0)
@@ -209,14 +258,14 @@ def autumn_phase(day, cohort):
     return PHASES[max(0, min(4, day - cohort))]
 
 
-def season_phase(calendar, cohort):
+def season_phase(calendar, cohort, spring_growth_start=0):
     if calendar.season is Season.AUTUMN:
         return autumn_phase(calendar.day_index + 1, cohort)
     if calendar.season is Season.WINTER:
         return "bare"
     if calendar.season is Season.SPRING:
-        emergence_days = calendar.days_in_season - SPRING_GREEN_DAYS
-        age = calendar.day_index - cohort * emergence_days // COHORTS
+        emergence_days = calendar.days_in_season - spring_growth_start - SPRING_GREEN_DAYS
+        age = calendar.day_index - spring_growth_start - cohort * emergence_days // COHORTS
         if age < 0:
             return "bare"
         if age < SPRING_GREEN_DAYS:
@@ -237,8 +286,8 @@ def show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day):
     show_phases(dynamic_mesh, source_ids, cohorts_by_triangle, phases)
 
 
-def show_season(dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card, calendar):
-    phases = [season_phase(calendar, cohort) for cohort in range(COHORTS)]
+def show_season(dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card, calendar, spring_growth_start=0):
+    phases = [season_phase(calendar, cohort, spring_growth_start) for cohort in range(COHORTS)]
     show_phases(dynamic_mesh, source_ids, cohorts_by_triangle, phases)
     return dict(Counter(phases[cohort] for cohort in cohort_by_card.values()))
 

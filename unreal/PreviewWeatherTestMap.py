@@ -1,8 +1,8 @@
 """Reversible editor weather and foliage review behind the storage and arena wall.
 
 Run on the existing ThirdPerson test map in the Unreal editor. The comparison
-actors are transient. Each weather scenario holds for a minute, and all
-calendar days of spring share one minute. Call select_step
+actors are transient. The winter and spring transition advances one calendar
+day at a time. Call select_step
 with a zero-based index on unreal._celest_weather_review in the Python console
 to hold a state. Call resume() on the review to continue the loop.
 """
@@ -29,6 +29,7 @@ FLOOR = "Floor4"
 LABEL_PREFIX = "Wetterprüfung"
 SECONDS_PER_STEP = 60
 SECONDS_FOR_SPRING = 60
+SECONDS_PER_WINTER_DAY = 3
 PLOT_SIZE = 950
 SNOW_TILE_SIZE = 860
 SNOW_DEPTHS = (4, 12)
@@ -60,15 +61,17 @@ PLOTS = (
     Plot("Krater", "volcanic_crater", 1450, 4600),
     Plot("Schneegebiet", "snow_area", 2680, 4600),
 )
-WINTER = date(2027, 1, 15)
+WINTER = date(2027, 2, 15)
 SPRING_START, SUMMER_START, *_ = season_boundaries(WINTER.year)
 STEPS = (
     ("Trocken", SUMMER_START.replace(year=WINTER.year - 1), Sky.OVERCAST, False),
     ("Regenprobe", SUMMER_START.replace(year=WINTER.year - 1), Sky.OVERCAST, True),
     ("Herbstlaub und Schnee im Wald", date(2026, 11, 18), Sky.PARTLY_CLOUDY, True),
-    ("Winter – erster Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
+    ("Winter – erster Schauer", WINTER - timedelta(days=1), Sky.PARTLY_CLOUDY, True),
     ("Winter – zweiter Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
-    ("Regen und Tauwetter", WINTER, Sky.OVERCAST, True),
+    ("Regen und Tauwetter", WINTER + timedelta(days=1), Sky.OVERCAST, True),
+    *(("Winter", WINTER + timedelta(days=day), Sky.OVERCAST, False)
+      for day in range(2, (SPRING_START - WINTER).days)),
     *(("Frühling", SPRING_START + timedelta(days=day), Sky.OVERCAST, False)
       for day in range((SUMMER_START - SPRING_START).days)),
 )
@@ -102,6 +105,14 @@ def test_sequence():
     return sequence
 
 
+def step_duration(calendar):
+    if calendar.season is Season.SPRING:
+        return SECONDS_FOR_SPRING / calendar.days_in_season
+    if calendar.season is Season.WINTER:
+        return SECONDS_PER_WINTER_DAY
+    return SECONDS_PER_STEP
+
+
 def align_snow_layers(base, thin, full):
     """Keep both snow levels over the same plot and vary their height."""
     location = base.get_owner().get_actor_location()
@@ -125,9 +136,13 @@ class WeatherMapReview:
         self.views = {}
         self.placement = []
         self.sequence = test_sequence()
-        durations = (SECONDS_FOR_SPRING / calendar.days_in_season if calendar.season is Season.SPRING else SECONDS_PER_STEP
-                     for _, calendar, _ in self.sequence)
+        durations = (step_duration(calendar) for _, calendar, _ in self.sequence)
         self.step_times = tuple(accumulate(durations, initial=0))
+        self.start_step = next(index for index, (_, calendar, _) in enumerate(self.sequence) if calendar.day == WINTER)
+        self.spring_growth_start = next(
+            calendar.day_index for _, calendar, states in self.sequence
+            if calendar.season is Season.SPRING and states[FOREST_BIOME].snow_layers == 0
+        )
         self.seasonal_tree = None
         self.leaf_counts = {}
         self.callback = None
@@ -187,7 +202,9 @@ class WeatherMapReview:
         actor.set_actor_scale3d(scale)
         component = actor.get_dynamic_mesh_component()
         component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
-        component.configure_material_set(seasonal_materials(component, asset.get_material(0), asset.get_material(1)))
+        materials = seasonal_materials(component, asset.get_material(0), asset.get_material(1))
+        component.configure_material_set(materials)
+        self.tree_snow_materials = materials
         component.set_dynamic_mesh(mesh)
         self.seasonal_tree = (component.get_dynamic_mesh(), source_ids, by_triangle, by_card)
 
@@ -236,14 +253,17 @@ class WeatherMapReview:
             text.set_world_size(40 if forest else 56)
             self.views[plot.biome] = (base, thin, full, text)
             self.placement.append({"name": plot.name, "position": [plot.x, plot.y, surface], "meshes": assets})
-        self.apply_step(0)
+        self.apply_step(self.start_step)
 
     def apply_step(self, index):
         if not 0 <= index < len(self.sequence):
             raise ValueError(f"Expected a weather step between 0 and {len(self.sequence) - 1}.")
         label, calendar, states = self.sequence[index]
         self.step = index
-        self.leaf_counts = show_season(*self.seasonal_tree, calendar)
+        self.leaf_counts = show_season(*self.seasonal_tree, calendar, self.spring_growth_start)
+        forest_snow = states[FOREST_BIOME].snow_layers
+        for material in self.tree_snow_materials:
+            material.set_scalar_parameter_value("SnowAmount", (0.0, 0.42, 0.85)[forest_snow])
         for plot in PLOTS:
             state = states[plot.biome]
             _, thin, full, text = self.views[plot.biome]
@@ -314,7 +334,7 @@ class WeatherMapReview:
                           "season": calendar.season.value, "forest_leaf_cards": self.leaf_counts,
                           "states": {biome: asdict(state) for biome, state in states.items()}})
         report = {"map": MAP, "ground": FLOOR, "seconds_per_weather_step": SECONDS_PER_STEP,
-                  "seconds_for_spring": SECONDS_FOR_SPRING,
+                  "seconds_for_spring": SECONDS_FOR_SPRING, "seconds_per_winter_day": SECONDS_PER_WINTER_DAY,
                   "placement": self.placement, "steps": steps}
         (output / "review.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         u.log("WEATHER_MAP_REVIEW_CAPTURE_COMPLETE")
