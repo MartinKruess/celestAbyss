@@ -21,11 +21,12 @@ TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR031"
 REVIEW_MATERIALS = "/Game/Review/SeasonalFoliage"
 
 COHORTS = 40
-PALETTE = (
+AUTUMN_TINTS = (
     (0.90, 0.70, 0.11),
     (0.78, 0.37, 0.055),
     (0.39, 0.18, 0.060),
 )
+SPRING_TINT = (0.50, 0.73, 0.19)
 PHASES = ("green", "light-yellow", "gold", "dry-brown", "bare")
 CAPTURE_DAYS = (0, 10, 20, 30, 43)
 
@@ -129,14 +130,15 @@ def review_material(source):
 def seasonal_materials(component, summer, bark):
     parent = review_material(summer)
     materials = [parent, bark]
-    for tint in PALETTE:
+    for tint in (*AUTUMN_TINTS, SPRING_TINT):
         instance = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
         instance.set_scalar_parameter_value("AutumnTintAmount", 1.0)
         instance.set_vector_parameter_value("AutumnTint", unreal.LinearColor(*tint, 1.0))
         materials.append(instance)
     winter = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
     winter.set_scalar_parameter_value("WinterOpacity", 1.0)
-    return materials + [winter]
+    materials.insert(MATERIAL_BY_PHASE["bare"], winter)
+    return materials
 
 
 def leaf_cohorts(mesh, foliage_section):
@@ -179,15 +181,45 @@ def leaf_cohorts(mesh, foliage_section):
     return dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card
 
 
-def show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day):
+MATERIAL_BY_PHASE = dict(zip((*PHASES, "spring-green"), (0, 2, 3, 4, 5, 6)))
+
+
+def autumn_phase(day, cohort):
     # Day 1 starts the first cohort. Each cohort keeps a phase for one day.
-    section_by_phase = (0, 2, 3, 4, 5)
+    return PHASES[max(0, min(4, day - cohort))]
+
+
+def season_phase(calendar, cohort):
+    if calendar.season is Season.AUTUMN:
+        return autumn_phase(calendar.day_index + 1, cohort)
+    if calendar.season is Season.WINTER:
+        return "bare"
+    if calendar.season is Season.SPRING:
+        age = calendar.day_index - cohort * calendar.days_in_season // COHORTS
+        if age < 0:
+            return "bare"
+        if age < 2:
+            return "spring-green"
+    return "green"
+
+
+def show_phases(dynamic_mesh, source_ids, cohorts_by_triangle, phases):
     active_ids = source_ids.copy()
     for triangle, cohort in cohorts_by_triangle.items():
-        phase = max(0, min(4, day - cohort))
-        active_ids[triangle] = section_by_phase[phase]
+        active_ids[triangle] = MATERIAL_BY_PHASE[phases[cohort]]
     indices = unreal.GeometryScript_List.convert_array_to_index_list(active_ids)
     unreal.GeometryScript_Materials.set_all_triangle_material_i_ds(dynamic_mesh, indices)
+
+
+def show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day):
+    phases = [autumn_phase(day, cohort) for cohort in range(COHORTS)]
+    show_phases(dynamic_mesh, source_ids, cohorts_by_triangle, phases)
+
+
+def show_season(dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card, calendar):
+    phases = [season_phase(calendar, cohort) for cohort in range(COHORTS)]
+    show_phases(dynamic_mesh, source_ids, cohorts_by_triangle, phases)
+    return dict(Counter(phases[cohort] for cohort in cohort_by_card.values()))
 
 
 def main():

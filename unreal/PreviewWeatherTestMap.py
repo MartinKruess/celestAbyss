@@ -1,4 +1,4 @@
-"""Reversible editor weather review behind the storage and arena wall.
+"""Reversible editor weather and foliage review behind the storage and arena wall.
 
 Run on the existing ThirdPerson test map in the Unreal editor. The comparison
 actors are transient. Each test state holds for a minute. Call select_step
@@ -16,8 +16,9 @@ from time import monotonic
 import unreal as u
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from PreviewHornbeamSeasons import TREE, leaf_cohorts, seasonal_materials, show_season
 from PreviewWeatherRules import capture_frame
-from SeasonalWeather import CLIMATES, Precipitation, Sky, advance_weather, calendar_state
+from SeasonalWeather import CLIMATES, Precipitation, Season, Sky, advance_weather, calendar_state
 
 
 MAP = "/Game/ThirdPerson/Lvl_ThirdPerson"
@@ -29,6 +30,8 @@ SNOW_TILE_SIZE = 860
 SNOW_DEPTHS = (4, 12)
 CAMERA_POSITION = (1450, 1440, 3570)
 CAMERA_TARGET = (1450, 3910, 70)
+FOREST_BIOME = "deciduous_forest"
+SEASONAL_TREE_HEIGHT = 420
 ASSETS = (
     ("Totholz", "/Game/Assets/Environment/Trees/SM_Tree_DeadTrunk_TR139", (-245, 160), 500),
     ("Hainbuche", "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR022", (100, 145), 620),
@@ -45,22 +48,30 @@ class Plot:
 
 
 PLOTS = (
-    Plot("Wald", "deciduous_forest", 220, 3300),
+    Plot("Wald", FOREST_BIOME, 220, 3300),
     Plot("Steppe", "steppe", 1450, 3300),
     Plot("Wüste außen", "desert", 2680, 3300),
     Plot("Vulkanfuß", "volcanic_foothill", 220, 4600),
     Plot("Krater", "volcanic_crater", 1450, 4600),
     Plot("Schneegebiet", "snow_area", 2680, 4600),
 )
-WINTER = date(2026, 1, 15)
+WINTER = date(2027, 1, 15)
 STEPS = (
     ("Trocken", date(2026, 7, 15), Sky.CLEAR, False),
     ("Regenprobe", date(2026, 7, 15), Sky.OVERCAST, True),
-    ("Erster Schneefall", WINTER, Sky.PARTLY_CLOUDY, True),
-    ("Zweiter Schneefall", WINTER, Sky.PARTLY_CLOUDY, True),
+    ("Herbstlaub und Schnee im Wald", date(2026, 11, 18), Sky.PARTLY_CLOUDY, True),
+    ("Winter – erster Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
+    ("Winter – zweiter Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
     ("Regen und Tauwetter", WINTER, Sky.OVERCAST, True),
     ("Tauwetter ohne Schauer", WINTER, Sky.OVERCAST, False),
+    ("Frischer Austrieb", date(2027, 3, 26), Sky.OVERCAST, False),
 )
+SEASON_LABELS = {
+    Season.SPRING: "Frühling",
+    Season.SUMMER: "Sommer",
+    Season.AUTUMN: "Herbst",
+    Season.WINTER: "Winter",
+}
 PRECIPITATION_LABELS = {
     Precipitation.NONE: "Trocken",
     Precipitation.RAIN: "Regen",
@@ -81,7 +92,7 @@ def test_sequence():
                 CLIMATES[biome], calendar, sky, wet, layers[biome], precipitation_air_temperature=shared_air,
             )
             layers[biome] = states[biome].snow_layers
-        sequence.append((label, day, states))
+        sequence.append((label, calendar, states))
     return sequence
 
 
@@ -108,6 +119,8 @@ class WeatherMapReview:
         self.views = {}
         self.placement = []
         self.sequence = test_sequence()
+        self.seasonal_tree = None
+        self.leaf_counts = {}
         self.callback = None
         self.started_at = None
         self.step = 0
@@ -156,12 +169,35 @@ class WeatherMapReview:
         instance.set_vector_parameter_value("Color", u.LinearColor(*color, 1))
         return component
 
+    def build_seasonal_tree(self, asset, location, scale):
+        slots = [str(slot.get_editor_property("material_slot_name"))
+                 for slot in asset.get_editor_property("static_materials")]
+        assert slots == ["TwoSided", "Tileable"], slots
+        mesh, source_ids, by_triangle, by_card = leaf_cohorts(asset, 0)
+        actor = self.spawn(u.DynamicMeshActor, "Wald – Hainbuche (Jahreszeiten)", location)
+        actor.set_actor_scale3d(scale)
+        component = actor.get_dynamic_mesh_component()
+        component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        component.configure_material_set(seasonal_materials(component, asset.get_material(0), asset.get_material(1)))
+        component.set_dynamic_mesh(mesh)
+        self.seasonal_tree = (component.get_dynamic_mesh(), source_ids, by_triangle, by_card)
+        # The arena wall puts the foliage comparison in deep shadow.
+        position = location + u.Vector(160, -360, 500)
+        fill = self.spawn(u.PointLight, "Wald – Prüflicht", position)
+        light = fill.get_component_by_class(u.PointLightComponent)
+        light.set_mobility(u.ComponentMobility.MOVABLE)
+        light.set_cast_shadows(False)
+        light.set_intensity_units(u.LightUnits.LUMENS)
+        light.set_intensity(18000)
+        light.set_attenuation_radius(1100)
+
     def build(self):
         self.load_local_geometry()
         cube = u.load_asset("/Engine/BasicShapes/Cube.Cube")
         material = u.load_asset("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")
         meshes = [(role, u.load_asset(path), offset, limit) for role, path, offset, limit in ASSETS]
-        assert cube and material and all(mesh for _, mesh, _, _ in meshes), "Weather review assets are missing."
+        seasonal_asset = u.load_asset(TREE)
+        assert cube and material and seasonal_asset and all(mesh for _, mesh, _, _ in meshes), "Weather review assets are missing."
         for plot in PLOTS:
             surface = self.ground_height(plot.x, plot.y)
             half = PLOT_SIZE / 2
@@ -177,20 +213,27 @@ class WeatherMapReview:
             align_snow_layers(base, thin, full)
             assets = []
             for role, asset, (dx, dy), max_height in meshes:
+                seasonal = plot.biome == FOREST_BIOME and role == "Hainbuche"
+                if seasonal:
+                    asset = seasonal_asset
                 location = u.Vector(plot.x + dx, plot.y + dy, surface + 3)
                 bounds = asset.get_bounding_box()
                 height = bounds.max.z - bounds.min.z
                 assert height > 0, asset.get_name()
-                scale = min(1.0, max_height / height)
+                scale = SEASONAL_TREE_HEIGHT / height if seasonal else min(1.0, max_height / height)
                 location.z -= bounds.min.z * scale
-                actor = self.mesh(asset, f"{plot.name} – {role}", location, u.Vector(scale, scale, scale))
+                scale_vector = u.Vector(scale, scale, scale)
+                if seasonal:
+                    self.build_seasonal_tree(asset, location, scale_vector)
+                else:
+                    self.mesh(asset, f"{plot.name} – {role}", location, scale_vector)
                 assets.append({"role": role, "mesh": asset.get_path_name(), "location": [location.x, location.y, location.z]})
-                assert actor.static_mesh_component.get_editor_property("static_mesh") == asset
+            forest = plot.biome == FOREST_BIOME
             sign = self.spawn(u.TextRenderActor, f"{plot.name} – Wetteranzeige",
-                              u.Vector(plot.x, plot.y - 405, surface + 225), u.Rotator(yaw=-90))
+                              u.Vector(plot.x, plot.y - 405, surface + (145 if forest else 225)), u.Rotator(yaw=-90))
             text = sign.get_component_by_class(u.TextRenderComponent)
             text.set_horizontal_alignment(u.HorizTextAligment.EHTA_CENTER)
-            text.set_world_size(56)
+            text.set_world_size(40 if forest else 56)
             self.views[plot.biome] = (base, thin, full, text)
             self.placement.append({"name": plot.name, "position": [plot.x, plot.y, surface], "meshes": assets})
         self.apply_step(0)
@@ -198,16 +241,18 @@ class WeatherMapReview:
     def apply_step(self, index):
         if not 0 <= index < len(self.sequence):
             raise ValueError(f"Expected a weather step between 0 and {len(self.sequence) - 1}.")
-        label, day, states = self.sequence[index]
+        label, calendar, states = self.sequence[index]
         self.step = index
+        self.leaf_counts = show_season(*self.seasonal_tree, calendar)
         for plot in PLOTS:
             state = states[plot.biome]
             _, thin, full, text = self.views[plot.biome]
             thin.set_visibility(state.snow_layers == 1)
             full.set_visibility(state.snow_layers == 2)
-            text.set_text(f"{plot.name}<br>{PRECIPITATION_LABELS[state.precipitation]} · {state.air_temperature:+.0f} °C"
+            heading = f"{plot.name} · {SEASON_LABELS[calendar.season]}" if plot.biome == FOREST_BIOME else plot.name
+            text.set_text(f"{heading}<br>{PRECIPITATION_LABELS[state.precipitation]} · {state.air_temperature:+.0f} °C"
                           f"<br>Schnee {state.snow_layers}/2")
-        u.log(f"WEATHER_MAP_REVIEW_STEP {index + 1}/{len(self.sequence)} {label} {day.isoformat()}")
+        u.log(f"WEATHER_MAP_REVIEW_STEP {index + 1}/{len(self.sequence)} {label} {calendar.day.isoformat()} {self.leaf_counts}")
 
     def select_step(self, index):
         self.started_at = None
@@ -252,11 +297,12 @@ class WeatherMapReview:
         camera.capture_scene()
         u.AutomationUtilsBlueprintLibrary.finish_all_asset_compilation()
         steps = []
-        for index, (label, day, states) in enumerate(self.sequence):
+        for index, (label, calendar, states) in enumerate(self.sequence):
             self.apply_step(index)
             filename = f"wetterfeld-{index + 1}.png"
             capture_frame(self.world, camera, target, output, filename)
-            steps.append({"name": label, "date": day.isoformat(), "image": filename,
+            steps.append({"name": label, "date": calendar.day.isoformat(), "image": filename,
+                          "season": calendar.season.value, "forest_leaf_cards": self.leaf_counts,
                           "states": {biome: asdict(state) for biome, state in states.items()}})
         report = {"map": MAP, "ground": FLOOR, "seconds_per_step": SECONDS_PER_STEP,
                   "placement": self.placement, "steps": steps}
