@@ -13,6 +13,7 @@
 #include "Misc/Parse.h"
 #include "Misc/FileHelper.h"
 #include "CelestDedicatedApiSubsystem.h"
+#include "CelestWeatherArea.h"
 #include "CelestFrontendApiSettings.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/Character.h"
@@ -39,6 +40,11 @@ void ACelestGameMode::BeginPlay()
     if (auto* Api=GetGameInstance()->GetSubsystem<UCelestDedicatedApiSubsystem>()) Api->StorageCountdown.AddUObject(this,&ACelestGameMode::StorageCountdownChanged);
     GetWorldTimerManager().SetTimer(SessionTimer,this,&ACelestGameMode::CheckSessions,2.f,true);
     if(FParse::Param(FCommandLine::Get(),TEXT("CelestInventoryTestPickups")))SpawnDevMapFixtures();
+    if (FParse::Param(FCommandLine::Get(), TEXT("CelestWeatherField"))
+        && GetWorld()->GetMapName() == TEXT("Lvl_ThirdPerson"))
+    {
+        GetWorld()->SpawnActor<ACelestWeatherTestField>(FVector(5500, 4100, 0), FRotator::ZeroRotator);
+    }
     if (auto* PawnClass = GetDefault<UCelestFrontendApiSettings>()->CharacterPawnClass.TryLoadClass<APawn>()) DefaultPawnClass = PawnClass;
     GetWorldTimerManager().SetTimer(AutosaveTimer, this, &ACelestGameMode::Autosave, 30, true);
 }

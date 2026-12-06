@@ -15,6 +15,7 @@ if (!config) throw new Error('Dedicated configuration missing; run node scripts/
 const soulTrainingTest=process.argv.includes('--soul-training-test');
 const petCareDebug=process.argv.includes('--pet-care-debug');
 const petCareTestMinute=process.argv.includes('--pet-care-test-minute');
+const weatherField=process.argv.includes('--weather-field');
 if(petCareTestMinute&&(config.serverID!=='local'||!config.address.startsWith('127.0.0.1:')))throw new Error('Pet care test timing requires the local loopback Dedicated.');
 if(soulTrainingTest&&(config.serverID!=='local'||!config.address.startsWith('127.0.0.1:')))throw new Error('Soul training test is restricted to the local loopback Dedicated.');
 const editor = settings.CELEST_UNREAL_EDITOR || 'E:/Unreal_Engine_5.8/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe';
@@ -32,6 +33,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
     if(soulTrainingTest)args.push('--soul-training-test');
     if(petCareDebug)args.push('--pet-care-debug');
     if(petCareTestMinute)args.push('--pet-care-test-minute');
+    if(weatherField)args.push('--weather-field');
     if (process.argv.includes('--reset-restart-guard')) args.push('--reset-restart-guard');
     const child = spawn(process.execPath, args, { cwd: root, detached: true, windowsHide: true, stdio: ['ignore', output, output] });
     child.on('error', () => console.error('Dedicated supervisor failed to launch.'));
@@ -80,7 +82,7 @@ if (!process.argv.includes('--start') && !process.argv.includes('--supervise')) 
         },
         launch: ({ instanceID, recoveryAttempted }) => new Promise(resolve => {
           const exitFile = path.join(logDir, `dedicated-exit-${instanceID}.json`);
-          const child = spawn(editor, [project, '/Game/ThirdPerson/Lvl_ThirdPerson?game=/Script/CelestFrontendApi.CelestGameMode', '-server', '-CelestInventoryTestPickups', ...(soulTrainingTest?['-CelestSoulTrainingTest']:[]), ...(petCareDebug?['-CelestPetCareDebug']:[]), ...(petCareTestMinute?['-CelestPetCareTestMinute']:[]), '-unattended', '-nosound', '-NullRHI', '-nosplash', '-DisablePlugins=ModelContextProtocol,EditorToolset,UMGToolSet,ToolsetRegistry,PythonScriptPlugin', `-port=${config.address.split(':')[1]}`, `-abslog=${path.join(logDir, 'dedicated-unreal.log')}`],
+          const child = spawn(editor, [project, '/Game/ThirdPerson/Lvl_ThirdPerson?game=/Script/CelestFrontendApi.CelestGameMode', '-server', '-CelestInventoryTestPickups', ...(soulTrainingTest?['-CelestSoulTrainingTest']:[]), ...(petCareDebug?['-CelestPetCareDebug']:[]), ...(petCareTestMinute?['-CelestPetCareTestMinute']:[]), ...(weatherField?['-CelestWeatherField']:[]), '-unattended', '-nosound', '-NullRHI', '-nosplash', '-DisablePlugins=ModelContextProtocol,EditorToolset,UMGToolSet,ToolsetRegistry,PythonScriptPlugin', `-port=${config.address.split(':')[1]}`, `-abslog=${path.join(logDir, 'dedicated-unreal.log')}`],
             { cwd: path.dirname(project), windowsHide: true, stdio: ['ignore', output, output], env: { ...process.env,
               CELEST_DEDICATED_API_KEY: config.key, CELEST_BACKEND_URL: backend, CELEST_DEDICATED_INSTANCE_ID: instanceID,
               CELEST_STORAGE_EXIT_FILE: exitFile,

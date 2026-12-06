@@ -6,6 +6,7 @@
 #include "CelestDedicatedApiSubsystem.generated.h"
 
 class IHttpRequest;
+struct FCelestWeatherSnapshot;
 struct FCelestStorageWatchdog;
 DECLARE_MULTICAST_DELEGATE_OneParam(FCelestStorageCountdown,int32);
 struct FCelestServerLease
@@ -46,11 +47,13 @@ public:
     using FAdmit = TFunction<void(const FGuid&, const FCelestAdmission&, const FCelestFrontendError&)>;
     using FSaved = TFunction<void(const FCelestFrontendError&)>;
     using FChecked = TFunction<void(const TArray<FCelestSessionDecision>&)>;
+    using FWeather = TFunction<void(const FCelestWeatherSnapshot&, const FCelestFrontendError&)>;
     void Admit(const FString& Ticket, FAdmit Done);
     void Save(const FGuid& Handle, const FCelestPlayState& State, bool bRelease, FSaved Done);
     bool IsSaving(const FGuid& Handle) const;
     void EndSession(const FGuid& Handle, const FCelestPlayState& State, bool bLogout, TFunction<void()> Completed = {});
     void CheckSessions(FChecked Done);
+    void FetchWeather(const FString& BiomeKey, const FString& RegionKey, FWeather Done);
     bool Drain(double MaximumSeconds=-1);
     void DiscardForRollback();
     bool IsRuntimeReady() const { return bRuntimeReady && LastCountdown<0; }
