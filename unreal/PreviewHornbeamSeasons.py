@@ -21,10 +21,11 @@ TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR031"
 REVIEW_MATERIALS = "/Game/Review/SeasonalFoliage"
 
 COHORTS = 40
+# Tints multiply the dark, desaturated leaf atlas.
 AUTUMN_TINTS = (
-    (0.90, 0.70, 0.11),
-    (0.78, 0.37, 0.055),
-    (0.39, 0.18, 0.060),
+    (2.65, 1.95, 0.20),
+    (2.20, 0.85, 0.08),
+    (1.00, 0.37, 0.09),
 )
 SPRING_TINT = (0.50, 0.73, 0.19)
 SPRING_GREEN_DAYS = 2
@@ -103,7 +104,7 @@ def bark_review_material(bark):
 def review_material(source, bark):
     editor = unreal.MaterialEditingLibrary
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
-    name = "M_Hornbeam_LeafTransitionReview_BarkSnow"
+    name = "M_Hornbeam_LeafTransitionReview_TwigSnow"
     path = f"{REVIEW_MATERIALS}/{name}"
     if assets.does_asset_exist(path):
         return assets.load_asset(path)
@@ -173,10 +174,13 @@ def review_material(source, bark):
     snow_amount.set_editor_property("parameter_name", "SnowAmount")
     snow_color = node("Constant3Vector", -155, -800)
     snow_color.set_editor_property("constant", unreal.LinearColor(0.82, 0.89, 0.94, 1.0))
+    snow_weight = node("Multiply", 65, -650)
+    connect(twig_color_weight, "", snow_weight, "A")
+    connect(snow_amount, "", snow_weight, "B")
     snow = node("LinearInterpolate", 300, -320)
     connect(color, "", snow, "A")
     connect(snow_color, "", snow, "B")
-    connect(snow_amount, "", snow, "Alpha")
+    connect(snow_weight, "", snow, "Alpha")
     assert editor.connect_material_property(snow, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
     opacity = node("LinearInterpolate", -160, 340)
@@ -210,7 +214,7 @@ def seasonal_materials(component, summer, bark):
     return materials
 
 
-def leaf_cohorts(mesh, foliage_section):
+def leaf_cohorts(mesh, foliage_section, extra_cards=()):
     lod = unreal.GeometryScriptMeshReadLOD()
     lod.set_editor_property("lod_type", unreal.GeometryScriptLODType.SOURCE_MODEL)
     dynamic_mesh, outcome = unreal.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(
@@ -219,6 +223,20 @@ def leaf_cohorts(mesh, foliage_section):
     assert outcome == unreal.GeometryScriptOutcomePins.SUCCESS, "Could not read the Hainbuche LOD0."
     query = unreal.GeometryScript_MeshQueries
     materials = unreal.GeometryScript_Materials
+    for triangle_ids, translation in extra_cards:
+        assert all(materials.get_triangle_material_id(dynamic_mesh, triangle) == (foliage_section, True)
+                   for triangle in triangle_ids)
+        ids = unreal.GeometryScript_List.convert_array_to_index_list(list(triangle_ids), unreal.GeometryScriptIndexType.TRIANGLE)
+        _, selection = unreal.GeometryScript_MeshSelection.convert_index_list_to_mesh_selection(
+            dynamic_mesh, ids, unreal.GeometryScriptMeshSelectionType.TRIANGLES,
+        )
+        _, card, _ = unreal.GeometryScript_MeshDecomposition.copy_mesh_selection_to_mesh(
+            dynamic_mesh, unreal.DynamicMesh(), selection,
+        )
+        assert card.get_triangle_count() == len(triangle_ids)
+        unreal.GeometryScript_MeshEdits.append_mesh(
+            dynamic_mesh, card, unreal.Transform(location=unreal.Vector(*translation)),
+        )
     roots = {}
     first_triangle_by_vertex = {}
     source_ids = []

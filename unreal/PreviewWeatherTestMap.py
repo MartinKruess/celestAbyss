@@ -38,6 +38,11 @@ CAMERA_TARGET = (1450, 3910, 70)
 FOREST_BIOME = "deciduous_forest"
 SEASONAL_TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR029"
 SEASONAL_TREE_HEIGHT = 420
+# Copy two existing TR029 LOD0 foliage islands to the exposed outer branch.
+SEASONAL_TREE_EXTRA_CARDS = (
+    (range(19370, 19401), (-17.2, -24.3, -38.5)),
+    (range(4403, 4425), (-44.5, -38.7, -47.5)),
+)
 ASSETS = (
     ("Totholz", "/Game/Assets/Environment/Trees/SM_Tree_DeadTrunk_TR139", (-245, 160), 500),
     ("Hainbuche", "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR022", (100, 145), 620),
@@ -197,7 +202,7 @@ class WeatherMapReview:
         slots = [str(slot.get_editor_property("material_slot_name"))
                  for slot in asset.get_editor_property("static_materials")]
         assert slots == ["TwoSided", "Tileable"], slots
-        mesh, source_ids, by_triangle, by_card = leaf_cohorts(asset, 0)
+        mesh, source_ids, by_triangle, by_card = leaf_cohorts(asset, 0, SEASONAL_TREE_EXTRA_CARDS)
         actor = self.spawn(u.DynamicMeshActor, "Wald – Hainbuche (Jahreszeiten)", location)
         actor.set_actor_scale3d(scale)
         component = actor.get_dynamic_mesh_component()
