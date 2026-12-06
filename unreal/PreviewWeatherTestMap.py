@@ -1,13 +1,16 @@
 """Reversible editor weather and foliage review behind the storage and arena wall.
 
 Run on the existing ThirdPerson test map in the Unreal editor. The comparison
-actors are transient. Each test state holds for a minute. Call select_step
+actors are transient. Each weather scenario holds for a minute, and all
+calendar days of spring share one minute. Call select_step
 with a zero-based index on unreal._celest_weather_review in the Python console
 to hold a state. Call resume() on the review to continue the loop.
 """
 
+from bisect import bisect_right
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, timedelta
+from itertools import accumulate
 import json
 from pathlib import Path
 import sys
@@ -18,13 +21,14 @@ import unreal as u
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PreviewHornbeamSeasons import TREE, leaf_cohorts, seasonal_materials, show_season
 from PreviewWeatherRules import capture_frame
-from SeasonalWeather import CLIMATES, Precipitation, Season, Sky, advance_weather, calendar_state
+from SeasonalWeather import CLIMATES, Precipitation, Season, Sky, advance_weather, calendar_state, season_boundaries
 
 
 MAP = "/Game/ThirdPerson/Lvl_ThirdPerson"
 FLOOR = "Floor4"
 LABEL_PREFIX = "Wetterprüfung"
 SECONDS_PER_STEP = 60
+SECONDS_FOR_SPRING = 60
 PLOT_SIZE = 950
 SNOW_TILE_SIZE = 860
 SNOW_DEPTHS = (4, 12)
@@ -56,15 +60,16 @@ PLOTS = (
     Plot("Schneegebiet", "snow_area", 2680, 4600),
 )
 WINTER = date(2027, 1, 15)
+SPRING_START, SUMMER_START, *_ = season_boundaries(WINTER.year)
 STEPS = (
-    ("Trocken", date(2026, 7, 15), Sky.CLEAR, False),
-    ("Regenprobe", date(2026, 7, 15), Sky.OVERCAST, True),
+    ("Trocken", SUMMER_START.replace(year=WINTER.year - 1), Sky.OVERCAST, False),
+    ("Regenprobe", SUMMER_START.replace(year=WINTER.year - 1), Sky.OVERCAST, True),
     ("Herbstlaub und Schnee im Wald", date(2026, 11, 18), Sky.PARTLY_CLOUDY, True),
     ("Winter – erster Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
     ("Winter – zweiter Schauer", WINTER, Sky.PARTLY_CLOUDY, True),
     ("Regen und Tauwetter", WINTER, Sky.OVERCAST, True),
-    ("Erste Schneeschmelze im Wald", date(2027, 3, 14), Sky.OVERCAST, False),
-    ("Frischer Austrieb", date(2027, 3, 26), Sky.OVERCAST, False),
+    *(("Frühling", SPRING_START + timedelta(days=day), Sky.OVERCAST, False)
+      for day in range((SUMMER_START - SPRING_START).days)),
 )
 SEASON_LABELS = {
     Season.SPRING: "Frühling",
@@ -119,6 +124,9 @@ class WeatherMapReview:
         self.views = {}
         self.placement = []
         self.sequence = test_sequence()
+        durations = (SECONDS_FOR_SPRING / calendar.days_in_season if calendar.season is Season.SPRING else SECONDS_PER_STEP
+                     for _, calendar, _ in self.sequence)
+        self.step_times = tuple(accumulate(durations, initial=0))
         self.seasonal_tree = None
         self.leaf_counts = {}
         self.callback = None
@@ -181,15 +189,6 @@ class WeatherMapReview:
         component.configure_material_set(seasonal_materials(component, asset.get_material(0), asset.get_material(1)))
         component.set_dynamic_mesh(mesh)
         self.seasonal_tree = (component.get_dynamic_mesh(), source_ids, by_triangle, by_card)
-        # The arena wall puts the foliage comparison in deep shadow.
-        position = location + u.Vector(160, -360, 500)
-        fill = self.spawn(u.PointLight, "Wald – Prüflicht", position)
-        light = fill.get_component_by_class(u.PointLightComponent)
-        light.set_mobility(u.ComponentMobility.MOVABLE)
-        light.set_cast_shadows(False)
-        light.set_intensity_units(u.LightUnits.LUMENS)
-        light.set_intensity(6500)
-        light.set_attenuation_radius(1100)
 
     def build(self):
         self.load_local_geometry()
@@ -249,7 +248,9 @@ class WeatherMapReview:
             _, thin, full, text = self.views[plot.biome]
             thin.set_visibility(state.snow_layers == 1)
             full.set_visibility(state.snow_layers == 2)
-            heading = f"{plot.name} · {SEASON_LABELS[calendar.season]}" if plot.biome == FOREST_BIOME else plot.name
+            heading = plot.name
+            if plot.biome == FOREST_BIOME:
+                heading = f"{heading} · {SEASON_LABELS[calendar.season]} · {calendar.day:%d.%m.}"
             text.set_text(f"{heading}<br>{PRECIPITATION_LABELS[state.precipitation]} · {state.air_temperature:+.0f} °C"
                           f"<br>Schnee {state.snow_layers}/2")
         u.log(f"WEATHER_MAP_REVIEW_STEP {index + 1}/{len(self.sequence)} {label} {calendar.day.isoformat()} {self.leaf_counts}")
@@ -259,13 +260,14 @@ class WeatherMapReview:
         self.apply_step(index)
 
     def resume(self):
-        self.started_at = monotonic() - self.step * SECONDS_PER_STEP
+        self.started_at = monotonic() - self.step_times[self.step]
 
     def tick(self, _delta):
         if self.editor.get_editor_world() != self.world:
             self.stop(destroy=False)
         elif self.started_at is not None:
-            index = int((monotonic() - self.started_at) // SECONDS_PER_STEP) % len(self.sequence)
+            elapsed = (monotonic() - self.started_at) % self.step_times[-1]
+            index = bisect_right(self.step_times, elapsed) - 1
             if index != self.step:
                 self.apply_step(index)
 
@@ -274,7 +276,8 @@ class WeatherMapReview:
             u.unregister_slate_post_tick_callback(self.callback)
             self.callback = None
         if destroy and self.spawned:
-            level_actor_ids = {id(actor) for actor in self.actors.get_all_level_actors()}
+            # The editor actor subsystem enumeration omits transient actors.
+            level_actor_ids = {id(actor) for actor in u.GameplayStatics.get_all_actors_of_class(self.world, u.Actor)}
             remaining = [actor for actor in self.spawned if id(actor) in level_actor_ids]
             if remaining:
                 self.actors.destroy_actors(remaining)
@@ -301,13 +304,16 @@ class WeatherMapReview:
         u.AutomationUtilsBlueprintLibrary.finish_all_asset_compilation()
         steps = []
         for index, (label, calendar, states) in enumerate(self.sequence):
+            if calendar.season is Season.SPRING and calendar.day_index not in (0, 13, 25, calendar.days_in_season - 1):
+                continue
             self.apply_step(index)
             filename = f"wetterfeld-{index + 1}.png"
             capture_frame(self.world, camera, target, output, filename)
             steps.append({"name": label, "date": calendar.day.isoformat(), "image": filename,
                           "season": calendar.season.value, "forest_leaf_cards": self.leaf_counts,
                           "states": {biome: asdict(state) for biome, state in states.items()}})
-        report = {"map": MAP, "ground": FLOOR, "seconds_per_step": SECONDS_PER_STEP,
+        report = {"map": MAP, "ground": FLOOR, "seconds_per_weather_step": SECONDS_PER_STEP,
+                  "seconds_for_spring": SECONDS_FOR_SPRING,
                   "placement": self.placement, "steps": steps}
         (output / "review.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         u.log("WEATHER_MAP_REVIEW_CAPTURE_COMPLETE")

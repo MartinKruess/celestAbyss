@@ -27,6 +27,7 @@ AUTUMN_TINTS = (
     (0.39, 0.18, 0.060),
 )
 SPRING_TINT = (0.50, 0.73, 0.19)
+SPRING_GREEN_DAYS = 2
 PHASES = ("green", "light-yellow", "gold", "dry-brown", "bare")
 CAPTURE_DAYS = (0, 10, 20, 30, 43)
 
@@ -214,10 +215,11 @@ def season_phase(calendar, cohort):
     if calendar.season is Season.WINTER:
         return "bare"
     if calendar.season is Season.SPRING:
-        age = calendar.day_index - cohort * calendar.days_in_season // COHORTS
+        emergence_days = calendar.days_in_season - SPRING_GREEN_DAYS
+        age = calendar.day_index - cohort * emergence_days // COHORTS
         if age < 0:
             return "bare"
-        if age < 2:
+        if age < SPRING_GREEN_DAYS:
             return "spring-green"
     return "green"
 
