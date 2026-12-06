@@ -1,0 +1,245 @@
+"""Capture fixed views of the Hainbuche at seasonal test points.
+
+Run as an Unreal Editor Python commandlet script with rendering enabled and the
+Geometry Scripting and Automation Utils plugins active. The script uses a
+temporary map and a review material derived from the native foliage textures.
+"""
+from collections import Counter
+import json
+from pathlib import Path
+import random
+
+import unreal
+
+
+TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR031"
+REVIEW_MATERIALS = "/Game/Review/SeasonalFoliage"
+
+COHORTS = 40
+PALETTE = (
+    (0.90, 0.70, 0.11),
+    (0.78, 0.37, 0.055),
+    (0.39, 0.18, 0.060),
+)
+PHASES = ("green", "light-yellow", "gold", "dry-brown", "bare")
+CAPTURE_DAYS = (0, 10, 20, 30, 43)
+
+
+def spawn(actors, actor_type, location, rotation=unreal.Rotator()):
+    return actors.spawn_actor_from_class(actor_type, location, rotation)
+
+
+def configure_capture(capture, world, component):
+    camera = capture.get_component_by_class(unreal.SceneCaptureComponent2D)
+    camera.set_editor_property("capture_every_frame", False)
+    camera.set_editor_property("capture_on_movement", False)
+    camera.set_editor_property("capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR)
+    camera.set_editor_property(
+        "primitive_render_mode", unreal.SceneCapturePrimitiveRenderMode.PRM_USE_SHOW_ONLY_LIST
+    )
+    camera.show_only_component(component)
+    camera.set_editor_property("fov_angle", 48.0)
+    post_process = camera.get_editor_property("post_process_settings")
+    post_process.set_editor_property("override_auto_exposure_method", True)
+    post_process.set_editor_property("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL)
+    post_process.set_editor_property("override_auto_exposure_bias", True)
+    post_process.set_editor_property("auto_exposure_bias", 0.0)
+    post_process.set_editor_property("override_auto_exposure_apply_physical_camera_exposure", True)
+    post_process.set_editor_property("auto_exposure_apply_physical_camera_exposure", False)
+    camera.set_editor_property("post_process_settings", post_process)
+    target = unreal.RenderingLibrary.create_render_target2d(
+        world, 720, 720, unreal.TextureRenderTargetFormat.RTF_RGBA8
+    )
+    camera.set_editor_property("texture_target", target)
+    return camera, target
+
+
+def review_material(source):
+    editor = unreal.MaterialEditingLibrary
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    name = "M_Hornbeam_LeafTransitionReview"
+    path = f"{REVIEW_MATERIALS}/{name}"
+    if assets.does_asset_exist(path):
+        return assets.load_asset(path)
+    material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        name, REVIEW_MATERIALS, unreal.Material, unreal.MaterialFactoryNew()
+    )
+    assert material
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    material.set_editor_property("two_sided", True)
+
+    def node(kind, x, y):
+        return editor.create_material_expression(material, getattr(unreal, f"MaterialExpression{kind}"), x, y)
+
+    def connect(start, output, end, input_name):
+        assert editor.connect_material_expressions(start, output, end, input_name), input_name
+
+    albedo = node("TextureSample", -1000, -300)
+    summer_mask = node("TextureSample", -1000, 100)
+    winter_mask = node("TextureSample", -1000, 450)
+    for expression, name in ((albedo, "Albedo"), (summer_mask, "Mask"), (winter_mask, "Mask Winter")):
+        texture = editor.get_material_instance_texture_parameter_value(source, name)
+        assert texture, name
+        expression.set_editor_property("texture", texture)
+        if expression != albedo:
+            expression.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+
+    # The red mask channel retains the twig silhouettes on the winter atlas.
+    # It also keeps the autumn tint off those twigs.
+    leaf_only = node("OneMinus", -730, 460)
+    connect(winter_mask, "R", leaf_only, "")
+    tint_amount = node("ScalarParameter", -730, 620)
+    tint_amount.set_editor_property("parameter_name", "AutumnTintAmount")
+    tint_weight = node("Multiply", -480, 430)
+    connect(leaf_only, "", tint_weight, "A")
+    connect(tint_amount, "", tint_weight, "B")
+    luminance = node("Desaturation", -710, -80)
+    connect(albedo, "", luminance, "")
+    tint = node("VectorParameter", -710, 130)
+    tint.set_editor_property("parameter_name", "AutumnTint")
+    tint.set_editor_property("default_value", unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
+    tinted_color = node("Multiply", -420, -90)
+    connect(luminance, "", tinted_color, "A")
+    connect(tint, "", tinted_color, "B")
+    color = node("LinearInterpolate", -180, -300)
+    connect(albedo, "", color, "A")
+    connect(tinted_color, "", color, "B")
+    connect(tint_weight, "", color, "Alpha")
+    assert editor.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+
+    use_winter = node("ScalarParameter", -470, 800)
+    use_winter.set_editor_property("parameter_name", "WinterOpacity")
+    opacity = node("LinearInterpolate", -160, 340)
+    connect(summer_mask, "R", opacity, "A")
+    connect(winter_mask, "R", opacity, "B")
+    connect(use_winter, "", opacity, "Alpha")
+    assert editor.connect_material_property(opacity, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    roughness = node("Constant", -150, 100)
+    roughness.set_editor_property("r", 0.72)
+    assert editor.connect_material_property(roughness, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    assert not editor.recompile_material(material), "Leaf review material failed to compile."
+    return material
+
+
+def seasonal_materials(component, summer, bark):
+    parent = review_material(summer)
+    materials = [parent, bark]
+    for tint in PALETTE:
+        instance = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
+        instance.set_scalar_parameter_value("AutumnTintAmount", 1.0)
+        instance.set_vector_parameter_value("AutumnTint", unreal.LinearColor(*tint, 1.0))
+        materials.append(instance)
+    winter = unreal.MaterialLibrary.create_dynamic_material_instance(component, parent)
+    winter.set_scalar_parameter_value("WinterOpacity", 1.0)
+    return materials + [winter]
+
+
+def leaf_cohorts(mesh, foliage_section):
+    lod = unreal.GeometryScriptMeshReadLOD()
+    lod.set_editor_property("lod_type", unreal.GeometryScriptLODType.SOURCE_MODEL)
+    dynamic_mesh, outcome = unreal.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(
+        mesh, unreal.DynamicMesh(), unreal.GeometryScriptCopyMeshFromAssetOptions(), lod
+    )
+    assert outcome == unreal.GeometryScriptOutcomePins.SUCCESS, "Could not read the Hainbuche LOD0."
+    query = unreal.GeometryScript_MeshQueries
+    materials = unreal.GeometryScript_Materials
+    roots = {}
+    first_triangle_by_vertex = {}
+    source_ids = []
+
+    def root(triangle):
+        while roots[triangle] != triangle:
+            roots[triangle] = roots[roots[triangle]]
+            triangle = roots[triangle]
+        return triangle
+
+    for triangle in range(dynamic_mesh.get_triangle_count()):
+        material, exists = materials.get_triangle_material_id(dynamic_mesh, triangle)
+        assert exists and material in (0, 1), f"Unexpected section for triangle {triangle}: {material}"
+        source_ids.append(material)
+        if material != foliage_section:
+            continue
+        indices, valid = query.get_triangle_indices(dynamic_mesh, triangle)
+        assert valid
+        roots[triangle] = triangle
+        for vertex in (indices.x, indices.y, indices.z):
+            neighbor = first_triangle_by_vertex.setdefault(vertex, triangle)
+            roots[root(triangle)] = root(neighbor)
+
+    cards = sorted({root(triangle) for triangle in roots})
+    assert len(cards) >= COHORTS, "Too few connected foliage surfaces to distribute 40 groups."
+    random.Random(31).shuffle(cards)
+    cohort_by_card = {card: index % COHORTS for index, card in enumerate(cards)}
+    cohorts_by_triangle = {triangle: cohort_by_card[root(triangle)] for triangle in roots}
+    return dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card
+
+
+def show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day):
+    # Day 1 starts the first cohort. Each cohort keeps a phase for one day.
+    section_by_phase = (0, 2, 3, 4, 5)
+    active_ids = source_ids.copy()
+    for triangle, cohort in cohorts_by_triangle.items():
+        phase = max(0, min(4, day - cohort))
+        active_ids[triangle] = section_by_phase[phase]
+    indices = unreal.GeometryScript_List.convert_array_to_index_list(active_ids)
+    unreal.GeometryScript_Materials.set_all_triangle_material_i_ds(dynamic_mesh, indices)
+
+
+def main():
+    output = Path(unreal.Paths.project_saved_dir()).resolve() / "HornbeamSeasons"
+    output.mkdir(parents=True, exist_ok=True)
+    unreal.log("HORNBEAM_SEASON_CAPTURES_STARTED")
+    mesh = unreal.load_asset(TREE)
+    assert mesh, "Place the Hainbuche and its material dependencies in the project."
+
+    unreal.EditorLoadingAndSavingUtils.new_blank_map(False)
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    slots = [str(slot.get_editor_property("material_slot_name")) for slot in mesh.get_editor_property("static_materials")]
+    assert slots == ["TwoSided", "Tileable"], slots
+    dynamic_mesh, source_ids, cohorts_by_triangle, cohort_by_card = leaf_cohorts(mesh, 0)
+    tree = spawn(actors, unreal.DynamicMeshActor, unreal.Vector())
+    component = tree.get_dynamic_mesh_component()
+    component.configure_material_set(seasonal_materials(component, mesh.get_material(0), mesh.get_material(1)))
+    component.set_dynamic_mesh(dynamic_mesh)
+    dynamic_mesh = component.get_dynamic_mesh()
+    bounds = mesh.get_bounding_box()
+    center = (bounds.min + bounds.max) * 0.5
+    height = bounds.max.z - bounds.min.z
+    assert height > 0
+
+    for pitch, yaw, intensity in ((-42.0, 28.0, 32.0), (-28.0, 155.0, 16.0), (-12.0, -45.0, 9.0)):
+        light = spawn(actors, unreal.DirectionalLight, unreal.Vector(), unreal.Rotator(pitch=pitch, yaw=yaw))
+        sun = light.get_component_by_class(unreal.DirectionalLightComponent)
+        sun.set_mobility(unreal.ComponentMobility.MOVABLE)
+        sun.set_editor_property("intensity", intensity)
+
+    capture = spawn(actors, unreal.SceneCapture2D, unreal.Vector())
+    camera, target = configure_capture(capture, world, component)
+    show_day(dynamic_mesh, source_ids, cohorts_by_triangle, 20)
+    camera.capture_scene()
+    unreal.AutomationUtilsBlueprintLibrary.finish_all_asset_compilation()
+    results = []
+    view_direction = unreal.Vector(-0.88, -0.46, 0.07)
+    view_direction = view_direction / view_direction.length()
+    for view, distance in (("near", height * 1.55), ("100m", 10000.0)):
+        location = center + view_direction * distance
+        capture.set_actor_location(location, False, False)
+        capture.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(location, center), False)
+        for day in CAPTURE_DAYS:
+            show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day)
+            camera.capture_scene()
+            unreal.RenderingLibrary.read_render_target_pixel(world, target, 0, 0)
+            camera.capture_scene()
+            filename = f"{view}-day-{day:02d}.png"
+            unreal.RenderingLibrary.export_render_target(world, target, str(output), filename)
+            assert (output / filename).is_file(), filename
+            counts = Counter(PHASES[max(0, min(4, day - cohort))] for cohort in cohort_by_card.values())
+            results.append({"image": filename, "day": day, "distance_cm": distance, "cards": counts})
+            unreal.log(f"Hornbeam season captured: {filename}")
+    (output / "captures.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    unreal.log("HORNBEAM_SEASON_CAPTURES_COMPLETE")
+
+
+if __name__ == "__main__":
+    main()
