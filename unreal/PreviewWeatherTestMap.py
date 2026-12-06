@@ -19,7 +19,7 @@ from time import monotonic
 import unreal as u
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from PreviewHornbeamSeasons import TREE, leaf_cohorts, seasonal_materials, show_season
+from PreviewHornbeamSeasons import leaf_cohorts, seasonal_materials, show_season
 from PreviewWeatherRules import capture_frame
 from SeasonalWeather import CLIMATES, Precipitation, Season, Sky, advance_weather, calendar_state, season_boundaries
 
@@ -35,6 +35,7 @@ SNOW_DEPTHS = (4, 12)
 CAMERA_POSITION = (1450, 1440, 3570)
 CAMERA_TARGET = (1450, 3910, 70)
 FOREST_BIOME = "deciduous_forest"
+SEASONAL_TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR029"
 SEASONAL_TREE_HEIGHT = 420
 ASSETS = (
     ("Totholz", "/Game/Assets/Environment/Trees/SM_Tree_DeadTrunk_TR139", (-245, 160), 500),
@@ -195,7 +196,7 @@ class WeatherMapReview:
         cube = u.load_asset("/Engine/BasicShapes/Cube.Cube")
         material = u.load_asset("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")
         meshes = [(role, u.load_asset(path), offset, limit) for role, path, offset, limit in ASSETS]
-        seasonal_asset = u.load_asset(TREE)
+        seasonal_asset = u.load_asset(SEASONAL_TREE)
         assert cube and material and seasonal_asset and all(mesh for _, mesh, _, _ in meshes), "Weather review assets are missing."
         for plot in PLOTS:
             surface = self.ground_height(plot.x, plot.y)
