@@ -216,7 +216,7 @@ class PlayableWeatherField:
         assert self.runtime.keys() == self.spawned.keys(), (sorted(self.runtime), sorted(self.spawned))
         ground = self.runtime["Waldboden"].static_mesh_component.create_dynamic_material_instance(0, self.shape)
         ground.set_vector_parameter_value("Color", u.LinearColor(0.17, 0.26, 0.10, 1))
-        for layer, coverage in ((1, 0.62), (2, 0.97)):
+        for layer, coverage in ((1, 1.0), (2, 0.97)):
             mesh = self.runtime[f"Schneestufe {layer}"].static_mesh_component
             material = mesh.create_dynamic_material_instance(0, self.snow_material)
             material.set_scalar_parameter_value("SnowCoverage", coverage)
@@ -246,6 +246,11 @@ class PlayableWeatherField:
         set_season(self.pie, self.mpc, SEASON[calendar.season], progress, (0.0, 0.42, 0.85)[weather.snow_layers])
         for layer in (1, 2):
             self.runtime[f"Schneestufe {layer}"].static_mesh_component.set_visibility(weather.snow_layers == layer)
+        if weather.snow_layers == 1:
+            previous_layers = next((state.snow_layers for _, _, state in reversed(self.sequence[:step])
+                                    if state.snow_layers != 1), 0)
+            snow = self.runtime["Schneestufe 1"].static_mesh_component.get_material(0)
+            snow.set_scalar_parameter_value("SnowCoverage", 0.62 if previous_layers == 2 else 1.0)
         self.particle_components["Regen"].set_visibility(weather.precipitation is Precipitation.RAIN)
         self.particle_components["Schnee"].set_visibility(weather.precipitation is Precipitation.SNOW)
         self.text.set_text(f"{label} · {calendar.day:%d.%m.}<br>{weather.air_temperature:+.1f} °C · Schnee {weather.snow_layers}/2")
