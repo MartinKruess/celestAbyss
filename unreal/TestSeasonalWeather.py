@@ -78,7 +78,7 @@ class SeasonalWeatherTests(unittest.TestCase):
     def test_cold_clear_weather_preserves_cover(self):
         winter = calendar_state(date(2026, 1, 15))
         result = advance_weather(CLIMATES["snow_area"], winter, Sky.CLEAR, False, 1)
-        self.assertEqual((result.precipitation, result.snow_layers), (Precipitation.NONE, 1))
+        self.assertEqual((result.precipitation, result.snow_layers), (Precipitation.NONE, 2))
 
     def test_initial_sky_matches_all_four_seasonal_distributions(self):
         expected = ((40, 35, 25), (40, 35, 25), (30, 35, 35), (35, 35, 30))

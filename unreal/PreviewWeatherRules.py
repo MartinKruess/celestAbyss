@@ -1,7 +1,7 @@
 """Render test blocks for the shared weather rules in an isolated Unreal project."""
 
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
@@ -11,6 +11,7 @@ import unreal
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PreviewHornbeamSeasons import configure_capture, spawn
 from SeasonalWeather import CLIMATES, SNOW_THRESHOLD, Sky, advance_weather, calendar_state, initial_sky
+from SeasonalWeatherPlanner import WINDOW_MINUTES, finish_snow_step, local_weather, plan_window
 
 
 ZONES = ("desert", "volcanic_foothill", "volcanic_crater")
@@ -20,6 +21,9 @@ TEST_EVENTS = (
     (Sky.OVERCAST, True),
     (Sky.OVERCAST, False),
 )
+REVIEW_TIMEZONE = timezone(timedelta(hours=1))
+PLANNER_START = int(datetime(2026, 1, 15, 23, 45, tzinfo=REVIEW_TIMEZONE).timestamp() // 60)
+PLANNER_CASES = (("volcanic_area", 12), ("swamp", 1), ("frozen_lands", 21))
 
 
 def block_material():
@@ -50,6 +54,59 @@ def make_block(actors, mesh, material, y, z, size):
     component.set_static_mesh(mesh)
     instance = component.create_dynamic_material_instance(0, material)
     return component, instance
+
+
+def capture_frame(world, camera, target, output, filename):
+    camera.capture_scene()
+    unreal.RenderingLibrary.read_render_target_pixel(world, target, 0, 0)
+    camera.capture_scene()
+    unreal.RenderingLibrary.export_render_target(world, target, str(output), filename)
+    assert (output / filename).is_file()
+
+
+def review_time(minute):
+    return datetime.fromtimestamp(minute * 60, REVIEW_TIMEZONE)
+
+
+def review_calendar(minute):
+    return calendar_state(review_time(minute).date())
+
+
+def planner_review(world, camera, target, output, blocks):
+    boundary = PLANNER_START + WINDOW_MINUTES
+    plans = {}
+    snow_at_boundary = {}
+    for zone, seed in PLANNER_CASES:
+        first = plan_window(zone, review_calendar(PLANNER_START).season, PLANNER_START, seed)
+        second = plan_window(zone, review_calendar(boundary).season, boundary, seed, first)
+        plans[zone] = (first, second)
+        snow_at_boundary[zone] = finish_snow_step(zone, first, review_calendar, 0)
+
+    frames = []
+    for elapsed in (13, 17, 29, 34, 46):
+        minute = PLANNER_START + elapsed
+        is_second = minute >= boundary
+        regions = {}
+        for (zone, _), (body, first_cap, second_cap) in zip(PLANNER_CASES, blocks.values()):
+            frame = plans[zone][int(is_second)].sample(minute)
+            snow_layers = snow_at_boundary[zone] if is_second else 0
+            state = local_weather(zone, review_calendar(minute), frame, snow_layers)
+            alpha = frame.fog_density
+            blue = frame.precipitation_strength
+            ambient = 0.12 if frame.ambient_flurries else 0.0
+            base = 0.10 + 0.28 * frame.cloud_cover + ambient
+            color = unreal.LinearColor(base + 0.25 * alpha, base + 0.32 * alpha, base + 0.34 * blue + 0.32 * alpha, 1)
+            body.set_vector_parameter_value("RuleColor", color)
+            first_cap.set_visibility(state.snow_layers >= 1)
+            second_cap.set_visibility(state.snow_layers >= 2)
+            regions[zone] = {"frame": asdict(frame), "weather": asdict(state)}
+        filename = f"planner-{elapsed:02d}.png"
+        capture_frame(world, camera, target, output, filename)
+        frames.append({"time": review_time(minute).isoformat(), "image": filename, "zones": regions})
+    review = {"windows": {zone: [asdict(window) for window in windows] for zone, windows in plans.items()},
+              "frames": frames}
+    (output / "planner.json").write_text(json.dumps(review, indent=2), encoding="utf-8")
+    unreal.log("WEATHER_PLANNER_PREVIEW_COMPLETE")
 
 
 def main():
@@ -108,15 +165,12 @@ def main():
             second.set_visibility(state.snow_layers >= 2)
 
         filename = f"step-{index}.png"
-        camera.capture_scene()
-        unreal.RenderingLibrary.read_render_target_pixel(world, target, 0, 0)
-        camera.capture_scene()
-        unreal.RenderingLibrary.export_render_target(world, target, str(output), filename)
-        assert (output / filename).is_file()
+        capture_frame(world, camera, target, output, filename)
         results.append({"date": day.isoformat(), "image": filename,
                         "zones": {name: asdict(state) for name, state in states.items()}})
     (output / "steps.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     unreal.log("WEATHER_RULE_PREVIEW_COMPLETE")
+    planner_review(world, camera, target, output, blocks)
 
 
 if __name__ == "__main__":

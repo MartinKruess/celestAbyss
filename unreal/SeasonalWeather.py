@@ -1,6 +1,6 @@
 """Calendar and weather rules for the isolated Unreal seasonal preview."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from enum import Enum
 from math import floor, isfinite
@@ -86,6 +86,7 @@ class Climate:
     base_temperature: float
     minimum_air_temperature: float | None = None
     minimum_surface_temperature: float | None = None
+    permanent_snow: bool = False
 
 
 CLIMATES = {
@@ -99,8 +100,8 @@ CLIMATES = {
     "volcanic_area": Climate(25),
     "volcanic_foothill": Climate(20),
     "volcanic_crater": Climate(33, minimum_surface_temperature=5),
-    "snow_area": Climate(-20),
-    "frozen_lands": Climate(-23),
+    "snow_area": Climate(-20, permanent_snow=True),
+    "frozen_lands": Climate(-23, permanent_snow=True),
     "swamp": Climate(9),
     "ocean_air": Climate(12),
     "mountains": Climate(5),
@@ -164,17 +165,17 @@ def initial_sky(season: Season, roll: int) -> Sky:
     raise ValueError(f"Incomplete starting sky weights for {season.value}.")
 
 
-def advance_weather(
+def describe_weather(
     climate: Climate,
     calendar: CalendarState,
     sky: Sky,
     has_precipitation: bool,
-    previous_snow_layers: int,
+    snow_layers: int,
     *,
     precipitation_air_temperature: float | None = None,
 ) -> WeatherState:
-    """Apply one weather step. A shared precipitation source can cross warm ground."""
-    if type(previous_snow_layers) is not int or not 0 <= previous_snow_layers <= MAX_SNOW_LAYERS:
+    """Read the present weather without advancing its snow cover."""
+    if type(snow_layers) is not int or not 0 <= snow_layers <= MAX_SNOW_LAYERS:
         raise ValueError("The previous snow cover must be between zero and two layers.")
 
     profile = SKY_PROFILES[sky]
@@ -190,9 +191,30 @@ def advance_weather(
         source_air = air if precipitation_air_temperature is None else precipitation_air_temperature
         falling = Precipitation.SNOW if source_air < SNOW_THRESHOLD else Precipitation.RAIN
 
-    layers = previous_snow_layers
-    if surface >= SNOW_THRESHOLD:
-        layers = max(0, layers - 1)
-    elif falling is Precipitation.SNOW:
-        layers = min(MAX_SNOW_LAYERS, layers + 1)
+    layers = MAX_SNOW_LAYERS if climate.permanent_snow else snow_layers
     return WeatherState(sky, profile.wind, air, surface, falling, profile.precipitation_limit, layers)
+
+
+def snow_cover_after_step(climate: Climate, state: WeatherState, snow_fell: bool) -> int:
+    if climate.permanent_snow:
+        return MAX_SNOW_LAYERS
+    if state.surface_temperature >= SNOW_THRESHOLD:
+        return max(0, state.snow_layers - 1)
+    if snow_fell:
+        return min(MAX_SNOW_LAYERS, state.snow_layers + 1)
+    return state.snow_layers
+
+
+def advance_weather(
+    climate: Climate,
+    calendar: CalendarState,
+    sky: Sky,
+    has_precipitation: bool,
+    previous_snow_layers: int,
+    *,
+    precipitation_air_temperature: float | None = None,
+) -> WeatherState:
+    """Apply one weather step using its precipitation and surface temperature."""
+    state = describe_weather(climate, calendar, sky, has_precipitation, previous_snow_layers,
+                             precipitation_air_temperature=precipitation_air_temperature)
+    return replace(state, snow_layers=snow_cover_after_step(climate, state, state.precipitation is Precipitation.SNOW))
