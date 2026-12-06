@@ -41,6 +41,8 @@
     "test:db-moderation": "node scripts/checkModerationDatabase.js",
     "classes:check": "node scripts/seedClasses.js --check",
     "classes:seed": "node scripts/seedClasses.js --apply",
+    "biomes:check": "node scripts/seedBiomes.js --check",
+    "biomes:seed": "node scripts/seedBiomes.js --apply",
     "skills:export": "node scripts/exportSkillCatalog.js",
     "skills:verify-db": "node scripts/checkSkillCatalogDatabase.js"
   },

@@ -5,8 +5,10 @@ import { dedicatedAuthentication } from '../security/dedicated.js';
 import { playControl } from '../services/playControl.js';
 import { dedicatedRuntime } from '../services/dedicatedRuntime.js';
 import { trackAsync } from '../services/pendingWork.js';
+import { listBiomes } from '../services/biomeCatalog.js';
 
-export function createPlayRouters({ service = playService, control = playControl, runtime = dedicatedRuntime, playerAuth = authenticate, serverAuth = dedicatedAuthentication() } = {}) {
+export function createPlayRouters({ service = playService, control = playControl, runtime = dedicatedRuntime,
+  playerAuth = authenticate, serverAuth = dedicatedAuthentication(), biomeCatalog = listBiomes } = {}) {
   const player = express.Router(), dedicated = express.Router();
   const route = handler => async (req, res) => {
     try { res.json(await handler(req)); }
@@ -28,6 +30,7 @@ export function createPlayRouters({ service = playService, control = playControl
     try { await runtime.assertCurrent(identity(req)); next(); }
     catch (error) { res.status(error.status || 503).json({ error: error.status ? error.message : 'SERVER_NOT_READY' }); }
   }));
+  dedicated.get('/world/biomes', route(() => biomeCatalog()));
   dedicated.post('/admit', route(req => service.admit({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/admit/abort', route(req => service.abortAdmission({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/sessions/check', route(req => control.check({ serverID: req.dedicated.serverID, leases: req.body?.leases })));

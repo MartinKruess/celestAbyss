@@ -1,0 +1,19 @@
+[
+  { "_id": "forest", "name": "Wald", "baseTemperature": 10, "weather": { "precipitationChance": 25, "winterFogChance": 10 } },
+  { "_id": "deciduous_forest", "name": "Laubwald", "baseTemperature": 10, "weather": { "precipitationChance": 25, "winterFogChance": 10 } },
+  { "_id": "coniferous_forest", "name": "Nadelwald", "baseTemperature": 8, "weather": { "precipitationChance": 25, "winterFogChance": 10 } },
+  { "_id": "grassland", "name": "Wiese", "baseTemperature": 12, "weather": { "precipitationChance": 10 } },
+  { "_id": "steppe", "name": "Steppe", "baseTemperature": 16, "weather": { "precipitationChance": 8, "dry": true } },
+  { "_id": "desert", "name": "Wüste", "baseTemperature": 20, "weather": { "precipitationChance": 5, "dry": true } },
+  { "_id": "deep_desert", "name": "Tiefe Wüste", "baseTemperature": 23, "minimumAirTemperature": 2, "weather": { "precipitationChance": 2, "dry": true } },
+  { "_id": "volcanic_area", "name": "Vulkangebiet", "baseTemperature": 25, "weather": { "precipitationChance": 12 } },
+  { "_id": "volcanic_foothill", "name": "Vulkanfuß", "baseTemperature": 20, "weather": { "precipitationChance": 15 } },
+  { "_id": "volcanic_crater", "name": "Vulkankrater", "baseTemperature": 33, "minimumSurfaceTemperature": 5, "weatherRegion": "volcanic_foothill" },
+  { "_id": "snow_area", "name": "Schneegebiet", "baseTemperature": -20, "permanentSnow": true, "weather": { "precipitationChance": 25, "winterFogChance": 15 } },
+  { "_id": "frozen_lands", "name": "Eislande", "baseTemperature": -23, "permanentSnow": true, "weather": { "precipitationChance": 35, "winterFogChance": 15, "ambientSnow": true } },
+  { "_id": "swamp", "name": "Sumpf", "baseTemperature": 9, "weather": { "precipitationChance": 20, "winterFogChance": 30 } },
+  { "_id": "ocean_air", "name": "Ozean", "baseTemperature": 12, "weather": { "precipitationChance": 30 } },
+  { "_id": "mountains", "name": "Gebirge", "baseTemperature": 5, "weather": { "precipitationChance": 35 } },
+  { "_id": "mountain_foothills", "name": "Gebirgsvorland", "baseTemperature": 8, "weather": { "precipitationChance": 20 } },
+  { "_id": "highlands", "name": "Hochland", "baseTemperature": -5, "weather": { "precipitationChance": 25 } }
+]
