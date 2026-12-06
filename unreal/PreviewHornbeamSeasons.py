@@ -5,11 +5,16 @@ Geometry Scripting and Automation Utils plugins active. The script uses a
 temporary map and a review material derived from the native foliage textures.
 """
 from collections import Counter
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import random
+import sys
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from SeasonalWeather import calendar_state, preview_date, Season
 
 
 TREE = "/Game/Assets/Environment/Trees/SM_Tree_Hornbeam_TR031"
@@ -219,6 +224,15 @@ def main():
     show_day(dynamic_mesh, source_ids, cohorts_by_triangle, 20)
     camera.capture_scene()
     unreal.AutomationUtilsBlueprintLibrary.finish_all_asset_compilation()
+    autumn = calendar_state(date(2026, 10, 15))
+    samples = [(0, calendar_state(autumn.day - timedelta(days=1)))]
+    for day in CAPTURE_DAYS[1:]:
+        # Sample the middle of the target date in the accelerated autumn segment.
+        elapsed = 120 + 60 * (day - 0.5) / autumn.days_in_season
+        sample = calendar_state(preview_date(elapsed, 2026))
+        assert sample.season is Season.AUTUMN and sample.day_index + 1 == day
+        samples.append((day, sample))
+
     results = []
     view_direction = unreal.Vector(-0.88, -0.46, 0.07)
     view_direction = view_direction / view_direction.length()
@@ -226,7 +240,7 @@ def main():
         location = center + view_direction * distance
         capture.set_actor_location(location, False, False)
         capture.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(location, center), False)
-        for day in CAPTURE_DAYS:
+        for day, sample in samples:
             show_day(dynamic_mesh, source_ids, cohorts_by_triangle, day)
             camera.capture_scene()
             unreal.RenderingLibrary.read_render_target_pixel(world, target, 0, 0)
@@ -235,7 +249,8 @@ def main():
             unreal.RenderingLibrary.export_render_target(world, target, str(output), filename)
             assert (output / filename).is_file(), filename
             counts = Counter(PHASES[max(0, min(4, day - cohort))] for cohort in cohort_by_card.values())
-            results.append({"image": filename, "day": day, "distance_cm": distance, "cards": counts})
+            results.append({"image": filename, "day": day, "date": sample.day.isoformat(),
+                            "distance_cm": distance, "cards": counts})
             unreal.log(f"Hornbeam season captured: {filename}")
     (output / "captures.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     unreal.log("HORNBEAM_SEASON_CAPTURES_COMPLETE")
