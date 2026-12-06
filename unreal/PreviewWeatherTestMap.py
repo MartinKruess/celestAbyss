@@ -22,7 +22,7 @@ from SeasonalWeather import CLIMATES, Precipitation, Sky, advance_weather, calen
 
 MAP = "/Game/ThirdPerson/Lvl_ThirdPerson"
 FLOOR = "Floor4"
-FOLDER = "Wetterpruefung"
+LABEL_PREFIX = "Wetterprüfung"
 SECONDS_PER_STEP = 60
 PLOT_SIZE = 950
 CAMERA_POSITION = (1450, 1440, 3570)
@@ -124,8 +124,7 @@ class WeatherMapReview:
         actor = self.actors.spawn_actor_from_class(actor_type, position, rotation or u.Rotator(), transient=True)
         assert actor, label
         self.spawned.append(actor)
-        actor.set_actor_label(label)
-        actor.set_folder_path(FOLDER)
+        actor.set_actor_label(f"{LABEL_PREFIX} | {label}")
         actor.set_actor_enable_collision(False)
         return actor
 
@@ -278,5 +277,25 @@ def open_review(capture_folder=None):
         raise
 
 
+def open_after_startup():
+    """Wait for Unreal to finish reopening its startup level."""
+    u.EditorPythonScripting.set_keep_python_script_alive(True)
+    editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
+    world = editor.get_editor_world()
+    since = monotonic()
+
+    def wait_for_stable_world(_delta):
+        nonlocal world, since
+        current = editor.get_editor_world()
+        if current != world or current is None:
+            world = current
+            since = monotonic()
+        elif monotonic() - since >= 3:
+            u.unregister_slate_post_tick_callback(handle)
+            open_review()
+
+    handle = u.register_slate_post_tick_callback(wait_for_stable_world)
+
+
 if __name__ == "__main__":
-    open_review()
+    open_after_startup()
