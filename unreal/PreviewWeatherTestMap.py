@@ -25,6 +25,8 @@ FLOOR = "Floor4"
 LABEL_PREFIX = "Wetterprüfung"
 SECONDS_PER_STEP = 60
 PLOT_SIZE = 950
+SNOW_TILE_SIZE = 860
+SNOW_DEPTHS = (4, 12)
 CAMERA_POSITION = (1450, 1440, 3570)
 CAMERA_TARGET = (1450, 3910, 70)
 ASSETS = (
@@ -45,7 +47,7 @@ class Plot:
 PLOTS = (
     Plot("Wald", "deciduous_forest", 220, 3300),
     Plot("Steppe", "steppe", 1450, 3300),
-    Plot("Wüste", "desert", 2680, 3300),
+    Plot("Wüste außen", "desert", 2680, 3300),
     Plot("Vulkanfuß", "volcanic_foothill", 220, 4600),
     Plot("Krater", "volcanic_crater", 1450, 4600),
     Plot("Schneegebiet", "snow_area", 2680, 4600),
@@ -81,6 +83,15 @@ def test_sequence():
             layers[biome] = states[biome].snow_layers
         sequence.append((label, day, states))
     return sequence
+
+
+def align_snow_layers(base, thin, full):
+    """Keep both snow levels over the same plot and vary their height."""
+    location = base.get_owner().get_actor_location()
+    for component, depth in zip((thin, full), SNOW_DEPTHS):
+        tile = component.get_owner()
+        tile.set_actor_scale3d(u.Vector(SNOW_TILE_SIZE / 100, SNOW_TILE_SIZE / 100, depth / 100))
+        tile.set_actor_location(u.Vector(location.x, location.y, location.z + 2 + depth / 2), False, False)
 
 
 class WeatherMapReview:
@@ -159,10 +170,11 @@ class WeatherMapReview:
                     self.ground_height(plot.x + dx, plot.y + dy)
             base = self.tile(cube, material, f"{plot.name} – Feld", plot.x, plot.y, surface, PLOT_SIZE, PLOT_SIZE,
                              (0.17, 0.20, 0.14))
-            thin = self.tile(cube, material, f"{plot.name} – Schneeschicht 1", plot.x - 210, plot.y,
-                             surface + 3, 440, 860, (0.43, 0.54, 0.59))
+            thin = self.tile(cube, material, f"{plot.name} – Schneeschicht 1", plot.x, plot.y,
+                             surface + 3, SNOW_TILE_SIZE, SNOW_TILE_SIZE, (0.43, 0.54, 0.59))
             full = self.tile(cube, material, f"{plot.name} – Schneeschicht 2", plot.x, plot.y,
-                             surface + 3, 860, 860, (0.82, 0.90, 0.95))
+                             surface + 3, SNOW_TILE_SIZE, SNOW_TILE_SIZE, (0.82, 0.90, 0.95))
+            align_snow_layers(base, thin, full)
             assets = []
             for role, asset, (dx, dy), max_height in meshes:
                 location = u.Vector(plot.x + dx, plot.y + dy, surface + 3)
