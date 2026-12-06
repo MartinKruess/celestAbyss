@@ -14,6 +14,7 @@ from PreviewSeasonalLeafMaterial import (
 from PreviewWeatherRules import capture_frame
 from PreviewWeatherTestMap import FOREST_BIOME, MAP, SEASONAL_TREE, SEASONAL_TREE_EXTRA_CARDS
 from SeasonalWeather import CLIMATES, Precipitation, Season, Sky, advance_weather, calendar_state
+from WeatherFieldEffects import precipitation_material, precipitation_mesh, precipitation_transforms, snow_surface_material
 
 
 ORIGIN = u.Vector(5500, 4100, 0)
@@ -34,7 +35,6 @@ STAGES = (
     ("Austrieb", date(2027, 3, 28), Sky.PARTLY_CLOUDY, False),
 )
 STAGE_SECONDS = 12
-PARTICLE_COUNT = 180
 SEASON = {Season.AUTUMN: AUTUMN, Season.WINTER: WINTER, Season.SPRING: SPRING}
 
 
@@ -96,18 +96,6 @@ def vegetation_assets():
     return mpc, meshes
 
 
-def precipitation_material():
-    edit = u.MaterialEditingLibrary
-    material = new_asset("M_FieldPrecipitation", u.Material, u.MaterialFactoryNew)
-    edit.delete_all_material_expressions(material)
-    edit.set_base_material_usage(material, u.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
-    color = edit.create_material_expression(material, u.MaterialExpressionConstant3Vector, -250, 0)
-    color.set_editor_property("constant", u.LinearColor(0.60, 0.79, 0.94, 1))
-    assert edit.connect_material_property(color, "", u.MaterialProperty.MP_EMISSIVE_COLOR)
-    assert not edit.recompile_material(material)
-    return material
-
-
 class PlayableWeatherField:
     def __init__(self):
         self.editor = u.get_editor_subsystem(u.UnrealEditorSubsystem)
@@ -121,17 +109,12 @@ class PlayableWeatherField:
         self.spring_growth_day = next(calendar.day_index for _, calendar, weather in self.sequence
                                       if calendar.season is Season.SPRING and weather.snow_layers == 0)
         self.cube = u.load_asset("/Engine/BasicShapes/Cube.Cube")
-        self.sphere = u.load_asset("/Engine/BasicShapes/Sphere.Sphere")
         self.shape = u.load_asset("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")
         self.callback = None
         self.pie = None
         self.step = None
         self.started_at = None
-        self.last_particles = 0.0
         self.world_settings = None
-        rng = Random(861)
-        self.particles = [(rng.uniform(-1470, 1470), rng.uniform(-1140, 1140), rng.uniform(0, 740))
-                          for _ in range(PARTICLE_COUNT)]
 
     def spawn(self, typ, role, position, rotation=None):
         # PIE duplicates editor actors. Only the test actors are staged and the map is never saved here.
@@ -163,7 +146,7 @@ class PlayableWeatherField:
         assert component.get_instance_count() == len(transforms)
         return component
 
-    def tile(self, role, color, depth):
+    def tile(self, role, depth):
         center = ORIGIN + u.Vector(0, 0, depth / 2)
         actor = self.spawn(u.StaticMeshActor, role, center)
         component = actor.static_mesh_component
@@ -171,8 +154,6 @@ class PlayableWeatherField:
         component.set_static_mesh(self.cube)
         component.set_cast_shadow(False)
         actor.set_actor_scale3d(u.Vector(30, 24, depth / 100))
-        # Editor-only MIDs are recreated on the duplicated component in the PIE world.
-        self.tile_colors[role] = color
         return actor
 
     def stage(self):
@@ -180,10 +161,10 @@ class PlayableWeatherField:
         center, extent = floor_actor.get_actor_bounds(False)
         assert abs(ORIGIN.x - center.x) + 1500 <= extent.x and abs(ORIGIN.y - center.y) + 1200 <= extent.y
         self.mpc, assets = vegetation_assets()
-        self.tile_colors = {}
-        self.tile("Waldboden", (0.17, 0.26, 0.10), 2)
-        self.tile("Schneestufe 1", (0.58, 0.67, 0.74), 6)
-        self.tile("Schneestufe 2", (0.83, 0.90, 0.96), 12)
+        self.tile("Waldboden", 2)
+        self.tile("Schneestufe 1", 6)
+        self.tile("Schneestufe 2", 12)
+        self.snow_material = snow_surface_material()
         rng = Random(77)
         for index, (label, mesh, height) in enumerate(assets):
             box = mesh.get_bounding_box()
@@ -200,9 +181,9 @@ class PlayableWeatherField:
                         u.Rotator(yaw=rng.uniform(-180, 180)), u.Vector(scale, scale, scale),
                     ))
             self.instances(label, mesh, transforms)
-        material = precipitation_material()
-        self.instances("Regen", self.cube, self.precipitation_transforms(0, False), material, shadows=False)
-        self.instances("Schnee", self.sphere, self.precipitation_transforms(0, True), material, shadows=False)
+        cross = precipitation_mesh()
+        for role, snow in (("Regen", False), ("Schnee", True)):
+            self.instances(role, cross, precipitation_transforms(snow), precipitation_material(snow), shadows=False)
         self.spawn(u.TextRenderActor, "Wetteranzeige", ORIGIN + u.Vector(0, -1140, 190), u.Rotator(yaw=-90))
         eye = ORIGIN + u.Vector(-1350, -2070, 1220)
         look = u.MathLibrary.find_look_at_rotation(eye, ORIGIN + u.Vector(0, 0, 125))
@@ -216,13 +197,6 @@ class PlayableWeatherField:
         exposure.set_editor_property("auto_exposure_bias", 2.0)
         camera.set_editor_property("post_process_settings", exposure)
         u.AutomationUtilsBlueprintLibrary.finish_all_asset_compilation()
-
-    def precipitation_transforms(self, elapsed, snow):
-        speed = 120 if snow else 840
-        scale = u.Vector(0.055, 0.055, 0.045) if snow else u.Vector(0.028, 0.028, 0.31)
-        rotation = u.Rotator(roll=15 if snow else 10)
-        return [u.Transform(u.Vector(x, y, 16 + (z - elapsed * speed) % 740), rotation, scale)
-                for x, y, z in self.particles]
 
     def start_play(self):
         # This local PIE run uses the template character. Restore the editor setting as soon as PIE copied it.
@@ -240,10 +214,12 @@ class PlayableWeatherField:
                         for actor in u.GameplayStatics.get_all_actors_of_class(world, u.Actor)
                         if actor.actor_has_tag(TAG)}
         assert self.runtime.keys() == self.spawned.keys(), (sorted(self.runtime), sorted(self.spawned))
-        for role, color in self.tile_colors.items():
-            mesh = self.runtime[role].static_mesh_component
-            material = mesh.create_dynamic_material_instance(0, self.shape)
-            material.set_vector_parameter_value("Color", u.LinearColor(*color, 1))
+        ground = self.runtime["Waldboden"].static_mesh_component.create_dynamic_material_instance(0, self.shape)
+        ground.set_vector_parameter_value("Color", u.LinearColor(0.17, 0.26, 0.10, 1))
+        for layer, coverage in ((1, 0.62), (2, 0.97)):
+            mesh = self.runtime[f"Schneestufe {layer}"].static_mesh_component
+            material = mesh.create_dynamic_material_instance(0, self.snow_material)
+            material.set_scalar_parameter_value("SnowCoverage", coverage)
         self.particle_components = {kind: self.runtime[kind].get_component_by_class(u.HierarchicalInstancedStaticMeshComponent)
                                     for kind in ("Regen", "Schnee")}
         text = self.runtime["Wetteranzeige"].get_component_by_class(u.TextRenderComponent)
@@ -287,13 +263,6 @@ class PlayableWeatherField:
                 step = floor(elapsed / STAGE_SECONDS) % len(self.sequence)
                 if step != self.step:
                     self.select(step)
-                if now - self.last_particles >= 1 / 20:
-                    for kind, component in self.particle_components.items():
-                        if component.get_editor_property("visible"):
-                            component.batch_update_instances_transforms(
-                                0, self.precipitation_transforms(elapsed, kind == "Schnee"), False, True, True,
-                            )
-                    self.last_particles = now
             elif self.pie:
                 self.remove()
         except Exception:
