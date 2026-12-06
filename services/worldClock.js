@@ -1,4 +1,4 @@
-const TIME_ZONE = 'Europe/Berlin';
+export const TIME_ZONE = 'Europe/Berlin';
 const CYCLES_PER_DATE = 3;
 const HOURS_PER_CYCLE = 24 / CYCLES_PER_DATE;
 const SECONDS_PER_GAME_DAY = 24 * 60 * 60;

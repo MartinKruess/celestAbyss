@@ -7,9 +7,11 @@ import { dedicatedRuntime } from '../services/dedicatedRuntime.js';
 import { trackAsync } from '../services/pendingWork.js';
 import { listBiomes } from '../services/biomeCatalog.js';
 import { getWorldClock } from '../services/worldClock.js';
+import { getWorldWeather } from '../services/worldWeather.js';
 
 export function createPlayRouters({ service = playService, control = playControl, runtime = dedicatedRuntime,
-  playerAuth = authenticate, serverAuth = dedicatedAuthentication(), biomeCatalog = listBiomes } = {}) {
+  playerAuth = authenticate, serverAuth = dedicatedAuthentication(), biomeCatalog = listBiomes,
+  worldWeather = getWorldWeather } = {}) {
   const player = express.Router(), dedicated = express.Router();
   const route = handler => async (req, res) => {
     try { res.json(await handler(req)); }
@@ -32,10 +34,14 @@ export function createPlayRouters({ service = playService, control = playControl
     catch (error) { res.status(error.status || 503).json({ error: error.status ? error.message : 'SERVER_NOT_READY' }); }
   }));
   dedicated.get('/world/biomes', route(() => biomeCatalog()));
-  dedicated.get('/world/clock', (req, res, next) => {
+  const live = (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
-  }, route(() => getWorldClock()));
+  };
+  dedicated.get('/world/clock', live, route(() => getWorldClock()));
+  dedicated.get('/world/weather', live, trackAsync(route(req => worldWeather({
+    biomeKey: req.query.biome, regionKey: req.query.region,
+  }))));
   dedicated.post('/admit', route(req => service.admit({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/admit/abort', route(req => service.abortAdmission({ ...identity(req), ticket: req.body?.ticket })));
   dedicated.post('/sessions/check', route(req => control.check({ serverID: req.dedicated.serverID, leases: req.body?.leases })));
