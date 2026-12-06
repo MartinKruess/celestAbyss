@@ -37,9 +37,9 @@ def trial_collection():
     return mpc
 
 
-def leaf_material(source, bark, mpc):
+def leaf_material(source, bark, mpc, name="M_Hornbeam_SharedLeafTrial", texture_parameters=False):
     editor = u.MaterialEditingLibrary
-    material = new_asset("M_Hornbeam_SharedLeafTrial", u.Material, u.MaterialFactoryNew)
+    material = new_asset(name, u.Material, u.MaterialFactoryNew)
     editor.delete_all_material_expressions(material)
     material.set_editor_property("blend_mode", u.BlendMode.BLEND_MASKED)
     material.set_editor_property("two_sided", True)
@@ -84,12 +84,15 @@ def leaf_material(source, bark, mpc):
         params.append(p)
     season, progress, snow_amount = params
     samples = []
-    for instance, name in ((source, "Albedo"), (source, "Mask"), (source, "Mask Winter"), (bark, "Albedo")):
-        sample = node("TextureSample")
-        texture = editor.get_material_instance_texture_parameter_value(instance, name)
-        assert texture, name
+    for instance, texture_name, parameter in ((source, "Albedo", "LeafAlbedo"), (source, "Mask", "SummerMask"),
+                                               (source, "Mask Winter", "WinterMask"), (bark, "Albedo", "TwigAlbedo")):
+        sample = node("TextureSampleParameter2D" if texture_parameters else "TextureSample")
+        texture = editor.get_material_instance_texture_parameter_value(instance, texture_name)
+        assert texture, texture_name
         sample.set_editor_property("texture", texture)
-        if name.startswith("Mask"):
+        if texture_parameters:
+            sample.set_editor_property("parameter_name", parameter)
+        if texture_name.startswith("Mask"):
             sample.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_MASKS)
         samples.append(sample)
     albedo, summer_mask, winter_mask, wood = samples
@@ -152,9 +155,9 @@ def leaf_material(source, bark, mpc):
     return material
 
 
-def wood_material(bark, mpc):
+def wood_material(bark, mpc, name="M_Hornbeam_TrialWood"):
     edit = u.MaterialEditingLibrary
-    material = new_asset("M_Hornbeam_TrialWood", u.Material, u.MaterialFactoryNew)
+    material = new_asset(name, u.Material, u.MaterialFactoryNew)
     edit.delete_all_material_expressions(material)
     edit.set_base_material_usage(material, u.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
     samples = []
@@ -186,8 +189,8 @@ def wood_material(bark, mpc):
     return material
 
 
-def bake_trial_mesh(source):
-    original, source_ids, membership, cards = leaf_cohorts(source, 0, SEASONAL_TREE_EXTRA_CARDS)
+def bake_trial_mesh(source, extra_cards=SEASONAL_TREE_EXTRA_CARDS):
+    original, source_ids, membership, cards = leaf_cohorts(source, 0, extra_cards)
     q, uv = u.GeometryScript_MeshQueries, u.GeometryScript_UVs
     vertices = {}
     triangles = {}
